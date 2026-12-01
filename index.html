@@ -85,6 +85,38 @@
 
     <div class="contenedor"><div class="regla-marca" aria-hidden="true"></div></div>
 
+    <!-- LA PREVIA: el briefing de anticipación, segundo producto de
+         la casa. Tarjeta teal oscuro fijo (la identidad de la serie).
+         La edición más reciente se pinta desde posts.json (tipo
+         «previa») con main.js; sin edición, el bloque de la edición
+         queda oculto y la sección muestra solo su texto y su
+         formulario. El mini-formulario es el de la propia lista de
+         Brevo de la serie («Newsletter — Anticipación», lista 11):
+         mismos campos que su formulario servido (NOMBRE opcional,
+         EMAIL, honeypot y locale). -->
+    <section class="contenedor" aria-label="La Previa" style="padding-top: 1.8rem;">
+      <div class="previa">
+        <div class="previa-texto">
+          <p class="previa-kicker">Lunes a viernes · 7:00 am · Gratis</p>
+          <h2 class="previa-titulo">La Previa</h2>
+          <p class="previa-descripcion">El briefing de anticipación de los mercados, antes de la apertura: qué reporta hoy, qué están comprando los insiders de las empresas (el <em>cluster buying</em>, la señal más fuerte), cómo cotizan Kalshi y Polymarket la decisión que viene y el recibo que cobra las marcas de ayer. Los datos, con su fuente; sin recomendaciones de inversión.</p>
+          <div class="previa-edicion" id="previa-edicion" hidden>
+            <p class="previa-etiqueta" id="previa-etiqueta">La edición de hoy</p>
+            <p class="previa-titular"><a id="previa-enlace" href="#"></a></p>
+          </div>
+        </div>
+        <form class="previa-form" id="previa-form" method="POST" action="https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==" data-type="subscription">
+          <label class="previa-form-etiqueta" for="PREVIA-EMAIL">Recíbela cada mañana de mercado, gratis</label>
+          <input class="previa-input" type="text" id="PREVIA-NOMBRE" name="NOMBRE" maxlength="200" autocomplete="name" placeholder="Tu nombre (opcional)">
+          <input class="previa-input" type="email" id="PREVIA-EMAIL" name="EMAIL" autocomplete="email" placeholder="tunombre@correo.com" data-required="true" required>
+          <button class="boton boton-solido previa-boton" type="submit">Quiero La Previa gratis</button>
+          <p class="previa-nota">Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
+          <input type="text" name="email_address_check" value="" class="input--hidden">
+          <input type="hidden" name="locale" value="es">
+        </form>
+      </div>
+    </section>
+
     <!-- Franja de registro público: una sola línea-invitación al
          registro, sin cifras (decisión de Juanpa, 27 nov 2026: fuera
          el contador de días y el % de acierto; el % vuelve cuando
@@ -172,7 +204,7 @@
       <div class="suscripcion">
         <div class="suscripcion-texto">
           <h2>El dato del día, en tu correo</h2>
-          <p>Al suscribirte recibes cada mañana el dato completo con su <strong>para llevar del día</strong>: el paso a paso listo para copiar y aplicar que trae cada post. El correo cubre lo mismo que el blog — IA, negocios, finanzas personales y motivación — porque todo es un sistema. Recibe el blog en tu correo, sin spam. Elige el ritmo: <strong>diario</strong>, con el post completo cada mañana, o <strong>semanal</strong>, con el resumen de la semana los lunes. Y si quieres, activa también las noticias de <strong>última hora</strong> (breaking news): solo las mayores, siempre verificadas.</p>
+          <p>Al suscribirte recibes cada mañana el dato completo con su <strong>para llevar del día</strong>: el paso a paso listo para copiar y aplicar que trae cada post. El correo cubre lo mismo que el blog — IA, negocios, finanzas personales y motivación — porque todo es un sistema. Recibe el blog en tu correo, sin spam. Elige el ritmo: <strong>diario</strong>, con el post completo cada mañana, o <strong>semanal</strong>, con el resumen de la semana los lunes. Y si quieres, activa también las noticias de <strong>última hora</strong> (breaking news): solo las mayores, siempre verificadas. Y si lo tuyo son los mercados, suma <strong>LA PREVIA</strong>: el briefing de anticipación de las 7:00 am, de lunes a viernes.</p>
           <p style="margin-top: 1rem;">¿Primera vez? <a href="#ultimo">Lee la edición de hoy →</a></p>
         </div>
         <!-- Formulario de Brevo (lista "Blog — Suscriptores"); se viste con estilos.css -->
@@ -230,6 +262,20 @@
                           <label>
                             <input type="checkbox" class="input_replaced" value="1" id="ULTIMAHORA" name="ULTIMAHORA">
                             <span class="checkbox checkbox_tick_positive"></span><span>Quiero también las noticias de última hora verificadas</span>
+                          </label>
+                        </div>
+                      </div>
+                      <label class="entry__error entry__error--primary"></label>
+                    </div>
+                  </div>
+                  <div class="sib-optin sib-form-block">
+                    <div class="form__entry entry_mcq">
+                      <div class="form__label-row">
+                        <label class="entry__label" for="LAPREVIA">La Previa</label>
+                        <div class="entry__choice">
+                          <label>
+                            <input type="checkbox" class="input_replaced" value="1" id="LAPREVIA" name="LAPREVIA">
+                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también LA PREVIA: el briefing de mercados de las 7:00 am, lunes a viernes</span>
                           </label>
                         </div>
                       </div>

@@ -15,6 +15,7 @@
   --tinta-2: #0B4A57;        /* teal de hover */
   --tinta-suave: #33555F;    /* texto secundario sobre crema */
   --tinta-tenue: #4A6572;    /* metadatos sobre crema (contraste 4.99:1, AA) */
+  --dorado: #B98A1C;         /* acento de la serie LA PREVIA */
   --verde: #1D6A4A;          /* acento principal y botones */
   --verde-oscuro: #144E35;
   --verde-claro: #2E7D5B;
@@ -969,6 +970,103 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .suscripcion-texto p { color: var(--sobre-tinta); max-width: 420px; }
 
+/* ---------- LA PREVIA (tarjeta teal oscuro fijo de la serie) ----------
+   Segundo producto de la casa: misma gramática de tarjeta que la
+   suscripción (teal, radio 20px, sombra), con el dorado de la serie
+   como acento. Sin anchos fijos: la retícula es de fracciones y el
+   formulario es una columna flexible. */
+
+.previa {
+  background: var(--tinta);
+  color: var(--crema);
+  border-radius: 20px;
+  padding: 2.6rem 2.8rem;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 2.6rem;
+  align-items: center;
+  box-shadow: var(--sombra);
+  overflow: hidden;
+}
+
+.previa > * { min-width: 0; }
+
+.previa-kicker {
+  color: var(--dorado);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.previa-titulo {
+  font-family: var(--titular);
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.8rem;
+}
+
+.previa-descripcion { color: var(--sobre-tinta); max-width: 30rem; }
+
+.previa-edicion {
+  border-top: 1px solid rgba(185, 138, 28, 0.45);
+  margin-top: 1.4rem;
+  padding-top: 1.1rem;
+}
+
+.previa-etiqueta {
+  color: var(--dorado);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.previa-titular { font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
+
+.previa-titular a {
+  color: var(--crema);
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 138, 28, 0.6);
+  text-underline-offset: 4px;
+}
+
+.previa-titular a:hover { color: var(--dorado); }
+
+.previa-form { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.previa-form-etiqueta {
+  font-family: var(--titular);
+  font-weight: 800;
+  font-size: 1.02rem;
+}
+
+.previa-input {
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--tinta);
+  background: var(--crema-2);
+  border: 2px solid var(--crema-2);
+  border-radius: 999px;
+  padding: 0.72rem 1.15rem;
+}
+
+.previa-input:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.previa-boton { align-self: flex-start; }
+
+.previa-nota { font-size: 0.88rem; color: var(--sobre-tinta-tenue); }
+
 /* ---------- Formulario de suscripción (Brevo) ----------
    La captura vive en Brevo (lista "Blog — Suscriptores", atributos
    FRECUENCIA y ULTIMAHORA). sib-styles.css se carga ANTES que este
@@ -1557,6 +1655,7 @@ html.con-js .revelar.visible {
   .sobre-grid { grid-template-columns: 1fr; }
   .sobre-foto { max-width: 320px; }
   .suscripcion { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.2rem; }
+  .previa { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.2rem; }
 }
 
 @media (max-width: 620px) {
@@ -1599,6 +1698,8 @@ html.con-js .revelar.visible {
   .ultima-hora { flex-wrap: wrap; gap: 0.7rem; }
   .uh-fecha { width: 100%; }
   .suscripcion { padding: 1.8rem 1.4rem; }
+  .previa { padding: 1.8rem 1.4rem; }
+  .previa-boton { width: 100%; text-align: center; }
   .brevo #sib-container { padding: 1.25rem 1.1rem; }
   .brevo .sib-form-block__button { width: 100%; text-align: center; }
   .cta-post { padding: 1.8rem 1.4rem; }

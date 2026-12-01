@@ -145,6 +145,33 @@
     }).catch(function () { banda.hidden = true; });
   }
 
+  // LA PREVIA en la portada: pinta la edición más reciente de la
+  // serie (tipo «previa» en posts.json) en su tarjeta: titular con
+  // enlace al post. Si la edición es de hoy (día calendario,
+  // America/Mexico_City) la etiqueta dice «La edición de hoy»; si
+  // no (fin de semana), muestra la fecha de la última. Sin ninguna
+  // edición registrada, el bloque queda oculto y la tarjeta muestra
+  // solo su texto y su formulario.
+  function pintarPrevia(posts) {
+    var caja = document.getElementById("previa-edicion");
+    if (!caja || !Array.isArray(posts)) return;
+    var previa = null;
+    posts.forEach(function (p) {
+      if (p && p.tipo === "previa" && p.url && p.titulo &&
+          (!previa || String(p.fecha || "") > String(previa.fecha || ""))) {
+        previa = p;
+      }
+    });
+    if (!previa) return;
+    var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    document.getElementById("previa-etiqueta").textContent =
+      previa.fecha === hoy ? "La edición de hoy" : "Última edición · " + fechaCorta(previa.fecha);
+    var enlace = document.getElementById("previa-enlace");
+    enlace.href = base() + previa.url;
+    enlace.textContent = previa.titulo;
+    caja.hidden = false;
+  }
+
   // Tarjeta «En desarrollo»: la historia del día (destacada) con sus
   // actualizaciones con hora, más la lista «En seguimiento» con hasta 4
   // historias vivas del día y su estado en una línea (desde
@@ -842,7 +869,7 @@
     if (hayInicio || hayArchivo) {
       cargarJSON("posts.json").then(function (posts) {
         posts = Array.isArray(posts) ? posts : [];
-        if (hayInicio) { pintarDestacado(posts[0]); pintarRecientes(posts); }
+        if (hayInicio) { pintarDestacado(posts[0]); pintarRecientes(posts); pintarPrevia(posts); }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
     }
