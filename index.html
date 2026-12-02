@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=21">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=22">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -85,52 +85,6 @@
 
     <div class="contenedor"><div class="regla-marca" aria-hidden="true"></div></div>
 
-    <!-- LA PREVIA: el briefing de anticipación, segundo producto de
-         la casa. Tarjeta teal oscuro fijo (la identidad de la serie).
-         La edición más reciente se pinta desde posts.json (tipo
-         «previa») con main.js; sin edición, el bloque de la edición
-         queda oculto y la sección muestra solo su texto y su
-         formulario. El mini-formulario es el de la propia lista de
-         Brevo de la serie («Newsletter — Anticipación», lista 11):
-         mismos campos que su formulario servido (NOMBRE opcional,
-         EMAIL, honeypot y locale). -->
-    <section class="contenedor" aria-label="La Previa" style="padding-top: 1.8rem;">
-      <div class="previa">
-        <div class="previa-texto">
-          <p class="previa-kicker">Lunes a viernes · 7:00 am · Gratis</p>
-          <h2 class="previa-titulo">La Previa</h2>
-          <p class="previa-descripcion">El briefing de anticipación, antes de la apertura: qué reporta hoy, qué compran los insiders (el <em>cluster buying</em>), cómo cotizan Kalshi y Polymarket la decisión que viene y el recibo que cobra las marcas de ayer. Sin recomendaciones de inversión.</p>
-          <div class="previa-edicion" id="previa-edicion" hidden>
-            <p class="previa-etiqueta" id="previa-etiqueta">La edición de hoy</p>
-            <p class="previa-titular"><a id="previa-enlace" href="#"></a></p>
-          </div>
-        </div>
-        <form class="previa-form" id="previa-form" method="POST" action="https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==" data-type="subscription">
-          <p class="previa-form-etiqueta">Recíbela cada mañana de mercado, gratis</p>
-          <div class="previa-campo">
-            <label class="previa-campo-etiqueta" for="PREVIA-NOMBRE">Tu nombre <span class="previa-opcional">(opcional)</span></label>
-            <input class="previa-input" type="text" id="PREVIA-NOMBRE" name="NOMBRE" maxlength="200" autocomplete="name" placeholder="Tu nombre (opcional)">
-          </div>
-          <div class="previa-campo">
-            <label class="previa-campo-etiqueta" for="PREVIA-EMAIL">Tu correo</label>
-            <input class="previa-input" type="email" id="PREVIA-EMAIL" name="EMAIL" autocomplete="email" placeholder="tunombre@correo.com" data-required="true" required>
-          </div>
-          <button class="boton boton-solido previa-boton" type="submit">Quiero La Previa gratis</button>
-          <p class="previa-nota">Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
-          <input type="text" name="email_address_check" value="" class="input--hidden">
-          <input type="hidden" name="locale" value="es">
-        </form>
-      </div>
-    </section>
-
-    <!-- Franja de registro público: una sola línea-invitación al
-         registro, sin cifras (decisión de Juanpa, 27 nov 2026: fuera
-         el contador de días y el % de acierto; el % vuelve cuando
-         haya ~20 calificados). Las cifras viven en pronosticos.html. -->
-    <section class="contenedor" aria-label="Registro público" style="padding-top: 1.8rem;">
-      <div class="franja-registro" id="franja-registro" hidden></div>
-    </section>
-
     <!-- Última hora: se pinta desde ultima-hora.json (solo breaking real
          publicada por el job de breaking; sin breaking, no aparece) -->
     <section class="contenedor" aria-label="Última hora" style="padding-top: 2.2rem;">
@@ -139,6 +93,21 @@
         <span class="uh-titulo" id="uh-titulo"></span>
         <span class="uh-fecha" id="uh-fecha"></span>
       </a>
+    </section>
+
+    <!-- LA PREVIA DE HOY: la edición más reciente de la serie,
+         legible en la portada como contenido (se pinta desde
+         posts.json, tipo «previa», con main.js). Va en la zona de
+         hoy, tras la banda de última hora: primero el valor. Sin
+         edición registrada, la tarjeta queda oculta. -->
+    <section class="contenedor" aria-label="La Previa de hoy" style="padding-top: 1.1rem;">
+      <div class="previa-hoy" id="previa-edicion" hidden>
+        <p class="previa-hoy-cabecera">
+          <span class="previa-hoy-marca">La Previa</span>
+          <span class="previa-etiqueta" id="previa-etiqueta">La edición de hoy</span>
+        </p>
+        <p class="previa-titular"><a id="previa-enlace" href="#"></a></p>
+      </div>
     </section>
 
     <!-- En desarrollo: la historia destacada del día con sus actualizaciones con
@@ -181,6 +150,37 @@
         <span class="regla"></span>
       </div>
       <div class="lista-posts" id="lista-recientes"></div>
+    </section>
+
+    <!-- LA PREVIA — invitación en tira delgada: va DESPUÉS del
+         contenido de hoy (primero el valor, luego la invitación) y
+         justo antes del registro público, que es su prueba. Es el
+         mismo formulario espejo de Brevo de la serie («Newsletter —
+         Anticipación», lista 11): mismo action, campo EMAIL,
+         honeypot y locale; el campo NOMBRE (opcional en Brevo) no
+         va en esta presentación compacta. -->
+    <section class="contenedor" aria-label="Suscribirse a La Previa" style="padding-top: 0.6rem;">
+      <form class="previa-tira" id="previa-form" method="POST" action="https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==" data-type="subscription">
+        <p class="previa-tira-linea"><span class="previa-tira-marca">La Previa</span>, cada mañana de mercado a las 7:00 am — gratis</p>
+        <div class="previa-tira-fila">
+          <div class="previa-tira-campo">
+            <label class="previa-campo-etiqueta" for="PREVIA-EMAIL">Tu correo</label>
+            <input class="previa-input" type="email" id="PREVIA-EMAIL" name="EMAIL" autocomplete="email" placeholder="tunombre@correo.com" data-required="true" required>
+          </div>
+          <button class="boton boton-solido previa-tira-boton" type="submit">Quiero La Previa gratis</button>
+        </div>
+        <p class="previa-tira-nota">Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
+        <input type="text" name="email_address_check" value="" class="input--hidden">
+        <input type="hidden" name="locale" value="es">
+      </form>
+    </section>
+
+    <!-- Franja de registro público: una sola línea-invitación al
+         registro, sin cifras (decisión de Juanpa, 27 nov 2026: fuera
+         el contador de días y el % de acierto; el % vuelve cuando
+         haya ~20 calificados). Las cifras viven en pronosticos.html. -->
+    <section class="contenedor" aria-label="Registro público" style="padding-top: 1.1rem;">
+      <div class="franja-registro" id="franja-registro" hidden></div>
     </section>
 
     <!-- La pieza de hoy también en…: UNA línea compacta — el texto y

@@ -970,54 +970,44 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .suscripcion-texto p { color: var(--sobre-tinta); max-width: 420px; }
 
-/* ---------- LA PREVIA (tarjeta teal oscuro fijo de la serie) ----------
-   Segundo producto de la casa: misma gramática de tarjeta que la
-   suscripción (teal, radio 20px, sombra), con el dorado de la serie
-   como acento. Sin anchos fijos: la retícula es de fracciones y el
-   formulario es una columna flexible. */
+/* ---------- LA PREVIA en la portada ----------
+   Dos piezas con dos trabajos distintos (reorden «valor primero»,
+   1 dic 2026): (1) la tarjeta legible «La Previa de hoy» en la
+   zona de contenido — teal oscuro fijo de la serie, con el
+   titular de la edición pintado desde posts.json — y (2) la
+   invitación en tira delgada tras el contenido: una línea, el
+   correo y el botón, con el mismo formulario espejo de Brevo
+   (lista 11). Sin anchos fijos: filas flexibles que se apilan
+   en móvil. */
 
-.previa {
+.previa-hoy {
   background: #00343F;
   background: var(--tinta);
   color: var(--crema);
   border-top: 5px solid var(--dorado);
   border-radius: 20px;
-  padding: 2rem 2.2rem;
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 2rem;
-  align-items: center;
+  padding: 1.35rem 1.6rem 1.45rem;
   box-shadow: 0 18px 42px rgba(0, 52, 63, 0.28);
-  overflow: hidden;
 }
 
-.previa > * { min-width: 0; }
+.previa-hoy[hidden] { display: none; }
 
-.previa-kicker {
-  color: var(--dorado);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin-bottom: 0.4rem;
+.previa-hoy-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.5rem;
 }
 
-.previa-titulo {
+.previa-hoy-marca {
   font-family: var(--titular);
-  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-size: 1.3rem;
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1.05;
   letter-spacing: -0.01em;
-  margin-bottom: 0.55rem;
-}
-
-.previa-descripcion { color: var(--sobre-tinta); max-width: 30rem; line-height: 1.5; }
-
-.previa-edicion {
-  border-top: 1px solid rgba(185, 138, 28, 0.45);
-  margin-top: 0.95rem;
-  padding-top: 0.8rem;
+  color: var(--crema);
 }
 
 .previa-etiqueta {
@@ -1026,7 +1016,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 0.35rem;
 }
 
 .previa-titular { font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
@@ -1040,16 +1029,41 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .previa-titular a:hover { color: var(--dorado); }
 
-.previa-form { display: flex; flex-direction: column; gap: 0.7rem; }
+.previa-tira {
+  background: #00343F;
+  background: var(--tinta);
+  color: var(--crema);
+  border-top: 4px solid var(--dorado);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 1.15rem 1.4rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
 
-.previa-form-etiqueta {
+.previa-tira-linea { font-size: 1.02rem; color: var(--sobre-tinta); }
+
+.previa-tira-marca {
   font-family: var(--titular);
   font-weight: 800;
-  font-size: 1.05rem;
+  text-transform: uppercase;
   color: var(--crema);
 }
 
-.previa-campo { display: flex; flex-direction: column; gap: 0.3rem; }
+.previa-tira-fila {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+}
+
+.previa-tira-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
 
 .previa-campo-etiqueta {
   font-size: 0.82rem;
@@ -1058,8 +1072,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   text-transform: uppercase;
   color: var(--dorado);
 }
-
-.previa-opcional { color: var(--sobre-tinta-tenue); letter-spacing: 0.02em; }
 
 .previa-input {
   display: block;
@@ -1082,14 +1094,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   outline-offset: 2px;
 }
 
-.previa-boton {
-  width: 100%;
-  text-align: center;
-  font-size: 1rem;
+.previa-tira-boton {
+  flex: 0 0 auto;
+  min-height: 50px;
   padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  white-space: nowrap;
 }
 
-.previa-nota { font-size: 0.88rem; color: var(--sobre-tinta-tenue); }
+.previa-tira-nota { font-size: 0.85rem; color: var(--sobre-tinta-tenue); }
 
 /* ---------- Formulario de suscripción (Brevo) ----------
    La captura vive en Brevo (lista "Blog — Suscriptores", atributos
@@ -1679,7 +1692,6 @@ html.con-js .revelar.visible {
   .sobre-grid { grid-template-columns: 1fr; }
   .sobre-foto { max-width: 320px; }
   .suscripcion { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.2rem; }
-  .previa { grid-template-columns: 1fr; gap: 1.15rem; padding: 1.7rem; }
 }
 
 @media (max-width: 620px) {
@@ -1722,10 +1734,11 @@ html.con-js .revelar.visible {
   .ultima-hora { flex-wrap: wrap; gap: 0.7rem; }
   .uh-fecha { width: 100%; }
   .suscripcion { padding: 1.8rem 1.4rem; }
-  .previa { padding: 1.45rem 1.25rem 1.55rem; }
-  .previa-form { gap: 0.7rem; }
+  .previa-hoy { padding: 1.15rem 1.25rem 1.25rem; }
+  .previa-tira { padding: 1.05rem 1.1rem 1.15rem; }
+  .previa-tira-fila { flex-direction: column; align-items: stretch; }
+  .previa-tira-boton { width: 100%; text-align: center; }
   .previa-input { min-height: 50px; font-size: 1rem; padding: 0.7rem 1rem; }
-  .previa-boton { width: 100%; text-align: center; }
   .brevo #sib-container { padding: 1.25rem 1.1rem; }
   .brevo .sib-form-block__button { width: 100%; text-align: center; }
   .cta-post { padding: 1.8rem 1.4rem; }
