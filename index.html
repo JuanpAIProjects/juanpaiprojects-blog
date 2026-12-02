@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=19">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=20">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -106,9 +106,15 @@
           </div>
         </div>
         <form class="previa-form" id="previa-form" method="POST" action="https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==" data-type="subscription">
-          <label class="previa-form-etiqueta" for="PREVIA-EMAIL">Recíbela cada mañana de mercado, gratis</label>
-          <input class="previa-input" type="text" id="PREVIA-NOMBRE" name="NOMBRE" maxlength="200" autocomplete="name" placeholder="Tu nombre (opcional)">
-          <input class="previa-input" type="email" id="PREVIA-EMAIL" name="EMAIL" autocomplete="email" placeholder="tunombre@correo.com" data-required="true" required>
+          <p class="previa-form-etiqueta">Recíbela cada mañana de mercado, gratis</p>
+          <div class="previa-campo">
+            <label class="previa-campo-etiqueta" for="PREVIA-NOMBRE">Tu nombre <span class="previa-opcional">(opcional)</span></label>
+            <input class="previa-input" type="text" id="PREVIA-NOMBRE" name="NOMBRE" maxlength="200" autocomplete="name" placeholder="Tu nombre (opcional)">
+          </div>
+          <div class="previa-campo">
+            <label class="previa-campo-etiqueta" for="PREVIA-EMAIL">Tu correo</label>
+            <input class="previa-input" type="email" id="PREVIA-EMAIL" name="EMAIL" autocomplete="email" placeholder="tunombre@correo.com" data-required="true" required>
+          </div>
           <button class="boton boton-solido previa-boton" type="submit">Quiero La Previa gratis</button>
           <p class="previa-nota">Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
           <input type="text" name="email_address_check" value="" class="input--hidden">
