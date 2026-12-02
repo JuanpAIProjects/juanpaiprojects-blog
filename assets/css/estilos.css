@@ -982,10 +982,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--crema);
   border-top: 5px solid var(--dorado);
   border-radius: 20px;
-  padding: 2.6rem 2.8rem;
+  padding: 2rem 2.2rem;
   display: grid;
   grid-template-columns: 1.05fr 1fr;
-  gap: 2.6rem;
+  gap: 2rem;
   align-items: center;
   box-shadow: 0 18px 42px rgba(0, 52, 63, 0.28);
   overflow: hidden;
@@ -999,25 +999,25 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .previa-titulo {
   font-family: var(--titular);
-  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1.05;
   letter-spacing: -0.01em;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.55rem;
 }
 
-.previa-descripcion { color: var(--sobre-tinta); max-width: 30rem; }
+.previa-descripcion { color: var(--sobre-tinta); max-width: 30rem; line-height: 1.5; }
 
 .previa-edicion {
   border-top: 1px solid rgba(185, 138, 28, 0.45);
-  margin-top: 1.4rem;
-  padding-top: 1.1rem;
+  margin-top: 0.95rem;
+  padding-top: 0.8rem;
 }
 
 .previa-etiqueta {
@@ -1040,16 +1040,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .previa-titular a:hover { color: var(--dorado); }
 
-.previa-form { display: flex; flex-direction: column; gap: 0.95rem; }
+.previa-form { display: flex; flex-direction: column; gap: 0.7rem; }
 
 .previa-form-etiqueta {
   font-family: var(--titular);
   font-weight: 800;
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   color: var(--crema);
 }
 
-.previa-campo { display: flex; flex-direction: column; gap: 0.4rem; }
+.previa-campo { display: flex; flex-direction: column; gap: 0.3rem; }
 
 .previa-campo-etiqueta {
   font-size: 0.82rem;
@@ -1065,14 +1065,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 54px;
+  min-height: 50px;
   font: inherit;
   font-size: 1.05rem;
   color: var(--tinta);
   background: #FFFDF6;
   border: 2px solid #FFFDF6;
   border-radius: 14px;
-  padding: 0.9rem 1.15rem;
+  padding: 0.7rem 1.05rem;
 }
 
 .previa-input::placeholder { color: var(--tinta-tenue); opacity: 1; }
@@ -1086,7 +1086,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   width: 100%;
   text-align: center;
   font-size: 1rem;
-  padding: 0.95rem 1.5rem;
+  padding: 0.8rem 1.5rem;
 }
 
 .previa-nota { font-size: 0.88rem; color: var(--sobre-tinta-tenue); }
@@ -1679,7 +1679,7 @@ html.con-js .revelar.visible {
   .sobre-grid { grid-template-columns: 1fr; }
   .sobre-foto { max-width: 320px; }
   .suscripcion { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.2rem; }
-  .previa { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.2rem; }
+  .previa { grid-template-columns: 1fr; gap: 1.15rem; padding: 1.7rem; }
 }
 
 @media (max-width: 620px) {
@@ -1722,9 +1722,9 @@ html.con-js .revelar.visible {
   .ultima-hora { flex-wrap: wrap; gap: 0.7rem; }
   .uh-fecha { width: 100%; }
   .suscripcion { padding: 1.8rem 1.4rem; }
-  .previa { padding: 1.9rem 1.4rem 2rem; }
-  .previa-form { gap: 1rem; }
-  .previa-input { min-height: 56px; font-size: 1rem; padding: 0.95rem 1.1rem; }
+  .previa { padding: 1.45rem 1.25rem 1.55rem; }
+  .previa-form { gap: 0.7rem; }
+  .previa-input { min-height: 50px; font-size: 1rem; padding: 0.7rem 1rem; }
   .previa-boton { width: 100%; text-align: center; }
   .brevo #sib-container { padding: 1.25rem 1.1rem; }
   .brevo .sib-form-block__button { width: 100%; text-align: center; }
