@@ -26,3 +26,17 @@
   for = "/*.json"
   [headers.values]
     Cache-Control = "public, max-age=300"
+
+# Renombre del 2 dic 2026: SUÉLTALO -> JUANPAUTOMATIZA.
+# La ruta vieja redirige para que ningún enlace publicado se rompa.
+[[redirects]]
+  from = "/montajes"
+  to = "/juanpautomatiza.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/montajes.html"
+  to = "/juanpautomatiza.html"
+  status = 301
+  force = true
