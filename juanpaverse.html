@@ -86,6 +86,12 @@
         <p>La conversación del día, en corto.</p>
         <a class="boton boton-contorno" href="https://x.com/juanpaiprojects" target="_blank" rel="noopener">Ir al perfil</a>
       </div>
+      <div class="proyecto" id="red-threads">
+        <span class="proyecto-etiqueta">Threads · @juanpaiprojects</span>
+        <h3>Cargando la última…</h3>
+        <p>El texto del día, espejo de X.</p>
+        <a class="boton boton-contorno" href="https://www.threads.com/@juanpaiprojects" target="_blank" rel="noopener">Ir al perfil</a>
+      </div>
       <div class="proyecto" id="red-tiktok">
         <span class="proyecto-etiqueta">TikTok · @juanpaiprojects</span>
         <h3>Cargando la última…</h3>
@@ -172,9 +178,10 @@
       </div>
       <div class="pie-ig">
         <p class="pie-titulo">Redes</p>
-        <p>El contenido de cada día sale en Instagram, en versión corta en X y en video en TikTok y YouTube; Facebook lo publica completo. La conversación pasa allá.</p>
+        <p>El contenido de cada día sale en Instagram, en versión corta en X y en Threads y en video en TikTok y YouTube; Facebook lo publica completo. La conversación pasa allá.</p>
         <a class="boton boton-claro" href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">IG · @juanpaiprojects</a>
         <a class="boton boton-claro" href="https://x.com/juanpaiprojects" target="_blank" rel="noopener">X · @juanpaiprojects</a>
+        <a class="boton boton-claro" href="https://www.threads.com/@juanpaiprojects" target="_blank" rel="noopener">Threads · @juanpaiprojects</a>
         <a class="boton boton-claro" href="https://www.tiktok.com/@juanpaiprojects" target="_blank" rel="noopener">TikTok · @juanpaiprojects</a>
         <a class="boton boton-claro" href="https://www.youtube.com/@juanpaiprojects" target="_blank" rel="noopener">YouTube · @juanpaiprojects</a>
         <a class="boton boton-claro" href="https://www.facebook.com/100573032979969" target="_blank" rel="noopener">Facebook · Juanpaiprojects</a>
@@ -189,7 +196,7 @@
   <script src="assets/js/main.js?v=22"></script>
   <script>
     // JUANPAVERSE en vivo: cada tarjeta se pinta desde el mismo JSON
-    // que los jobs del día mantienen (ig/x/tiktok/youtube/posts).
+    // que los jobs del día mantienen (ig/x/threads/tiktok/youtube/posts).
     // La tarjeta trae siempre la entrada más reciente de su archivo;
     // si un JSON no carga, la tarjeta conserva su enlace al perfil.
     (function () {
@@ -241,6 +248,10 @@
       cargar("x.json").then(function (d) {
         var e = (d.entradas || [])[0];
         if (e) pintar("red-x", { titulo: "El post del día en X", texto: e.texto || "", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el post" });
+      }).catch(function () {});
+      cargar("threads.json").then(function (d) {
+        var e = (d.entradas || [])[0];
+        if (e) pintar("red-threads", { titulo: "El texto del día en Threads", texto: e.texto || "", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el hilo" });
       }).catch(function () {});
       cargar("tiktok.json").then(function (d) {
         var e = (d.videos || [])[0];

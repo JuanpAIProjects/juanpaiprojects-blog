@@ -1,6 +1,6 @@
 /* ============================================================
    JUANPAI PROJECTS — Blog
-   Lee posts.json, ig.json, x.json, tiktok.json, youtube.json,
+   Lee posts.json, ig.json, x.json, threads.json, tiktok.json, youtube.json,
    ultima-hora.json, en-desarrollo.json, seguimientos.json y
    pronosticos.json y pinta:
    banda de última hora, la tarjeta «En desarrollo», la sección
@@ -597,9 +597,9 @@
 
   // Línea compacta «La pieza de hoy también en…» (portada): los
   // iconos ya vienen en el HTML enlazando a cada perfil; aquí solo
-  // se apunta el de Instagram, X, TikTok y YouTube a la pieza de
-  // hoy en su red, con la URL de la primera entrada de ig.json,
-  // x.json, tiktok.json y youtube.json (los mismos enlaces que
+  // se apunta el de Instagram, X, Threads, TikTok y YouTube a la
+  // pieza de hoy en su red, con la URL de la primera entrada de
+  // ig.json, x.json, threads.json, tiktok.json y youtube.json (los mismos enlaces que
   // antes llevaban las tarjetas). Si un JSON no trae pieza o la
   // carga falla, el icono conserva su enlace al perfil. Facebook
   // no tiene JSON: su icono siempre enlaza a la Página.
@@ -608,7 +608,7 @@
     Array.prototype.forEach.call(document.querySelectorAll(".pieza-iconos a[data-red]"), function (a) {
       enlaces[a.getAttribute("data-red")] = a;
     });
-    if (!enlaces.ig && !enlaces.x && !enlaces.tk && !enlaces.yt) return;
+    if (!enlaces.ig && !enlaces.x && !enlaces.th && !enlaces.tk && !enlaces.yt) return;
     function aplicar(red, url, nombre) {
       var a = enlaces[red];
       if (!a || !url) return;
@@ -620,6 +620,9 @@
     }).catch(function () {});
     cargarJSON("x.json").then(function (d) {
       if (d && d.entradas && d.entradas.length) aplicar("x", d.entradas[0].url, "X");
+    }).catch(function () {});
+    cargarJSON("threads.json").then(function (d) {
+      if (d && d.entradas && d.entradas.length) aplicar("th", d.entradas[0].url, "Threads");
     }).catch(function () {});
     cargarJSON("tiktok.json").then(function (d) {
       if (d && d.videos && d.videos.length) aplicar("tk", d.videos[0].url, "TikTok");
