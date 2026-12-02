@@ -112,8 +112,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* Marca SOLO como imagen, en dos presentaciones según el estado:
    expandida = el lockup COMPLETO (foco + nombre), sin recorte;
-   compacta = solo el foco, recortando la MISMA imagen a su zona
-   (foco con rayos y base: x 170-885, y 45-620 de la imagen 1024).
+   compacta = SOLO el foco, con un activo DEDICADO (logo-foco.jpg:
+   el recorte x 170-885, y 45-626 del máster 1024, donde el
+   wordmark —que empieza en y 644— NO EXISTE en el archivo).
+   Corrección del 2 dic 2026: antes la compacta recortaba la MISMA
+   imagen del lockup con una ventana overflow:hidden y la imagen
+   absoluta a 68.7px desplazada -11.4/-3px; el borde inferior de
+   esa ventana caía en y≈626 de la fuente, a ~1.2px CSS del inicio
+   del wordmark (y 644): un margen subpíxel que al re-rasterizar la
+   cabecera sticky al subir dejaba asomar las puntas de las letras
+   bajo el foco. Con activo dedicado el estado compacto es
+   determinista: no hay letras que asomar en ningún cuadro.
    El fondo crema del logo se funde con la cabecera crema. */
 .marca {
   display: inline-flex;
@@ -133,21 +142,20 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 .marca-foco {
-  position: relative;
   display: none;
   width: 48px;
   height: 39px;
   overflow: hidden;
   border-radius: 9px;
+  line-height: 0;
 }
 
 .marca-foco img {
-  position: absolute;
-  width: 68.7px;
-  height: 68.7px;
+  display: block;
+  width: 100%;
+  height: 100%;
   max-width: none;
-  left: -11.4px;
-  top: -3px;
+  object-fit: cover;
 }
 
 /* El botón de suscripción vive en la primera hilera, a la derecha:
@@ -1716,7 +1724,6 @@ html.con-js .revelar.visible {
   .cabecera-interna { gap: 0.7rem 1rem; padding: 0.7rem 0 0.65rem; }
   .marca-completa img { width: 50px; height: 50px; }
   .marca-foco { width: 40px; height: 32px; border-radius: 8px; }
-  .marca-foco img { width: 57.3px; height: 57.3px; left: -9.5px; top: -2.5px; }
   /* Expandida en móvil: la nav va en su propia hilera, a tamaño
      legible. "Inicio" se oculta: el logo ya enlaza a la portada.
      Con el enlace «JUANPAUTOMATIZA», la fuente baja a 0.79rem y el gap a
