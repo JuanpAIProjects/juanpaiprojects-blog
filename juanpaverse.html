@@ -23,10 +23,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=24">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=25">
   <style>
     .abanico { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1.8rem 0 2.6rem; }
-    .proyecto { background: #FBF7EE; border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
+    .proyecto { background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
     .proyecto-etiqueta { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--verde); margin-bottom: 0.45rem; }
     .proyecto h3 { font-family: var(--titular); font-weight: 800; color: var(--tinta); line-height: 1.25; margin: 0 0 0.55rem; font-size: 1.12rem; }
     .proyecto p { color: var(--tinta-suave); line-height: 1.55; margin: 0 0 1.1rem; }
@@ -89,7 +89,7 @@
       <div class="proyecto" id="red-threads">
         <span class="proyecto-etiqueta">Threads · @juanpaiprojects</span>
         <h3>Cargando la última…</h3>
-        <p>El texto del día, espejo de X.</p>
+        <p>La pieza del día, espejo completo.</p>
         <a class="boton boton-contorno" href="https://www.threads.com/@juanpaiprojects" target="_blank" rel="noopener">Ir al perfil</a>
       </div>
       <div class="proyecto" id="red-tiktok">
@@ -99,7 +99,7 @@
         <a class="boton boton-contorno" href="https://www.tiktok.com/@juanpaiprojects" target="_blank" rel="noopener">Ir al perfil</a>
       </div>
       <div class="proyecto" id="red-youtube">
-        <span class="proyecto-etiqueta">YouTube · JuanPAI Projects</span>
+        <span class="proyecto-etiqueta">YouTube · @juanpaiprojects</span>
         <h3>Cargando la última…</h3>
         <p>El video del día, en Shorts y en largo.</p>
         <a class="boton boton-contorno" href="https://www.youtube.com/@juanpaiprojects" target="_blank" rel="noopener">Ir al canal</a>
@@ -193,7 +193,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=22"></script>
+  <script src="assets/js/main.js?v=24"></script>
   <script>
     // JUANPAVERSE en vivo: cada tarjeta se pinta desde el mismo JSON
     // que los jobs del día mantienen (ig/x/threads/tiktok/youtube/posts).
@@ -251,7 +251,7 @@
       }).catch(function () {});
       cargar("threads.json").then(function (d) {
         var e = (d.entradas || [])[0];
-        if (e) pintar("red-threads", { titulo: "El texto del día en Threads", texto: e.texto || "", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el hilo" });
+        if (e) pintar("red-threads", { titulo: "La pieza del día en Threads", texto: e.texto || "", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver la última" });
       }).catch(function () {});
       cargar("tiktok.json").then(function (d) {
         var e = (d.videos || [])[0];

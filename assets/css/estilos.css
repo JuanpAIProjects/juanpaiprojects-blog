@@ -98,7 +98,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
    Rosendo): EXPANDIDA arriba — lockup completo y botón en la
    primera hilera, navegación en su propia hilera debajo — y
    COMPACTA al bajar (la clase .compacto la pone main.js al pasar
-   ~40 px): una hilera delgada con solo el foco, la nav deslizable
+   con histéresis en main.js: colapsa a los ~150 px y re-expande
+   a los ~48 px): una hilera delgada con solo el foco, la nav deslizable
    y el botón chico. Sin JS, la cabecera queda siempre expandida. */
 .cabecera-interna {
   display: flex;
@@ -289,7 +290,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .hero {
   padding: 5rem 0 3.6rem;
-  background:
+  /* Un solo fondo: crema pleno de la casa, declarado expreso
+     (auditoría del 2 dic 2026). Los dos velos radiales son tintes
+     de 10% y 6% sobre esa crema — decoración, nunca un segundo
+     fondo: el titular entero vive sobre la misma superficie. */
+  background-color: var(--crema);
+  background-image:
     radial-gradient(560px 300px at 88% 0%, rgba(29, 106, 74, 0.10), transparent 70%),
     radial-gradient(480px 260px at 4% 100%, rgba(215, 49, 25, 0.06), transparent 70%);
 }
@@ -1735,6 +1741,10 @@ html.con-js .revelar.visible {
   .articulo { padding-top: 2.4rem; }
   .post-chips { flex-direction: row; align-items: center; }
   .ultima-hora { flex-wrap: wrap; gap: 0.7rem; }
+  /* La insignia de banda (p. ej. «Registro: cada JuanpAutomatiza,
+     con fecha») sí puede partirse en dos renglones en el teléfono:
+     en una sola línea desbordaba su tarjeta (auditoría 2 dic 2026). */
+  .ed-badge { white-space: normal; }
   .uh-fecha { width: 100%; }
   .suscripcion { padding: 1.8rem 1.4rem; }
   .previa-hoy { padding: 1.15rem 1.25rem 1.25rem; }
@@ -1772,7 +1782,7 @@ html.con-js .revelar.visible {
 .sigue-leyendo { margin: 2.2rem 0 0; }
 .sigue-titulo { font-family: var(--titular); font-weight: 800; color: var(--tinta); margin: 0 0 0.7rem; }
 .sigue-enlaces { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-.sigue-link { flex: 1 1 220px; display: block; background: #FBF7EE; border: 2px solid var(--tinta); border-radius: 14px; padding: 0.8rem 1rem; text-decoration: none; }
+.sigue-link { flex: 1 1 220px; display: block; background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 14px; padding: 0.8rem 1rem; text-decoration: none; }
 .sigue-der { text-align: right; }
 .sigue-dir { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--verde); }
 .sigue-nombre { display: block; font-family: var(--titular); font-weight: 700; color: var(--tinta); margin-top: 0.25rem; line-height: 1.3; }

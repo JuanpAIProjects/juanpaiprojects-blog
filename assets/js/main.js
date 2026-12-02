@@ -666,6 +666,43 @@
     });
   }
 
+  // El checkbox «Quiero también LA PREVIA» del formulario principal
+  // (#sib-form): el formulario de Brevo del newsletter NO trae ese
+  // campo — su definición solo tiene FRECUENCIA, ULTIMAHORA y EMAIL,
+  // así que la casilla era decorativa (probado de punta a punta el
+  // 2 dic 2026: el contacto de prueba entró a la lista maestra sin
+  // rastro de la casilla y sin entrar a La Previa). Cableado real:
+  // si la casilla va marcada, el mismo correo se envía también al
+  // formulario propio de La Previa de la página (#previa-form), la
+  // ruta probada — quien la marca recibe el correo de confirmación
+  // de La Previa y, al confirmarlo, entra a su lista, exactamente
+  // como si se hubiera suscrito en el formulario de La Previa.
+  function activarEspejoPrevia() {
+    var form = document.getElementById("sib-form");
+    if (!form) return;
+    var casilla = form.querySelector('input[name="LAPREVIA"]');
+    var previa = document.getElementById("previa-form");
+    if (!casilla || !previa) return;
+    form.addEventListener("submit", function () {
+      if (!casilla.checked) return;
+      var email = document.getElementById("EMAIL");
+      if (!email || !email.value) return;
+      var datos = new URLSearchParams();
+      datos.set("EMAIL", email.value);
+      datos.set("email_address_check", "");
+      datos.set("locale", "es");
+      try {
+        fetch(previa.action, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: datos.toString()
+        });
+      } catch (e) {}
+    });
+  }
+
   // Barra de suscripción de los posts: fina y descartable, aparece
   // tras leer ~45 % del post y enlaza al formulario del propio post
   // (#sib-form). Se crea desde JS para que aplique también a los
@@ -836,20 +873,40 @@
 
   // Cabecera en dos estados: expandida arriba (lockup completo —
   // foco y nombre — con la navegación en su propia hilera) y
-  // compacta al bajar: al pasar ~40 px se le pone la clase
-  // «compacto» y el CSS la adelgaza a una hilera (solo el foco,
-  // nav deslizable y botón chico), patrón del blog de Don Rosendo.
+  // compacta al bajar: se le pone la clase «compacto» y el CSS la
+  // adelgaza a una hilera (solo el foco, nav deslizable y botón
+  // chico), patrón del blog de Don Rosendo.
+  // Con HISTÉRESIS (corrección del 2 dic 2026): colapsa al pasar
+  // 150 px y solo re-expande al volver a 48 px o menos. Con un
+  // único umbral (~40 px), el cambio de altura de la propia
+  // cabecera al colapsar volvía a cruzar el umbral y la cabecera
+  // rebotaba al hacer scroll lento. El estado se guarda y el
+  // scroll se atiende una vez por cuadro (requestAnimationFrame).
   // Sin JS, la cabecera queda siempre expandida.
   function activarCabeceraCompacta() {
     var cabecera = document.querySelector("header.cabecera");
     if (!cabecera) return;
-    function actualizar() {
+    var compacta = false;
+    var pendiente = false;
+    function evaluar() {
+      pendiente = false;
       var y = window.scrollY || window.pageYOffset || 0;
-      cabecera.classList.toggle("compacto", y > 40);
+      if (!compacta && y >= 150) {
+        compacta = true;
+        cabecera.classList.add("compacto");
+      } else if (compacta && y <= 48) {
+        compacta = false;
+        cabecera.classList.remove("compacto");
+      }
+    }
+    function actualizar() {
+      if (pendiente) return;
+      pendiente = true;
+      window.requestAnimationFrame(evaluar);
     }
     window.addEventListener("scroll", actualizar, { passive: true });
     window.addEventListener("resize", actualizar);
-    actualizar();
+    evaluar();
   }
 
   function iniciar() {
@@ -861,6 +918,7 @@
     activarProgreso();
     activarRevelar();
     activarFormulariosDelegados();
+    activarEspejoPrevia();
     activarBarraCorreo();
 
     var hayInicio = document.getElementById("post-destacado") || document.getElementById("lista-recientes") || document.getElementById("ultima-hora");
