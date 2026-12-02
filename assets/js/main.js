@@ -773,8 +773,8 @@
     var botones = document.querySelectorAll("[data-compartir]");
     if (!botones.length) return;
     var url = window.location.href;
-    var titulo = document.title.replace(/\s+—\s+Juanpai Projects\s*$/, "");
-    var texto = titulo + " — vía Juanpai Projects";
+    var titulo = document.title.replace(/\s+—\s+JuanpAI Projects\s*$/, "");
+    var texto = titulo + " — vía JuanpAI Projects";
     Array.prototype.forEach.call(botones, function (boton) {
       var tipo = boton.getAttribute("data-compartir");
       if (tipo === "nativo") {

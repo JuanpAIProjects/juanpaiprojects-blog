@@ -298,14 +298,15 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .hero {
   padding: 5rem 0 3.6rem;
-  /* Un solo fondo: crema pleno de la casa, declarado expreso
-     (auditoría del 2 dic 2026). Los dos velos radiales son tintes
-     de 10% y 6% sobre esa crema — decoración, nunca un segundo
-     fondo: el titular entero vive sobre la misma superficie. */
-  background-color: var(--crema);
-  background-image:
-    radial-gradient(560px 300px at 88% 0%, rgba(29, 106, 74, 0.10), transparent 70%),
-    radial-gradient(480px 260px at 4% 100%, rgba(215, 49, 25, 0.06), transparent 70%);
+  /* Fondo ÚNICO y plano: la crema de la casa, sin ninguna capa
+     decorativa detrás del texto. Corrección del 2 dic 2026: los
+     dos velos radial-gradient que vivían aquí (verde 10% y coral
+     6%) se compusieron en el iPhone de Juanpa como una mancha
+     opaca verde/negra que se tragaba el titular de Sobre mí —
+     el mismo patrón de fallo de composición iOS que el recorte
+     de la cabecera compacta. Sin capa decorativa, el defecto no
+     tiene dónde existir a ningún ancho ni en ningún motor. */
+  background: var(--crema);
 }
 
 .kicker {

@@ -1,6 +1,6 @@
-# Juanpai Projects — Blog
+# JuanpAI Projects — Blog
 
-Blog estático de **Juanpai Projects**: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios reales. HTML/CSS/JS planos, **sin paso de build**: Netlify sirve los archivos tal cual desde la raíz del repo.
+Blog estático de **JuanpAI Projects**: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios reales. HTML/CSS/JS planos, **sin paso de build**: Netlify sirve los archivos tal cual desde la raíz del repo.
 
 - URL: https://juanpaiprojects.netlify.app (en vivo; Netlify despliega solo con cada push al repo)
 - Instagram: https://www.instagram.com/juanpaiprojects/
