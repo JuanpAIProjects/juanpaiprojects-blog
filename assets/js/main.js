@@ -12,8 +12,9 @@
    Además: barra de progreso de lectura, barra de suscripción en los
    posts, formularios que delegan en el de Brevo, botones de
    compartir, aparición al hacer scroll, el botón "Copiar" del
-   prompt y la cabecera en dos estados (expandida arriba, compacta
-   al bajar). Sin build, JS plano.
+   prompt, la cabecera en dos estados (expandida arriba, compacta
+   al bajar) y el reposicionamiento del ancla cuando se llega a la
+   página con hash en la URL desde otra página. Sin build, JS plano.
    Ver README.md para el flujo de publicación.
    ============================================================ */
 
@@ -909,9 +910,62 @@
     evaluar();
   }
 
+  // Aterrizaje con hash desde otra página (o carga directa de una
+  // URL con #ancla): el salto nativo del navegador ocurre en cuanto
+  // parsea el destino, ANTES de que las secciones dinámicas de la
+  // página terminen de pintarse. En la portada, la banda de última
+  // hora, la tarjeta de La Previa, «En desarrollo», el destacado,
+  // los recientes y la franja de registro arrancan ocultos o vacíos
+  // y CRECEN cuando llega su JSON: el destino se desplaza hacia
+  // abajo después del salto y el visitante aterriza pantallas arriba
+  // de lo prometido (cazado en vivo el 2 dic 2026 con el botón
+  // «Suscribirme» → index.html#suscripcion: llegando de otra página
+  // aterrizaba a la altura de «Posts recientes» y el formulario
+  // quedaba ~2 pantallas más abajo; dentro de la portada ya cargada
+  // el salto sí funcionaba, porque ya no quedaba nada por crecer).
+  // Corrección general (vale para cualquier ancla, no solo
+  // #suscripcion): si la página carga con hash, se re-aplica el
+  // salto al destino al terminar la carga y en dos momentos cortos
+  // posteriores, cuando las secciones dinámicas ya se pintaron. El
+  // salto re-aplicado es instantáneo (se apaga el scroll suave del
+  // CSS solo durante el reposicionamiento) y respeta el
+  // scroll-padding-top de la hoja, que compensa la cabecera fija.
+  // Si el visitante toca el scroll por su cuenta (rueda, tacto o
+  // teclado) o cambia el hash, se cancela todo: jamás se le pelea
+  // la página ni se rompen los saltos dentro de la misma página
+  // (esos nunca pasan por aquí: esto solo actúa en la carga).
+  function activarAnclaInicial() {
+    var hash = window.location.hash;
+    if (!hash || hash.length < 2) return;
+    var id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (e) { /* hash tal cual */ }
+    var destino = document.getElementById(id);
+    if (!destino) return;
+    var cancelado = false;
+    function cancelar() { cancelado = true; }
+    window.addEventListener("wheel", cancelar, { passive: true });
+    window.addEventListener("touchstart", cancelar, { passive: true });
+    window.addEventListener("keydown", cancelar);
+    window.addEventListener("hashchange", cancelar);
+    function ir() {
+      if (cancelado) return;
+      var html = document.documentElement;
+      var previo = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      destino.scrollIntoView({ block: "start" });
+      html.style.scrollBehavior = previo;
+    }
+    ir();
+    if (document.readyState === "complete") { ir(); }
+    else { window.addEventListener("load", ir); }
+    setTimeout(ir, 450);
+    setTimeout(ir, 1400);
+  }
+
   function iniciar() {
     var anio = document.getElementById("anio");
     if (anio) anio.textContent = new Date().getFullYear();
+    activarAnclaInicial();
     activarCabeceraCompacta();
     activarCopiar();
     activarCompartir();

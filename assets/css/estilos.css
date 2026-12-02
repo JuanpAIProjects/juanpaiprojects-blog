@@ -33,7 +33,12 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+/* scroll-padding-top: compensación GENERAL de la cabecera fija
+   para cualquier salto a un ancla (#suscripcion, #sib-form, …):
+   antes la llevaban solo .seccion y #sib-form como scroll-margin,
+   y padding + margin se SUMAN, así que la compensación vive solo
+   aquí y aplica a todo destino con id. */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   background: var(--crema);
@@ -361,7 +366,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* ---------- Secciones ---------- */
 
-.seccion { padding: 2.6rem 0; scroll-margin-top: 96px; }
+.seccion { padding: 2.6rem 0; }
 
 .seccion-encabezado {
   display: flex;
@@ -949,8 +954,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 /* Que el formulario de Brevo no quede tapado por la barra de
-   progreso al saltar a él desde la barra de correo o el hero. */
-#sib-form { scroll-margin-top: 96px; }
+   progreso al saltar a él desde la barra de correo o el hero:
+   lo cubre el scroll-padding-top general de html (96px). */
 
 /* ---------- Suscripción (sección invertida teal) ---------- */
 
