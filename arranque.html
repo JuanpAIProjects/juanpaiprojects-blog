@@ -307,7 +307,7 @@
     (function () {
       var form = document.getElementById("form-arranque");
       if (!form) return;
-      form.addEventListener("submit", function (e) {
+      function enviarRapido(e) {
         e.preventDefault();
         var boton = document.getElementById("form-boton");
         var error = document.getElementById("form-error");
@@ -321,9 +321,15 @@
           .catch(function () {
             if (boton) { boton.disabled = false; boton.textContent = "Enviar mi arranque →"; }
             if (error) error.style.display = "block";
-            form.removeEventListener("submit", arguments.callee);
+            // El siguiente intento va por el envío normal del
+            // formulario: el manejador se quita a sí mismo, por su
+            // nombre (auditoría 3 dic 2026: con arguments.callee
+            // aquí dentro se quitaba otra función y el respaldo
+            // nunca llegaba).
+            form.removeEventListener("submit", enviarRapido);
           });
-      });
+      }
+      form.addEventListener("submit", enviarRapido);
     })();
   </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40091d6c8845470e86cf89aa213bc673"}'></script><!-- End Cloudflare Web Analytics -->

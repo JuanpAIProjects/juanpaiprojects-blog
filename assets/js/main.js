@@ -567,7 +567,7 @@
   // Vacío honesto del archivo filtrado. Cuando la vista es una de
   // las dos secciones nuevas (Finanzas personales / Motivación) y
   // todavía no tiene posts, la vista explica qué es la sección,
-  // avisa que sus primeras piezas llegan esta semana y ofrece dos
+  // avisa que aún no hay piezas publicadas y ofrece dos
   // salidas: el archivo completo y la suscripción al dato diario.
   // En cuanto exista un post con ese tema exacto, la vista lista
   // posts como siempre y este vacío deja de verse.
@@ -582,7 +582,7 @@
         '<div class="destacado">' +
         '<p class="destacado-etiqueta">' + esc(tema) + "</p>" +
         '<p class="destacado-resumen">' + esc(VACIOS_SECCION[tema]) + "</p>" +
-        "<p>Las primeras piezas de esta sección llegan esta semana. Mientras tanto, todo lo publicado está en el archivo completo, y el dato diario llega a tu correo cada mañana.</p>" +
+        "<p>Todavía no se ha publicado ninguna pieza en esta sección: en cuanto salga la primera, aparece aquí. Mientras tanto, todo lo publicado está en el archivo completo, y el dato diario llega a tu correo cada mañana.</p>" +
         '<p style="margin-bottom: 0;"><a class="boton boton-solido" href="' + esc(base() + "archivo.html") + '">Ver el archivo completo</a> ' +
         '<a class="boton boton-contorno" href="' + esc(base() + "index.html#suscripcion") + '">Suscribirme al dato diario</a></p>' +
         "</div>"

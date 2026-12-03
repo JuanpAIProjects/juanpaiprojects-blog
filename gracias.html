@@ -19,6 +19,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/estilos.css?v=29">
+  <style>
+    /* Confirmación de suscripción (se aterriza desde el correo de
+       Brevo): las clases .tarjetas/.tarjeta/.saltar/.nota-formulario
+       NO viven en estilos.css — sin este bloque la página se veía
+       sin tarjetas ni botón fantasma (auditoría 3 dic 2026). Se
+       definen aquí, con el mismo lenguaje de .proyecto/.jp-tarjeta. */
+    .saltar { position: absolute; left: -999px; top: 0; background: var(--tinta); color: var(--crema-2); padding: 0.6rem 1rem; border-radius: 0 0 10px 0; z-index: 90; }
+    .saltar:focus { left: 0; }
+    .tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+    .tarjeta { background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
+    .tarjeta h3 { font-family: var(--titular); font-weight: 800; color: var(--tinta); line-height: 1.25; margin: 0 0 0.55rem; }
+    .tarjeta p { color: var(--tinta-suave); line-height: 1.55; }
+    .nota-formulario { max-width: 46rem; margin-top: 1.8rem; color: var(--tinta-suave); line-height: 1.6; }
+    .nota-formulario a { color: var(--verde); font-weight: 700; }
+    @media (max-width: 920px) {
+      .tarjetas { grid-template-columns: 1fr; }
+      .tarjeta { padding: 1.35rem 1.25rem; }
+    }
+  </style>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -45,7 +64,7 @@
   <main id="contenido">
     <section class="hero">
       <div class="contenedor">
-        <p class="eyebrow">Suscripción confirmada</p>
+        <p class="kicker"><span class="kicker-linea"></span>Suscripción confirmada</p>
         <h1>Ya estás dentro.</h1>
         <p class="lede">Tu clic confirmó el correo y la suscripción quedó activa. Esto es lo que sigue, sin letra chica.</p>
       </div>
@@ -63,13 +82,13 @@
             <p class="destacado-etiqueta">Mientras tanto</p>
             <h3>Lee la última edición</h3>
             <p>Todo lo publicado está en el archivo, gratis y sin registro: la noticia del día, los a fondo y cada edición de La Previa.</p>
-            <p><a class="boton boton-fantasma" href="archivo.html">Ir al archivo</a></p>
+            <p><a class="boton boton-contorno" href="archivo.html">Ir al archivo</a></p>
           </article>
           <article class="tarjeta">
             <p class="destacado-etiqueta">Gratis, a pedido</p>
             <h3>Pide tu Juanpanalisis</h3>
             <p>¿Una empresa en la mira? Pide su examen de calidad de negocio: dos cortesías por persona, cada una un reporte completo de una página, en 24 a 48 horas.</p>
-            <p><a class="boton boton-fantasma" href="juanpanalisis.html">Pedir el mío</a></p>
+            <p><a class="boton boton-contorno" href="juanpanalisis.html">Pedir el mío</a></p>
           </article>
         </div>
         <p class="nota-formulario">¿Quieres ver todo el universo de un vistazo? <a href="juanpaverse.html">JUANPAVERSE</a> trae la última publicación de cada red y de cada newsletter. Y si un día te quieres ir, cada correo trae su enlace para darte de baja: sin dramas y sin anestesia.</p>
