@@ -1731,7 +1731,7 @@ html.con-js .revelar.visible {
 /* ---------- Responsive ---------- */
 
 @media (max-width: 920px) {
-  .pie-grid { grid-template-columns: 1fr 1fr; }
+  .pie-grid, .pie-grid--dos { grid-template-columns: 1fr 1fr; }
   .sobre-grid { grid-template-columns: 1fr; }
   .sobre-foto { max-width: 320px; }
   .suscripcion { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.2rem; }
@@ -1771,7 +1771,7 @@ html.con-js .revelar.visible {
   .destacado { padding: 1.7rem 1.4rem; }
   .post-fila { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.2rem 0.4rem; }
   .post-resumen { white-space: normal; }
-  .pie-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+  .pie-grid, .pie-grid--dos { grid-template-columns: 1fr; gap: 1.8rem; }
   .articulo { padding-top: 2.4rem; }
   .post-chips { flex-direction: row; align-items: center; }
   .ultima-hora { flex-wrap: wrap; gap: 0.7rem; }
@@ -1994,10 +1994,12 @@ html.con-js .revelar.visible {
    newsletters por modalidades y pie sin botonera de redes.
    Sin anchos fijos: la retícula se apila sola en móvil. */
 
-/* Pie de la portada en dos columnas (sin la columna de redes,
-   que se mudó a la tarjeta de JUANPAVERSE de la vitrina). Solo
-   la portada trae la clase; el resto de las páginas conserva
-   su pie de tres columnas intacto. */
+/* Pie en dos columnas en TODO el sitio (sin la columna de
+   redes, que vive en la tarjeta de JUANPAVERSE de la vitrina
+   de la portada y en /juanpaverse.html). La botonera salió de
+   todos los pies en la segunda pasada de la auditoría
+   (3 dic 2026); las reglas responsive de arriba cubren
+   también esta clase. */
 .pie-grid--dos { grid-template-columns: 1.4fr 1fr; }
 
 /* ---------- Vitrina de secciones ---------- */
