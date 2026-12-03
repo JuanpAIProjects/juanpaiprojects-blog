@@ -5,10 +5,12 @@
    pronosticos.json y pinta:
    banda de última hora, la tarjeta «En desarrollo», la sección
    «Seguimiento» dentro de los posts cuya historia siguió, el
-   registro público de pronósticos, la franja de registro de la
-   portada, destacado, recientes, archivo por mes y la línea
-   compacta «La pieza de hoy también en…» (iconos que enlazan a
-   la última pieza de cada red).
+   registro público de pronósticos, destacado, recientes,
+   archivo por mes, las pruebas vivas de la vitrina de secciones
+   de la portada (la pieza más reciente del Juanpalgoritmo y lo
+   último de Instagram para JUANPAVERSE) y la línea compacta
+   «La pieza de hoy también en…» (iconos que enlazan a la última
+   pieza de cada red).
    Además: barra de progreso de lectura, barra de suscripción en los
    posts, formularios que delegan en el de Brevo, botones de
    compartir, aparición al hacer scroll, el botón "Copiar" del
@@ -146,13 +148,16 @@
     }).catch(function () { banda.hidden = true; });
   }
 
-  // LA PREVIA en la portada: pinta la edición más reciente de la
-  // serie (tipo «previa» en posts.json) en su tarjeta: titular con
-  // enlace al post. Si la edición es de hoy (día calendario,
+  // LA PREVIA en la portada (tarjeta única desde el rediseño del
+  // 3 dic 2026): pinta la edición más reciente de la serie (tipo
+  // «previa» en posts.json) en el titular de su tarjeta: enlace al
+  // post. Si la edición es de hoy (día calendario,
   // America/Mexico_City) la etiqueta dice «La edición de hoy»; si
-  // no (fin de semana), muestra la fecha de la última. Sin ninguna
-  // edición registrada, el bloque queda oculto y la tarjeta muestra
-  // solo su texto y su formulario.
+  // no (fin de semana), muestra la fecha de la última. La tarjeta
+  // ya NO arranca oculta: trae además su formulario propio y la
+  // línea del registro público, así que sin ninguna edición
+  // registrada el titular queda oculto y la tarjeta muestra solo
+  // su formulario y el registro.
   function pintarPrevia(posts) {
     var caja = document.getElementById("previa-edicion");
     if (!caja || !Array.isArray(posts)) return;
@@ -170,7 +175,47 @@
     var enlace = document.getElementById("previa-enlace");
     enlace.href = base() + previa.url;
     enlace.textContent = previa.titulo;
-    caja.hidden = false;
+    var titular = document.getElementById("previa-titular");
+    if (titular) titular.hidden = false;
+  }
+
+  // Prueba viva de la tarjeta del JUANPALGORITMO en la vitrina de
+  // la portada: su pieza más reciente (la última entrada de
+  // posts.json que no es de la serie LA PREVIA — el destacado y
+  // los recientes ya pintan posts[0]; aquí se nombra la pieza del
+  // blog del día, que es lo que el motor publica). Sin pieza, la
+  // línea queda oculta y la tarjeta conserva su texto y su enlace.
+  function pintarVitrina(posts) {
+    var el = document.getElementById("jpalg-prueba");
+    if (!el || !Array.isArray(posts)) return;
+    var pieza = null;
+    posts.forEach(function (p) {
+      if (p && p.tipo !== "previa" && p.url && p.titulo) {
+        if (!pieza || String(p.fecha || "") > String(pieza.fecha || "")) pieza = p;
+      }
+    });
+    if (!pieza) return;
+    el.innerHTML = "Su pieza más reciente: <a href=\"" + esc(base() + pieza.url) + "\">" +
+      esc(pieza.titulo) + "</a> · " + esc(fechaCorta(pieza.fecha));
+    el.hidden = false;
+  }
+
+  // Prueba viva de la tarjeta de JUANPAVERSE en la vitrina: lo
+  // último publicado en Instagram (la primera entrada de ig.json,
+  // la misma fuente que alimenta la página de JUANPAVERSE). Si la
+  // carga falla o no hay publicaciones, la línea queda oculta.
+  function pintarJuanpaverseMini() {
+    var el = document.getElementById("jv-prueba");
+    if (!el) return;
+    cargarJSON("ig.json").then(function (d) {
+      if (!d || !d.publicaciones || !d.publicaciones.length) return;
+      var p = d.publicaciones[0];
+      if (!p || !p.titulo || !p.url) return;
+      el.innerHTML = "Lo último en Instagram: <a href=\"" + esc(p.url) +
+        "\" target=\"_blank\" rel=\"noopener\">" + esc(p.titulo) + "</a>" +
+        (p.fecha ? " · " + esc(fechaCorta(p.fecha)) : "");
+      el.hidden = false;
+    }).catch(function () {});
   }
 
   // Tarjeta «En desarrollo»: la historia del día (destacada) con sus
@@ -580,21 +625,12 @@
     }).join("");
   }
 
-  // Franja de registro público (portada): una sola línea-invitación
-  // al registro, sin cifras. El contador de días hacía ver nuevo al
-  // blog y el % de acierto con pocos calificados se leía como
-  // «falla casi siempre» (17% = 1 de 6). Decisión de Juanpa,
-  // 27 nov 2026: fuera el % y los días de la franja; el % vuelve
-  // cuando haya ~20 pronósticos calificados. Las cifras completas
-  // viven en pronosticos.html, con su metodología.
-  function pintarFranjaRegistro() {
-    var franja = document.getElementById("franja-registro");
-    if (!franja) return;
-    franja.innerHTML =
-      '<span class="fr-dato"><strong>Registro público</strong> — cada predicción se escribe antes y se califica a la vista</span>' +
-      '<a class="fr-enlace" href="' + esc(base() + "pronosticos.html") + '">Ver el registro público \u2192</a>';
-    franja.hidden = false;
-  }
+  // (La franja de registro público de la portada se retiró el
+  // 3 dic 2026: su línea — «Registro público — cada predicción se
+  // escribe antes y se califica a la vista» + el enlace a
+  // pronosticos.html, sin cifras por la decisión de Juanpa del
+  // 27 nov 2026 — vive ahora como HTML fijo al pie de la tarjeta
+  // única de LA PREVIA.)
 
   // Línea compacta «La pieza de hoy también en…» (portada): los
   // iconos ya vienen en el HTML enlazando a cada perfil; aquí solo
@@ -914,8 +950,8 @@
   // URL con #ancla): el salto nativo del navegador ocurre en cuanto
   // parsea el destino, ANTES de que las secciones dinámicas de la
   // página terminen de pintarse. En la portada, la banda de última
-  // hora, la tarjeta de La Previa, «En desarrollo», el destacado,
-  // los recientes y la franja de registro arrancan ocultos o vacíos
+  // hora, el titular de la tarjeta de La Previa, «En desarrollo»,
+  // el destacado y los recientes arrancan ocultos o vacíos
   // y CRECEN cuando llega su JSON: el destino se desplaza hacia
   // abajo después del salto y el visitante aterriza pantallas arriba
   // de lo prometido (cazado en vivo el 2 dic 2026 con el botón
@@ -984,7 +1020,7 @@
     if (hayInicio || hayArchivo) {
       cargarJSON("posts.json").then(function (posts) {
         posts = Array.isArray(posts) ? posts : [];
-        if (hayInicio) { pintarDestacado(posts[0]); pintarRecientes(posts); pintarPrevia(posts); }
+        if (hayInicio) { pintarDestacado(posts[0]); pintarRecientes(posts); pintarPrevia(posts); pintarVitrina(posts); }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
     }
@@ -996,7 +1032,7 @@
     }
 
     if (document.querySelector(".pieza-iconos")) pintarIconosRedes();
-    if (document.getElementById("franja-registro")) pintarFranjaRegistro();
+    if (document.getElementById("jv-prueba")) pintarJuanpaverseMini();
     if (document.getElementById("registro-mini")) pintarRegistroMini();
   }
 

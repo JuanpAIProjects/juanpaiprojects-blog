@@ -808,37 +808,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .enlace-leer { color: var(--verde); font-weight: 700; text-decoration: none; }
 .enlace-leer:hover { text-decoration: underline; }
 
-/* Franja de registro público: los datos verificables de la marca,
-   en una línea, alimentada desde posts.json y pronosticos.json. */
-.franja-registro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.6rem;
-  background: var(--crema-2);
-  border: 2px solid var(--tinta);
-  border-radius: var(--radio);
-  box-shadow: var(--sombra);
-  padding: 0.95rem 1.4rem;
-}
-
-.franja-registro[hidden] { display: none; }
-
-.fr-dato { font-size: 0.98rem; color: var(--tinta-suave); }
-.fr-dato strong { font-family: var(--titular); font-size: 1.12rem; color: var(--tinta); }
-
-.fr-enlace {
-  margin-left: auto;
-  font-weight: 700;
-  color: var(--verde);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.fr-enlace:hover { text-decoration: underline; }
+/* (La franja de registro público de la portada se retiró el
+   3 dic 2026: su línea vive ahora dentro de la tarjeta única de
+   LA PREVIA, con las clases .previa-registro de abajo.) */
 
 /* Línea compacta «La pieza de hoy también en…»: solo el texto y
    los 5 iconos circulares. Sin tarjetas ni portadas repetidas:
-   las redes con su @ viven solo en el pie. */
+   las redes con su @ viven en la tarjeta de JUANPAVERSE de la
+   vitrina de la portada. */
 .pieza-en {
   display: flex;
   align-items: center;
@@ -993,13 +970,14 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .suscripcion-texto p { color: var(--sobre-tinta); max-width: 420px; }
 
 /* ---------- LA PREVIA en la portada ----------
-   Dos piezas con dos trabajos distintos (reorden «valor primero»,
-   1 dic 2026): (1) la tarjeta legible «La Previa de hoy» en la
-   zona de contenido — teal oscuro fijo de la serie, con el
-   titular de la edición pintado desde posts.json — y (2) la
-   invitación en tira delgada tras el contenido: una línea, el
-   correo y el botón, con el mismo formulario espejo de Brevo
-   (lista 11). Sin anchos fijos: filas flexibles que se apilan
+   UNA sola tarjeta (rediseño 3 dic 2026, corrección de Juanpa:
+   la serie aparecía dos veces en la portada): teal oscuro fijo
+   de la serie, con el titular de la edición pintado desde
+   posts.json, SU formulario propio incrustado (el #previa-form,
+   espejo de Brevo, lista 11 — en los posts de la serie la misma
+   .previa-tira se presenta como tarjeta suelta, con su fondo y
+   su sombra) y la línea del registro público al pie de la
+   tarjeta. Sin anchos fijos: filas flexibles que se apilan
    en móvil. */
 
 .previa-hoy {
@@ -1125,6 +1103,49 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 .previa-tira-nota { font-size: 0.85rem; color: var(--sobre-tinta-tenue); }
+
+/* El #previa-form DENTRO de la tarjeta .previa-hoy de la portada:
+   la tarjeta ya trae el fondo teal, la franja dorada y la sombra,
+   así que la tira se presenta sin su propio fondo ni sombra y con
+   un separador fino sobre el titular (en los posts de la serie,
+   donde la tira va suelta, manda el estilo base de .previa-tira). */
+.previa-hoy .previa-tira {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(239, 230, 213, 0.18);
+  padding: 1rem 0 0;
+}
+
+.previa-titular[hidden] { display: none; }
+
+/* La línea del registro público al pie de la tarjeta de LA
+   PREVIA (sin cifras: decisión de Juanpa, 27 nov 2026 — fuera el
+   contador de días y el % de acierto; el % vuelve cuando haya
+   ~20 calificados; las cifras viven en pronosticos.html). */
+.previa-registro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1.2rem;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(239, 230, 213, 0.18);
+  padding-top: 0.9rem;
+  font-size: 0.95rem;
+  color: var(--sobre-tinta);
+}
+
+.previa-registro strong { font-family: var(--titular); font-size: 1.05rem; color: var(--crema); }
+
+.previa-registro-enlace {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--dorado);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.previa-registro-enlace:hover { text-decoration: underline; }
 
 /* ---------- Formulario de suscripción (Brevo) ----------
    La captura vive en Brevo (lista "Blog — Suscriptores", atributos
@@ -1965,4 +1986,127 @@ html.con-js .revelar.visible {
   .jp-score { font-size: 1.6rem; }
   .jp-boton-fila .boton { display: block; text-align: center; }
   .jp-limites { padding: 1rem 1.1rem; }
+}
+
+
+/* ===== REDISEÑO DE LA PORTADA (3 dic 2026) =====
+   Vitrina de secciones con sneak peeks, bloque único de
+   newsletters por modalidades y pie sin botonera de redes.
+   Sin anchos fijos: la retícula se apila sola en móvil. */
+
+/* Pie de la portada en dos columnas (sin la columna de redes,
+   que se mudó a la tarjeta de JUANPAVERSE de la vitrina). Solo
+   la portada trae la clase; el resto de las páginas conserva
+   su pie de tres columnas intacto. */
+.pie-grid--dos { grid-template-columns: 1.4fr 1fr; }
+
+/* ---------- Vitrina de secciones ---------- */
+
+.vitrina {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.1rem;
+  align-items: stretch;
+}
+
+.vitrina-tarjeta {
+  background: var(--crema-2);
+  border: 2px solid var(--tinta);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  padding: 1.35rem 1.6rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* La tarjeta de JUANPANALISIS conserva su estilo teal de serie
+   (.juanpanalisis-cta) y solo toma el comportamiento de celda. */
+.vitrina-tarjeta-teal { display: flex; flex-direction: column; }
+.vitrina-tarjeta-teal .boton { margin-top: auto; align-self: flex-start; }
+
+.vitrina-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.vitrina-marca {
+  font-family: var(--titular);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.vitrina-etiqueta {
+  color: var(--verde);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vitrina-texto { color: var(--tinta-suave); }
+
+.vitrina-prueba {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+.vitrina-prueba[hidden] { display: none; }
+.vitrina-prueba a { color: var(--verde); font-weight: 700; }
+
+.vitrina-accion { margin-top: auto; padding-top: 1.1rem; }
+
+/* Botonera de redes dentro de la tarjeta de JUANPAVERSE:
+   pastillas con borde tinta sobre crema (los .boton-claro del
+   pie eran para fondo teal; aquí el fondo es crema). */
+.vitrina-redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.red-boton {
+  display: inline-block;
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--tinta);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.red-boton:hover { background: var(--verde); border-color: var(--verde); color: var(--crema); }
+
+/* ---------- Newsletters por modalidades ---------- */
+
+.modalidades {
+  list-style: none;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  max-width: 420px;
+}
+
+.modalidades li {
+  color: var(--sobre-tinta);
+  padding: 0.65rem 0;
+  border-top: 1px solid rgba(239, 230, 213, 0.18);
+}
+
+.modalidades li:first-child { border-top: none; padding-top: 0.2rem; }
+.modalidades strong { color: var(--crema); font-family: var(--titular); letter-spacing: 0.01em; }
+.modalidades a { color: var(--crema); font-weight: 700; }
+
+@media (max-width: 620px) {
+  .vitrina-tarjeta { padding: 1.15rem 1.25rem 1.25rem; }
+  .vitrina-tarjeta-teal .boton { width: 100%; text-align: center; }
+  .previa-registro-enlace { margin-left: 0; }
 }

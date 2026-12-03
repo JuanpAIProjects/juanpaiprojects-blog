@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=28">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=29">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -98,18 +98,42 @@
       </a>
     </section>
 
-    <!-- LA PREVIA DE HOY: la edición más reciente de la serie,
-         legible en la portada como contenido (se pinta desde
-         posts.json, tipo «previa», con main.js). Va en la zona de
-         hoy, tras la banda de última hora: primero el valor. Sin
-         edición registrada, la tarjeta queda oculta. -->
-    <section class="contenedor" aria-label="La Previa de hoy" style="padding-top: 1.1rem;">
-      <div class="previa-hoy" id="previa-edicion" hidden>
+    <!-- LA PREVIA — UNA SOLA PRESENCIA EN LA PORTADA (rediseño
+         3 dic 2026, corrección de Juanpa: aparecía dos veces, la
+         tarjeta viva arriba y otra tarjeta entera con su formulario
+         más abajo). Esta tarjeta lo trae todo: (1) la edición más
+         reciente de la serie, legible como contenido — el titular
+         se pinta desde posts.json, tipo «previa», con main.js; el
+         job la-previa-briefing-diario SOLO alimenta posts.json y el
+         post del día, nunca toca este HTML —; (2) SU formulario
+         propio (lista 11 de Brevo, el mismo #previa-form que los
+         posts de la serie incrustan: misma action, campo EMAIL,
+         honeypot y locale; main.js lo usa además como endpoint del
+         espejo de la casilla LAPREVIA del formulario principal) y
+         (3) el enlace al registro público. Sin edición registrada,
+         el titular queda oculto y la tarjeta muestra solo su
+         formulario y el registro. -->
+    <section class="contenedor" aria-label="La Previa" style="padding-top: 1.1rem;">
+      <div class="previa-hoy" id="previa-edicion">
         <p class="previa-hoy-cabecera">
           <span class="previa-hoy-marca">La Previa</span>
-          <span class="previa-etiqueta" id="previa-etiqueta">La edición de hoy</span>
+          <span class="previa-etiqueta" id="previa-etiqueta">El briefing de mercados · 7:00 am</span>
         </p>
-        <p class="previa-titular"><a id="previa-enlace" href="#"></a></p>
+        <p class="previa-titular" id="previa-titular" hidden><a id="previa-enlace" href="#"></a></p>
+        <form class="previa-tira" id="previa-form" method="POST" action="https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==" data-type="subscription">
+          <p class="previa-tira-linea">Recíbela gratis: cada mañana de mercado a las 7:00 am, en tu correo</p>
+          <div class="previa-tira-fila">
+            <div class="previa-tira-campo">
+              <label class="previa-campo-etiqueta" for="PREVIA-EMAIL">Tu correo</label>
+              <input class="previa-input" type="email" id="PREVIA-EMAIL" name="EMAIL" autocomplete="email" placeholder="tunombre@correo.com" data-required="true" required>
+            </div>
+            <button class="boton boton-solido previa-tira-boton" type="submit">Quiero La Previa gratis</button>
+          </div>
+          <p class="previa-tira-nota">Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
+          <input type="text" name="email_address_check" value="" class="input--hidden">
+          <input type="hidden" name="locale" value="es">
+        </form>
+        <p class="previa-registro"><span><strong>Registro público</strong> — cada predicción se escribe antes y se califica a la vista</span><a class="previa-registro-enlace" href="pronosticos.html">Ver el registro público →</a></p>
       </div>
     </section>
 
@@ -155,51 +179,72 @@
       <div class="lista-posts" id="lista-recientes"></div>
     </section>
 
-    <!-- LA PREVIA — invitación en tira delgada: va DESPUÉS del
-         contenido de hoy (primero el valor, luego la invitación) y
-         justo antes del registro público, que es su prueba. Es el
-         mismo formulario espejo de Brevo de la serie («Newsletter —
-         Anticipación», lista 11): mismo action, campo EMAIL,
-         honeypot y locale; el campo NOMBRE (opcional en Brevo) no
-         va en esta presentación compacta. -->
-    <section class="contenedor" aria-label="Suscribirse a La Previa" style="padding-top: 0.6rem;">
-      <form class="previa-tira" id="previa-form" method="POST" action="https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==" data-type="subscription">
-        <p class="previa-tira-linea"><span class="previa-tira-marca">La Previa</span>, cada mañana de mercado a las 7:00 am — gratis</p>
-        <div class="previa-tira-fila">
-          <div class="previa-tira-campo">
-            <label class="previa-campo-etiqueta" for="PREVIA-EMAIL">Tu correo</label>
-            <input class="previa-input" type="email" id="PREVIA-EMAIL" name="EMAIL" autocomplete="email" placeholder="tunombre@correo.com" data-required="true" required>
-          </div>
-          <button class="boton boton-solido previa-tira-boton" type="submit">Quiero La Previa gratis</button>
+    <!-- VITRINA DE SECCIONES (rediseño 3 dic 2026): sneak peek leve
+         de cada sección de la casa en una sola retícula — una línea
+         de qué es, su prueba viva cuando existe y el enlace a su
+         página. La tarjeta de JUANPANALISIS es la que ya existía en
+         la portada, integrada aquí (no duplicada). La botonera de
+         redes con su @ vive DENTRO de la tarjeta de JUANPAVERSE
+         (salió del pie, corrección de Juanpa del 3 dic 2026): es la
+         sección que enseña lo último de cada red. -->
+    <section class="seccion contenedor revelar" aria-label="Las secciones de la casa">
+      <div class="seccion-encabezado">
+        <h2>Explora el universo JuanpAI</h2>
+        <span class="regla"></span>
+      </div>
+      <div class="vitrina">
+        <div class="juanpanalisis-cta vitrina-tarjeta-teal">
+          <p class="previa-hoy-cabecera">
+            <span class="previa-hoy-marca">Juanpanalisis</span>
+            <span class="previa-etiqueta">A pedido · Nuevo</span>
+          </p>
+          <p class="juanpanalisis-cta-texto">¿Traes una empresa en la mira? Pide su Juanpanalisis: nuestro examen de calidad de negocio — en base a las mejores técnicas de Buffett — calculado con los reportes que la empresa entrega a la SEC. Te llega por correo, gratis.</p>
+          <p class="juanpanalisis-cta-ejemplos">Ejemplos reales del 2 de diciembre: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong></p>
+          <p style="margin-top: 1.1rem;"><a class="boton boton-claro" href="juanpanalisis.html">Pedir mi Juanpanalisis</a></p>
         </div>
-        <p class="previa-tira-nota">Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
-        <input type="text" name="email_address_check" value="" class="input--hidden">
-        <input type="hidden" name="locale" value="es">
-      </form>
-    </section>
-
-    <!-- Franja de registro público: una sola línea-invitación al
-         registro, sin cifras (decisión de Juanpa, 27 nov 2026: fuera
-         el contador de días y el % de acierto; el % vuelve cuando
-         haya ~20 calificados). Las cifras viven en pronosticos.html. -->
-    <section class="contenedor" aria-label="Registro público" style="padding-top: 1.1rem;">
-      <div class="franja-registro" id="franja-registro" hidden></div>
-    </section>
-
-    <!-- JUANPANALISIS A PEDIDO: invitación tras el contenido de
-         hoy. Tarjeta teal de la casa con franja verde claro (el
-         acento propio de la serie, distinto del dorado de LA
-         PREVIA), con los ejemplos reales del 2 dic y el enlace
-         a la página del servicio. -->
-    <section class="contenedor" aria-label="Juanpanalisis a pedido" style="padding-top: 1.1rem;">
-      <div class="juanpanalisis-cta">
-        <p class="previa-hoy-cabecera">
-          <span class="previa-hoy-marca">Juanpanalisis</span>
-          <span class="previa-etiqueta">A pedido · Nuevo</span>
-        </p>
-        <p class="juanpanalisis-cta-texto">¿Traes una empresa en la mira? Pide su Juanpanalisis: nuestro examen de calidad de negocio — en base a las mejores técnicas de Buffett — calculado con los reportes que la empresa entrega a la SEC. Te llega por correo, gratis.</p>
-        <p class="juanpanalisis-cta-ejemplos">Ejemplos reales del 2 de diciembre: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong></p>
-        <p style="margin-top: 1.1rem;"><a class="boton boton-claro" href="juanpanalisis.html">Pedir mi Juanpanalisis</a></p>
+        <div class="vitrina-tarjeta">
+          <p class="vitrina-cabecera">
+            <span class="vitrina-marca">Juanpalgoritmo</span>
+            <span class="vitrina-etiqueta">El motor de la casa</span>
+          </p>
+          <p class="vitrina-texto">El sistema que investiga, verifica, publica y mide este blog solo, cada día. El motor no se enseña en vitrina; se ven sus resultados.</p>
+          <p class="vitrina-prueba" id="jpalg-prueba" hidden></p>
+          <p class="vitrina-accion"><a class="enlace-leer" href="juanpalgoritmo.html">Ver los recibos →</a></p>
+        </div>
+        <div class="vitrina-tarjeta">
+          <p class="vitrina-cabecera">
+            <span class="vitrina-marca">JuanpAutomatiza</span>
+            <span class="vitrina-etiqueta">Sistemas que se publican solos</span>
+          </p>
+          <p class="vitrina-texto">El mismo motor, montado para tu empresa o tu proyecto personal: tu contenido se publica solo, con tu voz y tus reglas.</p>
+          <p class="vitrina-prueba">En marcha en vivo: este blog y Don Rosendo, el canal de Grupo Santa Rosa.</p>
+          <p class="vitrina-accion"><a class="enlace-leer" href="juanpautomatiza.html">Verlo en marcha →</a></p>
+        </div>
+        <div class="vitrina-tarjeta">
+          <p class="vitrina-cabecera">
+            <span class="vitrina-marca">Juanpayuda</span>
+            <span class="vitrina-etiqueta">Ayuda exacta</span>
+          </p>
+          <p class="vitrina-texto">Trabajos puntuales de datos, documentos y web: eliges la ayuda, describes tu caso y recibes cotización con alcance, precio exacto y fecha.</p>
+          <p class="vitrina-accion"><a class="enlace-leer" href="juanpayuda.html">Pedir una cotización →</a></p>
+        </div>
+        <div class="vitrina-tarjeta">
+          <p class="vitrina-cabecera">
+            <span class="vitrina-marca">Juanpaverse</span>
+            <span class="vitrina-etiqueta">Todo el universo</span>
+          </p>
+          <p class="vitrina-texto">La última publicación de cada red y el último vistazo de cada newsletter, en una sola página, alimentado en vivo.</p>
+          <p class="vitrina-prueba" id="jv-prueba" hidden></p>
+          <div class="vitrina-redes">
+            <a class="red-boton" href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">IG · @juanpaiprojects</a>
+            <a class="red-boton" href="https://x.com/juanpaiprojects" target="_blank" rel="noopener">X · @juanpaiprojects</a>
+            <a class="red-boton" href="https://www.threads.com/@juanpaiprojects" target="_blank" rel="noopener">Threads · @juanpaiprojects</a>
+            <a class="red-boton" href="https://www.tiktok.com/@juanpaiprojects" target="_blank" rel="noopener">TikTok · @juanpaiprojects</a>
+            <a class="red-boton" href="https://www.youtube.com/@juanpaiprojects" target="_blank" rel="noopener">YouTube · @juanpaiprojects</a>
+            <a class="red-boton" href="https://www.facebook.com/100573032979969" target="_blank" rel="noopener">Facebook · Juanpaiprojects</a>
+          </div>
+          <p class="vitrina-accion"><a class="enlace-leer" href="juanpaverse.html">Ver todo el universo →</a></p>
+        </div>
       </div>
     </section>
 
@@ -211,7 +256,8 @@
          threads.json, tiktok.json y youtube.json; si un JSON no trae
          pieza, queda el perfil).
          Facebook no tiene JSON: su icono enlaza a la Página. Las
-         redes con su @ viven solo en el pie. -->
+         redes con su @ viven en la tarjeta de JUANPAVERSE de la
+         vitrina (salieron del pie el 3 dic 2026). -->
     <section class="seccion contenedor revelar" id="redes">
       <p class="pieza-en">
         <span class="pieza-en-texto">La pieza de hoy también en…</span>
@@ -227,12 +273,29 @@
     </section>
 
 
-    <!-- Suscripción por correo (Brevo). El enlace «Newsletter» del header apunta a #suscripcion -->
+    <!-- LOS NEWSLETTERS DE LA CASA (rediseño 3 dic 2026): un solo
+         bloque con TODAS las modalidades, una línea por modalidad,
+         y UN solo camino de suscripción — este formulario completo,
+         donde se elige el ritmo (Diario/Semanal) y las extras
+         (Última hora y LA PREVIA por casilla; la casilla de LA
+         PREVIA se espejea al #previa-form de la tarjeta de arriba
+         vía main.js). Sin formularios nuevos repetidos: el héroe
+         conserva el suyo (delega en este) y la tarjeta de La Previa
+         el suyo propio. JUANPANALISIS DE LA SEMANA no tiene casilla
+         porque su lista es la de quienes pidieron su Juanpanalisis:
+         su camino es pedirlo, y la línea lo dice tal cual. -->
     <section class="seccion contenedor revelar" id="suscripcion">
       <div class="suscripcion">
         <div class="suscripcion-texto">
-          <h2>El dato del día, en tu correo</h2>
-          <p>Al suscribirte recibes cada mañana el dato completo con su <strong>para llevar del día</strong>: el paso a paso listo para copiar y aplicar que trae cada post. El correo cubre lo mismo que el blog — IA, negocios, finanzas personales y motivación — porque todo es un sistema. Recibe el blog en tu correo, sin spam. Elige el ritmo: <strong>diario</strong>, con el post completo cada mañana, o <strong>semanal</strong>, con el resumen de la semana los lunes. Y si quieres, activa también las noticias de <strong>última hora</strong> (breaking news): solo las mayores, siempre verificadas. Y si lo tuyo son los mercados, suma <strong>LA PREVIA</strong>: el briefing de anticipación de las 7:00 am, de lunes a viernes.</p>
+          <h2>Los newsletters de la casa, en tu correo</h2>
+          <p>Cinco modalidades, un solo formulario: eliges el ritmo y las extras, y entras a las listas que marques. Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
+          <ul class="modalidades">
+            <li><strong>El Diario</strong> — el post completo cada mañana: la noticia verificada en IA, negocios y finanzas, con su para llevar del día, el paso a paso listo para aplicar.</li>
+            <li><strong>El Semanal</strong> — el resumen de la semana, cada lunes: lo importante de los siete días en una sola lectura.</li>
+            <li><strong>LA PREVIA</strong> — el briefing de mercados de las 7:00 am, de lunes a viernes: lo que va a pasar hoy, antes de que pase. Casilla en este formulario, o su formulario propio en la tarjeta de arriba.</li>
+            <li><strong>Última hora</strong> — solo las noticias mayores, siempre verificadas, cuando pasan. Casilla en este formulario.</li>
+            <li><strong>JUANPANALISIS DE LA SEMANA</strong> — cada viernes, el análisis de la semana; llega a quienes ya pidieron su Juanpanalisis. <a href="juanpanalisis.html">Pide el tuyo →</a></li>
+          </ul>
           <p style="margin-top: 1rem;">¿Primera vez? <a href="#ultimo">Lee la edición de hoy →</a></p>
         </div>
         <!-- Formulario de Brevo (lista "Blog — Suscriptores"); se viste con estilos.css -->
@@ -342,7 +405,7 @@
   </main>
 
   <footer class="pie">
-    <div class="contenedor pie-grid">
+    <div class="contenedor pie-grid pie-grid--dos">
       <div>
         <a class="pie-logo" href="index.html" aria-label="JuanpAI Projects — Inicio">
           <img src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
@@ -372,16 +435,9 @@
           <a href="quiz.html">Quiz: tu exposición a la IA</a>
         </nav>
       </div>
-      <div class="pie-ig">
-        <p class="pie-titulo">Redes</p>
-        <p>El contenido de cada día sale en Instagram, en versión corta en X y en Threads y en video en TikTok y YouTube; Facebook lo publica completo. La conversación pasa allá.</p>
-        <a class="boton boton-claro" href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">IG · @juanpaiprojects</a>
-        <a class="boton boton-claro" href="https://x.com/juanpaiprojects" target="_blank" rel="noopener">X · @juanpaiprojects</a>
-        <a class="boton boton-claro" href="https://www.threads.com/@juanpaiprojects" target="_blank" rel="noopener">Threads · @juanpaiprojects</a>
-        <a class="boton boton-claro" href="https://www.tiktok.com/@juanpaiprojects" target="_blank" rel="noopener">TikTok · @juanpaiprojects</a>
-        <a class="boton boton-claro" href="https://www.youtube.com/@juanpaiprojects" target="_blank" rel="noopener">YouTube · @juanpaiprojects</a>
-        <a class="boton boton-claro" href="https://www.facebook.com/100573032979969" target="_blank" rel="noopener">Facebook · Juanpaiprojects</a>
-      </div>
+      <!-- La botonera de redes salió del pie (3 dic 2026): vive en
+           la tarjeta de JUANPAVERSE de la vitrina de la portada,
+           que es la sección que enseña lo último de cada red. -->
     </div>
     <div class="contenedor pie-base">
       <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
@@ -389,7 +445,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=25"></script>
+  <script src="assets/js/main.js?v=26"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
