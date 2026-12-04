@@ -231,15 +231,54 @@
     el.innerHTML = posts.slice(0, 4).map(filaRiel).join("");
   }
 
+  // Clasificación de rieles (cierre del rediseño, 2026-12-04): cada
+  // pieza cae en UN solo riel según su tema. Mapa explícito para los
+  // temas reales del medio + respaldo por palabras del núcleo
+  // editorial para temas futuros. Regla de la casa: jamás una pieza
+  // en un riel que no le corresponde — un tema sin hogar en el mapa
+  // ni en el respaldo queda fuera de los rieles (vive en el río y en
+  // el archivo), nunca forzado. «Economía y mercados» y
+  // «Ciberseguridad y mercados» viven en IA y negocios: mercados y
+  // economía son el corazón del medio, y la ciberseguridad ya
+  // agrupaba ahí.
+  var RIEL_POR_TEMA = {
+    "ia y negocios": "ia", "ia y mercados": "ia", "ia aplicada": "ia",
+    "ia y comercio": "ia", "ia y espacio": "ia", "ia y chips": "ia",
+    "negocios": "ia", "ciberseguridad": "ia",
+    "ciberseguridad y mercados": "ia", "economia y mercados": "ia",
+    "herramientas": "ia",
+    "finanzas personales": "finanzas",
+    "motivacion": "motivacion", "mentalidad": "motivacion"
+  };
+  var RIEL_PALABRAS_IA = ["ia", "negocios", "mercados", "economia",
+    "ciberseguridad", "tecnologia", "herramientas", "comercio",
+    "empresas", "chips", "espacio", "datos", "software"];
+
+  function rielDeTema(tema) {
+    var t = String(tema || "").toLowerCase().normalize("NFD")
+      .replace(/[̀-ͯ]/g, "").trim();
+    if (!t) return null;
+    if (Object.prototype.hasOwnProperty.call(RIEL_POR_TEMA, t)) return RIEL_POR_TEMA[t];
+    var palabras = t.split(/[^a-z0-9]+/).filter(function (w) { return w; });
+    function tiene(w) { return palabras.indexOf(w) !== -1; }
+    if (tiene("finanzas") && tiene("personales")) return "finanzas";
+    if (tiene("motivacion") || tiene("mentalidad")) return "motivacion";
+    for (var i = 0; i < RIEL_PALABRAS_IA.length; i++) {
+      if (tiene(RIEL_PALABRAS_IA[i])) return "ia";
+    }
+    return null;
+  }
+
   function pintarRieles(posts) {
     if (!Array.isArray(posts)) return;
     var validos = posts.filter(function (p) { return p && p.url && p.titulo; });
-    var ia = validos.filter(function (p) {
-      var t = String(p.tema || "");
-      return t.indexOf("IA") === 0 || t === "Negocios" || t === "Ciberseguridad";
+    var ia = [], fin = [], mot = [];
+    validos.forEach(function (p) {
+      var r = rielDeTema(p.tema);
+      if (r === "ia") ia.push(p);
+      else if (r === "finanzas") fin.push(p);
+      else if (r === "motivacion") mot.push(p);
     });
-    var fin = validos.filter(function (p) { return p.tema === "Finanzas personales"; });
-    var mot = validos.filter(function (p) { return p.tema === "Motivación"; });
     pintarRiel("riel-ia", ia, "Todavía no hay piezas en esta sección.");
     pintarRiel("riel-finanzas", fin, "El sistema para tu dinero: principios aplicables, sin humo. Todavía no se ha publicado ninguna pieza en esta sección.");
     pintarRiel("riel-motivacion", mot, "La mentalidad que sostiene los sistemas: sustancia, nada de frases de gurú. Todavía no se ha publicado ninguna pieza en esta sección.");
