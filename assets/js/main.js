@@ -305,7 +305,11 @@
   // calendario.json — la agenda verificada de hoy y lo que viene.
   // Cada columna se oculta si su JSON falla, viene vacío o no es
   // de hoy (macro admite generado de hoy; sus series traen su
-  // propia fecha de dato, siempre visible).
+  // propia fecha de dato, siempre visible). FRESCURA (4 dic 2026,
+  // orden de Juanpa): una serie diaria con fecha de dato de más de
+  // 5 días naturales NO se pinta; las series mensuales llevan
+  // cadencia «mensual» (su fecha es el inicio del periodo, no la
+  // publicación) y se pintan con ventana de 62 días.
   function fechaDatoCorta(iso) {
     if (!iso) return "";
     var p = String(iso).split("-");
@@ -324,13 +328,21 @@
     traer("macro.json").then(function (d) {
       if (!d || d.generado !== hoyMX || !Array.isArray(d.items) || !d.items.length) return;
       var lista = document.getElementById("macro-lista");
-      lista.innerHTML = d.items.filter(function (i) { return i && i.etiqueta && i.valor; }).map(function (i) {
+      var hoyMs = Date.parse(hoyMX + "T00:00:00Z");
+      function datoFresco(i) {
+        if (!i || !i.fecha) return true;
+        var f = Date.parse(String(i.fecha) + "T00:00:00Z");
+        if (!isFinite(f)) return true;
+        var dias = Math.round((hoyMs - f) / 86400000);
+        return i.cadencia === "mensual" ? dias <= 62 : dias <= 5;
+      }
+      lista.innerHTML = d.items.filter(function (i) { return i && i.etiqueta && i.valor; }).filter(datoFresco).map(function (i) {
         return '<li><span class="pulso-etq">' + esc(i.etiqueta) + '</span>' +
           '<span class="pulso-val">' + esc(i.valor) + '</span>' +
           '<span class="pulso-fecha">' + esc(fechaDatoCorta(i.fecha)) + "</span></li>";
       }).join("");
       if (!lista.children.length) return;
-      if (d.vix && Array.isArray(d.vix.serie) && d.vix.serie.length > 2) {
+      if (d.vix && Array.isArray(d.vix.serie) && d.vix.serie.length > 2 && datoFresco({ fecha: d.vix.fecha, cadencia: "diaria" })) {
         var vals = d.vix.serie.map(function (o) { return Number(o.valor); }).filter(function (v) { return isFinite(v); });
         if (vals.length > 2) {
           var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), rango = (max - min) || 1;

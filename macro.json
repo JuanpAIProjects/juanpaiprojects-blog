@@ -1,55 +1,56 @@
 {
  "generado": "2026-12-04",
- "hora": "10:52",
+ "hora": "13:09",
  "fuente": "FRED (Fed de St. Louis) vía la Terminal de la casa",
  "items": [
   {
    "etiqueta": "Tasa de la Fed",
    "valor": "3.88%",
    "fecha": "2026-11-01",
-   "cambio": 0.0
+   "cambio": 0.0,
+   "cadencia": "mensual"
   },
   {
    "etiqueta": "Bono 10 años",
    "valor": "5.07%",
    "fecha": "2026-12-02",
-   "cambio": 0.01
+   "cambio": 0.01,
+   "cadencia": "diaria"
   },
   {
    "etiqueta": "Bono 2 años",
    "valor": "4.86%",
    "fecha": "2026-12-02",
-   "cambio": 0.02
+   "cambio": 0.02,
+   "cadencia": "diaria"
   },
   {
    "etiqueta": "Curva 10−2 años",
    "valor": "+0.22 pp",
    "fecha": "2026-12-03",
-   "cambio": 0.01
+   "cambio": 0.01,
+   "cadencia": "diaria"
   },
   {
    "etiqueta": "Inflación mensual (IPC)",
    "valor": "+0.35%",
    "fecha": "2026-10-01",
-   "cambio": null
+   "cambio": null,
+   "cadencia": "mensual"
   },
   {
    "etiqueta": "Desempleo EE. UU.",
    "valor": "4%",
    "fecha": "2026-11-01",
-   "cambio": -0.1
+   "cambio": -0.1,
+   "cadencia": "mensual"
   },
   {
    "etiqueta": "VIX (volatilidad)",
    "valor": "18.46",
    "fecha": "2026-12-03",
-   "cambio": 0.08
-  },
-  {
-   "etiqueta": "Peso por dólar",
-   "valor": "19.155",
-   "fecha": "2026-11-23",
-   "cambio": 0.117
+   "cambio": 0.08,
+   "cadencia": "diaria"
   }
  ],
  "vix": {
