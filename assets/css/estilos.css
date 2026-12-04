@@ -2523,6 +2523,32 @@ html.con-js .revelar.visible {
   color: var(--coral);
 }
 
+/* Síntesis Navarro: tira de síntesis bajo el deck del pulso.
+   Filete superior fino, texto corrido de diario y el recibo de
+   su última llamada resuelta con filete dorado a la izquierda. */
+.sintesis-navarro { padding: 1.15rem 0 0.3rem; }
+.sintesis-navarro[hidden] { display: none; }
+
+.navarro-texto {
+  font-size: 1.02rem;
+  line-height: 1.62;
+  color: var(--tinta-suave);
+  max-width: 47rem;
+  margin-bottom: 0.7rem;
+}
+
+.sintesis-navarro .pulso-lista { max-width: 47rem; }
+
+.navarro-recibo {
+  border-left: 3px solid var(--dorado, #B98A1C);
+  padding-left: 0.8rem;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--tinta-suave);
+  max-width: 47rem;
+}
+
 .cal-dia {
   font-size: 0.78rem;
   font-weight: 700;

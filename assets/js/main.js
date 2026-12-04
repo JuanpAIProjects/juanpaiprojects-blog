@@ -339,6 +339,37 @@
     });
   }
 
+  // SÍNTESIS NAVARRO (ampliación expresa, 4 dic 2026): la tira se
+  // pinta desde navarro.json, que produce La Previa cada mañana
+  // desde su extracción del episodio de «Las Mañaneras». La
+  // síntesis llega YA escrita en voz de la casa desde el JSON
+  // (cero copia de Navarro); aquí solo se pinta. Sus cifras de
+  // Kalshi se rotulan «Según Navarro» con el cruce vivo al lado,
+  // y el recibo muestra su última llamada resuelta. Solo datos
+  // de HOY: JSON de otro día o ausente = la tira no aparece.
+  function pintarNavarro() {
+    var caja = document.getElementById("sintesis-navarro");
+    if (!caja) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    cargarJSON("navarro.json").then(function (d) {
+      if (!d || d.fecha !== hoyMX || !d.sintesis) return;
+      document.getElementById("navarro-texto").textContent = d.sintesis;
+      if (Array.isArray(d.kalshi) && d.kalshi.length) {
+        document.getElementById("navarro-kalshi").innerHTML = d.kalshi.filter(function (e) {
+          return e && e.evento && e.navarro;
+        }).map(function (e) {
+          return '<li><span class="pulso-etq">Según Navarro · ' + esc(e.evento) + "</span>" +
+            '<span class="pulso-val">' + esc(e.navarro) + "</span>" +
+            (e.cruce ? '<span class="pulso-fecha">' + esc(e.cruce) + "</span>" : "") + "</li>";
+        }).join("");
+      }
+      if (d.recibo) document.getElementById("navarro-recibo").textContent = d.recibo;
+      document.getElementById("navarro-fuente").textContent =
+        (d.fuente || "") + (d.hora ? " · " + d.hora : "");
+      caja.hidden = false;
+    }).catch(function () { /* sin JSON, la tira no aparece */ });
+  }
+
   // HISTORIA PRINCIPAL de la portada (rediseño «portada de medio»,
   // 4 dic 2026): el hecho mayor del día en grande, con «En
   // desarrollo» FUSIONADO como su línea de actualizaciones en vivo.
@@ -1337,6 +1368,7 @@
     pintarPrincipal();
     pintarMercado();
     pintarPulso();
+    pintarNavarro();
     pintarPreviaMarcador();
     pintarSeguimiento();
     pintarPronosticos();
