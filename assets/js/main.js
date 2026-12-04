@@ -680,6 +680,17 @@
           });
           document.getElementById("principal-seg").hidden = false;
         }
+        // Última revisión de la banda (canon-breaking §10.7): si
+        // el barrido revisó la historia sin encontrar cambios, el
+        // JSON trae «revision» y la banda lo enseña — «en vivo»
+        // es vigilancia con cadencia, no movimiento inventado.
+        var revEl = document.getElementById("principal-revision");
+        if (revEl && edHoy.revision && edHoy.revision.hora) {
+          var rh = edHoy.revision.hora;
+          revEl.textContent = "Última revisión " + rh +
+            (ultH && rh > ultH ? " · sin cambios desde la última actualización (" + ultH + ")" : "");
+          revEl.hidden = false;
+        }
         if (acts.length || seg.length) document.getElementById("principal-vivo").hidden = false;
       }
       caja.hidden = false;

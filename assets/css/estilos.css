@@ -601,6 +601,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   padding-top: 0.05rem;
 }
 
+.ed-revision {
+  margin-top: 0.7rem;
+  font-size: 0.82rem;
+  color: var(--tinta-tenue);
+}
+
 .ed-tambien { margin-top: 1rem; }
 
 .ed-tambien-titulo {
