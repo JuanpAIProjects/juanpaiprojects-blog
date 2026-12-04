@@ -576,6 +576,58 @@
     }).catch(function () {});
   }
 
+  // Tira de mercado de la portada: se pinta desde mercado.json
+  // (datos reales del día; cada campo trae su fuente y hora en el
+  // JSON). La franja enseña la fecha/hora de los datos y se oculta
+  // si el fetch falla o el JSON viene vacío: nunca una franja
+  // vacía ni cifras sin fecha.
+  function pintarMercado() {
+    var caja = document.getElementById("mercado");
+    if (!caja) return;
+    cargarJSON("mercado.json").then(function (d) {
+      var items = (d && Array.isArray(d.items)) ? d.items.filter(function (i) { return i && i.etiqueta && i.valor; }) : [];
+      if (!items.length || !d.actualizado) { caja.hidden = true; return; }
+      var f = partirFecha(d.actualizado);
+      var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+      document.getElementById("mercado-fecha").textContent =
+        (d.actualizado === hoy ? "Datos de hoy" : "Datos del " + f.dia + " " + MESES_CORTOS[f.mes]) +
+        (d.hora ? " · " + d.hora : "");
+      var lista = document.getElementById("mercado-lista");
+      lista.innerHTML = items.map(function (i) {
+        return '<li><span class="mercado-etq">' + esc(i.etiqueta) + '</span>' +
+          '<span class="mercado-val">' + esc(i.valor) + "</span></li>";
+      }).join("");
+      caja.hidden = false;
+    }).catch(function () { caja.hidden = true; });
+  }
+
+  // Marcador del registro en la tarjeta de LA PREVIA de la
+  // portada: conteos reales desde pronosticos.json (totales del
+  // registro completo, eventos + contenido). Regla de la casa:
+  // el % se oculta hasta 20+ calificados de una sección, así que
+  // aquí solo van conteos, sin %. Si la carga falla o no hay
+  // calificados, la línea queda oculta y la tarjeta queda como
+  // está: nunca cifras escritas en el HTML.
+  function pintarPreviaMarcador() {
+    var el = document.getElementById("previa-marcador");
+    if (!el) return;
+    cargarJSON("pronosticos.json").then(function (d) {
+      var items = (d && Array.isArray(d.pronosticos)) ? d.pronosticos : [];
+      var aciertos = 0, parciales = 0, fallos = 0;
+      items.forEach(function (p) {
+        if (p.resultado === "acierto") aciertos++;
+        else if (p.resultado === "parcial") parciales++;
+        else if (p.resultado === "fallo") fallos++;
+      });
+      var calificados = aciertos + parciales + fallos;
+      if (!items.length || !calificados) return;
+      el.innerHTML = "<strong>" + calificados + (calificados === 1 ? " predicción calificada" : " predicciones calificadas") +
+        "</strong> · " + aciertos + (aciertos === 1 ? " acierto" : " aciertos") +
+        ' · <a href="' + esc(base() + "pronosticos.html") + '">registro público →</a>';
+      el.hidden = false;
+    }).catch(function () {});
+  }
+
   function pintarDestacado(post) {
     var el = document.getElementById("post-destacado");
     if (!el || !post) return;
@@ -591,10 +643,10 @@
       '<a class="enlace-leer" href="' + esc(base() + post.url) + '">Leer el post completo →</a>';
   }
 
-  function pintarRecientes(posts) {
+  function pintarRecientes(posts, destacado) {
     var el = document.getElementById("lista-recientes");
     if (!el) return;
-    var recientes = posts.slice(1, 7);
+    var recientes = posts.filter(function (p) { return p !== destacado; }).slice(0, 6);
     if (!recientes.length) {
       el.innerHTML = '<p class="lista-vacia">El primer post está arriba. Los siguientes aparecen aquí, un post nuevo cada día.</p>';
       return;
@@ -629,18 +681,34 @@
     return '<p class="lista-vacia">' + (tema || tipo ? "Todavía no hay posts en esta sección." : "Todavía no hay posts publicados.") + "</p>";
   }
 
-  function pintarArchivo(posts) {
+  // Archivo buscable (4 dic 2026): buscador por texto y filtro
+  // por serie 100% cliente sobre posts.json. La «serie» de cada
+  // post es su campo «serie» cuando lo trae (LA PREVIA); los posts
+  // sin serie se agrupan por su «tema», el campo que sí traen
+  // todos — no se inventa ningún dato. Los filtros ?tema=/?tipo=
+  // de los enlaces del pie siguen aplicando como base.
+  var archivoBase = [];
+  var archivoControlesListos = false;
+
+  function serieDe(post) { return post.serie || post.tema || ""; }
+
+  function normalizarTxt(s) {
+    return String(s == null ? "" : s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function pintarListaArchivo(posts, buscando) {
     var el = document.getElementById("archivo-lista");
     if (!el) return;
-    // Filtros por sección: ?tema=Finanzas%20personales, ?tema=Motivación,
-    // ?tipo=noticia, ?tipo=tip (enlaces del pie y de la barra del archivo).
-    var params = new URLSearchParams(window.location.search);
-    var tema = params.get("tema");
-    var tipo = params.get("tipo");
-    if (tema) posts = posts.filter(function (p) { return p.tema === tema; });
-    if (tipo) posts = posts.filter(function (p) { return p.tipo === tipo; });
     if (!posts.length) {
-      el.innerHTML = vacioArchivo(tema, tipo);
+      if (buscando) {
+        el.innerHTML = '<div class="destacado"><p class="destacado-etiqueta">Archivo</p>' +
+          '<p class="destacado-resumen">Nada por aquí con ese término. Prueba con “Nvidia” o limpia el filtro.</p>' +
+          '<p style="margin-bottom: 0;"><button class="boton boton-solido" type="button" id="archivo-vacio-limpiar">Limpiar el filtro</button></p></div>';
+        var b = document.getElementById("archivo-vacio-limpiar");
+        if (b) b.addEventListener("click", limpiarFiltrosArchivo);
+      } else {
+        el.innerHTML = vacioArchivo(null, null);
+      }
       return;
     }
     var grupos = {};
@@ -661,6 +729,65 @@
         '<div class="lista-posts">' + g.posts.map(filaPost).join("") + "</div></div>"
       );
     }).join("");
+  }
+
+  function aplicarFiltrosArchivo() {
+    var buscar = document.getElementById("archivo-buscar");
+    var serie = document.getElementById("archivo-serie");
+    var q = buscar ? normalizarTxt(buscar.value).trim() : "";
+    var s = serie ? serie.value : "";
+    var buscando = !!(q || s);
+    var out = archivoBase.filter(function (p) {
+      if (s && serieDe(p) !== s) return false;
+      if (q) {
+        var heno = normalizarTxt((p.titulo || "") + " " + (p.resumen || "") + " " + (p.tema || "") + " " + (p.serie || ""));
+        if (heno.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+    pintarListaArchivo(out, buscando);
+  }
+
+  function limpiarFiltrosArchivo() {
+    var buscar = document.getElementById("archivo-buscar");
+    var serie = document.getElementById("archivo-serie");
+    if (buscar) buscar.value = "";
+    if (serie) serie.value = "";
+    aplicarFiltrosArchivo();
+    if (buscar) buscar.focus();
+  }
+
+  function pintarArchivo(posts) {
+    var el = document.getElementById("archivo-lista");
+    if (!el) return;
+    var params = new URLSearchParams(window.location.search);
+    var tema = params.get("tema");
+    var tipo = params.get("tipo");
+    var basePosts = posts.slice();
+    if (tema) basePosts = basePosts.filter(function (p) { return p.tema === tema; });
+    if (tipo) basePosts = basePosts.filter(function (p) { return p.tipo === tipo; });
+    archivoBase = basePosts;
+    if (!archivoBase.length) {
+      el.innerHTML = vacioArchivo(tema, tipo);
+      return;
+    }
+    var serieSel = document.getElementById("archivo-serie");
+    if (serieSel && !archivoControlesListos) {
+      var vistas = {};
+      archivoBase.forEach(function (p) { var s = serieDe(p); if (s) vistas[s] = true; });
+      Object.keys(vistas).sort().forEach(function (s) {
+        var op = document.createElement("option");
+        op.value = s; op.textContent = s;
+        serieSel.appendChild(op);
+      });
+      var buscar = document.getElementById("archivo-buscar");
+      if (buscar) buscar.addEventListener("input", aplicarFiltrosArchivo);
+      serieSel.addEventListener("change", aplicarFiltrosArchivo);
+      var limpiar = document.getElementById("archivo-limpiar-filtros");
+      if (limpiar) limpiar.addEventListener("click", limpiarFiltrosArchivo);
+      archivoControlesListos = true;
+    }
+    aplicarFiltrosArchivo();
   }
 
   // (La franja de registro público de la portada se retiró el
@@ -1052,13 +1179,23 @@
     var hayInicio = document.getElementById("post-destacado") || document.getElementById("lista-recientes") || document.getElementById("ultima-hora");
     var hayArchivo = document.getElementById("archivo-lista");
     pintarUltimaHora();
+    pintarMercado();
+    pintarPreviaMarcador();
     pintarEnDesarrollo();
     pintarSeguimiento();
     pintarPronosticos();
     if (hayInicio || hayArchivo) {
       cargarJSON("posts.json").then(function (posts) {
         posts = Array.isArray(posts) ? posts : [];
-        if (hayInicio) { pintarDestacado(posts[0]); pintarRecientes(posts); pintarPrevia(posts); pintarVitrina(posts); pintarRacha(posts); }
+        if (hayInicio) {
+          // El post del día es la edición más reciente de LA PREVIA,
+          // aunque un post exprés del mismo día vaya al frente de
+          // posts.json: el exprés vive en recientes y en el archivo.
+          var previas = posts.filter(function (p) { return p && p.tipo === "previa"; });
+          previas.sort(function (a, b) { return String(b.fecha || "").localeCompare(String(a.fecha || "")); });
+          var destacado = previas.length ? previas[0] : posts[0];
+          pintarDestacado(destacado); pintarRecientes(posts, destacado); pintarPrevia(posts); pintarVitrina(posts); pintarRacha(posts);
+        }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
     }
