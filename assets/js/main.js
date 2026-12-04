@@ -3,7 +3,7 @@
    Lee posts.json, ig.json, x.json, threads.json, tiktok.json, youtube.json,
    ultima-hora.json, en-desarrollo.json, seguimientos.json y
    pronosticos.json y pinta:
-   banda de última hora, la tarjeta «En desarrollo», la sección
+   la historia principal de la portada con su línea en vivo, el río de noticias, la sección
    «Seguimiento» dentro de los posts cuya historia siguió, el
    registro público de pronósticos, destacado, recientes,
    archivo por mes, el contador de racha de días seguidos
@@ -118,35 +118,343 @@
     );
   }
 
-  // Banda de última hora: SOLO breaking real. Se pinta desde
-  // ultima-hora.json, que escribe el job de breaking al publicar una
-  // (titulo, url de destino — el hilo de X o el post del blog —, fecha
-  // y hora). Sin breaking registrada, la banda no aparece: nunca se
-  // rellena con el post del día (decisión de Juanpa, 18 nov 2026).
-  // Frescura: la banda SOLO se pinta el día de su fecha (día
-  // calendario, America/Mexico_City) — una «última hora» de ayer ya
-  // no es última hora (decisión de Juanpa, 1 dic 2026). La historia
-  // sigue viva en En desarrollo / En seguimiento; el archivo no se
-  // borra.
-  function pintarUltimaHora() {
-    var banda = document.getElementById("ultima-hora");
-    if (!banda) return;
-    cargarJSON("ultima-hora.json").then(function (d) {
-      if (!d || !d.titulo || !d.url) { banda.hidden = true; return; }
-      var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-      if (d.fecha !== hoy) { banda.hidden = true; return; }
-      if (/^https?:\/\//.test(d.url)) {
-        banda.href = d.url;
-        banda.target = "_blank";
-        banda.rel = "noopener";
-      } else {
-        banda.href = base() + d.url;
+  // Chip de sección de una pieza del río: la serie manda cuando el
+  // post la trae (LA PREVIA, en dorado); si no, su tema.
+  function chipSeccion(post) {
+    if (post.serie) return '<span class="tema-chip serie-chip">' + esc(post.serie) + "</span>";
+    return '<span class="tema-chip">' + esc(post.tema || "") + "</span>";
+  }
+
+  // «4 dic» desde «2026-12-04», sin año: la columna de fecha del río.
+  function fechaRio(iso) {
+    var f = partirFecha(iso);
+    return f.dia + " " + MESES_CORTOS[f.mes];
+  }
+
+  function filaRio(post) {
+    var lectura = lecturaTexto(post);
+    return (
+      '<a class="rio-fila" href="' + esc(base() + post.url) + '">' +
+        '<span class="rio-fecha">' + esc(fechaRio(post.fecha)) + "</span>" +
+        '<span class="rio-cuerpo">' +
+          '<span class="rio-titulo">' + esc(post.titulo) + "</span>" +
+          '<span class="rio-resumen">' + esc(post.resumen || "") + "</span>" +
+          '<span class="rio-meta">' + tipoChip(post) + chipSeccion(post) +
+            (lectura ? '<span class="post-lectura">' + lectura + "</span>" : "") +
+          "</span>" +
+        "</span>" +
+      "</a>"
+    );
+  }
+
+  // RÍO DE NOTICIAS de la portada: las piezas más recientes de
+  // posts.json, en el orden en que el JSON las trae (cronológico
+  // inverso: lo siembran así el generador, La Previa y el breaking).
+  // Incluye al post del día y al exprés: en un medio no hay tarjeta
+  // «destacado» separada del flujo, todo aterriza en el río.
+  function pintarRio(posts) {
+    var el = document.getElementById("rio-lista");
+    if (!el || !Array.isArray(posts)) return;
+    var piezas = posts.filter(function (p) { return p && p.url && p.titulo; }).slice(0, 10);
+    if (!piezas.length) {
+      el.innerHTML = '<p class="lista-vacia">Todavía no hay piezas publicadas.</p>';
+      return;
+    }
+    el.innerHTML = piezas.map(filaRio).join("");
+  }
+
+  // ANÁLISIS de la portada: el post de análisis más reciente (tipo
+  // «tip»); si no hubiera ninguno, la noticia más reciente que no
+  // sea La Previa ni el exprés del día. Sin pieza, el bloque queda
+  // con su texto de carga oculto por la propia sección (no se
+  // inventa ningún análisis).
+  function pintarAnalisis(posts) {
+    var titulo = document.getElementById("analisis-titulo");
+    if (!titulo || !Array.isArray(posts)) return;
+    var pieza = null;
+    posts.forEach(function (p) {
+      if (p && p.tipo === "tip" && p.url && p.titulo &&
+          (!pieza || String(p.fecha || "") > String(pieza.fecha || ""))) pieza = p;
+    });
+    if (!pieza) {
+      posts.forEach(function (p) {
+        if (p && p.tipo !== "previa" && !p.expres && p.url && p.titulo &&
+            (!pieza || String(p.fecha || "") > String(pieza.fecha || ""))) pieza = p;
+      });
+    }
+    if (!pieza) { titulo.textContent = "El análisis vigente aparece aquí en cuanto se publique."; return; }
+    var meta = document.getElementById("analisis-meta");
+    if (meta) {
+      meta.innerHTML = tipoChip(pieza) + chipSeccion(pieza) +
+        '<time datetime="' + esc(pieza.fecha) + '">' + esc(fechaLarga(pieza.fecha)) + "</time>" +
+        (pieza.lectura ? "<span>· " + esc(pieza.lectura) + " de lectura</span>" : "");
+    }
+    titulo.innerHTML = '<a href="' + esc(base() + pieza.url) + '">' + esc(pieza.titulo) + "</a>";
+    var res = document.getElementById("analisis-resumen");
+    if (res) res.textContent = pieza.resumen || "";
+    var enlace = document.getElementById("analisis-enlace");
+    if (enlace) { enlace.href = base() + pieza.url; enlace.hidden = false; }
+  }
+
+  // MÓDULO DE UPSELL ROTANTE de la portada: un solo módulo, elegido
+  // por día del año (todos los visitantes del día ven el mismo; al
+  // día siguiente rota). Los módulos viven en el HTML, ocultos; aquí
+  // solo se destapa el que toca.
+  function pintarModulo() {
+    var items = document.querySelectorAll(".modulo-item");
+    if (!items.length) return;
+    var ahora = new Date();
+    var inicio = new Date(ahora.getFullYear(), 0, 0);
+    var diaDelAnio = Math.floor((ahora - inicio) / 86400000);
+    var elegido = items[diaDelAnio % items.length];
+    for (var i = 0; i < items.length; i++) items[i].hidden = items[i] !== elegido;
+  }
+
+  // RIELES POR SECCIÓN de la portada: piezas reales de posts.json
+  // por tema. «IA y negocios» agrupa los temas de IA de la casa
+  // (empiezan por «IA») más Negocios y Ciberseguridad; Finanzas
+  // personales y Motivación van por su tema exacto. Una sección sin
+  // piezas muestra su vacío honesto (el mismo texto del archivo),
+  // jamás piezas de otro tema.
+  function filaRiel(post) {
+    return '<li><span class="riel-fecha">' + esc(fechaRio(post.fecha)) + "</span>" +
+      '<a href="' + esc(base() + post.url) + '">' + esc(post.titulo) + "</a></li>";
+  }
+
+  function pintarRiel(id, posts, vacio) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!posts.length) {
+      el.innerHTML = '<li class="riel-vacio">' + esc(vacio) + "</li>";
+      return;
+    }
+    el.innerHTML = posts.slice(0, 4).map(filaRiel).join("");
+  }
+
+  function pintarRieles(posts) {
+    if (!Array.isArray(posts)) return;
+    var validos = posts.filter(function (p) { return p && p.url && p.titulo; });
+    var ia = validos.filter(function (p) {
+      var t = String(p.tema || "");
+      return t.indexOf("IA") === 0 || t === "Negocios" || t === "Ciberseguridad";
+    });
+    var fin = validos.filter(function (p) { return p.tema === "Finanzas personales"; });
+    var mot = validos.filter(function (p) { return p.tema === "Motivación"; });
+    pintarRiel("riel-ia", ia, "Todavía no hay piezas en esta sección.");
+    pintarRiel("riel-finanzas", fin, "El sistema para tu dinero: principios aplicables, sin humo. Todavía no se ha publicado ninguna pieza en esta sección.");
+    pintarRiel("riel-motivacion", mot, "La mentalidad que sostiene los sistemas: sustancia, nada de frases de gurú. Todavía no se ha publicado ninguna pieza en esta sección.");
+  }
+
+  // EL PULSO de la portada: tres columnas de datos vivos de la casa.
+  // macro.json — FRED vía la Terminal (lo produce La Previa cada
+  // mañana y lo refresca el breaking cuando ya empuja sus JSON);
+  // termometro.json — Kalshi vs Polymarket de La Previa, con la
+  // divergencia calculada aquí (10+ puntos se marca: es noticia);
+  // calendario.json — la agenda verificada de hoy y lo que viene.
+  // Cada columna se oculta si su JSON falla, viene vacío o no es
+  // de hoy (macro admite generado de hoy; sus series traen su
+  // propia fecha de dato, siempre visible).
+  function fechaDatoCorta(iso) {
+    if (!iso) return "";
+    var p = String(iso).split("-");
+    if (p.length < 3) return String(iso);
+    return parseInt(p[2], 10) + " " + MESES_CORTOS[parseInt(p[1], 10) - 1];
+  }
+
+  function pintarPulso() {
+    var deck = document.getElementById("pulso");
+    if (!deck) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    function traer(nombre) { return cargarJSON(nombre).catch(function () { return null; }); }
+    var visibles = 0;
+    function mostrar() { visibles++; deck.hidden = false; }
+
+    traer("macro.json").then(function (d) {
+      if (!d || d.generado !== hoyMX || !Array.isArray(d.items) || !d.items.length) return;
+      var lista = document.getElementById("macro-lista");
+      lista.innerHTML = d.items.filter(function (i) { return i && i.etiqueta && i.valor; }).map(function (i) {
+        return '<li><span class="pulso-etq">' + esc(i.etiqueta) + '</span>' +
+          '<span class="pulso-val">' + esc(i.valor) + '</span>' +
+          '<span class="pulso-fecha">' + esc(fechaDatoCorta(i.fecha)) + "</span></li>";
+      }).join("");
+      if (!lista.children.length) return;
+      if (d.vix && Array.isArray(d.vix.serie) && d.vix.serie.length > 2) {
+        var vals = d.vix.serie.map(function (o) { return Number(o.valor); }).filter(function (v) { return isFinite(v); });
+        if (vals.length > 2) {
+          var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), rango = (max - min) || 1;
+          var W = 260, H = 44, P = 3;
+          var pts = vals.map(function (v, idx) {
+            var x = P + (W - 2 * P) * idx / (vals.length - 1);
+            var y = H - P - (H - 2 * P) * (v - min) / rango;
+            return x.toFixed(1) + "," + y.toFixed(1);
+          }).join(" ");
+          document.getElementById("macro-spark-svg").innerHTML =
+            '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
+            '<polyline points="' + pts + '" fill="none" stroke="#1D6A4A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+          document.getElementById("macro-spark-etq").textContent =
+            (d.vix.etiqueta || "VIX") + " · último " + d.vix.ultimo + " (" + fechaDatoCorta(d.vix.fecha) + ")";
+          document.getElementById("macro-spark").hidden = false;
+        }
       }
-      document.getElementById("uh-titulo").textContent = d.titulo;
-      document.getElementById("uh-fecha").textContent =
-        fechaCorta(d.fecha) + (d.hora ? " · " + d.hora : "");
-      banda.hidden = false;
-    }).catch(function () { banda.hidden = true; });
+      document.getElementById("macro-fuente").textContent =
+        (d.fuente || "FRED") + (d.hora ? " · generado hoy " + d.hora : "");
+      document.getElementById("pulso-macro").hidden = false;
+      mostrar();
+    });
+
+    traer("termometro.json").then(function (d) {
+      if (!d || d.fecha !== hoyMX || !Array.isArray(d.eventos) || !d.eventos.length) return;
+      var lista = document.getElementById("termo-lista");
+      lista.innerHTML = d.eventos.filter(function (e) { return e && e.evento && isFinite(e.kalshi) && isFinite(e.polymarket); }).map(function (e) {
+        var div = Math.abs(e.kalshi - e.polymarket);
+        return '<li><span class="pulso-etq">' + esc(e.evento) + '</span>' +
+          '<span class="pulso-val">Kalshi ' + esc(e.kalshi) + "% · Polymarket " + esc(e.polymarket) + "%</span>" +
+          (div >= 10 ? '<span class="termo-div">Divergencia de ' + div + " pts: los dos mercados no se creen lo mismo</span>" : "") +
+          "</li>";
+      }).join("");
+      if (!lista.children.length) return;
+      document.getElementById("termo-fuente").textContent =
+        (d.fuente || "Kalshi y Polymarket") + (d.hora ? " · " + d.hora : "");
+      document.getElementById("pulso-termo").hidden = false;
+      mostrar();
+    });
+
+    traer("calendario.json").then(function (d) {
+      if (!d || d.fecha !== hoyMX || !Array.isArray(d.dias) || !d.dias.length) return;
+      var cuerpo = document.getElementById("cal-cuerpo");
+      var html = "";
+      d.dias.forEach(function (dia) {
+        if (!dia || !Array.isArray(dia.items) || !dia.items.length) return;
+        html += '<p class="cal-dia">' + esc(dia.etiqueta || "") + "</p><ul class=\"pulso-lista\">" +
+          dia.items.map(function (i) {
+            return '<li>' + (i.hora ? '<span class="pulso-val">' + esc(i.hora) + "</span>" : "") +
+              '<span class="cal-texto">' + esc(i.texto || "") + "</span></li>";
+          }).join("") + "</ul>";
+      });
+      if (!html) return;
+      cuerpo.innerHTML = html;
+      document.getElementById("cal-fuente").textContent = d.fuente || "Agenda verificada del día";
+      document.getElementById("pulso-cal").hidden = false;
+      mostrar();
+    });
+  }
+
+  // HISTORIA PRINCIPAL de la portada (rediseño «portada de medio»,
+  // 4 dic 2026): el hecho mayor del día en grande, con «En
+  // desarrollo» FUSIONADO como su línea de actualizaciones en vivo.
+  // Fuentes: en-desarrollo.json (la historia con su desarrollo) y
+  // ultima-hora.json (la banda del breaking). Regla de precedencia
+  // de la casa, aplicada en el cliente: si la banda es de hoy y su
+  // hora es posterior a la última actualización de En desarrollo,
+  // el titular de la banda manda como principal y En desarrollo
+  // queda como línea en vivo debajo; si no, manda En desarrollo.
+  // Solo hechos de HOY (America/Mexico_City): sin hecho de hoy, el
+  // bloque no aparece y la portada abre con el río.
+  function pintarPrincipal() {
+    var caja = document.getElementById("principal");
+    if (!caja) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    function traer(nombre) {
+      return cargarJSON(nombre).catch(function () { return null; });
+    }
+    Promise.all([traer("en-desarrollo.json"), traer("ultima-hora.json")]).then(function (rs) {
+      var ed = rs[0], uh = rs[1];
+      var edHoy = ed && ed.titulo && ed.fecha === hoyMX ? ed : null;
+      var uhHoy = uh && uh.titulo && uh.url && uh.fecha === hoyMX ? uh : null;
+      if (!edHoy && !uhHoy) { caja.hidden = true; return; }
+
+      // Última actualización de En desarrollo (actuaciones y seguimiento).
+      var ultH = "";
+      if (edHoy) {
+        var cand = [];
+        (Array.isArray(edHoy.actualizaciones) ? edHoy.actualizaciones : []).forEach(function (a) { if (a && a.hora) cand.push(a.hora); });
+        var segs = Array.isArray(edHoy.seguimiento) ? edHoy.seguimiento
+          : (Array.isArray(edHoy.tambien) ? edHoy.tambien : []);
+        segs.forEach(function (s) { if (s && s.hora) cand.push(s.hora); });
+        cand.sort();
+        ultH = cand.length ? cand[cand.length - 1] : "";
+      }
+
+      var mandaBanda = !!(uhHoy && (!edHoy || (uhHoy.hora || "") > ultH));
+      var sello = document.getElementById("principal-sello");
+      var horaEl = document.getElementById("principal-hora");
+      var titEl = document.getElementById("principal-titulo");
+      var bajEl = document.getElementById("principal-bajada");
+      var leerEl = document.getElementById("principal-leer");
+      var enlace = document.getElementById("principal-enlace");
+
+      var titular = mandaBanda ? uhHoy.titulo : edHoy.titulo;
+      var url = mandaBanda ? uhHoy.url : (edHoy.url || "");
+      var hora = mandaBanda ? (uhHoy.hora || "") : ultH;
+      sello.textContent = mandaBanda ? "Última hora" : "En desarrollo · en vivo";
+      horaEl.textContent = hora ? " · " + fechaCorta(hoyMX) + " · " + hora : " · " + fechaCorta(hoyMX);
+      titEl.textContent = titular;
+      var bajada = edHoy ? (edHoy.resumen || "") : "";
+      if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }
+      if (url) {
+        if (/^https?:\/\//.test(url)) {
+          enlace.href = url; enlace.target = "_blank"; enlace.rel = "noopener";
+          enlace.textContent = /twitter\.com|x\.com/.test(url) ? "Seguir la historia en X →" : "Seguir la historia →";
+        } else {
+          enlace.href = base() + url;
+          enlace.textContent = "Leer el post completo →";
+        }
+        leerEl.hidden = false;
+      }
+
+      // La línea en vivo: las actualizaciones de En desarrollo y su
+      // «En seguimiento», dentro del mismo bloque (sin tarjeta).
+      if (edHoy) {
+        var lista = document.getElementById("principal-lista");
+        var acts = Array.isArray(edHoy.actualizaciones) ? edHoy.actualizaciones.slice(-6).reverse() : [];
+        acts.forEach(function (a) {
+          var li = document.createElement("li");
+          var h = document.createElement("span");
+          h.className = "ed-hora";
+          h.textContent = (a.fecha && a.fecha !== edHoy.fecha ? fechaCorta(a.fecha) + " · " : "") + (a.hora || "");
+          var tx = document.createElement("span");
+          tx.textContent = a.texto || "";
+          li.appendChild(h); li.appendChild(tx);
+          lista.appendChild(li);
+        });
+        var seg = Array.isArray(edHoy.seguimiento) ? edHoy.seguimiento.slice(0, 4)
+          : (Array.isArray(edHoy.tambien) ? edHoy.tambien.slice(0, 2) : []);
+        if (seg.length) {
+          var tl = document.getElementById("principal-seg-lista");
+          seg.forEach(function (s) {
+            var li = document.createElement("li");
+            if (s.hora) {
+              var sh = document.createElement("span");
+              sh.className = "ed-hora";
+              sh.textContent = (s.fecha && s.fecha !== edHoy.fecha ? fechaCorta(s.fecha) + " · " : "") + s.hora;
+              li.appendChild(sh);
+            }
+            var cuerpo = document.createElement("span");
+            var tt = document.createElement("span");
+            tt.className = "ed-t-titulo";
+            if (s.url) {
+              var a2 = document.createElement("a");
+              if (/^https?:\/\//.test(s.url)) { a2.href = s.url; a2.target = "_blank"; a2.rel = "noopener"; }
+              else { a2.href = base() + s.url; }
+              a2.textContent = s.titulo || "";
+              tt.appendChild(a2);
+            } else { tt.textContent = s.titulo || ""; }
+            cuerpo.appendChild(tt);
+            if (s.estado) {
+              var te = document.createElement("span");
+              te.className = "ed-t-estado";
+              te.textContent = " — " + s.estado;
+              cuerpo.appendChild(te);
+            }
+            li.appendChild(cuerpo);
+            tl.appendChild(li);
+          });
+          document.getElementById("principal-seg").hidden = false;
+        }
+        if (acts.length || seg.length) document.getElementById("principal-vivo").hidden = false;
+      }
+      caja.hidden = false;
+    }).catch(function () { caja.hidden = true; });
   }
 
   // Contador de racha de la portada (restaurado el 4 dic 2026; se
@@ -186,37 +494,6 @@
     el.hidden = false;
   }
 
-  // LA PREVIA en la portada (tarjeta única desde el rediseño del
-  // 3 dic 2026): pinta la edición más reciente de la serie (tipo
-  // «previa» en posts.json) en el titular de su tarjeta: enlace al
-  // post. Si la edición es de hoy (día calendario,
-  // America/Mexico_City) la etiqueta dice «La edición de hoy»; si
-  // no (fin de semana), muestra la fecha de la última. La tarjeta
-  // ya NO arranca oculta: trae además su formulario propio y la
-  // línea del registro público, así que sin ninguna edición
-  // registrada el titular queda oculto y la tarjeta muestra solo
-  // su formulario y el registro.
-  function pintarPrevia(posts) {
-    var caja = document.getElementById("previa-edicion");
-    if (!caja || !Array.isArray(posts)) return;
-    var previa = null;
-    posts.forEach(function (p) {
-      if (p && p.tipo === "previa" && p.url && p.titulo &&
-          (!previa || String(p.fecha || "") > String(previa.fecha || ""))) {
-        previa = p;
-      }
-    });
-    if (!previa) return;
-    var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-    document.getElementById("previa-etiqueta").textContent =
-      previa.fecha === hoy ? "La edición de hoy" : "Última edición · " + fechaCorta(previa.fecha);
-    var enlace = document.getElementById("previa-enlace");
-    enlace.href = base() + previa.url;
-    enlace.textContent = previa.titulo;
-    var titular = document.getElementById("previa-titular");
-    if (titular) titular.hidden = false;
-  }
-
   // Prueba viva de la tarjeta del JUANPALGORITMO en la vitrina de
   // la portada: su pieza más reciente (la última entrada de
   // posts.json que no es de la serie LA PREVIA — el destacado y
@@ -224,7 +501,7 @@
   // blog del día, que es lo que el motor publica). Sin pieza, la
   // línea queda oculta y la tarjeta conserva su texto y su enlace.
   function pintarVitrina(posts) {
-    var el = document.getElementById("jpalg-prueba");
+    var el = document.getElementById("mod-algoritmo-recibo") || document.getElementById("jpalg-prueba");
     if (!el || !Array.isArray(posts)) return;
     var pieza = null;
     posts.forEach(function (p) {
@@ -254,102 +531,6 @@
         (p.fecha ? " · " + esc(fechaCorta(p.fecha)) : "");
       el.hidden = false;
     }).catch(function () {});
-  }
-
-  // Tarjeta «En desarrollo»: la historia del día (destacada) con sus
-  // actualizaciones con hora, más la lista «En seguimiento» con hasta 4
-  // historias vivas del día y su estado en una línea (desde
-  // en-desarrollo.json; lo siembra el generador cada mañana y lo
-  // actualiza el job de breaking con cada desarrollo verificado).
-  // Solo se muestra si el archivo es de HOY en hora de México; un
-  // archivo de otro día no se muestra (nada de historias viejas
-  // disfrazadas de actuales).
-  function pintarEnDesarrollo() {
-    var caja = document.getElementById("en-desarrollo");
-    if (!caja) return;
-    cargarJSON("en-desarrollo.json").then(function (d) {
-      if (!d || !d.titulo || !d.fecha) { caja.hidden = true; return; }
-      var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-      if (d.fecha !== hoyMX) { caja.hidden = true; return; }
-      function enlazar(el, url, texto) {
-        if (url) {
-          var a = document.createElement("a");
-          if (/^https?:\/\//.test(url)) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
-          else { a.href = base() + url; }
-          a.textContent = texto;
-          el.appendChild(a);
-        } else {
-          el.textContent = texto;
-        }
-      }
-      enlazar(document.getElementById("ed-titulo"), d.url, d.titulo);
-      var res = document.getElementById("ed-resumen");
-      if (d.resumen) { res.textContent = d.resumen; } else { res.hidden = true; }
-      var lista = document.getElementById("ed-lista");
-      var acts = Array.isArray(d.actualizaciones) ? d.actualizaciones.slice(-6).reverse() : [];
-      for (var i = 0; i < acts.length; i++) {
-        var li = document.createElement("li");
-        var h = document.createElement("span");
-        h.className = "ed-hora";
-        h.textContent = (acts[i].fecha && acts[i].fecha !== d.fecha ? fechaCorta(acts[i].fecha) + " · " : "") + (acts[i].hora || "");
-        var tx = document.createElement("span");
-        tx.textContent = acts[i].texto || "";
-        li.appendChild(h);
-        li.appendChild(tx);
-        lista.appendChild(li);
-      }
-      var seg = Array.isArray(d.seguimiento) ? d.seguimiento.slice(0, 4)
-        : (Array.isArray(d.tambien) ? d.tambien.slice(0, 2) : []);
-      if (seg.length) {
-        var tl = document.getElementById("ed-tambien-lista");
-        for (var j = 0; j < seg.length; j++) {
-          var li2 = document.createElement("li");
-          if (seg[j].hora) {
-            var sh = document.createElement("span");
-            sh.className = "ed-hora";
-            sh.textContent = (seg[j].fecha && seg[j].fecha !== d.fecha ? fechaCorta(seg[j].fecha) + " · " : "") + seg[j].hora;
-            li2.appendChild(sh);
-          }
-          var cuerpo = document.createElement("span");
-          var tt = document.createElement("span");
-          tt.className = "ed-t-titulo";
-          enlazar(tt, seg[j].url, seg[j].titulo || "");
-          cuerpo.appendChild(tt);
-          if (seg[j].cierre && seg[j].cierre.desenlace) {
-            var tc = document.createElement("span");
-            tc.className = "ed-t-cierre";
-            tc.appendChild(document.createTextNode(" — "));
-            var sello = document.createElement("span");
-            sello.className = "ed-t-sello";
-            sello.textContent = "Historia cerrada";
-            tc.appendChild(sello);
-            tc.appendChild(document.createTextNode(": "));
-            enlazar(tc, seg[j].cierre.url, seg[j].cierre.desenlace);
-            cuerpo.appendChild(tc);
-          } else if (seg[j].estado) {
-            var te = document.createElement("span");
-            te.className = "ed-t-estado";
-            te.textContent = " — " + seg[j].estado;
-            cuerpo.appendChild(te);
-          }
-          li2.appendChild(cuerpo);
-          tl.appendChild(li2);
-        }
-        document.getElementById("ed-tambien").hidden = false;
-      }
-      var ultimaF = "", ultimaH = "";
-      function considerar(f, h) {
-        if (!h) return;
-        f = f || d.fecha;
-        if (f + " " + h > ultimaF + " " + ultimaH) { ultimaF = f; ultimaH = h; }
-      }
-      for (var a = 0; a < acts.length; a++) considerar(acts[a].fecha, acts[a].hora);
-      for (var k = 0; k < seg.length; k++) considerar(seg[k].fecha, seg[k].hora);
-      if (ultimaH) {
-        document.getElementById("ed-actualizado").textContent = "Última actualización " + fechaCorta(ultimaF) + " · " + ultimaH;
-      }
-      caja.hidden = false;
-    }).catch(function () { caja.hidden = true; });
   }
 
   // Sección «Seguimiento» dentro de cada post: si la historia de un post
@@ -609,7 +790,7 @@
   // calificados, la línea queda oculta y la tarjeta queda como
   // está: nunca cifras escritas en el HTML.
   function pintarPreviaMarcador() {
-    var el = document.getElementById("previa-marcador");
+    var el = document.getElementById("mod-previa-recibo") || document.getElementById("previa-marcador");
     if (!el) return;
     cargarJSON("pronosticos.json").then(function (d) {
       var items = (d && Array.isArray(d.pronosticos)) ? d.pronosticos : [];
@@ -626,32 +807,6 @@
         ' · <a href="' + esc(base() + "pronosticos.html") + '">registro público →</a>';
       el.hidden = false;
     }).catch(function () {});
-  }
-
-  function pintarDestacado(post) {
-    var el = document.getElementById("post-destacado");
-    if (!el || !post) return;
-    var lectura = lecturaTexto(post);
-    el.innerHTML =
-      '<p class="destacado-etiqueta">Post del día</p>' +
-      '<p class="meta">' + tipoChip(post) +
-      '<time datetime="' + esc(post.fecha) + '">' + esc(fechaLarga(post.fecha)) + "</time>" +
-      (lectura ? "<span>· " + lectura + "</span>" : "") +
-      '<span class="tema-chip">' + esc(post.tema) + "</span></p>" +
-      '<h3><a href="' + esc(base() + post.url) + '">' + esc(post.titulo) + "</a></h3>" +
-      '<p class="destacado-resumen">' + esc(post.resumen) + "</p>" +
-      '<a class="enlace-leer" href="' + esc(base() + post.url) + '">Leer el post completo →</a>';
-  }
-
-  function pintarRecientes(posts, destacado) {
-    var el = document.getElementById("lista-recientes");
-    if (!el) return;
-    var recientes = posts.filter(function (p) { return p !== destacado; }).slice(0, 6);
-    if (!recientes.length) {
-      el.innerHTML = '<p class="lista-vacia">El primer post está arriba. Los siguientes aparecen aquí, un post nuevo cada día.</p>';
-      return;
-    }
-    el.innerHTML = recientes.map(filaPost).join("");
   }
 
   // Vacío honesto del archivo filtrado. Cuando la vista es una de
@@ -884,7 +1039,8 @@
     if (!form) return;
     var casilla = form.querySelector('input[name="LAPREVIA"]');
     var previa = document.getElementById("previa-form");
-    if (!casilla || !previa) return;
+    if (!casilla) return;
+    var destinoPrevia = previa ? previa.action : "https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==";
     form.addEventListener("submit", function () {
       if (!casilla.checked) return;
       var email = document.getElementById("EMAIL");
@@ -894,7 +1050,7 @@
       datos.set("email_address_check", "");
       datos.set("locale", "es");
       try {
-        fetch(previa.action, {
+        fetch(destinoPrevia, {
           method: "POST",
           mode: "no-cors",
           keepalive: true,
@@ -1176,25 +1332,23 @@
     activarEspejoPrevia();
     activarBarraCorreo();
 
-    var hayInicio = document.getElementById("post-destacado") || document.getElementById("lista-recientes") || document.getElementById("ultima-hora");
+    var hayInicio = document.getElementById("rio-lista") || document.getElementById("principal");
     var hayArchivo = document.getElementById("archivo-lista");
-    pintarUltimaHora();
+    pintarPrincipal();
     pintarMercado();
+    pintarPulso();
     pintarPreviaMarcador();
-    pintarEnDesarrollo();
     pintarSeguimiento();
     pintarPronosticos();
     if (hayInicio || hayArchivo) {
       cargarJSON("posts.json").then(function (posts) {
         posts = Array.isArray(posts) ? posts : [];
         if (hayInicio) {
-          // El post del día es la edición más reciente de LA PREVIA,
-          // aunque un post exprés del mismo día vaya al frente de
-          // posts.json: el exprés vive en recientes y en el archivo.
-          var previas = posts.filter(function (p) { return p && p.tipo === "previa"; });
-          previas.sort(function (a, b) { return String(b.fecha || "").localeCompare(String(a.fecha || "")); });
-          var destacado = previas.length ? previas[0] : posts[0];
-          pintarDestacado(destacado); pintarRecientes(posts, destacado); pintarPrevia(posts); pintarVitrina(posts); pintarRacha(posts);
+          // Portada de medio: todo aterriza en el río (incluidos el
+          // post del día y el exprés); el análisis, el módulo
+          // rotante, los rieles y la racha se pintan de la misma
+          // carga de posts.json.
+          pintarRio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts);
         }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });

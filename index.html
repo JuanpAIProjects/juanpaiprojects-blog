@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=32">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=33">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,15 +64,17 @@
   </header>
 
   <main>
-    <!-- Última hora: se pinta desde ultima-hora.json (solo breaking real
-         publicada por el job de breaking; sin breaking, no aparece) -->
-    <section class="contenedor" aria-label="Última hora" style="padding-top: 1.4rem;">
-      <a class="ultima-hora" id="ultima-hora" href="#" hidden>
-        <span class="uh-badge"><span class="uh-punto"></span>Última hora</span>
-        <span class="uh-titulo" id="uh-titulo"></span>
-        <span class="uh-fecha" id="uh-fecha"></span>
-      </a>
-    </section>
+    <!-- Tagline del medio: UNA línea bajo el masthead. El bloque del
+         título (H1 «IA y dinero en 5 minutos…» y su manifiesto) SALIÓ
+         de la portada el 4 dic 2026 por orden de Juanpa: la home es la
+         primera plana de un medio, no una landing. El manifiesto íntegro
+         vive ahora en Sobre mí (sección «El manifiesto»); aquí queda
+         solo la tagline, y a la derecha la racha real de publicación,
+         calculada por main.js desde posts.json (jamás escrita a mano). -->
+    <div class="contenedor masthead-tag">
+      <p class="mast-tag">Noticias verificadas de IA, negocios y finanzas: qué pasó, por qué importa y qué hacer. <strong>Sin anestesia.</strong></p>
+      <p class="hero-racha mast-racha" id="racha" hidden></p>
+    </div>
 
     <!-- Tira de mercado: se pinta desde mercado.json (datos reales
          del día, cada campo con su fuente y hora en el JSON). Si el
@@ -85,161 +87,167 @@
       </div>
     </section>
 
-    <!-- En desarrollo: la historia destacada del día con sus actualizaciones con
-         hora, desde en-desarrollo.json (la siembra el generador cada
-         mañana y la actualiza el job de breaking; si no es de hoy, la
-         tarjeta no aparece) -->
-    <section class="contenedor" aria-label="En desarrollo" style="padding-top: 1.1rem;">
-      <div class="en-desarrollo" id="en-desarrollo" hidden>
-        <div class="ed-cabecera">
-          <span class="ed-badge"><span class="uh-punto"></span>En desarrollo</span>
-          <span class="ed-actualizado" id="ed-actualizado"></span>
+    <!-- HISTORIA PRINCIPAL (rediseño «portada de medio», 4 dic 2026):
+         el hecho mayor del día en grande — titular display, bajada y
+         sello con hora — con «En desarrollo» FUSIONADO dentro como su
+         línea de actualizaciones en vivo (formato live-blog), ya no
+         como tarjeta separada. Se pinta desde en-desarrollo.json y
+         ultima-hora.json con la regla de precedencia de la casa: si
+         la banda de última hora trae el hecho más reciente del día,
+         su titular manda como principal y En desarrollo queda como
+         la línea en vivo debajo. Sin hecho de hoy, el bloque no
+         aparece: la portada abre con el río. -->
+    <section class="contenedor" aria-label="Historia principal">
+      <article class="principal" id="principal" hidden>
+        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">En vivo</span><span class="principal-hora" id="principal-hora"></span></p>
+        <h1 class="principal-titulo" id="principal-titulo"></h1>
+        <p class="principal-bajada" id="principal-bajada" hidden></p>
+        <p class="principal-leer" id="principal-leer" hidden><a class="enlace-leer" id="principal-enlace" href="#"></a></p>
+        <div class="principal-vivo" id="principal-vivo" hidden>
+          <p class="vivo-titulo">Actualizaciones en vivo</p>
+          <ul class="ed-lista" id="principal-lista"></ul>
+          <div class="ed-tambien" id="principal-seg" hidden>
+            <p class="ed-tambien-titulo">En seguimiento</p>
+            <ul class="ed-tambien-lista" id="principal-seg-lista"></ul>
+          </div>
         </div>
-        <h2 class="ed-titulo" id="ed-titulo"></h2>
-        <p class="ed-resumen" id="ed-resumen"></p>
-        <ul class="ed-lista" id="ed-lista"></ul>
-        <div class="ed-tambien" id="ed-tambien" hidden>
-          <p class="ed-tambien-titulo">En seguimiento</p>
-          <ul class="ed-tambien-lista" id="ed-tambien-lista"></ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Hero -->
-    <section class="hero hero-compacto">
-      <div class="contenedor">
-      <p class="kicker"><span class="kicker-linea"></span>Noticias · IA y negocios · Finanzas personales · Motivación</p>
-      <h1>IA y dinero en <em>5 minutos</em>: una idea para llevar cada mañana</h1>
-      <p class="lede">Cada mañana verifico la noticia en IA, negocios y finanzas, te digo por qué importa y te dejo el paso a paso listo para copiar y aplicar. Y la mentalidad que lo sostiene, porque todo es un sistema: la IA para trabajar, las finanzas para tu dinero y la cabeza para ti. Nivel experto, lenguaje humano. Sin anestesia.</p>
-      <p class="hero-racha" id="racha" hidden></p>
-      <p class="hero-leer">¿Primera vez aquí? <a class="enlace-leer" href="#ultimo">Lee primero el post de hoy →</a> o sigue la <a class="enlace-leer" href="empieza-aqui.html">ruta corta de Empieza aquí →</a></p>
-      </div>
-    </section>
-
-    <div class="contenedor"><div class="regla-marca" aria-hidden="true"></div></div>
-
-    <!-- Post destacado: se pinta desde posts.json; el post del día es la edición
-         más reciente de LA PREVIA (tipo «previa»), aunque posts.json traiga
-         un post exprés más nuevo al frente — ese vive en recientes y archivo -->
-    <section class="seccion contenedor revelar" id="ultimo">
-      <div class="seccion-encabezado">
-        <h2>Lo último</h2>
-        <span class="regla"></span>
-        <a class="enlace-suave" href="archivo.html">Ver archivo</a>
-      </div>
-      <article class="destacado" id="post-destacado">
-        <p class="destacado-etiqueta">Post del día</p>
-        <p class="destacado-resumen">Cargando el post más reciente…</p>
       </article>
     </section>
 
-    <!-- LA PREVIA — UNA SOLA PRESENCIA EN LA PORTADA (rediseño
-         3 dic 2026, corrección de Juanpa: aparecía dos veces, la
-         tarjeta viva arriba y otra tarjeta entera con su formulario
-         más abajo). Esta tarjeta lo trae todo: (1) la edición más
-         reciente de la serie, legible como contenido — el titular
-         se pinta desde posts.json, tipo «previa», con main.js; el
-         job la-previa-briefing-diario SOLO alimenta posts.json y el
-         post del día, nunca toca este HTML —; (2) SU formulario
-         propio (lista 11 de Brevo, el mismo #previa-form que los
-         posts de la serie incrustan: misma action, campo EMAIL,
-         honeypot y locale; main.js lo usa además como endpoint del
-         espejo de la casilla LAPREVIA del formulario principal) y
-         (3) el enlace al registro público. Sin edición registrada,
-         el titular queda oculto y la tarjeta muestra solo su
-         formulario y el registro. -->
-    <section class="contenedor" aria-label="La Previa" style="padding-top: 1.1rem;">
-      <div class="previa-hoy" id="previa-edicion">
-        <p class="previa-hoy-cabecera">
-          <span class="previa-hoy-marca">La Previa</span>
-          <span class="previa-etiqueta" id="previa-etiqueta">El briefing de mercados · 7:00 am</span>
-        </p>
-        <p class="previa-titular" id="previa-titular" hidden><a id="previa-enlace" href="#"></a></p>
-        <form class="previa-tira" id="previa-form" method="POST" action="https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==" data-type="subscription">
-          <p class="previa-tira-linea">Recíbela gratis: cada mañana de mercado a las 7:00 am, en tu correo</p>
-          <div class="previa-tira-fila">
-            <div class="previa-tira-campo">
-              <label class="previa-campo-etiqueta" for="PREVIA-EMAIL">Tu correo</label>
-              <input class="previa-input" type="email" id="PREVIA-EMAIL" name="EMAIL" autocomplete="email" placeholder="tunombre@correo.com" data-required="true" required>
-            </div>
-            <button class="boton boton-solido previa-tira-boton" type="submit">Quiero La Previa gratis</button>
+    <!-- EL PULSO (4 dic 2026, ampliación de Juanpa: exprimir las
+         fuentes de la casa): los datos vivos de la casa en un deck
+         de tres columnas — macro de FRED vía la Terminal, el
+         termómetro Kalshi vs Polymarket de La Previa y la agenda
+         verificada de lo que viene. Cada columna se pinta desde su
+         JSON (macro.json, termometro.json, calendario.json), con su
+         fuente y la fecha/hora de cada dato a la vista. Si un JSON
+         falla, viene vacío o no es de hoy, su columna se oculta:
+         jamás una cifra vieja disfrazada de actual. -->
+    <section class="contenedor revelar" aria-label="El pulso de la casa">
+      <div class="pulso" id="pulso" hidden>
+        <div class="pulso-col" id="pulso-macro" hidden>
+          <p class="pulso-titulo">Macro · Estados Unidos</p>
+          <ul class="pulso-lista" id="macro-lista"></ul>
+          <div class="pulso-spark" id="macro-spark" hidden>
+            <p class="pulso-spark-etq" id="macro-spark-etq"></p>
+            <div id="macro-spark-svg"></div>
           </div>
-          <p class="previa-tira-nota">Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
-          <input type="text" name="email_address_check" value="" class="input--hidden">
-          <input type="hidden" name="locale" value="es">
-        </form>
-        <p class="previa-registro"><span><strong>Registro público</strong> — cada predicción se escribe antes y se califica a la vista</span><a class="previa-registro-enlace" href="pronosticos.html">Ver el registro público →</a></p>
-        <p class="previa-marcador" id="previa-marcador" hidden></p>
+          <p class="pulso-fuente" id="macro-fuente"></p>
+        </div>
+        <div class="pulso-col" id="pulso-termo" hidden>
+          <p class="pulso-titulo">Termómetro de la Fed</p>
+          <ul class="pulso-lista" id="termo-lista"></ul>
+          <p class="pulso-fuente" id="termo-fuente"></p>
+        </div>
+        <div class="pulso-col" id="pulso-cal" hidden>
+          <p class="pulso-titulo">Lo que viene</p>
+          <div id="cal-cuerpo"></div>
+          <p class="pulso-fuente" id="cal-fuente"></p>
+        </div>
       </div>
     </section>
 
-    <!-- Recientes: se pintan desde posts.json -->
-    <section class="seccion contenedor revelar">
+    <!-- RÍO DE NOTICIAS: flujo cronológico inverso de TODO lo que
+         publica el medio — breaking exprés, La Previa, posts y
+         análisis — una línea por pieza con su fecha y su chip de
+         sección. Se pinta desde posts.json (que alimentan el
+         generador, La Previa y el job de breaking): cada pieza nueva
+         aterriza aquí sola, sin trabajo manual. posts.json no trae
+         hora: el río muestra la fecha, sin inventar horas. -->
+    <section class="seccion contenedor revelar" id="rio">
       <div class="seccion-encabezado">
-        <h2>Posts recientes</h2>
+        <h2>El río de noticias</h2>
         <span class="regla"></span>
+        <a class="enlace-suave" href="archivo.html">Ver archivo</a>
       </div>
-      <div class="lista-posts" id="lista-recientes"></div>
+      <div class="rio-lista" id="rio-lista">
+        <p class="lista-vacia">Cargando las piezas más recientes…</p>
+      </div>
     </section>
 
-    <!-- VITRINA DE SECCIONES (rediseño 3 dic 2026): sneak peek leve
-         de cada sección de la casa en una sola retícula — una línea
-         de qué es, su prueba viva cuando existe y el enlace a su
-         página. La tarjeta de JUANPANALISIS es la que ya existía en
-         la portada, integrada aquí (no duplicada). La tarjeta de
-         JUANPAVERSE enseña lo último de Instagram y enlaza a su
-         página; su botonera de redes con @ se retiró el 4 dic 2026
-         porque duplicaba la fila de iconos «La pieza de hoy
-         también en…» de esta misma portada. -->
-    <section class="seccion contenedor revelar" aria-label="Las secciones de la casa">
+    <!-- ANÁLISIS: el análisis vigente del medio en bloque destacado
+         (el post de análisis más reciente de posts.json, pintado por
+         main.js) y, pegado a él, JUANPANALISIS con sus recibos
+         públicos: los ejemplos reales ya publicados en su página.
+         Sin formulario: pedir un Juanpanalisis vive en su página. -->
+    <section class="seccion contenedor revelar" id="analisis">
       <div class="seccion-encabezado">
-        <h2>Explora el universo JuanpAI</h2>
+        <h2>Análisis</h2>
         <span class="regla"></span>
       </div>
-      <div class="vitrina">
-        <div class="juanpanalisis-cta vitrina-tarjeta-teal">
-          <p class="previa-hoy-cabecera">
-            <span class="previa-hoy-marca">Juanpanalisis</span>
-            <span class="previa-etiqueta">A pedido · Nuevo</span>
-          </p>
-          <p class="juanpanalisis-cta-texto">¿Traes una empresa en la mira? Pide su Juanpanalisis: nuestro examen de calidad de negocio — en base a las mejores técnicas de Buffett — calculado con los reportes que la empresa entrega a la SEC. Te llega por correo, gratis.</p>
-          <p class="juanpanalisis-cta-ejemplos">Ejemplos reales del 2 de diciembre: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong></p>
-          <p style="margin-top: 1.1rem;"><a class="boton boton-claro" href="juanpanalisis.html">Pedir mi Juanpanalisis</a></p>
+      <article class="analisis">
+        <p class="meta" id="analisis-meta"></p>
+        <h3 class="analisis-titulo" id="analisis-titulo">Cargando el análisis vigente…</h3>
+        <p class="analisis-resumen" id="analisis-resumen"></p>
+        <p><a class="enlace-leer" id="analisis-enlace" href="#" hidden>Leer el análisis completo →</a></p>
+        <div class="analisis-jp">
+          <p><strong>JUANPANALISIS a pedido:</strong> el examen de calidad de negocio de una empresa, calculado con los reportes que la empresa entrega a la SEC. Ejemplos reales del 2 de diciembre: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong>.</p>
+          <p style="margin-top: 0.6rem;"><a class="enlace-leer" href="juanpanalisis.html">Pedir mi Juanpanalisis →</a></p>
         </div>
-        <div class="vitrina-tarjeta">
-          <p class="vitrina-cabecera">
-            <span class="vitrina-marca">Juanpalgoritmo</span>
-            <span class="vitrina-etiqueta">El motor de la casa</span>
-          </p>
-          <p class="vitrina-texto">El sistema que investiga, verifica, publica y mide este blog solo, cada día. El motor no se enseña en vitrina; se ven sus resultados.</p>
-          <p class="vitrina-prueba" id="jpalg-prueba" hidden></p>
-          <p class="vitrina-accion"><a class="enlace-leer" href="juanpalgoritmo.html">Ver los recibos →</a></p>
+      </article>
+    </section>
+
+    <!-- UPSELL SIN INVASIÓN (4 dic 2026): UN solo módulo entre el río
+         y los rieles, ROTANDO por día entre La Previa,
+         JuanpAutomatiza, JUANPAYUDA y el Juanpalgoritmo (main.js
+         elige por día del año: todos los visitantes del día ven el
+         mismo). Cada módulo trae su recibo real: el marcador del
+         registro (pronosticos.json), los sistemas en marcha o la
+         pieza más reciente del motor (posts.json). La vitrina de
+         tarjetas y el formulario de La Previa SALIERON de la
+         portada: el único formulario de la home es el de cierre. -->
+    <section class="contenedor revelar" aria-label="De la casa">
+      <div class="modulo" id="modulo">
+        <div class="modulo-item" data-modulo="previa" hidden>
+          <p class="modulo-marca">La Previa</p>
+          <p class="modulo-texto">El briefing de mercados de las 7:00 am: lo que va a pasar hoy, antes de que pase. Cada predicción se escribe antes de que pase y se califica a la vista, acierte o falle.</p>
+          <p class="modulo-recibo" id="mod-previa-recibo" hidden></p>
+          <p class="modulo-accion"><a class="enlace-leer" href="pronosticos.html">Ver el registro público →</a></p>
         </div>
-        <div class="vitrina-tarjeta">
-          <p class="vitrina-cabecera">
-            <span class="vitrina-marca">JuanpAutomatiza</span>
-            <span class="vitrina-etiqueta">Verificado antes de publicar</span>
-          </p>
-          <p class="vitrina-texto">No te falta un agente: te falta pedir en grande y un sistema que verifique antes de publicar. Eso es lo que se monta para tu empresa o tu proyecto personal.</p>
-          <p class="vitrina-prueba">En marcha en vivo: este blog y Don Rosendo, el canal de Grupo Santa Rosa.</p>
-          <p class="vitrina-accion"><a class="enlace-leer" href="juanpautomatiza.html">Verlo en marcha →</a></p>
+        <div class="modulo-item" data-modulo="automatiza" hidden>
+          <p class="modulo-marca">JuanpAutomatiza</p>
+          <p class="modulo-texto">No te falta un agente: te falta pedir en grande y un sistema que verifique antes de publicar. Eso es lo que se monta para tu empresa o tu proyecto personal.</p>
+          <p class="modulo-recibo">En marcha en vivo: este blog y Don Rosendo, el canal de Grupo Santa Rosa.</p>
+          <p class="modulo-accion"><a class="enlace-leer" href="juanpautomatiza.html">Verlo en marcha →</a></p>
         </div>
-        <div class="vitrina-tarjeta">
-          <p class="vitrina-cabecera">
-            <span class="vitrina-marca">Juanpayuda</span>
-            <span class="vitrina-etiqueta">Ayuda exacta</span>
-          </p>
-          <p class="vitrina-texto">Trabajos puntuales de datos, documentos y web: eliges la ayuda, describes tu caso y recibes cotización con alcance, precio exacto y fecha.</p>
-          <p class="vitrina-accion"><a class="enlace-leer" href="juanpayuda.html">Pedir una cotización →</a></p>
+        <div class="modulo-item" data-modulo="ayuda" hidden>
+          <p class="modulo-marca">Juanpayuda</p>
+          <p class="modulo-texto">Trabajos puntuales de datos, documentos y web: eliges la ayuda, describes tu caso y recibes cotización con alcance, precio exacto y fecha.</p>
+          <p class="modulo-accion"><a class="enlace-leer" href="juanpayuda.html">Pedir una cotización →</a></p>
         </div>
-        <div class="vitrina-tarjeta">
-          <p class="vitrina-cabecera">
-            <span class="vitrina-marca">Juanpaverse</span>
-            <span class="vitrina-etiqueta">Todo el universo</span>
-          </p>
-          <p class="vitrina-texto">La última publicación de cada red y el último vistazo de cada newsletter, en una sola página, alimentado en vivo.</p>
-          <p class="vitrina-prueba" id="jv-prueba" hidden></p>
-          <p class="vitrina-accion"><a class="enlace-leer" href="juanpaverse.html">Ver todo el universo →</a></p>
+        <div class="modulo-item" data-modulo="algoritmo" hidden>
+          <p class="modulo-marca">Juanpalgoritmo</p>
+          <p class="modulo-texto">El sistema que investiga, verifica, publica y mide este blog solo, cada día. El motor no se enseña en vitrina; se ven sus resultados.</p>
+          <p class="modulo-recibo" id="mod-algoritmo-recibo" hidden></p>
+          <p class="modulo-accion"><a class="enlace-leer" href="juanpalgoritmo.html">Ver los recibos →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIELES POR SECCIÓN: las piezas reales de cada tema desde
+         posts.json (main.js). Una sección sin piezas todavía muestra
+         su vacío honesto y el enlace a su archivo, jamás piezas de
+         otro tema disfrazadas. -->
+    <section class="seccion contenedor revelar" aria-label="Secciones">
+      <div class="seccion-encabezado">
+        <h2>Por sección</h2>
+        <span class="regla"></span>
+      </div>
+      <div class="rieles">
+        <div class="riel">
+          <h3 class="riel-titulo">IA y negocios</h3>
+          <ul class="riel-lista" id="riel-ia"></ul>
+          <p class="riel-mas"><a class="enlace-suave" href="archivo.html">Ver más en el archivo</a></p>
+        </div>
+        <div class="riel">
+          <h3 class="riel-titulo">Finanzas personales</h3>
+          <ul class="riel-lista" id="riel-finanzas"></ul>
+          <p class="riel-mas"><a class="enlace-suave" href="archivo.html?tema=Finanzas%20personales">Ver la sección</a></p>
+        </div>
+        <div class="riel">
+          <h3 class="riel-titulo">Motivación</h3>
+          <ul class="riel-lista" id="riel-motivacion"></ul>
+          <p class="riel-mas"><a class="enlace-suave" href="archivo.html?tema=Motivaci%C3%B3n">Ver la sección</a></p>
         </div>
       </div>
     </section>
@@ -289,11 +297,11 @@
           <ul class="modalidades">
             <li><strong>El Diario</strong> — el post completo cada mañana: la noticia verificada en IA, negocios y finanzas, con su para llevar del día, el paso a paso listo para aplicar.</li>
             <li><strong>El Semanal</strong> — el resumen de la semana, cada lunes: lo importante de los siete días en una sola lectura.</li>
-            <li><strong>LA PREVIA</strong> — el briefing de mercados de las 7:00 am, de lunes a viernes: lo que va a pasar hoy, antes de que pase. Casilla en este formulario, o su formulario propio en la tarjeta de arriba.</li>
+            <li><strong>LA PREVIA</strong> — el briefing de mercados de las 7:00 am, de lunes a viernes: lo que va a pasar hoy, antes de que pase. Casilla en este formulario.</li>
             <li><strong>Última hora</strong> — solo las noticias mayores, siempre verificadas, cuando pasan. Casilla en este formulario.</li>
             <li><strong>JUANPANALISIS DE LA SEMANA</strong> — cada viernes, el análisis de la semana; llega a quienes ya pidieron su Juanpanalisis. <a href="juanpanalisis.html">Pide el tuyo →</a></li>
           </ul>
-          <p style="margin-top: 1rem;">¿Primera vez? <a href="#ultimo">Lee la edición de hoy →</a></p>
+          <p style="margin-top: 1rem;">¿Primera vez? <a href="#rio">Lee la edición de hoy →</a></p>
         </div>
         <!-- Formulario de Brevo (lista "Blog — Suscriptores"); se viste con estilos.css -->
         <div class="brevo">
@@ -444,7 +452,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=28"></script>
+  <script src="assets/js/main.js?v=29"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
