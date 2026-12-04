@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=34">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=35">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -76,14 +76,17 @@
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
 
-    <!-- Tira de mercado: se pinta desde mercado.json (datos reales
-         del día, cada campo con su fuente y hora en el JSON). Si el
-         fetch falla o el JSON viene vacío, la franja queda oculta:
-         nunca una franja vacía ni cifras sin fecha. -->
-    <section class="contenedor mercado-seccion" aria-label="Mercado de hoy">
+    <!-- Datos de hoy: se pinta desde mercado.json (datos reales
+         del día, cada campo con su fuente y hora en el JSON) con la
+         gramática única de dato de la casa — filas etiqueta/cifra
+         como la tabla Macro, sin tarjeta (pulido SOTA, 4 dic 2026).
+         Las probabilidades de la Fed NO se pintan aquí: su dueño
+         es el Termómetro. Si el fetch falla o el JSON viene vacío,
+         el bloque queda oculto: nunca cifras sin fecha. -->
+    <section class="contenedor mercado-seccion" aria-label="Datos de hoy">
       <div class="mercado" id="mercado" hidden>
-        <span class="mercado-fecha" id="mercado-fecha"></span>
-        <ul class="mercado-lista" id="mercado-lista"></ul>
+        <p class="mercado-cabecera" id="mercado-fecha"></p>
+        <ul class="pulso-lista dato-lista" id="mercado-lista"></ul>
       </div>
     </section>
 
@@ -469,7 +472,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=31"></script>
+  <script src="assets/js/main.js?v=32"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

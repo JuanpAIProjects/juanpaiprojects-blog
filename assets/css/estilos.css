@@ -366,7 +366,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* ---------- Secciones ---------- */
 
-.seccion { padding: 2.6rem 0; }
+.seccion { padding: 2.75rem 0; }
 
 .seccion-encabezado {
   display: flex;
@@ -401,6 +401,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   margin-bottom: 1.8rem;
 }
 
+/* TEMA: la ÚNICA píldora outline del sistema de chips (pulido
+   SOTA, 4 dic 2026). Tipo y serie son etiquetas de texto con
+   punto de color (.tipo-chip / .serie-chip); el tema es esto. */
 .tema-chip {
   display: inline-block;
   font-size: 0.72rem;
@@ -408,31 +411,40 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--tinta);
-  border: 1.5px solid var(--tinta);
+  border: 1px solid var(--tinta);
   padding: 0.2rem 0.65rem;
   border-radius: 999px;
   white-space: nowrap;
 }
 
-/* ---------- Tipo de post: noticia / tip ---------- */
+/* ---------- Tipo de post: noticia / tip ----------
+   Etiqueta de texto con punto de color (pulido SOTA, 4 dic
+   2026): sin fondo, sin borde, sin píldora. El color del punto
+   y del texto dice el tipo: coral = noticia, verde = tip. */
 
 .tipo-chip {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  padding: 0.24rem 0.65rem;
-  border-radius: 999px;
   white-space: nowrap;
 }
 
-.tipo-noticia { background: var(--coral); color: #FFFFFF; }
-
-.tipo-tip {
-  border: 1.5px solid var(--verde);
-  color: var(--verde);
+.tipo-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
 }
+
+.tipo-noticia { color: var(--coral); }
+
+.tipo-tip { color: var(--verde); }
 
 .post-chips {
   display: flex;
@@ -1669,31 +1681,40 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1.2fr;
   gap: 2.5rem;
-  padding: 3rem 0 2.4rem;
+  padding: 2.2rem 0 1.8rem;
 }
 
 /* El logo completo vive en una tarjeta crema sobre el teal:
-   badge intencional, sin texto tecleado de marca. */
+   badge intencional, sin texto tecleado de marca. Desde el
+   pulido SOTA (4 dic 2026) va a tamaño discreto de pie de
+   diario (92px), no como tarjeta protagonista. */
 .pie-logo {
   display: block;
-  width: 168px;
+  width: 92px;
   background: var(--crema);
-  border-radius: 18px;
-  padding: 10px;
+  border-radius: 12px;
+  padding: 6px;
   transition: transform 0.2s ease;
 }
 
 .pie-logo:hover { transform: translateY(-2px); }
-.pie-logo img { border-radius: 10px; }
+.pie-logo img { border-radius: 7px; }
 
-.pie-tag { color: var(--sobre-tinta); font-size: 0.95rem; margin-top: 1rem; max-width: 300px; }
+.pie-tag { color: var(--sobre-tinta); font-size: 0.92rem; margin-top: 0.7rem; max-width: 300px; }
 
-.pie-nav { display: flex; flex-direction: column; gap: 0.7rem; }
+/* La lista del pie en DOS columnas (pulido SOTA): 18 enlaces
+   en una sola columna hacían el pie larguísimo y pesado. */
+.pie-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 1.4rem;
+}
 
 .pie-nav a {
   color: var(--sobre-tinta);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
   transition: color 0.2s ease;
 }
 
@@ -1779,6 +1800,8 @@ html.con-js .revelar.visible {
   .post-fila { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.2rem 0.4rem; }
   .post-resumen { white-space: normal; }
   .pie-grid, .pie-grid--dos { grid-template-columns: 1fr; gap: 1.8rem; }
+  .pie-nav { grid-template-columns: 1fr; gap: 0.5rem; }
+  .pie-logo { width: 84px; }
   .articulo { padding-top: 2.4rem; }
   .post-chips { flex-direction: row; align-items: center; }
   .ultima-hora { flex-wrap: wrap; gap: 0.7rem; }
@@ -2113,39 +2136,36 @@ html.con-js .revelar.visible {
 
 .mercado-seccion { padding-top: 0.7rem; }
 
-.mercado {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem 1.2rem;
-  background: var(--crema-2);
-  border: 1px solid var(--borde-suave);
-  border-radius: 10px;
-  padding: 0.55rem 1rem;
-  font-variant-numeric: tabular-nums;
-}
+/* Datos de hoy con la gramática única de dato (pulido SOTA,
+   4 dic 2026): SIN tarjeta — se acabó el fondo crema-2 con borde
+   y radio donde el texto se amontonaba y se partía en móvil.
+   Título en la voz única de sección y filas con la gramática de
+   la tabla Macro (.pulso-lista): etiqueta a la izquierda, cifra
+   tabular a la derecha, hora al final y el contexto del valor
+   (consenso, comparación) en sub-línea propia (.dato-ctx). */
+.mercado { font-variant-numeric: tabular-nums; }
 
 .mercado[hidden] { display: none; }
 
-.mercado-fecha {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+.mercado-cabecera {
+  font-family: var(--titular);
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+  color: var(--tinta);
+  margin-bottom: 0.35rem;
+}
+
+.dato-lista { max-width: 52rem; }
+
+.dato-ctx {
+  flex-basis: 100%;
+  font-size: 0.8rem;
   color: var(--tinta-tenue);
-  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
-
-.mercado-lista {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem 1.2rem;
-  list-style: none;
-}
-
-.mercado-lista li { display: inline-flex; gap: 0.45rem; align-items: baseline; white-space: nowrap; }
-.mercado-etq { font-size: 0.85rem; font-weight: 600; color: var(--tinta-suave); }
-.mercado-val { font-size: 0.92rem; font-weight: 800; color: var(--tinta); }
 
 .previa-marcador {
   margin-top: 0.9rem;
@@ -2182,9 +2202,6 @@ html.con-js .revelar.visible {
 
 @media (max-width: 620px) {
   .hero-compacto { padding: 2rem 0 1.6rem; }
-  .mercado { gap: 0.4rem 0.9rem; padding: 0.55rem 0.85rem; }
-  .mercado-lista { gap: 0.3rem 0.9rem; }
-  .mercado-lista li { white-space: normal; }
   .archivo-controles { gap: 0.8rem; }
   .archivo-limpiar { width: 100%; text-align: center; }
 }
@@ -2343,7 +2360,28 @@ html.con-js .revelar.visible {
   margin-top: 0.4rem;
 }
 
-.serie-chip { border-color: var(--dorado); color: var(--dorado); }
+/* SERIE (LA PREVIA): etiqueta de texto dorada con punto, el
+   mismo token visual que el tipo — no una píldora más (pulido
+   SOTA, 4 dic 2026). chipSeccion la emite con clase tema-chip
+   + serie-chip; aquí se le quita la píldora. */
+.tema-chip.serie-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  border: none;
+  padding: 0;
+  font-weight: 800;
+  color: var(--dorado);
+}
+
+.tema-chip.serie-chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
 
 /* Análisis */
 .analisis { border-top: 2px solid var(--tinta); padding-top: 1.15rem; }
@@ -2410,7 +2448,9 @@ html.con-js .revelar.visible {
 .riel-titulo {
   font-family: var(--titular);
   font-weight: 800;
-  font-size: 1.02rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--tinta);
   border-bottom: 2px solid var(--tinta);
   padding-bottom: 0.45rem;
@@ -2485,10 +2525,15 @@ html.con-js .revelar.visible {
 .pulso-col + .pulso-col { border-left: 1px solid var(--borde); padding-left: 2.2rem; }
 .pulso > .pulso-col[hidden] + .pulso-col { border-left: none; padding-left: 0; }
 
+/* Voz única de titular de sección (pulido SOTA, 4 dic 2026):
+   Archivo 800 en mayúsculas en todos los niveles — h2 de sección
+   grande, sub-bloques como este a 0.92rem con tracking. */
 .pulso-titulo {
   font-family: var(--titular);
   font-weight: 800;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--tinta);
   margin-bottom: 0.55rem;
 }
@@ -2564,4 +2609,45 @@ html.con-js .revelar.visible {
 @media (max-width: 920px) {
   .pulso { grid-template-columns: 1fr; gap: 1.3rem 0; }
   .pulso-col + .pulso-col { border-left: none; padding-left: 0; border-top: 1px solid var(--borde); padding-top: 1.1rem; }
+}
+
+/* ===== PULIDO VISUAL SOTA (4 dic 2026, tercera pasada) =====
+   Masthead de diario: la marca manda y la suscripción acompaña
+   sobria; la nav deslizable anuncia que se desliza. Todo lo
+   demás de esta pasada (dato sin tarjeta, chips de texto, voz
+   única, pie compacto) vive en sus bloques de arriba. */
+
+/* El botón de suscripción de la cabecera deja la píldora verde
+   protagonista: contorno tinta, relleno solo al hover. Aplica a
+   los dos estados (expandida y compacta); el resto de botones
+   del sitio (.boton-solido en cuerpos y posts) no se toca. */
+.cabecera .cabecera-interna > a.nav-boton {
+  background: transparent;
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+}
+
+.cabecera .cabecera-interna > a.nav-boton:hover {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--crema);
+}
+
+/* La nav deslizable se anuncia: desvanecimiento en el borde
+   derecho y aire al final, para que el último enlace se alcance
+   completo al deslizar. Solo donde la nav SÍ se desliza: el
+   estado compacto (todas las pantallas) y la expandida en
+   móvil. En escritorio expandida la nav envuelve: sin máscara. */
+.cabecera.compacto .nav {
+  padding-right: 1.4rem;
+  -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+}
+
+@media (max-width: 620px) {
+  .nav {
+    padding-right: 1.2rem;
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 88%, transparent 100%);
+  }
 }

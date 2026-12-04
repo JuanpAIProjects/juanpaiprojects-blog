@@ -89,7 +89,11 @@
     }
   }
 
-  // Distintivo del tipo de post: "noticia" (coral sólido) o "tip" (borde verde).
+  // Distintivo del tipo de post (sistema de chips del pulido SOTA,
+  // 4 dic 2026): TIPO y SERIE son etiquetas de texto en mayúsculas
+  // con punto de color (coral Noticia, verde Tip y análisis, dorado
+  // la serie); TEMA es la única píldora outline. El estilo vive en
+  // estilos.css (.tipo-chip / .serie-chip / .tema-chip).
   function tipoChip(post) {
     if (post.tipo === "noticia") return '<span class="tipo-chip tipo-noticia">Noticia</span>';
     if (post.tipo === "tip") return '<span class="tipo-chip tipo-tip">Tip y análisis</span>';
@@ -131,14 +135,14 @@
     return f.dia + " " + MESES_CORTOS[f.mes];
   }
 
-  function filaRio(post) {
+  function filaRio(post, compacta) {
     var lectura = lecturaTexto(post);
     return (
-      '<a class="rio-fila" href="' + esc(base() + post.url) + '">' +
+      '<a class="rio-fila' + (compacta ? " rio-fila--compacta" : "") + '" href="' + esc(base() + post.url) + '">' +
         '<span class="rio-fecha">' + esc(fechaRio(post.fecha)) + "</span>" +
         '<span class="rio-cuerpo">' +
           '<span class="rio-titulo">' + esc(post.titulo) + "</span>" +
-          '<span class="rio-resumen">' + esc(post.resumen || "") + "</span>" +
+          (compacta ? "" : '<span class="rio-resumen">' + esc(post.resumen || "") + "</span>") +
           '<span class="rio-meta">' + tipoChip(post) + chipSeccion(post) +
             (lectura ? '<span class="post-lectura">' + lectura + "</span>" : "") +
           "</span>" +
@@ -160,7 +164,16 @@
       el.innerHTML = '<p class="lista-vacia">Todavía no hay piezas publicadas.</p>';
       return;
     }
-    el.innerHTML = piezas.map(filaRio).join("");
+    // La portada no cuenta dos veces la misma historia (pulido
+    // SOTA, 4 dic 2026): el exprés de HOY es la historia que manda
+    // como principal arriba; en el río entra en fila compacta —
+    // fecha, titular y chips, SIN el resumen que repetiría la
+    // bajada de la principal. La pieza sigue en el flujo y en el
+    // archivo completo.
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    el.innerHTML = piezas.map(function (p) {
+      return filaRio(p, !!(p.expres && p.fecha === hoyMX));
+    }).join("");
   }
 
   // ANÁLISIS de la portada: el post de análisis más reciente (tipo
@@ -383,7 +396,8 @@
   // desde su extracción del episodio de «Las Mañaneras». La
   // síntesis llega YA escrita en voz de la casa desde el JSON
   // (cero copia de Navarro); aquí solo se pinta. Sus cifras de
-  // Kalshi se rotulan «Según Navarro» con el cruce vivo al lado,
+  // Kalshi se rotulan «Según Navarro» (solo su llamada, sin el
+  // cruce: las probabilidades del mercado son del Termómetro),
   // y el recibo muestra su última llamada resuelta. Solo datos
   // de HOY: JSON de otro día o ausente = la tira no aparece.
   function pintarNavarro() {
@@ -397,9 +411,13 @@
         document.getElementById("navarro-kalshi").innerHTML = d.kalshi.filter(function (e) {
           return e && e.evento && e.navarro;
         }).map(function (e) {
+          // Solo SU cifra atribuida (pulido SOTA, 4 dic 2026): el
+          // cruce Kalshi/Polymarket ya no se pinta aquí — repetiría
+          // la tabla del Termómetro, que es el dueño único de las
+          // probabilidades del mercado. Navarro aporta su llamada
+          // y su recibo; nada más.
           return '<li><span class="pulso-etq">Según Navarro · ' + esc(e.evento) + "</span>" +
-            '<span class="pulso-val">' + esc(e.navarro) + "</span>" +
-            (e.cruce ? '<span class="pulso-fecha">' + esc(e.cruce) + "</span>" : "") + "</li>";
+            '<span class="pulso-val">' + esc(e.navarro) + "</span></li>";
         }).join("");
       }
       if (d.recibo) document.getElementById("navarro-recibo").textContent = d.recibo;
@@ -837,6 +855,16 @@
     if (!caja) return;
     cargarJSON("mercado.json").then(function (d) {
       var items = (d && Array.isArray(d.items)) ? d.items.filter(function (i) { return i && i.etiqueta && i.valor; }) : [];
+      // Deduplicación editorial (pulido SOTA, 4 dic 2026): cada
+      // dato vive en UN solo módulo. Las probabilidades de la Fed
+      // son del Termómetro (El Pulso); si mercado.json las trae,
+      // aquí no se pintan. Datos de hoy se queda con los titulares
+      // del día: índices y el dato duro. El JSON no se toca: es un
+      // filtro de pintado, y si mañana el JSON ya no las trae, el
+      // filtro simplemente no hace nada.
+      items = items.filter(function (i) {
+        return !(/^fed\b/i.test(i.etiqueta) && /kalshi/i.test(i.valor));
+      });
       if (!items.length || !d.actualizado) { caja.hidden = true; return; }
       var f = partirFecha(d.actualizado);
       var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
@@ -844,9 +872,19 @@
         (d.actualizado === hoy ? "Datos de hoy" : "Datos del " + f.dia + " " + MESES_CORTOS[f.mes]) +
         (d.hora ? " · " + d.hora : "");
       var lista = document.getElementById("mercado-lista");
+      // Gramática única de dato («dato de diario»): filas con la
+      // etiqueta a la izquierda y la cifra tabular a la derecha,
+      // como la tabla Macro. El valor se parte en su primer « · »:
+      // la cifra manda y el resto (p. ej. «consenso +85,000/+90,000»)
+      // baja a sub-línea de contexto, jamás amontonado en la fila.
       lista.innerHTML = items.map(function (i) {
-        return '<li><span class="mercado-etq">' + esc(i.etiqueta) + '</span>' +
-          '<span class="mercado-val">' + esc(i.valor) + "</span></li>";
+        var partes = String(i.valor).split(" · ");
+        var val = partes.shift();
+        var ctx = partes.join(" · ");
+        return '<li><span class="pulso-etq">' + esc(i.etiqueta) + "</span>" +
+          '<span class="pulso-val">' + esc(val) + "</span>" +
+          (i.hora ? '<span class="pulso-fecha">' + esc(i.hora) + "</span>" : "") +
+          (ctx ? '<span class="dato-ctx">' + esc(ctx) + "</span>" : "") + "</li>";
       }).join("");
       caja.hidden = false;
     }).catch(function () { caja.hidden = true; });
@@ -1295,8 +1333,18 @@
           observador.unobserve(entrada.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.05, rootMargin: "0px 0px 18% 0px" });
     Array.prototype.forEach.call(els, function (el) { observador.observe(el); });
+    // Red de seguridad (pulido SOTA, 4 dic 2026): la captura de
+    // página completa del iPhone cosió tiles en blanco y repetidos
+    // porque las secciones .revelar nacen ocultas hasta que el
+    // observador las revela. A los 2.5 s del load, todo lo que aún
+    // no se haya revelado se marca visible: ninguna sección puede
+    // quedar invisible por un fallo del observador ni salir en
+    // blanco en una captura completa.
+    setTimeout(function () {
+      Array.prototype.forEach.call(els, function (el) { el.classList.add("visible"); });
+    }, 2500);
   }
 
   // Cabecera en dos estados: expandida arriba (lockup completo —
