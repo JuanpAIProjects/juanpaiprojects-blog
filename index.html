@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=35">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=36">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -148,22 +148,17 @@
           <p class="pulso-fuente" id="cal-fuente"></p>
         </div>
       </div>
-      <!-- SÍNTESIS NAVARRO: una fuente más del medio. La casa
-           sintetiza en voz propia las conclusiones del podcast
-           «Las Mañaneras» de Rod Navarro y las contrasta contra
-           el termómetro vivo; sus predicciones concretas de
-           Kalshi van ATRIBUIDAS a él («según Navarro»), porque
-           son su llamada registrada. Se pinta desde navarro.json
-           (lo produce La Previa cada mañana desde su extracción
-           del episodio); si el JSON no es de hoy, la tira no
-           aparece. Cero copia: síntesis y contraste, nunca su
-           texto. -->
-      <div class="sintesis-navarro" id="sintesis-navarro" hidden>
-        <p class="pulso-titulo">Navarro, en síntesis de la casa</p>
-        <p class="navarro-texto" id="navarro-texto"></p>
-        <ul class="pulso-lista" id="navarro-kalshi"></ul>
-        <p class="navarro-recibo" id="navarro-recibo"></p>
-        <p class="pulso-fuente" id="navarro-fuente"></p>
+      <!-- LA SÍNTESIS DE LA CASA: la lectura propia del día,
+           escrita en voz de la casa y contrastada contra el
+           termómetro vivo. Se pinta desde sintesis.json (lo
+           produce La Previa cada mañana); si el JSON no es de
+           hoy, la tira no aparece. Las probabilidades del
+           mercado viven solo en el Termómetro. -->
+      <div class="sintesis-casa" id="sintesis-casa" hidden>
+        <p class="pulso-titulo">La síntesis de la casa</p>
+        <p class="sintesis-texto" id="sintesis-texto"></p>
+        <p class="sintesis-recibo" id="sintesis-recibo"></p>
+        <p class="pulso-fuente" id="sintesis-fuente"></p>
       </div>
     </section>
 
@@ -472,7 +467,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=32"></script>
+  <script src="assets/js/main.js?v=33"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

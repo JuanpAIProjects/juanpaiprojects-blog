@@ -2568,13 +2568,14 @@ html.con-js .revelar.visible {
   color: var(--coral);
 }
 
-/* Síntesis Navarro: tira de síntesis bajo el deck del pulso.
-   Filete superior fino, texto corrido de diario y el recibo de
-   su última llamada resuelta con filete dorado a la izquierda. */
-.sintesis-navarro { padding: 1.15rem 0 0.3rem; }
-.sintesis-navarro[hidden] { display: none; }
+/* La síntesis de la casa: tira de síntesis bajo el deck del
+   pulso. Filete superior fino, texto corrido de diario y el
+   recibo de la última lectura resuelta con filete dorado a la
+   izquierda. */
+.sintesis-casa { padding: 1.15rem 0 0.3rem; }
+.sintesis-casa[hidden] { display: none; }
 
-.navarro-texto {
+.sintesis-texto {
   font-size: 1.02rem;
   line-height: 1.62;
   color: var(--tinta-suave);
@@ -2582,9 +2583,7 @@ html.con-js .revelar.visible {
   margin-bottom: 0.7rem;
 }
 
-.sintesis-navarro .pulso-lista { max-width: 47rem; }
-
-.navarro-recibo {
+.sintesis-recibo {
   border-left: 3px solid var(--dorado, #B98A1C);
   padding-left: 0.8rem;
   margin-top: 0.75rem;

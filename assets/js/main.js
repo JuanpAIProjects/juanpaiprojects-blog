@@ -391,37 +391,22 @@
     });
   }
 
-  // SÍNTESIS NAVARRO (ampliación expresa, 4 dic 2026): la tira se
-  // pinta desde navarro.json, que produce La Previa cada mañana
-  // desde su extracción del episodio de «Las Mañaneras». La
-  // síntesis llega YA escrita en voz de la casa desde el JSON
-  // (cero copia de Navarro); aquí solo se pinta. Sus cifras de
-  // Kalshi se rotulan «Según Navarro» (solo su llamada, sin el
-  // cruce: las probabilidades del mercado son del Termómetro),
-  // y el recibo muestra su última llamada resuelta. Solo datos
-  // de HOY: JSON de otro día o ausente = la tira no aparece.
-  function pintarNavarro() {
-    var caja = document.getElementById("sintesis-navarro");
+  // LA SÍNTESIS DE LA CASA: la tira se pinta desde sintesis.json,
+  // que produce La Previa cada mañana. La síntesis llega YA
+  // escrita en voz de la casa desde el JSON; aquí solo se pinta.
+  // Las probabilidades del mercado NO se pintan aquí: viven solo
+  // en el Termómetro, su dueño único. El recibo muestra la última
+  // lectura de mercado seguida por la casa ya resuelta. Solo
+  // datos de HOY: JSON de otro día o ausente = la tira no aparece.
+  function pintarSintesis() {
+    var caja = document.getElementById("sintesis-casa");
     if (!caja) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-    cargarJSON("navarro.json").then(function (d) {
+    cargarJSON("sintesis.json").then(function (d) {
       if (!d || d.fecha !== hoyMX || !d.sintesis) return;
-      document.getElementById("navarro-texto").textContent = d.sintesis;
-      if (Array.isArray(d.kalshi) && d.kalshi.length) {
-        document.getElementById("navarro-kalshi").innerHTML = d.kalshi.filter(function (e) {
-          return e && e.evento && e.navarro;
-        }).map(function (e) {
-          // Solo SU cifra atribuida (pulido SOTA, 4 dic 2026): el
-          // cruce Kalshi/Polymarket ya no se pinta aquí — repetiría
-          // la tabla del Termómetro, que es el dueño único de las
-          // probabilidades del mercado. Navarro aporta su llamada
-          // y su recibo; nada más.
-          return '<li><span class="pulso-etq">Según Navarro · ' + esc(e.evento) + "</span>" +
-            '<span class="pulso-val">' + esc(e.navarro) + "</span></li>";
-        }).join("");
-      }
-      if (d.recibo) document.getElementById("navarro-recibo").textContent = d.recibo;
-      document.getElementById("navarro-fuente").textContent =
+      document.getElementById("sintesis-texto").textContent = d.sintesis;
+      if (d.recibo) document.getElementById("sintesis-recibo").textContent = d.recibo;
+      document.getElementById("sintesis-fuente").textContent =
         (d.fuente || "") + (d.hora ? " · " + d.hora : "");
       caja.hidden = false;
     }).catch(function () { /* sin JSON, la tira no aparece */ });
@@ -1455,7 +1440,7 @@
     pintarPrincipal();
     pintarMercado();
     pintarPulso();
-    pintarNavarro();
+    pintarSintesis();
     pintarPreviaMarcador();
     pintarSeguimiento();
     pintarPronosticos();
