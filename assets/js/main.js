@@ -176,29 +176,24 @@
     }).join("");
   }
 
-  // ANÁLISIS de la portada: el post de análisis más reciente (tipo
-  // «tip»); si no hubiera ninguno, la noticia más reciente que no
-  // sea La Previa ni el exprés del día. Sin pieza, el bloque queda
-  // con su texto de carga oculto por la propia sección (no se
-  // inventa ningún análisis).
+  // ANÁLISIS de la portada: el deep dive / análisis de fondo más
+  // reciente, marcado «analisis»: true en posts.json (marca
+  // editorial de la casa: los deep dives y exámenes de fondo, p.
+  // ej. el deep dive de Bad Bunny). Sin pieza marcada, el bloque
+  // declara su vacío honesto: JAMÁS se rellena con un tip ni con
+  // la noticia del día (regla del 4 dic 2026, orden de Juanpa).
   function pintarAnalisis(posts) {
     var titulo = document.getElementById("analisis-titulo");
     if (!titulo || !Array.isArray(posts)) return;
     var pieza = null;
     posts.forEach(function (p) {
-      if (p && p.tipo === "tip" && p.url && p.titulo &&
+      if (p && p.analisis === true && p.url && p.titulo &&
           (!pieza || String(p.fecha || "") > String(pieza.fecha || ""))) pieza = p;
     });
-    if (!pieza) {
-      posts.forEach(function (p) {
-        if (p && p.tipo !== "previa" && !p.expres && p.url && p.titulo &&
-            (!pieza || String(p.fecha || "") > String(pieza.fecha || ""))) pieza = p;
-      });
-    }
     if (!pieza) { titulo.textContent = "El análisis vigente aparece aquí en cuanto se publique."; return; }
     var meta = document.getElementById("analisis-meta");
     if (meta) {
-      meta.innerHTML = tipoChip(pieza) + chipSeccion(pieza) +
+      meta.innerHTML = '<span class="tipo-chip tipo-analisis">Análisis</span>' + chipSeccion(pieza) +
         '<time datetime="' + esc(pieza.fecha) + '">' + esc(fechaLarga(pieza.fecha)) + "</time>" +
         (pieza.lectura ? "<span>· " + esc(pieza.lectura) + " de lectura</span>" : "");
     }

@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=36">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=37">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -149,9 +149,17 @@
 
       <h2 id="para-copiar"><span class="num">03</span>Para copiar y aplicar</h2>
       <p>{{PROMPT_INTRO}}</p>
+      <!-- RÓTULO DE LA CAJA (regla WYSIWYG, 4 dic 2026): {{PROMPT_ROTULO}} se
+           escribe según lo que la caja SÍ contiene: «Prompt listo para pegar»
+           SOLO si el contenido es un prompt real, listo para pegar en una IA
+           (instrucción a un modelo, con sus huecos entre corchetes); si es un
+           paso a paso para la persona, «Paso a paso listo para copiar»; si es
+           una lista de verificación, «Checklist listo para copiar»; o un
+           rótulo propio honesto (p. ej. «El filtro de Buffett — listo para
+           copiar»). Prohibido rotular «prompt» lo que es prosa o guía. -->
       <div class="prompt">
         <div class="prompt-cabecera">
-          <span>Prompt listo para pegar</span>
+          <span>{{PROMPT_ROTULO}}</span>
           <button class="boton-copiar" type="button" data-copiar="prompt-texto">Copiar</button>
         </div>
         <p id="prompt-texto">{{PROMPT}}</p>
@@ -370,7 +378,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=34"></script>
+  <script src="../assets/js/main.js?v=35"></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
