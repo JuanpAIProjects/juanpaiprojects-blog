@@ -805,6 +805,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .hero-form-nota a { color: var(--verde); font-weight: 700; }
 
 .hero-leer { margin-top: 1.15rem; font-size: 0.98rem; color: var(--tinta-suave); }
+
+/* Contador de racha del héroe (restaurado el 4 dic 2026): línea
+   discreta bajo el formulario; la cifra la calcula main.js desde
+   posts.json en cada visita — nunca una cifra escrita a mano. */
+.hero-racha { margin-top: 1rem; font-size: 0.92rem; font-weight: 600; color: var(--tinta-suave); }
+.hero-racha strong { color: var(--dorado); font-weight: 800; }
 .enlace-leer { color: var(--verde); font-weight: 700; text-decoration: none; }
 .enlace-leer:hover { text-decoration: underline; }
 
@@ -813,9 +819,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
    LA PREVIA, con las clases .previa-registro de abajo.) */
 
 /* Línea compacta «La pieza de hoy también en…»: solo el texto y
-   los 5 iconos circulares. Sin tarjetas ni portadas repetidas:
-   las redes con su @ viven en la tarjeta de JUANPAVERSE de la
-   vitrina de la portada. */
+   los iconos circulares. Sin tarjetas ni portadas repetidas.
+   Desde el 4 dic 2026 es la ÚNICA botonera de redes de la
+   portada: la de pastillas con @ que vivía en la tarjeta de
+   JUANPAVERSE se retiró por duplicarla. */
 .pieza-en {
   display: flex;
   align-items: center;
@@ -1995,11 +2002,11 @@ html.con-js .revelar.visible {
    Sin anchos fijos: la retícula se apila sola en móvil. */
 
 /* Pie en dos columnas en TODO el sitio (sin la columna de
-   redes, que vive en la tarjeta de JUANPAVERSE de la vitrina
-   de la portada y en /juanpaverse.html). La botonera salió de
-   todos los pies en la segunda pasada de la auditoría
-   (3 dic 2026); las reglas responsive de arriba cubren
-   también esta clase. */
+   redes: en la portada vive en la fila de iconos «La pieza de
+   hoy también en…» y completa en /juanpaverse.html). La
+   botonera salió de todos los pies en la segunda pasada de la
+   auditoría (3 dic 2026); las reglas responsive de arriba
+   cubren también esta clase. */
 .pie-grid--dos { grid-template-columns: 1.4fr 1fr; }
 
 /* ---------- Vitrina de secciones ---------- */
@@ -2064,29 +2071,11 @@ html.con-js .revelar.visible {
 
 .vitrina-accion { margin-top: auto; padding-top: 1.1rem; }
 
-/* Botonera de redes dentro de la tarjeta de JUANPAVERSE:
-   pastillas con borde tinta sobre crema (los .boton-claro del
-   pie eran para fondo teal; aquí el fondo es crema). */
-.vitrina-redes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1rem;
-}
-
-.red-boton {
-  display: inline-block;
-  border: 1.5px solid var(--tinta);
-  border-radius: 999px;
-  padding: 0.42rem 0.95rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--tinta);
-  text-decoration: none;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.red-boton:hover { background: var(--verde); border-color: var(--verde); color: var(--crema); }
+/* (La botonera de redes .vitrina-redes / .red-boton que vivía en
+   la tarjeta de JUANPAVERSE se retiró el 4 dic 2026: duplicaba la
+   fila de iconos «La pieza de hoy también en…» de la misma
+   portada. Sus reglas se borraron con ella: cero referencias en
+   el HTML del sitio.) */
 
 /* ---------- Newsletters por modalidades ---------- */
 

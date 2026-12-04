@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=30">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=31">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,6 +82,7 @@
         </div>
         <p class="hero-form-nota">Sin spam y sin vender tu correo; date de baja cuando quieras. ¿Prefieres el resumen de los lunes? <a href="#suscripcion">Elige el ritmo en el formulario completo</a>.</p>
       </form>
+      <p class="hero-racha" id="racha" hidden></p>
       <p class="hero-leer">¿Primera vez aquí? <a class="enlace-leer" href="#ultimo">Lee primero el post de hoy →</a> o sigue la <a class="enlace-leer" href="empieza-aqui.html">ruta corta de Empieza aquí →</a></p>
       </div>
     </section>
@@ -183,10 +184,11 @@
          de cada sección de la casa en una sola retícula — una línea
          de qué es, su prueba viva cuando existe y el enlace a su
          página. La tarjeta de JUANPANALISIS es la que ya existía en
-         la portada, integrada aquí (no duplicada). La botonera de
-         redes con su @ vive DENTRO de la tarjeta de JUANPAVERSE
-         (salió del pie, corrección de Juanpa del 3 dic 2026): es la
-         sección que enseña lo último de cada red. -->
+         la portada, integrada aquí (no duplicada). La tarjeta de
+         JUANPAVERSE enseña lo último de Instagram y enlaza a su
+         página; su botonera de redes con @ se retiró el 4 dic 2026
+         porque duplicaba la fila de iconos «La pieza de hoy
+         también en…» de esta misma portada. -->
     <section class="seccion contenedor revelar" aria-label="Las secciones de la casa">
       <div class="seccion-encabezado">
         <h2>Explora el universo JuanpAI</h2>
@@ -235,14 +237,6 @@
           </p>
           <p class="vitrina-texto">La última publicación de cada red y el último vistazo de cada newsletter, en una sola página, alimentado en vivo.</p>
           <p class="vitrina-prueba" id="jv-prueba" hidden></p>
-          <div class="vitrina-redes">
-            <a class="red-boton" href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">IG · @juanpaiprojects</a>
-            <a class="red-boton" href="https://x.com/juanpaiprojects" target="_blank" rel="noopener">X · @juanpaiprojects</a>
-            <a class="red-boton" href="https://www.threads.com/@juanpaiprojects" target="_blank" rel="noopener">Threads · @juanpaiprojects</a>
-            <a class="red-boton" href="https://www.tiktok.com/@juanpaiprojects" target="_blank" rel="noopener">TikTok · @juanpaiprojects</a>
-            <a class="red-boton" href="https://www.youtube.com/@juanpaiprojects" target="_blank" rel="noopener">YouTube · @juanpaiprojects</a>
-            <a class="red-boton" href="https://www.facebook.com/100573032979969" target="_blank" rel="noopener">Facebook · Juanpaiprojects</a>
-          </div>
           <p class="vitrina-accion"><a class="enlace-leer" href="juanpaverse.html">Ver todo el universo →</a></p>
         </div>
       </div>
@@ -255,9 +249,10 @@
          hoy en cada red (main.js toma la URL de ig.json, x.json,
          threads.json, tiktok.json y youtube.json; si un JSON no trae
          pieza, queda el perfil).
-         Facebook no tiene JSON: su icono enlaza a la Página. Las
-         redes con su @ viven en la tarjeta de JUANPAVERSE de la
-         vitrina (salieron del pie el 3 dic 2026). -->
+         Facebook no tiene JSON: su icono enlaza a la Página. Esta
+         fila es la única botonera de redes de la portada desde el
+         4 dic 2026 (la de pastillas con @ de la tarjeta de
+         JUANPAVERSE se retiró por duplicarla). -->
     <section class="seccion contenedor revelar" id="redes">
       <p class="pieza-en">
         <span class="pieza-en-texto">La pieza de hoy también en…</span>
@@ -435,9 +430,11 @@
           <a href="quiz.html">Quiz: tu exposición a la IA</a>
         </nav>
       </div>
-      <!-- La botonera de redes salió del pie (3 dic 2026): vive en
-           la tarjeta de JUANPAVERSE de la vitrina de la portada,
-           que es la sección que enseña lo último de cada red. -->
+      <!-- La botonera de redes salió del pie (3 dic 2026) y su
+           versión en pastillas con @ salió también de la tarjeta
+           de JUANPAVERSE (4 dic 2026): la única botonera de redes
+           de la portada es la fila de iconos «La pieza de hoy
+           también en…». -->
     </div>
     <div class="contenedor pie-base">
       <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
@@ -445,7 +442,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=26"></script>
+  <script src="assets/js/main.js?v=27"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

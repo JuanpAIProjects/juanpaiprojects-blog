@@ -6,9 +6,10 @@
    banda de última hora, la tarjeta «En desarrollo», la sección
    «Seguimiento» dentro de los posts cuya historia siguió, el
    registro público de pronósticos, destacado, recientes,
-   archivo por mes, las pruebas vivas de la vitrina de secciones
-   de la portada (la pieza más reciente del Juanpalgoritmo y lo
-   último de Instagram para JUANPAVERSE) y la línea compacta
+   archivo por mes, el contador de racha de días seguidos
+   publicando del héroe de la portada, las pruebas vivas de la
+   vitrina de secciones de la portada (la pieza más reciente del
+   Juanpalgoritmo y lo último de Instagram para JUANPAVERSE) y la línea compacta
    «La pieza de hoy también en…» (iconos que enlazan a la última
    pieza de cada red).
    Además: barra de progreso de lectura, barra de suscripción en los
@@ -146,6 +147,43 @@
         fechaCorta(d.fecha) + (d.hora ? " · " + d.hora : "");
       banda.hidden = false;
     }).catch(function () { banda.hidden = true; });
+  }
+
+  // Contador de racha de la portada (restaurado el 4 dic 2026; se
+  // había caído en el rediseño del 3 dic): cuenta los días
+  // calendario consecutivos con al menos un post en posts.json,
+  // hacia atrás desde el post más reciente, y pinta «N días
+  // seguidos publicando» en el héroe. La cifra se calcula en cada
+  // visita desde el JSON vivo — jamás un número escrito en el
+  // HTML, que mañana sería falso (regla WYSIWYG de la casa). Sin
+  // posts o con la carga fallida, la línea queda oculta.
+  function pintarRacha(posts) {
+    var el = document.getElementById("racha");
+    if (!el || !Array.isArray(posts) || !posts.length) return;
+    var dias = {};
+    var ultima = "";
+    posts.forEach(function (p) {
+      if (p && p.fecha) {
+        dias[p.fecha] = true;
+        if (!ultima || String(p.fecha) > ultima) ultima = String(p.fecha);
+      }
+    });
+    if (!ultima) return;
+    var f = partirFecha(ultima);
+    var cursor = new Date(Date.UTC(f.anio, f.mes, f.dia));
+    var n = 0;
+    function iso(d) {
+      var mm = String(d.getUTCMonth() + 1);
+      var dd = String(d.getUTCDate());
+      return d.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
+    }
+    while (dias[iso(cursor)]) {
+      n++;
+      cursor.setUTCDate(cursor.getUTCDate() - 1);
+    }
+    if (!n) return;
+    el.innerHTML = "<strong>" + n + (n === 1 ? " día seguido" : " días seguidos") + "</strong> publicando, sin faltar uno";
+    el.hidden = false;
   }
 
   // LA PREVIA en la portada (tarjeta única desde el rediseño del
@@ -1020,7 +1058,7 @@
     if (hayInicio || hayArchivo) {
       cargarJSON("posts.json").then(function (posts) {
         posts = Array.isArray(posts) ? posts : [];
-        if (hayInicio) { pintarDestacado(posts[0]); pintarRecientes(posts); pintarPrevia(posts); pintarVitrina(posts); }
+        if (hayInicio) { pintarDestacado(posts[0]); pintarRecientes(posts); pintarPrevia(posts); pintarVitrina(posts); pintarRacha(posts); }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
     }
