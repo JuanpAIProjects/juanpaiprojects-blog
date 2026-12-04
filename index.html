@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=37">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=38">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -80,6 +80,13 @@
          del día, cada campo con su fuente y hora en el JSON) con la
          gramática única de dato de la casa — filas etiqueta/cifra
          como la tabla Macro, sin tarjeta (pulido SOTA, 4 dic 2026).
+         FRESCURA (4 dic 2026, tercera pasada): la franja la refresca
+         el job de breaking en cada barrido si un dato se movió y el
+         post-auto de las 12:16 la garantiza al mediodía (canon-
+         breaking §10); la cabecera dice «actualizado a las HH:MM»
+         con la hora del último refresco real, un ítem de evento ya
+         publicado se rotula «Dato cerrado del día» y el cliente
+         re-consulta el JSON cada 12 min con la pestaña visible.
          Las probabilidades de la Fed NO se pintan aquí: su dueño
          es el Termómetro. Si el fetch falla o el JSON viene vacío,
          el bloque queda oculto: nunca cifras sin fecha. -->
@@ -115,6 +122,25 @@
           </div>
         </div>
       </article>
+    </section>
+
+    <!-- SALA DE SITUACIÓN (4 dic 2026, tercera pasada — orden de
+         Juanpa): mosaico de las historias del día y las vivas de
+         ayer, cada tarjeta con su imagen cuando el sistema la
+         genera y su LÍNEA DE SEGUIMIENTO visible (cómo va y qué
+         cambió), pintado por main.js desde posts.json,
+         en-desarrollo.json, seguimientos.json e ig.json. La línea
+         de seguimiento solo dice lo que esos datos sostienen: sin
+         dato de evolución, la tarjeta declara su estado real
+         («Publicada hoy», «Abierta») y nada más. Sin historias,
+         la sección no aparece. -->
+    <section class="seccion contenedor revelar" id="mosaico" hidden>
+      <div class="seccion-encabezado">
+        <h2>Historias del día</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota">Cada historia, con su seguimiento</span>
+      </div>
+      <div class="mosaico-grid" id="mosaico-grid"></div>
     </section>
 
     <!-- EL PULSO (4 dic 2026, ampliación de Juanpa: exprimir las
@@ -162,13 +188,16 @@
       </div>
     </section>
 
-    <!-- RÍO DE NOTICIAS: flujo cronológico inverso de TODO lo que
-         publica el medio — breaking exprés, La Previa, posts y
-         análisis — una línea por pieza con su fecha y su chip de
-         sección. Se pinta desde posts.json (que alimentan el
-         generador, La Previa y el job de breaking): cada pieza nueva
-         aterriza aquí sola, sin trabajo manual. posts.json no trae
-         hora: el río muestra la fecha, sin inventar horas. -->
+    <!-- RÍO DE NOTICIAS: flujo cronológico inverso de lo que
+         publica el medio — La Previa, posts y análisis — una línea
+         por pieza con su fecha y su chip de sección. Se pinta desde
+         posts.json (que alimentan el generador, La Previa y el job
+         de breaking): cada pieza nueva aterriza aquí sola, sin
+         trabajo manual. posts.json no trae hora: el río muestra la
+         fecha, sin inventar horas. El exprés de HOY ya no entra:
+         es la historia principal de arriba y la portada no cuenta
+         dos veces la misma historia (4 dic 2026, tercera pasada;
+         el exprés sigue completo en el archivo). -->
     <section class="seccion contenedor revelar" id="rio">
       <div class="seccion-encabezado">
         <h2>El río de noticias</h2>
@@ -467,7 +496,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=35"></script>
+  <script src="assets/js/main.js?v=36"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

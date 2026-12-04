@@ -2652,3 +2652,126 @@ html.con-js .revelar.visible {
     mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   }
 }
+
+/* ===== SALA DE SITUACIÓN (4 dic 2026, tercera pasada) =====
+   Mosaico «Historias del día»: tarjetas con la gramática de la
+   casa (filete fino, superficie crema-2, radio del sistema, sin
+   sombras de kit) y jerarquía real: la pieza del día ocupa dos
+   columnas con imagen grande; los hilos en seguimiento se
+   distinguen por su filete dorado superior, sin imagen; la
+   tarjeta tipográfica (sin imagen en el sistema) se sostiene
+   con el titular. La línea de seguimiento va en bloque propio
+   con su etiqueta: es el dato que hace a esta sección distinta
+   del río. */
+#mosaico[hidden] { display: none; }
+
+.mosaico-nota {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tinta-tenue);
+  white-space: nowrap;
+}
+
+.mosaico-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+}
+
+.mosa-tarjeta {
+  display: flex;
+  flex-direction: column;
+  background: var(--crema-2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--tinta);
+  min-width: 0;
+}
+
+a.mosa-tarjeta:hover { border-color: var(--tinta); }
+a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
+
+.mosa-grande { grid-column: span 2; }
+
+.mosa-hilo { border-top: 3px solid var(--dorado); }
+
+.mosa-img {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--crema-3);
+}
+
+.mosa-grande .mosa-img { aspect-ratio: 21 / 10; }
+
+.mosa-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mosa-cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.mosa-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.mosa-hilo .mosa-kicker { color: var(--tinta-tenue); }
+
+.mosa-titulo {
+  font-family: var(--titular);
+  font-weight: 800;
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: var(--tinta);
+}
+
+.mosa-grande .mosa-titulo { font-size: 1.55rem; line-height: 1.18; }
+
+.mosa-resumen { font-size: 0.94rem; line-height: 1.5; color: var(--tinta-suave); }
+
+.mosa-linea {
+  margin-top: 0.25rem;
+  border-top: 1px solid var(--borde-suave);
+  padding-top: 0.55rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--tinta-suave);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.mosa-linea-etq {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--verde);
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 920px) {
+  .mosaico-grid { grid-template-columns: repeat(2, 1fr); }
+  .mosa-grande { grid-column: span 2; }
+}
+
+@media (max-width: 620px) {
+  .mosaico-grid { grid-template-columns: 1fr; }
+  .mosa-grande { grid-column: span 1; }
+  .mosa-grande .mosa-titulo { font-size: 1.3rem; }
+  .mosaico-nota { white-space: normal; }
+}

@@ -3,7 +3,7 @@
    Lee posts.json, ig.json, x.json, threads.json, tiktok.json, youtube.json,
    ultima-hora.json, en-desarrollo.json, seguimientos.json y
    pronosticos.json y pinta:
-   la historia principal de la portada con su línea en vivo, el río de noticias, la sección
+   la historia principal de la portada con su línea en vivo, el mosaico «Historias del día» con la línea de seguimiento de cada historia, la franja de datos de hoy con su sello de actualización real, el río de noticias, la sección
    «Seguimiento» dentro de los posts cuya historia siguió, el
    registro público de pronósticos, destacado, recientes,
    archivo por mes, el contador de racha de días seguidos
@@ -159,21 +159,170 @@
   function pintarRio(posts) {
     var el = document.getElementById("rio-lista");
     if (!el || !Array.isArray(posts)) return;
-    var piezas = posts.filter(function (p) { return p && p.url && p.titulo; }).slice(0, 10);
+    // La portada no cuenta dos veces la misma historia (4 dic
+    // 2026, tercera pasada — orden de Juanpa): el exprés de HOY es
+    // la historia principal de arriba y SALE del río; la fila
+    // compacta del pulido anterior queda sustituida por esta
+    // exclusión. El exprés sigue completo en el archivo, y los
+    // exprés de días pasados sí fluyen por el río como una pieza
+    // más. Sustituye también el criterio de filaRio «compacta»,
+    // que ya no se usa desde la portada.
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    var piezas = posts.filter(function (p) {
+      return p && p.url && p.titulo && !(p.expres && p.fecha === hoyMX);
+    }).slice(0, 10);
     if (!piezas.length) {
       el.innerHTML = '<p class="lista-vacia">Todavía no hay piezas publicadas.</p>';
       return;
     }
-    // La portada no cuenta dos veces la misma historia (pulido
-    // SOTA, 4 dic 2026): el exprés de HOY es la historia que manda
-    // como principal arriba; en el río entra en fila compacta —
-    // fecha, titular y chips, SIN el resumen que repetiría la
-    // bajada de la principal. La pieza sigue en el flujo y en el
-    // archivo completo.
+    el.innerHTML = piezas.map(function (p) { return filaRio(p, false); }).join("");
+  }
+
+  // SALA DE SITUACIÓN — mosaico «Historias del día» (4 dic 2026,
+  // tercera pasada, orden de Juanpa): tarjetas con imagen cuando
+  // el sistema la genera y LÍNEA DE SEGUIMIENTO visible por
+  // historia. Fuentes, todas reales y ya servidas por el sitio:
+  // posts.json (las piezas), en-desarrollo.json (los hilos en
+  // seguimiento de la historia principal), seguimientos.json (la
+  // evolución asentada de las historias) e ig.json (la portada que
+  // el sistema ya generó para la pieza). Regla dura: la línea de
+  // seguimiento solo dice lo que esos datos sostienen — última
+  // actualización fechada, estado del hilo o estado real de la
+  // pieza («Publicada hoy», «Abierta») —; sin dato de evolución no
+  // se inventa historial. Sin historias que pintar, la sección
+  // queda oculta.
+  function pintarMosaico(posts) {
+    var seccion = document.getElementById("mosaico");
+    var grid = document.getElementById("mosaico-grid");
+    if (!seccion || !grid || !Array.isArray(posts)) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-    el.innerHTML = piezas.map(function (p) {
-      return filaRio(p, !!(p.expres && p.fecha === hoyMX));
-    }).join("");
+    var fAyer = partirFecha(hoyMX);
+    var dAyer = new Date(Date.UTC(fAyer.anio, fAyer.mes, fAyer.dia));
+    dAyer.setUTCDate(dAyer.getUTCDate() - 1);
+    function isoDe(d) {
+      var mm = String(d.getUTCMonth() + 1), dd = String(d.getUTCDate());
+      return d.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
+    }
+    var ayerMX = isoDe(dAyer);
+    function traer(nombre) { return cargarJSON(nombre).catch(function () { return null; }); }
+    Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json"), traer("ig.json")]).then(function (rs) {
+      var ed = rs[0], segs = rs[1] || {}, ig = rs[2];
+      // Portadas por título exacto desde ig.json: la imagen que el
+      // sistema ya generó para esa pieza en redes.
+      var igPorTitulo = {};
+      ((ig && ig.publicaciones) || []).forEach(function (pub) {
+        if (pub && pub.titulo && pub.imagen) igPorTitulo[String(pub.titulo).trim()] = pub.imagen;
+      });
+      function imagenDe(post) {
+        if (post.videoCover) return post.videoCover;
+        return igPorTitulo[String(post.titulo || "").trim()] || "";
+      }
+      function slugDe(post) {
+        return String(post.url || "").replace(/^posts\//, "").replace(/\.html$/, "");
+      }
+      function corta(texto, n) {
+        texto = String(texto || "").replace(/\s+/g, " ").trim();
+        return texto.length > n ? texto.slice(0, n - 1).trim() + "…" : texto;
+      }
+      // Línea de seguimiento de una pieza desde seguimientos.json:
+      // cierre asentado, última actualización fechada, o nada.
+      function lineaDe(post) {
+        var s = segs[slugDe(post)];
+        if (!s) return "";
+        if (s.cierre && s.cierre.desenlace) {
+          return { estado: "Cerrada", texto: corta(s.cierre.desenlace, 170),
+                   cuando: (s.cierre.fecha ? fechaRio(s.cierre.fecha) : "") + (s.cierre.hora ? " · " + s.cierre.hora : "") };
+        }
+        var acts = Array.isArray(s.actualizaciones) ? s.actualizaciones : [];
+        if (acts.length) {
+          var u = acts[acts.length - 1];
+          return { estado: "En seguimiento", texto: corta(u.texto, 170),
+                   cuando: (u.fecha ? fechaRio(u.fecha) : "") + (u.hora ? " · " + u.hora : "") };
+        }
+        return "";
+      }
+      var tarjetas = [];
+      // 1) La pieza del día, GRANDE: la primera pieza de hoy que
+      // no es el exprés (la principal) ni La Previa.
+      var deHoy = posts.filter(function (p) { return p && p.url && p.titulo && p.fecha === hoyMX && !p.expres; });
+      var grande = null;
+      deHoy.forEach(function (p) { if (!grande && p.tipo !== "previa") grande = p; });
+      if (grande) {
+        var lg = lineaDe(grande);
+        tarjetas.push({ grande: true, post: grande, imagen: imagenDe(grande),
+          kicker: lg ? lg.estado : "Publicada hoy",
+          linea: lg ? lg.texto : "", cuando: lg ? lg.cuando : "" });
+      }
+      // 2) Los hilos en seguimiento de la historia principal
+      // (en-desarrollo.json): título, estado y hora reales.
+      if (ed && ed.fecha === hoyMX && Array.isArray(ed.seguimiento)) {
+        ed.seguimiento.slice(0, 3).forEach(function (h) {
+          if (!h || !h.titulo) return;
+          tarjetas.push({ hilo: true, titulo: h.titulo, url: h.url || "",
+            kicker: "En seguimiento" + (h.hora ? " · " + h.hora : ""),
+            linea: corta(h.estado, 190), cuando: "" });
+        });
+      }
+      // 3) La Previa de hoy: tarjeta tipográfica (no tiene imagen
+      // en ningún JSON del sistema; no se inventa ninguna).
+      deHoy.forEach(function (p) {
+        if (p.tipo === "previa" && p !== grande) {
+          tarjetas.push({ post: p, imagen: "", kicker: "La Previa de hoy",
+            linea: "", cuando: "" });
+        }
+      });
+      // 4) Historias vivas de ayer: abiertas en seguimientos.json
+      // (sin cierre), con última actualización de ayer u hoy, y
+      // emparejadas con su post — slug exacto o, si no, el post
+      // más reciente (≤3 días) que comparta un token distintivo
+      // (≥6 letras) con la clave. Sin pareja verificable, la
+      // historia no se pinta: no se inventa titular.
+      var porSlug = {};
+      posts.forEach(function (p) { if (p && p.url) porSlug[slugDe(p)] = p; });
+      Object.keys(segs).forEach(function (clave) {
+        var s = segs[clave];
+        if (!s || s.cierre || !Array.isArray(s.actualizaciones) || !s.actualizaciones.length) return;
+        var u = s.actualizaciones[s.actualizaciones.length - 1];
+        if (!u || (u.fecha !== hoyMX && u.fecha !== ayerMX)) return;
+        var post = porSlug[clave] || null;
+        if (!post) {
+          var tokens = clave.toLowerCase().split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 6; });
+          posts.forEach(function (p) {
+            if (!p || !p.url || !p.fecha) return;
+            var dias = Math.round((Date.parse(hoyMX + "T00:00:00Z") - Date.parse(p.fecha + "T00:00:00Z")) / 86400000);
+            if (dias < 0 || dias > 3) return;
+            var sl = slugDe(p).toLowerCase();
+            var comparte = tokens.some(function (t) { return sl.indexOf(t) !== -1; });
+            if (comparte && (!post || String(p.fecha) > String(post.fecha))) post = p;
+          });
+        }
+        if (!post || post === grande) return;
+        tarjetas.push({ post: post, imagen: imagenDe(post), kicker: "Abierta · sigue viva",
+          linea: corta(u.texto, 170),
+          cuando: (u.fecha ? fechaRio(u.fecha) : "") + (u.hora ? " · " + u.hora : "") });
+      });
+      if (!tarjetas.length) { seccion.hidden = true; return; }
+      grid.innerHTML = tarjetas.map(function (t) {
+        var url = t.post ? base() + t.post.url : (t.url || "");
+        var titulo = t.post ? t.post.titulo : t.titulo;
+        var clase = "mosa-tarjeta" + (t.grande ? " mosa-grande" : "") + (t.hilo ? " mosa-hilo" : "") + (t.imagen ? "" : " mosa-sin-imagen");
+        var html = "";
+        if (t.imagen) {
+          html += '<span class="mosa-img"><img src="' + esc(base() + t.imagen) + '" alt="" loading="lazy" decoding="async"></span>';
+        }
+        html += '<span class="mosa-cuerpo">' +
+          '<span class="mosa-kicker">' + esc(t.kicker) + "</span>" +
+          '<span class="mosa-titulo">' + esc(titulo) + "</span>" +
+          (t.post && t.post.resumen && !t.linea ? '<span class="mosa-resumen">' + esc(corta(t.post.resumen, 150)) + "</span>" : "") +
+          (t.linea ? '<span class="mosa-linea"><span class="mosa-linea-etq">Seguimiento' +
+            (t.cuando ? " · " + esc(t.cuando) : "") + '</span>' + esc(t.linea) + "</span>" : "") +
+          "</span>";
+        return url
+          ? '<a class="' + clase + '" href="' + esc(url) + '">' + html + "</a>"
+          : '<article class="' + clase + '">' + html + "</article>";
+      }).join("");
+      seccion.hidden = false;
+    }).catch(function () { seccion.hidden = true; });
   }
 
   // ANÁLISIS de la portada: el deep dive / análisis de fondo más
@@ -842,6 +991,21 @@
   // JSON). La franja enseña la fecha/hora de los datos y se oculta
   // si el fetch falla o el JSON viene vacío: nunca una franja
   // vacía ni cifras sin fecha.
+  // FRESCURA (4 dic 2026, tercera pasada — la franja sellada a las
+  // 10:08 seguía «viva» a las 16:49 y Juanpa la cazó): la cabecera
+  // dice «Datos de hoy · actualizado a las HH:MM» con la hora del
+  // último refresco REAL que trae el JSON (la producción vive en
+  // canon-breaking §10: el breaking refresca en cada barrido si un
+  // dato se movió y el post-auto de las 12:16 lo garantiza al
+  // mediodía). Un ítem con «cerrado: true» es un dato de evento ya
+  // publicado (p. ej. el empleo BLS de las 7:30): su contexto se
+  // rotula «Dato cerrado del día» y su hora es la de publicación —
+  // ninguna fila finge seguir pasando. Y el cliente re-consulta el
+  // JSON cada 12 minutos SOLO con la pestaña visible (0.9 KB por
+  // consulta): el sello avanza cuando un job empuja dato nuevo, a
+  // costo despreciable de ancho de banda; sin pestaña visible no
+  // hay consultas.
+  var mercadoTimer = null;
   function pintarMercado() {
     var caja = document.getElementById("mercado");
     if (!caja) return;
@@ -862,7 +1026,7 @@
       var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
       document.getElementById("mercado-fecha").textContent =
         (d.actualizado === hoy ? "Datos de hoy" : "Datos del " + f.dia + " " + MESES_CORTOS[f.mes]) +
-        (d.hora ? " · " + d.hora : "");
+        (d.hora ? " · actualizado a las " + d.hora : "");
       var lista = document.getElementById("mercado-lista");
       // Gramática única de dato («dato de diario»): filas con la
       // etiqueta a la izquierda y la cifra tabular a la derecha,
@@ -873,12 +1037,18 @@
         var partes = String(i.valor).split(" · ");
         var val = partes.shift();
         var ctx = partes.join(" · ");
+        if (i.cerrado) ctx = "Dato cerrado del día" + (ctx ? " · " + ctx : "");
         return '<li><span class="pulso-etq">' + esc(i.etiqueta) + "</span>" +
           '<span class="pulso-val">' + esc(val) + "</span>" +
           (i.hora ? '<span class="pulso-fecha">' + esc(i.hora) + "</span>" : "") +
           (ctx ? '<span class="dato-ctx">' + esc(ctx) + "</span>" : "") + "</li>";
       }).join("");
       caja.hidden = false;
+      if (!mercadoTimer) {
+        mercadoTimer = setInterval(function () {
+          if (document.visibilityState === "visible") pintarMercado();
+        }, 12 * 60 * 1000);
+      }
     }).catch(function () { caja.hidden = true; });
   }
 
@@ -1459,7 +1629,7 @@
           // post del día y el exprés); el análisis, el módulo
           // rotante, los rieles y la racha se pintan de la misma
           // carga de posts.json.
-          pintarRio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts);
+          pintarRio(posts); pintarMosaico(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts);
         }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
