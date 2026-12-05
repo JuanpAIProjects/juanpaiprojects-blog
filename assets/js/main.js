@@ -1016,6 +1016,12 @@
   // consulta): el sello avanza cuando un job empuja dato nuevo, a
   // costo despreciable de ancho de banda; sin pestaña visible no
   // hay consultas.
+  // MODO MERCADOS CERRADOS (5 dic 2026): si el JSON trae el flag
+  // «mercadosCerrados», la cabecera dice «Mercados cerrados ·
+  // último cierre · <fecha del cierre>» y los valores son los de
+  // ese cierre, sellados por la producción (§10.8 de
+  // canon-breaking.md: lo sellan el breaking o el post-auto, una
+  // sola vez en el día, sin mover la hora).
   var mercadoTimer = null;
   function pintarMercado() {
     var caja = document.getElementById("mercado");
@@ -1035,9 +1041,22 @@
       if (!items.length || !d.actualizado) { caja.hidden = true; return; }
       var f = partirFecha(d.actualizado);
       var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-      document.getElementById("mercado-fecha").textContent =
-        (d.actualizado === hoy ? "Datos de hoy" : "Datos del " + f.dia + " " + MESES_CORTOS[f.mes]) +
-        (d.hora ? " · actualizado a las " + d.hora : "");
+      // MODO MERCADOS CERRADOS (5 dic 2026 — §10.8 de
+      // canon-breaking.md): en día sin bolsa la producción sella
+      // mercado.json con «mercadosCerrados»: true y «ultimoCierre»:
+      // la cabecera se rotula «Mercados cerrados · último cierre ·
+      // <día> <mes>» con la fecha de ese cierre, SIN «actualizado a
+      // las»: el último cierre se enseña como lo que es, jamás como
+      // una sesión viva ni como un refresco de hoy.
+      if (d.mercadosCerrados && d.ultimoCierre) {
+        var fc = partirFecha(d.ultimoCierre);
+        document.getElementById("mercado-fecha").textContent =
+          "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes];
+      } else {
+        document.getElementById("mercado-fecha").textContent =
+          (d.actualizado === hoy ? "Datos de hoy" : "Datos del " + f.dia + " " + MESES_CORTOS[f.mes]) +
+          (d.hora ? " · actualizado a las " + d.hora : "");
+      }
       var lista = document.getElementById("mercado-lista");
       // Gramática única de dato («dato de diario»): filas con la
       // etiqueta a la izquierda y la cifra tabular a la derecha,
