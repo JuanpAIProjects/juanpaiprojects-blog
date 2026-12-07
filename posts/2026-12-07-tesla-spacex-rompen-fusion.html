@@ -77,7 +77,7 @@
         <time datetime="2026-12-07">7 de diciembre de 2026</time>
         · Por Juanpa
         
-        · <!-- TIPO: si es noticia, deja esta línea tal cual; si es tip, cambia la clase a «tipo-tip» y el texto a «Tip y análisis». -->
+        · 
         <span class="tipo-chip tipo-noticia">Noticia</span>
         · <span class="tema-chip">Economía y mercados</span>
         · 2 min
@@ -93,7 +93,7 @@
         <button class="compartir-btn" type="button" data-compartir="copiar">Copiar enlace</button>
       </div>
 
-      <!-- EN 30 SEGUNDOS: el resumen fijo de cada post (qué pasó / por qué importa / qué hacer). -->
+      
       <div style="background:#FBF7EE;border:2px solid #00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
         <p style="color:#00343F;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:.95rem;">En 30 segundos</p>
         <ul style="margin:0;padding-left:20px;line-height:1.55;">
@@ -103,7 +103,7 @@
         </ul>
       </div>
 
-      <!-- ÍNDICE: ajusta los enlaces a las secciones reales del post (agrega o quita según el contenido). -->
+      
       <details class="post-indice">
         <summary>En este post</summary>
         <ul>
@@ -112,11 +112,25 @@
           <li><a href="#para-copiar">Para copiar y aplicar</a></li>
           
           
+          <li><a href="#audio">Escucha este post</a></li>
+          <li><a href="#video">Míralo en video</a></li>
           <li><a href="#cierre">Cierre</a></li>
         </ul>
       </details>
 
-      <h2 id="el-dato"><span class="num">01</span>El dato</h2>
+            <div id="audio" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
+        <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Escucha este post</p>
+        <p style="color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem;">La versión en audio, narrada · 1 min 52 s</p>
+        <audio controls preload="metadata" style="width:100%;" src="../assets/audio/2026-12-07-tesla-spacex-rompen-fusion.mp3"></audio>
+      </div>
+
+      <div id="video" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
+        <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Míralo en video</p>
+        <p style="color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem;">El reel del post, en vertical · 41 s</p>
+        <video controls preload="metadata" playsinline poster="../assets/video/2026-12-07-tesla-spacex-rompen-fusion-cover.jpg" src="../assets/video/2026-12-07-tesla-spacex-rompen-fusion.mp4" style="width:100%;border-radius:10px;"></video>
+      </div>
+
+<h2 id="el-dato"><span class="num">01</span>El dato</h2>
       <p>La noticia no salió de un rumor: salió del papel oficial. SpaceX — la empresa de cohetes y satélites de Elon Musk, que cotiza en bolsa desde junio como SPCX — presentó hoy ante la SEC, el regulador de los mercados de Estados Unidos, su reporte 8-K con una frase que no deja lugar a dudas: tras las discusiones, «las partes no lograron llegar a un acuerdo sobre el precio y otros términos», el comité especial de su consejo decidió dejar de evaluar la combinación con Tesla y el propio consejo disolvió ese comité. SpaceX, dice el documento, seguirá ejecutando su estrategia por su cuenta.</p>
       <p>Las pláticas no eran un globo sonda de fin de semana: en octubre, ambas empresas habían formado comités especiales para explorar la unión, según Reuters, que hoy confirmó la ruptura junto con CNBC, el Wall Street Journal y Bloomberg. De haberse cerrado, habría sido la fusión más grande de la historia: al cierre del 4 de diciembre, SpaceX valía unos US$1.79 billones y Tesla unos US$1.62 billones, de acuerdo con el mapa del imperio de Musk que publicó Reuters.</p>
       <p>El mercado ya dio su primera lectura, y es asimétrica. A las 10:09 de hoy, hora de México, con la sesión en curso, Tesla caía 10.9% (a US$366.02, desde un cierre previo de US$410.65, según Finnhub) mientras SpaceX cedía solo 1.0%. Los índices acompañaban a la baja, pero por otro motivo — la presión sobre Nvidia y la semana de la Fed —: el S&amp;P 500 perdía 0.9% y el Nasdaq 1.4%. Son cifras de sesión abierta: pueden cambiar al cierre.</p>
@@ -127,20 +141,7 @@
 
       <h2 id="para-copiar"><span class="num">03</span>Para copiar y aplicar</h2>
       <p>Cuando se anuncia — o se cae — una fusión gigante, esto es lo que reviso antes de creerme el titular:</p>
-      <!-- SISTEMA PARA LLEVAR (canon-blog.md, «SISTEMA PARA LLEVAR — LA CAJA
-           ÚNICA», 6 dic 2026): la caja es UN solo componente (este markup,
-           sin variantes) y CHECKLIST LISTO PARA COPIAR solo puede ser uno de los 4
-           rótulos fijos, elegido por el TIPO REAL del contenido:
-           «PROMPT LISTO PARA PEGAR» (un prompt de verdad, para pegar en una
-           IA) · «PASO A PASO LISTO PARA COPIAR» (pasos numerados) ·
-           «CHECKLIST LISTO PARA COPIAR» (lista de verificación accionable) ·
-           «PLANTILLA LISTA PARA COPIAR» (plantilla para llenar, con su
-           ejemplo LLENO dentro de la misma caja). PUERTAS: el contenido debe
-           ser copiable de verdad y ÚNICO — antes de publicar, chequeo
-           anti-duplicado contra las cajas de todos los posts anteriores
-           (duplicado o casi = se reescribe); el contenido completo vive
-           dentro del <p id="prompt-texto">, que es exactamente lo que el
-           botón «Copiar» copia (main.js, activarCopiar). -->
+      
       <div class="prompt">
         <div class="prompt-cabecera">
           <span>CHECKLIST LISTO PARA COPIAR</span>
@@ -149,7 +150,7 @@
         <p id="prompt-texto">1. ¿Hay documento oficial (un 8-K o un comunicado de la empresa) o solo «fuentes cercanas»? Sin documento, es rumor. 2. ¿Qué se rompió exactamente: el precio, los tiempos o un regulador? Cada causa significa algo distinto. 3. ¿Cómo reaccionó CADA acción por separado, no solo la que hace ruido? La asimetría cuenta la historia. 4. ¿Qué fecha define lo que sigue — un cierre, un fin de lockup, una decisión — y está en mi calendario? 5. ¿La cifra que estoy viendo es de sesión abierta o ya es el cierre del día?</p>
       </div>
 
-      <!-- Mini suscripción dentro del artículo: fija, no tocar. -->
+      
       <aside class="mini-suscripcion">
         <h3>¿Te sirvió? Recíbelo cada mañana</h3>
         <p>Una idea aplicable al día, verificada y en lenguaje humano. Gratis, y te das de baja cuando quieras.</p>
@@ -163,11 +164,7 @@
       <p>La fusión más grande de la historia no murió por falta de tamaño: murió en el precio, como casi todas. Y esa es la parte útil para quien mira empresas: ni el imperio más grande se salta la pregunta de cuánto vale cada pieza. Desde hoy, Tesla y SpaceX responden esa pregunta por separado.</p>
       <p class="cita-cierre">Sin acuerdo en el precio, no hay imperio que se fusione.</p>
 
-      <!-- ═══ DESCARGO DE INVERSIÓN — ELEMENTO FIJO DE LA PLANTILLA ═══
-           NO QUITAR NI EDITAR. Todo post que mencione empresas cotizadas, tickers o precios
-           cierra su cuerpo con esta línea, antes de los botones de compartir y del CTA de
-           suscripción (regla de la casa: canon del blog, sección «DESCARGO DE INVERSIÓN FIJO
-           EN POSTS», 3 dic 2026). Sin esta línea, el post no se publica. -->
+      
       <p class="descargo-inversion" style="font-size:.92rem;color:#46606a;border-top:1px solid #ddd3bd;padding-top:14px;margin:26px 0 4px;">Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>
     </article>
       <nav class="sigue-leyendo" id="sigue-leyendo" aria-label="Sigue leyendo"></nav>
@@ -176,7 +173,9 @@
 
 
 
-    <aside class="cta-post">
+    <p>Reenvíale esto a quien crea que las fusiones grandes siempre se cierran: <a href="https://juanpaiprojects.netlify.app">suscríbete gratis aquí</a> para recibir el dato de cada mañana.</p>
+      <p>El reel de hoy en Instagram trae las dos caídas en gráfica, en menos de un minuto: míralo en <a href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">@juanpaiprojects</a>.</p>
+      <aside class="cta-post">
       <div class="cta-post-fila">
         <div>
           <h3>Esto también sale en Instagram, X, Threads, TikTok, YouTube y Facebook</h3>
@@ -200,7 +199,7 @@
         <button class="compartir-btn" type="button" data-compartir="copiar">Copiar enlace</button>
       </div>
       
-      <!-- BLOQUE IMÁN ESTÁNDAR (Brecha 1, 7 dic 2026): promesa canónica verbatim, ruta única de captura -->
+      
       <section class="bloque-iman" aria-label="Pide tu Juanpanalisis gratis" style="background: var(--crema-2, #F8F3E6); border: 1px solid var(--borde, #D8CBA9); border-left: 5px solid var(--verde, #1D6A4A); border-radius: 16px; padding: 1.3rem 1.4rem; margin: 1.6rem 0;">
         <p style="margin: 0 0 .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: var(--verde, #1D6A4A);">JUANPANALISIS &middot; EL IM&Aacute;N DE LA CASA</p>
         <p style="margin: 0 0 1rem; color: var(--tinta, #00343F);">Pide tu Juanpanalisis gratis: el examen de calidad de negocio de la empresa que traes en la mira, calificado de 0 a 100 desde sus reportes oficiales entregados a la SEC. Te llega por correo en 24 a 48 horas.</p>
