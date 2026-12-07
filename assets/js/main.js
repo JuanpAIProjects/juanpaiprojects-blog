@@ -1703,3 +1703,86 @@
     iniciar();
   }
 })();
+
+/* ——— Avisos de posts nuevos (Web Push con globo, mismo estándar que PRISMA) ———
+   Registra el service worker, limpia el globo cuando la persona entra a leer y ofrece
+   un botón discreto para suscribirse. En iPhone el push solo existe con el sitio
+   instalado en la pantalla de inicio; el botón lo dice en vez de fallar en silencio. */
+(function () {
+  var LLAVE_PUSH = "BJWX0JNE4r87VDUgEZ8CCIA68cAaHmKluFjeaceJxrkZfqNFaC-W9elGrL_zRx0Q2tZSsoiY-y9qy-0ajp4QHBQ";
+  if (!("serviceWorker" in navigator)) return;
+
+  function llaveBytes(b64) {
+    var pad = "=".repeat((4 - (b64.length % 4)) % 4);
+    var raw = atob((b64 + pad).replace(/-/g, "+").replace(/_/g, "/"));
+    var out = new Uint8Array(raw.length);
+    for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+    return out;
+  }
+  function aB64(buf) {
+    if (!buf) return "";
+    var s = "", b = new Uint8Array(buf);
+    for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  navigator.serviceWorker.register("/sw.js").then(function (reg) {
+    if (navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ tipo: "jp-leido" });
+    }
+    pintarBoton(reg);
+  }).catch(function () { /* sin service worker, el sitio sigue igual */ });
+
+  function pintarBoton(reg) {
+    if (!("PushManager" in window) || !("Notification" in window)) return;
+    try { if (localStorage.getItem("jp-avisos-oculto") === "1") return; } catch (e) { /* sin almacenamiento, el botón sale */ }
+    reg.pushManager.getSubscription().then(function (sub) {
+      if (sub) return; // este dispositivo ya está suscrito
+      var caja = document.createElement("div");
+      caja.setAttribute("style", "position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:8px;align-items:center;background:#00343F;color:#FFFDF6;border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 6px 24px rgba(0,52,63,.35);font-family:Inter,system-ui,sans-serif;font-size:14px;");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Avísame de los posts nuevos";
+      btn.setAttribute("style", "background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px 2px;");
+      var cerrar = document.createElement("button");
+      cerrar.type = "button";
+      cerrar.textContent = "×";
+      cerrar.setAttribute("aria-label", "Ocultar");
+      cerrar.setAttribute("style", "background:none;border:0;color:inherit;font-size:18px;line-height:1;cursor:pointer;padding:2px 6px;opacity:.75;");
+      cerrar.addEventListener("click", function () {
+        try { localStorage.setItem("jp-avisos-oculto", "1"); } catch (e) { /* nada */ }
+        caja.remove();
+      });
+      btn.addEventListener("click", function () {
+        var esIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        var instalado = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+        if (esIOS && !instalado) {
+          btn.textContent = "Primero instala el sitio: Compartir → «Agregar a inicio», y desde ahí actívalos";
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Activando…";
+        Notification.requestPermission().then(function (permiso) {
+          if (permiso !== "granted") throw new Error("sin permiso");
+          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: llaveBytes(LLAVE_PUSH) });
+        }).then(function (nueva) {
+          return fetch("/.netlify/functions/push-suscribir", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ endpoint: nueva.endpoint, keys: { p256dh: aB64(nueva.getKey("p256dh")), auth: aB64(nueva.getKey("auth")) } }),
+          });
+        }).then(function (r) {
+          if (!r.ok) throw new Error("guardado");
+          btn.textContent = "Listo: te aviso de cada post nuevo";
+          setTimeout(function () { caja.remove(); }, 2600);
+        }).catch(function () {
+          btn.disabled = false;
+          btn.textContent = "No se pudo activar; toca para intentarlo de nuevo";
+        });
+      });
+      caja.appendChild(btn);
+      caja.appendChild(cerrar);
+      document.body.appendChild(caja);
+    }).catch(function () { /* sin suscripción legible, no se ofrece nada */ });
+  }
+})();
