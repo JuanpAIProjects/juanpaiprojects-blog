@@ -1022,6 +1022,12 @@
   // ese cierre, sellados por la producción (§10.8 de
   // canon-breaking.md: lo sellan el breaking o el post-auto, una
   // sola vez en el día, sin mover la hora).
+  // SESIÓN NOCTURNA 23/5 (7 dic 2026 — §10.10 de canon-breaking.md):
+  // con el flag «sesionNocturna» la cabecera añade «· sesión
+  // nocturna» a la hora real del último refresco, y cada ítem con
+  // «nocturno»: true rotula su contexto «Sesión nocturna». Sin el
+  // flag, la franja se pinta como siempre: la noche solo se nombra
+  // cuando la producción leyó la sesión nocturna de verdad.
   var mercadoTimer = null;
   function pintarMercado() {
     var caja = document.getElementById("mercado");
@@ -1052,6 +1058,20 @@
         var fc = partirFecha(d.ultimoCierre);
         document.getElementById("mercado-fecha").textContent =
           "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes];
+      } else if (d.sesionNocturna) {
+        // SESIÓN NOCTURNA 23/5 (7 dic 2026 — §10.10 de
+        // canon-breaking.md): la producción selló el archivo con
+        // «sesionNocturna» porque el último refresco leyó la
+        // sesión casi continua (20:00–08:15 CST); la cabecera lo
+        // dice tal cual, con la hora real de ese refresco. Los
+        // ítems que se movieron de noche traen «nocturno»: true y
+        // su contexto se rotula abajo; los índices en efectivo no
+        // cotizan de noche y conservan su nivel «Cierre del día»
+        // en la fuente, sin rótulo nocturno: nada finge vivo lo
+        // que no se movió.
+        document.getElementById("mercado-fecha").textContent =
+          (d.actualizado === hoy ? "Datos de hoy" : "Datos del " + f.dia + " " + MESES_CORTOS[f.mes]) +
+          " · sesión nocturna" + (d.hora ? " · actualizado a las " + d.hora : "");
       } else {
         document.getElementById("mercado-fecha").textContent =
           (d.actualizado === hoy ? "Datos de hoy" : "Datos del " + f.dia + " " + MESES_CORTOS[f.mes]) +
@@ -1068,6 +1088,7 @@
         var val = partes.shift();
         var ctx = partes.join(" · ");
         if (i.cerrado) ctx = "Dato cerrado del día" + (ctx ? " · " + ctx : "");
+        if (i.nocturno) ctx = "Sesión nocturna" + (ctx ? " · " + ctx : "");
         return '<li><span class="pulso-etq">' + esc(i.etiqueta) + "</span>" +
           '<span class="pulso-val">' + esc(val) + "</span>" +
           (i.hora ? '<span class="pulso-fecha">' + esc(i.hora) + "</span>" : "") +
