@@ -21,7 +21,9 @@ export default async (req) => {
   }
   if (!Array.isArray(posts)) return Response.json({ ok: false, error: 'posts.json no es una lista' }, { status: 502 });
 
-  const estado = getStore('push-estado');
+  // Consistencia fuerte: este estado es la compuerta anti-duplicados; con la consistencia
+  // eventual de Blobs, dos llamadas pegadas pueden no verse entre sí y re-anunciar un post.
+  const estado = getStore({ name: 'push-estado', consistency: 'strong' });
   const previo = await estado.get('ultimo-post');
   const urls = posts.filter((p) => p && typeof p.url === 'string').map((p) => p.url);
   if (!previo) {
