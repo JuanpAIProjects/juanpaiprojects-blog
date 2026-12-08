@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=40">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=41">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -98,6 +98,11 @@
         <span class="regla"></span>
         <span class="mosaico-nota">Las cifras del día y, a un toque, el detalle</span>
       </div>
+      <div class="sesion-reloj" id="sesion-reloj">
+        <p class="sesion-reloj-linea"><span class="sesion-reloj-etq">Sesión en Nueva York</span> <strong class="sesion-reloj-nombre" id="sesion-nombre">Calculando…</strong> <span class="sesion-reloj-detalle" id="sesion-detalle"></span></p>
+        <p class="sesion-reloj-sub" id="sesion-horas"></p>
+        <p class="sesion-reloj-nota">La sesión se calcula en vivo desde tu reloj con la hora de Nueva York. Los precios de abajo son los del último refresco sellado, no un precio en vivo. <a href="guia-trading-23-5.html">Guía completa del trading 23/5</a></p>
+      </div>
       <div class="mercado" id="mercado" hidden>
         <p class="mercado-cabecera" id="mercado-fecha"></p>
         <ul class="pulso-lista dato-lista" id="mercado-lista"></ul>
@@ -124,6 +129,7 @@
           <div id="cal-cuerpo"></div>
           <p class="pulso-fuente" id="cal-fuente"></p>
         </div>
+      </div>
       <!-- LA SÍNTESIS DE LA CASA: la lectura propia del día,
            escrita en voz de la casa y contrastada contra el
            termómetro vivo. Se pinta desde sintesis.json (lo
@@ -135,7 +141,6 @@
         <p class="sintesis-texto" id="sintesis-texto"></p>
         <p class="sintesis-recibo" id="sintesis-recibo"></p>
         <p class="pulso-fuente" id="sintesis-fuente"></p>
-      </div>
       </div>
       </div>
     </section>
@@ -535,7 +540,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=41"></script>
+  <script src="assets/js/main.js?v=42"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

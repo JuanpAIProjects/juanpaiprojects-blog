@@ -2151,6 +2151,19 @@ html.con-js .revelar.visible {
    la tabla Macro (.pulso-lista): etiqueta a la izquierda, cifra
    tabular a la derecha, hora al final y el contexto del valor
    (consenso, comparación) en sub-línea propia (.dato-ctx). */
+.sesion-reloj { font-variant-numeric: tabular-nums; max-width: 52rem; margin-bottom: 0.9rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--borde-suave); }
+.sesion-reloj-linea { font-size: 1rem; color: var(--tinta-suave); }
+.sesion-reloj-etq { font-family: var(--titular); font-weight: 800; font-size: 0.82rem; letter-spacing: 0.07em; text-transform: uppercase; color: var(--tinta-tenue); margin-right: 0.4rem; }
+.sesion-reloj-nombre { font-family: var(--titular); font-weight: 800; color: var(--verde); }
+.sesion-reloj-detalle { color: var(--tinta-suave); }
+.sesion-reloj-sub { font-size: 0.9rem; color: var(--tinta-suave); margin-top: 0.15rem; }
+.sesion-reloj-nota { font-size: 0.82rem; color: var(--tinta-tenue); margin-top: 0.3rem; max-width: 46rem; }
+.sesion-reloj-nota a { color: var(--verde); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.sesion-reloj-nota a:hover { text-decoration: underline; }
+@media (max-width: 620px) {
+  .sesion-reloj-nota a { white-space: normal; }
+  .sesion-reloj-detalle { display: block; margin-top: 0.1rem; }
+}
 .mercado { font-variant-numeric: tabular-nums; }
 
 .mercado[hidden] { display: none; }

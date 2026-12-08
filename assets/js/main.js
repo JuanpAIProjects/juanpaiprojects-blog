@@ -1181,6 +1181,114 @@
   // «nocturno»: true rotula su contexto «Sesión nocturna». Sin el
   // flag, la franja se pinta como siempre: la noche solo se nombra
   // cuando la producción leyó la sesión nocturna de verdad.
+
+  // RELOJ DE SESIÓN 23/5 EN VIVO (8 dic 2026 — paquete 23/5):
+  // la sesión se calcula AL LEER, desde el reloj del visitante y
+  // con America/New_York como zona que manda — nunca con un offset
+  // fijo, así el cambio de horario de verano (la brecha ET–CDMX
+  // pasa a 2 h unas semanas en marzo) se resuelve solo vía Intl.
+  // La sesión es en vivo; el PRECIO no: la franja de abajo sigue
+  // sellando la hora de su último refresco real (§10 de
+  // canon-breaking.md) y el reloj jamás la maquilla.
+  // Mapa (ET): nocturna 21:00–04:00 · premercado 04:00–09:30 ·
+  // regular 09:30–16:00 · extendida 16:00–20:00 · pausa de
+  // liquidación 20:00–21:00 · semana dom 21:00 → vie 20:00 ET.
+  // La sesión nocturna pertenece a la fecha de operación del día
+  // siguiente: la noche que termina el martes ES la sesión del
+  // martes. Feriados NYSE completos 2026–2027 (la misma lista de
+  // feriados-nyse-2026.md y del PASO 0 de La Previa para 2027);
+  // cierres tempranos: la regular termina 13:00 ET y la extendida
+  // 17:00 ET.
+  var FERIADOS_NYSE = {
+    "2026-01-01":1,"2026-01-19":1,"2026-02-16":1,"2026-04-03":1,"2026-05-25":1,"2026-06-19":1,"2026-07-03":1,"2026-09-07":1,"2026-11-26":1,"2026-12-25":1,
+    "2027-01-01":1,"2027-01-18":1,"2027-02-15":1,"2027-03-26":1,"2027-05-31":1,"2027-06-18":1,"2027-07-05":1,"2027-09-06":1,"2027-11-25":1,"2027-12-24":1
+  };
+  var CIERRES_TEMPRANOS_NYSE = { "2026-11-27":1, "2026-12-24":1, "2027-11-26":1, "2027-12-23":1 };
+  var fmtET = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", weekday: "short" });
+  var DIAS_ET = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  function partesET(fecha) {
+    var o = {};
+    fmtET.formatToParts(fecha).forEach(function (x) { o[x.type] = x.value; });
+    return { anio: +o.year, mes: +o.month, dia: +o.day, hora: +o.hour % 24, min: +o.minute, seg: +o.second, dow: DIAS_ET[o.weekday] };
+  }
+  function claveFecha(y, m, d) { return y + "-" + String(m).padStart(2, "0") + "-" + String(d).padStart(2, "0"); }
+  function sumarDiasClave(y, m, d, n) {
+    var u = new Date(Date.UTC(y, m - 1, d + n));
+    return { clave: claveFecha(u.getUTCFullYear(), u.getUTCMonth() + 1, u.getUTCDate()), dow: u.getUTCDay(), y: u.getUTCFullYear(), m: u.getUTCMonth() + 1, d: u.getUTCDate() };
+  }
+  function esDiaDeBolsa(clave, dow) { return dow >= 1 && dow <= 5 && !FERIADOS_NYSE[clave]; }
+  // Instante real de una hora de pared ET, usando el offset ET
+  // vigente en «ahora» (la aproximación basta: el error máximo es
+  // de minutos solo en la hora exacta del cambio de horario).
+  function instanteParedET(ahora, y, m, d, hh, mm) {
+    var pt = partesET(ahora);
+    var paredAhora = Date.UTC(pt.anio, pt.mes - 1, pt.dia, pt.hora, pt.min, pt.seg);
+    var offset = paredAhora - ahora.getTime();
+    return new Date(Date.UTC(y, m - 1, d, hh, mm) - offset);
+  }
+  function sesionActual(ahora) {
+    var pt = partesET(ahora);
+    var mins = pt.hora * 60 + pt.min;
+    var hoy = claveFecha(pt.anio, pt.mes, pt.dia);
+    var man = sumarDiasClave(pt.anio, pt.mes, pt.dia, 1);
+    var hoyBolsa = esDiaDeBolsa(hoy, pt.dow);
+    var temprano = !!CIERRES_TEMPRANOS_NYSE[hoy];
+    var finRegular = temprano ? 780 : 960;
+    var finExtendida = temprano ? 1020 : 1200;
+    if (mins < 240) {
+      if (hoyBolsa) return { nombre: "Sesión nocturna", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 4, 0) };
+    } else if (mins < 570) {
+      if (hoyBolsa) return { nombre: "Premercado", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 9, 30) };
+    } else if (mins < finRegular) {
+      if (hoyBolsa) return { nombre: "Sesión regular", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, finRegular / 60, finRegular % 60) };
+    } else if (mins < finExtendida) {
+      if (hoyBolsa) return { nombre: "Sesión extendida", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, finExtendida / 60, finExtendida % 60) };
+    } else if (mins >= 1200 && mins < 1260) {
+      if (hoyBolsa && esDiaDeBolsa(man.clave, man.dow)) return { nombre: "Pausa de liquidación", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 21, 0) };
+    } else if (mins >= 1260) {
+      if (esDiaDeBolsa(man.clave, man.dow)) return { nombre: "Sesión nocturna", fin: instanteParedET(ahora, man.y, man.m, man.d, 4, 0) };
+    }
+    // Cerrado (fin de semana, feriado o hueco tras cierre temprano):
+    // el «siguiente cambio» es la próxima apertura, buscada día a día.
+    for (var i = 0; i < 6; i++) {
+      var diaI = sumarDiasClave(pt.anio, pt.mes, pt.dia, i);
+      var candidatos = [];
+      if (esDiaDeBolsa(diaI.clave, diaI.dow)) {
+        candidatos.push({ hh: 4, mm: 0, nombre: "Premercado" });
+        candidatos.push({ hh: 9, mm: 30, nombre: "Sesión regular" });
+      }
+      var sig = sumarDiasClave(pt.anio, pt.mes, pt.dia, i + 1);
+      if (esDiaDeBolsa(sig.clave, sig.dow)) candidatos.push({ hh: 21, mm: 0, nombre: "Sesión nocturna" });
+      for (var j = 0; j < candidatos.length; j++) {
+        var c = candidatos[j];
+        var inst = instanteParedET(ahora, diaI.y, diaI.m, diaI.d, c.hh, c.mm);
+        if (inst.getTime() > ahora.getTime()) return { nombre: (FERIADOS_NYSE[hoy] && hoyBolsa === false && mins >= 240 && mins < 1260 && pt.dow >= 1 && pt.dow <= 5) ? "Mercado cerrado — feriado en Nueva York" : "Mercado cerrado", fin: inst, siguiente: c.nombre };
+      }
+    }
+    return { nombre: "Mercado cerrado", fin: null };
+  }
+  function fmtHoraTZ(fecha, tz) {
+    return new Intl.DateTimeFormat("es-MX", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(fecha);
+  }
+  var relojTimer = null;
+  function pintarRelojSesion() {
+    var nombreEl = document.getElementById("sesion-nombre");
+    if (!nombreEl) return;
+    var ahora = new Date();
+    var s = sesionActual(ahora);
+    nombreEl.textContent = s.nombre;
+    var detalle = "";
+    if (s.fin) {
+      var restan = Math.max(0, Math.floor((s.fin.getTime() - ahora.getTime()) / 60000));
+      var en = restan >= 60 ? "en " + Math.floor(restan / 60) + " h " + String(restan % 60).padStart(2, "0") + " min" : "en " + restan + " min";
+      detalle = " · siguiente cambio a las " + fmtHoraTZ(s.fin, "America/Mexico_City") + " CDMX (" + fmtHoraTZ(s.fin, "America/New_York") + " ET) · " + en + (s.siguiente ? " · sigue: " + s.siguiente : "");
+    }
+    document.getElementById("sesion-detalle").textContent = detalle;
+    document.getElementById("sesion-horas").textContent =
+      "Ahora: Nueva York " + fmtHoraTZ(ahora, "America/New_York") + " ET · Ciudad de México " + fmtHoraTZ(ahora, "America/Mexico_City");
+    if (!relojTimer) relojTimer = setInterval(pintarRelojSesion, 30000);
+  }
+
   var mercadoTimer = null;
   function pintarMercado() {
     var caja = document.getElementById("mercado");
@@ -1819,6 +1927,7 @@
     var hayInicio = document.getElementById("rio-lista") || document.getElementById("principal");
     var hayArchivo = document.getElementById("archivo-lista");
     pintarPrincipal();
+    pintarRelojSesion();
     pintarMercado();
     pintarPulso();
     pintarSintesis();
