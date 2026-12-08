@@ -6,6 +6,15 @@
 [build]
   publish = "."
   command = ""
+  # Ignore-build (7 dic 2026): salta el deploy SOLO si el push no tocó
+  # nada que afecte el sitio publicado. Lógica conservadora:
+  # exit 0 = saltar, exit 1 = construir. Sin CACHED_COMMIT_SHA /
+  # COMMIT_REF, o ante cualquier error del diff, SIEMPRE construye.
+  # El diff cubre TODO el repo (.) excluyendo únicamente lo que no
+  # afecta ninguna página: README.md, las transcripciones QA de
+  # assets/audio/qa/ y los desarrollo-*.json internos de la raíz.
+  # netlify.toml mismo NO está excluido: tocarlo siempre construye.
+  ignore = "bash -c 'if [ -z \"$CACHED_COMMIT_SHA\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$CACHED_COMMIT_SHA\" \"$COMMIT_REF\" -- . \":(exclude)README.md\" \":(exclude)assets/audio/qa\" \":(exclude)desarrollo-*.json\" \":(exclude).github\"; then exit 0; else exit 1; fi'"
 
 # Seguridad básica en todas las rutas
 [[headers]]
