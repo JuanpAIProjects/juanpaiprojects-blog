@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=39">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=40">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -92,10 +92,51 @@
          Las probabilidades de la Fed NO se pintan aquí: su dueño
          es el Termómetro. Si el fetch falla o el JSON viene vacío,
          el bloque queda oculto: nunca cifras sin fecha. -->
-    <section class="contenedor mercado-seccion" aria-label="Datos de hoy">
+    <section class="contenedor revelar" aria-label="Tablero de hoy">
+      <div class="seccion-encabezado">
+        <h2>Tablero de hoy</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota">Las cifras del día y, a un toque, el detalle</span>
+      </div>
       <div class="mercado" id="mercado" hidden>
         <p class="mercado-cabecera" id="mercado-fecha"></p>
         <ul class="pulso-lista dato-lista" id="mercado-lista"></ul>
+      </div>
+      <div class="tablero" id="tablero" hidden>
+        <div class="tablero-tabs" id="tablero-tabs" role="tablist" aria-label="Paneles del tablero"></div>
+        <div class="tablero-paneles" id="tablero-paneles">
+        <div class="tablero-panel" id="panel-macro" data-titulo="Macro · Estados Unidos" hidden>
+          
+          <ul class="pulso-lista" id="macro-lista"></ul>
+          <div class="pulso-spark" id="macro-spark" hidden>
+            <p class="pulso-spark-etq" id="macro-spark-etq"></p>
+            <div id="macro-spark-svg"></div>
+          </div>
+          <p class="pulso-fuente" id="macro-fuente"></p>
+        </div>
+        <div class="tablero-panel" id="panel-termo" data-titulo="Termómetro de la Fed" hidden>
+          
+          <ul class="pulso-lista" id="termo-lista"></ul>
+          <p class="pulso-fuente" id="termo-fuente"></p>
+        </div>
+        <div class="tablero-panel" id="panel-cal" data-titulo="Lo que viene" hidden>
+          
+          <div id="cal-cuerpo"></div>
+          <p class="pulso-fuente" id="cal-fuente"></p>
+        </div>
+      </div>
+      <!-- LA SÍNTESIS DE LA CASA: la lectura propia del día,
+           escrita en voz de la casa y contrastada contra el
+           termómetro vivo. Se pinta desde sintesis.json (lo
+           produce La Previa cada mañana); si el JSON no es de
+           hoy, la tira no aparece. Las probabilidades del
+           mercado viven solo en el Termómetro. -->
+      <div class="sintesis-casa tablero-panel" id="panel-sintesis" data-titulo="La síntesis de la casa" hidden>
+        
+        <p class="sintesis-texto" id="sintesis-texto"></p>
+        <p class="sintesis-recibo" id="sintesis-recibo"></p>
+        <p class="pulso-fuente" id="sintesis-fuente"></p>
+      </div>
       </div>
     </section>
 
@@ -155,39 +196,24 @@
          fuente y la fecha/hora de cada dato a la vista. Si un JSON
          falla, viene vacío o no es de hoy, su columna se oculta:
          jamás una cifra vieja disfrazada de actual. -->
-    <section class="contenedor revelar" aria-label="El pulso de la casa">
-      <div class="pulso" id="pulso" hidden>
-        <div class="pulso-col" id="pulso-macro" hidden>
-          <p class="pulso-titulo">Macro · Estados Unidos</p>
-          <ul class="pulso-lista" id="macro-lista"></ul>
-          <div class="pulso-spark" id="macro-spark" hidden>
-            <p class="pulso-spark-etq" id="macro-spark-etq"></p>
-            <div id="macro-spark-svg"></div>
-          </div>
-          <p class="pulso-fuente" id="macro-fuente"></p>
-        </div>
-        <div class="pulso-col" id="pulso-termo" hidden>
-          <p class="pulso-titulo">Termómetro de la Fed</p>
-          <ul class="pulso-lista" id="termo-lista"></ul>
-          <p class="pulso-fuente" id="termo-fuente"></p>
-        </div>
-        <div class="pulso-col" id="pulso-cal" hidden>
-          <p class="pulso-titulo">Lo que viene</p>
-          <div id="cal-cuerpo"></div>
-          <p class="pulso-fuente" id="cal-fuente"></p>
-        </div>
+    
+
+    <!-- LA APLICABLE DE HOY (7 dic 2026, auditoría aplicada): superficie
+         compacta en la capa 1 que toma del post principal de hoy su
+         herramienta del día y el tipo de su para llevar (campos
+         «herramienta» y «paraLlevarTipo» de posts.json, los llena el
+         generador) y enlaza directo a la caja «Para copiar y aplicar»
+         de ese post. Sin campos ese día, el bloque no aparece. -->
+    <section class="seccion contenedor revelar" id="aplicable" hidden>
+      <div class="seccion-encabezado">
+        <h2>La aplicable de hoy</h2>
+        <span class="regla"></span>
       </div>
-      <!-- LA SÍNTESIS DE LA CASA: la lectura propia del día,
-           escrita en voz de la casa y contrastada contra el
-           termómetro vivo. Se pinta desde sintesis.json (lo
-           produce La Previa cada mañana); si el JSON no es de
-           hoy, la tira no aparece. Las probabilidades del
-           mercado viven solo en el Termómetro. -->
-      <div class="sintesis-casa" id="sintesis-casa" hidden>
-        <p class="pulso-titulo">La síntesis de la casa</p>
-        <p class="sintesis-texto" id="sintesis-texto"></p>
-        <p class="sintesis-recibo" id="sintesis-recibo"></p>
-        <p class="pulso-fuente" id="sintesis-fuente"></p>
+      <div class="aplicable-caja">
+        <p class="aplicable-tipo" id="aplicable-tipo"></p>
+        <p class="aplicable-herramienta" id="aplicable-herramienta"></p>
+        <p class="aplicable-post" id="aplicable-post"></p>
+        <p class="aplicable-accion"><a class="enlace-leer" id="aplicable-enlace" href="#">Ir a la caja para copiar y aplicar →</a></p>
       </div>
     </section>
 
@@ -210,6 +236,7 @@
       <div class="rio-lista" id="rio-lista">
         <p class="lista-vacia">Cargando las piezas más recientes…</p>
       </div>
+      <p class="rio-toggle-fila"><button type="button" class="rio-toggle" id="rio-toggle" hidden>Ver las últimas 10</button></p>
     </section>
 
     <!-- ANÁLISIS: el análisis de fondo vigente del medio en bloque
@@ -225,6 +252,7 @@
       </div>
       <article class="analisis">
         <p class="meta" id="analisis-meta"></p>
+        <p class="analisis-antiguedad" id="analisis-antiguedad" hidden></p>
         <h3 class="analisis-titulo" id="analisis-titulo">Cargando el análisis vigente…</h3>
         <p class="analisis-resumen" id="analisis-resumen"></p>
         <p><a class="enlace-leer" id="analisis-enlace" href="#" hidden>Leer el análisis completo →</a></p>
@@ -280,19 +308,21 @@
         <h2>Por sección</h2>
         <span class="regla"></span>
       </div>
-      <div class="rieles">
-        <div class="riel">
-          <h3 class="riel-titulo">IA y negocios</h3>
+      <div class="seccion-tabs" role="tablist" aria-label="Secciones del blog">
+        <button type="button" class="seccion-tab tab-activa" data-panel="panel-riel-ia" role="tab" aria-expanded="true">IA y negocios</button>
+        <button type="button" class="seccion-tab" data-panel="panel-riel-finanzas" role="tab" aria-expanded="false">Finanzas personales</button>
+        <button type="button" class="seccion-tab" data-panel="panel-riel-motivacion" role="tab" aria-expanded="false">Motivación</button>
+      </div>
+      <div class="rieles rieles-tabs">
+        <div class="riel riel-panel panel-on" id="panel-riel-ia">
           <ul class="riel-lista" id="riel-ia"></ul>
           <p class="riel-mas"><a class="enlace-suave" href="archivo.html">Ver más en el archivo</a></p>
         </div>
-        <div class="riel">
-          <h3 class="riel-titulo">Finanzas personales</h3>
+        <div class="riel riel-panel" id="panel-riel-finanzas">
           <ul class="riel-lista" id="riel-finanzas"></ul>
           <p class="riel-mas"><a class="enlace-suave" href="archivo.html?tema=Finanzas%20personales">Ver la sección</a></p>
         </div>
-        <div class="riel">
-          <h3 class="riel-titulo">Motivación</h3>
+        <div class="riel riel-panel" id="panel-riel-motivacion">
           <ul class="riel-lista" id="riel-motivacion"></ul>
           <p class="riel-mas"><a class="enlace-suave" href="archivo.html?tema=Motivaci%C3%B3n">Ver la sección</a></p>
         </div>
@@ -505,7 +535,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=40"></script>
+  <script src="assets/js/main.js?v=41"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

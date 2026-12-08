@@ -2781,3 +2781,134 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   .mosa-grande .mosa-titulo { font-size: 1.3rem; }
   .mosaico-nota { white-space: normal; }
 }
+
+/* ===== PROGRESSIVE DISCLOSURE — AUDITORÍA APLICADA (7 dic 2026) =====
+   Tablero único (Datos de hoy + paneles en tabs/acordeón), río con
+   despliegue, Por sección en tabs, aplicable de hoy y fecha honesta
+   del análisis. Paleta de la casa: crema, tinta, verde, dorado.
+   Sin fondos nuevos fuera del sistema ni gradientes. */
+
+/* ---------- Tablero de hoy ---------- */
+.tablero { margin-top: 0.4rem; }
+.tablero[hidden] { display: none; }
+
+.tablero-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  border-bottom: 2px solid var(--tinta);
+  padding-bottom: 0.55rem;
+}
+
+.tablero-tab, .seccion-tab {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: var(--tinta-suave);
+  cursor: pointer;
+  font-family: var(--titular);
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  padding: 0.3rem 0.1rem;
+  text-transform: uppercase;
+}
+
+.tablero-tab:hover, .seccion-tab:hover { color: var(--tinta); }
+.tablero-tab.tab-activa, .seccion-tab.tab-activa {
+  border-bottom-color: var(--verde);
+  color: var(--tinta);
+}
+
+.tablero-panel { display: none; padding: 1.15rem 0 1.3rem; border-bottom: 2px solid var(--tinta); }
+.tablero-panel.panel-on { display: block; }
+.tablero-panel .pulso-lista { max-width: 52rem; }
+.sintesis-casa.tablero-panel { padding-top: 1.15rem; }
+
+/* ---------- La aplicable de hoy ---------- */
+#aplicable[hidden] { display: none; }
+.aplicable-caja {
+  background: var(--crema-2);
+  border: 1px solid var(--borde);
+  border-left: 5px solid var(--verde);
+  border-radius: var(--radio);
+  padding: 1.2rem 1.4rem 1.3rem;
+}
+.aplicable-tipo {
+  color: var(--verde);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.aplicable-herramienta {
+  color: var(--tinta);
+  font-family: var(--titular);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 0.45rem;
+  max-width: 46rem;
+}
+.aplicable-post { color: var(--tinta-tenue); font-size: 0.9rem; margin-top: 0.5rem; }
+.aplicable-accion { margin-top: 0.7rem; }
+
+/* ---------- Río con despliegue ---------- */
+.rio-resto[hidden] { display: none; }
+.rio-toggle-fila { margin-top: 0.9rem; }
+.rio-toggle {
+  background: transparent;
+  border: 1.5px solid var(--tinta);
+  border-radius: 999px;
+  color: var(--tinta);
+  cursor: pointer;
+  font-family: var(--titular);
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 0.55rem 1.3rem;
+}
+.rio-toggle:hover { background: var(--tinta); color: var(--crema); }
+.rio-toggle[hidden] { display: none; }
+
+/* ---------- Por sección en tabs ---------- */
+.seccion-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-bottom: 1rem;
+}
+.riel-panel { display: none; }
+.riel-panel.panel-on { display: block; }
+.rieles-tabs { display: block; }
+
+/* ---------- Análisis: fecha prominente si tiene más de 4 días ---------- */
+.analisis-antiguedad {
+  background: var(--crema-2);
+  border-left: 5px solid var(--dorado);
+  color: var(--tinta);
+  font-family: var(--titular);
+  font-size: 1rem;
+  font-weight: 800;
+  margin-bottom: 0.7rem;
+  max-width: 46rem;
+  padding: 0.6rem 0.9rem;
+}
+.analisis-antiguedad[hidden] { display: none; }
+
+/* ---------- Móvil ≤620px: el tablero se vuelve acordeón ---------- */
+@media (max-width: 620px) {
+  .tablero-tabs { display: none; }
+  .tablero-tab-acordeon {
+    border-bottom: 1px solid var(--borde);
+    display: block;
+    padding: 0.85rem 0.1rem;
+    text-align: left;
+    width: 100%;
+  }
+  .tablero-tab-acordeon.tab-activa { border-bottom: 1px solid var(--borde); color: var(--verde); }
+  .tablero-panel { padding: 0.9rem 0 1.1rem; }
+  .seccion-tabs { gap: 0.3rem 1rem; }
+  .aplicable-caja { padding: 1.05rem 1.1rem 1.15rem; }
+  .aplicable-herramienta { font-size: 1.05rem; }
+  .rio-toggle { text-align: center; width: 100%; }
+}

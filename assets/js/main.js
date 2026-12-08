@@ -167,15 +167,42 @@
     // exprés de días pasados sí fluyen por el río como una pieza
     // más. Sustituye también el criterio de filaRio «compacta»,
     // que ya no se usa desde la portada.
+    // DEDUPLICACIÓN CON EL MOSAICO (7 dic 2026, auditoría aplicada):
+    // TODAS las piezas de hoy ya viven arriba — la principal, el
+    // mosaico «Historias del día» y la tarjeta de La Previa —, así
+    // que el río, el único listado cronológico de la portada,
+    // arranca en la pieza más reciente que NO salió ya hoy.
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     var piezas = posts.filter(function (p) {
-      return p && p.url && p.titulo && !(p.expres && p.fecha === hoyMX);
+      return p && p.url && p.titulo && p.fecha !== hoyMX;
     }).slice(0, 10);
+    var btn = document.getElementById("rio-toggle");
     if (!piezas.length) {
       el.innerHTML = '<p class="lista-vacia">Todavía no hay piezas publicadas.</p>';
+      if (btn) btn.hidden = true;
       return;
     }
-    el.innerHTML = piezas.map(function (p) { return filaRio(p, false); }).join("");
+    // PROGRESSIVE DISCLOSURE (7 dic 2026): 5 piezas a la vista y el
+    // resto tras «Ver las últimas 10», en la misma página.
+    var visibles = piezas.slice(0, 5), resto = piezas.slice(5);
+    el.innerHTML = visibles.map(function (p) { return filaRio(p, false); }).join("") +
+      (resto.length ? '<div class="rio-resto" id="rio-resto" hidden>' +
+        resto.map(function (p) { return filaRio(p, false); }).join("") + "</div>" : "");
+    if (btn) {
+      if (!resto.length) { btn.hidden = true; }
+      else {
+        btn.hidden = false;
+        btn.textContent = "Ver las últimas 10";
+        btn.onclick = function () {
+          var r = document.getElementById("rio-resto");
+          if (!r) return;
+          var abrir = r.hidden;
+          r.hidden = !abrir;
+          btn.textContent = abrir ? "Ver menos" : "Ver las últimas 10";
+          btn.setAttribute("aria-expanded", abrir ? "true" : "false");
+        };
+      }
+    }
   }
 
   // SALA DE SITUACIÓN — mosaico «Historias del día» (4 dic 2026,
@@ -351,6 +378,19 @@
     if (res) res.textContent = pieza.resumen || "";
     var enlace = document.getElementById("analisis-enlace");
     if (enlace) { enlace.href = base() + pieza.url; enlace.hidden = false; }
+    // FRESCURA HONESTA (7 dic 2026, auditoría aplicada): si el
+    // análisis más reciente tiene más de 4 días, su fecha se
+    // muestra prominente junto al titular — jamás se presenta
+    // como «vigente» a secas una pieza vieja.
+    var aviso = document.getElementById("analisis-antiguedad");
+    if (aviso && pieza.fecha) {
+      var hoyMXa = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+      var diasA = Math.round((Date.parse(hoyMXa + "T00:00:00Z") - Date.parse(pieza.fecha + "T00:00:00Z")) / 86400000);
+      if (isFinite(diasA) && diasA > 4) {
+        aviso.textContent = "Publicado el " + fechaLarga(pieza.fecha) + " · hace " + diasA + " días";
+        aviso.hidden = false;
+      } else { aviso.hidden = true; }
+    }
   }
 
   // MÓDULO DE UPSELL ROTANTE de la portada: un solo módulo, elegido
@@ -462,12 +502,10 @@
   }
 
   function pintarPulso() {
-    var deck = document.getElementById("pulso");
+    var deck = document.getElementById("tablero");
     if (!deck) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     function traer(nombre) { return cargarJSON(nombre).catch(function () { return null; }); }
-    var visibles = 0;
-    function mostrar() { visibles++; deck.hidden = false; }
 
     traer("macro.json").then(function (d) {
       if (!d || d.generado !== hoyMX || !Array.isArray(d.items) || !d.items.length) return;
@@ -506,8 +544,7 @@
       }
       document.getElementById("macro-fuente").textContent =
         (d.fuente || "FRED") + (d.hora ? " · generado hoy " + d.hora : "");
-      document.getElementById("pulso-macro").hidden = false;
-      mostrar();
+      registrarPanel("panel-macro");
     });
 
     traer("termometro.json").then(function (d) {
@@ -523,8 +560,7 @@
       if (!lista.children.length) return;
       document.getElementById("termo-fuente").textContent =
         (d.fuente || "Kalshi y Polymarket") + (d.hora ? " · " + d.hora : "");
-      document.getElementById("pulso-termo").hidden = false;
-      mostrar();
+      registrarPanel("panel-termo");
     });
 
     traer("calendario.json").then(function (d) {
@@ -542,8 +578,7 @@
       if (!html) return;
       cuerpo.innerHTML = html;
       document.getElementById("cal-fuente").textContent = d.fuente || "Agenda verificada del día";
-      document.getElementById("pulso-cal").hidden = false;
-      mostrar();
+      registrarPanel("panel-cal");
     });
   }
 
@@ -555,7 +590,7 @@
   // lectura de mercado seguida por la casa ya resuelta. Solo
   // datos de HOY: JSON de otro día o ausente = la tira no aparece.
   function pintarSintesis() {
-    var caja = document.getElementById("sintesis-casa");
+    var caja = document.getElementById("panel-sintesis");
     if (!caja) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     cargarJSON("sintesis.json").then(function (d) {
@@ -564,8 +599,126 @@
       if (d.recibo) document.getElementById("sintesis-recibo").textContent = d.recibo;
       document.getElementById("sintesis-fuente").textContent =
         (d.fuente || "") + (d.hora ? " · " + d.hora : "");
-      caja.hidden = false;
+      registrarPanel("panel-sintesis");
     }).catch(function () { /* sin JSON, la tira no aparece */ });
+  }
+
+  // TABLERO DE HOY (7 dic 2026, auditoría aplicada — progressive
+  // disclosure): Datos de hoy (mercado.json) siempre visible y los
+  // paneles del antiguo Pulso (Macro, Termómetro, Lo que viene y la
+  // Síntesis) detrás de TABS en escritorio y de ACORDEÓN en móvil
+  // (≤620px: cada botón viaja junto a su panel y lo abre/cierra).
+  // Cada panel se registra SOLO cuando su JSON llegó bien y es de
+  // hoy (la frescura la decide quien lo pinta, como siempre): un
+  // panel sin dato no tiene botón ni hueco — nunca cifra vieja.
+  var tableroActivo = null;
+  var tableroAbiertoMovil = {};
+  function esMovilTablero() {
+    return !!(window.matchMedia && window.matchMedia("(max-width: 620px)").matches);
+  }
+  function registrarPanel(id) {
+    var tablero = document.getElementById("tablero");
+    var panel = document.getElementById(id);
+    if (!tablero || !panel) return;
+    if (!panel.classList.contains("tablero-panel-listo")) {
+      panel.classList.add("tablero-panel-listo");
+      panel.hidden = false;
+      var tabs = document.getElementById("tablero-tabs");
+      if (tabs && !tabs.querySelector('[data-panel="' + id + '"]')) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "tablero-tab";
+        b.textContent = panel.getAttribute("data-titulo") || "";
+        b.setAttribute("role", "tab");
+        b.setAttribute("data-panel", id);
+        b.addEventListener("click", function () { alTocarTablero(id); });
+        tabs.appendChild(b);
+      }
+      if (!tableroActivo) tableroActivo = id;
+      if (!Object.keys(tableroAbiertoMovil).length) tableroAbiertoMovil[id] = true;
+    }
+    tablero.hidden = false;
+    acomodarTablero();
+  }
+  function alTocarTablero(id) {
+    if (esMovilTablero()) { tableroAbiertoMovil[id] = !tableroAbiertoMovil[id]; }
+    else { tableroActivo = id; }
+    aplicarTablero();
+  }
+  function acomodarTablero() {
+    var tabs = document.getElementById("tablero-tabs");
+    var cont = document.getElementById("tablero-paneles");
+    if (!tabs || !cont) return;
+    var movil = esMovilTablero();
+    var botones = document.querySelectorAll(".tablero-tab");
+    for (var i = 0; i < botones.length; i++) {
+      var b = botones[i];
+      var panel = document.getElementById(b.getAttribute("data-panel"));
+      if (!panel) continue;
+      if (movil) { cont.insertBefore(b, panel); b.classList.add("tablero-tab-acordeon"); }
+      else { tabs.appendChild(b); b.classList.remove("tablero-tab-acordeon"); }
+    }
+    aplicarTablero();
+  }
+  function aplicarTablero() {
+    var movil = esMovilTablero();
+    var paneles = document.querySelectorAll("#tablero-paneles .tablero-panel");
+    for (var i = 0; i < paneles.length; i++) {
+      var p = paneles[i];
+      var listo = p.classList.contains("tablero-panel-listo");
+      var on = listo && (movil ? !!tableroAbiertoMovil[p.id] : p.id === tableroActivo);
+      p.classList.toggle("panel-on", on);
+    }
+    var botones = document.querySelectorAll(".tablero-tab");
+    for (var j = 0; j < botones.length; j++) {
+      var b2 = botones[j];
+      var on2 = movil ? !!tableroAbiertoMovil[b2.getAttribute("data-panel")] : b2.getAttribute("data-panel") === tableroActivo;
+      b2.classList.toggle("tab-activa", on2);
+      b2.setAttribute("aria-expanded", on2 ? "true" : "false");
+    }
+  }
+
+  // LA APLICABLE DE HOY (7 dic 2026, auditoría aplicada): la
+  // herramienta del día y el tipo del para llevar del post
+  // principal de hoy, desde los campos «herramienta» y
+  // «paraLlevarTipo» de posts.json, con enlace directo a la caja
+  // «Para copiar y aplicar» de ese post. Sin campos, no aparece.
+  function pintarAplicable(posts) {
+    var caja = document.getElementById("aplicable");
+    if (!caja || !Array.isArray(posts)) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    var cand = posts.filter(function (p) {
+      return p && p.fecha === hoyMX && p.herramienta && p.paraLlevarTipo && p.tipo !== "previa" && p.url;
+    });
+    if (!cand.length) return;
+    var post = null;
+    cand.forEach(function (p) { if (!post && p.expres) post = p; });
+    if (!post) post = cand[0];
+    document.getElementById("aplicable-tipo").textContent =
+      "Para llevar de hoy · " + post.paraLlevarTipo + " listo para copiar";
+    document.getElementById("aplicable-herramienta").textContent = post.herramienta;
+    document.getElementById("aplicable-post").textContent = "De la pieza de hoy: " + post.titulo;
+    document.getElementById("aplicable-enlace").href = base() + post.url + "#para-copiar";
+    caja.hidden = false;
+  }
+
+  // POR SECCIÓN EN TABS (7 dic 2026, auditoría aplicada): un riel
+  // visible a la vez; los datos los sigue pintando pintarRieles.
+  function activarTabsSeccion() {
+    var tabs = document.querySelectorAll(".seccion-tab");
+    if (!tabs.length) return;
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", function () {
+        var id = this.getAttribute("data-panel");
+        for (var j = 0; j < tabs.length; j++) {
+          var on = tabs[j] === this;
+          tabs[j].classList.toggle("tab-activa", on);
+          tabs[j].setAttribute("aria-expanded", on ? "true" : "false");
+          var panel = document.getElementById(tabs[j].getAttribute("data-panel"));
+          if (panel) panel.classList.toggle("panel-on", tabs[j].getAttribute("data-panel") === id);
+        }
+      });
+    }
   }
 
   // HISTORIA PRINCIPAL de la portada (rediseño «portada de medio»,
@@ -1680,7 +1833,7 @@
           // post del día y el exprés); el análisis, el módulo
           // rotante, los rieles y la racha se pintan de la misma
           // carga de posts.json.
-          pintarRio(posts); pintarMosaico(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts);
+          pintarRio(posts); pintarMosaico(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
         }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
@@ -1692,6 +1845,12 @@
       }).catch(function () { /* sin encadenado si falla la carga */ });
     }
 
+    activarTabsSeccion();
+    if (window.matchMedia) {
+      var mqTablero = window.matchMedia("(max-width: 620px)");
+      if (mqTablero.addEventListener) mqTablero.addEventListener("change", acomodarTablero);
+      else if (mqTablero.addListener) mqTablero.addListener(acomodarTablero);
+    }
     if (document.querySelector(".pieza-iconos")) pintarIconosRedes();
     if (document.getElementById("jv-prueba")) pintarJuanpaverseMini();
     if (document.getElementById("registro-mini")) pintarRegistroMini();
@@ -1739,7 +1898,7 @@
     reg.pushManager.getSubscription().then(function (sub) {
       if (sub) return; // este dispositivo ya está suscrito
       var caja = document.createElement("div");
-      caja.setAttribute("style", "position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:8px;align-items:center;background:#00343F;color:#FFFDF6;border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 6px 24px rgba(0,52,63,.35);font-family:Inter,system-ui,sans-serif;font-size:14px;");
+      caja.setAttribute("style", "position:fixed;right:14px;bottom:84px;z-index:9999;max-width:calc(100vw - 28px);display:flex;gap:8px;align-items:center;background:#00343F;color:#FFFDF6;border-radius:999px;padding:8px 10px 8px 16px;box-shadow:0 6px 24px rgba(0,52,63,.35);font-family:Inter,system-ui,sans-serif;font-size:14px;");
       var btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "Avísame de los posts nuevos";
