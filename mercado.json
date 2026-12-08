@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-07",
- "hora": "18:03",
+ "hora": "22:03",
  "items": [
   {
    "etiqueta": "S&P 500",
@@ -22,9 +22,10 @@
   },
   {
    "etiqueta": "Tesla",
-   "valor": "−10.4% · protagonista del día",
-   "fuente": "Cierre de la sesión regular · Reuters/Finnhub ($368.12, −10.36% vs cierre previo $410.65); SpaceX (SPCX) −2.9% al cierre (Reuters)",
-   "hora": "18:03"
+   "valor": "−11.1% · protagonista del día",
+   "fuente": "Sesión nocturna · Yahoo vía la Terminal de la casa ($365.25, −0.78% vs cierre regular $368.12; −11.1% vs cierre previo $410.65); SpaceX (SPCX) +0.5% en la noche ($128.85 vs $128.20 del cierre regular)",
+   "hora": "22:03",
+   "nocturno": true
   },
   {
    "etiqueta": "Empleo BLS nov.",
@@ -33,5 +34,6 @@
    "hora": "07:30",
    "cerrado": true
   }
- ]
+ ],
+ "sesionNocturna": true
 }
