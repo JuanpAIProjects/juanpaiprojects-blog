@@ -291,6 +291,20 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 form p:has(> .boton), form p:has(> button) { margin-top: 1rem; }
 form > button.boton, form > .boton[type="submit"] { margin-top: 1rem; }
 
+/* PUERTA DE AIRE ENTRE BOTONES (9 dic 2026 — corrección de la
+   corrección: la puerta anterior cubría campo→botón, pero los
+   PARES de botones-enlace dentro de un mismo <p> («Armar mi
+   watchlist ahora» + «Ver el registro de la casa» en
+   Herramientas y el par Pedir/Volver de las 10 páginas de
+   ticker) son inline-block sin margen vertical: en escritorio
+   caben en una línea y en móvil se apilan TOCÁNDOSE. Juanpa lo
+   vio en su iPhone el 9 dic a las 15:15, con captura, después
+   de que la verificación de escritorio diera todo por bueno.
+   Regla compartida: todo <p> que contiene botones-enlace se
+   vuelve fila flexible con 0.6rem de aire entre botones, en
+   cualquier dirección que envuelva. */
+p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+
 .enlace-suave {
   font-size: 0.85rem;
   font-weight: 600;
