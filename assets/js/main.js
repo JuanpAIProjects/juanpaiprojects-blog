@@ -1162,9 +1162,15 @@
   // canon-breaking §10: el breaking refresca en cada barrido si un
   // dato se movió y el post-auto de las 12:16 lo garantiza al
   // mediodía). Un ítem con «cerrado: true» es un dato de evento ya
-  // publicado (p. ej. el empleo BLS de las 7:30): su contexto se
-  // rotula «Dato cerrado del día» y su hora es la de publicación —
-  // ninguna fila finge seguir pasando. Y el cliente re-consulta el
+  // publicado (p. ej. el empleo BLS de las 7:30): su hora es la de
+  // publicación y su rótulo lleva SIEMPRE su fecha de publicación
+  // («Dato cerrado · publicado vie 4 dic, 7:30»). La frase «del
+  // día» solo puede aparecer si su «fecha_publicacion» es hoy
+  // (regla del 9 dic 2026, §10.14 de canon-breaking.md: el empleo
+  // del 4 dic se seguía rotulando «del día» el 9 dic). Un cerrado
+  // sin «fecha_publicacion» es una anomalía de producción: jamás
+  // se rotula «del día»; se pinta «fecha no registrada» y se avisa
+  // por consola. Ninguna fila finge seguir pasando. Y el cliente re-consulta el
   // JSON cada 12 minutos SOLO con la pestaña visible (0.9 KB por
   // consulta): el sello avanza cuando un job empuja dato nuevo, a
   // costo despreciable de ancho de banda; sin pestaña visible no
@@ -1348,7 +1354,22 @@
         var partes = String(i.valor).split(" · ");
         var val = partes.shift();
         var ctx = partes.join(" · ");
-        if (i.cerrado) ctx = "Dato cerrado del día" + (ctx ? " · " + ctx : "");
+        if (i.cerrado) {
+          // PUERTA §10.14 (9 dic 2026): «del día» solo si el dato se
+          // publicó hoy; en cualquier otro caso el rótulo lleva la
+          // fecha explícita, y sin fecha_publicacion no se inventa.
+          if (i.fecha_publicacion && i.fecha_publicacion === hoy) {
+            ctx = "Dato cerrado del día" + (ctx ? " · " + ctx : "");
+          } else if (i.fecha_publicacion) {
+            var fp = partirFecha(i.fecha_publicacion);
+            var DIAS_CORTO = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+            var dow = new Date(Date.UTC(fp.anio, fp.mes, fp.dia)).getUTCDay();
+            ctx = "Dato cerrado · publicado " + DIAS_CORTO[dow] + " " + fp.dia + " " + MESES_CORTOS[fp.mes] + (i.hora ? ", " + i.hora : "") + (ctx ? " · " + ctx : "");
+          } else {
+            if (window.console && console.warn) console.warn("mercado.json: ítem cerrado sin fecha_publicacion (anomalía §10.14):", i.etiqueta);
+            ctx = "Dato cerrado · fecha de publicación no registrada" + (ctx ? " · " + ctx : "");
+          }
+        }
         if (i.nocturno) ctx = "Sesión nocturna" + (ctx ? " · " + ctx : "");
         return '<li><span class="pulso-etq">' + esc(i.etiqueta) + "</span>" +
           '<span class="pulso-val">' + esc(val) + "</span>" +

@@ -278,6 +278,19 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 .boton-claro:hover { background: var(--crema); color: var(--tinta); }
 
+/* Aire obligatorio antes del botón de acción de un formulario
+   (9 dic 2026 — puerta «ningún botón de acción pegado a su
+   campo/bloque anterior», canon-blog.md): el reset global deja
+   los <p> en 0 y varios formularios envuelven su botón de envío
+   en un <p> tras el último input (calculadoras de Herramientas,
+   Juanpanalisis, watchlist), así que el botón nacía pegado al
+   campo. La corrección vive aquí, en el CSS compartido, no en
+   parches por página: todo <p> de formulario que contiene solo
+   el botón de acción lleva 1rem de aire arriba, y un botón de
+   acción hijo directo de un formulario, también. */
+form p:has(> .boton), form p:has(> button) { margin-top: 1rem; }
+form > button.boton, form > .boton[type="submit"] { margin-top: 1rem; }
+
 .enlace-suave {
   font-size: 0.85rem;
   font-weight: 600;
