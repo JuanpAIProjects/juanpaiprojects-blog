@@ -115,8 +115,8 @@
     <section class="hero hero-arranque">
       <p class="kicker"><span class="kicker-linea"></span>JUANPAUTOMATIZA · Formulario de arranque</p>
       <h1>Cuéntanos todo, <em>en un solo paso.</em></h1>
-      <p class="lede">Si ya platicamos por mensaje directo, este es tu siguiente paso: un formulario de un minuto donde nos dejas todo lo que tu sistema necesita para nacer — tu material, tus canales, tus fuentes. <strong>Todo se puede saltar</strong>, menos cómo contactarte: lo que no va hoy se resuelve después, sin trabar nada.</p>
-      <p class="tip-arranque"><strong>Tip:</strong> son 10 preguntas rápidas y casi todo se puede saltar: lo que no tengas a la mano lo resolvemos después, sin trabar nada.</p>
+      <p class="lede">Si ya platicamos por mensaje directo, este es tu siguiente paso: un formulario en un solo paso donde nos dejas todo lo que tu sistema necesita para nacer — tu material, tus canales, tus fuentes. <strong>Todo se puede saltar</strong>, menos cómo contactarte: lo que no va hoy se resuelve después, sin trabar nada.</p>
+      <p class="tip-arranque"><strong>Tip:</strong> son 11 preguntas rápidas y casi todo se puede saltar: lo que no tengas a la mano lo resolvemos después, sin trabar nada.</p>
     </section>
 
     <form class="arranque-form" name="arranque-en-automatico" method="POST" action="/arranque-gracias.html"
@@ -157,6 +157,18 @@
             <label for="f-pais">¿Dónde está tu audiencia?</label>
             <input type="text" id="f-pais" name="pais" placeholder="Ej.: México / todo el mundo">
           </div>
+        </div>
+        <div class="solo" style="margin-top: 0.8rem;">
+          <label for="f-mal-dia">Describe a UNA persona real de tu gente: ¿cómo es un mal día para ella?</label>
+          <textarea id="f-mal-dia" name="mal-dia-de-tu-gente" rows="2" placeholder="Ej.: es dueña de un salón y el domingo en la noche todavía no sabe cuánto ganó el fin de semana"></textarea>
+        </div>
+        <div class="solo" style="margin-top: 0.8rem;">
+          <label for="f-sus-palabras">¿Cómo lo dice ella cuando se queja con un amigo? (sus palabras, no las tuyas)</label>
+          <textarea id="f-sus-palabras" name="palabras-de-tu-gente" rows="2" placeholder="Ej.: «todo lo traigo en la cabeza y en mil chats»"></textarea>
+        </div>
+        <div class="solo" style="margin-top: 0.8rem;">
+          <label for="f-ya-intento">¿Qué ya intentó para resolverlo y no le funcionó?</label>
+          <textarea id="f-ya-intento" name="lo-que-ya-intento" rows="2" placeholder="Ej.: una libreta, un Excel que nadie llena, una app que dejó a la semana"></textarea>
         </div>
       </div>
 
@@ -230,7 +242,48 @@
       </div>
 
       <div class="campo">
-        <p class="campo-titulo"><span class="campo-num">10.</span>¿Cómo quieres revisar?</p>
+        <p class="campo-titulo"><span class="campo-num">10.</span>Tu historia y tu marca, en tus palabras</p>
+        <p class="campo-ayuda">Esto es lo que convierte tu sistema en TUYO y no en una plantilla: de aquí sale tu documento de marca, el que lee cada pieza antes de escribirse. Todo se puede saltar y completarlo en la llamada de arranque (unos 10 minutos por tema), pero lo que dejes aquí adelanta todo.</p>
+        <div class="solo" style="margin-bottom: 0.8rem;">
+          <label for="f-historia">Tu historia: ¿qué viviste que tu gente está viviendo hoy? ¿Qué momento lo cambió? ¿Qué resultados puedes señalar, tuyos o de gente que ayudaste?</label>
+          <textarea id="f-historia" name="tu-historia" rows="3" placeholder="Ej.: operé dos años con libretas; el día que perdí una cotización por no encontrarla, monté mi sistema"></textarea>
+        </div>
+        <div class="solo" style="margin-bottom: 0.8rem;">
+          <label for="f-formaron">¿Quiénes formaron tu manera de pensar? (personas, autores o cuentas que nunca te saltas; la idea a la que siempre vuelves; quién te cambió la cabeza aunque ya no estés de acuerdo)</label>
+          <textarea id="f-formaron" name="quienes-te-formaron" rows="3" placeholder="Una por línea, si puedes"></textarea>
+        </div>
+        <div class="solo" style="margin-bottom: 0.8rem;">
+          <label for="f-pilares">Tus pilares: ¿de qué podrías hablar por horas? ¿Cuáles 2 o 3 importan más, y qué ves tú en cada uno que nadie más en tu tema ve? ¿Qué te piden consejo más seguido, y qué explicas una y otra vez?</label>
+          <textarea id="f-pilares" name="tus-pilares" rows="3"></textarea>
+        </div>
+        <div class="solo" style="margin-bottom: 0.8rem;">
+          <label for="f-mision">Tu misión y tus creencias: en una frase, ¿qué quieres ayudar a lograr? ¿Qué crees que casi nadie en tu campo cree? ¿Qué consejo común de tu campo crees que está mal?</label>
+          <textarea id="f-mision" name="tu-mision-y-creencias" rows="3"></textarea>
+        </div>
+        <div class="solo" style="margin-bottom: 0.8rem;">
+          <label for="f-contra">¿Contra qué estás? No una empresa ni una persona: la forma de vivir o de trabajar que daña a tu gente, la vida de la que quieres ayudarla a salir, el mito o hábito que borrarías si pudieras.</label>
+          <textarea id="f-contra" name="contra-que-estas" rows="3"></textarea>
+        </div>
+        <div class="solo" style="margin-bottom: 0.8rem;">
+          <label for="f-ahora">¿Por qué ahora? ¿Qué cambió hace poco en tu tema que casi nadie ha notado?</label>
+          <textarea id="f-ahora" name="por-que-ahora" rows="2"></textarea>
+        </div>
+        <div class="solo" style="margin-bottom: 0.8rem;">
+          <label for="f-destino">¿A dónde llevas a tu gente? ¿Cómo es su vida diaria cinco años después de seguirte? ¿Cómo se llamaría a sí misma en su bio? Y tú, ¿qué papel juegas: guía, quien documenta el camino, o quien escapó de la misma trampa y volvió con el mapa?</label>
+          <textarea id="f-destino" name="a-donde-llevas" rows="3"></textarea>
+        </div>
+        <div class="solo" style="margin-bottom: 0.8rem;">
+          <label for="f-vocabulario">Tu vocabulario propio: 5 a 12 reglas que tu gente ideal cree y sigue cada día, y los nombres que TÚ inventaste para tus ideas, métodos o problemas (con su significado en una línea cada uno).</label>
+          <textarea id="f-vocabulario" name="tu-vocabulario" rows="3" placeholder="Ej.: «la cuenta del desorden» = lo que te cuesta al mes no tener sistema"></textarea>
+        </div>
+        <div class="solo">
+          <label for="f-operacion">Si es empresa (o también si es tu proyecto): ¿qué parte de tu operación te quita más tiempo hoy y quisieras ver ordenada en un sistema propio?</label>
+          <textarea id="f-operacion" name="operacion-a-ordenar" rows="2" placeholder="Ej.: las cotizaciones viven en WhatsApp y nadie sabe en qué va cada una"></textarea>
+        </div>
+      </div>
+
+      <div class="campo">
+        <p class="campo-titulo"><span class="campo-num">11.</span>¿Cómo quieres revisar?</p>
         <div class="opciones">
           <label class="opcion"><input type="radio" name="revision" value="Aprobar cada pieza"> Aprobar cada pieza</label>
           <label class="opcion"><input type="radio" name="revision" value="Aprobar por semana"> Aprobar por semana</label>
