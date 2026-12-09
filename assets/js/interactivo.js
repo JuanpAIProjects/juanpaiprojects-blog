@@ -42,27 +42,47 @@
     return viva;
   }
   document.querySelectorAll("[data-constancia]").forEach(function (el) {
-    var guardados = leer("jp_guardados", []);
-    var txt = "<p class=\"int-etq\">Tu constancia</p>" +
-      "<p class=\"int-estado\">Llevas <strong>" + rachaActual() + (rachaActual() === 1 ? " semana" : " semanas") +
-      "</strong> de constancia lectora en este navegador (" + visitas.length + (visitas.length === 1 ? " semana" : " semanas") +
-      " con visita en total). Una semana sin venir no te corta la racha: hay una semana de gracia.</p>" +
-      "<p class=\"int-estado\">Guardados en este navegador: <strong>" + guardados.length + "</strong>.</p>" +
-      "<p><button type=\"button\" class=\"int-btn\" data-guardar-esta>Guardar esta página</button></p>" +
-      "<div class=\"int-correo\"><p class=\"int-estado\">¿Quieres tu constancia en otro dispositivo? Deja tu correo y te la vinculamos; nunca se pide para empezar.</p>" +
-      "<form name=\"constancia-rescate\" method=\"POST\" data-netlify=\"true\" action=\"/gracias.html\">" +
-      "<input type=\"hidden\" name=\"form-name\" value=\"constancia-rescate\">" +
-      "<input type=\"hidden\" name=\"semanas\" value=\"" + visitas.join(",") + "\">" +
-      "<input type=\"email\" name=\"email\" required placeholder=\"tu@correo.com\" autocomplete=\"email\"> " +
-      "<button type=\"submit\" class=\"int-btn\">Vincular mi constancia</button></form></div>";
-    el.innerHTML = txt;
-    var b = el.querySelector("[data-guardar-esta]");
-    if (b) b.addEventListener("click", function () {
-      var g = leer("jp_guardados", []);
-      var url = location.pathname, tit = document.title;
-      if (!g.some(function (x) { return x.url === url; })) { g.push({ url: url, titulo: tit, fecha: new Date().toISOString().slice(0, 10) }); guardar("jp_guardados", g); }
-      b.textContent = "Guardada"; b.setAttribute("aria-pressed", "true");
-    });
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function pintarConstancia() {
+      var guardados = leer("jp_guardados", []);
+      var urlActual = location.pathname;
+      var yaGuardada = guardados.some(function (x) { return x.url === urlActual; });
+      var lista = guardados.length
+        ? "<ul style=\"line-height:1.8;padding-left:20px;margin:.4rem 0;\">" + guardados.map(function (x, i) {
+            return "<li><a href=\"" + esc(x.url) + "\">" + esc(x.titulo || x.url) + "</a> <span class=\"int-estado\">(" + esc(x.fecha || "") + ")</span> " +
+              "<button type=\"button\" class=\"int-btn\" data-quitar-guardado=\"" + i + "\" aria-label=\"Quitar de guardados\">Quitar</button></li>";
+          }).join("") + "</ul>"
+        : "<p class=\"int-estado\">Todavía no guardas ninguna página: con el botón de abajo guardas esta, y aquí mismo vas a ver tu lista.</p>";
+      el.innerHTML = "<p class=\"int-etq\">Tu constancia</p>" +
+        "<p class=\"int-estado\">Llevas <strong>" + rachaActual() + (rachaActual() === 1 ? " semana" : " semanas") +
+        "</strong> de constancia lectora en este navegador (" + visitas.length + (visitas.length === 1 ? " semana" : " semanas") +
+        " con visita en total). Una semana sin venir no te corta la racha: hay una semana de gracia.</p>" +
+        "<p class=\"int-estado\">Guardados en este navegador: <strong data-guardados-conteo>" + guardados.length + "</strong>.</p>" +
+        "<div data-guardados-lista>" + lista + "</div>" +
+        "<p><button type=\"button\" class=\"int-btn\" data-guardar-esta aria-pressed=\"" + (yaGuardada ? "true" : "false") + "\">" + (yaGuardada ? "Guardada" : "Guardar esta página") + "</button></p>" +
+        "<div class=\"int-correo\"><p class=\"int-estado\">¿Quieres tu constancia en otro dispositivo? Deja tu correo y te la vinculamos; nunca se pide para empezar.</p>" +
+        "<form name=\"constancia-rescate\" method=\"POST\" data-netlify=\"true\" action=\"/gracias.html\">" +
+        "<input type=\"hidden\" name=\"form-name\" value=\"constancia-rescate\">" +
+        "<input type=\"hidden\" name=\"semanas\" value=\"" + visitas.join(",") + "\">" +
+        "<input type=\"email\" name=\"email\" required placeholder=\"tu@correo.com\" autocomplete=\"email\"> " +
+        "<button type=\"submit\" class=\"int-btn\">Vincular mi constancia</button></form></div>";
+      var b = el.querySelector("[data-guardar-esta]");
+      if (b) b.addEventListener("click", function () {
+        var g = leer("jp_guardados", []);
+        var url = location.pathname, tit = document.title;
+        if (!g.some(function (x) { return x.url === url; })) { g.push({ url: url, titulo: tit, fecha: new Date().toISOString().slice(0, 10) }); guardar("jp_guardados", g); }
+        pintarConstancia();
+      });
+      el.querySelectorAll("[data-quitar-guardado]").forEach(function (qb) {
+        qb.addEventListener("click", function () {
+          var g = leer("jp_guardados", []);
+          g.splice(+qb.getAttribute("data-quitar-guardado"), 1);
+          guardar("jp_guardados", g);
+          pintarConstancia();
+        });
+      });
+    }
+    pintarConstancia();
   });
 
   /* ---- Votos (P2 La Previa / P3 Juanpanalisis): voto + convicción
