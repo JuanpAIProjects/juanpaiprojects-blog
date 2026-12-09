@@ -150,4 +150,48 @@
     r.innerHTML = "<p>El desorden operativo te cuesta, estimado: <strong>" + fmt(mes) + " al mes</strong> · <strong>" + fmt(anio) + " al año</strong>.</p><p>Son " + (horas * personas * 4.33).toFixed(1) + " horas al mes repartidas entre " + personas + (personas === 1 ? " persona" : " personas") + ", a " + fmt(costo) + " la hora.</p><p>Si un sistema ordenara solo la mitad de ese tiempo, el ahorro estimado sería " + fmt(mes / 2) + " al mes.</p>";
     var cta = document.getElementById("do-cta"); if (cta) cta.hidden = false;
   });
+
+  /* ---- Mi watchlist (P6 ampliada): selección anónima en
+     localStorage (máx. 10) sobre universo.json, el único JSON que
+     la casa genera en su refresco diario. Costo por visitante: cero;
+     ningún dato ni análisis se genera por visita. ---- */
+  var wlTarjetas = document.getElementById("watchlist-tarjetas");
+  if (wlTarjetas) {
+    fetch("universo.json").then(function (r) { return r.json(); }).then(function (d) {
+      var universo = (d && d.universo) || [];
+      var porTicker = {}; universo.forEach(function (u) { porTicker[u.ticker] = u; });
+      var sel = leer("jp_watchlist", ["NVDA", "SPCX", "GOOGL"]);
+      function pintar() {
+        var cont = document.getElementById("watchlist-conteo");
+        if (cont) cont.textContent = "Tu lista: " + sel.length + " de 10 símbolos.";
+        document.querySelectorAll("[data-wl]").forEach(function (b) {
+          b.setAttribute("aria-pressed", sel.indexOf(b.getAttribute("data-wl")) !== -1 ? "true" : "false");
+        });
+        if (!sel.length) { wlTarjetas.innerHTML = "<p class=\"int-estado\">Tu lista está vacía: marca símbolos del universo de abajo.</p>"; return; }
+        wlTarjetas.innerHTML = sel.map(function (tk) {
+          var u = porTicker[tk]; if (!u) return "";
+          var precio = u.precio ? "<p><strong>" + u.precio + "</strong>" + (u.cambio ? " · " + u.cambio : "") + "</p>" : "<p>Precio: la casa aún no ha publicado una referencia propia de este símbolo.</p>";
+          var tits = (u.titulares || []).map(function (t) { return "<li><a href=\"" + t.url + "\">" + t.titulo + "</a> · " + t.fecha + "</li>"; }).join("");
+          return "<article class=\"int-bloque\" style=\"margin:.8rem 0;\"><p class=\"int-etq\">" + u.ticker + " · " + u.nombre + "</p>" + precio +
+            "<p>Semáforo de la casa: " + u.semaforo + ".</p>" +
+            (tits ? "<p style=\"margin-bottom:.2rem;\">En el archivo propio:</p><ul style=\"line-height:1.7;padding-left:20px;margin-top:0;\">" + tits + "</ul>" : "<p>El archivo propio aún no lo menciona.</p>") +
+            "<p class=\"pulso-fuente\">Fuente: " + u.fuente + ".</p></article>";
+        }).join("");
+      }
+      var caja = document.getElementById("watchlist-universo");
+      if (caja) {
+        caja.innerHTML = universo.map(function (u) { return "<button type=\"button\" class=\"int-btn\" data-wl=\"" + u.ticker + "\" aria-pressed=\"false\">" + u.ticker + "</button>"; }).join("");
+        caja.querySelectorAll("[data-wl]").forEach(function (b) {
+          b.addEventListener("click", function () {
+            var tk = b.getAttribute("data-wl"), i = sel.indexOf(tk);
+            if (i !== -1) sel.splice(i, 1);
+            else if (sel.length < 10) sel.push(tk);
+            else { var c = document.getElementById("watchlist-conteo"); if (c) c.textContent = "Tu lista ya tiene 10 símbolos: quita uno para agregar otro."; return; }
+            guardar("jp_watchlist", sel); pintar();
+          });
+        });
+      }
+      pintar();
+    }).catch(function () { wlTarjetas.innerHTML = "<p class=\"int-estado\">No se pudo cargar el universo de la casa.</p>"; });
+  }
 })();

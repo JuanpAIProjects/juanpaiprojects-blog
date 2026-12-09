@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi watchlist — JuanpAI Projects</title>
+  <meta name="description" content="Arma tu propia lista de hasta 10 tickers del universo curado de la casa (50 símbolos) y mira su precio, su semáforo y los titulares del archivo propio. Anónimo, en tu navegador, sin cuenta y sin IA por visitante.">
+  <link rel="canonical" href="https://juanpaiprojects.netlify.app/watchlist.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JuanpAI Projects">
+  <meta property="og:title" content="Mi watchlist — JuanpAI Projects">
+  <meta property="og:description" content="Tu lista de hasta 10 tickers, con el precio y el semáforo que la casa publica en su refresco diario. Sin cuenta, sin costo, sin análisis generado por visitante.">
+  <meta property="og:url" content="https://juanpaiprojects.netlify.app/watchlist.html">
+  <meta property="og:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Mi watchlist — JuanpAI Projects">
+  <meta name="twitter:description" content="Arma tu watchlist con el universo curado de la casa: precio, semáforo y titulares propios.">
+  <meta name="twitter:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
+  <script>document.documentElement.className += " con-js";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=41">
+  <link rel="stylesheet" href="assets/css/interactivo.css?v=1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#00343F">
+</head>
+<body>
+<header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="index.html" aria-label="JuanpAI Projects — Inicio">
+        <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
+        <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
+      </a>
+      <a class="boton boton-solido nav-boton" href="index.html#suscripcion">Suscribirme</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav-inicio" href="index.html">Inicio</a>
+        <a href="archivo.html">Archivo</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="juanpanalisis.html">JUANPANALISIS</a>
+        <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
+        <a href="juanpautomatiza.html">JUANPAUTOMATIZA</a>
+        <a href="juanpayuda.html">JUANPAYUDA</a>
+        <a href="juanpaverse.html">JUANPAVERSE</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section class="hero" style="padding-bottom: 2.4rem;">
+      <p class="kicker"><span class="kicker-linea"></span>Herramienta · Mi watchlist</p>
+      <h1>Tu lista, <em>con los datos de la casa.</em></h1>
+      <p class="lede">Elige hasta 10 símbolos del universo curado de la casa — 50 en total: los 10 tickers de la casa, los índices y ETFs principales y las acciones más seguidas — y mira su precio, su semáforo y los titulares del archivo propio que los mencionan. Tu selección se guarda solo en tu navegador: sin cuenta, sin correo y sin costo. Ningún análisis se genera por visitante: todos leen el mismo JSON que la casa genera en su refresco diario, y donde la casa aún no ha publicado precio, la tarjeta lo dice en vez de inventarlo.</p>
+    </section>
+    <section class="int-bloque" aria-label="Mi watchlist">
+      <p class="int-etq">Mi watchlist</p>
+      <div id="watchlist-tarjetas"><p class="int-estado">Cargando el universo de la casa…</p></div>
+    </section>
+    <section aria-label="Universo curado">
+      <h2>El universo curado (50 símbolos)</h2>
+      <p>Marca hasta 10. Tu lista queda guardada en este navegador y se actualiza sola con cada refresco diario del blog.</p>
+      <div id="watchlist-universo" class="int-opciones"></div>
+      <p class="int-estado" id="watchlist-conteo"></p>
+    </section>
+    <section class="int-bloque" aria-label="Fuera del universo">
+      <p class="int-etq">¿Tu ticker no está en el universo?</p>
+      <p>No inventamos su dato: fuera del universo curado no hay precio ni semáforo aquí. Para ese caso está el canal de siempre: <a href="juanpanalisis.html">pide su Juanpanalisis</a> — el examen de calidad de negocio, gratis por correo en 24 a 48 horas.</p>
+    </section>
+    <aside class="int-bloque" data-constancia aria-label="Tu constancia lectora"></aside>
+  </main>
+<footer class="pie">
+    <div class="contenedor pie-grid pie-grid--dos">
+      <div>
+        <a class="pie-logo" href="index.html" aria-label="JuanpAI Projects — Inicio">
+          <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+        </a>
+        <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
+      </div>
+      <div>
+        <p class="pie-titulo">El blog</p>
+        <nav class="pie-nav" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="archivo.html">Archivo de posts</a>
+          <a href="empieza-aqui.html">Empieza aquí</a>
+          <a href="archivo.html?tema=Finanzas%20personales">Finanzas personales</a>
+          <a href="archivo.html?tema=Motivaci%C3%B3n">Motivación</a>
+          <a href="sobre-mi.html">Sobre mí</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="mediakit.html">Media kit</a>
+          <a href="asi-verificamos.html">Así verificamos</a>
+          <a href="aviso-privacidad.html">Aviso de privacidad</a>
+          <a href="pronosticos.html">Pronósticos</a>
+          <a href="juanpanalisis.html">JUANPANALISIS a pedido</a>
+          <a href="juanpautomatiza.html">JUANPAUTOMATIZA: sistemas que se publican solos</a>
+          <a href="juanpayuda.html">JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
+          <a href="juanpalgoritmo.html">JUANPALGORITMO: el motor de la casa</a>
+          <a href="juanpaverse.html">JUANPAVERSE: todo el universo en una página</a>
+          <a href="quiz-corre-solo.html">Quiz: ¿podría marchar solo?</a>
+          <a href="quiz.html">Quiz: tu exposición a la IA</a>
+        </nav>
+      </div>
+      <!-- La botonera de redes salió del pie (3 dic 2026): vive en
+           la tarjeta de JUANPAVERSE de la vitrina de la portada,
+           que es la sección que enseña lo último de cada red. -->
+    </div>
+    <div class="contenedor pie-base">
+      <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
+      <p>Escrito desde proyectos reales, no desde un escritorio de consultoría.</p>
+      <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js?v=40"></script>
+  <script defer src="assets/js/interactivo.js?v=1"></script>
+</body>
+</html>

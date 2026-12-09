@@ -1,0 +1,824 @@
+{
+ "generado": "2026-12-09",
+ "fuente": "Un solo JSON para todos los visitantes, generado en el refresco diario del blog desde los datos que la casa ya publica (mercado.json y el archivo propio). Sin datos por visitante y sin IA por visitante: el costo por visitante es cero.",
+ "universo": [
+  {
+   "ticker": "NVDA",
+   "nombre": "NVIDIA",
+   "tipo": "accion",
+   "precio": "US$129.26",
+   "cambio": "−1.2% en la sesión del 8 de diciembre de 2026",
+   "semaforo": "Examen de calidad de la casa: 100/100 (2 dic 2026)",
+   "fuente": "Cobertura en desarrollo de la casa, 8 dic 2026",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
+     "url": "posts/2026-12-09-la-previa.html",
+     "fecha": "2026-12-09"
+    },
+    {
+     "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-08-la-previa.html",
+     "fecha": "2026-12-08"
+    },
+    {
+     "titulo": "SpaceX rentó las GPU: el mercado ya votó",
+     "url": "posts/2026-12-08-spacex-rento-gpu-mercado-voto.html",
+     "fecha": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "ticker": "SPCX",
+   "nombre": "SpaceX",
+   "tipo": "accion",
+   "precio": "US$135.13 al cierre regular · US$131.86 en sesión nocturna",
+   "cambio": "−2.4% en la sesión nocturna del 9 de diciembre de 2026",
+   "semaforo": "Sin examen de calidad publicado todavía",
+   "fuente": "mercado.json de la casa, 9 dic 2026, 06:03",
+   "titulares": [
+    {
+     "titulo": "SpaceX rentó las GPU: el mercado ya votó",
+     "url": "posts/2026-12-08-spacex-rento-gpu-mercado-voto.html",
+     "fecha": "2026-12-08"
+    },
+    {
+     "titulo": "Tesla y SpaceX rompen: la fusión más grande de la historia no va",
+     "url": "posts/2026-12-07-tesla-spacex-rompen-fusion.html",
+     "fecha": "2026-12-07"
+    },
+    {
+     "titulo": "SpaceX se financia como un hyperscaler de IA: US$51,300 millones en GPU rentadas a Apollo",
+     "url": "posts/2026-12-06-spacex-renta-gpus-apollo.html",
+     "fecha": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "ticker": "GOOGL",
+   "nombre": "Alphabet · Google",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Examen de calidad de la casa: 90/100 (2 dic 2026)",
+   "fuente": "Juanpanalisis de la casa, 2 dic 2026",
+   "titulares": [
+    {
+     "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+     "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+     "fecha": "2026-12-06"
+    },
+    {
+     "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
+     "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "Berkshire sin Buffett: el día después ya estaba diseñado",
+     "url": "posts/2026-12-03-berkshire-sin-buffett.html",
+     "fecha": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "ticker": "TSM",
+   "nombre": "TSMC",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-08-la-previa.html",
+     "fecha": "2026-12-08"
+    },
+    {
+     "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-07-la-previa.html",
+     "fecha": "2026-12-07"
+    },
+    {
+     "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+     "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+     "fecha": "2026-12-06"
+    }
+   ]
+  },
+  {
+   "ticker": "WMT",
+   "nombre": "Walmart",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Examen de calidad de la casa: 90/100 (2 dic 2026)",
+   "fuente": "Juanpanalisis de la casa, 2 dic 2026",
+   "titulares": [
+    {
+     "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+     "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+     "fecha": "2026-12-06"
+    },
+    {
+     "titulo": "Corrección oficial: la IA no se cayó, se cayó el precio que pagaban por ella",
+     "url": "posts/2026-11-21-correccion-oficial-ia.html",
+     "fecha": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "ticker": "QTUM",
+   "nombre": "Defiance Quantum ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "IDNA",
+   "nombre": "iShares Genomics ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "BOTZ",
+   "nombre": "Global X Robotics & AI ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "URNM",
+   "nombre": "Sprott Uranium Miners ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "CIBR",
+   "nombre": "First Trust Cybersecurity ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+     "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+     "fecha": "2026-12-06"
+    },
+    {
+     "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
+     "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am",
+     "url": "posts/2026-12-03-la-previa.html",
+     "fecha": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "ticker": "SPY",
+   "nombre": "SPDR S&P 500 ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Su índice, el S&P 500, cerró en 7,257.08 (+0.5%) el 8 dic 2026",
+   "fuente": "mercado.json de la casa, 9 dic 2026",
+   "titulares": [
+    {
+     "titulo": "Corrección oficial: la IA no se cayó, se cayó el precio que pagaban por ella",
+     "url": "posts/2026-11-21-correccion-oficial-ia.html",
+     "fecha": "2026-11-21"
+    }
+   ]
+  },
+  {
+   "ticker": "QQQ",
+   "nombre": "Invesco QQQ (Nasdaq-100)",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Su índice, el Nasdaq, cerró en 24,026.11 (+0.8%) el 8 dic 2026",
+   "fuente": "mercado.json de la casa, 9 dic 2026",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-08-la-previa.html",
+     "fecha": "2026-12-08"
+    },
+    {
+     "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-07-la-previa.html",
+     "fecha": "2026-12-07"
+    },
+    {
+     "titulo": "Tesla y SpaceX rompen: la fusión más grande de la historia no va",
+     "url": "posts/2026-12-07-tesla-spacex-rompen-fusion.html",
+     "fecha": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "ticker": "DIA",
+   "nombre": "SPDR Dow Jones ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Su índice, el Dow Jones, cerró en 50,738.80 (+0.6%) el 8 dic 2026",
+   "fuente": "mercado.json de la casa, 9 dic 2026",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-08-la-previa.html",
+     "fecha": "2026-12-08"
+    },
+    {
+     "titulo": "LA PREVIA: el empleo de noviembre sale hoy a las 7:30 am y la Fed decide en 5 días",
+     "url": "posts/2026-12-04-la-previa.html",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am",
+     "url": "posts/2026-12-03-la-previa.html",
+     "fecha": "2026-12-03"
+    }
+   ]
+  },
+  {
+   "ticker": "IWM",
+   "nombre": "iShares Russell 2000 ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "VOO",
+   "nombre": "Vanguard S&P 500 ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "XLK",
+   "nombre": "Technology Select Sector SPDR",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "SMH",
+   "nombre": "VanEck Semiconductor ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "ARKK",
+   "nombre": "ARK Innovation ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "GLD",
+   "nombre": "SPDR Gold Shares",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+     "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+     "fecha": "2026-12-06"
+    },
+    {
+     "titulo": "Berkshire sin Buffett: el día después ya estaba diseñado",
+     "url": "posts/2026-12-03-berkshire-sin-buffett.html",
+     "fecha": "2026-12-03"
+    },
+    {
+     "titulo": "Bad Bunny: el número uno del mundo sin lanzar nada en 506 días",
+     "url": "posts/2026-12-02-bad-bunny-economia-benito.html",
+     "fecha": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "ticker": "TLT",
+   "nombre": "iShares 20+ Year Treasury ETF",
+   "tipo": "etf",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "AAPL",
+   "nombre": "Apple",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
+     "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "¿Funcionó el bloqueo? China entrenó sin Nvidia y el modelo ya es de todos",
+     "url": "posts/2026-11-29-bloqueo-china-sin-nvidia.html",
+     "fecha": "2026-11-29"
+    },
+    {
+     "titulo": "OpenAI demandó a Apple: la guerra de la IA ya se pelea por la gente y por las fábricas",
+     "url": "posts/2026-11-28-openai-demanda-apple.html",
+     "fecha": "2026-11-28"
+    }
+   ]
+  },
+  {
+   "ticker": "MSFT",
+   "nombre": "Microsoft",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
+     "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "81,310 millones en un día: hoy la IA tiene precio de bolsa",
+     "url": "posts/2026-11-19-anthropic-ipo-mas-grande.html",
+     "fecha": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "ticker": "AMZN",
+   "nombre": "Amazon",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
+     "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
+     "fecha": "2026-12-04"
+    },
+    {
+     "titulo": "81,310 millones en un día: hoy la IA tiene precio de bolsa",
+     "url": "posts/2026-11-19-anthropic-ipo-mas-grande.html",
+     "fecha": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "ticker": "META",
+   "nombre": "Meta",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "El examen de los agentes: 105 veces más pedidos que el Black Friday pasado",
+     "url": "posts/2026-11-27-black-friday-agentes-compran.html",
+     "fecha": "2026-11-27"
+    },
+    {
+     "titulo": "Los agentes ya compran, y repiten: 80 veces más gasto en dos meses",
+     "url": "posts/2026-11-22-agentes-ya-compran.html",
+     "fecha": "2026-11-22"
+    }
+   ]
+  },
+  {
+   "ticker": "TSLA",
+   "nombre": "Tesla",
+   "tipo": "accion",
+   "precio": "US$364.70 al cierre regular · US$356.50 en sesión nocturna",
+   "cambio": "−0.9% en la sesión regular · −2.2% en la nocturna (9 dic 2026)",
+   "semaforo": "Sin examen de calidad publicado todavía",
+   "fuente": "mercado.json de la casa, 9 dic 2026, 06:03",
+   "titulares": [
+    {
+     "titulo": "Tesla y SpaceX rompen: la fusión más grande de la historia no va",
+     "url": "posts/2026-12-07-tesla-spacex-rompen-fusion.html",
+     "fecha": "2026-12-07"
+    },
+    {
+     "titulo": "Tus acciones ya se mueven mientras duermes: hoy arrancó el trading 23/5",
+     "url": "posts/2026-12-07-bolsa-no-duerme-trading-23-horas.html",
+     "fecha": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "ticker": "AVGO",
+   "nombre": "Broadcom",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
+     "url": "posts/2026-12-09-la-previa.html",
+     "fecha": "2026-12-09"
+    },
+    {
+     "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-08-la-previa.html",
+     "fecha": "2026-12-08"
+    },
+    {
+     "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-07-la-previa.html",
+     "fecha": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "ticker": "AMD",
+   "nombre": "AMD",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-07-la-previa.html",
+     "fecha": "2026-12-07"
+    },
+    {
+     "titulo": "OpenAI dejó de acelerar y el viernes todo el complejo de IA pagó la diferencia",
+     "url": "posts/2026-12-05-openai-dejo-de-acelerar.html",
+     "fecha": "2026-12-05"
+    }
+   ]
+  },
+  {
+   "ticker": "ASML",
+   "nombre": "ASML",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "LLY",
+   "nombre": "Eli Lilly",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "JPM",
+   "nombre": "JPMorgan",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "XOM",
+   "nombre": "Exxon Mobil",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "COST",
+   "nombre": "Costco",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
+     "url": "posts/2026-12-09-la-previa.html",
+     "fecha": "2026-12-09"
+    }
+   ]
+  },
+  {
+   "ticker": "ADBE",
+   "nombre": "Adobe",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
+     "url": "posts/2026-12-09-la-previa.html",
+     "fecha": "2026-12-09"
+    },
+    {
+     "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-08-la-previa.html",
+     "fecha": "2026-12-08"
+    },
+    {
+     "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-07-la-previa.html",
+     "fecha": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "ticker": "CRM",
+   "nombre": "Salesforce",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am",
+     "url": "posts/2026-12-03-la-previa.html",
+     "fecha": "2026-12-03"
+    },
+    {
+     "titulo": "LA PREVIA: empleo ADP hoy a las 7:15 am y Salesforce reporta tras el cierre",
+     "url": "posts/2026-12-02-la-previa.html",
+     "fecha": "2026-12-02"
+    },
+    {
+     "titulo": "LA PREVIA: ISM y JOLTS hoy a las 9:00 am y Marvell reporta tras el cierre",
+     "url": "posts/2026-12-01-la-previa.html",
+     "fecha": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "ticker": "ORCL",
+   "nombre": "Oracle",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
+     "url": "posts/2026-12-09-la-previa.html",
+     "fecha": "2026-12-09"
+    },
+    {
+     "titulo": "OpenAI dejó de acelerar y el viernes todo el complejo de IA pagó la diferencia",
+     "url": "posts/2026-12-05-openai-dejo-de-acelerar.html",
+     "fecha": "2026-12-05"
+    },
+    {
+     "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
+     "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
+     "fecha": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "ticker": "NFLX",
+   "nombre": "Netflix",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "PLTR",
+   "nombre": "Palantir",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "MSTR",
+   "nombre": "Strategy (MicroStrategy)",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "COIN",
+   "nombre": "Coinbase",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "HOOD",
+   "nombre": "Robinhood",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "SOFI",
+   "nombre": "SoFi",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "RKLB",
+   "nombre": "Rocket Lab",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "ASTS",
+   "nombre": "AST SpaceMobile",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "IONQ",
+   "nombre": "IonQ",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "RGTI",
+   "nombre": "Rigetti Computing",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "SMCI",
+   "nombre": "Super Micro Computer",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "ARM",
+   "nombre": "Arm Holdings",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  },
+  {
+   "ticker": "MU",
+   "nombre": "Micron",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
+     "url": "posts/2026-12-09-la-previa.html",
+     "fecha": "2026-12-09"
+    },
+    {
+     "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+     "url": "posts/2026-12-08-la-previa.html",
+     "fecha": "2026-12-08"
+    },
+    {
+     "titulo": "La Fed sube mañana contra el empleo: lo que se juega no es el cuarto de punto",
+     "url": "posts/2026-12-08-fed-sube-contra-el-empleo-dot-plot.html",
+     "fecha": "2026-12-08"
+    }
+   ]
+  },
+  {
+   "ticker": "BRK.B",
+   "nombre": "Berkshire Hathaway B",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": [
+    {
+     "titulo": "Berkshire sin Buffett: el día después ya estaba diseñado",
+     "url": "posts/2026-12-03-berkshire-sin-buffett.html",
+     "fecha": "2026-12-03"
+    },
+    {
+     "titulo": "Murió Warren Buffett a los 96: las reglas que se quedan",
+     "url": "posts/2026-12-01-murio-warren-buffett-legado.html",
+     "fecha": "2026-12-01"
+    },
+    {
+     "titulo": "952,000 millones en un día. Hoy el mercado pregunta si fue euforia",
+     "url": "posts/2026-11-24-nvidia-rebote-952-mil-millones.html",
+     "fecha": "2026-11-24"
+    }
+   ]
+  },
+  {
+   "ticker": "UBER",
+   "nombre": "Uber",
+   "tipo": "accion",
+   "precio": null,
+   "cambio": null,
+   "semaforo": "Sin examen ni precio propio publicado todavía",
+   "fuente": "Archivo propio de la casa (titulares)",
+   "titulares": []
+  }
+ ]
+}
