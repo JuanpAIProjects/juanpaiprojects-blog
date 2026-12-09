@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=40">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=39">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 </head>
@@ -94,6 +94,36 @@
       </div>
       <p class="jp-fuente">Análisis propios de JuanpAI Projects, calculados el 2 de diciembre de 2026 desde los reportes anuales entregados a la SEC (base pública SEC EDGAR).</p>
 
+
+<section class="int-bloque" data-voto="juanpanalisis" data-id="nvda-2026-12-02" data-resultado-fecha="lunes 14 de diciembre de 2026" aria-label="Tu voto antes de la tesis">
+  <p class="int-etq">Juanpanalisis jugable · Tu voto, antes de la tesis</p>
+  <h3>Antes de ver el examen: ¿qué harías tú con NVDA?</h3>
+  <p>Vota sin ver la calificación de la casa. Después revela la tesis y compárala contra tu voto.</p>
+  <div class="int-opciones">
+    <button type="button" class="int-btn" data-voto-opcion="Compraría" aria-pressed="false">Compraría</button>
+    <button type="button" class="int-btn" data-voto-opcion="Paso" aria-pressed="false">Paso</button>
+    <button type="button" class="int-btn" data-voto-opcion="Vendería" aria-pressed="false">Vendería</button>
+  </div>
+  <label for="conv-jp">Tu convicción: <strong data-voto-conviccion-valor>50%</strong></label><br>
+  <input class="int-slider" id="conv-jp" type="range" min="0" max="100" value="50" data-voto-conviccion>
+  <p><button type="button" class="int-btn" data-voto-guardar>Guardar mi voto</button>
+  <button type="button" class="int-btn" data-voto-revelar hidden>Revelar la tesis de la casa</button></p>
+  <p class="int-estado" data-voto-estado>Tu voto se guarda solo en este navegador.</p>
+  <div data-voto-tesis hidden>
+    <p><strong>La tesis de la casa (2 de diciembre de 2026):</strong> NVDA sacó 100/100 en el examen de calidad de negocio — pasa las 8 pruebas; convierte en efectivo libre 83 centavos de cada peso de utilidad que reporta. Ojo: el examen mide la calidad del negocio, no si la acción está barata o cara; eso lo decides tú con el precio en la mano. Si votaste «compraría», coincides con la calidad que mide el examen, no con una recomendación de compra: esta casa no recomienda comprar ni vender.</p>
+  </div>
+</section>
+<section aria-label="Seguimiento a 30 y 90 días">
+  <h2>Seguimiento público de este análisis</h2>
+  <p>El análisis de NVDA, GOOGL y WMT se publicó el 2 de diciembre de 2026. Su seguimiento a 30 y 90 días se mide contra el precio real y se asienta aquí y en el registro:</p>
+  <table class="int-tabla">
+    <tr><th>Análisis</th><th>Publicado</th><th>A 30 días</th><th>A 90 días</th></tr>
+    <tr><td>NVDA · 100/100</td><td>2 dic 2026</td><td>Pendiente: se mide el 1 de enero de 2027</td><td>Pendiente: se mide el 2 de marzo de 2027</td></tr>
+    <tr><td>GOOGL · 90/100</td><td>2 dic 2026</td><td>Pendiente: se mide el 1 de enero de 2027</td><td>Pendiente: se mide el 2 de marzo de 2027</td></tr>
+    <tr><td>WMT · 90/100</td><td>2 dic 2026</td><td>Pendiente: se mide el 1 de enero de 2027</td><td>Pendiente: se mide el 2 de marzo de 2027</td></tr>
+  </table>
+  <p>Referencias reales ya publicadas por la casa sobre NVDA: cerró en $165.05 el 23 de noviembre de 2026 (+31.48% ese día, en su seguimiento publicado) y cotizaba en $129.26 el 8 de diciembre de 2026 (−1.2% en la sesión, según la cobertura en desarrollo de ese día). Nada de esto es asesoría de inversión.</p>
+</section>
       <h2>Cómo pedir el tuyo</h2>
       <ol class="jp-pasos">
         <li><strong>Pulsa el botón.</strong> Se abre tu correo con el asunto ya puesto: «JUANPANALISIS — ».</li>
@@ -104,6 +134,19 @@
         <a class="boton boton-solido" href="mailto:juanpaiprojects@gmail.com?subject=JUANPANALISIS%20%E2%80%94%20%5Bempresa%20o%20ticker%5D&amp;body=Empresa%20que%20quiero%20que%20eval%C3%BAen%20(nombre%20o%20ticker%2C%20tal%20cual%20cotiza%20en%20la%20bolsa%20de%20EE.%20UU.)%3A%20">Pedir mi Juanpanalisis por correo</a>
       </p>
       <p>¿No se abrió tu correo? Escríbenos directo a <strong>juanpaiprojects@gmail.com</strong> con el asunto «JUANPANALISIS — » seguido de la empresa. Solo empresas que cotizan en la bolsa de Estados Unidos: el examen trabaja con los reportes que esas empresas entregan a la SEC.</p>
+
+
+      <h2>Pídelo con el formulario</h2>
+      <p>El mecanismo de pedido es el correo de la casa, y funciona de dos maneras: con el botón de arriba (abre tu correo con el asunto puesto) o con este formulario, que llega al mismo buzón. Gratis, en 24 a 48 horas, con el cupo diario dicho abajo.</p>
+      <form name="juanpanalisis-pedido" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/gracias.html" class="int-bloque" style="margin-top:1rem;">
+        <input type="hidden" name="form-name" value="juanpanalisis-pedido">
+        <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
+        <p><label for="jp-empresa"><strong>Empresa o ticker</strong> (tal cual cotiza en la bolsa de EE. UU.)</label><br>
+        <input type="text" id="jp-empresa" name="empresa" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
+        <p><label for="jp-correo"><strong>Tu correo</strong> (ahí llega el análisis)</label><br>
+        <input type="email" id="jp-correo" name="email" required autocomplete="email" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
+        <p><button class="boton boton-solido" type="submit">Pedir mi Juanpanalisis gratis</button></p>
+      </form>
 
       <h2>Una cortesía, sin compromiso</h2>
       <p>Esto <strong>no es la suscripción al newsletter</strong>: es una cortesía de la casa, gratis y sin compromiso. Al pedirla, tu correo queda en nuestra <strong>lista de cortesías</strong>, y una vez a la semana puede llegarte el <strong>Juanpanalisis de la semana</strong> — el análisis más interesante de esos días — con una invitación a suscribirte a LA PREVIA, nuestro briefing diario. Nada más que eso: un correo semanal como máximo, y con <strong>baja en un clic</strong> cuando quieras.</p>
@@ -126,7 +169,7 @@
     <div class="contenedor pie-grid pie-grid--dos">
       <div>
         <a class="pie-logo" href="index.html" aria-label="JuanpAI Projects — Inicio">
-          <img src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+          <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
         </a>
         <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
       </div>
@@ -144,6 +187,7 @@
           <a href="asi-verificamos.html">Así verificamos</a>
           <a href="aviso-privacidad.html">Aviso de privacidad</a>
           <a href="pronosticos.html">Pronósticos</a>
+          <a href="herramientas.html">Herramientas y calculadoras</a>
           <a href="juanpanalisis.html">JUANPANALISIS a pedido</a>
           <a href="juanpautomatiza.html">JUANPAUTOMATIZA: sistemas que se publican solos</a>
           <a href="juanpayuda.html">JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
@@ -163,7 +207,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=41"></script>
+  <script src="assets/js/main.js?v=40"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40091d6c8845470e86cf89aa213bc673"}'></script><!-- End Cloudflare Web Analytics -->
+<link rel="stylesheet" href="assets/css/interactivo.css?v=1">
+  <script defer src="assets/js/interactivo.js?v=1"></script>
 </body>
 </html>

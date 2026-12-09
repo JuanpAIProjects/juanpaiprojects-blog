@@ -1,0 +1,27 @@
+/* Interactividad de la casa — auditoría 9 dic 2026 (P2, P3, P4, P5, P7).
+   Sobrio: sin puntos, sin insignias, sin emojis. Solo registro y resultado. */
+.int-bloque{background:#FBF7EE;border:1px solid #D8CBA9;border-left:5px solid #00343F;border-radius:14px;padding:1.2rem 1.3rem;margin:1.8rem 0}
+.int-bloque h2,.int-bloque h3{margin-top:0}
+.int-etq{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#1D6A4A;margin:0 0 .5rem}
+.int-opciones{display:flex;flex-wrap:wrap;gap:.6rem;margin:.8rem 0}
+.int-btn{font:inherit;font-weight:600;border:1.5px solid #00343F;background:transparent;color:#00343F;border-radius:999px;padding:.5rem 1.1rem;cursor:pointer}
+.int-btn[aria-pressed="true"]{background:#00343F;color:#EFE6D5}
+.int-slider{width:100%;max-width:26rem;accent-color:#00343F}
+.int-estado{font-size:.95rem;margin:.7rem 0 0}
+.int-estado strong{color:#1D6A4A}
+.int-correo{margin-top:1rem;border-top:1px dashed #D8CBA9;padding-top:1rem}
+.int-correo input[type="email"]{font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;max-width:18rem;width:100%}
+.int-tabla{width:100%;border-collapse:collapse;font-size:.95rem;margin:1rem 0}
+.int-tabla th,.int-tabla td{border:1px solid #D8CBA9;padding:.5rem .6rem;text-align:left}
+.int-tabla th{background:#00343F;color:#EFE6D5}
+.int-calc{display:grid;gap:1.4rem}
+.int-calc label{display:block;font-weight:600;margin:.6rem 0 .2rem}
+.int-calc input{font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:20rem}
+.int-resultado{background:#00343F;color:#EFE6D5;border-radius:12px;padding:1rem 1.2rem;margin-top:1rem}
+.int-resultado p{margin:.3rem 0}
+.int-tickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:1rem 0}
+.int-ticker{display:block;border:1px solid #D8CBA9;border-radius:10px;padding:.7rem .8rem;text-decoration:none;color:#00343F;background:#FBF7EE}
+.int-ticker strong{display:block;font-family:Archivo,Arial,sans-serif;font-size:1.05rem}
+.int-ticker span{font-size:.85rem;color:#5a5142}
+.int-quiz-op{display:block;width:100%;text-align:left;margin:.45rem 0}
+@media (max-width:620px){.int-bloque{padding:1rem}.int-opciones{gap:.45rem}.int-btn{padding:.5rem .85rem}.int-tickers{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}}

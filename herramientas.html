@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Herramientas y calculadoras — JuanpAI Projects</title>
+  <meta name="description" content="Tres calculadoras gratis de la casa, en JavaScript puro y sin pedirte el correo: interés compuesto, pago de tarjeta y costo del desorden operativo. Y la primera pregunta del quiz de exposición a la IA, jugable aquí mismo.">
+  <link rel="canonical" href="https://juanpaiprojects.netlify.app/herramientas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JuanpAI Projects">
+  <meta property="og:title" content="Herramientas y calculadoras — JuanpAI Projects">
+  <meta property="og:description" content="Interés compuesto, pago de tarjeta y costo del desorden operativo: calcula primero, decide después. El resultado se ve antes de cualquier pedido.">
+  <meta property="og:url" content="https://juanpaiprojects.netlify.app/herramientas.html">
+  <meta property="og:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Herramientas y calculadoras — JuanpAI Projects">
+  <meta name="twitter:description" content="Tres calculadoras gratis de la casa: el resultado primero, sin dar tu correo.">
+  <meta name="twitter:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
+  <script>document.documentElement.className += " con-js";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=41">
+  <link rel="stylesheet" href="assets/css/interactivo.css?v=1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#00343F">
+</head>
+<body>
+<header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="index.html" aria-label="JuanpAI Projects — Inicio">
+        <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
+        <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
+      </a>
+      <a class="boton boton-solido nav-boton" href="index.html#suscripcion">Suscribirme</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav-inicio" href="index.html">Inicio</a>
+        <a href="archivo.html">Archivo</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="juanpanalisis.html">JUANPANALISIS</a>
+        <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
+        <a href="juanpautomatiza.html">JUANPAUTOMATIZA</a>
+        <a href="juanpayuda.html">JUANPAYUDA</a>
+        <a href="juanpaverse.html">JUANPAVERSE</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section class="hero" style="padding-bottom: 2.4rem;">
+      <p class="kicker"><span class="kicker-linea"></span>Herramientas · Calculadoras de la casa</p>
+      <h1>Calcula primero. <em>Decide después.</em></h1>
+      <p class="lede">Tres calculadoras gratis que corren en tu navegador: nada de lo que escribas sale de tu dispositivo y el resultado se ve al momento, sin dar tu correo.</p>
+    </section>
+    <div class="int-calc">
+      <section class="int-bloque" aria-label="Calculadora de interés compuesto">
+        <p class="int-etq">Finanzas personales</p>
+        <h2>Interés compuesto</h2>
+        <form id="calc-ic-form">
+          <label for="ic-capital">Capital inicial ($)</label>
+          <input type="number" id="ic-capital" min="0" step="any" value="10000" required>
+          <label for="ic-aporte">Aporte mensual ($)</label>
+          <input type="number" id="ic-aporte" min="0" step="any" value="2000" required>
+          <label for="ic-tasa">Tasa anual supuesta (%)</label>
+          <input type="number" id="ic-tasa" min="0" step="any" value="10" required>
+          <label for="ic-anios">Años</label>
+          <input type="number" id="ic-anios" min="1" max="60" step="1" value="10" required>
+          <p><button class="boton boton-solido" type="submit">Calcular</button></p>
+        </form>
+        <div class="int-resultado" id="ic-resultado" hidden></div>
+      </section>
+      <section class="int-bloque" aria-label="Calculadora de pago de tarjeta">
+        <p class="int-etq">Finanzas personales</p>
+        <h2>Pago de tarjeta</h2>
+        <form id="calc-tc-form">
+          <label for="tc-deuda">Deuda actual ($)</label>
+          <input type="number" id="tc-deuda" min="0" step="any" value="30000" required>
+          <label for="tc-cat">CAT anual (%)</label>
+          <input type="number" id="tc-cat" min="0" step="any" value="60" required>
+          <label for="tc-pago">Pago mensual fijo ($)</label>
+          <input type="number" id="tc-pago" min="0" step="any" value="3000" required>
+          <p><button class="boton boton-solido" type="submit">Calcular</button></p>
+        </form>
+        <div class="int-resultado" id="tc-resultado" hidden></div>
+      </section>
+      <section class="int-bloque" aria-label="Calculadora del costo del desorden operativo">
+        <p class="int-etq">Negocios</p>
+        <h2>Costo del desorden operativo</h2>
+        <p>El tiempo que tu operación pierde buscando, re-preguntando y re-haciendo también es un número. Calcúlalo:</p>
+        <form id="calc-do-form">
+          <label for="do-horas">Horas por semana perdidas en desorden, por persona</label>
+          <input type="number" id="do-horas" min="0" step="any" value="3" required>
+          <label for="do-personas">Personas a las que les pasa</label>
+          <input type="number" id="do-personas" min="1" step="1" value="4" required>
+          <label for="do-costo">Costo por hora de esa persona ($)</label>
+          <input type="number" id="do-costo" min="0" step="any" value="150" required>
+          <p><button class="boton boton-solido" type="submit">Calcular mi costo</button></p>
+        </form>
+        <div class="int-resultado" id="do-resultado" hidden></div>
+        <p id="do-cta" hidden style="margin-top:1rem;">Ese costo es justo lo que ordena un sistema: <a href="juanpautomatiza.html">JuanpAutomatiza</a> monta el sistema que opera tu negocio o tu proyecto — el resultado primero, la conversación después, solo si tú la quieres.</p>
+      </section>
+    </div>
+    
+<section class="int-bloque" data-quiz-embed aria-label="Quiz embebido: tu exposición a la IA">
+  <p class="int-etq">Quiz dentro de la pieza · Pregunta 1 de 7</p>
+  <h3>¿Cuánto de tu trabajo de cada semana ya lo hace — o ya lo podría hacer — una IA hoy?</h3>
+  <div>
+    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel más bajo de este frente: tu chamba, hoy, no es lo primero que la IA se lleva.">Casi nada: mi trabajo es muy manual o muy de trato humano</button>
+    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel intermedio: parte de tu semana ya se puede automatizar — y alguien, en algún lugar, ya lo está haciendo.">Algunas tareas sueltas, aquí y allá</button>
+    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel más alto de este frente: tu trabajo ya cambió o está cambiando; tu ventaja está en manejar la IA mejor que los demás.">Una parte importante de mi semana</button>
+  </div>
+  <p class="int-estado" data-quiz-estado>Es la primera pregunta, textual, del quiz «¿Qué tan expuesto estás a la IA?».</p>
+  <p><a class="boton boton-contorno" href="quiz.html">Continuar el quiz completo</a></p>
+</section>
+    
+<aside class="int-bloque" data-constancia aria-label="Tu constancia lectora"></aside>
+  </main>
+<footer class="pie">
+    <div class="contenedor pie-grid pie-grid--dos">
+      <div>
+        <a class="pie-logo" href="index.html" aria-label="JuanpAI Projects — Inicio">
+          <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+        </a>
+        <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
+      </div>
+      <div>
+        <p class="pie-titulo">El blog</p>
+        <nav class="pie-nav" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="archivo.html">Archivo de posts</a>
+          <a href="empieza-aqui.html">Empieza aquí</a>
+          <a href="archivo.html?tema=Finanzas%20personales">Finanzas personales</a>
+          <a href="archivo.html?tema=Motivaci%C3%B3n">Motivación</a>
+          <a href="sobre-mi.html">Sobre mí</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="mediakit.html">Media kit</a>
+          <a href="asi-verificamos.html">Así verificamos</a>
+          <a href="aviso-privacidad.html">Aviso de privacidad</a>
+          <a href="pronosticos.html">Pronósticos</a>
+          <a href="juanpanalisis.html">JUANPANALISIS a pedido</a>
+          <a href="juanpautomatiza.html">JUANPAUTOMATIZA: sistemas que se publican solos</a>
+          <a href="juanpayuda.html">JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
+          <a href="juanpalgoritmo.html">JUANPALGORITMO: el motor de la casa</a>
+          <a href="juanpaverse.html">JUANPAVERSE: todo el universo en una página</a>
+          <a href="quiz-corre-solo.html">Quiz: ¿podría marchar solo?</a>
+          <a href="quiz.html">Quiz: tu exposición a la IA</a>
+        </nav>
+      </div>
+      <!-- La botonera de redes salió del pie (3 dic 2026): vive en
+           la tarjeta de JUANPAVERSE de la vitrina de la portada,
+           que es la sección que enseña lo último de cada red. -->
+    </div>
+    <div class="contenedor pie-base">
+      <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
+      <p>Escrito desde proyectos reales, no desde un escritorio de consultoría.</p>
+      <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js?v=40"></script>
+  <script defer src="assets/js/interactivo.js?v=1"></script>
+</body>
+</html>

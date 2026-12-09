@@ -1,0 +1,307 @@
+{
+ "generado": "2026-12-09",
+ "fuente": "Se genera desde los JSON que la casa ya publica a diario (mercado.json, macro.json, termometro.json, sintesis.json); sin fuentes nuevas.",
+ "mercado": {
+  "actualizado": "2026-12-09",
+  "hora": "06:03",
+  "items": [
+   {
+    "etiqueta": "S&P 500",
+    "fuente": "Cierre del día · Yahoo vía la Terminal de la casa (7,257.08 contra el cierre del lunes, 7,222.54)",
+    "hora": "18:03",
+    "valor": "+0.5%"
+   },
+   {
+    "etiqueta": "Nasdaq",
+    "fuente": "Cierre del día · Yahoo vía la Terminal de la casa (24,026.11 contra el cierre del lunes, 23,826.04)",
+    "hora": "18:03",
+    "valor": "+0.8%"
+   },
+   {
+    "etiqueta": "Dow Jones",
+    "fuente": "Cierre del día · Yahoo vía la Terminal de la casa (50,738.80 contra el cierre del lunes, 50,420.61)",
+    "hora": "18:03",
+    "valor": "+0.6%"
+   },
+   {
+    "etiqueta": "Tesla",
+    "fuente": "Sesión nocturna · Yahoo vía la Terminal de la casa ($356.50 contra el cierre de la sesión regular, $364.70, −2.2% en la sesión nocturna; cerró −0.9% en la sesión regular); SpaceX (SPCX) $131.86 en sesión nocturna (−2.4% vs su cierre regular de $135.13)",
+    "hora": "06:03",
+    "valor": "−0.9% · protagonista del día",
+    "nocturno": true
+   },
+   {
+    "cerrado": true,
+    "etiqueta": "Empleo BLS nov.",
+    "fuente": "BLS · informe publicado 7:30",
+    "hora": "07:30",
+    "valor": "−6,000 plazas · consenso +85,000/+90,000"
+   }
+  ],
+  "sesionNocturna": true
+ },
+ "macro": {
+  "generado": "2026-12-09",
+  "hora": "06:40",
+  "fuente": "FRED (Fed de St. Louis) vía la Terminal de la casa",
+  "items": [
+   {
+    "etiqueta": "Tasa de la Fed",
+    "valor": "3.88%",
+    "fecha": "2026-11-01",
+    "cambio": "0.00",
+    "cadencia": "mensual"
+   },
+   {
+    "etiqueta": "Bono a 10 años",
+    "valor": "5.01%",
+    "fecha": "2026-12-07",
+    "cambio": "0.00",
+    "cadencia": "diaria"
+   },
+   {
+    "etiqueta": "Bono a 2 años",
+    "valor": "4.79%",
+    "fecha": "2026-12-07",
+    "cambio": "0.00",
+    "cadencia": "diaria"
+   },
+   {
+    "etiqueta": "Curva 10-2 años",
+    "valor": "+0.18 pp",
+    "fecha": "2026-12-08",
+    "cambio": "-0.04",
+    "cadencia": "diaria"
+   },
+   {
+    "etiqueta": "Inflación mensual (IPC)",
+    "valor": "+0.35%",
+    "fecha": "2026-10-01",
+    "cambio": "+1.178 pts de índice",
+    "cadencia": "mensual"
+   },
+   {
+    "etiqueta": "Desempleo en EE. UU.",
+    "valor": "4.0%",
+    "fecha": "2026-11-01",
+    "cambio": "-0.1",
+    "cadencia": "mensual"
+   },
+   {
+    "etiqueta": "VIX",
+    "valor": "23.26",
+    "fecha": "2026-12-07",
+    "cambio": "+1.59",
+    "cadencia": "diaria"
+   },
+   {
+    "etiqueta": "Dólar global (índice amplio)",
+    "valor": "124.59",
+    "fecha": "2026-12-04",
+    "cambio": "-0.03",
+    "cadencia": "diaria"
+   }
+  ],
+  "vix": {
+   "serie": [
+    {
+     "fecha": "2026-12-07",
+     "valor": 23.26
+    },
+    {
+     "fecha": "2026-12-04",
+     "valor": 21.67
+    },
+    {
+     "fecha": "2026-12-03",
+     "valor": 18.46
+    },
+    {
+     "fecha": "2026-12-02",
+     "valor": 18.21
+    },
+    {
+     "fecha": "2026-12-01",
+     "valor": 19.08
+    },
+    {
+     "fecha": "2026-11-30",
+     "valor": 21.85
+    },
+    {
+     "fecha": "2026-11-27",
+     "valor": 23.76
+    },
+    {
+     "fecha": "2026-11-26",
+     "valor": 26.8
+    },
+    {
+     "fecha": "2026-11-25",
+     "valor": 28.29
+    },
+    {
+     "fecha": "2026-11-24",
+     "valor": 26.36
+    },
+    {
+     "fecha": "2026-11-23",
+     "valor": 26.62
+    },
+    {
+     "fecha": "2026-11-20",
+     "valor": 35.89
+    },
+    {
+     "fecha": "2026-11-19",
+     "valor": 28.44
+    },
+    {
+     "fecha": "2026-11-18",
+     "valor": 24.56
+    },
+    {
+     "fecha": "2026-11-17",
+     "valor": 25.46
+    },
+    {
+     "fecha": "2026-11-16",
+     "valor": 22.91
+    },
+    {
+     "fecha": "2026-11-13",
+     "valor": 19.3
+    },
+    {
+     "fecha": "2026-11-12",
+     "valor": 18.7
+    },
+    {
+     "fecha": "2026-11-11",
+     "valor": 17.49
+    },
+    {
+     "fecha": "2026-11-10",
+     "valor": 19.46
+    },
+    {
+     "fecha": "2026-11-09",
+     "valor": 19.92
+    },
+    {
+     "fecha": "2026-11-06",
+     "valor": 25.64
+    },
+    {
+     "fecha": "2026-11-05",
+     "valor": 28.18
+    },
+    {
+     "fecha": "2026-11-04",
+     "valor": 16.61
+    },
+    {
+     "fecha": "2026-11-03",
+     "valor": 20.83
+    },
+    {
+     "fecha": "2026-11-02",
+     "valor": 21.15
+    },
+    {
+     "fecha": "2026-10-30",
+     "valor": 19.42
+    },
+    {
+     "fecha": "2026-10-29",
+     "valor": 17.2
+    },
+    {
+     "fecha": "2026-10-28",
+     "valor": 16.91
+    },
+    {
+     "fecha": "2026-10-27",
+     "valor": 17.52
+    }
+   ]
+  }
+ },
+ "termometro": {
+  "fecha": "2026-12-09",
+  "hora": "06:40",
+  "fuente": "Kalshi y Polymarket, leídos por La Previa de hoy",
+  "eventos": [
+   {
+    "evento": "Decisión de la Fed, 9 dic: alza de 25 pb",
+    "kalshi": 99,
+    "polymarket": 98
+   }
+  ]
+ },
+ "sintesis": {
+  "fecha": "2026-12-09",
+  "hora": "06:40",
+  "fuente": "Síntesis de la casa: lectura propia del día, construida desde el tablero de la casa y contrastada contra los mercados de predicción en vivo.",
+  "sintesis": "Hoy el tablero apunta a una sola tarde: la Fed decide a las 13:00, hora de México, con el alza de 25 puntos base cotizada en 99% en Kalshi y 98% en Polymarket, así que la lectura propia no está en la decisión sino en la guía — el mapa de puntos y el tono de la conferencia dirán si el ciclo de alzas sigue o se acerca a su techo. El VIX cerró ayer en 23.26 (sesión regular del 7 dic, FRED), arriba de su nivel de inicios de mes: el mercado paga protección antes del dato. Tras el cierre regular reportan Broadcom y Adobe, el termómetro de infraestructura de IA y de software, y hoy vence el 10-Q atrasado de Nvidia. Lo que puede cambiar la lectura: una guía de la Fed más dura que el 99% descontado, o que Nvidia no entregue su reporte.",
+  "recibo": "La Previa del 8 dic marcó los reportes de Synopsys, Casey's y Core & Main: Synopsys entregó 4.42 contra 4.21 esperados (+5.1%) y Core & Main 0.91 contra 0.90 (+1.7%); Casey's quedó en 5.95 contra 5.96 (-0.2%). Dos pases y un fallo por centavos, verificados hoy contra el calendario de Finnhub."
+ },
+ "divergencia": {
+  "evento": "Decisión de la Fed, 9 dic: alza de 25 pb",
+  "kalshi": 99,
+  "polymarket": 98,
+  "puntos": 1
+ },
+ "tickers": [
+  {
+   "ticker": "NVDA",
+   "nombre": "NVIDIA",
+   "url": "ticker-nvda.html"
+  },
+  {
+   "ticker": "SPCX",
+   "nombre": "SpaceX",
+   "url": "ticker-spcx.html"
+  },
+  {
+   "ticker": "GOOGL",
+   "nombre": "Alphabet · Google",
+   "url": "ticker-googl.html"
+  },
+  {
+   "ticker": "TSM",
+   "nombre": "TSMC",
+   "url": "ticker-tsm.html"
+  },
+  {
+   "ticker": "WMT",
+   "nombre": "Walmart",
+   "url": "ticker-wmt.html"
+  },
+  {
+   "ticker": "QTUM",
+   "nombre": "ETF cuántico Defiance",
+   "url": "ticker-qtum.html"
+  },
+  {
+   "ticker": "IDNA",
+   "nombre": "ETF genómica iShares",
+   "url": "ticker-idna.html"
+  },
+  {
+   "ticker": "BOTZ",
+   "nombre": "ETF robótica e IA Global X",
+   "url": "ticker-botz.html"
+  },
+  {
+   "ticker": "URNM",
+   "nombre": "ETF uranio Sprott",
+   "url": "ticker-urnm.html"
+  },
+  {
+   "ticker": "CIBR",
+   "nombre": "ETF ciberseguridad First Trust",
+   "url": "ticker-cibr.html"
+  }
+ ]
+}

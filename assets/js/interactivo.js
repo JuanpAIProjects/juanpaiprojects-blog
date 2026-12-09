@@ -1,0 +1,153 @@
+/* Interactividad de la casa — 9 dic 2026.
+   Todo vive en el navegador del lector (localStorage), anónimo y sin
+   cuentas. El correo solo aparece DESPUÉS de votar/guardar, y solo
+   si el lector quiere recibir el resultado o rescatar su constancia. */
+(function () {
+  "use strict";
+  function leer(clave, def) { try { var v = localStorage.getItem(clave); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  function guardar(clave, v) { try { localStorage.setItem(clave, JSON.stringify(v)); } catch (e) {} }
+  function semanaISO(d) {
+    var f = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dia = (f.getUTCDay() + 6) % 7; f.setUTCDate(f.getUTCDate() - dia + 3);
+    var primero = new Date(Date.UTC(f.getUTCFullYear(), 0, 4));
+    var pd = (primero.getUTCDay() + 6) % 7; primero.setUTCDate(primero.getUTCDate() - pd + 3);
+    return f.getUTCFullYear() + "-S" + String(1 + Math.round((f - primero) / 6048e5)).padStart(2, "0");
+  }
+  function numSemana(s) { var p = s.split("-S"); return (+p[0]) * 54 + (+p[1]); }
+
+  /* ---- Constancia lectora (P7): semanas con visita, con una semana
+     de gracia (freeze) antes de que la racha se corte. ---- */
+  var hoySemana = semanaISO(new Date());
+  var visitas = leer("jp_constancia_semanas", []);
+  if (visitas.indexOf(hoySemana) === -1) { visitas.push(hoySemana); visitas.sort(); guardar("jp_constancia_semanas", visitas); }
+  function rachaActual() {
+    if (!visitas.length) return 0;
+    var orden = visitas.slice().sort(function (a, b) { return numSemana(a) - numSemana(b); });
+    var racha = 1, mejor = 1;
+    for (var i = 1; i < orden.length; i++) {
+      var dif = numSemana(orden[i]) - numSemana(orden[i - 1]);
+      if (dif === 1) racha++;
+      else if (dif === 2) racha++; /* la semana de gracia sostiene la racha */
+      else racha = 1;
+      if (racha > mejor) mejor = racha;
+    }
+    var ultima = numSemana(orden[orden.length - 1]);
+    if (numSemana(hoySemana) - ultima > 2) return 0;
+    /* racha viva = conteo hacia atrás desde la última semana registrada */
+    var viva = 1;
+    for (var j = orden.length - 1; j > 0; j--) {
+      var d2 = numSemana(orden[j]) - numSemana(orden[j - 1]);
+      if (d2 === 1 || d2 === 2) viva++; else break;
+    }
+    return viva;
+  }
+  document.querySelectorAll("[data-constancia]").forEach(function (el) {
+    var guardados = leer("jp_guardados", []);
+    var txt = "<p class=\"int-etq\">Tu constancia</p>" +
+      "<p class=\"int-estado\">Llevas <strong>" + rachaActual() + (rachaActual() === 1 ? " semana" : " semanas") +
+      "</strong> de constancia lectora en este navegador (" + visitas.length + (visitas.length === 1 ? " semana" : " semanas") +
+      " con visita en total). Una semana sin venir no te corta la racha: hay una semana de gracia.</p>" +
+      "<p class=\"int-estado\">Guardados en este navegador: <strong>" + guardados.length + "</strong>.</p>" +
+      "<p><button type=\"button\" class=\"int-btn\" data-guardar-esta>Guardar esta página</button></p>" +
+      "<div class=\"int-correo\"><p class=\"int-estado\">¿Quieres tu constancia en otro dispositivo? Deja tu correo y te la vinculamos; nunca se pide para empezar.</p>" +
+      "<form name=\"constancia-rescate\" method=\"POST\" data-netlify=\"true\" action=\"/gracias.html\">" +
+      "<input type=\"hidden\" name=\"form-name\" value=\"constancia-rescate\">" +
+      "<input type=\"hidden\" name=\"semanas\" value=\"" + visitas.join(",") + "\">" +
+      "<input type=\"email\" name=\"email\" required placeholder=\"tu@correo.com\" autocomplete=\"email\"> " +
+      "<button type=\"submit\" class=\"int-btn\">Vincular mi constancia</button></form></div>";
+    el.innerHTML = txt;
+    var b = el.querySelector("[data-guardar-esta]");
+    if (b) b.addEventListener("click", function () {
+      var g = leer("jp_guardados", []);
+      var url = location.pathname, tit = document.title;
+      if (!g.some(function (x) { return x.url === url; })) { g.push({ url: url, titulo: tit, fecha: new Date().toISOString().slice(0, 10) }); guardar("jp_guardados", g); }
+      b.textContent = "Guardada"; b.setAttribute("aria-pressed", "true");
+    });
+  });
+
+  /* ---- Votos (P2 La Previa / P3 Juanpanalisis): voto + convicción
+     ANTES del desenlace; el resultado se publica y solo entonces se
+     ofrece el correo. ---- */
+  document.querySelectorAll("[data-voto]").forEach(function (bloque) {
+    var clave = "jp_voto_" + bloque.getAttribute("data-voto") + "_" + bloque.getAttribute("data-id");
+    var estado = bloque.querySelector("[data-voto-estado]");
+    var correo = bloque.querySelector("[data-voto-correo]");
+    var slider = bloque.querySelector("[data-voto-conviccion]");
+    var salida = bloque.querySelector("[data-voto-conviccion-valor]");
+    var elegido = null;
+    function pintarSlider() { if (slider && salida) salida.textContent = slider.value + "%"; }
+    if (slider) { slider.addEventListener("input", pintarSlider); pintarSlider(); }
+    bloque.querySelectorAll("[data-voto-opcion]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        bloque.querySelectorAll("[data-voto-opcion]").forEach(function (b2) { b2.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true"); elegido = btn.getAttribute("data-voto-opcion");
+      });
+    });
+    var previo = leer(clave, null);
+    if (previo && estado) {
+      estado.innerHTML = "Tu voto ya quedó guardado en este navegador: <strong>" + previo.opcion + "</strong>, con convicción de <strong>" + previo.conviccion + "%</strong>. El resultado se publica el " + bloque.getAttribute("data-resultado-fecha") + " y aquí podrás compararlo contra tu voto.";
+      if (correo) correo.hidden = false;
+    }
+    var btnGuardar = bloque.querySelector("[data-voto-guardar]");
+    if (btnGuardar) btnGuardar.addEventListener("click", function () {
+      if (!elegido) { if (estado) estado.textContent = "Elige primero una opción; después ajusta tu convicción y guarda."; return; }
+      var v = { opcion: elegido, conviccion: slider ? +slider.value : null, fecha: new Date().toISOString().slice(0, 10), semana: hoySemana };
+      guardar(clave, v);
+      var votos = leer("jp_votos", []); votos = votos.filter(function (x) { return x.clave !== clave; }); votos.push({ clave: clave, semana: hoySemana }); guardar("jp_votos", votos);
+      if (estado) estado.innerHTML = "Voto guardado: <strong>" + v.opcion + "</strong>, convicción <strong>" + v.conviccion + "%</strong>. El resultado se publica el " + bloque.getAttribute("data-resultado-fecha") + ": vuelve ese día y compáralo contra tu voto y contra el registro público.";
+      if (correo) { correo.hidden = false; var hv = correo.querySelector("[name='voto']"); if (hv) hv.value = v.opcion; var hc = correo.querySelector("[name='conviccion']"); if (hc) hc.value = v.conviccion; }
+      var revelar = bloque.querySelector("[data-voto-revelar]");
+      if (revelar) revelar.hidden = false;
+    });
+    var btnRevelar = bloque.querySelector("[data-voto-revelar]");
+    var tesis = bloque.querySelector("[data-voto-tesis]");
+    if (btnRevelar && tesis) btnRevelar.addEventListener("click", function () { tesis.hidden = false; btnRevelar.hidden = true; });
+  });
+
+  /* ---- Quiz embebido (P4a): la primera pregunta real del quiz de
+     exposición a la IA, jugable dentro de la pieza. ---- */
+  document.querySelectorAll("[data-quiz-embed]").forEach(function (bloque) {
+    var estado = bloque.querySelector("[data-quiz-estado]");
+    bloque.querySelectorAll("[data-quiz-opcion]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        bloque.querySelectorAll("[data-quiz-opcion]").forEach(function (b2) { b2.setAttribute("aria-pressed", "false"); });
+        btn.setAttribute("aria-pressed", "true");
+        if (estado) estado.innerHTML = btn.getAttribute("data-quiz-lectura") + " Sigue con las 6 preguntas restantes en el quiz completo: el resultado se ve en pantalla, sin dar tu correo.";
+      });
+    });
+  });
+
+  /* ---- Calculadoras (P4b) ---- */
+  function fmt(n) { return "$" + Math.round(n).toLocaleString("es-MX"); }
+  var fIC = document.getElementById("calc-ic-form");
+  if (fIC) fIC.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var cap = +document.getElementById("ic-capital").value || 0, ap = +document.getElementById("ic-aporte").value || 0,
+        tasa = (+document.getElementById("ic-tasa").value || 0) / 100, anios = +document.getElementById("ic-anios").value || 0;
+    var saldo = cap, aportado = cap;
+    for (var m = 0; m < anios * 12; m++) { saldo = saldo * (1 + tasa / 12) + ap; aportado += ap; }
+    document.getElementById("ic-resultado").hidden = false;
+    document.getElementById("ic-resultado").innerHTML = "<p>Saldo final estimado: <strong>" + fmt(saldo) + "</strong></p><p>De tu bolsillo salieron " + fmt(aportado) + "; el interés compuesto puso " + fmt(saldo - aportado) + ".</p><p>Supuesto: tasa fija de " + (tasa * 100).toFixed(1) + "% anual con capitalización mensual y aportes al final de cada mes. Es una proyección educativa, no una promesa de rendimiento.</p>";
+  });
+  var fTC = document.getElementById("calc-tc-form");
+  if (fTC) fTC.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var deuda = +document.getElementById("tc-deuda").value || 0, cat = (+document.getElementById("tc-cat").value || 0) / 100,
+        pago = +document.getElementById("tc-pago").value || 0, r = cat / 12, saldo = deuda, meses = 0, intereses = 0;
+    if (pago <= deuda * r) { document.getElementById("tc-resultado").hidden = false; document.getElementById("tc-resultado").innerHTML = "<p>Con ese pago mensual no cubres ni el interés del primer mes (" + fmt(deuda * r) + "): la deuda crecería. Sube el pago por encima de esa cifra y vuelve a calcular.</p>"; return; }
+    while (saldo > 0 && meses < 1200) { var inte = saldo * r; intereses += inte; saldo = saldo + inte - pago; meses++; }
+    if (saldo < 0) saldo = 0;
+    document.getElementById("tc-resultado").hidden = false;
+    document.getElementById("tc-resultado").innerHTML = "<p>Pagando " + fmt(pago) + " al mes, liquidas en <strong>" + meses + " meses</strong>.</p><p>Intereses totales estimados: <strong>" + fmt(intereses) + "</strong> — eso es lo que cuesta la deuda además de lo que debes.</p><p>Supuesto: CAT fijo aplicado como tasa mensual simple, sin compras nuevas ni comisiones. Proyección educativa.</p>";
+  });
+  var fDO = document.getElementById("calc-do-form");
+  if (fDO) fDO.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var horas = +document.getElementById("do-horas").value || 0, personas = +document.getElementById("do-personas").value || 0,
+        costo = +document.getElementById("do-costo").value || 0;
+    var mes = horas * personas * costo * 4.33, anio = mes * 12;
+    var r = document.getElementById("do-resultado"); r.hidden = false;
+    r.innerHTML = "<p>El desorden operativo te cuesta, estimado: <strong>" + fmt(mes) + " al mes</strong> · <strong>" + fmt(anio) + " al año</strong>.</p><p>Son " + (horas * personas * 4.33).toFixed(1) + " horas al mes repartidas entre " + personas + (personas === 1 ? " persona" : " personas") + ", a " + fmt(costo) + " la hora.</p><p>Si un sistema ordenara solo la mitad de ese tiempo, el ahorro estimado sería " + fmt(mes / 2) + " al mes.</p>";
+    var cta = document.getElementById("do-cta"); if (cta) cta.hidden = false;
+  });
+})();

@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=40">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=39">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -129,6 +129,7 @@
         </ul>
       </details>
 
+      <!-- PATRÓN LA PREVIA (auditoría 9 dic 2026, regla permanente): toda pieza de LA PREVIA cierra con (1) su caja «Para copiar y aplicar» con botón Copiar (la caja única de abajo), (2) el voto jugable de la predicción vigente (bloque data-voto="previa" de assets/js/interactivo.js), (3) la tira de suscripción de LA PREVIA (#previa-form, el formulario simple de Brevo de la lista de LA PREVIA) y (4) el formulario completo de suscripción (sib-form) — el mismo estándar de 2 formularios de los posts de noticia. Una PREVIA sin estos cuatro bloques NO se publica. -->
       <!-- AUDIO: el archivo se nombra con la fecha y el slug del post. Si el post no lleva audio, borra este bloque y su enlace en el índice. -->
       <div id="audio" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
         <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Escucha este post</p>
@@ -149,6 +150,19 @@
       <h2 id="herramienta"><span class="num">02</span>Herramienta del día</h2>
       {{HERRAMIENTA}}
 
+      <!-- QUIZ EMBEBIDO (auditoría 9 dic 2026): la primera pregunta jugable del quiz va DENTRO del post, antes del cierre; es este bloque tal cual, con la ruta ../quiz.html. -->
+
+<section class="int-bloque" data-quiz-embed aria-label="Quiz embebido: tu exposición a la IA">
+  <p class="int-etq">Quiz dentro de la pieza · Pregunta 1 de 7</p>
+  <h3>¿Cuánto de tu trabajo de cada semana ya lo hace — o ya lo podría hacer — una IA hoy?</h3>
+  <div>
+    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel más bajo de este frente: tu chamba, hoy, no es lo primero que la IA se lleva.">Casi nada: mi trabajo es muy manual o muy de trato humano</button>
+    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel intermedio: parte de tu semana ya se puede automatizar — y alguien, en algún lugar, ya lo está haciendo.">Algunas tareas sueltas, aquí y allá</button>
+    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel más alto de este frente: tu trabajo ya cambió o está cambiando; tu ventaja está en manejar la IA mejor que los demás.">Una parte importante de mi semana</button>
+  </div>
+  <p class="int-estado" data-quiz-estado>Es la primera pregunta, textual, del quiz «¿Qué tan expuesto estás a la IA?».</p>
+  <p><a class="boton boton-contorno" href="../quiz.html">Continuar el quiz completo</a></p>
+</section>
       <h2 id="para-copiar"><span class="num">03</span>Para copiar y aplicar</h2>
       <p>{{PROMPT_INTRO}}</p>
       <!-- SISTEMA PARA LLEVAR (canon-blog.md, «SISTEMA PARA LLEVAR — LA CAJA
@@ -349,7 +363,7 @@
     <div class="contenedor pie-grid">
       <div>
         <a class="pie-logo" href="../index.html" aria-label="JuanpAI Projects — Inicio">
-          <img src="../assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+          <img loading="lazy" src="../assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
         </a>
         <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
       </div>
@@ -392,7 +406,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=41"></script>
+  <script src="../assets/js/main.js?v=40"></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
