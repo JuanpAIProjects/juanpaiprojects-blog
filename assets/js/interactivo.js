@@ -235,6 +235,23 @@
           fetch("/.netlify/functions/watchlist-guardar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, tickers: sel }), keepalive: true });
         } catch (e) { /* el formulario Netlify sigue su curso */ }
       });
+      /* Ranking de demanda (agregado y anónimo, de demanda.json):
+         conteos reales de las listas guardadas con correo. */
+      var demCaja = document.getElementById("demanda-ranking");
+      if (demCaja) fetch("demanda.json").then(function (r) { return r.json(); }).then(function (d) {
+        var rank = (d && d.ranking) || [];
+        if (!rank.length) {
+          demCaja.innerHTML = "<p class=\"int-estado\">Todavía no hay listas guardadas con correo: el ranking nace con la primera. Arma la tuya arriba y guárdala con correo para estrenarlo.</p>";
+        } else {
+          demCaja.innerHTML = "<ol style=\"line-height:1.9;padding-left:22px;margin:.4rem 0;\">" + rank.map(function (x) {
+            return "<li><strong>" + x.ticker + "</strong> — en " + x.guardados + (x.guardados === 1 ? " lista guardada" : " listas guardadas") + "</li>";
+          }).join("") + "</ol>" +
+          "<p class=\"int-estado\">Base del conteo: " + d.listas_guardadas + (d.listas_guardadas === 1 ? " lista guardada" : " listas guardadas") + " con correo hasta hoy. Sin ningún dato personal: solo conteos.</p>";
+          var enTop = sel.filter(function (t) { return rank.some(function (x) { return x.ticker === t; }); }).length;
+          var per = document.getElementById("demanda-personal");
+          if (per) per.textContent = enTop + " de tus " + sel.length + " están en el top de la casa.";
+        }
+      }).catch(function () { demCaja.innerHTML = "<p class=\"int-estado\">El ranking no se pudo cargar ahora.</p>"; });
       var btnR = document.getElementById("wl-recuperar-btn");
       if (btnR) btnR.addEventListener("click", function () {
         var em = ((document.getElementById("wl-recuperar-email") || {}).value || "").trim();
