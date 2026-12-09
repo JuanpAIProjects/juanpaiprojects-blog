@@ -173,9 +173,14 @@
     // que el río, el único listado cronológico de la portada,
     // arranca en la pieza más reciente que NO salió ya hoy.
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    // TOPE DE PORTADA (9 dic 2026, criterio de Juanpa): el inicio NO
+    // es el archivo — el río trae como máximo las últimas 8 piezas
+    // que no salieron hoy arriba; todo el histórico vive en
+    // archivo.html, que es la herramienta de búsqueda. Listar más
+    // en portada sería ruido que entierra lo vivo.
     var piezas = posts.filter(function (p) {
       return p && p.url && p.titulo && p.fecha !== hoyMX;
-    }).slice(0, 10);
+    }).slice(0, 8);
     var btn = document.getElementById("rio-toggle");
     if (!piezas.length) {
       el.innerHTML = '<p class="lista-vacia">Todavía no hay piezas publicadas.</p>';
@@ -192,13 +197,13 @@
       if (!resto.length) { btn.hidden = true; }
       else {
         btn.hidden = false;
-        btn.textContent = "Ver las últimas 10";
+        btn.textContent = "Ver las últimas " + piezas.length;
         btn.onclick = function () {
           var r = document.getElementById("rio-resto");
           if (!r) return;
           var abrir = r.hidden;
           r.hidden = !abrir;
-          btn.textContent = abrir ? "Ver menos" : "Ver las últimas 10";
+          btn.textContent = abrir ? "Ver menos" : "Ver las últimas " + piezas.length;
           btn.setAttribute("aria-expanded", abrir ? "true" : "false");
         };
       }
