@@ -1,824 +1,1043 @@
 {
- "generado": "2026-12-09",
- "fuente": "Un solo JSON para todos los visitantes, generado en el refresco diario del blog desde los datos que la casa ya publica (mercado.json y el archivo propio). Sin datos por visitante y sin IA por visitante: el costo por visitante es cero.",
+ "generado": "2026-12-09T18:28:03.113148+00:00",
+ "fuente": "Refresco diario de la casa: precios de Yahoo Finance (gráfico público) para los 50 símbolos; semáforo y titulares del archivo propio.",
  "universo": [
   {
    "ticker": "NVDA",
    "nombre": "NVIDIA",
    "tipo": "accion",
-   "precio": "US$129.26",
-   "cambio": "−1.2% en la sesión del 8 de diciembre de 2026",
+   "precio": "US$132.12",
+   "cambio": "+1.7% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Examen de calidad de la casa: 100/100 (2 dic 2026)",
    "fuente": "Cobertura en desarrollo de la casa, 8 dic 2026",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
      "url": "posts/2026-12-09-la-previa.html",
-     "fecha": "2026-12-09"
+     "fecha": "2026-12-09",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
      "url": "posts/2026-12-08-la-previa.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "SpaceX rentó las GPU: el mercado ya votó",
      "url": "posts/2026-12-08-spacex-rento-gpu-mercado-voto.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "SPCX",
    "nombre": "SpaceX",
    "tipo": "accion",
-   "precio": "US$135.13 al cierre regular · US$131.86 en sesión nocturna",
-   "cambio": "−2.4% en la sesión nocturna del 9 de diciembre de 2026",
+   "precio": "US$137.65",
+   "cambio": "+1.9% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen de calidad publicado todavía",
    "fuente": "mercado.json de la casa, 9 dic 2026, 06:03",
    "titulares": [
     {
      "titulo": "SpaceX rentó las GPU: el mercado ya votó",
      "url": "posts/2026-12-08-spacex-rento-gpu-mercado-voto.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Mencionado en el archivo",
+     "razon": "SpaceX rentó las GPU: el mercado ya votó — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANALISIS JUANPALGORITMO JUANPAUTOMATIZA JUANPAYUDA J"
     },
     {
      "titulo": "Tesla y SpaceX rompen: la fusión más grande de la historia no va",
      "url": "posts/2026-12-07-tesla-spacex-rompen-fusion.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Mencionado en el archivo",
+     "razon": "Tesla y SpaceX rompen: la fusión más grande de la historia no va — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANALISIS JUANPALGORITMO JUANPAUTOMAT"
     },
     {
      "titulo": "SpaceX se financia como un hyperscaler de IA: US$51,300 millones en GPU rentadas a Apollo",
      "url": "posts/2026-12-06-spacex-renta-gpus-apollo.html",
-     "fecha": "2026-12-06"
+     "fecha": "2026-12-06",
+     "tipo": "Mencionado en el archivo",
+     "razon": "SpaceX se financia como un hyperscaler de IA: US$51,300 millones en GPU rentadas a Apollo — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANA"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "GOOGL",
    "nombre": "Alphabet · Google",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$281.61",
+   "cambio": "−1.0% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Examen de calidad de la casa: 90/100 (2 dic 2026)",
    "fuente": "Juanpanalisis de la casa, 2 dic 2026",
    "titulares": [
     {
      "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
      "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
-     "fecha": "2026-12-06"
+     "fecha": "2026-12-06",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
      "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
-     "fecha": "2026-12-04"
+     "fecha": "2026-12-04",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "Berkshire sin Buffett: el día después ya estaba diseñado",
      "url": "posts/2026-12-03-berkshire-sin-buffett.html",
-     "fecha": "2026-12-03"
+     "fecha": "2026-12-03",
+     "tipo": "Mencionado en el archivo",
+     "razon": "fundador, se espera que muy poco cambie en Berkshire, al menos de inmediato. Y Abel ya trae decisiones con firma propia: una inversión de US$10,000 millones en Alphabet, la empresa matriz de Google, a los cinco meses de tomar el cargo, y la compra de la constructora Taylor Morrison por US$8,500 millones, incluida la deuda. Lo"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "TSM",
    "nombre": "TSMC",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$337.80",
+   "cambio": "+0.0% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
      "url": "posts/2026-12-08-la-previa.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Mencionado en el archivo",
+     "razon": "operación registrada, y sin compras de mercado abierto no hay señal que verificar contra el Form 4. El único cluster buying vivo de la serie sigue siendo el de TSMC, publicado ayer con su filing; hoy no se suma ninguno nuevo. 4 · El termómetro La decisión de la Fed de mañana (14:00 ET) se cotiza cerrada en doble cotización"
     },
     {
      "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
      "url": "posts/2026-12-07-la-previa.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Mencionado en el archivo",
+     "razon": "a lupa Hay cluster buying — cuando dos o más directivos compran acciones de su propia empresa en pocos días; es la señal de insiders más fuerte — verificado en TSMC (TSM) — la fábrica de chips más grande del mundo, en Taiwán — contra los filings Form 4 de la SEC: Ursula Burns , consejera, compró 1,375 ADS (las acciones de"
     },
     {
      "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
      "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
-     "fecha": "2026-12-06"
+     "fecha": "2026-12-06",
+     "tipo": "Mencionado en el archivo",
+     "razon": "s el trabajo: JUANPANALISIS mide el negocio; el precio lo pone el mercado. Los otros tres residentes examinados quedaron en 90 de 100, 7 de 8 cada uno: Google, TSMC — el fabricante taiwanés de chips — y Walmart, cada uno con su falla nombrada. Y la predicción pública de la casa para el miércoles 9 — la Fed sube 25 puntos b"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "WMT",
    "nombre": "Walmart",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$125.10",
+   "cambio": "−1.0% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Examen de calidad de la casa: 90/100 (2 dic 2026)",
    "fuente": "Juanpanalisis de la casa, 2 dic 2026",
    "titulares": [
     {
      "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
      "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
-     "fecha": "2026-12-06"
+     "fecha": "2026-12-06",
+     "tipo": "Mencionado en el archivo",
+     "razon": "; el precio lo pone el mercado. Los otros tres residentes examinados quedaron en 90 de 100, 7 de 8 cada uno: Google, TSMC — el fabricante taiwanés de chips — y Walmart, cada uno con su falla nombrada. Y la predicción pública de la casa para el miércoles 9 — la Fed sube 25 puntos base — quedó registrada el 5 de diciembre con s"
     },
     {
      "titulo": "Corrección oficial: la IA no se cayó, se cayó el precio que pagaban por ella",
      "url": "posts/2026-11-21-correccion-oficial-ia.html",
-     "fecha": "2026-11-21"
+     "fecha": "2026-11-21",
+     "tipo": "Mencionado en el archivo",
+     "razon": "dólares en el día — a cinco centavos de su propio precio de salida, 83 — y cerró en 88.91. De los diez nombres que esta cuenta vigila, solo uno cerró en verde: Walmart, la cadena de supermercados más grande del mundo, subió 1.52% porque en días así el dinero se refugia en lo que la gente no puede dejar de comprar. Nada de est"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "QTUM",
    "nombre": "Defiance Quantum ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$126.47",
+   "cambio": "+0.5% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "IDNA",
    "nombre": "iShares Genomics ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$41.04",
+   "cambio": "−0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "BOTZ",
    "nombre": "Global X Robotics & AI ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$30.23",
+   "cambio": "+0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "URNM",
    "nombre": "Sprott Uranium Miners ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$37.32",
+   "cambio": "−0.6% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "CIBR",
    "nombre": "First Trust Cybersecurity ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$109.71",
+   "cambio": "−2.5% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
      "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
-     "fecha": "2026-12-06"
+     "fecha": "2026-12-06",
+     "tipo": "Mencionado en el archivo",
+     "razon": "elar cada respuesta. 1. El jueves, la casa contó por qué subió la ciberseguridad tras el llamado poscuántico. ¿Qué cerró ese viernes el fondo de ciberseguridad CIBR? — A) US$95.10 · B) US$111.47 · C) US$130.00 Respuesta: B) US$111.47 (+0.66% el viernes, tras el +8.33% del jueves). 2. El viernes, la pieza del día fue la ven"
     },
     {
      "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
      "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
-     "fecha": "2026-12-04"
+     "fecha": "2026-12-04",
+     "tipo": "Mencionado en el archivo",
+     "razon": "tras el llamado poscuántico 4 de diciembre de 2026 · Por Juanpa · Noticia · Ciberseguridad y mercados · 2 min de lectura Ciberseguridad poscuántica: el fondo $CIBR subió 8.33% en un día tras el llamado de la NSA y ocho gigantes a cambiar los candados digitales — el mercado no compró un ataque, compró años de gasto obligat"
     },
     {
      "titulo": "LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am",
      "url": "posts/2026-12-03-la-previa.html",
-     "fecha": "2026-12-03"
+     "fecha": "2026-12-03",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "SPY",
    "nombre": "SPDR S&P 500 ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$722.64",
+   "cambio": "−0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Su índice, el S&P 500, cerró en 7,257.08 (+0.5%) el 8 dic 2026",
    "fuente": "mercado.json de la casa, 9 dic 2026",
    "titulares": [
     {
      "titulo": "Corrección oficial: la IA no se cayó, se cayó el precio que pagaban por ella",
      "url": "posts/2026-11-21-correccion-oficial-ia.html",
-     "fecha": "2026-11-21"
+     "fecha": "2026-11-21",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "QQQ",
    "nombre": "Invesco QQQ (Nasdaq-100)",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$650.89",
+   "cambio": "+0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Su índice, el Nasdaq, cerró en 24,026.11 (+0.8%) el 8 dic 2026",
    "fuente": "mercado.json de la casa, 9 dic 2026",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
      "url": "posts/2026-12-08-la-previa.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
      "url": "posts/2026-12-07-la-previa.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "Tesla y SpaceX rompen: la fusión más grande de la historia no va",
      "url": "posts/2026-12-07-tesla-spacex-rompen-fusion.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "DIA",
    "nombre": "SPDR Dow Jones ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$506.41",
+   "cambio": "−0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Su índice, el Dow Jones, cerró en 50,738.80 (+0.6%) el 8 dic 2026",
    "fuente": "mercado.json de la casa, 9 dic 2026",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
      "url": "posts/2026-12-08-la-previa.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "LA PREVIA: el empleo de noviembre sale hoy a las 7:30 am y la Fed decide en 5 días",
      "url": "posts/2026-12-04-la-previa.html",
-     "fecha": "2026-12-04"
+     "fecha": "2026-12-04",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am",
      "url": "posts/2026-12-03-la-previa.html",
-     "fecha": "2026-12-03"
+     "fecha": "2026-12-03",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "IWM",
    "nombre": "iShares Russell 2000 ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$271.11",
+   "cambio": "+0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "VOO",
    "nombre": "Vanguard S&P 500 ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$664.34",
+   "cambio": "−0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "XLK",
    "nombre": "Technology Select Sector SPDR",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$159.86",
+   "cambio": "+0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "SMH",
    "nombre": "VanEck Semiconductor ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$430.18",
+   "cambio": "+1.7% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "ARKK",
    "nombre": "ARK Innovation ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$71.82",
+   "cambio": "+1.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "GLD",
    "nombre": "SPDR Gold Shares",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$345.91",
+   "cambio": "+0.4% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
      "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
-     "fecha": "2026-12-06"
+     "fecha": "2026-12-06",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "Berkshire sin Buffett: el día después ya estaba diseñado",
      "url": "posts/2026-12-03-berkshire-sin-buffett.html",
-     "fecha": "2026-12-03"
+     "fecha": "2026-12-03",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "Bad Bunny: el número uno del mundo sin lanzar nada en 506 días",
      "url": "posts/2026-12-02-bad-bunny-economia-benito.html",
-     "fecha": "2026-12-02"
+     "fecha": "2026-12-02",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "TLT",
    "nombre": "iShares 20+ Year Treasury ETF",
    "tipo": "etf",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$80.93",
+   "cambio": "+0.7% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "AAPL",
    "nombre": "Apple",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$350.99",
+   "cambio": "−0.9% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
      "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
-     "fecha": "2026-12-04"
+     "fecha": "2026-12-04",
+     "tipo": "Mencionado en el archivo",
+     "razon": "a oficina de ciberseguridad de la Casa Blanca urgieron el 2 de diciembre a acelerar el cambio a criptografía poscuántica, con el respaldo de Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle. Por qué importa: Al cierre siguiente, el fondo $CIBR subió 8.33% a $110.74, CrowdStrike 13.5% y Palo Alto Netw"
     },
     {
      "titulo": "¿Funcionó el bloqueo? China entrenó sin Nvidia y el modelo ya es de todos",
      "url": "posts/2026-11-29-bloqueo-china-sin-nvidia.html",
-     "fecha": "2026-11-29"
+     "fecha": "2026-11-29",
+     "tipo": "Mencionado en el archivo",
+     "razon": "o 04 Quiz de la semana Ponte a prueba con lo que pasó esta semana. Toca para revelar cada respuesta: 1) En la pieza del sábado, ¿por qué contrademandó OpenAI a Apple en California? a) Por el precio del iPhone b) Por presuntos secretos comerciales ligados a su gente y a proveedores de hardware c) Por las comisiones de la App"
     },
     {
      "titulo": "OpenAI demandó a Apple: la guerra de la IA ya se pelea por la gente y por las fábricas",
      "url": "posts/2026-11-28-openai-demanda-apple.html",
-     "fecha": "2026-11-28"
+     "fecha": "2026-11-28",
+     "tipo": "Mencionado en el archivo",
+     "razon": "OpenAI demandó a Apple: la guerra de la IA ya se pelea por la gente y por las fábricas — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANALISIS JUANPALGORITM"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "MSFT",
    "nombre": "Microsoft",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$458.94",
+   "cambio": "−3.8% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
      "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
-     "fecha": "2026-12-04"
+     "fecha": "2026-12-04",
+     "tipo": "Mencionado en el archivo",
+     "razon": "de la Casa Blanca urgieron el 2 de diciembre a acelerar el cambio a criptografía poscuántica, con el respaldo de Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle. Por qué importa: Al cierre siguiente, el fondo $CIBR subió 8.33% a $110.74, CrowdStrike 13.5% y Palo Alto Networks 14.2% a un récord de $461."
     },
     {
      "titulo": "81,310 millones en un día: hoy la IA tiene precio de bolsa",
      "url": "posts/2026-11-19-anthropic-ipo-mas-grande.html",
-     "fecha": "2026-11-19"
+     "fecha": "2026-11-19",
+     "tipo": "Mencionado en el archivo",
+     "razon": "operaciones. A finales de 2020 salieron de OpenAI con unos diez investigadores senior, por desacuerdos de fondo: el ritmo de comercialización, la cercanía con Microsoft y cuánto peso darle a la seguridad. En 2021 fundaron Anthropic como corporación de beneficio público, con una tesis simple: construir al rival seguro. Cinco añ"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "AMZN",
    "nombre": "Amazon",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$258.16",
+   "cambio": "−0.5% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
      "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
-     "fecha": "2026-12-04"
+     "fecha": "2026-12-04",
+     "tipo": "Mencionado en el archivo",
+     "razon": "ó: La NSA, CISA y la oficina de ciberseguridad de la Casa Blanca urgieron el 2 de diciembre a acelerar el cambio a criptografía poscuántica, con el respaldo de Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle. Por qué importa: Al cierre siguiente, el fondo $CIBR subió 8.33% a $110.74, CrowdStrike 13.5"
     },
     {
      "titulo": "81,310 millones en un día: hoy la IA tiene precio de bolsa",
      "url": "posts/2026-11-19-anthropic-ipo-mas-grande.html",
-     "fecha": "2026-11-19"
+     "fecha": "2026-11-19",
+     "tipo": "Mencionado en el archivo",
+     "razon": "ones de dólares entran directo a la empresa, y 23.65 millones son de los cofundadores. Los socios que quedan dentro: Google, el buscador, con cerca de 13.7%, y Amazon, la tienda y la nube, con cerca de 14.7%. Encabezaron la colocación Goldman Sachs y Morgan Stanley, los dos bancos de inversión de Wall Street, dentro de un si"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "META",
    "nombre": "Meta",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$648.54",
+   "cambio": "−1.8% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "El examen de los agentes: 105 veces más pedidos que el Black Friday pasado",
      "url": "posts/2026-11-27-black-friday-agentes-compran.html",
-     "fecha": "2026-11-27"
+     "fecha": "2026-11-27",
+     "tipo": "Mencionado en el archivo",
+     "razon": "l asistente de OpenAI) y de Google — y otros llenan el checkout como lo haría una persona, paso a paso: el agente de Claude (el asistente de Anthropic) o el de Meta en sus aplicaciones. El dato que ordena todo lo demás: el 20% de los pedidos de agentes ya se cerró por protocolo en la semana del 16 de noviembre, sin pasar p"
     },
     {
      "titulo": "Los agentes ya compran, y repiten: 80 veces más gasto en dos meses",
      "url": "posts/2026-11-22-agentes-ya-compran.html",
-     "fecha": "2026-11-22"
+     "fecha": "2026-11-22",
+     "tipo": "Mencionado en el archivo",
+     "razon": "separa la moda de la tendencia: el 56% de quienes compraron con un agente ya repitió (2 o más compras) y el 17% ya lleva 5 o más. Muse, el agente de compras de Meta, supera 5 millones de usuarios diarios en el teléfono y ronda 10 millones semanales (Sensor Tower, la firma que mide el uso de apps, vía Olivia Moore, socia de"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "TSLA",
    "nombre": "Tesla",
    "tipo": "accion",
-   "precio": "US$364.70 al cierre regular · US$356.50 en sesión nocturna",
-   "cambio": "−0.9% en la sesión regular · −2.2% en la nocturna (9 dic 2026)",
+   "precio": "US$354.86",
+   "cambio": "−2.7% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen de calidad publicado todavía",
    "fuente": "mercado.json de la casa, 9 dic 2026, 06:03",
    "titulares": [
     {
      "titulo": "Tesla y SpaceX rompen: la fusión más grande de la historia no va",
      "url": "posts/2026-12-07-tesla-spacex-rompen-fusion.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Mencionado en el archivo",
+     "razon": "Tesla y SpaceX rompen: la fusión más grande de la historia no va — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANALISIS JUANPALGORITMO JUA"
     },
     {
      "titulo": "Tus acciones ya se mueven mientras duermes: hoy arrancó el trading 23/5",
      "url": "posts/2026-12-07-bolsa-no-duerme-trading-23-horas.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Mencionado en el archivo",
+     "razon": "rió anoche, domingo, mientras Asia abría su lunes — Reuters reportó el arranque sin contratiempos. Los primeros precios fueron chicos: Nvidia se movió −0.63% y Tesla +0.25% en la noche, según el registro de la sesión. La señal no es la magnitud: es que ya hubo precio, formado y público, horas antes de cualquier campana. La"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "AVGO",
    "nombre": "Broadcom",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$313.36",
+   "cambio": "+0.4% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
      "url": "posts/2026-12-09-la-previa.html",
-     "fecha": "2026-12-09"
+     "fecha": "2026-12-09",
+     "tipo": "Mencionado en el archivo",
+     "razon": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANALISIS JUANPALGORITMO JUANPAUTOMATIZA JUANPA"
     },
     {
      "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
      "url": "posts/2026-12-08-la-previa.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Mencionado en el archivo",
+     "razon": "ías; es la señal de insiders más fuerte —: las ventanas de operaciones de directivos de los últimos diez días de Synopsys, Casey's y AutoZone, y también las de Broadcom y Adobe, que reportan mañana, salieron vacías : ni una sola operación registrada, y sin compras de mercado abierto no hay señal que verificar contra el Form 4."
     },
     {
      "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
      "url": "posts/2026-12-07-la-previa.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Mencionado en el archivo",
+     "razon": "plazas contra las 86,000 esperadas. 1 · La fecha de hoy LA SEMANA QUE VIENE — Miércoles 9: la Fed decide su tasa (14:00 ET) y, tras el cierre regular, reportan Broadcom y Adobe; ese día vence además el 10-Q atrasado de Nvidia. Jueves 10: la inflación (CPI) de noviembre, 8:30 am ET. Hoy, lunes: Toll Brothers tras el cierre regu"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "AMD",
    "nombre": "AMD",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$434.90",
+   "cambio": "+3.8% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
      "url": "posts/2026-12-07-la-previa.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Mencionado en el archivo",
+     "razon": "s de la reunión. 5 · También en el radar Según Reuters, Nvidia cae 3.5% en la preapertura tras el −7.8% del viernes, y los semiconductores acompañan a la baja (AMD, Broadcom y Micron entre −1.2% y −3.1%): el miércoles, el mismo día de la Fed, vence el 10-Q atrasado de Nvidia y reporta Broadcom tras el cierre regular. La F"
     },
     {
      "titulo": "OpenAI dejó de acelerar y el viernes todo el complejo de IA pagó la diferencia",
      "url": "posts/2026-12-05-openai-dejo-de-acelerar.html",
-     "fecha": "2026-12-05"
+     "fecha": "2026-12-05",
+     "tipo": "Mencionado en el archivo",
+     "razon": "ps donde corre casi toda la IA, cayó 7.81% a $138.81; SpaceX (Nasdaq: SPCX) cayó 4.85%; TSMC, el fabricante taiwanés de los chips avanzados, 4.69%; y Broadcom, AMD y Oracle cayeron entre 8% y 9%. Nvidia además confirmó tras el cierre su aviso NT 10-Q: su reporte trimestral completo llegará tarde, a más tardar el miércoles"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "ASML",
    "nombre": "ASML",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$1,308.81",
+   "cambio": "−1.6% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "LLY",
    "nombre": "Eli Lilly",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$1,413.60",
+   "cambio": "−0.7% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "JPM",
    "nombre": "JPMorgan",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$313.02",
+   "cambio": "+0.5% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "XOM",
    "nombre": "Exxon Mobil",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$162.83",
+   "cambio": "+0.1% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "COST",
    "nombre": "Costco",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$1,081.44",
+   "cambio": "−0.4% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
      "url": "posts/2026-12-09-la-previa.html",
-     "fecha": "2026-12-09"
+     "fecha": "2026-12-09",
+     "tipo": "Mencionado en el archivo",
+     "razon": "2027. 5 · También en el radar La inflación de noviembre sale mañana jueves a las 8:30 am ET (7:30, hora de México): la Fed decide hoy sin haber visto ese dato. Costco (COST) — clubes de almacén por membresía — reporta mañana tras el cierre regular, con consenso de 5.02 dólares por acción. Y el reporte 10-Q de Nvidia vence ho"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "ADBE",
    "nombre": "Adobe",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$210.32",
+   "cambio": "−4.7% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
      "url": "posts/2026-12-09-la-previa.html",
-     "fecha": "2026-12-09"
+     "fecha": "2026-12-09",
+     "tipo": "Mencionado en el archivo",
+     "razon": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANALISIS JUANPALGORITMO JUANPAUTOMATIZA JUANPAYUDA JUA"
     },
     {
      "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
      "url": "posts/2026-12-08-la-previa.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Mencionado en el archivo",
+     "razon": "señal de insiders más fuerte —: las ventanas de operaciones de directivos de los últimos diez días de Synopsys, Casey's y AutoZone, y también las de Broadcom y Adobe, que reportan mañana, salieron vacías : ni una sola operación registrada, y sin compras de mercado abierto no hay señal que verificar contra el Form 4. El únic"
     },
     {
      "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
      "url": "posts/2026-12-07-la-previa.html",
-     "fecha": "2026-12-07"
+     "fecha": "2026-12-07",
+     "tipo": "Mencionado en el archivo",
+     "razon": "ra las 86,000 esperadas. 1 · La fecha de hoy LA SEMANA QUE VIENE — Miércoles 9: la Fed decide su tasa (14:00 ET) y, tras el cierre regular, reportan Broadcom y Adobe; ese día vence además el 10-Q atrasado de Nvidia. Jueves 10: la inflación (CPI) de noviembre, 8:30 am ET. Hoy, lunes: Toll Brothers tras el cierre regular y el"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "CRM",
    "nombre": "Salesforce",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$177.37",
+   "cambio": "−3.3% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am",
      "url": "posts/2026-12-03-la-previa.html",
-     "fecha": "2026-12-03"
+     "fecha": "2026-12-03",
+     "tipo": "Mencionado en el archivo",
+     "razon": "a para centros de datos — con consenso de 3.89 por acción e ingresos de $35,588 millones, según el calendario de Finnhub: tasas e IA se deciden el mismo día. Y Salesforce (CRM) — software en la nube para ventas y atención a clientes — cayó 10.7% fuera de horario pese a superar su consenso de ganancias, castigada por una guía déb"
     },
     {
      "titulo": "LA PREVIA: empleo ADP hoy a las 7:15 am y Salesforce reporta tras el cierre",
      "url": "posts/2026-12-02-la-previa.html",
-     "fecha": "2026-12-02"
+     "fecha": "2026-12-02",
+     "tipo": "Mencionado en el archivo",
+     "razon": "LA PREVIA: empleo ADP hoy a las 7:15 am y Salesforce reporta tras el cierre — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANALISIS JUANPALGORITMO JUANPAUTOMATIZA JUANPAYUDA JUANPAVERSE"
     },
     {
      "titulo": "LA PREVIA: ISM y JOLTS hoy a las 9:00 am y Marvell reporta tras el cierre",
      "url": "posts/2026-12-01-la-previa.html",
-     "fecha": "2026-12-01"
+     "fecha": "2026-12-01",
+     "tipo": "Mencionado en el archivo",
+     "razon": "na. 3 · Insiders bajo la lupa Sin racimos verificados hoy. Se revisaron las operaciones de directivos de los últimos 10 días en Marvell, CrowdStrike, MongoDB y Salesforce — la empresa de software de ventas que reporta mañana — y lo que aparece no son compras: en Marvell hay una concesión de acciones a su director general (código"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "ORCL",
    "nombre": "Oracle",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$99.42",
+   "cambio": "+2.3% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
      "url": "posts/2026-12-09-la-previa.html",
-     "fecha": "2026-12-09"
+     "fecha": "2026-12-09",
+     "tipo": "Mencionado en el archivo",
+     "razon": "tivos compran acciones de su propia empresa en pocos días; es la señal de insiders más fuerte —: las ventanas de operaciones de directivos de Broadcom, Adobe y Oracle en los últimos 10 días vienen vacías, sin una sola compra de mercado abierto que verificar contra el Form 4 en la SEC. 4 · El termómetro La decisión de la Fed"
     },
     {
      "titulo": "OpenAI dejó de acelerar y el viernes todo el complejo de IA pagó la diferencia",
      "url": "posts/2026-12-05-openai-dejo-de-acelerar.html",
-     "fecha": "2026-12-05"
+     "fecha": "2026-12-05",
+     "tipo": "Mencionado en el archivo",
+     "razon": "de corre casi toda la IA, cayó 7.81% a $138.81; SpaceX (Nasdaq: SPCX) cayó 4.85%; TSMC, el fabricante taiwanés de los chips avanzados, 4.69%; y Broadcom, AMD y Oracle cayeron entre 8% y 9%. Nvidia además confirmó tras el cierre su aviso NT 10-Q: su reporte trimestral completo llegará tarde, a más tardar el miércoles 9 — el m"
     },
     {
      "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
      "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
-     "fecha": "2026-12-04"
+     "fecha": "2026-12-04",
+     "tipo": "Mencionado en el archivo",
+     "razon": "rgieron el 2 de diciembre a acelerar el cambio a criptografía poscuántica, con el respaldo de Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI y Oracle. Por qué importa: Al cierre siguiente, el fondo $CIBR subió 8.33% a $110.74, CrowdStrike 13.5% y Palo Alto Networks 14.2% a un récord de $461.91: cuando una au"
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "NFLX",
    "nombre": "Netflix",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$60.10",
+   "cambio": "+1.1% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "PLTR",
    "nombre": "Palantir",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$186.72",
+   "cambio": "+1.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "MSTR",
    "nombre": "Strategy (MicroStrategy)",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$70.05",
+   "cambio": "+8.8% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "COIN",
    "nombre": "Coinbase",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$107.62",
+   "cambio": "+9.1% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "HOOD",
    "nombre": "Robinhood",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$71.76",
+   "cambio": "+3.4% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "SOFI",
    "nombre": "SoFi",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$13.23",
+   "cambio": "+1.1% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "RKLB",
    "nombre": "Rocket Lab",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$57.78",
+   "cambio": "+1.1% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "ASTS",
    "nombre": "AST SpaceMobile",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$26.22",
+   "cambio": "−3.6% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "IONQ",
    "nombre": "IonQ",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$31.12",
+   "cambio": "+0.2% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "RGTI",
    "nombre": "Rigetti Computing",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$10.80",
+   "cambio": "−1.3% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "SMCI",
    "nombre": "Super Micro Computer",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$23.52",
+   "cambio": "+5.3% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "ARM",
    "nombre": "Arm Holdings",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$157.79",
+   "cambio": "+2.8% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "MU",
    "nombre": "Micron",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$730.09",
+   "cambio": "+9.8% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
      "url": "posts/2026-12-09-la-previa.html",
-     "fecha": "2026-12-09"
+     "fecha": "2026-12-09",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
      "url": "posts/2026-12-08-la-previa.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     },
     {
      "titulo": "La Fed sube mañana contra el empleo: lo que se juega no es el cuarto de punto",
      "url": "posts/2026-12-08-fed-sube-contra-el-empleo-dot-plot.html",
-     "fecha": "2026-12-08"
+     "fecha": "2026-12-08",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "BRK.B",
    "nombre": "Berkshire Hathaway B",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$571.57",
+   "cambio": "−1.0% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
    "titulares": [
     {
      "titulo": "Berkshire sin Buffett: el día después ya estaba diseñado",
      "url": "posts/2026-12-03-berkshire-sin-buffett.html",
-     "fecha": "2026-12-03"
+     "fecha": "2026-12-03",
+     "tipo": "Mencionado en el archivo",
+     "razon": "Berkshire sin Buffett: el día después ya estaba diseñado — JuanpAI Projects Suscribirme Inicio Archivo Herramientas Sobre mí JUANPANALISIS JUANPALGORITMO JUANPAUTOMATIZA"
     },
     {
      "titulo": "Murió Warren Buffett a los 96: las reglas que se quedan",
      "url": "posts/2026-12-01-murio-warren-buffett-legado.html",
-     "fecha": "2026-12-01"
+     "fecha": "2026-12-01",
+     "tipo": "Mencionado en el archivo",
+     "razon": "Warren Buffett a los 96: las reglas que se quedan 1 de diciembre de 2026 · Por Juanpa · Noticia · Finanzas personales · 7 min de lectura Murió Warren Buffett: Berkshire Hathaway confirmó hoy el fallecimiento de su presidente emérito, a los 96 años. Este es su legado operativo: las reglas que quedan vivas, cómo usarlas y la pre"
     },
     {
      "titulo": "952,000 millones en un día. Hoy el mercado pregunta si fue euforia",
      "url": "posts/2026-11-24-nvidia-rebote-952-mil-millones.html",
-     "fecha": "2026-11-24"
+     "fecha": "2026-11-24",
+     "tipo": "Cobertura de la casa",
+     "razon": "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
     }
-   ]
+   ],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   },
   {
    "ticker": "UBER",
    "nombre": "Uber",
    "tipo": "accion",
-   "precio": null,
-   "cambio": null,
+   "precio": "US$61.58",
+   "cambio": "−1.3% en la sesión del 9 de diciembre de 2026",
    "semaforo": "Sin examen ni precio propio publicado todavía",
    "fuente": "Archivo propio de la casa (titulares)",
-   "titulares": []
+   "titulares": [],
+   "precio_fuente": "Yahoo Finance (gráfico público), sesión del 9 de diciembre de 2026",
+   "precio_fecha": "2026-12-09"
   }
- ]
+ ],
+ "sin_precio": []
 }

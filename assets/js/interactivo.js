@@ -190,8 +190,11 @@
         if (!sel.length) { wlTarjetas.innerHTML = "<p class=\"int-estado\">Tu lista está vacía: marca símbolos del universo de abajo.</p>"; return; }
         wlTarjetas.innerHTML = sel.map(function (tk) {
           var u = porTicker[tk]; if (!u) return "";
-          var precio = u.precio ? "<p><strong>" + u.precio + "</strong>" + (u.cambio ? " · " + u.cambio : "") + "</p>" : "<p>Precio: la casa aún no ha publicado una referencia propia de este símbolo.</p>";
-          var tits = (u.titulares || []).map(function (t) { return "<li><a href=\"" + t.url + "\">" + t.titulo + "</a> · " + t.fecha + "</li>"; }).join("");
+          var precio = u.precio ? "<p><strong>" + u.precio + "</strong>" + (u.cambio ? " · " + u.cambio : "") + (u.precio_fuente ? "<br><span class=\"int-estado\">Precio: " + u.precio_fuente + ".</span>" : "") + "</p>" : "<p>Precio: la casa aún no ha publicado una referencia propia de este símbolo.</p>";
+          var tits = (u.titulares || []).map(function (t) {
+            var por = t.razon ? "<br><span class=\"int-estado\"><strong>" + (t.tipo || "Mencionado en el archivo") + ":</strong> «…" + t.razon + "…»</span>" : "";
+            return "<li><a href=\"" + t.url + "\">" + t.titulo + "</a> · " + t.fecha + por + "</li>";
+          }).join("");
           return "<article class=\"int-bloque\" style=\"margin:.8rem 0;\"><p class=\"int-etq\">" + u.ticker + " · " + u.nombre + "</p>" + precio +
             "<p>Semáforo de la casa: " + u.semaforo + ".</p>" +
             (tits ? "<p style=\"margin-bottom:.2rem;\">En el archivo propio:</p><ul style=\"line-height:1.7;padding-left:20px;margin-top:0;\">" + tits + "</ul>" : "<p>El archivo propio aún no lo menciona.</p>") +

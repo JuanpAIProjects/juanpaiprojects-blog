@@ -452,7 +452,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0.4rem;
+  gap: 0.65rem;
 }
 
 /* ---------- Banda de última hora ---------- */
@@ -1683,6 +1683,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   background: var(--tinta);
   color: var(--crema);
   margin-top: 3rem;
+  /* Zona segura: las píldoras flotantes de abajo (aviso de posts nuevos
+     y la de Netlify) nunca tapan el último renglón del pie. */
+  padding-bottom: 7rem;
 }
 
 .pie-grid {
