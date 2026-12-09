@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=44">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=45">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 </head>
@@ -54,25 +54,32 @@
       <h1>CIBR <em>ETF ciberseguridad First Trust</em></h1>
       <p class="lede">Todo lo que esta casa ha publicado y medido de CIBR, en una sola página. Si un dato no existe todavía, la página lo dice: no se rellena con plantillas.</p>
     </section>
+    <div class="tk-vivo" data-ticker-live="CIBR" hidden>
+      <p class="tk-vivo-precio"><span data-tkv="precio"></span> <span class="tk-vivo-var" data-tkv="var"></span></p>
+      <p class="tk-vivo-sello" data-tkv="sello"></p>
+      <p class="tk-vivo-ext" data-tkv="ext" hidden></p>
+    </div>
+    <p class="tk-vivo-nota">Precio vivo: se pinta desde tickers.json (la Terminal de la casa) al cargar la página, con su propio sello de sesión y hora. Si la lectura no llega, el bloque no aparece: esta página no inventa cifras.</p>
     <div class="sobre-texto" style="max-width: 46rem;">
       <h2>El examen de la casa</h2>
       <p>Sin examen de calidad publicado todavía.</p>
       <h2>Precio: las referencias de la casa</h2>
-      <p>La casa no ha publicado una referencia de precio propia de este ticker todavía: esta página no inventa una.</p>
+      <p>La casa no ha publicado referencias históricas de precio de este ticker: esta página no inventa una. El dato vivo es el de arriba, con su sello.</p>
       
       <h2>En el archivo propio</h2>
-      <p>7 piezas mencionan a CIBR en su texto:</p>
+      <p>2 piezas mencionan a CIBR en su texto y 6 más tratan su tema:</p>
       <ul style="line-height:1.8;padding-left:20px;">
-        <li><a href="posts/2026-12-06-semana-no-necesita-ganas.html">Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo</a> · 2026-12-06 · 3 menciones en el texto</li>
-        <li><a href="posts/2026-12-04-el-candado-se-volvio-negocio.html">El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico</a> · 2026-12-04 · 13 menciones en el texto</li>
-        <li><a href="posts/2026-12-03-la-previa.html">LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am</a> · 2026-12-03 · 1 menciones en el texto</li>
-        <li><a href="posts/2026-12-01-la-previa.html">LA PREVIA: ISM y JOLTS hoy a las 9:00 am y Marvell reporta tras el cierre</a> · 2026-12-01 · 1 menciones en el texto</li>
-        <li><a href="posts/2026-11-30-trato-no-cierra-2027.html">La compra récord de ciberseguridad no cierra hasta 2027: el qué pasó después</a> · 2026-11-30 · 6 menciones en el texto</li>
-        <li><a href="posts/2026-11-24-nvidia-rebote-952-mil-millones.html">952,000 millones en un día. Hoy el mercado pregunta si fue euforia</a> · 2026-11-24 · 1 menciones en el texto</li>
-        <li><a href="posts/2026-11-23-crowdstrike-zscaler.html">43,900 millones por seguridad: la compra más grande de la ciberseguridad</a> · 2026-11-23 · 6 menciones en el texto</li>
+        <li><a href="posts/2026-12-06-semana-no-necesita-ganas.html">Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo</a> · 2026-12-06 · 1 menciones en el texto</li>
+        <li><a href="posts/2026-12-04-el-candado-se-volvio-negocio.html">El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico</a> · 2026-12-04 · 3 menciones en el texto</li>
+        <li><a href="posts/2026-12-03-la-previa.html">LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am</a> · 2026-12-03 · 2 menciones en el texto · de su tema</li>
+        <li><a href="posts/2026-12-02-la-previa.html">LA PREVIA: empleo ADP hoy a las 7:15 am y Salesforce reporta tras el cierre</a> · 2026-12-02 · 2 menciones en el texto · de su tema</li>
+        <li><a href="posts/2026-12-01-la-previa.html">LA PREVIA: ISM y JOLTS hoy a las 9:00 am y Marvell reporta tras el cierre</a> · 2026-12-01 · 4 menciones en el texto · de su tema</li>
+        <li><a href="posts/2026-11-30-trato-no-cierra-2027.html">La compra récord de ciberseguridad no cierra hasta 2027: el qué pasó después</a> · 2026-11-30 · 22 menciones en el texto · de su tema</li>
+        <li><a href="posts/2026-11-24-nvidia-rebote-952-mil-millones.html">952,000 millones en un día. Hoy el mercado pregunta si fue euforia</a> · 2026-11-24 · 1 menciones en el texto · de su tema</li>
+        <li><a href="posts/2026-11-23-crowdstrike-zscaler.html">43,900 millones por seguridad: la compra más grande de la ciberseguridad</a> · 2026-11-23 · 19 menciones en el texto · de su tema</li>
       </ul>
       <p style="margin-top:1.6rem;"><a class="boton boton-solido" href="juanpanalisis.html">Pedir un Juanpanalisis</a> <a class="boton boton-contorno" href="index.html">Volver al tablero de hoy</a></p>
-      <p style="color: var(--tinta-tenue); font-size: 0.92rem;">Actualizada: 9 de diciembre de 2026, con los datos que la casa ya había publicado. Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>
+      <p style="color: var(--tinta-tenue); font-size: 0.92rem;">Actualizada: 9 de diciembre de 2026. El precio vivo se lee de tickers.json en cada visita, con su sello propio; el archivo enlazado se regenera en cada refresco (§10.16 de canon-breaking). Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>
     </div>
   </main>
 <footer class="pie">
@@ -118,6 +125,6 @@
       <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
     </div>
   </footer>
-  <script src="assets/js/main.js?v=40"></script>
+  <script src="assets/js/main.js?v=44"></script>
 </body>
 </html>

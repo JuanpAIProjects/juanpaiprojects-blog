@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=44">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=45">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -79,10 +79,75 @@
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
 
+    <!-- CINTA DE MERCADOS (rediseño de portada, 9 dic 2026 — patrón
+         CNBC destilado en la investigación de medios del mismo día):
+         una línea escaneable con índices, VIX, bono y protagonista,
+         pintada por main.js desde mercado.json con el sello del
+         último refresco real («actualizado a las HH:MM»). No finge
+         tiempo real: si el JSON no trae datos, la cinta no aparece. -->
+    <section class="contenedor" aria-label="Cinta de mercados">
+      <div class="cinta" id="cinta" hidden>
+        <span class="cinta-sello" id="cinta-sello"></span>
+        <div class="cinta-items" id="cinta-items"></div>
+      </div>
+    </section>
+
+    <!-- HISTORIA PRINCIPAL (rediseño «portada de medio», 4 dic 2026):
+         el hecho mayor del día en grande — titular display, bajada y
+         sello con hora — con «En desarrollo» FUSIONADO dentro como su
+         línea de actualizaciones en vivo (formato live-blog), ya no
+         como tarjeta separada. Se pinta desde en-desarrollo.json y
+         ultima-hora.json con la regla de precedencia de la casa: si
+         la banda de última hora trae el hecho más reciente del día,
+         su titular manda como principal y En desarrollo queda como
+         la línea en vivo debajo. Sin hecho de hoy, el bloque no
+         aparece: la portada abre con el río. El texto de respaldo
+         del titular es un rótulo neutro sin hecho («La historia del
+         día»): el titular real solo entra con el dato de hoy, jamás
+         queda un titular de otro día escrito en el HTML (barrido de
+         congelados, 9 dic 2026). -->
+    <section class="contenedor" aria-label="Historia principal">
+      <article class="principal" id="principal" hidden>
+        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">En vivo</span><span class="principal-hora" id="principal-hora"></span></p>
+        <h1 class="principal-titulo" id="principal-titulo">La historia del día</h1>
+        <p class="principal-bajada" id="principal-bajada" hidden></p>
+        <p class="principal-leer" id="principal-leer" hidden><a class="enlace-leer" id="principal-enlace" href="#"></a></p>
+        <div class="principal-vivo" id="principal-vivo" hidden>
+          <p class="vivo-titulo">Actualizaciones en vivo</p>
+          <ul class="ed-lista" id="principal-lista"></ul>
+          <div class="ed-tambien" id="principal-seg" hidden>
+            <p class="ed-tambien-titulo">En seguimiento</p>
+            <ul class="ed-tambien-lista" id="principal-seg-lista"></ul>
+          </div>
+          <p class="ed-revision" id="principal-revision" hidden></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SALA DE SITUACIÓN (4 dic 2026, tercera pasada — orden de
+         Juanpa): mosaico de las historias del día y las vivas de
+         ayer, cada tarjeta con su imagen cuando el sistema la
+         genera y su LÍNEA DE SEGUIMIENTO visible (cómo va y qué
+         cambió), pintado por main.js desde posts.json,
+         en-desarrollo.json, seguimientos.json e ig.json. La línea
+         de seguimiento solo dice lo que esos datos sostienen: sin
+         dato de evolución, la tarjeta declara su estado real
+         («Publicada hoy», «Abierta») y nada más. Sin historias,
+         la sección no aparece. -->
+    <section class="seccion contenedor revelar" id="mosaico" hidden>
+      <div class="seccion-encabezado">
+        <h2>Historias del día</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota">Cada historia, con su seguimiento</span>
+      </div>
+      <div class="mosaico-grid" id="mosaico-grid"></div>
+    </section>
+
     <!-- Datos de hoy: se pinta desde mercado.json (datos reales
          del día, cada campo con su fuente y hora en el JSON) con la
-         gramática única de dato de la casa — filas etiqueta/cifra
-         como la tabla Macro, sin tarjeta (pulido SOTA, 4 dic 2026).
+         gramática única de dato de la casa; desde el rediseño del
+         9 dic 2026 se pinta como TABLA de medio financiero
+         (Indicador / Valor / Variación / Hora), sin tarjeta.
          FRESCURA (4 dic 2026, tercera pasada): la franja la refresca
          el job de breaking en cada barrido si un dato se movió y el
          post-auto de las 12:16 la garantiza al mediodía (canon-
@@ -106,7 +171,7 @@
       </div>
       <div class="mercado" id="mercado" hidden>
         <p class="mercado-cabecera" id="mercado-fecha"></p>
-        <ul class="pulso-lista dato-lista" id="mercado-lista"></ul>
+        <div id="mercado-lista"></div>
       </div>
       <div class="tablero" id="tablero" hidden>
         <div class="tablero-tabs" id="tablero-tabs" role="tablist" aria-label="Paneles del tablero"></div>
@@ -147,76 +212,9 @@
     </section>
 
 
-    <section class="seccion contenedor revelar" aria-label="Los 10 tickers de la casa">
-      <div class="seccion-encabezado">
-        <h2>Los 10 tickers de la casa</h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota">Cada uno con su página viva: lo que la casa ha publicado y medido de él</span>
-      </div>
-      <div class="int-tickers">
-          <a class="int-ticker" href="ticker-nvda.html"><strong>NVDA</strong><span>NVIDIA</span></a>
-          <a class="int-ticker" href="ticker-spcx.html"><strong>SPCX</strong><span>SpaceX</span></a>
-          <a class="int-ticker" href="ticker-googl.html"><strong>GOOGL</strong><span>Alphabet · Google</span></a>
-          <a class="int-ticker" href="ticker-tsm.html"><strong>TSM</strong><span>TSMC</span></a>
-          <a class="int-ticker" href="ticker-wmt.html"><strong>WMT</strong><span>Walmart</span></a>
-          <a class="int-ticker" href="ticker-qtum.html"><strong>QTUM</strong><span>ETF cuántico Defiance</span></a>
-          <a class="int-ticker" href="ticker-idna.html"><strong>IDNA</strong><span>ETF genómica iShares</span></a>
-          <a class="int-ticker" href="ticker-botz.html"><strong>BOTZ</strong><span>ETF robótica e IA Global X</span></a>
-          <a class="int-ticker" href="ticker-urnm.html"><strong>URNM</strong><span>ETF uranio Sprott</span></a>
-          <a class="int-ticker" href="ticker-cibr.html"><strong>CIBR</strong><span>ETF ciberseguridad First Trust</span></a>
-      </div>
-      <p class="pulso-fuente">El termómetro del día (2026-12-09, 06:40): Decisión de la Fed, 9 dic: alza de 25 pb — Kalshi 99% · Polymarket 98% · divergencia de 1 punto entre ambos mercados. Fuente: Kalshi y Polymarket, leídos por La Previa de hoy.</p>
-      <p><a class="enlace-leer" href="herramientas.html">Herramientas y calculadoras de la casa →</a> · <a class="enlace-leer" href="watchlist.html">Arma tu watchlist con estos 10 y 40 símbolos más →</a></p>
-    </section>
-    <div class="contenedor">
-<aside class="int-bloque" data-constancia aria-label="Tu constancia lectora"></aside></div>
 
-    <!-- HISTORIA PRINCIPAL (rediseño «portada de medio», 4 dic 2026):
-         el hecho mayor del día en grande — titular display, bajada y
-         sello con hora — con «En desarrollo» FUSIONADO dentro como su
-         línea de actualizaciones en vivo (formato live-blog), ya no
-         como tarjeta separada. Se pinta desde en-desarrollo.json y
-         ultima-hora.json con la regla de precedencia de la casa: si
-         la banda de última hora trae el hecho más reciente del día,
-         su titular manda como principal y En desarrollo queda como
-         la línea en vivo debajo. Sin hecho de hoy, el bloque no
-         aparece: la portada abre con el río. -->
-    <section class="contenedor" aria-label="Historia principal">
-      <article class="principal" id="principal" hidden>
-        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">En vivo</span><span class="principal-hora" id="principal-hora"></span></p>
-        <h1 class="principal-titulo" id="principal-titulo">Mañana se decide todo: la Fed, el reporte atrasado de Nvidia y las acciones liberadas de SpaceX</h1>
-        <p class="principal-bajada" id="principal-bajada" hidden></p>
-        <p class="principal-leer" id="principal-leer" hidden><a class="enlace-leer" id="principal-enlace" href="#"></a></p>
-        <div class="principal-vivo" id="principal-vivo" hidden>
-          <p class="vivo-titulo">Actualizaciones en vivo</p>
-          <ul class="ed-lista" id="principal-lista"></ul>
-          <div class="ed-tambien" id="principal-seg" hidden>
-            <p class="ed-tambien-titulo">En seguimiento</p>
-            <ul class="ed-tambien-lista" id="principal-seg-lista"></ul>
-          </div>
-          <p class="ed-revision" id="principal-revision" hidden></p>
-        </div>
-      </article>
-    </section>
 
-    <!-- SALA DE SITUACIÓN (4 dic 2026, tercera pasada — orden de
-         Juanpa): mosaico de las historias del día y las vivas de
-         ayer, cada tarjeta con su imagen cuando el sistema la
-         genera y su LÍNEA DE SEGUIMIENTO visible (cómo va y qué
-         cambió), pintado por main.js desde posts.json,
-         en-desarrollo.json, seguimientos.json e ig.json. La línea
-         de seguimiento solo dice lo que esos datos sostienen: sin
-         dato de evolución, la tarjeta declara su estado real
-         («Publicada hoy», «Abierta») y nada más. Sin historias,
-         la sección no aparece. -->
-    <section class="seccion contenedor revelar" id="mosaico" hidden>
-      <div class="seccion-encabezado">
-        <h2>Historias del día</h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota">Cada historia, con su seguimiento</span>
-      </div>
-      <div class="mosaico-grid" id="mosaico-grid"></div>
-    </section>
+
 
     <!-- EL PULSO (4 dic 2026, ampliación de Juanpa: exprimir las
          fuentes de la casa): los datos vivos de la casa en un deck
@@ -404,6 +402,104 @@
       <p><a class="enlace-leer" href="watchlist.html">Mi watchlist: elige tus 10 de estas 50 y síguelas con precio y semáforo →</a></p>
       <p><a class="enlace-leer" href="quiz.html">Quiz: ¿qué tan expuesto estás a la IA? →</a> · <a class="enlace-leer" href="quiz-corre-solo.html">Quiz: ¿tu proyecto podría marchar solo? →</a></p>
     </section>
+    <!-- LOS 10 TICKERS DE LA CASA (rediseño 9 dic 2026): sección de
+         SEGUIMIENTO PROPIO, ya DESPUÉS de las noticias — la portada es
+         un medio de noticias generales y su jerarquía la manda la
+         relevancia del día, no esta lista (alcance de Juanpa, 9 dic).
+         Las tarjetas se pintan desde tickers.json (precio, variación
+         con color, sello propio por ticker y última pieza enlazada);
+         el Termómetro ya NO se repite aquí como línea escrita a mano:
+         vive en su panel del Tablero, pintado de termometro.json. -->
+    <section class="seccion contenedor revelar" aria-label="Los 10 tickers de la casa">
+      <div class="seccion-encabezado">
+        <h2>Los 10 tickers de la casa</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota">Seguimiento propio de la casa: precio sellado y archivo enlazado en cada página</span>
+      </div>
+      <div class="int-tickers">
+        <article class="int-ticker" data-ticker="NVDA">
+          <a class="tk-cab" href="ticker-nvda.html"><strong>NVDA</strong><span class="tk-nombre">NVIDIA</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="SPCX">
+          <a class="tk-cab" href="ticker-spcx.html"><strong>SPCX</strong><span class="tk-nombre">SpaceX</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="GOOGL">
+          <a class="tk-cab" href="ticker-googl.html"><strong>GOOGL</strong><span class="tk-nombre">Alphabet · Google</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="TSM">
+          <a class="tk-cab" href="ticker-tsm.html"><strong>TSM</strong><span class="tk-nombre">TSMC</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="WMT">
+          <a class="tk-cab" href="ticker-wmt.html"><strong>WMT</strong><span class="tk-nombre">Walmart</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="QTUM">
+          <a class="tk-cab" href="ticker-qtum.html"><strong>QTUM</strong><span class="tk-nombre">ETF cuántico Defiance</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="IDNA">
+          <a class="tk-cab" href="ticker-idna.html"><strong>IDNA</strong><span class="tk-nombre">ETF genómica iShares</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="BOTZ">
+          <a class="tk-cab" href="ticker-botz.html"><strong>BOTZ</strong><span class="tk-nombre">ETF robótica e IA Global X</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="URNM">
+          <a class="tk-cab" href="ticker-urnm.html"><strong>URNM</strong><span class="tk-nombre">ETF uranio Sprott</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+        <article class="int-ticker" data-ticker="CIBR">
+          <a class="tk-cab" href="ticker-cibr.html"><strong>CIBR</strong><span class="tk-nombre">ETF ciberseguridad First Trust</span></a>
+          <p class="tk-precio" data-tk="precio">—</p>
+          <p class="tk-var" data-tk="var"></p>
+          <p class="tk-sello" data-tk="sello">Cargando su último dato sellado…</p>
+          <p class="tk-ext" data-tk="ext" hidden></p>
+          <p class="tk-pieza" data-tk="pieza"></p>
+        </article>
+      </div>
+      <p><a class="enlace-leer" href="herramientas.html">Herramientas y calculadoras de la casa →</a> · <a class="enlace-leer" href="watchlist.html">Arma tu watchlist con estos 10 y 40 símbolos más →</a></p>
+    </section>
     <section class="seccion contenedor revelar" id="suscripcion">
       <div class="suscripcion">
         <div class="suscripcion-texto">
@@ -528,6 +624,14 @@
         </div>
       </div>
     </section>
+    <!-- CONSTANCIA (rediseño 9 dic 2026): sale de su bloque gigante
+         ANTES de las noticias y queda como pastilla compacta de
+         cierre, tras la suscripción: es un dato personal del lector,
+         no contenido editorial, y ya no desplaza a la historia
+         principal media pantalla. -->
+    <div class="contenedor constancia-final">
+      <aside class="int-bloque" data-constancia aria-label="Tu constancia lectora"></aside>
+    </div>
   </main>
 
   <footer class="pie">
@@ -575,7 +679,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=43"></script>
+  <script src="assets/js/main.js?v=44"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

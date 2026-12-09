@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=44">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=45">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 </head>
@@ -54,11 +54,17 @@
       <h1>GOOGL <em>Alphabet · Google</em></h1>
       <p class="lede">Todo lo que esta casa ha publicado y medido de GOOGL, en una sola página. Si un dato no existe todavía, la página lo dice: no se rellena con plantillas.</p>
     </section>
+    <div class="tk-vivo" data-ticker-live="GOOGL" hidden>
+      <p class="tk-vivo-precio"><span data-tkv="precio"></span> <span class="tk-vivo-var" data-tkv="var"></span></p>
+      <p class="tk-vivo-sello" data-tkv="sello"></p>
+      <p class="tk-vivo-ext" data-tkv="ext" hidden></p>
+    </div>
+    <p class="tk-vivo-nota">Precio vivo: se pinta desde tickers.json (la Terminal de la casa) al cargar la página, con su propio sello de sesión y hora. Si la lectura no llega, el bloque no aparece: esta página no inventa cifras.</p>
     <div class="sobre-texto" style="max-width: 46rem;">
       <h2>El examen de la casa</h2>
       <p>90/100 en el examen de calidad de negocio de la casa (2 de diciembre de 2026): pasa 7 de las 8 pruebas; su punto débil es la conversión de utilidad en efectivo por la inversión récord en centros de datos.</p>
       <h2>Precio: las referencias de la casa</h2>
-      <p>La casa no ha publicado una referencia de precio propia de GOOGL todavía: esta página no inventa una.</p>
+      <p>La casa no ha publicado referencias históricas de precio de GOOGL: esta página no inventa una. El dato vivo es el de arriba, con su sello.</p>
       
       <h2>En el archivo propio</h2>
       <p>9 piezas mencionan a GOOGL en su texto:</p>
@@ -70,10 +76,11 @@
         <li><a href="posts/2026-11-28-openai-demanda-apple.html">OpenAI demandó a Apple: la guerra de la IA ya se pelea por la gente y por las fábricas</a> · 2026-11-28 · 1 menciones en el texto</li>
         <li><a href="posts/2026-11-27-black-friday-agentes-compran.html">El examen de los agentes: 105 veces más pedidos que el Black Friday pasado</a> · 2026-11-27 · 2 menciones en el texto</li>
         <li><a href="posts/2026-11-19-anthropic-ipo-mas-grande.html">81,310 millones en un día: hoy la IA tiene precio de bolsa</a> · 2026-11-19 · 1 menciones en el texto</li>
-        <li><a href="posts/2026-11-18-google-llama-y-paga-por-ti.html">Google ya llama y paga por ti. En México todavía no es gratis</a> · 2026-11-18 · 14 menciones en el texto</li>
+        <li><a href="posts/2026-11-18-google-llama-y-paga-por-ti.html">Google ya llama y paga por ti. En México todavía no es gratis</a> · 2026-11-18 · 12 menciones en el texto</li>
+        <li><a href="posts/2026-11-15-la-ia-sale-a-bolsa.html">El jueves la IA sale a bolsa. Y tu contestador todavía suena a 1998</a> · 2026-11-15 · 3 menciones en el texto</li>
       </ul>
       <p style="margin-top:1.6rem;"><a class="boton boton-solido" href="juanpanalisis.html">Pedir un Juanpanalisis</a> <a class="boton boton-contorno" href="index.html">Volver al tablero de hoy</a></p>
-      <p style="color: var(--tinta-tenue); font-size: 0.92rem;">Actualizada: 9 de diciembre de 2026, con los datos que la casa ya había publicado. Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>
+      <p style="color: var(--tinta-tenue); font-size: 0.92rem;">Actualizada: 9 de diciembre de 2026. El precio vivo se lee de tickers.json en cada visita, con su sello propio; el archivo enlazado se regenera en cada refresco (§10.16 de canon-breaking). Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>
     </div>
   </main>
 <footer class="pie">
@@ -119,6 +126,6 @@
       <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
     </div>
   </footer>
-  <script src="assets/js/main.js?v=40"></script>
+  <script src="assets/js/main.js?v=44"></script>
 </body>
 </html>

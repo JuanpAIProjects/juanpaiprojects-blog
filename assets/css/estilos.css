@@ -2955,3 +2955,94 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   .aplicable-herramienta { font-size: 1.05rem; }
   .rio-toggle { text-align: center; width: 100%; }
 }
+
+/* ===== REDISEÑO PORTADA «MEDIO VIVO» (9 dic 2026) =====
+   Cinta de mercados arriba, historia principal primero, Datos de
+   hoy como tabla financiera, tickers vivos tras las noticias y la
+   constancia como pastilla de cierre. Identidad de la casa intacta
+   (crema/teal/verde/coral); la audacia va en la cinta: una sola
+   línea de datos escaneable, como la de CNBC, pero con el sello
+   honesto del último refresco real. */
+
+.var-pos { color: var(--verde); }
+.var-neg { color: var(--coral); }
+
+/* --- Cinta de mercados --- */
+.cinta {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 0.35rem 1.4rem;
+  border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--borde);
+  padding: 0.55rem 0 0.65rem; margin-top: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+.cinta[hidden] { display: none; }
+.cinta-sello {
+  font-family: var(--titular); font-weight: 800; font-size: 0.78rem;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--tinta-tenue);
+  white-space: nowrap;
+}
+.cinta-items { display: flex; flex-wrap: wrap; gap: 0.25rem 1.3rem; }
+.cinta-item { white-space: nowrap; font-size: 0.95rem; }
+.cinta-etq { color: var(--tinta-suave); font-size: 0.88rem; }
+.cinta-cifra { font-weight: 800; color: var(--tinta); }
+.cinta-var { font-weight: 700; }
+
+/* --- Datos de hoy como tabla de medio --- */
+.datos-tabla { width: 100%; max-width: 52rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.datos-tabla thead th {
+  font-family: var(--titular); font-weight: 800; font-size: 0.74rem;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--tinta-tenue);
+  text-align: left; padding: 0.3rem 0.5rem 0.45rem 0; border-bottom: 2px solid var(--tinta);
+}
+.datos-tabla tbody th, .datos-tabla tbody td {
+  padding: 0.6rem 0.5rem 0.6rem 0; border-bottom: 1px solid var(--borde-suave);
+  vertical-align: baseline; text-align: left;
+}
+.datos-tabla tbody tr:last-child th, .datos-tabla tbody tr:last-child td { border-bottom: none; }
+.dt-etq { font-size: 0.95rem; font-weight: 600; color: var(--tinta); }
+.dt-ctx { display: block; font-size: 0.8rem; font-weight: 400; color: var(--tinta-suave); margin-top: 0.15rem; }
+.dt-fuente { display: block; font-size: 0.76rem; font-weight: 400; color: var(--tinta-tenue); margin-top: 0.1rem; }
+.dt-val { font-weight: 800; color: var(--tinta); white-space: nowrap; text-align: right !important; }
+.dt-var { font-weight: 700; white-space: nowrap; text-align: right !important; }
+.dt-hora { font-size: 0.82rem; color: var(--tinta-tenue); white-space: nowrap; text-align: right !important; }
+.datos-tabla thead th:nth-child(2), .datos-tabla thead th:nth-child(3), .datos-tabla thead th:nth-child(4) { text-align: right; }
+
+/* --- Tarjetas de ticker vivas (portada) --- */
+.int-ticker .tk-cab { text-decoration: none; color: inherit; }
+.int-ticker .tk-cab strong { display: block; font-family: Archivo, Arial, sans-serif; font-size: 1.05rem; color: var(--tinta); }
+.int-ticker .tk-nombre { font-size: 0.85rem; color: #5a5142; }
+.tk-precio { font-family: var(--titular); font-weight: 800; font-size: 1.3rem; color: var(--tinta); margin-top: 0.45rem; font-variant-numeric: tabular-nums; }
+.tk-var { font-weight: 700; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.tk-sello { font-size: 0.78rem; color: var(--tinta-tenue); margin-top: 0.3rem; font-variant-numeric: tabular-nums; }
+.tk-ext { font-size: 0.8rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.tk-pieza { font-size: 0.85rem; margin-top: 0.55rem; border-top: 1px solid var(--borde-suave); padding-top: 0.5rem; }
+.tk-pieza a { color: var(--verde); font-weight: 600; text-decoration: none; }
+.tk-pieza a:hover { text-decoration: underline; }
+
+/* --- Bloque vivo en las páginas ticker --- */
+.tk-vivo {
+  background: var(--crema-2); border: 1px solid var(--borde);
+  border-left: 5px solid var(--verde); border-radius: 12px;
+  padding: 1rem 1.2rem; margin: 1.2rem 0; font-variant-numeric: tabular-nums;
+}
+.tk-vivo[hidden] { display: none; }
+.tk-vivo-precio { font-family: var(--titular); font-weight: 800; font-size: 1.55rem; color: var(--tinta); }
+.tk-vivo-var { font-size: 1.05rem; font-weight: 700; }
+.tk-vivo-sello, .tk-vivo-ext { font-size: 0.88rem; color: var(--tinta-suave); margin-top: 0.25rem; }
+.tk-vivo-nota { font-size: 0.85rem; color: var(--tinta-tenue); }
+
+/* --- Constancia como pastilla de cierre --- */
+.constancia-final .int-bloque { padding: 0.85rem 1.1rem; margin: 1.4rem 0 0.4rem; border-left-width: 4px; }
+.constancia-final .int-bloque p { font-size: 0.92rem; }
+.constancia-final .int-correo { margin-top: 0.55rem; }
+
+@media (max-width: 620px) {
+  .cinta { gap: 0.3rem 1rem; }
+  .cinta-sello { flex-basis: 100%; }
+  .cinta-item { font-size: 0.9rem; }
+  .datos-tabla thead th, .datos-tabla tbody th, .datos-tabla tbody td { padding-right: 0.35rem; }
+  .dt-etq { font-size: 0.9rem; }
+  .dt-fuente { font-size: 0.72rem; }
+  .tk-vivo { padding: 0.9rem 1rem; }
+  .tk-vivo-precio { font-size: 1.35rem; }
+}
