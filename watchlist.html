@@ -52,7 +52,7 @@
     <section class="hero" style="padding-bottom: 2.4rem;">
       <p class="kicker"><span class="kicker-linea"></span>Herramienta · Mi watchlist</p>
       <h1>Tu lista, <em>con los datos de la casa.</em></h1>
-      <p class="lede">Elige hasta 10 símbolos del universo curado de la casa — 50 en total: los 10 tickers de la casa, los índices y ETFs principales y las acciones más seguidas — y mira su precio, su semáforo y los titulares del archivo propio que los mencionan. Tu selección se guarda solo en tu navegador: sin cuenta, sin correo y sin costo. Ningún análisis se genera por visitante: todos leen el mismo JSON que la casa genera en su refresco diario, y donde la casa aún no ha publicado precio, la tarjeta lo dice en vez de inventarlo.</p>
+      <p class="lede">Elige tus 10 de estas 50: los 10 tickers de la casa, los índices y ETFs principales y las acciones más seguidas. Sin correo, cualquiera arma su lista y la ve funcionando en esta visita — precio, semáforo y titulares del archivo propio — porque primero se prueba el valor. Ningún análisis se genera por visitante: todos leen el mismo JSON que la casa genera en su refresco diario, y donde la casa aún no ha publicado precio, la tarjeta lo dice en vez de inventarlo.</p>
     </section>
     <section class="int-bloque" aria-label="Mi watchlist">
       <p class="int-etq">Mi watchlist</p>
@@ -60,9 +60,39 @@
     </section>
     <section aria-label="Universo curado">
       <h2>El universo curado (50 símbolos)</h2>
-      <p>Marca hasta 10. Tu lista queda guardada en este navegador y se actualiza sola con cada refresco diario del blog.</p>
+      <p>Elige tus 10 de estas 50. Tu lista queda guardada en este navegador y se actualiza sola con cada refresco diario del blog.</p>
+      <p><label for="wl-buscador"><strong>Busca dentro de las 50</strong></label><br>
+      <input type="search" id="wl-buscador" placeholder="Ej.: NVDA, Tesla, oro…" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
       <div id="watchlist-universo" class="int-opciones"></div>
       <p class="int-estado" id="watchlist-conteo"></p>
+    </section>
+
+    <section class="int-bloque" aria-label="Guardar con correo">
+      <p class="int-etq">Capa con correo · Guardar y resumen semanal</p>
+      <p>La capa abierta ya funciona sin correo, en esta visita. Con correo desbloqueas el registro de tu lista en el servidor de la casa: tu correo entra a la lista <strong>«Watchlist» de Brevo</strong> (la plataforma de correo de la casa) junto a los tickers que elegiste, y recibes <strong>un solo resumen semanal</strong> — los martes — con los movimientos de TU watchlist y sus titulares principales. Baja en un clic en cada correo.</p>
+      <p class="int-estado">Estado honesto de la capa: el registro con correo está activo (formulario de abajo). La recuperación de tu lista en otro dispositivo está <strong>en activación</strong>: por ahora tu lista vive en este navegador y en el registro de la casa; no te prometemos la recuperación automática hasta que esté verificada de punta a punta.</p>
+      <form name="watchlist-guardar" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/gracias.html">
+        <input type="hidden" name="form-name" value="watchlist-guardar">
+        <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
+        <input type="hidden" name="tickers" id="wl-tickers-hidden" value="">
+        <label for="wl-email"><strong>Tu correo</strong></label><br>
+        <input type="email" id="wl-email" name="email" required autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;">
+        <p><button class="boton boton-solido" type="submit">Guardar mi watchlist con correo</button></p>
+        <p class="int-estado">Al guardar aceptas el <a href="aviso-privacidad.html">aviso de privacidad</a>. Sin spam: un correo semanal como máximo.</p>
+      </form>
+    </section>
+    <section class="int-bloque" aria-label="Pide un ticker fuera del universo">
+      <p class="int-etq">¿Tu ticker no está en las 50?</p>
+      <p>Esta no está en el universo (todavía) — el buscador de arriba solo busca dentro de las 50, nunca fuera. Puedes pedirla: tu petición queda registrada como dato de demanda de la casa, y la ruta de hoy para analizarla es <a href="juanpanalisis.html">Juanpanalisis a pedido</a>.</p>
+      <form name="watchlist-peticion" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/gracias.html">
+        <input type="hidden" name="form-name" value="watchlist-peticion">
+        <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
+        <label for="wl-pide-ticker"><strong>Ticker que pides</strong></label><br>
+        <input type="text" id="wl-pide-ticker" name="ticker" required maxlength="10" placeholder="Ej.: XYZ" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:14rem;text-transform:uppercase;">
+        <label for="wl-pide-email" style="display:block;margin-top:.6rem;"><strong>Tu correo (opcional, si quieres que te avisemos)</strong></label>
+        <input type="email" id="wl-pide-email" name="email" autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;">
+        <p><button class="boton boton-contorno" type="submit">Pídela</button> <a class="boton boton-solido" href="juanpanalisis.html">Pedir su Juanpanalisis hoy</a></p>
+      </form>
     </section>
     <section class="int-bloque" aria-label="Fuera del universo">
       <p class="int-etq">¿Tu ticker no está en el universo?</p>

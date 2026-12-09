@@ -191,6 +191,17 @@
           });
         });
       }
+      var busc = document.getElementById("wl-buscador");
+      if (busc) busc.addEventListener("input", function () {
+        var q = busc.value.trim().toLowerCase();
+        document.querySelectorAll("[data-wl]").forEach(function (b) {
+          var u = porTicker[b.getAttribute("data-wl")];
+          var texto = (u.ticker + " " + u.nombre).toLowerCase();
+          b.style.display = (!q || texto.indexOf(q) !== -1) ? "" : "none";
+        });
+      });
+      var origPintar = pintar;
+      pintar = function () { origPintar(); var h = document.getElementById("wl-tickers-hidden"); if (h) h.value = sel.join(","); };
       pintar();
     }).catch(function () { wlTarjetas.innerHTML = "<p class=\"int-estado\">No se pudo cargar el universo de la casa.</p>"; });
   }
