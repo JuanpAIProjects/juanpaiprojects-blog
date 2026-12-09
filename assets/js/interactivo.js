@@ -202,6 +202,35 @@
       });
       var origPintar = pintar;
       pintar = function () { origPintar(); var h = document.getElementById("wl-tickers-hidden"); if (h) h.value = sel.join(","); };
+      /* Guardado en servidor (Blobs) en paralelo al formulario Netlify:
+         es el registro que hace recuperable la lista en otro dispositivo. */
+      var formG = document.querySelector("form[name=\"watchlist-guardar\"]");
+      if (formG) formG.addEventListener("submit", function () {
+        var em = ((document.getElementById("wl-email") || {}).value || "").trim();
+        if (!em) return;
+        try {
+          fetch("/.netlify/functions/watchlist-guardar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em, tickers: sel }), keepalive: true });
+        } catch (e) { /* el formulario Netlify sigue su curso */ }
+      });
+      var btnR = document.getElementById("wl-recuperar-btn");
+      if (btnR) btnR.addEventListener("click", function () {
+        var em = ((document.getElementById("wl-recuperar-email") || {}).value || "").trim();
+        var est = document.getElementById("wl-recuperar-estado");
+        if (!em) { if (est) est.textContent = "Escribe el correo con el que guardaste tu lista."; return; }
+        if (est) est.textContent = "Buscando tu lista…";
+        fetch("/.netlify/functions/watchlist-recuperar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: em }) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.ok && Array.isArray(d.tickers) && d.tickers.length) {
+              sel = d.tickers.filter(function (t) { return porTicker[t]; }).slice(0, 10);
+              guardar("jp_watchlist", sel); pintar();
+              if (est) est.textContent = "Lista recuperada: " + sel.join(", ") + ". Ya vive también en este navegador.";
+            } else if (est) {
+              est.textContent = "No encontramos una lista guardada con ese correo. Guarda primero tu lista con el formulario de arriba.";
+            }
+          })
+          .catch(function () { if (est) est.textContent = "No se pudo buscar tu lista ahora; inténtalo de nuevo en un momento."; });
+      });
       pintar();
     }).catch(function () { wlTarjetas.innerHTML = "<p class=\"int-estado\">No se pudo cargar el universo de la casa.</p>"; });
   }

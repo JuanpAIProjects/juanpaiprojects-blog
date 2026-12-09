@@ -71,7 +71,7 @@
     <section class="int-bloque" aria-label="Guardar con correo">
       <p class="int-etq">Capa con correo · Guardar y resumen semanal</p>
       <p>La capa abierta ya funciona sin correo, en esta visita. Con correo desbloqueas el registro de tu lista en el servidor de la casa: tu correo entra a la lista <strong>«Watchlist» de Brevo</strong> (la plataforma de correo de la casa) junto a los tickers que elegiste, y recibes <strong>un solo resumen semanal</strong> — los martes — con los movimientos de TU watchlist y sus titulares principales. Baja en un clic en cada correo.</p>
-      <p class="int-estado">Estado honesto de la capa: el registro con correo está activo (formulario de abajo). La recuperación de tu lista en otro dispositivo está <strong>en activación</strong>: por ahora tu lista vive en este navegador y en el registro de la casa; no te prometemos la recuperación automática hasta que esté verificada de punta a punta.</p>
+      <p class="int-estado">Estado de la capa: el registro con correo está activo y verificado (9 de diciembre de 2026). Al guardar, tu lista queda registrada con tu correo en el servidor de la casa y en la lista «Watchlist» de Brevo, y puedes recuperarla en cualquier dispositivo con el botón «Recuperar mi lista» de abajo. Tu resumen semanal llega los martes a ese mismo correo.</p>
       <form name="watchlist-guardar" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/gracias.html">
         <input type="hidden" name="form-name" value="watchlist-guardar">
         <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
@@ -81,6 +81,10 @@
         <p><button class="boton boton-solido" type="submit">Guardar mi watchlist con correo</button></p>
         <p class="int-estado">Al guardar aceptas el <a href="aviso-privacidad.html">aviso de privacidad</a>. Sin spam: un correo semanal como máximo.</p>
       </form>
+      <p style="margin-top:1.2rem;"><label for="wl-recuperar-email"><strong>¿Ya guardaste tu lista y estás en otro dispositivo?</strong></label><br>
+      <input type="email" id="wl-recuperar-email" autocomplete="email" placeholder="El correo con el que la guardaste" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
+      <p><button class="boton boton-contorno" type="button" id="wl-recuperar-btn">Recuperar mi lista en este dispositivo</button></p>
+      <p class="int-estado" id="wl-recuperar-estado"></p>
     </section>
     <section class="int-bloque" aria-label="Pide un ticker fuera del universo">
       <p class="int-etq">¿Tu ticker no está en las 50?</p>
@@ -145,6 +149,6 @@
     </div>
   </footer>
   <script src="assets/js/main.js?v=40"></script>
-  <script defer src="assets/js/interactivo.js?v=1"></script>
+  <script defer src="assets/js/interactivo.js?v=2"></script>
 </body>
 </html>
