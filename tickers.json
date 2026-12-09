@@ -1,0 +1,248 @@
+{
+ "actualizado": "2026-12-09",
+ "hora": "15:31",
+ "fuente": "Terminal de la casa (fuentes_extra.py intraday 5m 2d + cierres diarios de Yahoo, la ruta del conector custom.yahoo-finance); armado por generar-tickers.py",
+ "nota": "Cada ticker trae su propio sello: la hora y el nivel son los de SU última lectura, no la hora global del archivo (§10.16 de canon-breaking.md).",
+ "tickers": [
+  {
+   "simbolo": "NVDA",
+   "nombre": "NVIDIA",
+   "pagina": "ticker-nvda.html",
+   "piezas_propias": 26,
+   "piezas_tema": 0,
+   "ultima_pieza": {
+    "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
+    "url": "posts/2026-12-09-la-previa.html",
+    "fecha": "2026-12-09",
+    "tipo": "propia"
+   },
+   "hora_lectura": "15:31",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 132.82,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 2.28,
+   "cierre_anterior": 129.86,
+   "extendido": {
+    "precio": 132.35,
+    "variacion_pct": -0.354,
+    "hora": "15:31",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "SPCX",
+   "nombre": "SpaceX",
+   "pagina": "ticker-spcx.html",
+   "piezas_propias": 8,
+   "piezas_tema": 0,
+   "ultima_pieza": {
+    "titulo": "SpaceX rentó las GPU: el mercado ya votó",
+    "url": "posts/2026-12-08-spacex-rento-gpu-mercado-voto.html",
+    "fecha": "2026-12-08",
+    "tipo": "propia"
+   },
+   "hora_lectura": "15:31",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 137.98,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 2.11,
+   "cierre_anterior": 135.13,
+   "extendido": {
+    "precio": 137.88,
+    "variacion_pct": -0.072,
+    "hora": "15:31",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "GOOGL",
+   "nombre": "Alphabet · Google",
+   "pagina": "ticker-googl.html",
+   "piezas_propias": 9,
+   "piezas_tema": 0,
+   "ultima_pieza": {
+    "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+    "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+    "fecha": "2026-12-06",
+    "tipo": "propia"
+   },
+   "hora_lectura": "15:31",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 282.54,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.71,
+   "cierre_anterior": 284.55,
+   "extendido": {
+    "precio": 282.7397,
+    "variacion_pct": 0.071,
+    "hora": "15:31",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "TSM",
+   "nombre": "TSMC",
+   "pagina": "ticker-tsm.html",
+   "piezas_propias": 4,
+   "piezas_tema": 0,
+   "ultima_pieza": {
+    "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+    "url": "posts/2026-12-08-la-previa.html",
+    "fecha": "2026-12-08",
+    "tipo": "propia"
+   },
+   "hora_lectura": "15:31",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 341.43,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 1.12,
+   "cierre_anterior": 337.64,
+   "extendido": {
+    "precio": 340.7,
+    "variacion_pct": -0.214,
+    "hora": "15:31",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "WMT",
+   "nombre": "Walmart",
+   "pagina": "ticker-wmt.html",
+   "piezas_propias": 2,
+   "piezas_tema": 0,
+   "ultima_pieza": {
+    "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+    "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+    "fecha": "2026-12-06",
+    "tipo": "propia"
+   },
+   "hora_lectura": "15:25",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 126.22,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.07,
+   "cierre_anterior": 126.31,
+   "extendido": {
+    "precio": 125.9,
+    "variacion_pct": -0.254,
+    "hora": "15:25",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "QTUM",
+   "nombre": "ETF cuántico Defiance",
+   "pagina": "ticker-qtum.html",
+   "piezas_propias": 0,
+   "piezas_tema": 2,
+   "ultima_pieza": {
+    "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+    "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+    "fecha": "2026-12-06",
+    "tipo": "tema"
+   },
+   "hora_lectura": "15:25",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 127.78,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 1.53,
+   "cierre_anterior": 125.86,
+   "extendido": {
+    "precio": 127.8534,
+    "variacion_pct": 0.057,
+    "hora": "15:25",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "IDNA",
+   "nombre": "ETF genómica iShares",
+   "pagina": "ticker-idna.html",
+   "piezas_propias": 0,
+   "piezas_tema": 0,
+   "ultima_pieza": null,
+   "hora_lectura": "14:55",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 41.06,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.15,
+   "cierre_anterior": 41.12,
+   "extendido": null
+  },
+  {
+   "simbolo": "BOTZ",
+   "nombre": "ETF robótica e IA Global X",
+   "pagina": "ticker-botz.html",
+   "piezas_propias": 0,
+   "piezas_tema": 0,
+   "ultima_pieza": null,
+   "hora_lectura": "15:03",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 30.33,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 0.5,
+   "cierre_anterior": 30.18,
+   "extendido": {
+    "precio": 30.17,
+    "variacion_pct": -0.528,
+    "hora": "15:03",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "URNM",
+   "nombre": "ETF uranio Sprott",
+   "pagina": "ticker-urnm.html",
+   "piezas_propias": 0,
+   "piezas_tema": 0,
+   "ultima_pieza": null,
+   "hora_lectura": "15:13",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 37.76,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 0.56,
+   "cierre_anterior": 37.55,
+   "extendido": {
+    "precio": 37.49,
+    "variacion_pct": -0.715,
+    "hora": "15:13",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "CIBR",
+   "nombre": "ETF ciberseguridad First Trust",
+   "pagina": "ticker-cibr.html",
+   "piezas_propias": 2,
+   "piezas_tema": 6,
+   "ultima_pieza": {
+    "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+    "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+    "fecha": "2026-12-06",
+    "tipo": "propia"
+   },
+   "hora_lectura": "15:26",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 109.59,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -2.62,
+   "cierre_anterior": 112.54,
+   "extendido": {
+    "precio": 110.0,
+    "variacion_pct": 0.374,
+    "hora": "15:26",
+    "nivel": "Sesión extendida"
+   }
+  }
+ ]
+}

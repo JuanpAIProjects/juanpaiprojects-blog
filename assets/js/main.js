@@ -1150,6 +1150,152 @@
     }).catch(function () {});
   }
 
+  // CINTA DE MERCADOS (rediseño de portada, 9 dic 2026 — patrón
+  // CNBC destilado en investigacion-portadas-medios-2026-12-09.md):
+  // UNA línea escaneable sobre la historia principal — índices,
+  // VIX, bono y protagonista — pintada de mercado.json con el sello
+  // del último refresco real. La cinta NO finge tiempo real: su
+  // sello dice «actualizado a las HH:MM» y el cliente re-consulta
+  // el JSON cada 12 minutos con la pestaña visible, como la tabla.
+  var cintaTimer = null;
+  function pintarCinta() {
+    var caja = document.getElementById("cinta");
+    if (!caja) return;
+    cargarJSON("mercado.json").then(function (d) {
+      var items = (d && Array.isArray(d.items)) ? d.items.filter(function (i) { return i && i.etiqueta && i.valor; }) : [];
+      if (!items.length || !d.actualizado) { caja.hidden = true; return; }
+      var orden = ["S&P 500", "Nasdaq", "Dow Jones", "VIX", "Bono EE. UU. 10 años"];
+      var elegidos = [];
+      orden.forEach(function (etq) {
+        items.forEach(function (i) { if (i.etiqueta === etq) elegidos.push(i); });
+      });
+      items.forEach(function (i) {
+        if (/protagonista/i.test(String(i.valor)) && elegidos.indexOf(i) === -1) elegidos.push(i);
+      });
+      if (!elegidos.length) { caja.hidden = true; return; }
+      var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+      var f = partirFecha(d.actualizado);
+      var sello = document.getElementById("cinta-sello");
+      if (d.mercadosCerrados && d.ultimoCierre) {
+        var fc = partirFecha(d.ultimoCierre);
+        sello.textContent = "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes];
+      } else {
+        sello.textContent = (d.actualizado === hoy ? "Mercados hoy" : "Mercados · " + f.dia + " " + MESES_CORTOS[f.mes]) +
+          (d.sesionNocturna ? " · sesión nocturna" : "") + (d.hora ? " · actualizado a las " + d.hora : "");
+      }
+      document.getElementById("cinta-items").innerHTML = elegidos.map(function (i) {
+        var partes = String(i.valor).split(" · ");
+        var cifra = partes.shift();
+        var variacion = "";
+        partes.forEach(function (p2) {
+          var m = p2.match(/^([+−-]?\d+(?:[.,]\d+)?\s*(?:%|pp))\b/);
+          if (!variacion && m) variacion = m[1];
+        });
+        if (!variacion && /^[+−-]?\d+([.,]\d+)?\s*(%|pp)/.test(cifra)) variacion = cifra;
+        var clase = !variacion ? "" : (/^[-−]/.test(variacion) ? "var-neg" : (/^[+]/.test(variacion) ? "var-pos" : ""));
+        return '<span class="cinta-item"><span class="cinta-etq">' + esc(i.etiqueta) + "</span> " +
+          '<strong class="cinta-cifra">' + esc(cifra) + "</strong>" +
+          (variacion && variacion !== cifra ? ' <span class="cinta-var ' + clase + '">' + esc(variacion) + "</span>" : "") + "</span>";
+      }).join("");
+      caja.hidden = false;
+      if (!cintaTimer) {
+        cintaTimer = setInterval(function () {
+          if (document.visibilityState === "visible") pintarCinta();
+        }, 12 * 60 * 1000);
+      }
+    }).catch(function () { caja.hidden = true; });
+  }
+
+  // TICKERS VIVOS (rediseño de portada, 9 dic 2026 — §10.16 de
+  // canon-breaking.md): las tarjetas de la portada y el bloque vivo
+  // de cada página ticker se pintan desde tickers.json, que la
+  // producción refresca en los mismos cortes que mercado.json. Cada
+  // ticker enseña SU sello (su nivel y su hora de lectura), jamás la
+  // hora global del archivo. Sin dato para un ticker, la tarjeta lo
+  // declara («sin lectura sellada») en vez de enseñar un hueco o una
+  // cifra vieja disfrazada.
+  var tickersTimer = null;
+  function fmtPct(v) {
+    if (v === null || v === undefined || isNaN(v)) return "";
+    return (v > 0 ? "+" : "") + Number(v).toFixed(2).replace("-", "−") + "%";
+  }
+  function fmtDinero(v) {
+    if (v === null || v === undefined || isNaN(v)) return "";
+    return "$" + Number(v).toFixed(2);
+  }
+  function clasePct(v) { return v > 0 ? "var-pos" : (v < 0 ? "var-neg" : ""); }
+  function pintarTickers() {
+    var tarjetas = document.querySelectorAll("[data-ticker]");
+    var vivos = document.querySelectorAll("[data-ticker-live]");
+    if (!tarjetas.length && !vivos.length) return;
+    cargarJSON("tickers.json").then(function (d) {
+      var lista = (d && Array.isArray(d.tickers)) ? d.tickers : [];
+      if (!lista.length) return;
+      var porSim = {};
+      lista.forEach(function (t) { if (t && t.simbolo) porSim[t.simbolo] = t; });
+      tarjetas.forEach(function (card) {
+        var t = porSim[card.getAttribute("data-ticker")];
+        var precioEl = card.querySelector('[data-tk="precio"]');
+        var varEl = card.querySelector('[data-tk="var"]');
+        var selloEl = card.querySelector('[data-tk="sello"]');
+        var extEl = card.querySelector('[data-tk="ext"]');
+        var piezaEl = card.querySelector('[data-tk="pieza"]');
+        if (!t || t.precio === null || t.precio === undefined) {
+          if (precioEl) precioEl.textContent = "—";
+          if (selloEl) selloEl.textContent = "Sin lectura sellada en la última corrida";
+        } else {
+          if (precioEl) precioEl.textContent = fmtDinero(t.precio);
+          if (varEl) {
+            varEl.textContent = fmtPct(t.variacion_dia_pct) + " en el día";
+            varEl.className = "tk-var " + clasePct(t.variacion_dia_pct);
+          }
+          if (selloEl) selloEl.textContent = t.precio_nivel + " · " + t.hora;
+          if (extEl && t.extendido) {
+            extEl.textContent = "Extendida: " + fmtDinero(t.extendido.precio) + " · " + fmtPct(t.extendido.variacion_pct) + " · " + t.extendido.hora;
+            extEl.hidden = false;
+          }
+        }
+        if (piezaEl) {
+          if (t && t.ultima_pieza) {
+            var up = t.ultima_pieza;
+            piezaEl.innerHTML = (up.tipo === "tema" ? "Última pieza de su tema: " : "Última pieza: ") +
+              '<a href="' + esc(up.url) + '">' + esc(up.titulo) + "</a>";
+          } else {
+            piezaEl.textContent = "Aún sin pieza propia: su página lo declara, sin relleno.";
+          }
+        }
+      });
+      vivos.forEach(function (bloque) {
+        var t = porSim[bloque.getAttribute("data-ticker-live")];
+        if (!t || t.precio === null || t.precio === undefined) { bloque.hidden = true; return; }
+        var precioEl = bloque.querySelector('[data-tkv="precio"]');
+        var varEl = bloque.querySelector('[data-tkv="var"]');
+        var selloEl = bloque.querySelector('[data-tkv="sello"]');
+        var extEl = bloque.querySelector('[data-tkv="ext"]');
+        if (precioEl) precioEl.textContent = fmtDinero(t.precio);
+        if (varEl) {
+          varEl.textContent = fmtPct(t.variacion_dia_pct) + " en el día";
+          varEl.className = "tk-vivo-var " + clasePct(t.variacion_dia_pct);
+        }
+        if (selloEl) {
+          selloEl.textContent = t.precio_nivel + " · " + t.hora +
+            (t.cierre_anterior ? " · cierre anterior " + fmtDinero(t.cierre_anterior) : "") +
+            (t.hora_lectura ? " · leído a las " + t.hora_lectura + " por la Terminal de la casa" : "");
+        }
+        if (extEl && t.extendido) {
+          extEl.textContent = "Sesión extendida: " + fmtDinero(t.extendido.precio) + " (" + fmtPct(t.extendido.variacion_pct) + " contra el cierre regular) · " + t.extendido.hora;
+          extEl.hidden = false;
+        }
+        bloque.hidden = false;
+      });
+      if (!tickersTimer) {
+        tickersTimer = setInterval(function () {
+          if (document.visibilityState === "visible") pintarTickers();
+        }, 12 * 60 * 1000);
+      }
+    }).catch(function () { /* sin tickers.json, las tarjetas quedan con su texto base */ });
+  }
+
   // Tira de mercado de la portada: se pinta desde mercado.json
   // (datos reales del día; cada campo trae su fuente y hora en el
   // JSON). La franja enseña la fecha/hora de los datos y se oculta
@@ -1345,15 +1491,38 @@
           (d.hora ? " · actualizado a las " + d.hora : "");
       }
       var lista = document.getElementById("mercado-lista");
-      // Gramática única de dato («dato de diario»): filas con la
-      // etiqueta a la izquierda y la cifra tabular a la derecha,
-      // como la tabla Macro. El valor se parte en su primer « · »:
-      // la cifra manda y el resto (p. ej. «consenso +85,000/+90,000»)
-      // baja a sub-línea de contexto, jamás amontonado en la fila.
-      lista.innerHTML = items.map(function (i) {
+      // TABLA DE MEDIO (rediseño de portada, 9 dic 2026): Datos de
+      // hoy se pinta como tabla financiera — Indicador / Valor /
+      // Variación / Hora — con la variación en verde o coral según
+      // su signo y la hora discreta al final. El valor del JSON se
+      // parte en su primer « · »: la cifra manda en Valor; el
+      // segmento que ES variación (±% o ±pp) va a su columna (solo
+      // su token inicial; el resto baja a contexto); si el valor
+      // entero es una variación (índices, protagonista), el nivel
+      // se rescata de la fuente («(7,258.07 contra…» / «$349.02
+      // contra…») y la variación ocupa su columna. Lo que el JSON
+      // no separa NO se inventa: queda como contexto bajo el
+      // indicador, con la fuente completa a la vista.
+      function esVariacion(t) { return /^[+−-]?\d+([.,]\d+)?\s*(%|pp)/.test(t); }
+      lista.innerHTML = '<table class="datos-tabla"><thead><tr>' +
+        '<th scope="col">Indicador</th><th scope="col">Valor</th>' +
+        '<th scope="col">Variación</th><th scope="col">Hora</th></tr></thead><tbody>' +
+        items.map(function (i) {
         var partes = String(i.valor).split(" · ");
         var val = partes.shift();
-        var ctx = partes.join(" · ");
+        var variacion = "";
+        var resto = [];
+        partes.forEach(function (p2) {
+          var m = p2.match(/^([+−-]?\d+(?:[.,]\d+)?\s*(?:%|pp))\s*(.*)$/);
+          if (!variacion && m) { variacion = m[1]; if (m[2]) resto.push(m[2]); }
+          else resto.push(p2);
+        });
+        if (!variacion && esVariacion(val)) {
+          var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/);
+          variacion = val;
+          val = mf ? mf[1] : "—";
+        }
+        var ctx = resto.join(" · ");
         if (i.cerrado) {
           // PUERTA §10.14 (9 dic 2026): «del día» solo si el dato se
           // publicó hoy; en cualquier otro caso el rótulo lleva la
@@ -1371,11 +1540,15 @@
           }
         }
         if (i.nocturno) ctx = "Sesión nocturna" + (ctx ? " · " + ctx : "");
-        return '<li><span class="pulso-etq">' + esc(i.etiqueta) + "</span>" +
-          '<span class="pulso-val">' + esc(val) + "</span>" +
-          (i.hora ? '<span class="pulso-fecha">' + esc(i.hora) + "</span>" : "") +
-          (ctx ? '<span class="dato-ctx">' + esc(ctx) + "</span>" : "") + "</li>";
-      }).join("");
+        var claseVar = !variacion ? "" : (/^[-−]/.test(variacion) ? "var-neg" : (/^[+]/.test(variacion) ? "var-pos" : ""));
+        return "<tr>" +
+          '<th scope="row"><span class="dt-etq">' + esc(i.etiqueta) + "</span>" +
+          (ctx ? '<span class="dt-ctx">' + esc(ctx) + "</span>" : "") +
+          (i.fuente ? '<span class="dt-fuente">' + esc(i.fuente) + "</span>" : "") + "</th>" +
+          '<td class="dt-val">' + esc(val) + "</td>" +
+          '<td class="dt-var ' + claseVar + '">' + (variacion ? esc(variacion) : "—") + "</td>" +
+          '<td class="dt-hora">' + (i.hora ? esc(i.hora) : "—") + "</td></tr>";
+      }).join("") + "</tbody></table>";
       caja.hidden = false;
       if (!mercadoTimer) {
         mercadoTimer = setInterval(function () {
@@ -1949,7 +2122,9 @@
     var hayArchivo = document.getElementById("archivo-lista");
     pintarPrincipal();
     pintarRelojSesion();
+    pintarCinta();
     pintarMercado();
+    pintarTickers();
     pintarPulso();
     pintarSintesis();
     pintarPreviaMarcador();
