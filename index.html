@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
   <link rel="stylesheet" href="assets/css/estilos.css?v=49">
   <link rel="stylesheet" href="assets/css/movimientos.css?v=2">
+  <link rel="stylesheet" href="assets/css/del-dia.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -404,6 +405,26 @@
     </section>
 
 
+
+    <!-- DEL DÍA (10 dic 2026): los 4 segmentos diarios de la casa —
+         Dato, Efeméride, Frase y Tip — en versión pública para
+         cualquier lector (los mismos que rotan en las historias y
+         en el contenido de la casa, nunca repetidos: su archivo
+         completo vive en del-dia.html). Se pinta de del-dia.json;
+         si no es de hoy, la sección no aparece. -->
+    <section class="seccion contenedor revelar" id="del-dia" hidden>
+      <div class="seccion-encabezado">
+        <div>
+          <p class="seccion-kicker">Cada día, sin repetir</p>
+          <h2>El día en 4</h2>
+          <span class="regla"></span>
+        </div>
+        <a class="enlace-suave" href="del-dia.html">Archivo completo</a>
+      </div>
+      <p class="seccion-intro">El dato, la efeméride, la frase y el tip de hoy — sobre los temas de la casa: finanzas, IA, tecnología, negocios y mentalidad. Rota a diario; lo de ayer queda en el archivo.</p>
+      <div class="dd-rejilla" id="dd-rejilla"></div>
+    </section>
+
     <!-- LOS NEWSLETTERS DE LA CASA (rediseño 3 dic 2026): un solo
          bloque con TODAS las modalidades, una línea por modalidad,
          y UN solo camino de suscripción — este formulario completo,
@@ -611,7 +632,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=53"></script>
+  <script src="assets/js/main.js?v=54"></script>
   <script defer src="assets/js/movimientos.js?v=1"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>

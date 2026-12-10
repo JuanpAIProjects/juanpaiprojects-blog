@@ -531,6 +531,30 @@
     return parseInt(p[2], 10) + " " + MESES_CORTOS[parseInt(p[1], 10) - 1];
   }
 
+  // DEL DÍA (10 dic 2026): pinta Dato/Efeméride/Frase/Tip desde
+  // del-dia.json SOLO si es de hoy; si no, la sección queda oculta.
+  function pintarDelDia() {
+    var sec = document.getElementById("del-dia");
+    if (!sec) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    cargarJSON("del-dia.json").then(function (d) {
+      if (!d || d.fecha !== hoyMX || !d.dato || !d.frase) return;
+      function tarjeta(tipo, clase, tema, texto, autor) {
+        return '<article class="dd-tarjeta ' + clase + '">' +
+          '<p class="dd-tipo">' + esc(tipo) + "</p>" +
+          (tema ? '<p class="dd-tema">' + esc(tema) + "</p>" : "") +
+          '<p class="dd-texto">' + esc(texto) + "</p>" +
+          (autor ? '<p class="dd-autor">— ' + esc(autor) + "</p>" : "") + "</article>";
+      }
+      document.getElementById("dd-rejilla").innerHTML =
+        tarjeta("Dato del día", "", d.dato.tema, d.dato.texto, null) +
+        tarjeta("Efeméride", "dd-efemeride", d.efemeride.tema, d.efemeride.texto, null) +
+        tarjeta("Frase del día", "dd-frase", null, "«" + d.frase.texto + "»", d.frase.autor) +
+        tarjeta("Tip del día", "dd-tip", d.tip.tema, d.tip.texto, null);
+      sec.hidden = false;
+    }).catch(function () {});
+  }
+
   function pintarPulso() {
     var deck = document.getElementById("tablero");
     if (!deck) return;
@@ -2314,6 +2338,7 @@
     pintarMercado();
     pintarTickers();
     pintarPulso();
+    pintarDelDia();
     pintarPreviaMarcador();
     pintarSeguimiento();
     pintarPronosticos();

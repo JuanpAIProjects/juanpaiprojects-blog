@@ -1,0 +1,18 @@
+/* DEL DÍA (10 dic 2026) — Dato, Efeméride, Frase y Tip del día.
+   Tokens de la casa: crema #EFE6D5 · teal #00343F · verde #1D6A4A ·
+   coral #D73119. Mobile-first, sin anchos fijos ni overflow. */
+.dd-rejilla { display:grid; grid-template-columns:1fr; gap:.9rem; margin:1.2rem 0; }
+.dd-tarjeta { background:#fffdf8; border:1px solid rgba(0,52,63,.18); border-top:4px solid #00343F; border-radius:12px; padding:1rem 1.05rem; min-width:0; }
+.dd-tarjeta.dd-efemeride { border-top-color:#D73119; }
+.dd-tarjeta.dd-frase { border-top-color:#1D6A4A; }
+.dd-tarjeta.dd-tip { border-top-color:#00343F; }
+.dd-tipo { margin:0 0 .3rem; font-family:"Archivo",sans-serif; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#00343F; }
+.dd-efemeride .dd-tipo { color:#D73119; }
+.dd-frase-tipo { color:#1D6A4A; }
+.dd-tema { margin:0 0 .45rem; font-size:.82rem; opacity:.75; }
+.dd-texto { margin:0; font-size:.95rem; line-height:1.5; }
+.dd-frase .dd-texto { font-size:1.08rem; font-weight:600; line-height:1.45; }
+.dd-autor { margin:.5rem 0 0; font-size:.85rem; opacity:.75; }
+@media (min-width:621px){ .dd-rejilla{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (min-width:1100px){ .dd-rejilla{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (max-width:620px){ .dd-rejilla{ gap:.75rem; } .dd-tarjeta{ padding:.85rem .95rem; } }
