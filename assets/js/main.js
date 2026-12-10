@@ -1216,7 +1216,11 @@
         var cifra = partes.shift();
         var variacion = "";
         partes.forEach(function (p2) {
-          var m = p2.match(/^([+−-]?\d+(?:[.,]\d+)?\s*(?:%|pp))\b/);
+          // La misma expresión de la tabla de Datos de hoy (pase v2:
+          // la anterior cerraba con \b y perdía la variación del VIX
+          // — tras «%» no hay frontera de palabra —; la cinta pintaba
+          // «21.11» sin su −3.3%).
+          var m = p2.match(/^([+−-]?\d+(?:[.,]\d+)?\s*(?:%|pp))\s*(.*)$/);
           if (!variacion && m) variacion = m[1];
         });
         if (!variacion && /^[+−-]?\d+([.,]\d+)?\s*(%|pp)/.test(cifra)) variacion = cifra;
