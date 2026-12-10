@@ -84,6 +84,7 @@
       sparkline(m.sparkline, (m.variacion_dia_pct || 0) >= 0) +
       porque +
       (m.que_hace ? '<p class="mv-quehace">' + m.que_hace + "</p>" : "") +
+      '<p class="mv-porque"><a href="accion-cara-o-barata.html?s=' + m.simbolo + '">¿Está cara o barata? Ver el semáforo de la casa →</a></p>' +
       "</article>";
   }
 

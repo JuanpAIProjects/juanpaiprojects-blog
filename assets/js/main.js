@@ -674,11 +674,17 @@
       }
       d.dias.forEach(function (dia) {
         if (!dia || !Array.isArray(dia.items) || !dia.items.length) return;
+        if (!/^(hoy|esta semana)/i.test(dia.etiqueta || "")) return;
         var esHoy = /^hoy/i.test(dia.etiqueta || "");
-        var items = dia.items.filter(function (i) { return !yaPaso(i, esHoy); });
+        var items = dia.items.filter(function (i) { return i.resuelto || !yaPaso(i, esHoy); });
         if (!items.length) return;
         html += '<p class="cal-dia">' + esc(dia.etiqueta || "") + "</p><ul class=\"pulso-lista\">" +
           items.map(function (i) {
+            if (i.resuelto) {
+              return '<li><span class="pulso-val">Ya salió</span>' +
+                '<span class="cal-texto">' + esc(i.texto || "") +
+                (i.resultado ? " — <strong>" + esc(i.resultado) + "</strong>" : "") + "</span></li>";
+            }
             return '<li>' + (i.hora ? '<span class="pulso-val">' + esc(i.hora) + "</span>" : "") +
               '<span class="cal-texto">' + esc(i.texto || "") + "</span></li>";
           }).join("") + "</ul>";

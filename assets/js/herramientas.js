@@ -228,6 +228,15 @@
 
   /* ============ 10. ¿Está cara o barata esta acción? ============ */
   var fTk = document.getElementById("calc-tk-form");
+  // ?s=SIMBOLO (10 dic 2026): las tarjetas de «Los 10 que mueven el
+  // día» enlazan aquí con el símbolo puesto; se llena y se envía solo.
+  try {
+    var preTk = new URLSearchParams(location.search).get("s");
+    if (fTk && preTk) {
+      var entPre = document.getElementById("tk-simbolo");
+      if (entPre) { entPre.value = preTk.toUpperCase(); setTimeout(function () { fTk.requestSubmit(); }, 60); }
+    }
+  } catch (e) {}
   if (fTk) fTk.addEventListener("submit", function (e) {
     e.preventDefault();
     var entrada = document.getElementById("tk-simbolo");

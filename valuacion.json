@@ -1,6 +1,6 @@
 {
  "generado": "2026-12-10",
- "hora": "15:44",
+ "hora": "16:05",
  "sesion": "2026-12-10",
  "disclaimer": "Información educativa, no asesoría de inversión. El P/E se calcula como precio ÷ EPS real TTM de Finnhub; el semáforo es una lectura simple de ese múltiplo, no una recomendación de compra o venta.",
  "metodo": "eps_ttm = suma de los últimos 4 EPS reales trimestrales (Finnhub earnings); pe = precio ÷ eps_ttm (null si eps_ttm ≤ 0); crecimiento_eps_yoy_pct = EPS TTM contra el TTM de los 4 trimestres previos (solo con 8 trimestres); peg = pe ÷ crecimiento (solo si ambos son válidos y el crecimiento es positivo). Semáforo: P/E < 15 «Barata por P/E», 15–25 «En rango», 25–40 «Cara», > 40 «Muy cara».",

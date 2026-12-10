@@ -67,6 +67,18 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
 LISTAS = ("most_actives", "day_gainers", "day_losers")
 SIN_NOTICIA = "Sin noticia confirmada hoy en las fuentes de la casa"
 
+_INGLES = (" the ", " and ", " of ", " to ", " in ", " on ", " for ",
+           " with ", " as ", " by ", " stock ", " shares ", " rises ",
+           " falls ", " despite ", " wider ", " loss ", " sales ",
+           " growth ", " earnings ", " could ", " how ", " much ",
+           " lower ", " higher ", " after ", " amid ")
+
+
+def es_ingles(texto):
+    """True si el titular viene en inglés: jamás se pinta crudo."""
+    s = " " + (texto or "").lower() + " "
+    return sum(1 for w in _INGLES if w in s) >= 2
+
 METODO = ("Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × "
           "|movimiento del día| normalizado + 0.25 × volumen total en "
           "escala logarítmica normalizado). Volumen relativo = volumen "
@@ -143,6 +155,8 @@ QUE_HACE = {
 
 # Traducción de industrias de Finnhub para la plantilla del «qué hace».
 INDUSTRIAS_ES = {
+    "Machinery": "la maquinaria industrial",
+    "Professional Services": "los servicios profesionales",
     "Semiconductors": "los semiconductores",
     "Software": "el software",
     "Technology": "la tecnología",
@@ -288,6 +302,10 @@ def resumir_titular(titular, simbolo, var, vol_rel):
         return con_mov("Fue de las acciones más comentadas y movidas del día.")
     if re.search(r"fall|drop|slide|plunge|sink|tumble|slump", tl):
         return con_mov("Fue de las acciones más golpeadas y comentadas del día.")
+    if es_ingles(t):
+        return con_mov("Fue de las acciones más movidas del día, con "
+                       "titular en su fuente (en inglés) que el mercado "
+                       "siguió de cerca en la sesión.")
     if len(t) <= 120:
         return t
     return "Titular del día: " + t[:117].rstrip() + "…"
@@ -298,6 +316,10 @@ def que_hace_de(simbolo, nombre, industria, cache):
         texto = QUE_HACE[simbolo]
     elif simbolo in cache and cache[simbolo].get("que_hace"):
         texto = cache[simbolo]["que_hace"]
+        if industria and f"sector de {industria.lower()}" in texto:
+            ind = INDUSTRIAS_ES.get(industria, industria.lower())
+            texto = (f"{nombre}: empresa del sector de {ind} que "
+                     f"cotiza en bolsa en Estados Unidos.")
     elif industria:
         ind = INDUSTRIAS_ES.get(industria, industria.lower())
         texto = f"{nombre}: empresa del sector de {ind} que cotiza en bolsa en Estados Unidos."
