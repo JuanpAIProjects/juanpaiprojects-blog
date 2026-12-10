@@ -61,8 +61,16 @@
 @media (min-width: 621px) {
   .mv-rejilla { grid-template-columns: repeat(2, 1fr); }
 }
-@media (min-width: 1020px) {
+@media (min-width: 900px) {
   .mv-rejilla { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 1200px) {
+  /* 2 filas de 5 en escritorio (10 dic 2026, pedido de Juanpa): el
+     ranking se lee de un vistazo, en orden, sin scroll infinito. */
+  .mv-rejilla { grid-template-columns: repeat(5, 1fr); }
+  .mv-tarjeta { padding: 0.8rem 0.85rem; }
+  .mv-precio { font-size: 1.12rem; }
+  .mv-porque, .mv-quehace { font-size: 0.82rem; }
 }
 /* ≤620px (la regla que lee Juanpa en su iPhone): una columna, tarjetas
    a todo el ancho del contenedor, texto que nunca se sale: los nombres

@@ -633,10 +633,28 @@
       if (!d || d.fecha !== hoyMX || !Array.isArray(d.dias) || !d.dias.length) return;
       var cuerpo = document.getElementById("cal-cuerpo");
       var html = "";
+      // SOLO FUTURO (10 dic 2026, orden de Juanpa): un evento de hoy
+      // cuya hora ya pasó (con 45 min de gracia) NO se pinta en «Lo
+      // que viene»: ya salió y su resolución vive en el Tablero y en
+      // las piezas del día. Los items sin hora de reloj («Tras el
+      // cierre regular») se quedan hasta que termina el día.
+      var ahoraMX = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+      var ahoraMin = (parseInt(ahoraMX.split(":")[0], 10) % 24) * 60 + parseInt(ahoraMX.split(":")[1], 10);
+      function yaPaso(i, esHoy) {
+        if (!esHoy || !i.hora) return false;
+        var m = String(i.hora).match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
+        if (!m) return false;
+        var h = parseInt(m[1], 10) % 12;
+        if (/pm/i.test(m[3])) h += 12;
+        return h * 60 + parseInt(m[2], 10) < ahoraMin - 45;
+      }
       d.dias.forEach(function (dia) {
         if (!dia || !Array.isArray(dia.items) || !dia.items.length) return;
+        var esHoy = /^hoy/i.test(dia.etiqueta || "");
+        var items = dia.items.filter(function (i) { return !yaPaso(i, esHoy); });
+        if (!items.length) return;
         html += '<p class="cal-dia">' + esc(dia.etiqueta || "") + "</p><ul class=\"pulso-lista\">" +
-          dia.items.map(function (i) {
+          items.map(function (i) {
             return '<li>' + (i.hora ? '<span class="pulso-val">' + esc(i.hora) + "</span>" : "") +
               '<span class="cal-texto">' + esc(i.texto || "") + "</span></li>";
           }).join("") + "</ul>";

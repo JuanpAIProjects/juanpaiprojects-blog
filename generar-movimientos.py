@@ -331,6 +331,33 @@ def noticia_de(simbolo, sesion):
             "url": top.get("url"), "_titular": top["headline"]}
 
 
+def lectura_datos(c):
+    """«Por qué se mueve» cuando NO hay noticia confirmada: lectura
+    honesta de los datos (nunca una causa inventada). Compara el
+    movimiento contra el mercado (SPY) y contra su propio volumen:
+    arrastre general vs. movimiento propio, dicho como lo que es."""
+    var = c["variacion_dia_pct"]
+    rel = c["volumen_relativo"]
+    mkt = c.get("var_mercado")
+    direccion = "sube" if (var or 0) >= 0 else "cae"
+    texto = (f"Sin noticia confirmada hoy en las fuentes de la casa, y aun "
+             f"así se mueve fuerte: {direccion} {abs(var):.2f}% con un "
+             f"volumen de {rel}× su promedio de 20 días. ")
+    if mkt is not None:
+        if (var or 0) * mkt > 0 and abs(var or 0) <= 1.5 * abs(mkt) + 1:
+            texto += (f"El mercado en conjunto va {mkt:+.2f}% hoy: buena "
+                      f"parte de este movimiento es arrastre general, no "
+                      f"una historia propia de la empresa.")
+        else:
+            texto += (f"El mercado en conjunto va {mkt:+.2f}% hoy, así que "
+                      f"esto es movimiento propio: cuando una acción se "
+                      f"mueve así, con este volumen y sin titular público, "
+                      f"suele haber posicionamiento fuerte detrás. La casa "
+                      f"lo deja en vigilancia con los datos a la vista — "
+                      f"no inventa la causa.")
+    return {"texto": texto, "fuente": None, "url": None}
+
+
 def normalizar(valores):
     """Min-max 0–1; si todos son iguales, todos quedan en 0.5."""
     if not valores:
@@ -377,14 +404,19 @@ def construir_candidatos():
         })
         con_datos.append(c)
     sesion = None
+    var_mercado = None
     try:
         barras_spy = chart_1mo("SPY")
         if barras_spy:
             sesion = barras_spy[-1][0]
+            if len(barras_spy) >= 2 and barras_spy[-2][1]:
+                var_mercado = round((barras_spy[-1][1] / barras_spy[-2][1] - 1) * 100, 2)
     except AltoTotal:
         raise
     except Exception:
         sesion = None
+    for c in con_datos:
+        c["var_mercado"] = var_mercado
     if not sesion and con_datos:
         sesion = max(c["fecha_ultima_barra"] for c in con_datos)
     return con_datos, sesion, fallos
@@ -479,6 +511,8 @@ def main():
         except Exception as exc:
             print(f"  company-news falló {sim}: {str(exc)[:120]}")
             noticia = {"texto": SIN_NOTICIA, "fuente": None, "url": None}
+        if noticia.get("texto") == SIN_NOTICIA:
+            noticia = lectura_datos(c)
         if noticia.get("_titular"):
             noticia["texto"] = resumir_titular(
                 noticia.pop("_titular"), sim,
