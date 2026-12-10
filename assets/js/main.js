@@ -1235,9 +1235,21 @@
           if (mf) cifra = mf[1];
         }
         var clase = !variacion ? "" : (/^[-−]/.test(variacion) ? "var-neg" : (/^[+]/.test(variacion) ? "var-pos" : ""));
+        // §10.18: el protagonista pinta ADEMÁS su lectura extendida
+        // cuando existe y es más nueva que su cierre — con su propio
+        // sello; el cierre se conserva, jamás se sustituye.
+        var extHtml = "";
+        if (i.extendido && i.extendido.precio && i.extendido.hora && i.hora && i.extendido.hora > i.hora) {
+          var ev = Number(i.extendido.variacion_pct);
+          var evTxt = isFinite(ev) ? ((ev > 0 ? "+" : (ev < 0 ? "−" : "")) + Math.abs(ev).toFixed(2) + "%") : "";
+          var evClase = ev < 0 ? "var-neg" : (ev > 0 ? "var-pos" : "");
+          extHtml = ' <span class="cinta-ext">· ext. ' + esc(fmtDinero(i.extendido.precio)) +
+            (evTxt ? ' <span class="cinta-var ' + evClase + '">' + esc(evTxt) + "</span>" : "") +
+            " · " + esc(i.extendido.hora) + "</span>";
+        }
         return '<span class="cinta-item"><span class="cinta-etq">' + esc(i.etiqueta) + "</span> " +
           '<strong class="cinta-cifra">' + esc(cifra) + "</strong>" +
-          (variacion && variacion !== cifra ? ' <span class="cinta-var ' + clase + '">' + esc(variacion) + "</span>" : "") + "</span>";
+          (variacion && variacion !== cifra ? ' <span class="cinta-var ' + clase + '">' + esc(variacion) + "</span>" : "") + extHtml + "</span>";
       }).join("");
       pintarSesionCinta();
       caja.hidden = false;
