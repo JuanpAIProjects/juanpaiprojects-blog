@@ -3065,3 +3065,18 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   .tk-vivo { padding: 0.9rem 1rem; }
   .tk-vivo-precio { font-size: 1.35rem; }
 }
+
+/* ÁNIMO DEL MERCADO (10 dic 2026, §10.20): medidor miedo/codicia
+   del Tablero — barra con degradado coral→ámbar→verde y aguja en
+   el valor del día; la cifra manda, los componentes la auditan. */
+.animo-cifra { font-size: 1.9rem; margin: 0 0 .4rem; }
+.animo-cifra strong { font-size: 2.4rem; }
+.animo-barra { position: relative; height: 12px; border-radius: 6px;
+  background: linear-gradient(90deg, #C0392B 0%, #E67E22 30%, #E9C46A 50%, #7FB069 72%, #1D6A4A 100%); }
+.animo-aguja { position: absolute; top: -5px; width: 4px; height: 22px;
+  background: var(--hatch-widget-text, #1a1a1a); background: #1a1a1a;
+  border-radius: 2px; transform: translateX(-50%);
+  box-shadow: 0 0 0 2px #fff; }
+.animo-escala { display: flex; justify-content: space-between;
+  font-size: .78rem; opacity: .75; margin: .35rem 0 .8rem; }
+.animo-nota { font-size: .85rem; opacity: .8; margin-top: .6rem; }

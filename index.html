@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=48">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=49">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -115,12 +115,12 @@
          congelados, 9 dic 2026). -->
     <section class="contenedor" aria-label="Historia principal">
       <article class="principal" id="principal" hidden>
-        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">En vivo</span><span class="principal-hora" id="principal-hora"></span></p>
+        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">Hoy</span><span class="principal-hora" id="principal-hora"></span></p>
         <h1 class="principal-titulo" id="principal-titulo">La historia del día</h1>
         <p class="principal-bajada" id="principal-bajada" hidden></p>
         <p class="principal-leer" id="principal-leer" hidden><a class="enlace-leer" id="principal-enlace" href="#"></a></p>
         <div class="principal-vivo" id="principal-vivo" hidden>
-          <p class="vivo-titulo">Actualizaciones en vivo</p>
+          <p class="vivo-titulo">Actualizaciones</p>
           <ul class="ed-lista" id="principal-lista"></ul>
           <div class="ed-tambien" id="principal-seg" hidden>
             <p class="ed-tambien-titulo">En seguimiento</p>
@@ -194,6 +194,17 @@
         <div class="tablero-panel" id="panel-termo" data-titulo="Termómetro de la Fed" hidden>
 
           <ul class="pulso-lista" id="termo-lista"></ul>
+        </div>
+        <div class="tablero-panel" id="panel-animo" data-titulo="Ánimo del mercado" hidden>
+          <div class="animo-cuerpo">
+            <p class="animo-cifra"><strong id="animo-valor">—</strong> <span id="animo-etiqueta"></span></p>
+            <div class="animo-barra" role="img" aria-label="Escala de ánimo del mercado, de miedo extremo a codicia extrema">
+              <span class="animo-aguja" id="animo-aguja"></span>
+            </div>
+            <p class="animo-escala"><span>Miedo extremo</span><span>Neutral</span><span>Codicia extrema</span></p>
+            <ul class="pulso-lista" id="animo-lista"></ul>
+            <p class="animo-nota">Índice propio de la casa (0–100), calculado con datos públicos: VIX, impulso del S&amp;P 500 y su fuerza de 5 días. <span id="animo-sello"></span> <a href="asi-verificamos.html">Metodología</a></p>
+          </div>
         </div>
         <div class="tablero-panel" id="panel-cal" data-titulo="Lo que viene" hidden>
 
@@ -676,7 +687,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=50"></script>
+  <script src="assets/js/main.js?v=51"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

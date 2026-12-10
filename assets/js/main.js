@@ -608,6 +608,27 @@
       registrarPanel("panel-termo");
     });
 
+    // ÁNIMO DEL MERCADO (10 dic 2026, §10.20): índice propio de
+    // miedo/codicia 0-100 que calcula generar-animo.py en los
+    // mismos barridos que mercado.json. Solo se pinta si es de
+    // HOY: un ánimo viejo disfrazado de actual es exactamente el
+    // defecto que esta pasada vino a matar.
+    traer("animo.json").then(function (d) {
+      if (!d || d.actualizado !== hoyMX || !isFinite(Number(d.valor))) return;
+      var v = Math.max(0, Math.min(100, Number(d.valor)));
+      document.getElementById("animo-valor").textContent = v;
+      document.getElementById("animo-etiqueta").textContent = d.etiqueta || "";
+      document.getElementById("animo-aguja").style.left = v + "%";
+      document.getElementById("animo-sello").textContent =
+        "Calculado a las " + (d.hora || "") + ".";
+      var lista = document.getElementById("animo-lista");
+      lista.innerHTML = (Array.isArray(d.componentes) ? d.componentes : []).filter(function (c) { return c && c.nombre && isFinite(Number(c.valor)); }).map(function (c) {
+        return '<li><span class="pulso-etq">' + esc(c.nombre) + '</span>' +
+          '<span class="pulso-val">' + esc(c.valor) + (c.detalle ? " · " + esc(c.detalle) : "") + "</span></li>";
+      }).join("");
+      registrarPanel("panel-animo");
+    });
+
     traer("calendario.json").then(function (d) {
       if (!d || d.fecha !== hoyMX || !Array.isArray(d.dias) || !d.dias.length) return;
       var cuerpo = document.getElementById("cal-cuerpo");
@@ -1245,6 +1266,19 @@
         sello.textContent = (d.actualizado === hoy ? "Mercados hoy" : "Mercados · " + f.dia + " " + MESES_CORTOS[f.mes]) +
           (d.sesionNocturna ? " · sesión nocturna" : "") + (horaSello ? " · actualizado a las " + horaSello : "");
       }
+      // CHIP DE ÁNIMO EN LA CINTA (10 dic 2026, §10.20): el índice
+      // miedo/codicia abre la cinta cuando su cálculo es de hoy;
+      // de otro día, no se pinta (la cinta jamás mezcla sellos).
+      cargarJSON("animo.json").then(function (a) {
+        if (!a || a.actualizado !== hoy || !isFinite(Number(a.valor))) return;
+        var el = document.getElementById("cinta-items");
+        if (!el || el.querySelector(".cinta-animo")) return;
+        var chip = document.createElement("span");
+        chip.className = "cinta-item cinta-animo";
+        chip.innerHTML = '<span class="cinta-etq">Ánimo</span> <strong class="cinta-cifra">' +
+          esc(a.valor) + '</strong> <span class="cinta-var">' + esc(a.etiqueta || "") + "</span>";
+        el.insertBefore(chip, el.firstChild);
+      }).catch(function () {});
       document.getElementById("cinta-items").innerHTML = elegidos.map(function (i) {
         var partes = String(i.valor).split(" · ");
         var cifra = partes.shift();
