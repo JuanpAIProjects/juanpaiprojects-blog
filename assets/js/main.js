@@ -620,7 +620,7 @@
       document.getElementById("animo-etiqueta").textContent = d.etiqueta || "";
       document.getElementById("animo-aguja").style.left = v + "%";
       document.getElementById("animo-sello").textContent =
-        "Calculado a las " + (d.hora || "") + ".";
+        "Leído a las " + (d.hora || "") + ".";
       var lista = document.getElementById("animo-lista");
       lista.innerHTML = (Array.isArray(d.componentes) ? d.componentes : []).filter(function (c) { return c && c.nombre && isFinite(Number(c.valor)); }).map(function (c) {
         return '<li><span class="pulso-etq">' + esc(c.nombre) + '</span>' +
