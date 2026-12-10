@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=47">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=48">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -174,7 +174,7 @@
       <div class="sesion-reloj" id="sesion-reloj">
         <p class="sesion-reloj-linea"><span class="sesion-reloj-etq">Sesión en Nueva York</span> <strong class="sesion-reloj-nombre" id="sesion-nombre">Calculando…</strong> <span class="sesion-reloj-detalle" id="sesion-detalle"></span></p>
         <p class="sesion-reloj-sub" id="sesion-horas"></p>
-        <p class="sesion-reloj-nota">La sesión se calcula en vivo desde tu reloj con la hora de Nueva York. Los precios de abajo son los del último refresco sellado, no un precio en vivo. <a href="guia-trading-23-5.html">Guía completa del trading 23/5</a></p>
+        <p class="sesion-reloj-nota">La sesión se calcula desde tu reloj con la hora de Nueva York. Los precios de abajo son los del último refresco, con retraso: no son precios en tiempo real. <a href="guia-trading-23-5.html">Guía completa del trading 23/5</a></p>
       </div>
       <div class="mercado" id="mercado" hidden>
         <p class="mercado-cabecera" id="mercado-fecha"></p>
@@ -184,38 +184,24 @@
         <div class="tablero-tabs" id="tablero-tabs" role="tablist" aria-label="Paneles del tablero"></div>
         <div class="tablero-paneles" id="tablero-paneles">
         <div class="tablero-panel" id="panel-macro" data-titulo="Macro · Estados Unidos" hidden>
-          
+
           <ul class="pulso-lista" id="macro-lista"></ul>
           <div class="pulso-spark" id="macro-spark" hidden>
             <p class="pulso-spark-etq" id="macro-spark-etq"></p>
             <div id="macro-spark-svg"></div>
           </div>
-          <p class="pulso-fuente" id="macro-fuente"></p>
         </div>
         <div class="tablero-panel" id="panel-termo" data-titulo="Termómetro de la Fed" hidden>
-          
+
           <ul class="pulso-lista" id="termo-lista"></ul>
-          <p class="pulso-fuente" id="termo-fuente"></p>
         </div>
         <div class="tablero-panel" id="panel-cal" data-titulo="Lo que viene" hidden>
-          
+
           <div id="cal-cuerpo"></div>
-          <p class="pulso-fuente" id="cal-fuente"></p>
         </div>
       </div>
-      <!-- LA SÍNTESIS DE LA CASA: la lectura propia del día,
-           escrita en voz de la casa y contrastada contra el
-           termómetro vivo. Se pinta desde sintesis.json (lo
-           produce La Previa cada mañana); si el JSON no es de
-           hoy, la tira no aparece. Las probabilidades del
-           mercado viven solo en el Termómetro. -->
-      <div class="sintesis-casa tablero-panel" id="panel-sintesis" data-titulo="La síntesis de la casa" hidden>
-        
-        <p class="sintesis-texto" id="sintesis-texto"></p>
-        <p class="sintesis-recibo" id="sintesis-recibo"></p>
-        <p class="pulso-fuente" id="sintesis-fuente"></p>
       </div>
-      </div>
+      <p class="tablero-nota">Datos de mercado con retraso; el cierre de las 15:00 es el precio oficial del día. Contenido informativo y educativo; no es asesoría ni recomendación de inversión. <a href="asi-verificamos.html">Cómo verificamos y aviso legal</a></p>
     </section>
 
 
@@ -294,7 +280,7 @@
         <p class="analisis-resumen" id="analisis-resumen"></p>
         <p><a class="enlace-leer" id="analisis-enlace" href="#" hidden>Leer el análisis completo →</a></p>
         <div class="analisis-jp">
-          <p><strong>JUANPANALISIS a pedido:</strong> el examen de calidad de negocio de una empresa, calculado con los reportes que la empresa entrega a la SEC. Ejemplos reales del 2 de diciembre: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong>.</p>
+          <p><strong>JUANPANALISIS a pedido:</strong> el examen de calidad de negocio de una empresa, calculado con los reportes que la empresa entrega a la SEC. Ejemplos ilustrativos de exámenes ya publicados: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong>. Contenido informativo y educativo; no es asesoría ni recomendación de inversión.</p>
         </div>
       </article>
     </section>
@@ -319,7 +305,7 @@
         <div class="modulo-item" data-modulo="automatiza" hidden>
           <p class="modulo-marca">JuanpAutomatiza</p>
           <p class="modulo-texto">No te falta un agente: te falta pedir en grande y un sistema que verifique antes de publicar. Eso es lo que se monta para tu empresa o tu proyecto personal.</p>
-          <p class="modulo-recibo">En marcha en vivo: este blog y Don Rosendo, el canal de Grupo Santa Rosa.</p>
+          <p class="modulo-recibo">En marcha: este blog y Don Rosendo, el canal de Grupo Santa Rosa.</p>
           <p class="modulo-accion"><a class="enlace-leer" href="juanpautomatiza.html">Verlo en marcha →</a></p>
         </div>
         <div class="modulo-item" data-modulo="ayuda" hidden>
@@ -690,7 +676,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=49"></script>
+  <script src="assets/js/main.js?v=50"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

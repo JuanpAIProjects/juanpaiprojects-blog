@@ -300,6 +300,16 @@
             linea: "", cuando: "" });
         }
       });
+      // 3b) Las demás piezas de hoy (noticias y tips del día que no
+      // son ni la grande ni La Previa): también son historias del
+      // día y entran como tarjetas normales — la sección no queda
+      // con una sola tarjeta y el resto hueco (captura 10 dic).
+      deHoy.forEach(function (p) {
+        if (p !== grande && p.tipo !== "previa") {
+          tarjetas.push({ post: p, imagen: imagenDe(p), kicker: "Publicada hoy",
+            linea: "", cuando: "" });
+        }
+      });
       // 4) Historias vivas de ayer: abiertas en seguimientos.json
       // (sin cierre), con última actualización de ayer u hoy, y
       // emparejadas con su post — slug exacto o, si no, el post
@@ -331,6 +341,10 @@
           cuando: (u.fecha ? fechaRio(u.fecha) : "") + (u.hora ? " · " + u.hora : "") });
       });
       if (!tarjetas.length) { seccion.hidden = true; return; }
+      // COMPACTO SIN HUECOS (10 dic 2026): con 1–2 tarjetas la
+      // cuadrícula se compacta a una columna contenida; jamás una
+      // tarjeta sola flotando en una fila de tres con hueco al lado.
+      grid.classList.toggle("mosa-compacto", tarjetas.length <= 2);
       grid.innerHTML = tarjetas.map(function (t) {
         var url = t.post ? base() + t.post.url : (t.url || "");
         var titulo = t.post ? t.post.titulo : t.titulo;
@@ -369,6 +383,20 @@
           (!pieza || String(p.fecha || "") > String(pieza.fecha || ""))) pieza = p;
     });
     if (!pieza) { titulo.textContent = "El análisis vigente aparece aquí en cuanto se publique."; return; }
+    // CADUCIDAD DE PORTADA (10 dic 2026, orden de Juanpa): el Análisis
+    // de portada solo vive 7 días — la pieza de la semana. Al vencer,
+    // sale de portada (la sección entera se oculta) y la pieza queda
+    // solo en el Archivo. Nada de piezas viejas presentadas como
+    // vigentes (la de Bad Bunny del 2 dic seguía aquí el 10 dic).
+    if (pieza.fecha) {
+      var hoyCad = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+      var diasCad = Math.round((Date.parse(hoyCad + "T00:00:00Z") - Date.parse(pieza.fecha + "T00:00:00Z")) / 86400000);
+      if (isFinite(diasCad) && diasCad > 7) {
+        var seccionCad = document.getElementById("analisis");
+        if (seccionCad) seccionCad.hidden = true;
+        return;
+      }
+    }
     var meta = document.getElementById("analisis-meta");
     if (meta) {
       meta.innerHTML = '<span class="tipo-chip tipo-analisis">Análisis</span>' + chipSeccion(pieza) +
@@ -551,8 +579,6 @@
           document.getElementById("macro-spark").hidden = false;
         }
       }
-      document.getElementById("macro-fuente").textContent =
-        (d.fuente || "FRED") + (d.hora ? " · generado hoy " + d.hora : "");
       registrarPanel("panel-macro");
     });
 
@@ -567,8 +593,6 @@
       // debajo, con el evento decidido desde las 13:00).
       if (d.resuelto && d.resuelto.texto) {
         lista.innerHTML = '<li><span class="pulso-etq">' + esc(d.resuelto.texto) + "</span></li>";
-        document.getElementById("termo-fuente").textContent =
-          (d.fuente || "Kalshi y Polymarket") + (d.resuelto.hora ? " · resuelto hoy " + d.resuelto.hora : "");
         registrarPanel("panel-termo");
         return;
       }
@@ -581,8 +605,6 @@
           "</li>";
       }).join("");
       if (!lista.children.length) return;
-      document.getElementById("termo-fuente").textContent =
-        (d.fuente || "Kalshi y Polymarket") + (d.hora ? " · " + d.hora : "");
       registrarPanel("panel-termo");
     });
 
@@ -600,7 +622,6 @@
       });
       if (!html) return;
       cuerpo.innerHTML = html;
-      document.getElementById("cal-fuente").textContent = d.fuente || "Agenda verificada del día";
       registrarPanel("panel-cal");
     });
   }
@@ -612,19 +633,11 @@
   // en el Termómetro, su dueño único. El recibo muestra la última
   // lectura de mercado seguida por la casa ya resuelta. Solo
   // datos de HOY: JSON de otro día o ausente = la tira no aparece.
-  function pintarSintesis() {
-    var caja = document.getElementById("panel-sintesis");
-    if (!caja) return;
-    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-    cargarJSON("sintesis.json").then(function (d) {
-      if (!d || d.fecha !== hoyMX || !d.sintesis) return;
-      document.getElementById("sintesis-texto").textContent = d.sintesis;
-      if (d.recibo) document.getElementById("sintesis-recibo").textContent = d.recibo;
-      document.getElementById("sintesis-fuente").textContent =
-        (d.fuente || "") + (d.hora ? " · " + d.hora : "");
-      registrarPanel("panel-sintesis");
-    }).catch(function () { /* sin JSON, la tira no aparece */ });
-  }
+  // LA SÍNTESIS DE LA CASA SALIÓ DE LA PORTADA (10 dic 2026, orden
+  // de Juanpa): el bloque colapsó — del Tablero se pasa directo al
+  // Río de Noticias. Su contenido, cuando vale, vive dentro de la
+  // pieza del día (La Previa), no como bloque propio en portada.
+  // pintarSintesis y el panel-sintesis se borraron en esta pasada.
 
   // TABLERO DE HOY (7 dic 2026, auditoría aplicada — progressive
   // disclosure): Datos de hoy (mercado.json) siempre visible y los
@@ -796,7 +809,7 @@
       var titular = mandaBanda ? uhHoy.titulo : edHoy.titulo;
       var url = mandaBanda ? uhHoy.url : (edHoy.url || "");
       var hora = mandaBanda ? (uhHoy.hora || "") : ultH;
-      sello.textContent = mandaBanda ? "Última hora" : "En desarrollo · en vivo";
+      sello.textContent = mandaBanda ? "Última hora" : "En desarrollo";
       horaEl.textContent = hora ? " · " + fechaCorta(hoyMX) + " · " + hora : " · " + fechaCorta(hoyMX);
       titEl.textContent = titular;
       var bajada = edHoy ? (edHoy.resumen || "") : "";
@@ -1198,7 +1211,7 @@
         items.forEach(function (i) { if (i.etiqueta === etq) elegidos.push(i); });
       });
       items.forEach(function (i) {
-        if (/protagonista/i.test(String(i.valor)) && elegidos.indexOf(i) === -1) elegidos.push(i);
+        if ((i.protagonista || /protagonista/i.test(String(i.valor))) && elegidos.indexOf(i) === -1) elegidos.push(i);
       });
       if (!elegidos.length) { caja.hidden = true; return; }
       var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
@@ -1218,7 +1231,14 @@
         if (i.extendido && i.extendido.hora && i.extendido.hora > horaSello) horaSello = i.extendido.hora;
       });
       var sello = document.getElementById("cinta-sello");
-      if (d.mercadosCerrados && d.ultimoCierre) {
+      if (d.actualizado !== hoy) {
+        // GUARDA DE FRESCURA (10 dic 2026): prohibido que convivan
+        // «sesión regular hoy» en la pastilla y «datos de ayer» en el
+        // sello sin decirlo en grande — si el dato no es de hoy, el
+        // sello manda: es el ÚLTIMO CIERRE, con su fecha.
+        sello.textContent = "Último cierre · " + f.dia + " " + MESES_CORTOS[f.mes] +
+          (horaSello ? " · actualizado a las " + horaSello : "");
+      } else if (d.mercadosCerrados && d.ultimoCierre) {
         var fc = partirFecha(d.ultimoCierre);
         sello.textContent = "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes];
       } else {
@@ -1245,8 +1265,8 @@
           // gramática de rescate de la tabla de Datos de hoy. Sin
           // rescate posible, la cinta enseña la variación sola:
           // jamás inventa un precio.
-          var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/);
-          if (mf) cifra = mf[1];
+          if (i.nivel) cifra = String(i.nivel);
+          else { var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/); if (mf) cifra = mf[1]; }
         }
         var clase = !variacion ? "" : (/^[-−]/.test(variacion) ? "var-neg" : (/^[+]/.test(variacion) ? "var-pos" : ""));
         // §10.18: el protagonista pinta ADEMÁS su lectura extendida
@@ -1267,7 +1287,7 @@
         // es (la hora del cierre), no como la actualización de la
         // cinta. Sin ese dato en la fuente, no se inventa la marca.
         var cierreHtml = "";
-        if (i.hora && /Cierre de la sesión regular/.test(String(i.fuente || ""))) {
+        if (i.hora && (i.nivel_tipo === "cierre" || /Cierre de la sesión regular/.test(String(i.fuente || "")))) {
           cierreHtml = ' <span class="cinta-etq">· cierre ' + esc(i.hora) + "</span>";
         }
         return '<span class="cinta-item"><span class="cinta-etq">' + esc(i.etiqueta) + "</span> " +
@@ -1378,7 +1398,7 @@
         if (selloEl) {
           selloEl.textContent = t.precio_nivel + " · " + t.hora +
             (t.cierre_anterior ? " · cierre anterior " + fmtDinero(t.cierre_anterior) : "") +
-            (t.hora_lectura ? " · leído a las " + t.hora_lectura + " por la Terminal de la casa" : "");
+            (t.hora_lectura ? " · leído a las " + t.hora_lectura : "");
         }
         if (extEl && t.extendido) {
           extEl.textContent = "Sesión extendida: " + fmtDinero(t.extendido.precio) + " (" + fmtPct(t.extendido.variacion_pct) + " contra el cierre regular) · " + t.extendido.hora;
@@ -1565,7 +1585,21 @@
       // <día> <mes>» con la fecha de ese cierre, SIN «actualizado a
       // las»: el último cierre se enseña como lo que es, jamás como
       // una sesión viva ni como un refresco de hoy.
-      if (d.mercadosCerrados && d.ultimoCierre) {
+      var sesAhora = sesionActual(new Date()).nombre;
+      if (d.actualizado !== hoy) {
+        // GUARDA DE FRESCURA (10 dic 2026, bug -> puerta): si el JSON
+        // no es de hoy, la cabecera NO dice «Datos de hoy» ni firma
+        // una sesión vieja: dice ÚLTIMO CIERRE en grande, con fecha.
+        // Convivan o no sesiones en la pastilla, el dato manda.
+        document.getElementById("mercado-fecha").textContent =
+          "Último cierre · " + f.dia + " " + MESES_CORTOS[f.mes] +
+          (d.hora ? " · actualizado a las " + d.hora : "");
+      } else if (sesAhora === "Sesión regular" && d.hora && d.hora < "08:30") {
+        // La sesión regular ya abrió (08:30 MX) y el último dato
+        // sellado es de premercado: se dice tal cual, no se disfraza.
+        document.getElementById("mercado-fecha").textContent =
+          "Datos de hoy · último dato sellado: premercado · actualizado a las " + d.hora;
+      } else if (d.mercadosCerrados && d.ultimoCierre) {
         var fc = partirFecha(d.ultimoCierre);
         document.getElementById("mercado-fecha").textContent =
           "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes];
@@ -1616,11 +1650,15 @@
           else resto.push(p2);
         });
         if (!variacion && esVariacion(val)) {
-          var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/);
           variacion = val;
-          val = mf ? mf[1] : "—";
+          if (i.nivel) val = String(i.nivel);
+          else { var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/); val = mf ? mf[1] : "—"; }
         }
         var ctx = resto.join(" · ");
+        // PROTAGONISTA DEL DÍA (10 dic 2026): el motivo breve y
+        // auditable del renglón destacado viaja en su campo propio
+        // («motivo») y se pinta como contexto de UNA línea.
+        if (i.motivo) ctx = i.motivo + (ctx ? " · " + ctx : "");
         if (i.cerrado) {
           // PUERTA §10.14 (9 dic 2026): «del día» solo si el dato se
           // publicó hoy; en cualquier otro caso el rótulo lleva la
@@ -1642,7 +1680,7 @@
         return "<tr>" +
           '<th scope="row"><span class="dt-etq">' + esc(i.etiqueta) + "</span>" +
           (ctx ? '<span class="dt-ctx">' + esc(ctx) + "</span>" : "") +
-          (i.fuente ? '<span class="dt-fuente">' + esc(i.fuente) + "</span>" : "") + "</th>" +
+          "</th>" +
           '<td class="dt-val">' + esc(val) + "</td>" +
           '<td class="dt-var ' + claseVar + '">' + (variacion ? esc(variacion) : "—") + "</td>" +
           '<td class="dt-hora">' + (i.hora ? esc(i.hora) : "—") + "</td></tr>";
@@ -2224,7 +2262,6 @@
     pintarMercado();
     pintarTickers();
     pintarPulso();
-    pintarSintesis();
     pintarPreviaMarcador();
     pintarSeguimiento();
     pintarPronosticos();

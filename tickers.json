@@ -1,8 +1,6 @@
 {
- "actualizado": "2026-12-09",
- "hora": "18:50",
- "fuente": "Terminal de la casa (fuentes_extra.py intraday 5m 2d + cierres diarios de Yahoo, la ruta del conector custom.yahoo-finance); armado por generar-tickers.py",
- "nota": "Cada ticker trae su propio sello: la hora y el nivel son los de SU última lectura, no la hora global del archivo (§10.16 de canon-breaking.md).",
+ "actualizado": "2026-12-10",
+ "hora": "10:08",
  "tickers": [
   {
    "simbolo": "NVDA",
@@ -16,19 +14,13 @@
     "fecha": "2026-12-09",
     "tipo": "propia"
    },
-   "hora_lectura": "18:50",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 132.82,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": 2.28,
-   "cierre_anterior": 129.86,
-   "extendido": {
-    "precio": 135.02,
-    "variacion_pct": 1.656,
-    "hora": "18:50",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:08",
+   "precio": 127.53,
+   "precio_nivel": "En la sesión",
+   "hora": "10:08",
+   "variacion_dia_pct": -3.98,
+   "cierre_anterior": 132.82,
+   "extendido": null
   },
   {
    "simbolo": "SPCX",
@@ -42,19 +34,13 @@
     "fecha": "2026-12-08",
     "tipo": "propia"
    },
-   "hora_lectura": "18:50",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 137.98,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": 2.11,
-   "cierre_anterior": 135.13,
-   "extendido": {
-    "precio": 138.6,
-    "variacion_pct": 0.449,
-    "hora": "18:50",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:08",
+   "precio": 139.47,
+   "precio_nivel": "En la sesión",
+   "hora": "10:08",
+   "variacion_dia_pct": 1.08,
+   "cierre_anterior": 137.98,
+   "extendido": null
   },
   {
    "simbolo": "GOOGL",
@@ -68,19 +54,13 @@
     "fecha": "2026-12-06",
     "tipo": "propia"
    },
-   "hora_lectura": "18:50",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 282.54,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": -0.71,
-   "cierre_anterior": 284.55,
-   "extendido": {
-    "precio": 283.63,
-    "variacion_pct": 0.386,
-    "hora": "18:50",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:08",
+   "precio": 274.65,
+   "precio_nivel": "En la sesión",
+   "hora": "10:08",
+   "variacion_dia_pct": -2.79,
+   "cierre_anterior": 282.54,
+   "extendido": null
   },
   {
    "simbolo": "TSM",
@@ -94,19 +74,13 @@
     "fecha": "2026-12-08",
     "tipo": "propia"
    },
-   "hora_lectura": "18:50",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 341.43,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": 1.12,
-   "cierre_anterior": 337.64,
-   "extendido": {
-    "precio": 342.86,
-    "variacion_pct": 0.417,
-    "hora": "18:50",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:08",
+   "precio": 327.95,
+   "precio_nivel": "En la sesión",
+   "hora": "10:08",
+   "variacion_dia_pct": -3.95,
+   "cierre_anterior": 341.43,
+   "extendido": null
   },
   {
    "simbolo": "WMT",
@@ -120,19 +94,13 @@
     "fecha": "2026-12-06",
     "tipo": "propia"
    },
-   "hora_lectura": "18:47",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 126.22,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": -0.07,
-   "cierre_anterior": 126.31,
-   "extendido": {
-    "precio": 125.94,
-    "variacion_pct": -0.225,
-    "hora": "18:47",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:08",
+   "precio": 124.13,
+   "precio_nivel": "En la sesión",
+   "hora": "10:08",
+   "variacion_dia_pct": -1.66,
+   "cierre_anterior": 126.22,
+   "extendido": null
   },
   {
    "simbolo": "QTUM",
@@ -146,19 +114,13 @@
     "fecha": "2026-12-06",
     "tipo": "tema"
    },
-   "hora_lectura": "15:52",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 127.78,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": 1.53,
-   "cierre_anterior": 125.86,
-   "extendido": {
-    "precio": 124.91,
-    "variacion_pct": -2.246,
-    "hora": "15:52",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:08",
+   "precio": 124.78,
+   "precio_nivel": "En la sesión",
+   "hora": "10:08",
+   "variacion_dia_pct": -2.35,
+   "cierre_anterior": 127.78,
+   "extendido": null
   },
   {
    "simbolo": "IDNA",
@@ -167,13 +129,12 @@
    "piezas_propias": 0,
    "piezas_tema": 0,
    "ultima_pieza": null,
-   "hora_lectura": "14:55",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 41.06,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": -0.15,
-   "cierre_anterior": 41.12,
+   "hora_lectura": "10:07",
+   "precio": 40.11,
+   "precio_nivel": "En la sesión",
+   "hora": "10:07",
+   "variacion_dia_pct": -2.31,
+   "cierre_anterior": 41.06,
    "extendido": null
   },
   {
@@ -183,19 +144,13 @@
    "piezas_propias": 0,
    "piezas_tema": 0,
    "ultima_pieza": null,
-   "hora_lectura": "18:06",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 30.33,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": 0.5,
-   "cierre_anterior": 30.18,
-   "extendido": {
-    "precio": 30.56,
-    "variacion_pct": 0.743,
-    "hora": "18:06",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:08",
+   "precio": 29.59,
+   "precio_nivel": "En la sesión",
+   "hora": "10:08",
+   "variacion_dia_pct": -2.44,
+   "cierre_anterior": 30.33,
+   "extendido": null
   },
   {
    "simbolo": "URNM",
@@ -204,19 +159,13 @@
    "piezas_propias": 0,
    "piezas_tema": 0,
    "ultima_pieza": null,
-   "hora_lectura": "18:18",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 37.76,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": 0.56,
-   "cierre_anterior": 37.55,
-   "extendido": {
-    "precio": 38.2,
-    "variacion_pct": 1.165,
-    "hora": "18:18",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:04",
+   "precio": 36.68,
+   "precio_nivel": "En la sesión",
+   "hora": "10:04",
+   "variacion_dia_pct": -2.86,
+   "cierre_anterior": 37.76,
+   "extendido": null
   },
   {
    "simbolo": "CIBR",
@@ -230,19 +179,13 @@
     "fecha": "2026-12-06",
     "tipo": "propia"
    },
-   "hora_lectura": "18:46",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
-   "precio": 109.59,
-   "precio_nivel": "Cierre de la sesión regular",
-   "hora": "15:00",
-   "variacion_dia_pct": -2.62,
-   "cierre_anterior": 112.54,
-   "extendido": {
-    "precio": 110.45,
-    "variacion_pct": 0.785,
-    "hora": "18:46",
-    "nivel": "Sesión extendida"
-   }
+   "hora_lectura": "10:08",
+   "precio": 108.18,
+   "precio_nivel": "En la sesión",
+   "hora": "10:08",
+   "variacion_dia_pct": -1.29,
+   "cierre_anterior": 109.59,
+   "extendido": null
   }
  ]
 }

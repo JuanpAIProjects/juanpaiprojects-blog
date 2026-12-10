@@ -2613,31 +2613,6 @@ html.con-js .revelar.visible {
   color: var(--coral);
 }
 
-/* La síntesis de la casa: tira de síntesis bajo el deck del
-   pulso. Filete superior fino, texto corrido de diario y el
-   recibo de la última lectura resuelta con filete dorado a la
-   izquierda. */
-.sintesis-casa { padding: 1.15rem 0 0.3rem; }
-.sintesis-casa[hidden] { display: none; }
-
-.sintesis-texto {
-  font-size: 1.02rem;
-  line-height: 1.62;
-  color: var(--tinta-suave);
-  max-width: 47rem;
-  margin-bottom: 0.7rem;
-}
-
-.sintesis-recibo {
-  border-left: 3px solid var(--dorado, #B98A1C);
-  padding-left: 0.8rem;
-  margin-top: 0.75rem;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: var(--tinta-suave);
-  max-width: 47rem;
-}
-
 .cal-dia {
   font-size: 0.78rem;
   font-weight: 700;
@@ -2719,6 +2694,24 @@ html.con-js .revelar.visible {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.1rem;
+}
+
+/* Historias del día compacta (10 dic 2026): con 1–2 tarjetas la
+   cuadrícula se contiene a una columna; sin huecos. */
+.mosaico-grid.mosa-compacto {
+  grid-template-columns: 1fr;
+  max-width: 42rem;
+}
+.mosaico-grid.mosa-compacto .mosa-grande { grid-column: span 1; }
+
+/* Nota única al pie del Tablero (10 dic 2026): retraso del dato,
+   aviso legal corto y enlace al aviso completo. Una sola, sobria. */
+.tablero-nota {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--tinta-suave);
+  margin-top: 0.9rem;
+  max-width: 52rem;
 }
 
 .mosa-tarjeta {
@@ -2860,7 +2853,6 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .tablero-panel { display: none; padding: 1.15rem 0 1.3rem; border-bottom: 2px solid var(--tinta); }
 .tablero-panel.panel-on { display: block; }
 .tablero-panel .pulso-lista { max-width: 52rem; }
-.sintesis-casa.tablero-panel { padding-top: 1.15rem; }
 
 /* ---------- La aplicable de hoy ---------- */
 #aplicable[hidden] { display: none; }

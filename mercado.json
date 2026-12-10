@@ -1,50 +1,54 @@
 {
  "actualizado": "2026-12-10",
- "hora": "10:03",
+ "hora": "10:08",
  "items": [
   {
    "etiqueta": "S&P 500",
-   "fuente": "En la sesión · Yahoo vía la Terminal de la casa (7,124.77 contra el cierre del miércoles, 7,258.07)",
-   "hora": "10:03",
-   "valor": "-1.8%"
+   "valor": "-1.7%",
+   "nivel": "7,133.53",
+   "nivel_tipo": "sesion",
+   "hora": "10:08"
   },
   {
    "etiqueta": "Nasdaq",
-   "fuente": "En la sesión · Yahoo vía la Terminal de la casa (23,624.46 contra el cierre del miércoles, 24,063.38)",
-   "hora": "10:03",
-   "valor": "-1.8%"
+   "valor": "-1.7%",
+   "nivel": "23,663.57",
+   "nivel_tipo": "sesion",
+   "hora": "10:08"
   },
   {
    "etiqueta": "Dow Jones",
-   "fuente": "En la sesión · Yahoo vía la Terminal de la casa (49,635.21 contra el cierre del miércoles, 50,735.17)",
-   "hora": "10:03",
-   "valor": "-2.2%"
+   "valor": "-2.1%",
+   "nivel": "49,674.83",
+   "nivel_tipo": "sesion",
+   "hora": "10:08"
   },
   {
    "etiqueta": "VIX",
-   "fuente": "En la sesión · Yahoo vía la Terminal de la casa (^VIX, el miedo del mercado)",
-   "hora": "10:03",
-   "valor": "22.60 · +9.0% contra el cierre anterior (20.73)"
+   "valor": "22.48 · +8.4% contra el cierre anterior (20.73)",
+   "hora": "09:53"
   },
   {
    "etiqueta": "Bono EE. UU. 10 años",
-   "fuente": "En la sesión · Yahoo vía la Terminal de la casa (^TNX, el costo del dinero)",
-   "hora": "10:03",
-   "valor": "4.95% · +0.01 pp contra el cierre anterior (4.94%)"
+   "valor": "4.95% · +0.01 pp contra el cierre anterior (4.94%)",
+   "hora": "09:53"
   },
   {
-   "etiqueta": "Tesla",
-   "fuente": "Cierre de la sesión regular · Yahoo vía la Terminal de la casa ($349.02 contra el cierre del martes, $364.70); SpaceX (SPCX) $137.98 al cierre (+2.1% vs $135.13) y Nvidia $132.82 al cierre (+2.28% vs $129.86, el cierre del martes 8)",
-   "hora": "15:00",
-   "valor": "−4.3% · protagonista del día"
+   "etiqueta": "NVDA",
+   "valor": "−4.0%",
+   "nivel": "$127.53",
+   "nivel_tipo": "sesion",
+   "hora": "10:08",
+   "protagonista": true,
+   "motivo": "Protagonista del día · −4.0% hoy, el mayor movimiento entre los 10 tickers de la casa; el mercado sigue leyendo el reporte trimestral (10-Q) que entregó ayer"
   },
   {
+   "etiqueta": "Inflación (IPC) nov.",
+   "valor": "3.7% · inflación anual de noviembre",
+   "nivel": "−0.1% en el mes",
+   "hora": "07:30",
    "cerrado": true,
-   "fecha_publicacion": "2026-12-09",
-   "etiqueta": "Decisión de la Fed",
-   "fuente": "Fed · decisión publicada hoy 13:00",
-   "hora": "13:00",
-   "valor": "Tasa a 4.00–4.25% · alza de 25 pb"
+   "fecha_publicacion": "2026-12-10"
   }
  ]
 }
