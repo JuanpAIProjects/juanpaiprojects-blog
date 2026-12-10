@@ -28,7 +28,9 @@
 .herr-vacio{margin:1.2rem 0}
 
 /* ---------- Índice: rejilla de 10 ---------- */
-.herr-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:1.1rem;margin:1.4rem 0}
+.herr-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem;margin:1.4rem 0}
+.herr-gancho{margin-top:1.6rem}
+.herr-gancho .herr-gancho-redes{display:flex;gap:1.2rem;flex-wrap:wrap}
 .herr-tarjeta{background:#FBF7EE;border:1px solid #D8CBA9;border-top:5px solid #00343F;border-radius:14px;padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.45rem}
 .herr-tarjeta[data-categoria="dinero"]{border-top-color:#1D6A4A}
 .herr-tarjeta[data-categoria="negocio"]{border-top-color:#00343F}

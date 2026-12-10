@@ -372,6 +372,8 @@ def construir_candidatos():
             "volumen_promedio_20d": round(prom20) if prom20 else None,
             "volumen_relativo": vol_rel,
             "sparkline": [b[1] for b in barras[-5:]],
+            "variacion_semana_pct": (round((precio / barras[-6][1] - 1) * 100, 2)
+                                     if len(barras) >= 6 and barras[-6][1] else None),
         })
         con_datos.append(c)
     sesion = None
@@ -524,7 +526,50 @@ def main():
           f"#1 = {entradas[0]['simbolo']}")
 
     escribir_valuacion(top, candidatos, ahora, sesion)
+    escribir_semana(candidatos, ahora, sesion)
     return 0
+
+
+def escribir_semana(candidatos, ahora, sesion):
+    """«Los que movieron la semana»: top 10 por |variación de 5 sesiones|
+    (60%) + volumen relativo (40%), desde los mismos candidatos del día —
+    cero lecturas extra. Lo consume El Semanal de los martes (§10.21)."""
+    cand = [c for c in candidatos if c.get("variacion_semana_pct") is not None]
+    if not cand:
+        print("movimientos-semana.json: sin candidatos con semana calculable")
+        return
+    movs = [min(abs(c["variacion_semana_pct"]), 40.0) for c in cand]
+    rels = [math.log10(max(c["volumen_relativo"] or 0.01, 0.01)) for c in cand]
+    mn, rn = normalizar(movs), normalizar(rels)
+    for c, m, r in zip(cand, mn, rn):
+        c["score_semana"] = round(100 * (0.60 * m + 0.40 * r), 2)
+    cand.sort(key=lambda c: c["score_semana"], reverse=True)
+    entradas = []
+    for i, c in enumerate(cand[:10], 1):
+        entradas.append({
+            "rango": i, "simbolo": c["simbolo"],
+            "nombre": c.get("nombre_lista") or c["simbolo"],
+            "precio": c["precio"],
+            "variacion_semana_pct": c["variacion_semana_pct"],
+            "variacion_dia_pct": c["variacion_dia_pct"],
+            "volumen": c["volumen"], "volumen_relativo": c["volumen_relativo"],
+            "sparkline": c["sparkline"], "score": c["score_semana"],
+        })
+    doc = {
+        "generado": ahora.strftime("%Y-%m-%d"), "hora": ahora.strftime("%H:%M"),
+        "sesion": sesion,
+        "metodo": ("Score semanal = 100 × (0.60 × |variación de las últimas "
+                   "5 sesiones| normalizada + 0.40 × volumen relativo "
+                   "normalizado), sobre los candidatos de las listas del día."),
+        "fuente": ("Gráficos diarios de Yahoo Finance por la ruta de la casa; "
+                   "armado por generar-movimientos.py junto al corte diario"),
+        "movimientos_semana": entradas,
+    }
+    (RAIZ / "movimientos-semana.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"movimientos-semana.json escrito: {len(entradas)} entradas · "
+          f"#1 semana = {entradas[0]['simbolo']} "
+          f"({entradas[0]['variacion_semana_pct']}% en 5 sesiones)")
 
 
 def escribir_valuacion(top, candidatos, ahora, sesion):
