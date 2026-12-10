@@ -1203,13 +1203,27 @@
       if (!elegidos.length) { caja.hidden = true; return; }
       var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
       var f = partirFecha(d.actualizado);
+      // DOBLE SELLO (captura de Juanpa, 9 dic 19:09 — registro 67,
+      // canon-breaking §10.18): la cabecera firmaba la hora global
+      // de mercado.json (15:00, el cierre) mientras el protagonista
+      // ya pintaba su extendido de las 18:50 — dos sellos que se
+      // contradicen a la vista. La cabecera firma ahora la hora MÁS
+      // NUEVA de todo lo que la cinta muestra (la global, la de cada
+      // ítem y la de cada extendido); la hora del cierre vive como
+      // marca del propio ítem («· cierre 15:00», abajo), nunca como
+      // sello de actualización de la cinta.
+      var horaSello = d.hora || "";
+      items.forEach(function (i) {
+        if (i.hora && i.hora > horaSello) horaSello = i.hora;
+        if (i.extendido && i.extendido.hora && i.extendido.hora > horaSello) horaSello = i.extendido.hora;
+      });
       var sello = document.getElementById("cinta-sello");
       if (d.mercadosCerrados && d.ultimoCierre) {
         var fc = partirFecha(d.ultimoCierre);
         sello.textContent = "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes];
       } else {
         sello.textContent = (d.actualizado === hoy ? "Mercados hoy" : "Mercados · " + f.dia + " " + MESES_CORTOS[f.mes]) +
-          (d.sesionNocturna ? " · sesión nocturna" : "") + (d.hora ? " · actualizado a las " + d.hora : "");
+          (d.sesionNocturna ? " · sesión nocturna" : "") + (horaSello ? " · actualizado a las " + horaSello : "");
       }
       document.getElementById("cinta-items").innerHTML = elegidos.map(function (i) {
         var partes = String(i.valor).split(" · ");
@@ -1247,9 +1261,18 @@
             (evTxt ? ' <span class="cinta-var ' + evClase + '">' + esc(evTxt) + "</span>" : "") +
             " · " + esc(i.extendido.hora) + "</span>";
         }
+        // La marca del cierre (§10.18): si la fuente declarada del
+        // ítem dice «Cierre de la sesión regular», su renglón lleva
+        // «· cierre HH:MM» con SU hora — el 15:00 se lee como lo que
+        // es (la hora del cierre), no como la actualización de la
+        // cinta. Sin ese dato en la fuente, no se inventa la marca.
+        var cierreHtml = "";
+        if (i.hora && /Cierre de la sesión regular/.test(String(i.fuente || ""))) {
+          cierreHtml = ' <span class="cinta-etq">· cierre ' + esc(i.hora) + "</span>";
+        }
         return '<span class="cinta-item"><span class="cinta-etq">' + esc(i.etiqueta) + "</span> " +
           '<strong class="cinta-cifra">' + esc(cifra) + "</strong>" +
-          (variacion && variacion !== cifra ? ' <span class="cinta-var ' + clase + '">' + esc(variacion) + "</span>" : "") + extHtml + "</span>";
+          (variacion && variacion !== cifra ? ' <span class="cinta-var ' + clase + '">' + esc(variacion) + "</span>" : "") + cierreHtml + extHtml + "</span>";
       }).join("");
       pintarSesionCinta();
       caja.hidden = false;
