@@ -1,49 +1,42 @@
 {
- "actualizado": "2026-12-09",
- "hora": "15:00",
+ "actualizado": "2026-12-10",
+ "hora": "10:03",
  "items": [
   {
    "etiqueta": "S&P 500",
-   "fuente": "Cierre de la sesión regular · Yahoo vía la Terminal de la casa (7,258.07 contra el cierre del martes, 7,257.08)",
-   "hora": "15:00",
-   "valor": "+0.0%"
+   "fuente": "En la sesión · Yahoo vía la Terminal de la casa (7,124.77 contra el cierre del miércoles, 7,258.07)",
+   "hora": "10:03",
+   "valor": "-1.8%"
   },
   {
    "etiqueta": "Nasdaq",
-   "fuente": "Cierre de la sesión regular · Yahoo vía la Terminal de la casa (24,063.38 contra el cierre del martes, 24,026.11)",
-   "hora": "15:00",
-   "valor": "+0.2%"
+   "fuente": "En la sesión · Yahoo vía la Terminal de la casa (23,624.46 contra el cierre del miércoles, 24,063.38)",
+   "hora": "10:03",
+   "valor": "-1.8%"
   },
   {
    "etiqueta": "Dow Jones",
-   "fuente": "Cierre de la sesión regular · Yahoo vía la Terminal de la casa (50,735.17 contra el cierre del martes, 50,738.80)",
-   "hora": "15:00",
-   "valor": "0.0%"
+   "fuente": "En la sesión · Yahoo vía la Terminal de la casa (49,635.21 contra el cierre del miércoles, 50,735.17)",
+   "hora": "10:03",
+   "valor": "-2.2%"
   },
   {
    "etiqueta": "VIX",
    "fuente": "En la sesión · Yahoo vía la Terminal de la casa (^VIX, el miedo del mercado)",
-   "hora": "14:52",
-   "valor": "21.11 · −3.3% contra el cierre anterior (21.83)"
+   "hora": "10:03",
+   "valor": "22.60 · +9.0% contra el cierre anterior (20.73)"
   },
   {
    "etiqueta": "Bono EE. UU. 10 años",
    "fuente": "En la sesión · Yahoo vía la Terminal de la casa (^TNX, el costo del dinero)",
-   "hora": "13:55",
-   "valor": "4.94% · −0.07 pp contra el cierre anterior (5.00%)"
+   "hora": "10:03",
+   "valor": "4.95% · +0.01 pp contra el cierre anterior (4.94%)"
   },
   {
    "etiqueta": "Tesla",
    "fuente": "Cierre de la sesión regular · Yahoo vía la Terminal de la casa ($349.02 contra el cierre del martes, $364.70); SpaceX (SPCX) $137.98 al cierre (+2.1% vs $135.13) y Nvidia $132.82 al cierre (+2.28% vs $129.86, el cierre del martes 8)",
    "hora": "15:00",
-   "valor": "−4.3% · protagonista del día",
-   "extendido": {
-    "precio": 351.25,
-    "variacion_pct": 0.639,
-    "hora": "06:03",
-    "nivel": "Sesión nocturna"
-   },
-   "nocturno": true
+   "valor": "−4.3% · protagonista del día"
   },
   {
    "cerrado": true,
@@ -53,6 +46,5 @@
    "hora": "13:00",
    "valor": "Tasa a 4.00–4.25% · alza de 25 pb"
   }
- ],
- "sesionNocturna": true
+ ]
 }
