@@ -152,34 +152,31 @@
   }
 
   // RÍO DE NOTICIAS de la portada: las piezas más recientes de
-  // posts.json, en el orden en que el JSON las trae (cronológico
-  // inverso: lo siembran así el generador, La Previa y el breaking).
+  // posts.json, ordenadas por fecha descendente en el cliente
+  // (el río no se fía del orden en que el JSON las trae).
   // Incluye al post del día y al exprés: en un medio no hay tarjeta
   // «destacado» separada del flujo, todo aterriza en el río.
   function pintarRio(posts) {
     var el = document.getElementById("rio-lista");
     if (!el || !Array.isArray(posts)) return;
-    // La portada no cuenta dos veces la misma historia (4 dic
-    // 2026, tercera pasada — orden de Juanpa): el exprés de HOY es
-    // la historia principal de arriba y SALE del río; la fila
-    // compacta del pulido anterior queda sustituida por esta
-    // exclusión. El exprés sigue completo en el archivo, y los
-    // exprés de días pasados sí fluyen por el río como una pieza
-    // más. Sustituye también el criterio de filaRio «compacta»,
-    // que ya no se usa desde la portada.
-    // DEDUPLICACIÓN CON EL MOSAICO (7 dic 2026, auditoría aplicada):
-    // TODAS las piezas de hoy ya viven arriba — la principal, el
-    // mosaico «Historias del día» y la tarjeta de La Previa —, así
-    // que el río, el único listado cronológico de la portada,
-    // arranca en la pieza más reciente que NO salió ya hoy.
-    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    // EL RÍO ABRE CON LO DE HOY (pase v2, 9 dic 2026 — orden de
+    // Juanpa tras su captura: el río abría con LA PREVIA del 8 dic
+    // y las cuatro piezas del 9 no se veían arriba). La causa: el
+    // pintado EXCLUÍA las piezas de hoy (una deduplicación con el
+    // mosaico llevada al extremo el 7 dic) y se fiaba del orden del
+    // JSON. Regla nueva: el río es el flujo cronológico del medio —
+    // se ordena aquí, en el cliente, por fecha descendente real
+    // (orden estable: dentro del mismo día manda el orden del JSON,
+    // que la producción siembra con lo más reciente primero) y el
+    // día en curso entra como cualquier otro, a la cabeza.
     // TOPE DE PORTADA (9 dic 2026, criterio de Juanpa): el inicio NO
-    // es el archivo — el río trae como máximo las últimas 8 piezas
-    // que no salieron hoy arriba; todo el histórico vive en
-    // archivo.html, que es la herramienta de búsqueda. Listar más
-    // en portada sería ruido que entierra lo vivo.
+    // es el archivo — el río trae como máximo las últimas 8 piezas;
+    // todo el histórico vive en archivo.html, que es la herramienta
+    // de búsqueda. Listar más en portada sería ruido.
     var piezas = posts.filter(function (p) {
-      return p && p.url && p.titulo && p.fecha !== hoyMX;
+      return p && p.url && p.titulo && p.fecha;
+    }).sort(function (a, b) {
+      return a.fecha < b.fecha ? 1 : (a.fecha > b.fecha ? -1 : 0);
     }).slice(0, 8);
     var btn = document.getElementById("rio-toggle");
     if (!piezas.length) {
@@ -529,7 +526,14 @@
           '<span class="pulso-fecha">' + esc(fechaDatoCorta(i.fecha)) + "</span></li>";
       }).join("");
       if (!lista.children.length) return;
-      if (d.vix && Array.isArray(d.vix.serie) && d.vix.serie.length > 2 && datoFresco({ fecha: d.vix.fecha, cadencia: "diaria" })) {
+      // PINTADO VALIDADO (pase v2, 9 dic 2026 — puerta de canon-blog):
+      // el «vix» de macro.json es { serie: [{fecha, valor}, …] } —
+      // NO trae «ultimo», «fecha» ni «etiqueta» al nivel superior, y
+      // leerlos pintó en portada «VIX · último undefined ()». El
+      // último dato es serie[0] y se valida antes de pintar: sin
+      // valor finito y sin fecha, la mini-gráfica no se enseña.
+      var vixUlt = (d.vix && Array.isArray(d.vix.serie) && d.vix.serie.length) ? d.vix.serie[0] : null;
+      if (vixUlt && isFinite(Number(vixUlt.valor)) && vixUlt.fecha && datoFresco({ fecha: vixUlt.fecha, cadencia: "diaria" })) {
         var vals = d.vix.serie.map(function (o) { return Number(o.valor); }).filter(function (v) { return isFinite(v); });
         if (vals.length > 2) {
           var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), rango = (max - min) || 1;
@@ -543,7 +547,7 @@
             '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
             '<polyline points="' + pts + '" fill="none" stroke="#1D6A4A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
           document.getElementById("macro-spark-etq").textContent =
-            (d.vix.etiqueta || "VIX") + " · último " + d.vix.ultimo + " (" + fechaDatoCorta(d.vix.fecha) + ")";
+            "VIX · último " + Number(vixUlt.valor) + " (" + fechaDatoCorta(vixUlt.fecha) + ")";
           document.getElementById("macro-spark").hidden = false;
         }
       }
@@ -553,8 +557,22 @@
     });
 
     traer("termometro.json").then(function (d) {
-      if (!d || d.fecha !== hoyMX || !Array.isArray(d.eventos) || !d.eventos.length) return;
+      if (!d || d.fecha !== hoyMX) return;
       var lista = document.getElementById("termo-lista");
+      // EVENTO RESUELTO (pase v2, 9 dic 2026): si el JSON declara
+      // «resuelto», el panel pinta ese estado honesto y fechado en
+      // lugar de las probabilidades de un evento que ya ocurrió —
+      // y el título del panel jamás queda huérfano sobre un vacío
+      // (captura de Juanpa: «TERMÓMETRO DE LA FED» sin nada útil
+      // debajo, con el evento decidido desde las 13:00).
+      if (d.resuelto && d.resuelto.texto) {
+        lista.innerHTML = '<li><span class="pulso-etq">' + esc(d.resuelto.texto) + "</span></li>";
+        document.getElementById("termo-fuente").textContent =
+          (d.fuente || "Kalshi y Polymarket") + (d.resuelto.hora ? " · resuelto hoy " + d.resuelto.hora : "");
+        registrarPanel("panel-termo");
+        return;
+      }
+      if (!Array.isArray(d.eventos) || !d.eventos.length) return;
       lista.innerHTML = d.eventos.filter(function (e) { return e && e.evento && isFinite(e.kalshi) && isFinite(e.polymarket); }).map(function (e) {
         var div = Math.abs(e.kalshi - e.polymarket);
         return '<li><span class="pulso-etq">' + esc(e.evento) + '</span>' +
@@ -757,7 +775,12 @@
         (Array.isArray(edHoy.actualizaciones) ? edHoy.actualizaciones : []).forEach(function (a) { if (a && a.hora) cand.push(a.hora); });
         var segs = Array.isArray(edHoy.seguimiento) ? edHoy.seguimiento
           : (Array.isArray(edHoy.tambien) ? edHoy.tambien : []);
-        segs.forEach(function (s) { if (s && s.hora) cand.push(s.hora); });
+        // El sello del bloque es de SU contenido de hoy: un hilo en
+        // seguimiento con fecha de otro día jamás firma la cabecera
+        // (pase v2, 9 dic 2026: la cabecera firmó «18:03» — la hora
+        // de un seguimiento del 8 dic — sobre un bloque cuya última
+        // actualización real era de las 14:03).
+        segs.forEach(function (s) { if (s && s.hora && (!s.fecha || s.fecha === edHoy.fecha)) cand.push(s.hora); });
         cand.sort();
         ultH = cand.length ? cand[cand.length - 1] : "";
       }
@@ -1197,11 +1220,22 @@
           if (!variacion && m) variacion = m[1];
         });
         if (!variacion && /^[+−-]?\d+([.,]\d+)?\s*(%|pp)/.test(cifra)) variacion = cifra;
+        if (variacion && variacion === cifra) {
+          // El valor entero era la variación (índices, protagonista):
+          // el nivel se rescata de la fuente declarada del ítem
+          // («(7,258.07 contra…» / «$349.02 contra…»), la misma
+          // gramática de rescate de la tabla de Datos de hoy. Sin
+          // rescate posible, la cinta enseña la variación sola:
+          // jamás inventa un precio.
+          var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/);
+          if (mf) cifra = mf[1];
+        }
         var clase = !variacion ? "" : (/^[-−]/.test(variacion) ? "var-neg" : (/^[+]/.test(variacion) ? "var-pos" : ""));
         return '<span class="cinta-item"><span class="cinta-etq">' + esc(i.etiqueta) + "</span> " +
           '<strong class="cinta-cifra">' + esc(cifra) + "</strong>" +
           (variacion && variacion !== cifra ? ' <span class="cinta-var ' + clase + '">' + esc(variacion) + "</span>" : "") + "</span>";
       }).join("");
+      pintarSesionCinta();
       caja.hidden = false;
       if (!cintaTimer) {
         cintaTimer = setInterval(function () {
@@ -1209,6 +1243,26 @@
         }, 12 * 60 * 1000);
       }
     }).catch(function () { caja.hidden = true; });
+  }
+
+  // LA SESIÓN, EN LA CINTA (pase v2, 9 dic 2026 — captura de Juanpa:
+  // la cinta sellaba «actualizado a las 15:00» sin decir en qué
+  // sesión estaba el mercado; el dato vivía enterrado en el
+  // Tablero): la pastilla se pinta desde sesionActual(), EL MISMO
+  // calculador del reloj del Tablero — una sola fuente de verdad
+  // para la sesión en toda la portada — con la hora de Nueva York
+  // y la de CDMX, y se refresca cada 30 s como aquel reloj. La
+  // sesión es en vivo; el precio de la cinta no: sigue siendo el
+  // del último refresco sellado de mercado.json, y su sello lo dice.
+  var cintaSesionTimer = null;
+  function pintarSesionCinta() {
+    var el = document.getElementById("cinta-sesion");
+    if (!el) return;
+    var ahora = new Date();
+    var s = sesionActual(ahora);
+    var corto = { "Sesión regular": "Sesión regular", "Sesión extendida": "Extendida", "Sesión nocturna": "Nocturna", "Premercado": "Premercado", "Pausa de liquidación": "Pausa de liquidación" }[s.nombre] || "Cerrado";
+    el.textContent = corto + " · NY " + fmtHoraTZ(ahora, "America/New_York") + " · CDMX " + fmtHoraTZ(ahora, "America/Mexico_City");
+    if (!cintaSesionTimer) cintaSesionTimer = setInterval(pintarSesionCinta, 30000);
   }
 
   // TICKERS VIVOS (rediseño de portada, 9 dic 2026 — §10.16 de

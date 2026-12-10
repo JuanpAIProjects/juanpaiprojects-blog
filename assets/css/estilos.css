@@ -30,13 +30,16 @@
   --radio: 16px;
   --sombra: 0 12px 32px rgba(0, 52, 63, 0.10);
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
 /* scroll-padding-top: compensación GENERAL de la cabecera fija
    para cualquier salto a un ancla (#suscripcion, #sib-form, …):
    antes la llevaban solo .seccion y #sib-form como scroll-margin,
    y padding + margin se SUMAN, así que la compensación vive solo
    aquí y aplica a todo destino con id. */
 html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+
 body {
   background: var(--crema);
   color: var(--tinta);
@@ -46,25 +49,32 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+
 ::selection { background: var(--verde); color: var(--crema-2); }
+
 a { color: inherit; }
+
 /* height:auto es OBLIGATORIO aquí: los <img> con atributos width/height
    (el logo trae 1024x1024) reciben la altura como pista de presentación
    (1024px) y, sin esta regla, solo se limita el ancho con max-width y la
    imagen se estira verticalmente (pasó en el pie y en "Sobre mí"). */
 img { max-width: 100%; height: auto; display: block; }
+
 a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 3px solid var(--verde);
   outline-offset: 3px;
   border-radius: 6px;
 }
+
 .pie :focus-visible, .suscripcion :focus-visible, .cta-post :focus-visible {
   outline-color: var(--crema-2);
 }
+
 .contenedor {
   width: min(var(--ancho), 100% - 3rem);
   margin-inline: auto;
 }
+
 /* ---------- Barra de progreso de lectura (solo posts) ---------- */
 
 .progreso {
@@ -76,6 +86,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   background: linear-gradient(90deg, var(--tinta) 0%, var(--verde) 62%, var(--coral) 100%);
   z-index: 80;
 }
+
 /* ---------- Cabecera ---------- */
 
 .cabecera {
@@ -87,6 +98,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--borde-suave);
 }
+
 /* Cabecera en DOS estados (20 nov 2026, patrón del blog de Don
    Rosendo): EXPANDIDA arriba — lockup completo y botón en la
    primera hilera, navegación en su propia hilera debajo — y
@@ -102,6 +114,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   padding: 0.85rem 0 0.75rem;
   transition: padding 0.25s ease, gap 0.25s ease;
 }
+
 /* Marca SOLO como imagen, en dos presentaciones según el estado:
    expandida = el lockup COMPLETO (foco + nombre), sin recorte;
    compacta = SOLO el foco, con un activo DEDICADO (logo-foco.jpg:
@@ -123,13 +136,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   flex: none;
   order: 1;
 }
+
 .marca-completa { display: block; line-height: 0; }
+
 .marca-completa img {
   display: block;
   width: 58px;
   height: 58px;
   max-width: none;
 }
+
 .marca-foco {
   display: none;
   width: 48px;
@@ -138,6 +154,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   border-radius: 9px;
   line-height: 0;
 }
+
 .marca-foco img {
   display: block;
   width: 100%;
@@ -145,6 +162,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   max-width: none;
   object-fit: cover;
 }
+
 /* El botón de suscripción vive en la primera hilera, a la derecha:
    es la acción principal del sitio y se distingue de la nav. */
 .cabecera-interna > .nav-boton {
@@ -155,6 +173,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   padding: 0.55rem 1.15rem;
 }
 .cabecera-interna > .nav-boton:hover { color: var(--crema); background: var(--verde-oscuro); }
+
 /* La navegación ocupa su PROPIA hilera bajo la marca (expandida),
    con aire y a tamaño legible. */
 .nav {
@@ -166,6 +185,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   flex-wrap: wrap;
   row-gap: 0.35rem;
 }
+
 .nav a {
   font-size: 0.85rem;
   font-weight: 600;
@@ -175,7 +195,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--tinta-suave);
   transition: color 0.2s ease;
 }
+
 .nav a:hover { color: var(--verde); }
+
 /* ---------- Cabecera compacta (al bajar) ----------
    Una sola hilera delgada: solo el foco, la nav en hilera
    deslizable SIN barra visible (el scroll horizontal vive solo
@@ -186,8 +208,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   gap: 0.9rem;
   padding: 0.45rem 0;
 }
+
 .cabecera.compacto .marca-completa { display: none; }
 .cabecera.compacto .marca-foco { display: block; }
+
 .cabecera.compacto .nav {
   order: 2;
   flex: 1 1 auto;
@@ -199,18 +223,22 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   scrollbar-width: none;
   gap: 1.1rem;
 }
+
 .cabecera.compacto .nav::-webkit-scrollbar { display: none; }
+
 .cabecera.compacto .nav a {
   white-space: nowrap;
   flex: 0 0 auto;
   font-size: 0.8rem;
 }
+
 .cabecera.compacto .nav-boton {
   order: 3;
   margin-left: 0;
   padding: 0.4rem 0.85rem;
   font-size: 0.8rem;
 }
+
 /* ---------- Botones y enlaces ---------- */
 
 .boton {
@@ -225,24 +253,31 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
+
 .boton-solido {
   background: var(--verde);
   color: #FFF8EC;
   border: 1.5px solid var(--verde);
 }
+
 .boton-solido:hover { background: var(--verde-oscuro); border-color: var(--verde-oscuro); transform: translateY(-1px); }
+
 .boton-contorno {
   background: transparent;
   color: var(--tinta);
   border: 1.5px solid var(--tinta);
 }
+
 .boton-contorno:hover { background: var(--tinta); color: var(--crema); transform: translateY(-1px); }
+
 .boton-claro {
   background: transparent;
   color: var(--crema);
   border: 1.5px solid rgba(239, 230, 213, 0.55);
 }
+
 .boton-claro:hover { background: var(--crema); color: var(--tinta); }
+
 /* Aire obligatorio antes del botón de acción de un formulario
    (9 dic 2026 — puerta «ningún botón de acción pegado a su
    campo/bloque anterior», canon-blog.md): el reset global deja
@@ -255,6 +290,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
    acción hijo directo de un formulario, también. */
 form p:has(> .boton), form p:has(> button) { margin-top: 1rem; }
 form > button.boton, form > .boton[type="submit"] { margin-top: 1rem; }
+
 /* PUERTA DE AIRE ENTRE BOTONES (9 dic 2026 — corrección de la
    corrección: la puerta anterior cubría campo→botón, pero los
    PARES de botones-enlace dentro de un mismo <p> («Armar mi
@@ -268,6 +304,7 @@ form > button.boton, form > .boton[type="submit"] { margin-top: 1rem; }
    vuelve fila flexible con 0.6rem de aire entre botones, en
    cualquier dirección que envuelva. */
 p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
+
 .enlace-suave {
   font-size: 0.85rem;
   font-weight: 600;
@@ -278,13 +315,17 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   white-space: nowrap;
   transition: color 0.2s ease;
 }
+
 .enlace-suave:hover { color: var(--verde); }
+
 .enlace-leer {
   font-weight: 700;
   color: var(--verde);
   text-decoration: none;
 }
+
 .enlace-leer:hover { color: var(--verde-oscuro); text-decoration: underline; text-underline-offset: 4px; }
+
 /* ---------- Hero ---------- */
 
 .hero {
@@ -299,6 +340,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
      tiene dónde existir a ningún ancho ni en ningún motor. */
   background: var(--crema);
 }
+
 .kicker {
   display: flex;
   align-items: center;
@@ -310,6 +352,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   color: var(--verde);
   margin-bottom: 1.5rem;
 }
+
 .kicker-linea {
   display: inline-block;
   width: 44px;
@@ -317,6 +360,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   border-radius: 2px;
   background: var(--coral);
 }
+
 .hero h1 {
   font-family: var(--titular);
   font-size: clamp(2.6rem, 6.4vw, 4.5rem);
@@ -327,7 +371,9 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   max-width: 12em;
   margin-bottom: 1.4rem;
 }
+
 .hero h1 em { color: var(--verde); font-style: normal; }
+
 .lede {
   font-size: 1.16rem;
   line-height: 1.7;
@@ -335,15 +381,20 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   max-width: 620px;
   margin-bottom: 2.2rem;
 }
+
+.hero-acciones { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
 /* Regla tricolor de la marca (teal, verde, coral: los colores del foco) */
 .regla-marca {
   height: 5px;
   border-radius: 3px;
   background: linear-gradient(90deg, var(--tinta) 0 55%, var(--verde) 55% 84%, var(--coral) 84% 100%);
 }
+
 /* ---------- Secciones ---------- */
 
 .seccion { padding: 2.75rem 0; }
+
 .seccion-encabezado {
   display: flex;
   align-items: center;
@@ -352,6 +403,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   gap: 1.4rem;
   margin-bottom: 1.8rem;
 }
+
 .seccion-encabezado h2 {
   font-family: var(--titular);
   font-size: 1.4rem;
@@ -360,6 +412,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   letter-spacing: 0.01em;
   white-space: nowrap;
 }
+
 .seccion-encabezado .regla {
   flex: 1;
   min-width: 48px;
@@ -367,6 +420,14 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   border-radius: 1px;
   background: var(--borde);
 }
+
+.seccion-nota {
+  color: var(--tinta-suave);
+  max-width: 560px;
+  margin-top: -0.8rem;
+  margin-bottom: 1.8rem;
+}
+
 /* TEMA: la ÚNICA píldora outline del sistema de chips (pulido
    SOTA, 4 dic 2026). Tipo y serie son etiquetas de texto con
    punto de color (.tipo-chip / .serie-chip); el tema es esto. */
@@ -382,6 +443,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   border-radius: 999px;
   white-space: nowrap;
 }
+
 /* ---------- Tipo de post: noticia / tip ----------
    Etiqueta de texto con punto de color (pulido SOTA, 4 dic
    2026): sin fondo, sin borde, sin píldora. El color del punto
@@ -397,6 +459,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   text-transform: uppercase;
   white-space: nowrap;
 }
+
 .tipo-chip::before {
   content: "";
   width: 7px;
@@ -405,15 +468,20 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   background: currentColor;
   flex: none;
 }
+
 .tipo-noticia { color: var(--coral); }
+
 .tipo-tip { color: var(--verde); }
+
 .tipo-analisis { color: var(--dorado); }
+
 .post-chips {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.65rem;
 }
+
 /* ---------- Banda de última hora ---------- */
 
 .ultima-hora {
@@ -429,8 +497,25 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   box-shadow: 0 4px 18px rgba(0, 52, 63, 0.06);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
+
 .ultima-hora:hover { border-color: var(--coral); transform: translateY(-1px); }
 .ultima-hora[hidden] { display: none; }
+
+.uh-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--coral);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.7rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
 .uh-punto {
   width: 8px;
   height: 8px;
@@ -438,10 +523,27 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   background: #FFFFFF;
   animation: uh-pulso 1.6s ease-in-out infinite;
 }
+
 @keyframes uh-pulso {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.25; }
 }
+
+.uh-titulo {
+  font-family: var(--titular);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  flex: 1;
+  min-width: 0;
+}
+
+.uh-fecha {
+  font-size: 0.82rem;
+  color: var(--tinta-tenue);
+  white-space: nowrap;
+}
+
 /* ---------- En desarrollo (historia del día) ---------- */
 
 .en-desarrollo {
@@ -452,7 +554,9 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   padding: 1.1rem 1.3rem 1.2rem;
   box-shadow: 0 4px 18px rgba(0, 52, 63, 0.06);
 }
+
 .en-desarrollo[hidden] { display: none; }
+
 .ed-cabecera {
   display: flex;
   align-items: center;
@@ -461,6 +565,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   flex-wrap: wrap;
   margin-bottom: 0.6rem;
 }
+
 .ed-badge {
   display: inline-flex;
   align-items: center;
@@ -475,16 +580,36 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   border-radius: 6px;
   white-space: nowrap;
 }
+
 .ed-actualizado {
   font-size: 0.82rem;
   color: var(--tinta-tenue);
   white-space: nowrap;
 }
+
+.ed-titulo {
+  font-family: var(--titular);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.3;
+  color: var(--tinta);
+}
+
+.ed-titulo a { color: inherit; text-decoration: none; }
+.ed-titulo a:hover { color: var(--verde); }
+
+.ed-resumen {
+  margin-top: 0.35rem;
+  color: var(--tinta-suave);
+  line-height: 1.5;
+}
+
 .ed-lista {
   list-style: none;
   margin-top: 0.9rem;
   border-top: 1px solid var(--borde-suave);
 }
+
 .ed-lista li {
   display: flex;
   gap: 0.9rem;
@@ -492,7 +617,9 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   border-bottom: 1px solid var(--borde-suave);
   line-height: 1.45;
 }
+
 .ed-lista li:last-child { border-bottom: none; }
+
 .ed-hora {
   font-weight: 700;
   color: var(--verde);
@@ -500,12 +627,15 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   font-size: 0.9rem;
   padding-top: 0.05rem;
 }
+
 .ed-revision {
   margin-top: 0.7rem;
   font-size: 0.82rem;
   color: var(--tinta-tenue);
 }
+
 .ed-tambien { margin-top: 1rem; }
+
 .ed-tambien-titulo {
   font-size: 0.72rem;
   font-weight: 700;
@@ -514,12 +644,16 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   color: var(--tinta-tenue);
   margin-bottom: 0.4rem;
 }
+
 .ed-tambien-lista { list-style: none; }
+
 .ed-tambien-lista li { display: flex; gap: 0.9rem; padding: 0.45rem 0; line-height: 1.45; }
+
 .ed-tambien-lista .ed-t-titulo { font-weight: 700; color: var(--tinta); }
 .ed-tambien-lista a.ed-t-titulo { text-decoration: none; }
 .ed-tambien-lista a.ed-t-titulo:hover { color: var(--verde); }
 .ed-tambien-lista .ed-t-estado { color: var(--tinta-suave); }
+
 /* ---------- Seguimiento dentro del post ---------- */
 
 .seguimiento {
@@ -531,10 +665,17 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   margin: 2.2rem 0 0.4rem;
   box-shadow: 0 4px 18px rgba(0, 52, 63, 0.06);
 }
+
 .seg-intro { margin-top: 0.2rem; color: var(--tinta-suave); line-height: 1.5; }
+
 .seg-cierre { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--borde); line-height: 1.5; }
 .seg-cierre-rotulo { font-weight: 700; color: var(--verde); }
 .seg-cierre a { color: var(--verde); font-weight: 600; }
+
+.ed-t-cierre { color: var(--tinta-suave); }
+.ed-t-sello { font-weight: 700; color: var(--verde); }
+.ed-t-cierre a { color: var(--verde); }
+
 .meta {
   font-size: 0.88rem;
   color: var(--tinta-tenue);
@@ -543,6 +684,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   flex-wrap: wrap;
   gap: 0.6rem;
 }
+
 /* ---------- Post destacado ---------- */
 
 .destacado {
@@ -553,6 +695,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   padding: 2.6rem;
   box-shadow: var(--sombra);
 }
+
 .destacado-etiqueta {
   font-size: 0.75rem;
   font-weight: 700;
@@ -561,6 +704,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   color: var(--verde);
   margin-bottom: 1rem;
 }
+
 .destacado h3 {
   font-family: var(--titular);
   font-size: clamp(1.7rem, 3.4vw, 2.5rem);
@@ -570,17 +714,21 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   margin: 0.9rem 0 1rem;
   max-width: 22em;
 }
+
 .destacado h3 a { text-decoration: none; transition: color 0.2s ease; }
 .destacado h3 a:hover { color: var(--verde); }
+
 .destacado-resumen {
   color: var(--tinta-suave);
   font-size: 1.05rem;
   max-width: 640px;
   margin-bottom: 1.5rem;
 }
+
 /* ---------- Lista de posts ---------- */
 
 .lista-posts { border-top: 2px solid var(--borde); }
+
 .post-fila {
   display: grid;
   grid-template-columns: 118px 1fr auto;
@@ -592,8 +740,10 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   border-radius: 8px;
   transition: background 0.2s ease;
 }
+
 .post-fila:hover { background: var(--hover); }
 .post-fila:hover .post-titulo { color: var(--verde); }
+
 .post-fecha {
   font-size: 0.85rem;
   font-weight: 600;
@@ -602,7 +752,9 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   color: var(--tinta-tenue);
   white-space: nowrap;
 }
+
 .post-info { display: block; min-width: 0; }
+
 .post-titulo {
   display: block;
   font-family: var(--titular);
@@ -611,6 +763,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   line-height: 1.3;
   transition: color 0.2s ease;
 }
+
 .post-resumen {
   display: block;
   color: var(--tinta-suave);
@@ -620,6 +773,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
 .post-lectura {
   display: block;
   font-size: 0.8rem;
@@ -629,15 +783,54 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   color: var(--tinta-tenue);
   margin-top: 0.35rem;
 }
+
 .lista-vacia {
   color: var(--tinta-tenue);
   padding: 1.6rem 0.8rem;
   border-bottom: 1px solid var(--borde-suave);
   font-style: italic;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ---------- Portada: suscripción en el hero, franja de registro
-   y fila compacta de redes (rediseño UX { margin-top: 1.9rem; max-width: 34rem; }
+   y fila compacta de redes (rediseño UX, 19 nov 2026) ---------- */
+
+/* El formulario del hero delega en el de cierre (ver main.js): aquí
+   solo vive su presentación. */
+.hero-form { margin-top: 1.9rem; max-width: 34rem; }
+
+.hero-form-etiqueta {
+  display: block;
+  font-family: var(--titular);
+  font-weight: 800;
+  font-size: 1.02rem;
+  margin-bottom: 0.55rem;
+}
+
 .hero-form-fila { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+
 .hero-form-fila input {
   flex: 1 1 15rem;
   min-width: 0;
@@ -649,11 +842,17 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   border-radius: 999px;
   padding: 0.72rem 1.15rem;
 }
+
 .hero-form-fila input:focus-visible {
   outline: 3px solid var(--verde);
   outline-offset: 2px;
 }
+
+.hero-form-nota { margin-top: 0.65rem; font-size: 0.88rem; color: var(--tinta-suave); }
+.hero-form-nota a { color: var(--verde); font-weight: 700; }
+
 .hero-leer { margin-top: 1.15rem; font-size: 0.98rem; color: var(--tinta-suave); }
+
 /* Contador de racha del héroe (restaurado el 4 dic 2026): línea
    discreta bajo el formulario; la cifra la calcula main.js desde
    posts.json en cada visita — nunca una cifra escrita a mano. */
@@ -661,6 +860,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .hero-racha strong { color: var(--dorado); font-weight: 800; }
 .enlace-leer { color: var(--verde); font-weight: 700; text-decoration: none; }
 .enlace-leer:hover { text-decoration: underline; }
+
 /* (La franja de registro público de la portada se retiró el
    3 dic 2026: su línea vive ahora dentro de la tarjeta única de
    LA PREVIA, con las clases .previa-registro de abajo.) */
@@ -678,6 +878,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   gap: 0.9rem 1.4rem;
   text-align: center;
 }
+
 .pieza-en-texto {
   font-family: var(--titular);
   font-weight: 800;
@@ -685,12 +886,14 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   letter-spacing: 0.01em;
   color: var(--tinta);
 }
+
 .pieza-iconos {
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 0.7rem;
 }
+
 .pieza-iconos a.icono-red {
   display: inline-flex;
   align-items: center;
@@ -704,12 +907,15 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   color: var(--tinta);
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
+
 .pieza-iconos a.icono-red:hover {
   background: var(--verde);
   border-color: var(--verde);
   color: var(--crema);
 }
+
 .pieza-iconos a.icono-red svg { display: block; }
+
 /* Caja de suscripción tras la Aplicable, dentro del post: delega en
    el formulario real del propio post (ver main.js). */
 .mini-suscripcion {
@@ -720,15 +926,19 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   box-shadow: var(--sombra);
   padding: 1.5rem 1.7rem;
 }
+
 .mini-suscripcion h3 {
   font-family: var(--titular);
   font-weight: 800;
   font-size: 1.25rem;
   margin-bottom: 0.35rem;
 }
+
 .mini-suscripcion p { color: var(--tinta-suave); font-size: 0.97rem; margin-bottom: 0.9rem; }
+
 /* Fila de compartir superior del post: solo X, WhatsApp y copiar. */
 .compartir-arriba { margin-top: 1.4rem; }
+
 /* Barra de suscripción de los posts: la crea main.js tras ~45 % de
    scroll; fina, descartable y solo en /posts/. */
 .barra-correo {
@@ -748,8 +958,11 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   padding: 0.55rem 0.6rem 0.55rem 1.2rem;
   font-size: 0.92rem;
 }
+
 .barra-correo[hidden] { display: none; }
+
 .barra-correo-texto { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
 .barra-correo-boton {
   background: var(--verde);
   color: var(--crema);
@@ -760,6 +973,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   white-space: nowrap;
 }
 .barra-correo-boton:hover { background: var(--verde-oscuro); }
+
 .barra-correo-cerrar {
   background: transparent;
   border: 0;
@@ -769,6 +983,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   cursor: pointer;
   padding: 0.2rem 0.45rem;
 }
+
 /* Que el formulario de Brevo no quede tapado por la barra de
    progreso al saltar a él desde la barra de correo o el hero:
    lo cubre el scroll-padding-top general de html (96px). */
@@ -790,10 +1005,12 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
      sobre el borde (visto en la captura del 19 nov 2026). */
   overflow: hidden;
 }
+
 /* Las columnas no empujan el cuadro más allá de su ancho: sin
    esto, un hijo de grid con contenido ancho (el formulario de
    Brevo es inline-block al 100 %) puede desbordar la columna. */
 .suscripcion > * { min-width: 0; }
+
 .suscripcion h2 {
   font-family: var(--titular);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
@@ -803,13 +1020,21 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   letter-spacing: -0.01em;
   margin-bottom: 0.8rem;
 }
+
 .suscripcion-texto p { color: var(--sobre-tinta); max-width: 420px; }
+
 /* ---------- LA PREVIA en la portada ----------
    UNA sola tarjeta (rediseño 3 dic 2026, corrección de Juanpa:
    la serie aparecía dos veces en la portada): teal oscuro fijo
    de la serie, con el titular de la edición pintado desde
-   posts.json, SU formulario propio incrustado (el #previa-form, espejo de Brevo, lista 11 — en los posts de la serie la misma
-   .previa-tira se presenta como tarjeta suelta {
+   posts.json, SU formulario propio incrustado (el #previa-form,
+   espejo de Brevo, lista 11 — en los posts de la serie la misma
+   .previa-tira se presenta como tarjeta suelta, con su fondo y
+   su sombra) y la línea del registro público al pie de la
+   tarjeta. Sin anchos fijos: filas flexibles que se apilan
+   en móvil. */
+
+.previa-hoy {
   background: #00343F;
   background: var(--tinta);
   color: var(--crema);
@@ -818,6 +1043,46 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   padding: 1.35rem 1.6rem 1.45rem;
   box-shadow: 0 18px 42px rgba(0, 52, 63, 0.28);
 }
+
+.previa-hoy[hidden] { display: none; }
+
+.previa-hoy-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.previa-hoy-marca {
+  font-family: var(--titular);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--crema);
+}
+
+.previa-etiqueta {
+  color: var(--dorado);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.previa-titular { font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
+
+.previa-titular a {
+  color: var(--crema);
+  text-decoration: underline;
+  text-decoration-color: rgba(185, 138, 28, 0.6);
+  text-underline-offset: 4px;
+}
+
+.previa-titular a:hover { color: var(--dorado); }
+
 .previa-tira {
   background: #00343F;
   background: var(--tinta);
@@ -830,8 +1095,74 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   flex-direction: column;
   gap: 0.65rem;
 }
-la franja dorada y la sombra, así que la tira se presenta sin su propio fondo ni sombra y con
-   un separador fino sobre el titular (en los posts de la serie, donde la tira va suelta, manda el estilo base de .previa-tira). */
+
+.previa-tira-linea { font-size: 1.02rem; color: var(--sobre-tinta); }
+
+.previa-tira-marca {
+  font-family: var(--titular);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--crema);
+}
+
+.previa-tira-fila {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8rem;
+}
+
+.previa-tira-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.previa-campo-etiqueta {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dorado);
+}
+
+.previa-input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 50px;
+  font: inherit;
+  font-size: 1.05rem;
+  color: var(--tinta);
+  background: #FFFDF6;
+  border: 2px solid #FFFDF6;
+  border-radius: 14px;
+  padding: 0.7rem 1.05rem;
+}
+
+.previa-input::placeholder { color: var(--tinta-tenue); opacity: 1; }
+
+.previa-input:focus-visible {
+  outline: 3px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.previa-tira-boton {
+  flex: 0 0 auto;
+  min-height: 50px;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.previa-tira-nota { font-size: 0.85rem; color: var(--sobre-tinta-tenue); }
+
+/* El #previa-form DENTRO de la tarjeta .previa-hoy de la portada:
+   la tarjeta ya trae el fondo teal, la franja dorada y la sombra,
+   así que la tira se presenta sin su propio fondo ni sombra y con
+   un separador fino sobre el titular (en los posts de la serie,
+   donde la tira va suelta, manda el estilo base de .previa-tira). */
 .previa-hoy .previa-tira {
   background: transparent;
   box-shadow: none;
@@ -840,6 +1171,9 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   border-top: 1px solid rgba(239, 230, 213, 0.18);
   padding: 1rem 0 0;
 }
+
+.previa-titular[hidden] { display: none; }
+
 /* La línea del registro público al pie de la tarjeta de LA
    PREVIA (sin cifras: decisión de Juanpa, 27 nov 2026 — fuera el
    contador de días y el % de acierto; el % vuelve cuando haya
@@ -855,6 +1189,18 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   font-size: 0.95rem;
   color: var(--sobre-tinta);
 }
+
+.previa-registro strong { font-family: var(--titular); font-size: 1.05rem; color: var(--crema); }
+
+.previa-registro-enlace {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--dorado);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.previa-registro-enlace:hover { text-decoration: underline; }
+
 /* ---------- Formulario de suscripción (Brevo) ----------
    La captura vive en Brevo (lista "Blog — Suscriptores", atributos
    FRECUENCIA y ULTIMAHORA). sib-styles.css se carga ANTES que este
@@ -866,6 +1212,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
 
 :where(.sib-form-message-panel) { display: none; }
 :where(.sib-form-message-panel .sib-notification__icon) { width: 20px; height: 20px; }
+
 .brevo .sib-form {
   background: transparent;
   font-family: var(--sans);
@@ -873,6 +1220,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 0;
   text-align: left;
 }
+
 .brevo .sib-form-message-panel {
   border-radius: 12px;
   font-family: var(--sans);
@@ -880,16 +1228,19 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   max-width: 100%;
   margin-bottom: 1rem;
 }
+
 .brevo #error-message {
   color: #7A1508;
   background: #FBE9E2;
   border-color: var(--coral);
 }
+
 .brevo #success-message {
   color: var(--verde-oscuro);
   background: #E7F1E4;
   border-color: var(--verde);
 }
+
 .brevo #sib-container {
   /* sib-styles.css lo trae como inline-block: como bloque ocupa
      su columna de forma determinista y no se desplaza. */
@@ -902,9 +1253,12 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 1.5rem 1.6rem;
   text-align: left;
 }
+
 .brevo #sib-form > div { margin-bottom: 1.05rem; }
 .brevo #sib-form > div:last-of-type { margin-bottom: 0; }
+
 .brevo .sib-form-block { padding: 0; }
+
 .brevo .brevo-titulo p {
   font-family: var(--titular);
   font-size: 1.28rem;
@@ -914,7 +1268,9 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   line-height: 1.15;
   color: var(--tinta);
 }
+
 .brevo .sib-text-form-block p { color: var(--tinta-suave); font-size: 0.95rem; }
+
 .brevo .entry__label {
   font-family: var(--sans);
   font-size: 0.78rem;
@@ -924,31 +1280,40 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   color: var(--tinta);
   margin-bottom: 0.55rem;
 }
+
 .brevo .entry__label::after { color: var(--coral); }
+
 .brevo .entry__choice { font-family: var(--sans); margin-bottom: 0.35rem; }
+
 .brevo .entry__choice label {
   cursor: pointer;
   color: var(--tinta);
   font-size: 1rem;
 }
+
 .brevo .entry__choice p { display: inline; }
+
 .brevo .checkbox,
 .brevo .radio-button {
   border-color: var(--tinta-tenue);
   background: #FFFDF6;
 }
+
 .brevo .input_replaced:checked + .radio-button { border-color: var(--verde); }
 .brevo .input_replaced:checked + .radio-button::before { background: var(--verde); }
+
 .brevo .input_replaced:checked + .checkbox_tick_positive {
   background: var(--verde);
   border-color: var(--verde);
 }
+
 .brevo .input_replaced:focus + .checkbox,
 .brevo .input_replaced:focus + .radio-button,
 .brevo .input_replaced:active + .checkbox,
 .brevo .input_replaced:active + .radio-button {
   box-shadow: 0 0 0 2px rgba(29, 106, 74, 0.35);
 }
+
 .brevo .entry__field {
   background: #FFFDF6;
   border: 2px solid var(--borde);
@@ -958,23 +1323,29 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   margin: 0;
   padding: 0.15rem 0.4rem;
 }
+
 .brevo .entry__field:focus-within {
   border-color: var(--verde);
   box-shadow: 0 0 0 2px rgba(29, 106, 74, 0.25);
 }
+
 .brevo .input {
   font-family: var(--sans);
   font-size: 1rem;
   color: var(--tinta);
   width: 100%;
 }
+
 .brevo .input::placeholder {
   color: var(--tinta-tenue);
   font-family: var(--sans);
   text-align: left;
 }
+
 .brevo .entry__specification { font-size: 0.82rem; color: var(--tinta-tenue); }
+
 .brevo .entry__error { color: var(--coral); font-size: 0.85rem; }
+
 .brevo .sib-form-block__button {
   background: var(--verde);
   color: #FFF8EC;
@@ -986,11 +1357,14 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 0.8rem 1.7rem;
   transition: background 0.2s ease, transform 0.2s ease;
 }
+
 .brevo .sib-form-block__button:hover {
   background: var(--verde-oscuro);
   transform: translateY(-1px);
 }
+
 .brevo #sib-container a { color: var(--verde); text-decoration: underline; }
+
 /* ---------- Artículo ---------- */
 
 .articulo {
@@ -999,7 +1373,9 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 3.6rem 0 1rem;
   font-size: 1.125rem;
 }
+
 .articulo .kicker { margin-bottom: 1.2rem; }
+
 .articulo h1 {
   font-family: var(--titular);
   font-size: clamp(2rem, 4.6vw, 3.05rem);
@@ -1008,6 +1384,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   letter-spacing: -0.012em;
   margin-bottom: 1.2rem;
 }
+
 .articulo-meta {
   font-size: 0.9rem;
   color: var(--tinta-tenue);
@@ -1019,12 +1396,14 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   border-bottom: 2px solid var(--borde);
   margin-bottom: 2rem;
 }
+
 .articulo-entradilla {
   font-size: 1.18rem;
   line-height: 1.7;
   color: var(--tinta);
   margin-bottom: 2rem;
 }
+
 .articulo h2 {
   font-family: var(--titular);
   font-size: 1.42rem;
@@ -1036,12 +1415,14 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   align-items: baseline;
   gap: 0.8rem;
 }
+
 .articulo h2 .num {
   font-size: 0.95rem;
   font-weight: 900;
   color: var(--coral);
   letter-spacing: 0.08em;
 }
+
 /* Índice del post plegado: desplegable cerrado por defecto tras la
    caja «En 30 segundos», para que el texto empiece antes en móvil. */
 .post-indice {
@@ -1050,6 +1431,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 14px 18px;
   margin: 24px 0;
 }
+
 .post-indice summary {
   display: flex;
   align-items: center;
@@ -1064,17 +1446,23 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   font-size: 0.9rem;
   color: var(--tinta);
 }
+
 .post-indice summary::-webkit-details-marker { display: none; }
+
 .post-indice summary::after {
   content: "▾";
   color: var(--verde);
   transition: transform 0.2s ease;
 }
+
 .post-indice[open] summary::after { transform: rotate(180deg); }
+
 .post-indice ul { margin: 8px 0 0; padding-left: 20px; line-height: 1.7; }
+
 .articulo p { color: var(--tinta-suave); margin-bottom: 1.15rem; }
 .articulo p strong { color: var(--tinta); }
 .articulo a { color: var(--verde); font-weight: 600; }
+
 .prompt {
   background: #FCF8ED;
   border: 1px solid var(--borde);
@@ -1083,6 +1471,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 1.4rem 1.6rem;
   margin: 1.4rem 0 1.6rem;
 }
+
 .prompt-cabecera {
   display: flex;
   align-items: center;
@@ -1090,6 +1479,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   gap: 1rem;
   margin-bottom: 0.8rem;
 }
+
 .prompt-cabecera span {
   font-size: 0.74rem;
   font-weight: 700;
@@ -1097,6 +1487,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   text-transform: uppercase;
   color: var(--verde);
 }
+
 .boton-copiar {
   font-family: var(--sans);
   font-size: 0.8rem;
@@ -1109,13 +1500,16 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   cursor: pointer;
   transition: background 0.2s ease;
 }
+
 .boton-copiar:hover { background: var(--tinta-2); }
+
 .prompt p {
   color: var(--tinta);
   font-size: 0.98rem;
   line-height: 1.7;
   margin: 0;
 }
+
 .cita-cierre {
   font-family: var(--titular);
   font-weight: 700;
@@ -1127,6 +1521,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 2rem 1rem 0.6rem;
   margin-top: 1rem;
 }
+
 .cita-cierre::before {
   content: "";
   display: block;
@@ -1136,6 +1531,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   margin: 0 auto 1.4rem;
   background: linear-gradient(90deg, var(--tinta) 0 55%, var(--verde) 55% 84%, var(--coral) 84% 100%);
 }
+
 /* ---------- Compartir (posts) ---------- */
 
 .compartir {
@@ -1146,6 +1542,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   flex-wrap: wrap;
   gap: 0.6rem;
 }
+
 .compartir-titulo {
   font-family: var(--titular);
   font-size: 0.82rem;
@@ -1155,6 +1552,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   color: var(--tinta);
   margin-right: 0.4rem;
 }
+
 .compartir-btn {
   font-family: var(--sans);
   font-size: 0.85rem;
@@ -1167,8 +1565,10 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease;
 }
+
 .compartir-btn:hover { background: var(--tinta); color: var(--crema); }
 .compartir-btn[hidden] { display: none; }
+
 /* ---------- CTA de post (invertida teal) ---------- */
 
 .cta-post {
@@ -1180,6 +1580,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 2.2rem 2.4rem;
   box-shadow: var(--sombra);
 }
+
 .cta-post-fila {
   display: flex;
   align-items: center;
@@ -1187,21 +1588,28 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   gap: 1.5rem;
   flex-wrap: wrap;
 }
+
 .cta-post h3 {
   font-family: var(--titular);
   font-size: 1.3rem;
   font-weight: 800;
   margin-bottom: 0.3rem;
 }
+
 .cta-post p { color: var(--sobre-tinta); font-size: 0.95rem; }
+
 .cta-post-fila > div { min-width: 0; }
+
 .cta-post-botones { display: flex; flex-wrap: wrap; gap: 0.8rem; flex: 1 1 15rem; min-width: 0; }
+
 .cta-post-botones .boton { white-space: nowrap; }
+
 .cta-post .brevo-en-cta {
   border-top: 1px solid rgba(239, 230, 213, 0.22);
   margin-top: 1.8rem;
   padding-top: 1.6rem;
 }
+
 /* Compartir dentro de la tarjeta de cierre del post: «Esto también
    sale en…» y Compartir forman UN solo bloque social, seguido del
    formulario de suscripción. */
@@ -1211,12 +1619,16 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   border-top: 1px solid rgba(239, 230, 213, 0.22);
   padding-top: 1.5rem;
 }
+
 .cta-post .compartir-titulo { color: var(--crema); }
+
 .cta-post .compartir-btn {
   color: var(--crema);
   border-color: rgba(239, 230, 213, 0.55);
 }
+
 .cta-post .compartir-btn:hover { background: var(--crema); color: var(--tinta); }
+
 .post-nav {
   max-width: 43rem;
   margin: 2.2rem auto 3.4rem;
@@ -1226,6 +1638,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   border-top: 2px solid var(--borde-suave);
   padding-top: 1.4rem;
 }
+
 .post-nav a {
   font-size: 0.86rem;
   font-weight: 700;
@@ -1235,10 +1648,13 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   text-decoration: none;
   transition: color 0.2s ease;
 }
+
 .post-nav a:hover { color: var(--verde); }
+
 /* ---------- Archivo ---------- */
 
 .archivo-grupo { margin-bottom: 2.8rem; }
+
 .archivo-mes {
   font-family: var(--titular);
   font-size: 1.35rem;
@@ -1248,6 +1664,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   color: var(--tinta);
   margin-bottom: 0.6rem;
 }
+
 /* ---------- Sobre mí ---------- */
 
 .sobre-grid {
@@ -1257,6 +1674,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   align-items: start;
   padding-bottom: 3.6rem;
 }
+
 .sobre-foto {
   background: var(--crema-2);
   border: 1px solid var(--borde);
@@ -1264,13 +1682,16 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 1.2rem;
   box-shadow: 0 4px 16px rgba(0, 52, 63, 0.05);
 }
+
 .sobre-foto img { border-radius: 8px; }
+
 .sobre-foto figcaption {
   font-size: 0.85rem;
   color: var(--tinta-tenue);
   text-align: center;
   padding-top: 0.9rem;
 }
+
 .sobre-texto h2 {
   font-family: var(--titular);
   font-size: 1.4rem;
@@ -1278,9 +1699,11 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   letter-spacing: -0.01em;
   margin: 2rem 0 0.8rem;
 }
+
 .sobre-texto h2:first-child { margin-top: 0; }
 .sobre-texto p { color: var(--tinta-suave); margin-bottom: 1.1rem; }
 .sobre-texto p strong { color: var(--tinta); }
+
 /* ---------- Pie (invertido teal) ---------- */
 
 .pie {
@@ -1291,12 +1714,14 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
      y la de Netlify) nunca tapan el último renglón del pie. */
   padding-bottom: 7rem;
 }
+
 .pie-grid {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1.2fr;
   gap: 2.5rem;
   padding: 2.2rem 0 1.8rem;
 }
+
 /* El logo completo vive en una tarjeta crema sobre el teal:
    badge intencional, sin texto tecleado de marca. Desde el
    pulido SOTA (4 dic 2026) va a tamaño discreto de pie de
@@ -1309,9 +1734,12 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   padding: 6px;
   transition: transform 0.2s ease;
 }
+
 .pie-logo:hover { transform: translateY(-2px); }
 .pie-logo img { border-radius: 7px; }
+
 .pie-tag { color: var(--sobre-tinta); font-size: 0.92rem; margin-top: 0.7rem; max-width: 300px; }
+
 /* La lista del pie en DOS columnas (pulido SOTA): 18 enlaces
    en una sola columna hacían el pie larguísimo y pesado. */
 .pie-nav {
@@ -1319,6 +1747,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   grid-template-columns: 1fr 1fr;
   gap: 0.55rem 1.4rem;
 }
+
 .pie-nav a {
   color: var(--sobre-tinta);
   text-decoration: none;
@@ -1326,7 +1755,9 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   line-height: 1.35;
   transition: color 0.2s ease;
 }
+
 .pie-nav a:hover { color: var(--crema); }
+
 .pie-titulo {
   font-size: 0.76rem;
   font-weight: 700;
@@ -1335,8 +1766,10 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   color: var(--sobre-tinta-tenue);
   margin-bottom: 1rem;
 }
+
 .pie-ig p { color: var(--sobre-tinta); font-size: 0.95rem; margin-bottom: 1rem; }
 .pie-ig .boton { margin-right: 0.5rem; margin-bottom: 0.5rem; }
+
 .pie-base {
   display: flex;
   justify-content: space-between;
@@ -1347,6 +1780,7 @@ la franja dorada y la sombra, así que la tira se presenta sin su propio fondo n
   font-size: 0.85rem;
   color: var(--sobre-tinta-tenue);
 }
+
 /* ---------- Aparición al hacer scroll ---------- */
 
 html.con-js .revelar {
@@ -1354,10 +1788,12 @@ html.con-js .revelar {
   transform: translateY(16px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
+
 html.con-js .revelar.visible {
   opacity: 1;
   transform: none;
 }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 920px) {
@@ -1366,56 +1802,64 @@ html.con-js .revelar.visible {
   .sobre-foto { max-width: 320px; }
   .suscripcion { grid-template-columns: 1fr; gap: 1.6rem; padding: 2.2rem; }
 }
+
 @media (max-width: 620px) {
-.cabecera-interna > .nav-boton { padding: 0.45rem 0.9rem; font-size: 0.78rem; }
-.cabecera.compacto .nav-boton { padding: 0.34rem 0.7rem; font-size: 0.74rem; }
-/* La línea de redes se parte en dos renglones si hace falta
+  .cabecera-interna > .nav-boton { padding: 0.45rem 0.9rem; font-size: 0.78rem; }
+  .cabecera.compacto .nav-boton { padding: 0.34rem 0.7rem; font-size: 0.74rem; }
+  /* La línea de redes se parte en dos renglones si hace falta
      (texto e iconos), sin desborde horizontal. */
   .pieza-en { gap: 0.7rem 1rem; }
-.pieza-iconos a.icono-red { width: 40px; height: 40px; }
-.barra-correo { font-size: 0.85rem; gap: 0.6rem; padding-left: 0.95rem; }
-body { font-size: 16px; }
-.contenedor { width: calc(100% - 2.2rem); }
-.cabecera-interna { gap: 0.7rem 1rem; padding: 0.7rem 0 0.65rem; }
-.marca-completa img { width: 50px; height: 50px; }
-.marca-foco { width: 40px; height: 32px; border-radius: 8px; }
-/* Expandida en móvil: la nav va en su propia hilera, a tamaño
+  .pieza-iconos a.icono-red { width: 40px; height: 40px; }
+  .fr-enlace { margin-left: 0; }
+  .barra-correo { font-size: 0.85rem; gap: 0.6rem; padding-left: 0.95rem; }
+  body { font-size: 16px; }
+  .contenedor { width: calc(100% - 2.2rem); }
+  .cabecera-interna { gap: 0.7rem 1rem; padding: 0.7rem 0 0.65rem; }
+  .marca-completa img { width: 50px; height: 50px; }
+  .marca-foco { width: 40px; height: 32px; border-radius: 8px; }
+  /* Expandida en móvil: la nav va en su propia hilera, a tamaño
      legible. "Inicio" se oculta: el logo ya enlaza a la portada.
      Con el enlace «JUANPAUTOMATIZA», la fuente baja a 0.79rem y el gap a
      0.95rem para caber desde 431 pt. El padding vertical lleva el
      toque a ~44px: sin él, el enlace medía ~21px de alto. */
   .nav { gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-.nav::-webkit-scrollbar { display: none; }
-.nav a { font-size: 0.76rem; letter-spacing: 0.05em; white-space: nowrap; padding: 0.55rem 0; }
-.nav a.nav-inicio { display: none; }
-/* Compacta en móvil: una sola hilera y la nav se desliza. */
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { font-size: 0.76rem; letter-spacing: 0.05em; white-space: nowrap; padding: 0.55rem 0; }
+  .nav a.nav-inicio { display: none; }
+  /* Compacta en móvil: una sola hilera y la nav se desliza. */
   .cabecera.compacto .cabecera-interna { gap: 0.6rem; padding: 0.4rem 0; }
-.cabecera.compacto .nav { gap: 0.85rem; }
-.cabecera.compacto .nav a { font-size: 0.78rem; }
-/* Sin la regla decorativa, título y chip caben en una línea. */
+  .cabecera.compacto .nav { gap: 0.85rem; }
+  .cabecera.compacto .nav a { font-size: 0.78rem; }
+  /* Sin la regla decorativa, título y chip caben en una línea. */
   .seccion-encabezado { justify-content: space-between; }
-.seccion-encabezado .regla { display: none; }
-.hero { padding: 3.2rem 0 2.4rem; }
-.destacado { padding: 1.7rem 1.4rem; }
-.post-fila { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.2rem 0.4rem; }
-.post-resumen { white-space: normal; }
-.pie-grid, .pie-grid--dos { grid-template-columns: 1fr; gap: 1.8rem; }
-.pie-nav { grid-template-columns: 1fr; gap: 0.5rem; }
-.pie-logo { width: 84px; }
-.articulo { padding-top: 2.4rem; }
-.post-chips { flex-direction: row; align-items: center; }
-.ultima-hora { flex-wrap: wrap; gap: 0.7rem; }
-/* La insignia de banda (p. ej. «Registro: cada JuanpAutomatiza,
+  .seccion-encabezado .regla { display: none; }
+  .hero { padding: 3.2rem 0 2.4rem; }
+  .destacado { padding: 1.7rem 1.4rem; }
+  .post-fila { grid-template-columns: 1fr; gap: 0.4rem; padding: 1.2rem 0.4rem; }
+  .post-resumen { white-space: normal; }
+  .pie-grid, .pie-grid--dos { grid-template-columns: 1fr; gap: 1.8rem; }
+  .pie-nav { grid-template-columns: 1fr; gap: 0.5rem; }
+  .pie-logo { width: 84px; }
+  .articulo { padding-top: 2.4rem; }
+  .post-chips { flex-direction: row; align-items: center; }
+  .ultima-hora { flex-wrap: wrap; gap: 0.7rem; }
+  /* La insignia de banda (p. ej. «Registro: cada JuanpAutomatiza,
      con fecha») sí puede partirse en dos renglones en el teléfono:
      en una sola línea desbordaba su tarjeta (auditoría 2 dic 2026). */
   .ed-badge { white-space: normal; }
-.suscripcion { padding: 1.8rem 1.4rem; }
-.previa-tira { padding: 1.05rem 1.1rem 1.15rem; }
-.brevo #sib-container { padding: 1.25rem 1.1rem; }
-.brevo .sib-form-block__button { width: 100%; text-align: center; }
-.cta-post { padding: 1.8rem 1.4rem; }
-.cta-post-fila { flex-direction: column; align-items: flex-start; }
+  .uh-fecha { width: 100%; }
+  .suscripcion { padding: 1.8rem 1.4rem; }
+  .previa-hoy { padding: 1.15rem 1.25rem 1.25rem; }
+  .previa-tira { padding: 1.05rem 1.1rem 1.15rem; }
+  .previa-tira-fila { flex-direction: column; align-items: stretch; }
+  .previa-tira-boton { width: 100%; text-align: center; }
+  .previa-input { min-height: 50px; font-size: 1rem; padding: 0.7rem 1rem; }
+  .brevo #sib-container { padding: 1.25rem 1.1rem; }
+  .brevo .sib-form-block__button { width: 100%; text-align: center; }
+  .cta-post { padding: 1.8rem 1.4rem; }
+  .cta-post-fila { flex-direction: column; align-items: flex-start; }
 }
+
 /* Teléfonos angostos (≤430px): la hilera de navegación de la
    cabecera expandida se ajusta (0.74rem, tracking 0.02em y gap
    0.8rem) para caber a 390 pt sin desbordar con el enlace
@@ -1427,11 +1871,15 @@ body { font-size: 16px; }
   .nav a { font-size: 0.74rem; letter-spacing: 0.02em; }
   .cabecera.compacto .nav { gap: 0.75rem; }
 }
+
 @media (prefers-reduced-motion: reduce) {
-html { scroll-behavior: auto; }
-* { transition: none !important; animation: none !important; }
-html.con-js .revelar { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+  html.con-js .revelar { opacity: 1; transform: none; }
 }
+
+
+
 /* ---------- Sigue leyendo (fin del post; auditoría 18 nov 2026) ---------- */
 .sigue-leyendo { margin: 2.2rem 0 0; }
 .sigue-titulo { font-family: var(--titular); font-weight: 800; color: var(--tinta); margin: 0 0 0.7rem; }
@@ -1440,9 +1888,11 @@ html.con-js .revelar { opacity: 1; transform: none; }
 .sigue-der { text-align: right; }
 .sigue-dir { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--verde); }
 .sigue-nombre { display: block; font-family: var(--titular); font-weight: 700; color: var(--tinta); margin-top: 0.25rem; line-height: 1.3; }
+
 /* Nota de privacidad junto al formulario de suscripción */
 .form-nota { font-size: 0.85rem; color: var(--tinta-tenue); margin: 0 0 0.6rem; }
 .form-nota a { color: var(--verde); }
+
 /* ===== El Juanpalgoritmo: tarjeta CTA, datos y tabla del paper ===== */
 .paper-cta {
   background: var(--tinta);
@@ -1464,6 +1914,17 @@ html.con-js .revelar { opacity: 1; transform: none; }
 }
 .paper-cta p { color: var(--sobre-tinta); max-width: 38rem; }
 .paper-cta .boton { flex: none; }
+
+.paper-datos { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+.paper-datos span {
+  border: 1px solid var(--borde);
+  background: var(--crema-2);
+  border-radius: 999px;
+  padding: .35rem .9rem;
+  font-weight: 600;
+  font-size: .92rem;
+}
+
 .paper-lista { list-style: none; margin: 0 0 1.15rem; }
 .paper-lista li {
   position: relative;
@@ -1482,6 +1943,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   background: var(--verde);
 }
 .paper-lista li strong { color: var(--tinta); }
+
 .paper-tabla { width: 100%; border-collapse: collapse; margin: 1rem 0 1.4rem; font-size: .95rem; }
 .paper-tabla th, .paper-tabla td {
   text-align: left;
@@ -1498,16 +1960,21 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta-tenue);
 }
 .paper-tabla td strong { color: var(--tinta); }
+
 @media (max-width: 620px) {
-.paper-cta { padding: 1.6rem 1.3rem; }
-.paper-tabla { font-size: .88rem; }
-.paper-tabla th, .paper-tabla td { padding: .5rem .45rem; }
+  .paper-cta { padding: 1.6rem 1.3rem; }
+  .paper-tabla { font-size: .88rem; }
+  .paper-tabla th, .paper-tabla td { padding: .5rem .45rem; }
 }
+
 /* ===== JUANPANALISIS A PEDIDO (2 dic 2026) =====
    Tarjeta de invitación en portada (teal de la casa con franja
    verde claro, su acento propio de serie, distinto del dorado
    de LA PREVIA) y página juanpanalisis.html: ejemplos con su
-   score {
+   score, pasos para pedirlo y caja de límites. Sin anchos
+   fijos: la retícula de ejemplos se apila sola en móvil. */
+
+.juanpanalisis-cta {
   background: #00343F;
   background: var(--tinta);
   color: var(--crema);
@@ -1516,30 +1983,40 @@ html.con-js .revelar { opacity: 1; transform: none; }
   padding: 1.35rem 1.6rem 1.45rem;
   box-shadow: 0 18px 42px rgba(0, 52, 63, 0.28);
 }
+
+.juanpanalisis-cta-texto { max-width: 44rem; }
+
+.juanpanalisis-cta-ejemplos { margin-top: 0.7rem; color: var(--sobre-tinta); }
+.juanpanalisis-cta-ejemplos strong { color: var(--crema); }
+
 .jp-ejemplos {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
   gap: 1rem;
   margin: 1.2rem 0 0.8rem;
 }
+
 .jp-tarjeta {
   background: var(--crema-2);
   border: 2px solid var(--tinta);
   border-radius: 14px;
   padding: 1.1rem 1.2rem 1.2rem;
 }
+
 .jp-tarjeta-cabecera {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
 }
+
 .jp-ticker {
   font-family: var(--titular);
   font-weight: 800;
   font-size: 1.15rem;
   color: var(--tinta);
 }
+
 .jp-score {
   font-family: var(--titular);
   font-weight: 900;
@@ -1548,15 +2025,21 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--verde);
   white-space: nowrap;
 }
+
 .jp-score small { font-size: 0.95rem; font-weight: 700; color: var(--tinta-tenue); }
+
 .jp-empresa { color: var(--tinta-tenue); font-size: 0.9rem; margin-top: 0.15rem; }
 .jp-pasa { font-weight: 700; color: var(--tinta); margin-top: 0.6rem; }
 .jp-lectura { color: var(--tinta-suave); margin-top: 0.35rem; }
+
 .jp-fuente { font-size: 0.88rem; color: var(--tinta-tenue); }
+
 .jp-pasos { margin: 0 0 1.15rem 1.3rem; color: var(--tinta-suave); }
 .jp-pasos li { margin-bottom: 0.55rem; }
 .jp-pasos li strong { color: var(--tinta); }
+
 .jp-boton-fila { margin: 0.4rem 0 1.15rem; }
+
 .jp-limites {
   background: var(--crema-3);
   border-radius: 14px;
@@ -1564,12 +2047,16 @@ html.con-js .revelar { opacity: 1; transform: none; }
   margin-bottom: 1.15rem;
 }
 .jp-limites p { margin: 0; }
+
 @media (max-width: 620px) {
-.juanpanalisis-cta .boton { width: 100%; text-align: center; }
-.jp-score { font-size: 1.6rem; }
-.jp-boton-fila .boton { display: block; text-align: center; }
-.jp-limites { padding: 1rem 1.1rem; }
+  .juanpanalisis-cta { padding: 1.15rem 1.25rem 1.25rem; }
+  .juanpanalisis-cta .boton { width: 100%; text-align: center; }
+  .jp-score { font-size: 1.6rem; }
+  .jp-boton-fila .boton { display: block; text-align: center; }
+  .jp-limites { padding: 1rem 1.1rem; }
 }
+
+
 /* ===== REDISEÑO DE LA PORTADA (3 dic 2026) =====
    Vitrina de secciones con sneak peeks, bloque único de
    newsletters por modalidades y pie sin botonera de redes.
@@ -1582,6 +2069,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
    auditoría (3 dic 2026); las reglas responsive de arriba
    cubren también esta clase. */
 .pie-grid--dos { grid-template-columns: 1.4fr 1fr; }
+
 /* ---------- Vitrina de secciones ---------- */
 
 .vitrina {
@@ -1590,7 +2078,60 @@ html.con-js .revelar { opacity: 1; transform: none; }
   gap: 1.1rem;
   align-items: stretch;
 }
+
+.vitrina-tarjeta {
+  background: var(--crema-2);
+  border: 2px solid var(--tinta);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  padding: 1.35rem 1.6rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+}
+
+/* La tarjeta de JUANPANALISIS conserva su estilo teal de serie
+   (.juanpanalisis-cta) y solo toma el comportamiento de celda. */
+.vitrina-tarjeta-teal { display: flex; flex-direction: column; }
 .vitrina-tarjeta-teal .boton { margin-top: auto; align-self: flex-start; }
+
+.vitrina-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.vitrina-marca {
+  font-family: var(--titular);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+
+.vitrina-etiqueta {
+  color: var(--verde);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vitrina-texto { color: var(--tinta-suave); }
+
+.vitrina-prueba {
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+  color: var(--tinta-suave);
+}
+.vitrina-prueba[hidden] { display: none; }
+.vitrina-prueba a { color: var(--verde); font-weight: 700; }
+
+.vitrina-accion { margin-top: auto; padding-top: 1.1rem; }
+
 /* (La botonera de redes .vitrina-redes / .red-boton que vivía en
    la tarjeta de JUANPAVERSE se retiró el 4 dic 2026: duplicaba la
    fila de iconos «La pieza de hoy también en…» de la misma
@@ -1605,20 +2146,29 @@ html.con-js .revelar { opacity: 1; transform: none; }
   padding: 0;
   max-width: 420px;
 }
+
 .modalidades li {
   color: var(--sobre-tinta);
   padding: 0.65rem 0;
   border-top: 1px solid rgba(239, 230, 213, 0.18);
 }
+
 .modalidades li:first-child { border-top: none; padding-top: 0.2rem; }
 .modalidades strong { color: var(--crema); font-family: var(--titular); letter-spacing: 0.01em; }
 .modalidades a { color: var(--crema); font-weight: 700; }
+
 @media (max-width: 620px) {
-.vitrina-tarjeta-teal .boton { width: 100%; text-align: center; }
+  .vitrina-tarjeta { padding: 1.15rem 1.25rem 1.25rem; }
+  .vitrina-tarjeta-teal .boton { width: 100%; text-align: center; }
+  .previa-registro-enlace { margin-left: 0; }
 }
+
 /* ---------- Dato primero (4 dic 2026) ----------
-   Hero compacto de portada, tira de mercado (Operate: tabular, escaneable, sin decoración) { padding: 2.6rem 0 2.2rem; }
-.hero-compacto .lede { margin-bottom: 1.2rem; }
+   Hero compacto de portada, tira de mercado (Operate: tabular,
+   escaneable, sin decoración), marcador de la tarjeta La Previa
+   y controles del archivo buscable. Sin fondos inset nuevos:
+   todo vive sobre la crema de la casa o la superficie crema-2. */
+
 /* Datos de hoy con la gramática única de dato (pulido SOTA,
    4 dic 2026): SIN tarjeta — se acabó el fondo crema-2 con borde
    y radio donde el texto se amontonaba y se partía en móvil.
@@ -1636,11 +2186,13 @@ html.con-js .revelar { opacity: 1; transform: none; }
 .sesion-reloj-nota a { color: var(--verde); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .sesion-reloj-nota a:hover { text-decoration: underline; }
 @media (max-width: 620px) {
-.sesion-reloj-nota a { white-space: normal; }
-.sesion-reloj-detalle { display: block; margin-top: 0.1rem; }
+  .sesion-reloj-nota a { white-space: normal; }
+  .sesion-reloj-detalle { display: block; margin-top: 0.1rem; }
 }
 .mercado { font-variant-numeric: tabular-nums; }
+
 .mercado[hidden] { display: none; }
+
 .mercado-cabecera {
   font-family: var(--titular);
   font-weight: 800;
@@ -1650,6 +2202,17 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta);
   margin-bottom: 0.35rem;
 }
+
+.dato-lista { max-width: 52rem; }
+
+.dato-ctx {
+  flex-basis: 100%;
+  font-size: 0.8rem;
+  color: var(--tinta-tenue);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
 .previa-marcador {
   margin-top: 0.9rem;
   border-top: 1px solid rgba(239, 230, 213, 0.18);
@@ -1662,6 +2225,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
 .previa-marcador strong { color: var(--dorado); font-weight: 800; }
 .previa-marcador a { font-weight: 700; color: var(--dorado); text-decoration: none; white-space: nowrap; }
 .previa-marcador a:hover { text-decoration: underline; }
+
 /* Archivo buscable */
 .archivo-controles {
   display: flex;
@@ -1681,10 +2245,12 @@ html.con-js .revelar { opacity: 1; transform: none; }
   border-radius: 999px; padding: 0.6rem 1.05rem; min-height: 48px; width: 100%;
 }
 .archivo-limpiar { flex: none; }
+
 @media (max-width: 620px) {
-.archivo-controles { gap: 0.8rem; }
-.archivo-limpiar { width: 100%; text-align: center; }
+  .archivo-controles { gap: 0.8rem; }
+  .archivo-limpiar { width: 100%; text-align: center; }
 }
+
 /* ===== PORTADA DE MEDIO (4 dic 2026) =====
    La home deja de ser una pila de tarjetas y pasa a primera plana
    de diario digital: filetes finos en vez de cajas con borde grueso
@@ -1703,9 +2269,11 @@ html.con-js .revelar { opacity: 1; transform: none; }
   flex-wrap: wrap;
   padding-top: 0.95rem;
 }
+
 .mast-tag { font-size: 0.97rem; color: var(--tinta-suave); }
 .mast-tag strong { color: var(--verde); }
 .mast-racha { margin-top: 0; white-space: nowrap; }
+
 /* Historia principal */
 .principal {
   border-top: 2px solid var(--tinta);
@@ -1713,7 +2281,9 @@ html.con-js .revelar { opacity: 1; transform: none; }
   padding: 1.35rem 0 1.5rem;
   margin-top: 1.05rem;
 }
+
 .principal[hidden] { display: none; }
+
 .principal-sello {
   display: inline-flex;
   align-items: center;
@@ -1724,6 +2294,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   text-transform: uppercase;
   color: var(--coral);
 }
+
 .principal-punto {
   width: 8px;
   height: 8px;
@@ -1731,6 +2302,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   background: var(--coral);
   animation: uh-pulso 1.6s ease-in-out infinite;
 }
+
 .principal-hora {
   color: var(--tinta-tenue);
   font-weight: 600;
@@ -1738,6 +2310,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   text-transform: none;
   white-space: nowrap;
 }
+
 .principal-titulo {
   font-family: var(--titular);
   font-weight: 900;
@@ -1748,6 +2321,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   margin-top: 0.55rem;
   max-width: 22ch;
 }
+
 .principal-bajada {
   margin-top: 0.75rem;
   font-size: 1.1rem;
@@ -1755,13 +2329,16 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta-suave);
   max-width: 46rem;
 }
+
 .principal-leer { margin-top: 0.85rem; }
+
 .principal-vivo {
   margin-top: 1.25rem;
   border-top: 1px solid var(--borde);
   padding-top: 0.85rem;
   max-width: 52rem;
 }
+
 .vivo-titulo {
   font-size: 0.72rem;
   font-weight: 700;
@@ -1770,10 +2347,13 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta-tenue);
   margin-bottom: 0.35rem;
 }
+
 .principal-vivo .ed-lista { margin-top: 0.3rem; border-top: none; }
 .principal-vivo .ed-tambien { margin-top: 0.9rem; }
+
 /* Río de noticias */
 .rio-lista { border-top: 2px solid var(--tinta); }
+
 .rio-fila {
   display: grid;
   grid-template-columns: 4.4rem 1fr;
@@ -1782,8 +2362,10 @@ html.con-js .revelar { opacity: 1; transform: none; }
   border-bottom: 1px solid var(--borde-suave);
   text-decoration: none;
 }
+
 .rio-fila:hover { background: var(--hover); }
 .rio-fila:hover .rio-titulo { color: var(--verde); }
+
 .rio-fecha {
   font-size: 0.83rem;
   font-weight: 700;
@@ -1792,7 +2374,9 @@ html.con-js .revelar { opacity: 1; transform: none; }
   padding-top: 0.28rem;
   white-space: nowrap;
 }
+
 .rio-cuerpo { display: block; min-width: 0; }
+
 .rio-titulo {
   display: block;
   font-family: var(--titular);
@@ -1801,6 +2385,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   line-height: 1.32;
   color: var(--tinta);
 }
+
 .rio-resumen {
   display: block;
   margin-top: 0.2rem;
@@ -1811,6 +2396,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .rio-meta {
   display: flex;
   align-items: center;
@@ -1818,6 +2404,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   gap: 0.5rem;
   margin-top: 0.4rem;
 }
+
 /* SERIE (LA PREVIA): etiqueta de texto dorada con punto, el
    mismo token visual que el tipo — no una píldora más (pulido
    SOTA, 4 dic 2026). chipSeccion la emite con clase tema-chip
@@ -1831,6 +2418,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   font-weight: 800;
   color: var(--dorado);
 }
+
 .tema-chip.serie-chip::before {
   content: "";
   width: 7px;
@@ -1839,8 +2427,10 @@ html.con-js .revelar { opacity: 1; transform: none; }
   background: currentColor;
   flex: none;
 }
+
 /* Análisis */
 .analisis { border-top: 2px solid var(--tinta); padding-top: 1.15rem; }
+
 .analisis-titulo {
   font-family: var(--titular);
   font-weight: 800;
@@ -1850,9 +2440,12 @@ html.con-js .revelar { opacity: 1; transform: none; }
   margin-top: 0.55rem;
   max-width: 40rem;
 }
+
 .analisis-titulo a { text-decoration: none; }
 .analisis-titulo a:hover { color: var(--verde); }
+
 .analisis-resumen { margin-top: 0.5rem; color: var(--tinta-suave); line-height: 1.55; max-width: 46rem; }
+
 .analisis-jp {
   margin-top: 1.25rem;
   border-top: 1px solid var(--borde-suave);
@@ -1860,14 +2453,18 @@ html.con-js .revelar { opacity: 1; transform: none; }
   max-width: 46rem;
   color: var(--tinta-suave);
 }
+
 .analisis-jp strong { color: var(--tinta); }
+
 /* Módulo de upsell rotante */
 .modulo {
   border-top: 1px solid var(--borde);
   border-bottom: 1px solid var(--borde);
   padding: 1.35rem 0 1.45rem;
 }
+
 .modulo-item[hidden] { display: none; }
+
 .modulo-marca {
   font-family: var(--titular);
   font-weight: 800;
@@ -1876,26 +2473,45 @@ html.con-js .revelar { opacity: 1; transform: none; }
   text-transform: uppercase;
   color: var(--tinta);
 }
+
 .modulo-texto { margin-top: 0.4rem; color: var(--tinta-suave); line-height: 1.55; max-width: 44rem; }
+
 .modulo-recibo { margin-top: 0.55rem; font-size: 0.95rem; color: var(--tinta-suave); }
 .modulo-recibo strong { color: var(--dorado); font-weight: 800; }
 .modulo-recibo a { color: var(--verde); font-weight: 700; text-decoration: none; }
 .modulo-recibo a:hover { text-decoration: underline; }
+
 .modulo-accion { margin-top: 0.7rem; }
+
 /* Rieles por sección */
 .rieles {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 2.2rem;
 }
+
+.riel-titulo {
+  font-family: var(--titular);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta);
+  border-bottom: 2px solid var(--tinta);
+  padding-bottom: 0.45rem;
+}
+
 .riel-lista { list-style: none; }
+
 .riel-lista li {
   padding: 0.55rem 0;
   border-bottom: 1px solid var(--borde-suave);
   line-height: 1.4;
 }
+
 .riel-lista a { text-decoration: none; font-weight: 600; color: var(--tinta); }
 .riel-lista a:hover { color: var(--verde); }
+
 .riel-fecha {
   display: block;
   font-size: 0.76rem;
@@ -1904,8 +2520,11 @@ html.con-js .revelar { opacity: 1; transform: none; }
   font-variant-numeric: tabular-nums;
   margin-bottom: 0.1rem;
 }
+
 .riel-vacio { color: var(--tinta-suave); font-size: 0.94rem; }
+
 .riel-mas { margin-top: 0.7rem; font-size: 0.9rem; }
+
 /* Manifiesto en Sobre mí */
 .manifiesto-titulo {
   font-family: var(--titular);
@@ -1915,26 +2534,46 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta);
   margin-bottom: 0.5rem;
 }
+
 @media (max-width: 920px) {
-.rieles { grid-template-columns: 1fr; gap: 1.6rem; }
+  .rieles { grid-template-columns: 1fr; gap: 1.6rem; }
 }
+
 @media (max-width: 620px) {
-.masthead-tag { padding-top: 0.8rem; }
-.mast-racha { white-space: normal; }
-.principal { padding: 1.1rem 0 1.25rem; margin-top: 0.9rem; }
-.principal-bajada { font-size: 1.02rem; }
-.rio-fila { grid-template-columns: 1fr; gap: 0.15rem; padding: 0.85rem 0.1rem; }
-.rio-fecha { padding-top: 0; }
-.rio-resumen { white-space: normal; }
-.modulo { padding: 1.15rem 0 1.25rem; }
+  .masthead-tag { padding-top: 0.8rem; }
+  .mast-racha { white-space: normal; }
+  .principal { padding: 1.1rem 0 1.25rem; margin-top: 0.9rem; }
+  .principal-bajada { font-size: 1.02rem; }
+  .rio-fila { grid-template-columns: 1fr; gap: 0.15rem; padding: 0.85rem 0.1rem; }
+  .rio-fecha { padding-top: 0; }
+  .rio-resumen { white-space: normal; }
+  .modulo { padding: 1.15rem 0 1.25rem; }
 }
+
 @media (max-width: 430px) {
-.principal-sello { flex-wrap: wrap; }
-.principal-hora { white-space: normal; }
+  .principal-sello { flex-wrap: wrap; }
+  .principal-hora { white-space: normal; }
 }
+
+/* El pulso: deck de datos vivos de la casa */
+.pulso {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0 2.2rem;
+  border-bottom: 2px solid var(--tinta);
+  padding: 1.25rem 0 1.35rem;
+}
+
+.pulso[hidden] { display: none; }
+.pulso-col[hidden] { display: none; }
+
+.pulso-col + .pulso-col { border-left: 1px solid var(--borde); padding-left: 2.2rem; }
+.pulso > .pulso-col[hidden] + .pulso-col { border-left: none; padding-left: 0; }
+
 /* Voz única de titular de sección (pulido SOTA, 4 dic 2026):
    Archivo 800 en mayúsculas en todos los niveles — h2 de sección
-   grande {
+   grande, sub-bloques como este a 0.92rem con tracking. */
+.pulso-titulo {
   font-family: var(--titular);
   font-weight: 800;
   font-size: 0.92rem;
@@ -1943,7 +2582,9 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta);
   margin-bottom: 0.55rem;
 }
+
 .pulso-lista { list-style: none; }
+
 .pulso-lista li {
   display: flex;
   align-items: baseline;
@@ -1953,25 +2594,32 @@ html.con-js .revelar { opacity: 1; transform: none; }
   border-bottom: 1px solid var(--borde-suave);
   line-height: 1.4;
 }
+
 .pulso-lista li:last-child { border-bottom: none; }
+
 .pulso-etq { font-size: 0.9rem; color: var(--tinta-suave); }
 .pulso-val { font-weight: 800; color: var(--tinta); font-variant-numeric: tabular-nums; margin-left: auto; }
 .pulso-fecha { font-size: 0.78rem; color: var(--tinta-tenue); font-variant-numeric: tabular-nums; }
+
 .pulso-fuente { margin-top: 0.6rem; font-size: 0.78rem; color: var(--tinta-tenue); line-height: 1.45; }
+
 .pulso-spark { margin-top: 0.7rem; }
 .pulso-spark-etq { font-size: 0.8rem; font-weight: 700; color: var(--tinta-suave); margin-bottom: 0.25rem; }
+
 .termo-div {
   flex-basis: 100%;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--coral);
 }
+
 /* La síntesis de la casa: tira de síntesis bajo el deck del
    pulso. Filete superior fino, texto corrido de diario y el
    recibo de la última lectura resuelta con filete dorado a la
    izquierda. */
 .sintesis-casa { padding: 1.15rem 0 0.3rem; }
 .sintesis-casa[hidden] { display: none; }
+
 .sintesis-texto {
   font-size: 1.02rem;
   line-height: 1.62;
@@ -1979,6 +2627,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   max-width: 47rem;
   margin-bottom: 0.7rem;
 }
+
 .sintesis-recibo {
   border-left: 3px solid var(--dorado, #B98A1C);
   padding-left: 0.8rem;
@@ -1988,6 +2637,7 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta-suave);
   max-width: 47rem;
 }
+
 .cal-dia {
   font-size: 0.78rem;
   font-weight: 700;
@@ -1996,8 +2646,15 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta-tenue);
   margin: 0.55rem 0 0.15rem;
 }
+
 .cal-dia:first-child { margin-top: 0; }
 .cal-texto { font-size: 0.92rem; color: var(--tinta-suave); line-height: 1.45; }
+
+@media (max-width: 920px) {
+  .pulso { grid-template-columns: 1fr; gap: 1.3rem 0; }
+  .pulso-col + .pulso-col { border-left: none; padding-left: 0; border-top: 1px solid var(--borde); padding-top: 1.1rem; }
+}
+
 /* ===== PULIDO VISUAL SOTA (4 dic 2026, tercera pasada) =====
    Masthead de diario: la marca manda y la suscripción acompaña
    sobria; la nav deslizable anuncia que se desliza. Todo lo
@@ -2013,11 +2670,13 @@ html.con-js .revelar { opacity: 1; transform: none; }
   border: 1.5px solid var(--tinta);
   color: var(--tinta);
 }
+
 .cabecera .cabecera-interna > a.nav-boton:hover {
   background: var(--tinta);
   border-color: var(--tinta);
   color: var(--crema);
 }
+
 /* La nav deslizable se anuncia: desvanecimiento en el borde
    derecho y aire al final, para que el último enlace se alcance
    completo al deslizar. Solo donde la nav SÍ se desliza: el
@@ -2028,13 +2687,15 @@ html.con-js .revelar { opacity: 1; transform: none; }
   -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   mask-image: linear-gradient(to right, #000 88%, transparent 100%);
 }
+
 @media (max-width: 620px) {
-.nav {
+  .nav {
     padding-right: 1.2rem;
     -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
     mask-image: linear-gradient(to right, #000 88%, transparent 100%);
   }
 }
+
 /* ===== SALA DE SITUACIÓN (4 dic 2026, tercera pasada) =====
    Mosaico «Historias del día»: tarjetas con la gramática de la
    casa (filete fino, superficie crema-2, radio del sistema, sin
@@ -2046,17 +2707,20 @@ html.con-js .revelar { opacity: 1; transform: none; }
    con su etiqueta: es el dato que hace a esta sección distinta
    del río. */
 #mosaico[hidden] { display: none; }
+
 .mosaico-nota {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--tinta-tenue);
   white-space: nowrap;
 }
+
 .mosaico-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.1rem;
 }
+
 .mosa-tarjeta {
   display: flex;
   flex-direction: column;
@@ -2068,28 +2732,36 @@ html.con-js .revelar { opacity: 1; transform: none; }
   color: var(--tinta);
   min-width: 0;
 }
+
 a.mosa-tarjeta:hover { border-color: var(--tinta); }
 a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
+
 .mosa-grande { grid-column: span 2; }
+
 .mosa-hilo { border-top: 3px solid var(--dorado); }
+
 .mosa-img {
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--crema-3);
 }
+
 .mosa-grande .mosa-img { aspect-ratio: 21 / 10; }
+
 .mosa-img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
+
 .mosa-cuerpo {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
   padding: 1rem 1.1rem 1.1rem;
 }
+
 .mosa-kicker {
   font-size: 0.7rem;
   font-weight: 700;
@@ -2097,7 +2769,9 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   text-transform: uppercase;
   color: var(--dorado);
 }
+
 .mosa-hilo .mosa-kicker { color: var(--tinta-tenue); }
+
 .mosa-titulo {
   font-family: var(--titular);
   font-weight: 800;
@@ -2105,8 +2779,11 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   line-height: 1.25;
   color: var(--tinta);
 }
+
 .mosa-grande .mosa-titulo { font-size: 1.55rem; line-height: 1.18; }
+
 .mosa-resumen { font-size: 0.94rem; line-height: 1.5; color: var(--tinta-suave); }
+
 .mosa-linea {
   margin-top: 0.25rem;
   border-top: 1px solid var(--borde-suave);
@@ -2119,6 +2796,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
 .mosa-linea-etq {
   display: block;
   font-size: 0.68rem;
@@ -2128,16 +2806,19 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   color: var(--verde);
   margin-bottom: 0.2rem;
 }
+
 @media (max-width: 920px) {
-.mosaico-grid { grid-template-columns: repeat(2, 1fr); }
-.mosa-grande { grid-column: span 2; }
+  .mosaico-grid { grid-template-columns: repeat(2, 1fr); }
+  .mosa-grande { grid-column: span 2; }
 }
+
 @media (max-width: 620px) {
-.mosaico-grid { grid-template-columns: 1fr; }
-.mosa-grande { grid-column: span 1; }
-.mosa-grande .mosa-titulo { font-size: 1.3rem; }
-.mosaico-nota { white-space: normal; }
+  .mosaico-grid { grid-template-columns: 1fr; }
+  .mosa-grande { grid-column: span 1; }
+  .mosa-grande .mosa-titulo { font-size: 1.3rem; }
+  .mosaico-nota { white-space: normal; }
 }
+
 /* ===== PROGRESSIVE DISCLOSURE — AUDITORÍA APLICADA (7 dic 2026) =====
    Tablero único (Datos de hoy + paneles en tabs/acordeón), río con
    despliegue, Por sección en tabs, aplicable de hoy y fecha honesta
@@ -2147,6 +2828,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 /* ---------- Tablero de hoy ---------- */
 .tablero { margin-top: 0.4rem; }
 .tablero[hidden] { display: none; }
+
 .tablero-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -2154,6 +2836,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   border-bottom: 2px solid var(--tinta);
   padding-bottom: 0.55rem;
 }
+
 .tablero-tab, .seccion-tab {
   background: none;
   border: 0;
@@ -2167,15 +2850,18 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   padding: 0.3rem 0.1rem;
   text-transform: uppercase;
 }
+
 .tablero-tab:hover, .seccion-tab:hover { color: var(--tinta); }
 .tablero-tab.tab-activa, .seccion-tab.tab-activa {
   border-bottom-color: var(--verde);
   color: var(--tinta);
 }
+
 .tablero-panel { display: none; padding: 1.15rem 0 1.3rem; border-bottom: 2px solid var(--tinta); }
 .tablero-panel.panel-on { display: block; }
 .tablero-panel .pulso-lista { max-width: 52rem; }
 .sintesis-casa.tablero-panel { padding-top: 1.15rem; }
+
 /* ---------- La aplicable de hoy ---------- */
 #aplicable[hidden] { display: none; }
 .aplicable-caja {
@@ -2203,6 +2889,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 }
 .aplicable-post { color: var(--tinta-tenue); font-size: 0.9rem; margin-top: 0.5rem; }
 .aplicable-accion { margin-top: 0.7rem; }
+
 /* ---------- Río con despliegue ---------- */
 .rio-resto[hidden] { display: none; }
 .rio-toggle-fila { margin-top: 0.9rem; }
@@ -2219,6 +2906,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 }
 .rio-toggle:hover { background: var(--tinta); color: var(--crema); }
 .rio-toggle[hidden] { display: none; }
+
 /* ---------- Por sección en tabs ---------- */
 .seccion-tabs {
   display: flex;
@@ -2229,6 +2917,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .riel-panel { display: none; }
 .riel-panel.panel-on { display: block; }
 .rieles-tabs { display: block; }
+
 /* ---------- Análisis: fecha prominente si tiene más de 4 días ---------- */
 .analisis-antiguedad {
   background: var(--crema-2);
@@ -2242,6 +2931,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   padding: 0.6rem 0.9rem;
 }
 .analisis-antiguedad[hidden] { display: none; }
+
 /* ---------- Móvil ≤620px: el tablero se vuelve acordeón ---------- */
 @media (max-width: 620px) {
   .tablero-tabs { display: none; }
@@ -2259,6 +2949,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   .aplicable-herramienta { font-size: 1.05rem; }
   .rio-toggle { text-align: center; width: 100%; }
 }
+
 /* ===== REDISEÑO PORTADA «MEDIO VIVO» (9 dic 2026) =====
    Cinta de mercados arriba, historia principal primero, Datos de
    hoy como tabla financiera, tickers vivos tras las noticias y la
@@ -2269,25 +2960,50 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 
 .var-pos { color: var(--verde); }
 .var-neg { color: var(--coral); }
-/* --- Cinta de mercados --- */
+
+/* --- Cinta de mercados: BANDA OSCURA (pase v2, 9 dic 2026) ---
+   La audacia de la portada vive aquí: banda del teal profundo de
+   la casa (var(--tinta), el mismo del pie y de las tarjetas de
+   serie) con la SESIÓN calculada en vivo como pastilla (la pinta
+   main.js desde el mismo calculador del Tablero), el sello del
+   último refresco real y cada valor con precio Y variación. En
+   móvil la fila de valores corre en horizontal (scroll-x): se lee
+   como cinta, no como lista. Las variaciones sobre la banda usan
+   los tintes claros del verde y el coral de la casa (las clases
+   .var-pos/.var-neg a secas son para fondo crema). */
 .cinta {
-  display: flex; flex-wrap: wrap; align-items: baseline;
-  gap: 0.35rem 1.4rem;
-  border-top: 2px solid var(--tinta); border-bottom: 1px solid var(--borde);
-  padding: 0.55rem 0 0.65rem; margin-top: 0.9rem;
+  background: var(--tinta); color: var(--crema);
+  border-radius: 14px; padding: 0.65rem 0.95rem 0.75rem; margin-top: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
 .cinta[hidden] { display: none; }
+.cinta-cab {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem;
+  margin-bottom: 0.45rem;
+}
+.cinta-sesion {
+  font-family: var(--titular); font-weight: 800; font-size: 0.74rem;
+  letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap;
+  color: var(--tinta); background: var(--crema);
+  border-radius: 999px; padding: 0.22rem 0.65rem;
+}
 .cinta-sello {
   font-family: var(--titular); font-weight: 800; font-size: 0.78rem;
-  letter-spacing: 0.07em; text-transform: uppercase; color: var(--tinta-tenue);
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--sobre-tinta);
   white-space: nowrap;
 }
-.cinta-items { display: flex; flex-wrap: wrap; gap: 0.25rem 1.3rem; }
+.cinta-items {
+  display: flex; flex-wrap: nowrap; gap: 0.25rem 1.3rem;
+  overflow-x: auto; padding-bottom: 0.15rem;
+  scrollbar-width: thin; scrollbar-color: var(--sobre-tinta-tenue) transparent;
+}
 .cinta-item { white-space: nowrap; font-size: 0.95rem; }
-.cinta-etq { color: var(--tinta-suave); font-size: 0.88rem; }
-.cinta-cifra { font-weight: 800; color: var(--tinta); }
+.cinta-etq { color: var(--sobre-tinta); font-size: 0.88rem; }
+.cinta-cifra { font-weight: 800; color: var(--crema); }
 .cinta-var { font-weight: 700; }
+.cinta .var-pos { color: #7BDCA9; }
+.cinta .var-neg { color: #FF9D8A; }
+
 /* --- Datos de hoy como tabla de medio --- */
 .datos-tabla { width: 100%; max-width: 52rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .datos-tabla thead th {
@@ -2307,6 +3023,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .dt-var { font-weight: 700; white-space: nowrap; text-align: right !important; }
 .dt-hora { font-size: 0.82rem; color: var(--tinta-tenue); white-space: nowrap; text-align: right !important; }
 .datos-tabla thead th:nth-child(2), .datos-tabla thead th:nth-child(3), .datos-tabla thead th:nth-child(4) { text-align: right; }
+
 /* --- Tarjetas de ticker vivas (portada) --- */
 .int-ticker .tk-cab { text-decoration: none; color: inherit; }
 .int-ticker .tk-cab strong { display: block; font-family: Archivo, Arial, sans-serif; font-size: 1.05rem; color: var(--tinta); }
@@ -2318,6 +3035,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .tk-pieza { font-size: 0.85rem; margin-top: 0.55rem; border-top: 1px solid var(--borde-suave); padding-top: 0.5rem; }
 .tk-pieza a { color: var(--verde); font-weight: 600; text-decoration: none; }
 .tk-pieza a:hover { text-decoration: underline; }
+
 /* --- Bloque vivo en las páginas ticker --- */
 .tk-vivo {
   background: var(--crema-2); border: 1px solid var(--borde);
@@ -2329,17 +3047,29 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .tk-vivo-var { font-size: 1.05rem; font-weight: 700; }
 .tk-vivo-sello, .tk-vivo-ext { font-size: 0.88rem; color: var(--tinta-suave); margin-top: 0.25rem; }
 .tk-vivo-nota { font-size: 0.85rem; color: var(--tinta-tenue); }
+
+/* --- Bloque imán (pide tu Juanpanalisis) ---
+   Era estilo inline en el HTML de la portada; desde el pase de
+   formato único (9 dic 2026) es clase compartida, con la misma
+   receta visual del bloque vivo de ticker: crema-2, borde y
+   filete verde a la izquierda. Cero estilos inline en portada. */
+.bloque-iman {
+  background: var(--crema-2); border: 1px solid var(--borde);
+  border-left: 5px solid var(--verde); border-radius: 16px;
+  padding: 1.3rem 1.4rem; margin: 1.6rem 0;
+}
+
 /* --- Constancia como pastilla de cierre --- */
 .constancia-final .int-bloque { padding: 0.85rem 1.1rem; margin: 1.4rem 0 0.4rem; border-left-width: 4px; }
 .constancia-final .int-bloque p { font-size: 0.92rem; }
 .constancia-final .int-correo { margin-top: 0.55rem; }
+
 @media (max-width: 620px) {
-.cinta { gap: 0.3rem 1rem; }
-.cinta-sello { flex-basis: 100%; }
-.cinta-item { font-size: 0.9rem; }
-.datos-tabla thead th, .datos-tabla tbody th, .datos-tabla tbody td { padding-right: 0.35rem; }
-.dt-etq { font-size: 0.9rem; }
-.dt-fuente { font-size: 0.72rem; }
-.tk-vivo { padding: 0.9rem 1rem; }
-.tk-vivo-precio { font-size: 1.35rem; }
+  .cinta { padding: 0.6rem 0.8rem 0.7rem; }
+  .cinta-item { font-size: 0.9rem; }
+  .datos-tabla thead th, .datos-tabla tbody th, .datos-tabla tbody td { padding-right: 0.35rem; }
+  .dt-etq { font-size: 0.9rem; }
+  .dt-fuente { font-size: 0.72rem; }
+  .tk-vivo { padding: 0.9rem 1rem; }
+  .tk-vivo-precio { font-size: 1.35rem; }
 }
