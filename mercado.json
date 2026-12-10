@@ -38,11 +38,12 @@
    "hora": "15:00",
    "valor": "−4.3% · protagonista del día",
    "extendido": {
-    "precio": 352.41,
-    "variacion_pct": 0.971,
-    "hora": "18:50",
-    "nivel": "Sesión extendida"
-   }
+    "precio": 351.25,
+    "variacion_pct": 0.639,
+    "hora": "06:03",
+    "nivel": "Sesión nocturna"
+   },
+   "nocturno": true
   },
   {
    "cerrado": true,
@@ -52,5 +53,6 @@
    "hora": "13:00",
    "valor": "Tasa a 4.00–4.25% · alza de 25 pb"
   }
- ]
+ ],
+ "sesionNocturna": true
 }
