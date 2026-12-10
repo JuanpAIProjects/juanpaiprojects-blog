@@ -1,0 +1,59 @@
+/* Herramientas — Parte 2 (10 dic 2026).
+   PLAN DE TOKENS (anti-slop, asentado antes de codear):
+   - Superficie: crema #EFE6D5 (fondo del logo) y crema clara #FBF7EE
+     para tarjetas, igual que .int-bloque.
+   - Tinta: teal #00343F para texto, títulos y bordes de control.
+   - Acción: verde #1D6A4A solo para botones, enlaces de apertura y
+     cifras de resultado que invitan a actuar.
+   - Alerta: coral #D73119 SOLO para avisos de deuda/precio imposible
+     (sin punto de equilibrio, porcentajes que no cierran) y para el
+     borde de la categoría Inversión, en tono sobrio.
+   - Categorías de la rejilla (borde superior, nunca tarjetas
+     idénticas de plantilla): Dinero personal = verde #1D6A4A,
+     Negocio = teal #00343F, Inversión = coral sobrio #D73119.
+     Cada tarjeta lleva además su número en Archivo 800, para que
+     la rejilla se lea como índice numerado, no como catálogo.
+   - Tipografía: Archivo para títulos y números, Inter para cuerpo.
+   - Radio 14px y borde #D8CBA9: los mismos de .int-bloque.
+   Mobile-first: rejilla de 1 columna que crece con minmax, sin
+   anchos fijos; controles al 100% hasta su tope flexible. */
+
+/* ---------- Índice: filtro ---------- */
+.herr-filtro{margin:1.6rem 0 .4rem}
+.herr-filtro label{display:block;font-weight:600;margin:.6rem 0 .25rem}
+.herr-filtro input[type="search"]{font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:24rem;background:#FBF7EE;color:#00343F}
+.herr-cats{display:flex;flex-wrap:wrap;gap:.55rem;margin:.8rem 0 0}
+.herr-cat{font:inherit;font-weight:600;border:1.5px solid #00343F;background:transparent;color:#00343F;border-radius:999px;padding:.5rem 1.05rem;cursor:pointer}
+.herr-cat[aria-pressed="true"]{background:#00343F;color:#EFE6D5}
+.herr-vacio{margin:1.2rem 0}
+
+/* ---------- Índice: rejilla de 10 ---------- */
+.herr-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:1.1rem;margin:1.4rem 0}
+.herr-tarjeta{background:#FBF7EE;border:1px solid #D8CBA9;border-top:5px solid #00343F;border-radius:14px;padding:1.1rem 1.15rem;display:flex;flex-direction:column;gap:.45rem}
+.herr-tarjeta[data-categoria="dinero"]{border-top-color:#1D6A4A}
+.herr-tarjeta[data-categoria="negocio"]{border-top-color:#00343F}
+.herr-tarjeta[data-categoria="inversion"]{border-top-color:#D73119}
+.herr-num{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:1.35rem;color:#00343F;line-height:1}
+.herr-tarjeta .int-etq{margin:0}
+.herr-tarjeta h3{font-family:Archivo,Arial,sans-serif;margin:0;font-size:1.12rem;line-height:1.25}
+.herr-tarjeta p{margin:0}
+.herr-tarjeta .herr-abrir{margin-top:auto;padding-top:.55rem;font-weight:700;color:#1D6A4A}
+
+/* ---------- Páginas individuales ---------- */
+.herr-form label{display:block;font-weight:600;margin:.65rem 0 .2rem}
+.herr-form input,.herr-form select{font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:20rem;background:#fff;color:#00343F}
+.herr-form form>p:has(>button){margin-top:1rem}
+.herr-form .int-resultado a{color:#EFE6D5;text-decoration:underline}
+.herr-formula{background:#FBF7EE;border:1px dashed #00343F;border-radius:12px;padding:1rem 1.2rem;margin:1.4rem 0}
+.herr-formula h2{margin-top:0;font-size:1.05rem}
+.herr-formula p,.herr-formula li{font-size:.95rem}
+.herr-alerta{border-left:5px solid #D73119}
+.herr-nota{font-size:.92rem}
+.herr-volver{margin:1.6rem 0 0;font-weight:700}
+
+@media (max-width:620px){
+  .herr-rejilla{grid-template-columns:1fr;gap:.9rem}
+  .herr-tarjeta{padding:1rem}
+  .herr-form input,.herr-form select,.herr-filtro input[type="search"]{max-width:100%}
+  .herr-cat{padding:.55rem .9rem}
+}

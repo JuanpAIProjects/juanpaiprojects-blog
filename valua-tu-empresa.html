@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valúa tu empresa como Wall Street — JuanpAI Projects</title>
+  <meta name="description" content="Estima el rango de valor de tu empresa con tres métodos — múltiplos de ventas, múltiplos de EBITDA y DCF a 5 años — usando solo 5 datos y tu sector. Gratis, en tu navegador y sin correo.">
+  <link rel="canonical" href="https://juanpaiprojects.netlify.app/valua-tu-empresa.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JuanpAI Projects">
+  <meta property="og:title" content="Valúa tu empresa como Wall Street — JuanpAI Projects">
+  <meta property="og:description" content="Estima el rango de valor de tu empresa con tres métodos — múltiplos de ventas, múltiplos de EBITDA y DCF a 5 años — usando solo 5 datos y tu sector. Gratis, en tu navegador y sin correo.">
+  <meta property="og:url" content="https://juanpaiprojects.netlify.app/valua-tu-empresa.html">
+  <meta property="og:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Valúa tu empresa como Wall Street — JuanpAI Projects">
+  <meta name="twitter:description" content="Estima el rango de valor de tu empresa con tres métodos — múltiplos de ventas, múltiplos de EBITDA y DCF a 5 años — usando solo 5 datos y tu sector. Gratis, en tu navegador y sin correo.">
+  <meta name="twitter:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
+  <script>document.documentElement.className += " con-js";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=49">
+  <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
+  <link rel="stylesheet" href="assets/css/herramientas.css?v=1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#00343F">
+</head>
+<body>
+<header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="index.html" aria-label="JuanpAI Projects — Inicio">
+        <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
+        <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
+      </a>
+      <a class="boton boton-solido nav-boton" href="index.html#suscripcion">Suscribirme</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav-inicio" href="index.html">Inicio</a>
+        <a href="archivo.html">Archivo</a>
+        <a href="herramientas.html">Herramientas</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="juanpanalisis.html">JUANPANALISIS</a>
+        <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
+        <a href="juanpautomatiza.html">JUANPAUTOMATIZA</a>
+        <a href="juanpayuda.html">JUANPAYUDA</a>
+        <a href="juanpaverse.html">JUANPAVERSE</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section class="hero" style="padding-bottom: 2rem;">
+      <p class="kicker"><span class="kicker-linea"></span>Herramientas · Negocio · Valuación</p>
+      <h1>Valúa tu empresa <em>como Wall Street</em></h1>
+      <p class="lede">Cinco datos y tu sector bastan para un rango de valor serio: la casa calcula tu empresa por ventas, por EBITDA y por flujo descontado, y te enseña la fórmula de cada método.</p>
+      <p><a href="herramientas.html">Ver las 10 herramientas</a></p>
+    </section>
+    <section class="int-bloque herr-form" aria-label="Valúa tu empresa como Wall Street">
+      <p class="int-etq">Negocio</p>
+      <h2>Valúa tu empresa como Wall Street</h2>
+      <form id="calc-val-form">
+          <label for="val-ventas">Ventas del último año ($)</label>
+          <input type="number" id="val-ventas" min="0" step="any" value="5000000" required>
+          <label for="val-crecimiento">Crecimiento esperado anual (%)</label>
+          <input type="number" id="val-crecimiento" step="any" value="10" required>
+          <label for="val-margen">Margen EBITDA (%)</label>
+          <input type="number" id="val-margen" step="any" value="15" required>
+          <label for="val-deuda">Deuda total ($)</label>
+          <input type="number" id="val-deuda" min="0" step="any" value="800000" required>
+          <label for="val-efectivo">Efectivo en caja ($)</label>
+          <input type="number" id="val-efectivo" min="0" step="any" value="300000" required>
+          <label for="val-sector">Sector</label>
+          <select id="val-sector">
+            <option value="tecnologia">Tecnología / SaaS — 12x EBITDA · 2.5x ventas</option>
+            <option value="servicios">Servicios profesionales — 8x EBITDA · 1.5x ventas</option>
+            <option value="comercio">Comercio / retail — 7x EBITDA · 0.8x ventas</option>
+            <option value="alimentos" selected>Alimentos y eventos / hospitalidad — 6x EBITDA · 0.7x ventas</option>
+            <option value="manufactura">Manufactura — 8x EBITDA · 1.0x ventas</option>
+            <option value="salud">Salud — 10x EBITDA · 1.8x ventas</option>
+            <option value="otro">Otro — 7x EBITDA · 1.0x ventas</option>
+          </select>
+          <p><button class="boton boton-solido" type="submit">Calcular el rango de valor de mi empresa</button></p>
+        </form>
+        <div class="int-resultado" id="val-resultado" hidden></div>
+        <p class="herr-nota" style="margin-top:1rem;">Estimación educativa con los datos que tú escribes: no es una valuación formal ni una oferta.</p>
+    </section>
+    <section class="herr-formula" aria-label="Cómo se calcula">
+      <h2>Cómo se calcula</h2>
+      <p>Tres métodos, y el rango final es el mínimo y el máximo de los tres (EV = valor de la empresa sin deuda):</p>
+      <ul>
+        <li><strong>Por ventas:</strong> EV = ventas del último año × múltiplo EV/Ventas de tu sector.</li>
+        <li><strong>Por EBITDA:</strong> EBITDA = ventas × margen EBITDA; EV = EBITDA × múltiplo EV/EBITDA de tu sector.</li>
+        <li><strong>Por DCF simplificado a 5 años:</strong> cada año el flujo es el EBITDA proyectado con tu crecimiento esperado, descontado al 12% fijo; al año 5 se suma el valor terminal = EBITDA del año 5 × múltiplo EV/EBITDA del sector, también descontado al 12%.</li>
+        <li><strong>Valor de tu participación:</strong> EV − deuda total + efectivo en caja, calculado para el punto medio y para cada extremo del rango.</li>
+      </ul>
+      <p>Los múltiplos por sector son supuestos de la casa, visibles en el selector de arriba y ajustables cambiando el sector: Tecnología/SaaS 12x EBITDA · 2.5x ventas; Servicios profesionales 8x · 1.5x; Comercio/retail 7x · 0.8x; Alimentos y eventos/hospitalidad 6x · 0.7x; Manufactura 8x · 1.0x; Salud 10x · 1.8x; Otro 7x · 1.0x. Una valuación formal revisa contratos, concentración de clientes y calidad de las cifras: esto es el punto de partida, no el dictamen.</p>
+    </section>
+    <section class="int-bloque" aria-label="Ver este número vivo cada mes">
+      <p>¿Quieres ver este número vivo cada mes con los datos reales de tu operación? Eso es lo que opera <a href="https://prismaops.netlify.app">PRISMA OPS</a>: tu empresa con sus cifras vivas, mes a mes, sin que tú armes nada a mano.</p>
+    </section>
+    <p class="herr-volver"><a href="herramientas.html">Ver las 10 herramientas</a></p>
+  </main>
+<footer class="pie">
+    <div class="contenedor pie-grid pie-grid--dos">
+      <div>
+        <a class="pie-logo" href="index.html" aria-label="JuanpAI Projects — Inicio">
+          <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+        </a>
+        <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
+      </div>
+      <div>
+        <p class="pie-titulo">El blog</p>
+        <nav class="pie-nav" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="archivo.html">Archivo de posts</a>
+          <a href="empieza-aqui.html">Empieza aquí</a>
+          <a href="archivo.html?tema=Finanzas%20personales">Finanzas personales</a>
+          <a href="archivo.html?tema=Motivaci%C3%B3n">Motivación</a>
+          <a href="sobre-mi.html">Sobre mí</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="mediakit.html">Media kit</a>
+          <a href="asi-verificamos.html">Así verificamos</a>
+          <a href="aviso-privacidad.html">Aviso de privacidad</a>
+          <a href="pronosticos.html">Pronósticos</a>
+          <a href="herramientas.html">Herramientas y calculadoras</a>
+          <a href="watchlist.html">Mi watchlist</a>
+          <a href="juanpanalisis.html">JUANPANALISIS a pedido</a>
+          <a href="juanpautomatiza.html">JUANPAUTOMATIZA: sistemas que se publican solos</a>
+          <a href="juanpayuda.html">JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
+          <a href="juanpalgoritmo.html">JUANPALGORITMO: el motor de la casa</a>
+          <a href="juanpaverse.html">JUANPAVERSE: todo el universo en una página</a>
+          <a href="quiz-corre-solo.html">Quiz: ¿podría marchar solo?</a>
+          <a href="quiz.html">Quiz: tu exposición a la IA</a>
+        </nav>
+      </div>
+      <!-- La botonera de redes salió del pie (3 dic 2026): vive en
+           la tarjeta de JUANPAVERSE de la vitrina de la portada,
+           que es la sección que enseña lo último de cada red. -->
+    </div>
+    <div class="contenedor pie-base">
+      <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
+      <p>Escrito desde proyectos reales, no desde un escritorio de consultoría.</p>
+      <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js?v=52"></script>
+  <script defer src="assets/js/herramientas.js?v=1"></script>
+</body>
+</html>

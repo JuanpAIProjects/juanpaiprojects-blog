@@ -1,0 +1,75 @@
+/* LOS 10 QUE MUEVEN EL DÍA (10 dic 2026) — tokens de la casa:
+   crema #EFE6D5 · teal #00343F · verde #1D6A4A · coral #D73119.
+   Mobile-first: rejilla de 1 columna que crece con el ancho, sin
+   anchos fijos en px para contenedores, sin 100vw, sin overflow. */
+.mv-rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  margin: 1.2rem 0;
+}
+.mv-tarjeta {
+  background: #fffdf8;
+  border: 1px solid rgba(0, 52, 63, 0.18);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  min-width: 0;
+}
+.mv-cab {
+  margin: 0 0 0.35rem;
+  font-family: "Archivo", sans-serif;
+  color: var(--tinta, #00343F);
+  overflow-wrap: anywhere;
+}
+.mv-rango {
+  color: var(--coral, #D73119);
+  font-weight: 800;
+}
+.mv-nombre {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 0.86rem;
+  opacity: 0.75;
+}
+.mv-precio {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--tinta, #00343F);
+}
+.mv-var { font-size: 0.95rem; font-weight: 700; }
+.mv-sube { color: var(--verde, #1D6A4A); }
+.mv-baja { color: var(--coral, #D73119); }
+.mv-vol {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+.mv-spark { display: block; margin: 0.45rem 0 0.2rem; max-width: 100%; }
+.mv-porque {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.mv-porque a { color: var(--verde, #1D6A4A); font-weight: 600; }
+.mv-quehace {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.85;
+}
+@media (min-width: 621px) {
+  .mv-rejilla { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1020px) {
+  .mv-rejilla { grid-template-columns: repeat(3, 1fr); }
+}
+/* ≤620px (la regla que lee Juanpa en su iPhone): una columna, tarjetas
+   a todo el ancho del contenedor, texto que nunca se sale: los nombres
+   largos parten con overflow-wrap y la sparkline es fluida. */
+@media (max-width: 620px) {
+  .mv-rejilla { grid-template-columns: 1fr; gap: 0.75rem; }
+  .mv-tarjeta { padding: 0.8rem 0.9rem; }
+  .mv-precio { font-size: 1.15rem; }
+  .mv-spark { width: 96px; height: 28px; }
+}

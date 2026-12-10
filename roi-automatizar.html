@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROI de automatizar — JuanpAI Projects</title>
+  <meta name="description" content="Calcula en cuántos meses se paga sola una automatización: horas perdidas por semana contra costo de automatizar. Gratis, en tu navegador y sin correo.">
+  <link rel="canonical" href="https://juanpaiprojects.netlify.app/roi-automatizar.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JuanpAI Projects">
+  <meta property="og:title" content="ROI de automatizar — JuanpAI Projects">
+  <meta property="og:description" content="Calcula en cuántos meses se paga sola una automatización: horas perdidas por semana contra costo de automatizar. Gratis, en tu navegador y sin correo.">
+  <meta property="og:url" content="https://juanpaiprojects.netlify.app/roi-automatizar.html">
+  <meta property="og:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ROI de automatizar — JuanpAI Projects">
+  <meta name="twitter:description" content="Calcula en cuántos meses se paga sola una automatización: horas perdidas por semana contra costo de automatizar. Gratis, en tu navegador y sin correo.">
+  <meta name="twitter:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
+  <script>document.documentElement.className += " con-js";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=49">
+  <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
+  <link rel="stylesheet" href="assets/css/herramientas.css?v=1">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#00343F">
+</head>
+<body>
+<header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="index.html" aria-label="JuanpAI Projects — Inicio">
+        <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
+        <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
+      </a>
+      <a class="boton boton-solido nav-boton" href="index.html#suscripcion">Suscribirme</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav-inicio" href="index.html">Inicio</a>
+        <a href="archivo.html">Archivo</a>
+        <a href="herramientas.html">Herramientas</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="juanpanalisis.html">JUANPANALISIS</a>
+        <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
+        <a href="juanpautomatiza.html">JUANPAUTOMATIZA</a>
+        <a href="juanpayuda.html">JUANPAYUDA</a>
+        <a href="juanpaverse.html">JUANPAVERSE</a>
+      </nav>
+    </div>
+  </header>
+  <main class="contenedor">
+    <section class="hero" style="padding-bottom: 2rem;">
+      <p class="kicker"><span class="kicker-linea"></span>Herramientas · Negocio · Operación</p>
+      <h1>ROI de <em>automatizar</em></h1>
+      <p class="lede">Horas que tu equipo pierde cada semana contra lo que cuesta automatizar la tarea: la calculadora te dice el ahorro mensual y en cuántos meses se paga sola.</p>
+      <p><a href="herramientas.html">Ver las 10 herramientas</a></p>
+    </section>
+    <section class="int-bloque herr-form" aria-label="ROI de automatizar">
+      <p class="int-etq">Negocio</p>
+      <h2>ROI de automatizar</h2>
+      <form id="calc-roi-form">
+          <label for="roi-horas">Horas por semana perdidas en la tarea, por persona</label>
+          <input type="number" id="roi-horas" min="0" step="any" value="5" required>
+          <label for="roi-personas">Personas que pierden ese tiempo</label>
+          <input type="number" id="roi-personas" min="1" step="1" value="3" required>
+          <label for="roi-costo-hora">Costo por hora de esa persona ($)</label>
+          <input type="number" id="roi-costo-hora" min="0" step="any" value="150" required>
+          <label for="roi-costo-auto">Costo único de automatizar ($)</label>
+          <input type="number" id="roi-costo-auto" min="0" step="any" value="20000" required>
+          <p><button class="boton boton-solido" type="submit">Calcular en cuánto se paga sola</button></p>
+        </form>
+        <div class="int-resultado" id="roi-resultado" hidden></div>
+    </section>
+    <section class="herr-formula" aria-label="Cómo se calcula">
+      <h2>Cómo se calcula</h2>
+      <p>Ahorro mensual = horas por semana × personas × costo por hora × 4.33 (semanas promedio del mes). Meses para pagarse sola = costo único de automatizar ÷ ahorro mensual. Ahorro del primer año neto = ahorro mensual × 12 − costo de automatizar. Supuesto: la automatización elimina por completo ese tiempo; si solo lo reduce, ajusta las horas a la parte que sí desaparece.</p>
+    </section>
+    <p class="herr-volver"><a href="herramientas.html">Ver las 10 herramientas</a></p>
+  </main>
+<footer class="pie">
+    <div class="contenedor pie-grid pie-grid--dos">
+      <div>
+        <a class="pie-logo" href="index.html" aria-label="JuanpAI Projects — Inicio">
+          <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+        </a>
+        <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
+      </div>
+      <div>
+        <p class="pie-titulo">El blog</p>
+        <nav class="pie-nav" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="archivo.html">Archivo de posts</a>
+          <a href="empieza-aqui.html">Empieza aquí</a>
+          <a href="archivo.html?tema=Finanzas%20personales">Finanzas personales</a>
+          <a href="archivo.html?tema=Motivaci%C3%B3n">Motivación</a>
+          <a href="sobre-mi.html">Sobre mí</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="mediakit.html">Media kit</a>
+          <a href="asi-verificamos.html">Así verificamos</a>
+          <a href="aviso-privacidad.html">Aviso de privacidad</a>
+          <a href="pronosticos.html">Pronósticos</a>
+          <a href="herramientas.html">Herramientas y calculadoras</a>
+          <a href="watchlist.html">Mi watchlist</a>
+          <a href="juanpanalisis.html">JUANPANALISIS a pedido</a>
+          <a href="juanpautomatiza.html">JUANPAUTOMATIZA: sistemas que se publican solos</a>
+          <a href="juanpayuda.html">JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
+          <a href="juanpalgoritmo.html">JUANPALGORITMO: el motor de la casa</a>
+          <a href="juanpaverse.html">JUANPAVERSE: todo el universo en una página</a>
+          <a href="quiz-corre-solo.html">Quiz: ¿podría marchar solo?</a>
+          <a href="quiz.html">Quiz: tu exposición a la IA</a>
+        </nav>
+      </div>
+      <!-- La botonera de redes salió del pie (3 dic 2026): vive en
+           la tarjeta de JUANPAVERSE de la vitrina de la portada,
+           que es la sección que enseña lo último de cada red. -->
+    </div>
+    <div class="contenedor pie-base">
+      <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
+      <p>Escrito desde proyectos reales, no desde un escritorio de consultoría.</p>
+      <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js?v=52"></script>
+  <script defer src="assets/js/herramientas.js?v=1"></script>
+</body>
+</html>

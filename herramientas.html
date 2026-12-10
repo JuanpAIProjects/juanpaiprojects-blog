@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Herramientas y calculadoras — JuanpAI Projects</title>
-  <meta name="description" content="Tres calculadoras gratis de la casa, en JavaScript puro y sin pedirte el correo: interés compuesto, pago de tarjeta y costo del desorden operativo. Más tu watchlist: elige tus 10 de estas 50 y síguelas con precio y semáforo. Y la primera pregunta del quiz de exposición a la IA, jugable aquí mismo.">
+  <meta name="description" content="Diez herramientas gratis de la casa: valúa tu empresa, punto de equilibrio, precio correcto, costo de un empleado, runway, ROI de automatizar, interés compuesto, salir de la tarjeta, costo del desorden y semáforo de acciones. Todo corre en tu navegador, sin correo y sin cuenta.">
   <link rel="canonical" href="https://juanpaiprojects.netlify.app/herramientas.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
   <meta property="og:title" content="Herramientas y calculadoras — JuanpAI Projects">
-  <meta property="og:description" content="Interés compuesto, pago de tarjeta y costo del desorden operativo: calcula primero, decide después. El resultado se ve antes de cualquier pedido.">
+  <meta property="og:description" content="Diez herramientas gratis de la casa: valúa tu empresa, punto de equilibrio, precio correcto, costo de un empleado, runway, ROI de automatizar, interés compuesto, salir de la tarjeta, costo del desorden y semáforo de acciones. Todo corre en tu navegador, sin correo y sin cuenta.">
   <meta property="og:url" content="https://juanpaiprojects.netlify.app/herramientas.html">
   <meta property="og:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
   <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Herramientas y calculadoras — JuanpAI Projects">
-  <meta name="twitter:description" content="Tres calculadoras gratis de la casa: el resultado primero, sin dar tu correo.">
+  <meta name="twitter:description" content="Diez herramientas gratis de la casa: el resultado primero, sin dar tu correo.">
   <meta name="twitter:image" content="https://juanpaiprojects.netlify.app/assets/img/logo.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
@@ -25,6 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/estilos.css?v=49">
   <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
+  <link rel="stylesheet" href="assets/css/herramientas.css?v=1">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 </head>
@@ -53,77 +54,103 @@
     <section class="hero" style="padding-bottom: 2.4rem;">
       <p class="kicker"><span class="kicker-linea"></span>Herramientas · Calculadoras de la casa</p>
       <h1>Calcula primero. <em>Decide después.</em></h1>
-      <p class="lede">Tres calculadoras gratis que corren en tu navegador: nada de lo que escribas sale de tu dispositivo y el resultado se ve al momento, sin dar tu correo. Y abajo, tu watchlist: elige tus tickers y síguelos con el precio y el semáforo de la casa.</p>
+      <p class="lede">10 herramientas gratis. Todo corre en tu navegador: nada de lo que escribas sale de tu dispositivo, sin correo y sin cuenta. Busca la tuya, ábrela y mira el resultado al momento.</p>
+    </section>
+    <section class="herr-filtro" aria-label="Buscar y filtrar herramientas">
+      <label for="herr-buscar">Busca tu herramienta</label>
+      <input type="search" id="herr-buscar" placeholder="Ej.: precio, empleado, deuda, empresa" autocomplete="off">
+      <div class="herr-cats" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="herr-cat" data-herr-cat="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="herr-cat" data-herr-cat="dinero" aria-pressed="false">Dinero personal</button>
+        <button type="button" class="herr-cat" data-herr-cat="negocio" aria-pressed="false">Negocio</button>
+        <button type="button" class="herr-cat" data-herr-cat="inversion" aria-pressed="false">Inversión</button>
+      </div>
+    </section>
+    <p class="herr-vacio" id="herr-vacio" hidden>Ninguna herramienta coincide con ese filtro. Quita el texto o elige «Todos» y vuelve a buscar.</p>
+    <section class="herr-rejilla" id="herr-rejilla" aria-label="Las 10 herramientas de la casa">
+      <article class="herr-tarjeta" data-herramienta data-categoria="negocio" data-titulo="Valúa tu empresa como Wall Street Negocio">
+        <span class="herr-num">01</span>
+        <p class="int-etq">Negocio</p>
+        <h3>Valúa tu empresa como Wall Street</h3>
+        <p>Cinco datos y tu sector: un rango de valor por ventas, por EBITDA y por DCF, con la fórmula de cada método.</p>
+        <a class="herr-abrir" href="valua-tu-empresa.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="dinero" data-titulo="Interés compuesto Dinero personal">
+        <span class="herr-num">02</span>
+        <p class="int-etq">Dinero personal</p>
+        <h3>Interés compuesto</h3>
+        <p>Proyecta tu saldo con aportes mensuales y separa lo que pusiste tú de lo que puso el interés.</p>
+        <a class="herr-abrir" href="interes-compuesto.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="dinero" data-titulo="Pago de tarjeta: sal de la deuda Dinero personal">
+        <span class="herr-num">03</span>
+        <p class="int-etq">Dinero personal</p>
+        <h3>Pago de tarjeta: sal de la deuda</h3>
+        <p>En cuántos meses liquidas tu tarjeta con un pago fijo, y cuánto interés pagas en el camino.</p>
+        <a class="herr-abrir" href="pago-tarjeta.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="negocio" data-titulo="Costo del desorden operativo Negocio">
+        <span class="herr-num">04</span>
+        <p class="int-etq">Negocio</p>
+        <h3>Costo del desorden operativo</h3>
+        <p>Cuánto te cuesta al mes y al año el tiempo que tu operación pierde buscando y re-haciendo.</p>
+        <a class="herr-abrir" href="costo-desorden.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="negocio" data-titulo="Punto de equilibrio Negocio">
+        <span class="herr-num">05</span>
+        <p class="int-etq">Negocio</p>
+        <h3>Punto de equilibrio</h3>
+        <p>Cuántas unidades y cuántas ventas al mes necesitas para dejar de perder.</p>
+        <a class="herr-abrir" href="punto-equilibrio.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="negocio" data-titulo="Ponle precio bien Negocio">
+        <span class="herr-num">06</span>
+        <p class="int-etq">Negocio</p>
+        <h3>Ponle precio bien</h3>
+        <p>El precio final que sí te deja tu margen, después de impuestos y comisión.</p>
+        <a class="herr-abrir" href="ponle-precio.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="negocio" data-titulo="Costo real de un empleado Negocio">
+        <span class="herr-num">07</span>
+        <p class="int-etq">Negocio</p>
+        <h3>Costo real de un empleado</h3>
+        <p>El costo total empresa de un sueldo en México, con los supuestos a la vista.</p>
+        <a class="herr-abrir" href="costo-empleado.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="dinero" data-titulo="¿Cuántos meses aguantas? Dinero personal">
+        <span class="herr-num">08</span>
+        <p class="int-etq">Dinero personal</p>
+        <h3>¿Cuántos meses aguantas?</h3>
+        <p>Tu runway: cuántos meses cubre tu efectivo con tu gasto neto, en tu casa o en tu negocio.</p>
+        <a class="herr-abrir" href="cuantos-meses-aguantas.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="negocio" data-titulo="ROI de automatizar Negocio">
+        <span class="herr-num">09</span>
+        <p class="int-etq">Negocio</p>
+        <h3>ROI de automatizar</h3>
+        <p>En cuántos meses se paga sola una automatización, según las horas que hoy se pierden.</p>
+        <a class="herr-abrir" href="roi-automatizar.html">Abrir la herramienta</a>
+      </article>
+      <article class="herr-tarjeta" data-herramienta data-categoria="inversion" data-titulo="¿Está cara o barata esta acción? Inversión">
+        <span class="herr-num">10</span>
+        <p class="int-etq">Inversión</p>
+        <h3>¿Está cara o barata esta acción?</h3>
+        <p>Precio, P/E, PEG y el semáforo de la casa de un ticker, desde los datos sellados.</p>
+        <a class="herr-abrir" href="accion-cara-o-barata.html">Abrir la herramienta</a>
+      </article>
     </section>
     <section class="int-bloque" aria-label="Mi watchlist: elige tus 10 de estas 50">
       <p class="int-etq">Mercados · Tu lista</p>
       <h2>Mi watchlist: elige tus 10 de estas 50</h2>
-      <p>Arma tu lista con los tickers que sigues — precio, semáforo de la casa y los titulares del archivo propio, actualizados con cada refresco diario del blog. Sin cuenta y sin correo para empezar: tu lista vive en tu navegador. Con correo la guardas en el servidor de la casa, la recuperas en cualquier dispositivo y recibes su resumen semanal los martes.</p>
-      <p>El universo curado son 50 símbolos: los 10 de la casa (NVDA, SPCX, GOOGL, TSM, WMT, QTUM, IDNA, BOTZ, URNM, CIBR), los índices y fondos más seguidos (SPY, QQQ, DIA, IWM, VOO y más) y las acciones que todo el mundo mira (AAPL, MSFT, TSLA, AMZN, META…). ¿La tuya no está? En la herramienta la pides con el botón «Pídela».</p>
-      <p><a class="boton boton-solido" href="watchlist.html">Armar mi watchlist ahora</a> <a class="boton boton-contorno" href="pronosticos.html">Ver el registro de la casa</a></p>
+      <p>Arma tu lista con precio y semáforo de la casa, actualizados con cada refresco diario del blog. Tu lista vive en tu navegador; con correo la guardas y la recuperas en cualquier dispositivo.</p>
+      <p><a class="boton boton-solido" href="watchlist.html">Armar mi watchlist ahora</a></p>
     </section>
-    <div class="int-calc">
-      <section class="int-bloque" aria-label="Calculadora de interés compuesto">
-        <p class="int-etq">Finanzas personales</p>
-        <h2>Interés compuesto</h2>
-        <form id="calc-ic-form">
-          <label for="ic-capital">Capital inicial ($)</label>
-          <input type="number" id="ic-capital" min="0" step="any" value="10000" required>
-          <label for="ic-aporte">Aporte mensual ($)</label>
-          <input type="number" id="ic-aporte" min="0" step="any" value="2000" required>
-          <label for="ic-tasa">Tasa anual supuesta (%)</label>
-          <input type="number" id="ic-tasa" min="0" step="any" value="10" required>
-          <label for="ic-anios">Años</label>
-          <input type="number" id="ic-anios" min="1" max="60" step="1" value="10" required>
-          <p><button class="boton boton-solido" type="submit">Calcular</button></p>
-        </form>
-        <div class="int-resultado" id="ic-resultado" hidden></div>
-      </section>
-      <section class="int-bloque" aria-label="Calculadora de pago de tarjeta">
-        <p class="int-etq">Finanzas personales</p>
-        <h2>Pago de tarjeta</h2>
-        <form id="calc-tc-form">
-          <label for="tc-deuda">Deuda actual ($)</label>
-          <input type="number" id="tc-deuda" min="0" step="any" value="30000" required>
-          <label for="tc-cat">CAT anual (%)</label>
-          <input type="number" id="tc-cat" min="0" step="any" value="60" required>
-          <label for="tc-pago">Pago mensual fijo ($)</label>
-          <input type="number" id="tc-pago" min="0" step="any" value="3000" required>
-          <p><button class="boton boton-solido" type="submit">Calcular</button></p>
-        </form>
-        <div class="int-resultado" id="tc-resultado" hidden></div>
-      </section>
-      <section class="int-bloque" aria-label="Calculadora del costo del desorden operativo">
-        <p class="int-etq">Negocios</p>
-        <h2>Costo del desorden operativo</h2>
-        <p>El tiempo que tu operación pierde buscando, re-preguntando y re-haciendo también es un número. Calcúlalo:</p>
-        <form id="calc-do-form">
-          <label for="do-horas">Horas por semana perdidas en desorden, por persona</label>
-          <input type="number" id="do-horas" min="0" step="any" value="3" required>
-          <label for="do-personas">Personas a las que les pasa</label>
-          <input type="number" id="do-personas" min="1" step="1" value="4" required>
-          <label for="do-costo">Costo por hora de esa persona ($)</label>
-          <input type="number" id="do-costo" min="0" step="any" value="150" required>
-          <p><button class="boton boton-solido" type="submit">Calcular mi costo</button></p>
-        </form>
-        <div class="int-resultado" id="do-resultado" hidden></div>
-        <p id="do-cta" hidden style="margin-top:1rem;">Ese costo es justo lo que ordena un sistema: <a href="juanpautomatiza.html">JuanpAutomatiza</a> monta el sistema que opera tu negocio o tu proyecto — el resultado primero, la conversación después, solo si tú la quieres.</p>
-      </section>
-    </div>
-    
-<section class="int-bloque" data-quiz-embed aria-label="Quiz embebido: tu exposición a la IA">
-  <p class="int-etq">Quiz dentro de la pieza · Pregunta 1 de 7</p>
-  <h3>¿Cuánto de tu trabajo de cada semana ya lo hace — o ya lo podría hacer — una IA hoy?</h3>
-  <div>
-    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel más bajo de este frente: tu chamba, hoy, no es lo primero que la IA se lleva.">Casi nada: mi trabajo es muy manual o muy de trato humano</button>
-    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel intermedio: parte de tu semana ya se puede automatizar — y alguien, en algún lugar, ya lo está haciendo.">Algunas tareas sueltas, aquí y allá</button>
-    <button type="button" class="int-btn int-quiz-op" data-quiz-opcion aria-pressed="false" data-quiz-lectura="Marcaste el nivel más alto de este frente: tu trabajo ya cambió o está cambiando; tu ventaja está en manejar la IA mejor que los demás.">Una parte importante de mi semana</button>
-  </div>
-  <p class="int-estado" data-quiz-estado>Es la primera pregunta, textual, del quiz «¿Qué tan expuesto estás a la IA?».</p>
-  <p><a class="boton boton-contorno" href="quiz.html">Continuar el quiz completo</a></p>
-</section>
-    
-<aside class="int-bloque" data-constancia aria-label="Tu constancia lectora"></aside>
+    <section class="int-bloque" aria-label="Pon a prueba tu operación">
+      <p class="int-etq">Quizzes · Fuera de la rejilla</p>
+      <h2>Pon a prueba tu operación</h2>
+      <p>Dos quizzes cortos, con resultado en pantalla y sin dar tu correo:</p>
+      <p><a class="boton boton-contorno" href="quiz.html">Quiz: ¿qué tan expuesto estás a la IA?</a> <a class="boton boton-contorno" href="quiz-corre-solo.html">Quiz: ¿tu proyecto podría marchar solo?</a></p>
+    </section>
   </main>
 <footer class="pie">
     <div class="contenedor pie-grid pie-grid--dos">
@@ -169,6 +196,6 @@
     </div>
   </footer>
   <script src="assets/js/main.js?v=52"></script>
-  <script defer src="assets/js/interactivo.js?v=5"></script>
+  <script defer src="assets/js/herramientas.js?v=1"></script>
 </body>
 </html>

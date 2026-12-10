@@ -1,0 +1,281 @@
+{
+ "generado": "2026-12-10",
+ "hora": "14:44",
+ "sesion": "2026-12-10",
+ "mercadosCerrados": false,
+ "rotulo": "Datos de la sesión de hoy, 2026-12-10",
+ "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Con mezcla garantizada: al menos 2 ganadoras y 2 perdedoras si las listas las traen.",
+ "fuente": "Listas públicas y gráficos diarios de Yahoo Finance y noticias/perfiles de Finnhub, leídos por las rutas de la casa; armado por generar-movimientos.py",
+ "movimientos": [
+  {
+   "rango": 1,
+   "simbolo": "BIRK",
+   "nombre": "Birkenstock Holding PLC",
+   "precio": 24.965,
+   "variacion_dia_pct": -23.18,
+   "volumen": 17531264,
+   "volumen_promedio_20d": 1681440,
+   "volumen_relativo": 10.43,
+   "sparkline": [
+    33.28,
+    32.66,
+    32.14,
+    32.5,
+    24.965
+   ],
+   "score": 92.12,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Fue de las acciones más golpeadas y comentadas del día. Cae 23.18% en la sesión, con volumen de 10.4× su promedio de 20 días.",
+    "fuente": "ChartMill",
+    "url": "https://finnhub.io/api/news?id=572a3a0518f91a7e308631f073e88774a953107af73976d24682ac5f45dbb1fa"
+   },
+   "que_hace": "Fabrica las sandalias Birkenstock, marca alemana de calzado premium."
+  },
+  {
+   "rango": 2,
+   "simbolo": "VKTX",
+   "nombre": "Viking Therapeutics, Inc.",
+   "precio": 40.795,
+   "variacion_dia_pct": 16.72,
+   "volumen": 14822908,
+   "volumen_promedio_20d": 3853020,
+   "volumen_relativo": 3.85,
+   "sparkline": [
+    34.42,
+    32.03,
+    30.91,
+    34.95,
+    40.795
+   ],
+   "score": 70.76,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Fue de las acciones más comentadas y movidas del día. Sube 16.72% en la sesión, con volumen de 3.9× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": "https://finnhub.io/api/news?id=0e71819b7d33b92b0f858a6c902c4bd7c821a3863d67b343b904eb83a7727897"
+   },
+   "que_hace": "Biotecnológica que desarrolla tratamientos contra la obesidad y enfermedades metabólicas."
+  },
+  {
+   "rango": 3,
+   "simbolo": "UEC",
+   "nombre": "Uranium Energy Corp.",
+   "precio": 5.06,
+   "variacion_dia_pct": -15.67,
+   "volumen": 22782000,
+   "volumen_promedio_20d": 10558890,
+   "volumen_relativo": 2.16,
+   "sparkline": [
+    6.08,
+    5.91,
+    6.03,
+    6.0,
+    5.06
+   ],
+   "score": 64.13,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Uranium Energy Corp (NYSEARCA:UEC) Stock Rises on Production Growth and Unhedged Sales Despite Wider Q1 Loss",
+    "fuente": "ChartMill",
+    "url": "https://finnhub.io/api/news?id=58273cc6dbec7c93aabd1d7535b1996a62cb64d57c0411a27dfd0d557212a755"
+   },
+   "que_hace": "Minera de uranio de Estados Unidos, insumo del combustible nuclear."
+  },
+  {
+   "rango": 4,
+   "simbolo": "NIO",
+   "nombre": "NIO Inc.",
+   "precio": 2.52,
+   "variacion_dia_pct": 9.09,
+   "volumen": 88715397,
+   "volumen_promedio_20d": 56512885,
+   "volumen_relativo": 1.57,
+   "sparkline": [
+    2.4,
+    2.37,
+    2.32,
+    2.31,
+    2.52
+   ],
+   "score": 54.91,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado."
+  },
+  {
+   "rango": 5,
+   "simbolo": "SYM",
+   "nombre": "Symbotic Inc.",
+   "precio": 31.985,
+   "variacion_dia_pct": -10.13,
+   "volumen": 5525369,
+   "volumen_promedio_20d": 2203800,
+   "volumen_relativo": 2.51,
+   "sparkline": [
+    39.3,
+    36.95,
+    36.55,
+    35.59,
+    31.985
+   ],
+   "score": 52.91,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Symbotic Inc.: empresa del sector de machinery que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 6,
+   "simbolo": "CIEN",
+   "nombre": "Ciena Corporation",
+   "precio": 231.66,
+   "variacion_dia_pct": -12.33,
+   "volumen": 5069569,
+   "volumen_promedio_20d": 2790210,
+   "volumen_relativo": 1.82,
+   "sparkline": [
+    278.01,
+    270.39,
+    263.74,
+    264.25,
+    231.66
+   ],
+   "score": 52.42,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Reportó resultados por debajo de lo esperado por el mercado. Cae 12.33% en la sesión, con volumen de 1.8× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": "https://finnhub.io/api/news?id=81f9f1e855d0085616184395a79a29e91e54cd05753fed38194f5f5ccc8f8493"
+   },
+   "que_hace": "Fabrica equipo de redes ópticas que mueve el tráfico de internet entre centros de datos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "PL",
+   "nombre": "Planet Labs PBC",
+   "precio": 12.405,
+   "variacion_dia_pct": 4.95,
+   "volumen": 22681519,
+   "volumen_promedio_20d": 6989960,
+   "volumen_relativo": 3.24,
+   "sparkline": [
+    11.31,
+    10.75,
+    10.8,
+    11.82,
+    12.405
+   ],
+   "score": 52.32,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Planet Labs PBC: empresa del sector de professional services que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "SKYD",
+   "nombre": "Skydance Corporation",
+   "precio": 6.955,
+   "variacion_dia_pct": 7.83,
+   "volumen": 25508520,
+   "volumen_promedio_20d": 13580285,
+   "volumen_relativo": 1.88,
+   "sparkline": [
+    6.41,
+    6.44,
+    6.52,
+    6.45,
+    6.955
+   ],
+   "score": 51.05,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Es SkyWater Technology, una fundición de chips estadounidense enfocada en defensa y sectores regulados."
+  },
+  {
+   "rango": 9,
+   "simbolo": "SBSW",
+   "nombre": "Sibanye Stillwater Ltd",
+   "precio": 8.065,
+   "variacion_dia_pct": -10.49,
+   "volumen": 7820625,
+   "volumen_promedio_20d": 6409595,
+   "volumen_relativo": 1.22,
+   "sparkline": [
+    8.76,
+    8.72,
+    8.56,
+    9.01,
+    8.065
+   ],
+   "score": 46.57,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Sibanye Stillwater Ltd: empresa del sector de la minería y los metales que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 10,
+   "simbolo": "FIG",
+   "nombre": "Figma, Inc.",
+   "precio": 15.535,
+   "variacion_dia_pct": -8.94,
+   "volumen": 13745715,
+   "volumen_promedio_20d": 11132155,
+   "volumen_relativo": 1.23,
+   "sparkline": [
+    17.7,
+    17.25,
+    17.62,
+    17.06,
+    15.535
+   ],
+   "score": 46.09,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Figma, Inc.: empresa del sector de la tecnología que cotiza en bolsa en Estados Unidos."
+  }
+ ]
+}

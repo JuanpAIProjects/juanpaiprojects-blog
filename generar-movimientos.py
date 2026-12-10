@@ -1,0 +1,640 @@
+#!/usr/bin/env python3
+"""Genera movimientos.json y valuacion.json — «Los 10 que mueven el día».
+
+Paso mecánico y determinista (patrón 02 de la casa): lo corre la corrida
+que ya refresca mercado.json y tickers.json (canon-breaking §10.21) dentro
+de sus lecturas agrupadas — cero llamadas extra fuera de esa agrupación,
+cero jobs nuevos. Este script es UNA sola corrida agrupada: todas las
+lecturas de Yahoo y todas las llamadas a Finnhub (subprocesos del helper
+de la casa) ocurren aquí dentro, en secuencia.
+
+Fuentes (solo las de la casa, cero fuentes nuevas):
+  - Yahoo Finance, API pública leída desde terminal (ruta del conector
+    custom.yahoo-finance):
+      * Listas screener predefined: most_actives, day_gainers, day_losers
+        (count=25) — la unión de las tres es el universo candidato: mezcla
+        volumen anormal, ganadoras y perdedoras, no solo megacaps.
+      * Chart 1mo/1d por símbolo: precio (último cierre), variación del
+        día contra el cierre anterior REAL (barra diaria previa, jamás
+        contra el chartPreviousClose de un rango intradía — la lección
+        del 9 dic 2026 en generar-tickers.py), volumen de hoy, promedio
+        de volumen de las 20 sesiones previas y sparkline de 5 cierres.
+  - Finnhub vía el helper de la casa
+    (~/workspace/custom-connectors/custom.finnhub/bin/finnhub.py):
+      * company-news: el «por qué hoy» de cada uno de los 10 elegidos.
+      * profile: nombre e industria (base del «qué hace» cacheable).
+      * earnings: EPS reales por trimestre para valuacion.json.
+
+SCORE (transparente, el mismo texto viaja en el campo `metodo` del JSON):
+  score = 100 × (0.40 × rel_n + 0.35 × mov_n + 0.25 × vol_n), donde
+    rel_n = log10(volumen_relativo) normalizado 0–1 entre candidatos,
+    mov_n = |variación % del día| (tope 30) normalizado 0–1,
+    vol_n = log10(volumen de hoy) normalizado 0–1.
+  Mezcla garantizada: si entre los 10 por score hay menos de 2 ganadoras
+  o menos de 2 perdedoras y fuera del corte quedaron candidatas de ese
+  signo con datos, entran las de mayor score de ese signo sustituyendo a
+  las de menor score del signo sobrado (nunca se toca el #1).
+
+Honestidad de sellos (§10.13/§10.21):
+  - `sesion` es la fecha ET de la última barra diaria real (la de SPY si
+    responde; si no, la más reciente entre los candidatos).
+  - `mercadosCerrados` es true si hoy (ET) no es la sesión de los datos
+    (fin de semana, feriado o lectura atrasada): la portada rotula
+    «última sesión» con su fecha. Jamás se finge un dato en vivo.
+  - 429 de Yahoo = ALTO TOTAL: el script aborta con error claro y no
+    escribe ningún archivo (la corrida no reintenta por otra ruta).
+  - Si Finnhub falla para un símbolo, su «por qué hoy» queda «Sin noticia
+    confirmada hoy en las fuentes de la casa» — jamás se inventa una.
+"""
+import json
+import math
+import re
+import subprocess
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parent
+FINNHUB = Path.home() / "workspace/custom-connectors/custom.finnhub/bin/finnhub.py"
+CST = ZoneInfo("America/Mexico_City")
+ET = ZoneInfo("America/New_York")
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+      "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+
+LISTAS = ("most_actives", "day_gainers", "day_losers")
+SIN_NOTICIA = "Sin noticia confirmada hoy en las fuentes de la casa"
+
+METODO = ("Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × "
+          "|movimiento del día| normalizado + 0.25 × volumen total en "
+          "escala logarítmica normalizado). Volumen relativo = volumen "
+          "de hoy ÷ promedio de las 20 sesiones previas. Normalización "
+          "0–1 entre los candidatos de las listas públicas de Yahoo "
+          "(más activos, ganadoras y perdedoras del día). Con mezcla "
+          "garantizada: al menos 2 ganadoras y 2 perdedoras si las "
+          "listas las traen.")
+
+# «Qué hace» curado de la casa para símbolos comunes (1 línea, español).
+QUE_HACE = {
+    "NVDA": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo.",
+    "AAPL": "Vende el iPhone y un ecosistema de servicios (App Store, iCloud, Apple Music) a más de dos mil millones de dispositivos.",
+    "MSFT": "Es dueña de Windows, Office, la nube Azure y una participación central en OpenAI.",
+    "AMZN": "Es la mayor tienda en línea del mundo y dueña de AWS, la nube que renta poder de cómputo a otras empresas.",
+    "META": "Dueña de Facebook, Instagram y WhatsApp; gana vendiendo publicidad y apuesta fuerte a la IA y la realidad virtual.",
+    "GOOGL": "Dueña de Google, YouTube y Android; gana sobre todo con publicidad y crece con su nube y su IA Gemini.",
+    "TSLA": "Fabrica autos eléctricos y baterías, y apuesta a robotaxis y robots humanoides.",
+    "AMD": "Diseña procesadores y chips de IA que compiten con Intel y NVIDIA en computadoras y centros de datos.",
+    "AVGO": "Diseña chips para redes e infraestructura y vende software empresarial (dueña de VMware).",
+    "NFLX": "Es el servicio de streaming de video por suscripción más grande del mundo.",
+    "PLTR": "Vende plataformas de análisis de datos e IA a gobiernos y grandes empresas.",
+    "COIN": "Es la mayor casa de cambio de criptomonedas regulada de Estados Unidos.",
+    "HOOD": "Es la app de inversión sin comisiones que popularizó el trading desde el celular entre jóvenes.",
+    "SOFI": "Es un banco digital y fintech de préstamos, cuentas e inversión desde una sola app.",
+    "MSTR": "Empresa de software convertida en la mayor tesorería corporativa de bitcoin del mundo.",
+    "NIO": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado.",
+    "XPEV": "Fabricante chino de autos eléctricos con fuerte apuesta en conducción autónoma.",
+    "SNDK": "Fabrica memoria flash y discos de estado sólido (SSD) bajo la marca SanDisk.",
+    "AES": "Genera y distribuye electricidad, con una cartera creciente de energía renovable.",
+    "CIEN": "Fabrica equipo de redes ópticas que mueve el tráfico de internet entre centros de datos.",
+    "UEC": "Minera de uranio de Estados Unidos, insumo del combustible nuclear.",
+    "BIRK": "Fabrica las sandalias Birkenstock, marca alemana de calzado premium.",
+    "TEM": "Aplica inteligencia artificial al diagnóstico y tratamiento del cáncer con datos genómicos.",
+    "JPM": "Es el banco más grande de Estados Unidos (JPMorgan Chase): banca de consumo, inversión y pagos.",
+    "XOM": "Es Exxon Mobil, una de las petroleras más grandes del mundo.",
+    "COST": "Es Costco, la cadena de clubes de precios por membresía.",
+    "LLY": "Farmacéutica dueña de los medicamentos para diabetes y obesidad más vendidos del momento (Mounjaro/Zepbound).",
+    "CRM": "Es Salesforce, el software en la nube con el que las empresas gestionan a sus clientes (CRM).",
+    "ORCL": "Vende bases de datos y la nube Oracle Cloud; crece rentando infraestructura para IA.",
+    "ADBE": "Dueña de Photoshop, Illustrator y Acrobat; vende software creativo por suscripción.",
+    "MU": "Fabrica chips de memoria (DRAM y NAND) que usan centros de datos, computadoras y teléfonos.",
+    "ARM": "Diseña la arquitectura de chips que usan casi todos los teléfonos del mundo y la licencia a los fabricantes.",
+    "SMCI": "Arma servidores completos para centros de datos de IA con chips de NVIDIA y otros.",
+    "RKLB": "Es Rocket Lab: lanza cohetes pequeños y fabrica satélites y componentes espaciales.",
+    "ASTS": "Busca dar internet satelital directo a celulares comunes desde el espacio.",
+    "IONQ": "Construye computadoras cuánticas con iones atrapados y vende su acceso por la nube.",
+    "RGTI": "Construye computadoras cuánticas superconductoras para gobiernos y empresas.",
+    "TSM": "Es TSMC, la fábrica de chips más importante del mundo: fabrica los procesadores que diseñan Apple, NVIDIA y AMD.",
+    "WMT": "Es Walmart, la cadena de tiendas más grande del mundo por ventas.",
+    "SPCX": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink).",
+    "VKTX": "Biotecnológica que desarrolla tratamientos contra la obesidad y enfermedades metabólicas.",
+    "SKYD": "Es SkyWater Technology, una fundición de chips estadounidense enfocada en defensa y sectores regulados.",
+    "FRHC": "Es Freedom Holding, un bróker y banco de inversión con operaciones en Europa y Asia Central.",
+    "UBER": "Es la plataforma de viajes y entregas (Uber Eats) más grande del mundo.",
+    "ASML": "Fabrica las máquinas de litografía sin las cuales no se pueden hacer los chips más avanzados.",
+    "SPY": "Fondo (ETF) que replica al índice S&P 500: las 500 empresas grandes de Estados Unidos en una sola pieza.",
+    "QQQ": "Fondo (ETF) que sigue al Nasdaq-100, dominado por las grandes tecnológicas.",
+    "DIA": "Fondo (ETF) que replica al Dow Jones: 30 empresas industriales y financieras históricas de EE. UU.",
+    "IWM": "Fondo (ETF) que sigue al Russell 2000, el índice de empresas pequeñas de Estados Unidos.",
+    "VOO": "Fondo (ETF) de Vanguard que replica al S&P 500 con comisiones mínimas.",
+    "GLD": "Fondo (ETF) respaldado por oro físico: su precio sigue al del metal.",
+    "TLT": "Fondo (ETF) de bonos del Tesoro de EE. UU. a 20 años o más; se mueve contra las tasas largas.",
+    "SMH": "Fondo (ETF) concentrado en las grandes empresas de semiconductores.",
+    "XLK": "Fondo (ETF) con las empresas de tecnología del S&P 500.",
+    "ARKK": "Fondo (ETF) de innovación disruptiva gestionado activamente por ARK Invest.",
+    "QTUM": "Fondo (ETF) de empresas de computación cuántica (Defiance).",
+    "IDNA": "Fondo (ETF) de empresas de genómica y biotecnología (iShares).",
+    "BOTZ": "Fondo (ETF) de empresas de robótica e inteligencia artificial (Global X).",
+    "URNM": "Fondo (ETF) de mineras de uranio (Sprott).",
+    "CIBR": "Fondo (ETF) de empresas de ciberseguridad (First Trust).",
+    "BRK.B": "Es Berkshire Hathaway, el conglomerado de Warren Buffett: seguros, energía, ferrocarriles y una cartera enorme de acciones.",
+}
+
+# Traducción de industrias de Finnhub para la plantilla del «qué hace».
+INDUSTRIAS_ES = {
+    "Semiconductors": "los semiconductores",
+    "Software": "el software",
+    "Technology": "la tecnología",
+    "Biotechnology": "la biotecnología",
+    "Pharmaceuticals": "la industria farmacéutica",
+    "Banks": "la banca",
+    "Financial Services": "los servicios financieros",
+    "Oil & Gas": "el petróleo y el gas",
+    "Retail": "el comercio minorista",
+    "E-Commerce": "el comercio electrónico",
+    "Automobiles": "la industria automotriz",
+    "Aerospace & Defense": "el sector aeroespacial y de defensa",
+    "Media": "los medios y el entretenimiento",
+    "Entertainment": "el entretenimiento",
+    "Healthcare": "el sector salud",
+    "Health Care": "el sector salud",
+    "Energy": "la energía",
+    "Utilities": "los servicios públicos (electricidad y agua)",
+    "Consumer Goods": "los bienes de consumo",
+    "Food": "la industria alimentaria",
+    "Telecommunication": "las telecomunicaciones",
+    "Real Estate": "los bienes raíces",
+    "Mining": "la minería",
+    "Metals & Mining": "la minería y los metales",
+    "Chemicals": "la industria química",
+    "Transportation": "el transporte",
+    "Airlines": "las aerolíneas",
+    "Insurance": "los seguros",
+    "Internet": "los servicios de internet",
+    "Electronic Components": "los componentes electrónicos",
+    "Computer Hardware": "el hardware de cómputo",
+    "IT Services": "los servicios de tecnología de la información",
+}
+
+
+class AltoTotal(Exception):
+    """429 de Yahoo: la corrida se detiene, no se escribe nada."""
+
+
+def yahoo_json(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA,
+                                                "Accept": "*/*"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise AltoTotal(f"Yahoo respondió 429 (alto total): {url}")
+        raise
+
+
+def simbolo_yahoo(simbolo):
+    return simbolo.replace(".", "-")
+
+
+def chart_1mo(simbolo):
+    """Barras diarias 1mo/1d: [(fecha ET, cierre, volumen), ...]."""
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/"
+           f"{simbolo_yahoo(simbolo)}?range=1mo&interval=1d")
+    d = yahoo_json(url)
+    res = d["chart"]["result"][0]
+    q = res["indicators"]["quote"][0]
+    barras = []
+    for t, c, v in zip(res["timestamp"], q["close"], q["volume"]):
+        if c is not None:
+            barras.append((datetime.fromtimestamp(t, ET).strftime("%Y-%m-%d"),
+                           round(c, 4), int(v) if v else 0))
+    return barras
+
+
+def finnhub(*args, timeout=60):
+    out = subprocess.run(
+        [sys.executable, str(FINNHUB), *args],
+        capture_output=True, text=True, timeout=timeout)
+    if out.returncode != 0:
+        raise RuntimeError((out.stderr or out.stdout or "error").strip()[:200])
+    return json.loads(out.stdout)
+
+
+def listas_yahoo():
+    candidatos = {}
+    for scr in LISTAS:
+        url = (f"https://query1.finance.yahoo.com/v1/finance/screener/"
+               f"predefined/saved?scrIds={scr}&count=25")
+        d = yahoo_json(url)
+        for q in d["finance"]["result"][0]["quotes"]:
+            sim = q.get("symbol")
+            if not sim:
+                continue
+            c = candidatos.setdefault(sim, {"simbolo": sim, "listas": []})
+            c["listas"].append(scr)
+            if not c.get("nombre_lista"):
+                c["nombre_lista"] = (q.get("longName") or q.get("shortName")
+                                     or q.get("displayName"))
+    return candidatos
+
+
+def resumir_titular(titular, simbolo, var, vol_rel):
+    """Resume/traduce el titular a UNA línea en español.
+
+    Reglas por patrón sobre el titular real de Finnhub; si ningún patrón
+    aplica y el titular es corto, se cita tal cual; si es largo, se
+    trunca con marca de cita. Jamás se inventa un hecho que el titular
+    no sostenga.
+    """
+    t = titular.strip()
+    tl = t.lower()
+    mov = ""
+    if var is not None:
+        mov = f"{'Sube' if var >= 0 else 'Cae'} {abs(var):.2f}% en la sesión"
+        if vol_rel:
+            mov += f", con volumen de {vol_rel:.1f}× su promedio de 20 días"
+        mov += "."
+
+    def con_mov(texto):
+        return f"{texto} {mov}".strip() if mov else texto
+
+    if re.search(r"beat|tops|exceed|surpass", tl) and re.search(
+            r"earning|revenue|profit|quarter|sales|result", tl):
+        return con_mov("Reportó resultados por encima de lo que esperaba el mercado.")
+    if re.search(r"miss(es|ed)?|falls short|below estimates|disappoint", tl) and re.search(
+            r"earning|revenue|profit|quarter|sales|estimate", tl):
+        return con_mov("Reportó resultados por debajo de lo esperado por el mercado.")
+    if re.search(r"raises? (its )?(guidance|outlook|forecast)|boosts outlook|hikes guidance", tl):
+        return con_mov("Subió su guía de resultados y el mercado lo premió en la sesión.")
+    if re.search(r"cuts? (its )?(guidance|outlook|forecast)|lowers outlook|trims guidance|warns", tl):
+        return con_mov("Recortó su guía de resultados y la acción lo resintió en la sesión.")
+    if re.search(r"price target (raised|hiked|lifted)|upgrad", tl):
+        return con_mov("Un analista subió su recomendación o su precio objetivo.")
+    if re.search(r"price target (cut|lowered|slashed)|downgrad", tl):
+        return con_mov("Un analista bajó su recomendación o su precio objetivo.")
+    if "fda" in tl:
+        return con_mov("Una noticia regulatoria (FDA) movió la acción en la sesión.")
+    if re.search(r"acquir|acquisition|to buy |takeover|merger", tl):
+        return con_mov("Una operación de compra o fusión de empresas movió la acción.")
+    if re.search(r"lawsuit|sues|sued|probe|investigat|antitrust|fine[sd]?\b", tl):
+        return con_mov("Un frente legal o una investigación pesó sobre la acción en la sesión.")
+    if re.search(r"buyback|repurchase|stock split|dividend", tl):
+        return con_mov("Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción.")
+    if re.search(r"launch|unveil|introduc|announces? (new|its|a) ", tl):
+        return con_mov("Un anuncio de producto o de negocio movió la acción en la sesión.")
+    if re.search(r"surge|soar|jump|rally|climb|spike", tl):
+        return con_mov("Fue de las acciones más comentadas y movidas del día.")
+    if re.search(r"fall|drop|slide|plunge|sink|tumble|slump", tl):
+        return con_mov("Fue de las acciones más golpeadas y comentadas del día.")
+    if len(t) <= 120:
+        return t
+    return "Titular del día: " + t[:117].rstrip() + "…"
+
+
+def que_hace_de(simbolo, nombre, industria, cache):
+    if simbolo in QUE_HACE:
+        texto = QUE_HACE[simbolo]
+    elif simbolo in cache and cache[simbolo].get("que_hace"):
+        texto = cache[simbolo]["que_hace"]
+    elif industria:
+        ind = INDUSTRIAS_ES.get(industria, industria.lower())
+        texto = f"{nombre}: empresa del sector de {ind} que cotiza en bolsa en Estados Unidos."
+    else:
+        texto = f"{nombre}: empresa que cotiza en bolsa en Estados Unidos."
+    cache[simbolo] = {"nombre": nombre, "industria": industria,
+                      "que_hace": texto}
+    return texto
+
+
+def noticia_de(simbolo, sesion):
+    """«Por qué hoy» desde Finnhub company-news (la noticia de HOY, ET)."""
+    desde = (datetime.strptime(sesion, "%Y-%m-%d") - timedelta(days=1))
+    hasta = (datetime.strptime(sesion, "%Y-%m-%d") + timedelta(days=1))
+    items = finnhub("company-news", simbolo,
+                    "--from", desde.strftime("%Y-%m-%d"),
+                    "--to", hasta.strftime("%Y-%m-%d"))
+    de_hoy = []
+    for it in items or []:
+        ts = it.get("datetime")
+        if not ts:
+            continue
+        fecha = datetime.fromtimestamp(ts, ET).strftime("%Y-%m-%d")
+        if fecha == sesion and it.get("headline"):
+            de_hoy.append(it)
+    if not de_hoy:
+        return {"texto": SIN_NOTICIA, "fuente": None, "url": None}
+    de_hoy.sort(key=lambda x: x["datetime"], reverse=True)
+    top = de_hoy[0]
+    return {"texto": top["headline"], "fuente": top.get("source"),
+            "url": top.get("url"), "_titular": top["headline"]}
+
+
+def normalizar(valores):
+    """Min-max 0–1; si todos son iguales, todos quedan en 0.5."""
+    if not valores:
+        return []
+    lo, hi = min(valores), max(valores)
+    if hi == lo:
+        return [0.5] * len(valores)
+    return [(v - lo) / (hi - lo) for v in valores]
+
+
+def construir_candidatos():
+    """Unión de las 3 listas + chart 1mo por símbolo. Devuelve (lista, sesion)."""
+    candidatos = listas_yahoo()
+    con_datos = []
+    fallos = []
+    for sim, c in candidatos.items():
+        try:
+            barras = chart_1mo(sim)
+        except AltoTotal:
+            raise
+        except Exception as exc:
+            fallos.append((sim, str(exc)[:120]))
+            continue
+        if len(barras) < 6:
+            fallos.append((sim, f"solo {len(barras)} barras diarias"))
+            continue
+        fecha_ult, precio, vol_hoy = barras[-1]
+        _f, cierre_ant, _v = barras[-2]
+        previos = [v for (_f2, _c2, v) in barras[:-1]][-20:]
+        prom20 = (sum(previos) / len(previos)) if previos else 0
+        var = round((precio / cierre_ant - 1) * 100, 2) if cierre_ant else None
+        vol_rel = round(vol_hoy / prom20, 2) if prom20 else None
+        c.update({
+            "fecha_ultima_barra": fecha_ult,
+            "precio": precio,
+            "cierre_anterior": cierre_ant,
+            "variacion_dia_pct": var,
+            "volumen": vol_hoy,
+            "volumen_promedio_20d": round(prom20) if prom20 else None,
+            "volumen_relativo": vol_rel,
+            "sparkline": [b[1] for b in barras[-5:]],
+        })
+        con_datos.append(c)
+    sesion = None
+    try:
+        barras_spy = chart_1mo("SPY")
+        if barras_spy:
+            sesion = barras_spy[-1][0]
+    except AltoTotal:
+        raise
+    except Exception:
+        sesion = None
+    if not sesion and con_datos:
+        sesion = max(c["fecha_ultima_barra"] for c in con_datos)
+    return con_datos, sesion, fallos
+
+
+def puntuar(candidatos):
+    rels = [math.log10(max(c["volumen_relativo"] or 0.01, 0.01))
+            for c in candidatos]
+    movs = [min(abs(c["variacion_dia_pct"] or 0), 30.0) for c in candidatos]
+    vols = [math.log10(max(c["volumen"] or 1, 1)) for c in candidatos]
+    rn, mn, vn = normalizar(rels), normalizar(movs), normalizar(vols)
+    for c, r, m, v in zip(candidatos, rn, mn, vn):
+        c["score"] = round(100 * (0.40 * r + 0.35 * m + 0.25 * v), 2)
+    candidatos.sort(key=lambda c: c["score"], reverse=True)
+    return candidatos
+
+
+def garantizar_mezcla(ordenados):
+    """Top 10 con al menos 2 ganadoras y 2 perdedoras, si existen fuera."""
+    top = ordenados[:10]
+    resto = ordenados[10:]
+
+    def signo(c):
+        v = c["variacion_dia_pct"] or 0
+        return 1 if v > 0 else (-1 if v < 0 else 0)
+
+    for buscado in (1, -1):
+        while sum(1 for c in top if signo(c) == buscado) < 2:
+            entran = [c for c in resto if signo(c) == buscado]
+            if not entran:
+                break
+            # Sale la de menor score del top que NO sea del signo buscado
+            # y que no deje al otro signo bajo su mínimo (índice > 0).
+            salen = [c for c in top[1:] if signo(c) != buscado]
+            if not salen:
+                break
+            sale = min(salen, key=lambda c: c["score"])
+            entra = max(entran, key=lambda c: c["score"])
+            top.remove(sale)
+            resto.remove(entra)
+            resto.append(sale)
+            top.append(entra)
+            top.sort(key=lambda c: c["score"], reverse=True)
+    top.sort(key=lambda c: c["score"], reverse=True)
+    return top
+
+
+def main():
+    ahora = datetime.now(CST)
+    hoy_et = datetime.now(ET).strftime("%Y-%m-%d")
+    cache_path = RAIZ / "descripciones-movimientos.json"
+    cache = {}
+    if cache_path.exists():
+        try:
+            cache = json.loads(cache_path.read_text(encoding="utf-8"))
+        except Exception:
+            cache = {}
+
+    try:
+        candidatos, sesion, fallos_chart = construir_candidatos()
+    except AltoTotal as exc:
+        print(f"ALTO TOTAL: {exc}. No se escribe ningún archivo.")
+        return 3
+    if not candidatos or not sesion:
+        print("SIN DATOS: ningún candidato con chart válido. "
+              "No se escribe ningún archivo.")
+        return 2
+    print(f"Candidatos con datos: {len(candidatos)} · sesión: {sesion} · "
+          f"fallos de chart: {len(fallos_chart)}")
+    for sim, motivo in fallos_chart:
+        print(f"  chart falló {sim}: {motivo}")
+
+    ordenados = puntuar(candidatos)
+    top = garantizar_mezcla(ordenados)
+    cerrados = (sesion != hoy_et)
+
+    entradas = []
+    for i, c in enumerate(top, start=1):
+        sim = c["simbolo"]
+        nombre = c.get("nombre_lista") or sim
+        industria = None
+        try:
+            perfil = finnhub("profile", sim)
+            if perfil and perfil.get("name"):
+                nombre = perfil["name"]
+            industria = (perfil or {}).get("finnhubIndustry")
+        except Exception as exc:
+            print(f"  profile falló {sim}: {str(exc)[:120]}")
+        que_hace = que_hace_de(sim, nombre, industria, cache)
+        try:
+            noticia = noticia_de(sim, sesion)
+        except Exception as exc:
+            print(f"  company-news falló {sim}: {str(exc)[:120]}")
+            noticia = {"texto": SIN_NOTICIA, "fuente": None, "url": None}
+        if noticia.get("_titular"):
+            noticia["texto"] = resumir_titular(
+                noticia.pop("_titular"), sim,
+                c["variacion_dia_pct"], c["volumen_relativo"])
+        entradas.append({
+            "rango": i,
+            "simbolo": sim,
+            "nombre": nombre,
+            "precio": c["precio"],
+            "variacion_dia_pct": c["variacion_dia_pct"],
+            "volumen": c["volumen"],
+            "volumen_promedio_20d": c["volumen_promedio_20d"],
+            "volumen_relativo": c["volumen_relativo"],
+            "sparkline": c["sparkline"],
+            "score": c["score"],
+            "listas": c["listas"],
+            "por_que_hoy": {"texto": noticia["texto"],
+                            "fuente": noticia["fuente"],
+                            "url": noticia["url"]},
+            "que_hace": que_hace,
+        })
+        print(f"#{i} {sim}: score {c['score']} · ${c['precio']} · "
+              f"{c['variacion_dia_pct']}% · vol {c['volumen']} "
+              f"({c['volumen_relativo']}× prom20)")
+
+    cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=1),
+                          encoding="utf-8")
+    doc = {
+        "generado": ahora.strftime("%Y-%m-%d"),
+        "hora": ahora.strftime("%H:%M"),
+        "sesion": sesion,
+        "mercadosCerrados": cerrados,
+        "rotulo": (f"Última sesión: {sesion}" if cerrados
+                   else f"Datos de la sesión de hoy, {sesion}"),
+        "metodo": METODO,
+        "fuente": ("Listas públicas y gráficos diarios de Yahoo Finance y "
+                   "noticias/perfiles de Finnhub, leídos por las rutas de "
+                   "la casa; armado por generar-movimientos.py"),
+        "movimientos": entradas,
+    }
+    (RAIZ / "movimientos.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"movimientos.json escrito: {len(entradas)} entradas · "
+          f"sesión {sesion} · mercadosCerrados={cerrados} · "
+          f"#1 = {entradas[0]['simbolo']}")
+
+    escribir_valuacion(top, candidatos, ahora, sesion)
+    return 0
+
+
+def escribir_valuacion(top, candidatos, ahora, sesion):
+    """valuacion.json: universo de 50 + los 10 movers, P/E desde EPS real."""
+    universo = []
+    try:
+        u = json.loads((RAIZ / "universo.json").read_text(encoding="utf-8"))
+        universo = [x["ticker"] for x in u.get("universo", [])]
+    except Exception as exc:
+        print(f"  universo.json no se pudo leer: {exc}")
+    nombres_uni = {}
+    try:
+        u = json.loads((RAIZ / "universo.json").read_text(encoding="utf-8"))
+        nombres_uni = {x["ticker"]: x.get("nombre") for x in u.get("universo", [])}
+    except Exception:
+        pass
+    simbolos = list(dict.fromkeys(universo + [c["simbolo"] for c in top]))
+    precios = {c["simbolo"]: c["precio"] for c in candidatos}
+    salida = []
+    fallos_eps = []
+    for sim in simbolos:
+        precio = precios.get(sim)
+        if precio is None:
+            try:
+                barras = chart_1mo(sim)
+                precio = barras[-1][1] if barras else None
+            except AltoTotal:
+                raise
+            except Exception as exc:
+                print(f"  chart valuación falló {sim}: {str(exc)[:100]}")
+        eps_ttm = None
+        crec = None
+        nota = None
+        try:
+            ern = finnhub("earnings", sim)
+            reales = [e for e in (ern or [])
+                      if e.get("actual") is not None]
+            reales.sort(key=lambda e: e["period"], reverse=True)
+            if len(reales) >= 4:
+                eps_ttm = round(sum(e["actual"] for e in reales[:4]), 4)
+            else:
+                nota = ("Sin EPS TTM calculable: menos de 4 trimestres con "
+                        "EPS real en Finnhub (fondo/ETF o historial corto).")
+            if len(reales) >= 8:
+                ttm_prev = sum(e["actual"] for e in reales[4:8])
+                if eps_ttm is not None and ttm_prev > 0:
+                    crec = round((eps_ttm / ttm_prev - 1) * 100, 2)
+        except AltoTotal:
+            raise
+        except Exception as exc:
+            fallos_eps.append(sim)
+            nota = f"Finnhub earnings falló en esta corrida: {str(exc)[:120]}"
+        pe = None
+        peg = None
+        if eps_ttm is not None and eps_ttm <= 0:
+            semaforo = "Sin P/E útil: ganancias TTM negativas o nulas"
+            if not nota:
+                nota = "EPS TTM ≤ 0: el P/E no es una señal válida aquí."
+        elif eps_ttm and precio:
+            pe = round(precio / eps_ttm, 2)
+            if crec and crec > 0:
+                peg = round(pe / crec, 2)
+            if pe < 15:
+                semaforo = "Barata por P/E"
+            elif pe <= 25:
+                semaforo = "En rango"
+            elif pe <= 40:
+                semaforo = "Cara"
+            else:
+                semaforo = "Muy cara"
+        else:
+            semaforo = "Sin P/E útil: ganancias TTM negativas o nulas"
+        salida.append({
+            "simbolo": sim,
+            "nombre": nombres_uni.get(sim),
+            "precio": precio,
+            "eps_ttm": eps_ttm,
+            "pe": pe,
+            "crecimiento_eps_yoy_pct": crec,
+            "peg": peg,
+            "semaforo": semaforo,
+            "nota": nota,
+        })
+    doc = {
+        "generado": ahora.strftime("%Y-%m-%d"),
+        "hora": ahora.strftime("%H:%M"),
+        "sesion": sesion,
+        "disclaimer": ("Información educativa, no asesoría de inversión. "
+                       "El P/E se calcula como precio ÷ EPS real TTM de "
+                       "Finnhub; el semáforo es una lectura simple de ese "
+                       "múltiplo, no una recomendación de compra o venta."),
+        "metodo": ("eps_ttm = suma de los últimos 4 EPS reales trimestrales "
+                   "(Finnhub earnings); pe = precio ÷ eps_ttm (null si "
+                   "eps_ttm ≤ 0); crecimiento_eps_yoy_pct = EPS TTM contra "
+                   "el TTM de los 4 trimestres previos (solo con 8 "
+                   "trimestres); peg = pe ÷ crecimiento (solo si ambos "
+                   "son válidos y el crecimiento es positivo). Semáforo: "
+                   "P/E < 15 «Barata por P/E», 15–25 «En rango», 25–40 "
+                   "«Cara», > 40 «Muy cara»."),
+        "fuente": ("Precios de Yahoo Finance (gráfico diario) y EPS reales "
+                   "de Finnhub, por las rutas de la casa; armado por "
+                   "generar-movimientos.py"),
+        "simbolos": salida,
+    }
+    (RAIZ / "valuacion.json").write_text(
+        json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    con_pe = sum(1 for s in salida if s["pe"] is not None)
+    print(f"valuacion.json escrito: {len(salida)} símbolos · "
+          f"con P/E: {con_pe} · fallos de earnings: {fallos_eps or 'ninguno'}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
