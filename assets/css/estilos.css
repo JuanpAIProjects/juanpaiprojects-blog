@@ -1158,6 +1158,18 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 
 .previa-tira-nota { font-size: 0.85rem; color: var(--sobre-tinta-tenue); }
 
+/* Recibo de La Previa en el blog (11 dic 2026): en escritorio la tabla
+   de rendición se queda; a ≤620 px se apila por marca, sin partir
+   palabras jamás. */
+.recibo-tabla { border-collapse: collapse; width: 100%; overflow-wrap: break-word; }
+.recibo-tabla th, .recibo-tabla td { overflow-wrap: break-word; }
+@media (max-width: 620px) {
+  .recibo-tabla, .recibo-tabla tbody, .recibo-tabla tr, .recibo-tabla td { display: block; width: 100%; box-sizing: border-box; }
+  .recibo-tabla thead { display: none; }
+  .recibo-tabla tr { margin-bottom: 0.6rem; }
+  .recibo-tabla td { white-space: normal; }
+}
+
 /* El #previa-form DENTRO de la tarjeta .previa-hoy de la portada:
    la tarjeta ya trae el fondo teal, la franja dorada y la sombra,
    así que la tira se presenta sin su propio fondo ni sombra y con
@@ -3080,3 +3092,20 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .animo-escala { display: flex; justify-content: space-between;
   font-size: .78rem; opacity: .75; margin: .35rem 0 .8rem; }
 .animo-nota { font-size: .85rem; opacity: .8; margin-top: .6rem; }
+
+/* === FORMATO UNIVERSO 2026-12-11 (P1 P2 P3 P5) === */
+.chip-veredicto{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-weight:800;font-size:.82em;letter-spacing:.02em;color:#fff}
+.chip-ok{background:var(--verde)} .chip-no{background:var(--coral)} .chip-abierto{background:var(--dorado)}
+.termometro-barras{margin:1rem 0;padding:1rem;border:1px solid var(--borde);border-radius:12px;background:var(--crema-2)}
+.termometro-fila{margin:.55rem 0}.termometro-fila .tf-etq{display:flex;justify-content:space-between;font-weight:700}
+.termometro-fila .tf-pct{font-family:var(--titular);font-size:1.35rem;font-weight:900}
+.barra-riel{height:14px;background:#D8CCB2;border-radius:999px;overflow:hidden}
+.barra-riel>span{display:block;height:100%}.barra-kalshi{background:var(--tinta)} .barra-poly{background:var(--dorado)}
+.termometro-div{font-weight:800;color:var(--coral)} .termometro-fuente{font-size:.85rem;color:var(--tinta-tenue)}
+.cifras-dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:1rem 0}
+.cifra-dia{border:1px solid var(--borde);border-top:5px solid var(--verde);border-radius:10px;padding:.7rem;background:var(--crema-2)}
+.cifra-dia .cd-val{font-family:var(--titular);font-size:1.5rem;font-weight:900}.cifra-dia .cd-etq{font-size:.85rem;color:var(--tinta-tenue)}
+@media (prefers-color-scheme: dark){
+ :root{--crema:#062A33;--crema-2:#0B3A45;--crema-3:#0B4A57;--tinta:#EFE6D5;--tinta-suave:#C9D8CE;--tinta-tenue:#93ACA0;--borde:#33555F;--borde-suave:#33555F;--hover:#0B4A57}
+ body{background:var(--crema);color:var(--tinta)}
+}

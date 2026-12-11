@@ -624,9 +624,10 @@
       lista.innerHTML = d.eventos.filter(function (e) { return e && e.evento && isFinite(e.kalshi) && isFinite(e.polymarket); }).map(function (e) {
         var div = Math.abs(e.kalshi - e.polymarket);
         return '<li><span class="pulso-etq">' + esc(e.evento) + '</span>' +
-          '<span class="pulso-val">Kalshi ' + esc(e.kalshi) + "% · Polymarket " + esc(e.polymarket) + "%</span>" +
-          (div >= 10 ? '<span class="termo-div">Divergencia de ' + div + " pts: los dos mercados no se creen lo mismo</span>" : "") +
-          "</li>";
+          '<span class="termometro-barras"><span class="termometro-fila"><span class="tf-etq">Kalshi <span class="tf-pct">' + esc(e.kalshi) + '%</span></span><span class="barra-riel"><span class="barra-kalshi" style="width:' + esc(e.kalshi) + '%"></span></span></span>' +
+          '<span class="termometro-fila"><span class="tf-etq">Polymarket <span class="tf-pct">' + esc(e.polymarket) + '%</span></span><span class="barra-riel"><span class="barra-poly" style="width:' + esc(e.polymarket) + '%"></span></span></span>' +
+          (div >= 10 ? '<span class="termometro-div">Divergencia de ' + div + ' pts</span>' : '') +
+          '<span class="termometro-fuente">Fuente: Kalshi y Polymarket · ' + esc(d.hora || '') + '</span></span></li>';
       }).join("");
       if (!lista.children.length) return;
       registrarPanel("panel-termo");
