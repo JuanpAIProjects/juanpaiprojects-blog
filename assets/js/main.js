@@ -818,7 +818,12 @@
   // bloque no aparece y la portada abre con el río.
   function pintarPrincipal() {
     var caja = document.getElementById("principal");
-    if (!caja) return;
+    // El héroe «En desarrollo» solo existe en la portada, como
+    // <article id="principal"> con sus sub-elementos (principal-titulo
+    // y familia). Sin ellos, #principal es otra cosa — en del-dia.html
+    // era el <main> entero de la página, y este bloque lo ocultaba con
+    // hidden=true: el archivo de La sobremesa no pintaba (11 dic 2026).
+    if (!caja || !document.getElementById("principal-titulo")) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     function traer(nombre) {
       return cargarJSON(nombre).catch(function () { return null; });
