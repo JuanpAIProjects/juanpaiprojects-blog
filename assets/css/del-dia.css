@@ -16,3 +16,51 @@
 @media (min-width:621px){ .dd-rejilla{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (min-width:1100px){ .dd-rejilla{ grid-template-columns:repeat(4,minmax(0,1fr)); } }
 @media (max-width:620px){ .dd-rejilla{ gap:.75rem; } .dd-tarjeta{ padding:.85rem .95rem; } }
+
+/* ---------- Buscador y filtros del archivo (11 dic 2026) ----------
+   del-dia.html usa las clases .herr-* del sistema de herramientas,
+   pero esta hoja no las definia y buscador y chips caian a los
+   estilos por defecto del navegador. Aqui viven con los tokens de
+   la casa, espejo de herramientas.css (buscador crema con borde
+   teal; chips pill teal que se llenan al activarse). */
+.herr-busca { margin: 1.1rem 0 0.9rem; }
+.herr-busca input[type="search"],
+#dd-busca {
+  font: inherit;
+  padding: 0.55rem 0.8rem;
+  border: 1.5px solid #00343F;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 24rem;
+  background: #FBF7EE;
+  color: #00343F;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.herr-busca input[type="search"]:focus-visible,
+#dd-busca:focus-visible { outline: 2px solid #00343F; outline-offset: 2px; }
+.herr-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 1.2rem;
+}
+.herr-chip {
+  font: inherit;
+  font-weight: 600;
+  border: 1.5px solid #00343F;
+  background: transparent;
+  color: #00343F;
+  border-radius: 999px;
+  padding: 0.5rem 1.05rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.herr-chip:hover { background: rgba(0, 52, 63, 0.08); }
+.herr-chip:focus-visible { outline: 2px solid #00343F; outline-offset: 2px; }
+.herr-chip.activo { background: #00343F; color: #EFE6D5; }
+@media (max-width: 620px) {
+  .herr-busca input[type="search"],
+  #dd-busca { max-width: 100%; }
+}
