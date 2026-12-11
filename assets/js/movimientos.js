@@ -94,11 +94,15 @@
       var lista = (d && Array.isArray(d.movimientos)) ? d.movimientos : [];
       if (!lista.length) return;
       if (nota) {
+        var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+        var esHoy = d.sesion === hoyMX;
         nota.textContent = "Ranking por volumen relativo, movimiento del " +
           "día y volumen total · " +
           (d.mercadosCerrados
             ? "Última sesión: " + fechaLarga(d.sesion)
-            : "Datos de la sesión del " + fechaLarga(d.sesion));
+            : esHoy
+              ? "Datos de la sesión de hoy, en curso · " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : "")
+              : "Última sesión cerrada: " + fechaLarga(d.sesion));
       }
       caja.innerHTML = lista.map(tarjeta).join("");
     })

@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/estilos.css?v=49">
   <link rel="stylesheet" href="assets/css/movimientos.css?v=2">
   <link rel="stylesheet" href="assets/css/del-dia.css?v=1">
+  <link rel="stylesheet" href="assets/css/termometros.css?v=1">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -194,10 +195,6 @@
             <div id="macro-spark-svg"></div>
           </div>
         </div>
-        <div class="tablero-panel" id="panel-termo" data-titulo="Termómetro de la Fed" hidden>
-
-          <ul class="pulso-lista" id="termo-lista"></ul>
-        </div>
         <div class="tablero-panel" id="panel-animo" data-titulo="Ánimo del mercado" hidden>
           <div class="animo-cuerpo">
             <p class="animo-cifra"><strong id="animo-valor">—</strong> <span id="animo-etiqueta"></span></p>
@@ -216,6 +213,70 @@
       </div>
       </div>
       <p class="tablero-nota">Datos de mercado con retraso, no en tiempo real. ¿Cada cuánto se actualiza? Varias veces al día: antes de la apertura (como a las 6:00–7:00), a media mañana (como a las 10:00), a mediodía (como a las 12:15) y después en barridos cada 4 horas (como a las 14:00, 18:00 y 22:00), siempre que un dato se haya movido 0.3 puntos o más. La hora de arriba es la del último refresco real. Y el mercado ya casi no duerme: opera en sesión extendida casi todo el día, así que los precios se siguen moviendo y refrescando después de las 15:00 — esa hora solo marca el cierre oficial de la sesión regular, no el fin de las actualizaciones. Contenido informativo y educativo; no es asesoría ni recomendación de inversión. <a href="asi-verificamos.html">Cómo verificamos y aviso legal</a></p>
+    </section>
+
+    <!-- TERMÓMETROS (11 dic 2026, decisión de Juanpa: «que esté vivo
+         cada byte»): tres medidores visuales con zonas de color y
+         marcadores, pintados por termometros.js desde
+         termometros.json (armado por refrescar-franja.py en cada
+         pasada que toca datos: La Previa, generador y breaking).
+         (1) Fed: Kalshi y Polymarket como DOS marcadores del mismo
+         medidor, con su divergencia y hora de lectura. (2) Índice
+         del Miedo: el VIX en vivo sobre escala 0–100 con zonas.
+         (3) Recesión: curva 10−2 de FRED con su fecha de dato.
+         Solo se pinta si el JSON es de hoy: jamás un medidor viejo
+         disfrazado de actual. Sustituye al viejo panel de texto del
+         Termómetro dentro del Tablero. -->
+    <section class="seccion contenedor revelar" id="termometros" hidden aria-label="Termómetros del mercado">
+      <div class="seccion-encabezado">
+        <h2>Termómetros</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota" id="termometros-sello"></span>
+      </div>
+      <div class="tm-rejilla">
+        <article class="tm-tarjeta" id="tm-fed" hidden>
+          <p class="tm-titulo">Termómetro de la Fed</p>
+          <p class="tm-evento" id="tm-fed-evento"></p>
+          <div class="tm-medidor" role="img" id="tm-fed-medidor">
+            <span class="tm-zona" style="left:0;width:50%;background:#E8DFC9"></span>
+            <span class="tm-zona" style="left:50%;width:30%;background:#BFD8C8"></span>
+            <span class="tm-zona" style="left:80%;width:20%;background:#1D6A4A"></span>
+            <span class="tm-marca tm-marca-kalshi" id="tm-fed-kalshi"></span>
+            <span class="tm-marca tm-marca-poly" id="tm-fed-poly"></span>
+          </div>
+          <p class="tm-escala"><span>0%</span><span>50%</span><span>100%</span></p>
+          <p class="tm-lecturas" id="tm-fed-lecturas"></p>
+          <p class="tm-fuente" id="tm-fed-fuente"></p>
+        </article>
+        <article class="tm-tarjeta" id="tm-miedo" hidden>
+          <p class="tm-titulo">Índice del miedo</p>
+          <p class="tm-evento">VIX · volatilidad del S&amp;P 500</p>
+          <div class="tm-medidor" role="img" id="tm-miedo-medidor">
+            <span class="tm-zona" style="left:0;width:15%;background:#BFD8C8"></span>
+            <span class="tm-zona" style="left:15%;width:10%;background:#E8DFC9"></span>
+            <span class="tm-zona" style="left:25%;width:15%;background:#F2C48D"></span>
+            <span class="tm-zona" style="left:40%;width:60%;background:#E88B76"></span>
+            <span class="tm-marca tm-marca-vix" id="tm-miedo-marca"></span>
+          </div>
+          <p class="tm-escala"><span>Calma</span><span>Tensión</span><span>Miedo</span><span>Miedo extremo</span></p>
+          <p class="tm-lecturas" id="tm-miedo-lectura"></p>
+          <p class="tm-fuente" id="tm-miedo-fuente"></p>
+        </article>
+        <article class="tm-tarjeta" id="tm-recesion" hidden>
+          <p class="tm-titulo">Termómetro de recesión</p>
+          <p class="tm-evento">Curva de rendimientos · bono 10 años − bono 2 años</p>
+          <div class="tm-medidor" role="img" id="tm-recesion-medidor">
+            <span class="tm-zona" style="left:0;width:50%;background:#E88B76"></span>
+            <span class="tm-zona" style="left:50%;width:50%;background:#BFD8C8"></span>
+            <span class="tm-cero"></span>
+            <span class="tm-marca tm-marca-curva" id="tm-recesion-marca"></span>
+          </div>
+          <p class="tm-escala"><span>−1 pp · invertida</span><span>0</span><span>+1 pp · normal</span></p>
+          <p class="tm-lecturas" id="tm-recesion-lectura"></p>
+          <p class="tm-fuente" id="tm-recesion-fuente"></p>
+        </article>
+      </div>
+      <p class="tm-nota">Las probabilidades de la Fed son precios de mercados de predicción, no pronósticos de la casa. La curva invertida (bajo cero) ha anticipado recesiones; positiva no garantiza nada. Contenido informativo y educativo; no es asesoría de inversión.</p>
     </section>
 
     <section class="seccion contenedor revelar" aria-label="Los 10 que mueven el día">
@@ -633,8 +694,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=55"></script>
-  <script defer src="assets/js/movimientos.js?v=2"></script>
+  <script src="assets/js/main.js?v=56"></script>
+  <script defer src="assets/js/movimientos.js?v=3"></script>
+  <script defer src="assets/js/termometros.js?v=1"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

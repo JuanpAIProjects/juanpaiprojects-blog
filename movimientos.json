@@ -1,281 +1,284 @@
 {
- "generado": "2026-12-10",
- "hora": "16:05",
- "sesion": "2026-12-10",
+ "generado": "2026-12-11",
+ "hora": "10:10",
+ "sesion": "2026-12-11",
  "mercadosCerrados": false,
- "rotulo": "Datos de la sesión de hoy, 2026-12-10",
+ "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-11",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Con mezcla garantizada: al menos 2 ganadoras y 2 perdedoras si las listas las traen.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance y noticias/perfiles de Finnhub, leídos por las rutas de la casa; armado por generar-movimientos.py",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "BIRK",
-   "nombre": "Birkenstock Holding PLC",
-   "precio": 25.01,
-   "variacion_dia_pct": -23.05,
-   "volumen": 20059971,
-   "volumen_promedio_20d": 1681440,
-   "volumen_relativo": 11.93,
+   "simbolo": "GME",
+   "nombre": "GameStop Corp.",
+   "precio": 22.74,
+   "variacion_dia_pct": -9.87,
+   "volumen": 14128382,
+   "volumen_promedio_20d": 7162675,
+   "volumen_relativo": 1.97,
    "sparkline": [
-    33.28,
-    32.66,
-    32.14,
-    32.5,
-    25.01
+    25.7,
+    25.41,
+    25.33,
+    25.23,
+    22.74
    ],
-   "score": 91.99,
+   "score": 80.72,
    "listas": [
+    "most_actives",
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Fue de las acciones más golpeadas y comentadas del día. Cae 23.05% en la sesión, con volumen de 11.9× su promedio de 20 días.",
-    "fuente": "ChartMill",
-    "url": "https://finnhub.io/api/news?id=572a3a0518f91a7e308631f073e88774a953107af73976d24682ac5f45dbb1fa"
+    "texto": "Fue de las acciones más golpeadas y comentadas del día. Cae 9.87% en la sesión, con volumen de 2.0× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": "https://finnhub.io/api/news?id=f1828235ed0b7c3c43282e1e8ff23729a41f880df2579f32b007886eae4c0986"
    },
-   "que_hace": "Fabrica las sandalias Birkenstock, marca alemana de calzado premium."
+   "que_hace": "GameStop Corp.: empresa del sector de el comercio minorista que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "VKTX",
-   "nombre": "Viking Therapeutics, Inc.",
-   "precio": 40.39,
-   "variacion_dia_pct": 15.57,
-   "volumen": 17416359,
-   "volumen_promedio_20d": 3853020,
-   "volumen_relativo": 4.52,
+   "simbolo": "PL",
+   "nombre": "Planet Labs PBC",
+   "precio": 11.0501,
+   "variacion_dia_pct": -10.6,
+   "volumen": 13189311,
+   "volumen_promedio_20d": 8469805,
+   "volumen_relativo": 1.56,
    "sparkline": [
-    34.42,
-    32.03,
-    30.91,
-    34.95,
-    40.39
+    10.75,
+    10.8,
+    11.82,
+    12.36,
+    11.0501
    ],
-   "score": 69.01,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Fue de las acciones más comentadas y movidas del día. Sube 15.57% en la sesión, con volumen de 4.5× su promedio de 20 días.",
-    "fuente": "Yahoo",
-    "url": "https://finnhub.io/api/news?id=0e71819b7d33b92b0f858a6c902c4bd7c821a3863d67b343b904eb83a7727897"
-   },
-   "que_hace": "Biotecnológica que desarrolla tratamientos contra la obesidad y enfermedades metabólicas."
-  },
-  {
-   "rango": 3,
-   "simbolo": "UEC",
-   "nombre": "Uranium Energy Corp.",
-   "precio": 5.05,
-   "variacion_dia_pct": -15.83,
-   "volumen": 27466652,
-   "volumen_promedio_20d": 10558890,
-   "volumen_relativo": 2.6,
-   "sparkline": [
-    6.08,
-    5.91,
-    6.03,
-    6.0,
-    5.05
-   ],
-   "score": 64.72,
+   "score": 78.68,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Cae 15.83% en la sesión, con volumen de 2.6× su promedio de 20 días.",
-    "fuente": "ChartMill",
-    "url": "https://finnhub.io/api/news?id=58273cc6dbec7c93aabd1d7535b1996a62cb64d57c0411a27dfd0d557212a755"
-   },
-   "que_hace": "Minera de uranio de Estados Unidos, insumo del combustible nuclear."
-  },
-  {
-   "rango": 4,
-   "simbolo": "PL",
-   "nombre": "Planet Labs PBC",
-   "precio": 12.36,
-   "variacion_dia_pct": 4.57,
-   "volumen": 35114566,
-   "volumen_promedio_20d": 6989960,
-   "volumen_relativo": 5.02,
-   "sparkline": [
-    11.31,
-    10.75,
-    10.8,
-    11.82,
-    12.36
-   ],
-   "score": 54.97,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 4.57% con un volumen de 5.02× su promedio de 20 días. El mercado en conjunto va -2.93% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
+    "texto": "Fue de las acciones más golpeadas y comentadas del día. Cae 10.60% en la sesión, con volumen de 1.6× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": "https://finnhub.io/api/news?id=b3676bc3a3fc8eea453ca752eb33f240f22a9dd56a3a671a1a228bfe0dad49e0"
    },
    "que_hace": "Planet Labs PBC: empresa del sector de los servicios profesionales que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 5,
-   "simbolo": "SYM",
-   "nombre": "Symbotic Inc.",
-   "precio": 31.97,
-   "variacion_dia_pct": -10.17,
-   "volumen": 6942988,
-   "volumen_promedio_20d": 2203800,
-   "volumen_relativo": 3.15,
+   "rango": 3,
+   "simbolo": "ALK",
+   "nombre": "Alaska Air Group Inc",
+   "precio": 39.645,
+   "variacion_dia_pct": 13.08,
+   "volumen": 2167377,
+   "volumen_promedio_20d": 2866655,
+   "volumen_relativo": 0.76,
    "sparkline": [
-    39.3,
-    36.95,
-    36.55,
-    35.59,
-    31.97
+    34.76,
+    34.18,
+    35.76,
+    35.06,
+    39.645
    ],
-   "score": 53.62,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 10.17% con un volumen de 3.15× su promedio de 20 días. El mercado en conjunto va -2.93% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Symbotic Inc.: empresa del sector de la maquinaria industrial que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 6,
-   "simbolo": "CIEN",
-   "nombre": "Ciena Corporation",
-   "precio": 233.57,
-   "variacion_dia_pct": -11.61,
-   "volumen": 6403616,
-   "volumen_promedio_20d": 2790210,
-   "volumen_relativo": 2.3,
-   "sparkline": [
-    278.01,
-    270.39,
-    263.74,
-    264.25,
-    233.57
-   ],
-   "score": 52.17,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Reportó resultados por debajo de lo esperado por el mercado. Cae 11.61% en la sesión, con volumen de 2.3× su promedio de 20 días.",
-    "fuente": "Yahoo",
-    "url": "https://finnhub.io/api/news?id=81f9f1e855d0085616184395a79a29e91e54cd05753fed38194f5f5ccc8f8493"
-   },
-   "que_hace": "Fabrica equipo de redes ópticas que mueve el tráfico de internet entre centros de datos."
-  },
-  {
-   "rango": 7,
-   "simbolo": "NIO",
-   "nombre": "NIO Inc.",
-   "precio": 2.48,
-   "variacion_dia_pct": 7.36,
-   "volumen": 101516018,
-   "volumen_promedio_20d": 56512885,
-   "volumen_relativo": 1.8,
-   "sparkline": [
-    2.4,
-    2.37,
-    2.32,
-    2.31,
-    2.48
-   ],
-   "score": 51.34,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 7.36% con un volumen de 1.8× su promedio de 20 días. El mercado en conjunto va -2.93% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado."
-  },
-  {
-   "rango": 8,
-   "simbolo": "SKYD",
-   "nombre": "Skydance Corporation",
-   "precio": 6.93,
-   "variacion_dia_pct": 7.44,
-   "volumen": 32839254,
-   "volumen_promedio_20d": 13580285,
-   "volumen_relativo": 2.42,
-   "sparkline": [
-    6.41,
-    6.44,
-    6.52,
-    6.45,
-    6.93
-   ],
-   "score": 51.23,
+   "score": 68.12,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 7.44% con un volumen de 2.42× su promedio de 20 días. El mercado en conjunto va -2.93% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 13.08% con un volumen de 0.76× su promedio de 20 días. El mercado en conjunto va +0.69% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Es SkyWater Technology, una fundición de chips estadounidense enfocada en defensa y sectores regulados."
+   "que_hace": "Alaska Air Group Inc: empresa del sector de las aerolíneas que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 4,
+   "simbolo": "LTM",
+   "nombre": "LATAM Airlines Group SA",
+   "precio": 53.47,
+   "variacion_dia_pct": 9.59,
+   "volumen": 830052,
+   "volumen_promedio_20d": 675555,
+   "volumen_relativo": 1.23,
+   "sparkline": [
+    48.03,
+    47.97,
+    50.59,
+    48.79,
+    53.47
+   ],
+   "score": 64.69,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 9.59% con un volumen de 1.23× su promedio de 20 días. El mercado en conjunto va +0.69% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "LATAM Airlines Group SA: empresa del sector de las aerolíneas que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "ULCC",
+   "nombre": "Frontier Group Holdings, Inc.",
+   "precio": 9.34,
+   "variacion_dia_pct": 16.02,
+   "volumen": 1490067,
+   "volumen_promedio_20d": 3630690,
+   "volumen_relativo": 0.41,
+   "sparkline": [
+    8.28,
+    7.75,
+    8.4,
+    8.05,
+    9.34
+   ],
+   "score": 64.35,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 16.02% con un volumen de 0.41× su promedio de 20 días. El mercado en conjunto va +0.69% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Frontier Group Holdings, Inc.: empresa del sector de las aerolíneas que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 6,
+   "simbolo": "AAL",
+   "nombre": "American Airlines Group Inc.",
+   "precio": 12.9147,
+   "variacion_dia_pct": 9.26,
+   "volumen": 30052638,
+   "volumen_promedio_20d": 61433025,
+   "volumen_relativo": 0.49,
+   "sparkline": [
+    11.72,
+    11.54,
+    12.1,
+    11.82,
+    12.9147
+   ],
+   "score": 61.17,
+   "listas": [
+    "most_actives",
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Fue de las acciones más golpeadas y comentadas del día. Sube 9.26% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": "https://finnhub.io/api/news?id=be940beee24e3e8b4fa311932761a66f56806eb9ca3202640723fdbec3a81dbc"
+   },
+   "que_hace": "American Airlines Group Inc.: empresa del sector de las aerolíneas que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "UAL",
+   "nombre": "United Airlines Holdings, Inc.",
+   "precio": 112.8141,
+   "variacion_dia_pct": 10.44,
+   "volumen": 2857508,
+   "volumen_promedio_20d": 4376565,
+   "volumen_relativo": 0.65,
+   "sparkline": [
+    102.0,
+    101.06,
+    106.32,
+    102.15,
+    112.8141
+   ],
+   "score": 60.87,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Sube 10.44% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "ChartMill",
+    "url": "https://finnhub.io/api/news?id=e24281e5fe3b3e31147e0e0ff4b93d594bc9038d5f24063e8ce3af1abefaf60f"
+   },
+   "que_hace": "United Airlines Holdings, Inc.: empresa del sector de las aerolíneas que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "HBAN",
+   "nombre": "Huntington Bancshares Inc",
+   "precio": 13.275,
+   "variacion_dia_pct": -1.96,
+   "volumen": 26344904,
+   "volumen_promedio_20d": 19638240,
+   "volumen_relativo": 1.34,
+   "sparkline": [
+    14.06,
+    14.03,
+    14.02,
+    13.54,
+    13.275
+   ],
+   "score": 59.59,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Cae 1.96% en la sesión, con volumen de 1.3× su promedio de 20 días.",
+    "fuente": "ChartMill",
+    "url": "https://finnhub.io/api/news?id=e24281e5fe3b3e31147e0e0ff4b93d594bc9038d5f24063e8ce3af1abefaf60f"
+   },
+   "que_hace": "Huntington Bancshares Inc: empresa del sector de banking que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 9,
-   "simbolo": "APLD",
-   "nombre": "Applied Digital Corporation",
-   "precio": 11.64,
-   "variacion_dia_pct": -10.8,
-   "volumen": 32167851,
-   "volumen_promedio_20d": 29102440,
-   "volumen_relativo": 1.11,
+   "simbolo": "IREN",
+   "nombre": "IREN Limited",
+   "precio": 12.555,
+   "variacion_dia_pct": -8.62,
+   "volumen": 38423772,
+   "volumen_promedio_20d": 82805970,
+   "volumen_relativo": 0.46,
    "sparkline": [
-    14.49,
-    13.18,
-    12.92,
-    13.05,
-    11.64
+    13.27,
+    13.35,
+    14.29,
+    13.74,
+    12.555
    ],
-   "score": 47.86,
+   "score": 59.58,
    "listas": [
+    "most_actives",
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Cae 10.80% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Cae 8.62% en la sesión, con volumen de 0.5× su promedio de 20 días.",
     "fuente": "Yahoo",
-    "url": "https://finnhub.io/api/news?id=2e546106f11ea4e73b890b97c9e43cad5dfa9b6574f2ec5740384ad0e70e85d3"
+    "url": "https://finnhub.io/api/news?id=99ef3b1a39146a5e79471389b4f11be595766b9a999b406aab50d259f7df57c2"
    },
-   "que_hace": "Applied Digital Corporation: empresa del sector de la tecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "IREN Limited: empresa del sector de la tecnología que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 10,
-   "simbolo": "SBSW",
-   "nombre": "Sibanye Stillwater Ltd",
-   "precio": 7.99,
-   "variacion_dia_pct": -11.32,
-   "volumen": 8899619,
-   "volumen_promedio_20d": 6409595,
-   "volumen_relativo": 1.39,
+   "simbolo": "CORT",
+   "nombre": "Corcept Therapeutics Incorporated",
+   "precio": 76.23,
+   "variacion_dia_pct": 10.4,
+   "volumen": 730392,
+   "volumen_promedio_20d": 956545,
+   "volumen_relativo": 0.76,
    "sparkline": [
-    8.76,
-    8.72,
-    8.56,
-    9.01,
-    7.99
+    71.62,
+    70.07,
+    74.29,
+    69.05,
+    76.23
    ],
-   "score": 47.17,
+   "score": 58.99,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 11.32% con un volumen de 1.39× su promedio de 20 días. El mercado en conjunto va -2.93% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 10.40% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": "https://finnhub.io/api/news?id=8127767499760d718d2359c952be1652309c55aa4a99e9d7d742153784d3e6f1"
    },
-   "que_hace": "Sibanye Stillwater Ltd: empresa del sector de la minería y los metales que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Corcept Therapeutics Incorporated: empresa del sector de la industria farmacéutica que cotiza en bolsa en Estados Unidos."
   }
  ]
 }

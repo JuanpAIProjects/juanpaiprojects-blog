@@ -606,32 +606,10 @@
       registrarPanel("panel-macro");
     });
 
-    traer("termometro.json").then(function (d) {
-      if (!d || d.fecha !== hoyMX) return;
-      var lista = document.getElementById("termo-lista");
-      // EVENTO RESUELTO (pase v2, 9 dic 2026): si el JSON declara
-      // «resuelto», el panel pinta ese estado honesto y fechado en
-      // lugar de las probabilidades de un evento que ya ocurrió —
-      // y el título del panel jamás queda huérfano sobre un vacío
-      // (captura de Juanpa: «TERMÓMETRO DE LA FED» sin nada útil
-      // debajo, con el evento decidido desde las 13:00).
-      if (d.resuelto && d.resuelto.texto) {
-        lista.innerHTML = '<li><span class="pulso-etq">' + esc(d.resuelto.texto) + "</span></li>";
-        registrarPanel("panel-termo");
-        return;
-      }
-      if (!Array.isArray(d.eventos) || !d.eventos.length) return;
-      lista.innerHTML = d.eventos.filter(function (e) { return e && e.evento && isFinite(e.kalshi) && isFinite(e.polymarket); }).map(function (e) {
-        var div = Math.abs(e.kalshi - e.polymarket);
-        return '<li><span class="pulso-etq">' + esc(e.evento) + '</span>' +
-          '<span class="termometro-barras"><span class="termometro-fila"><span class="tf-etq">Kalshi <span class="tf-pct">' + esc(e.kalshi) + '%</span></span><span class="barra-riel"><span class="barra-kalshi" style="width:' + esc(e.kalshi) + '%"></span></span></span>' +
-          '<span class="termometro-fila"><span class="tf-etq">Polymarket <span class="tf-pct">' + esc(e.polymarket) + '%</span></span><span class="barra-riel"><span class="barra-poly" style="width:' + esc(e.polymarket) + '%"></span></span></span>' +
-          (div >= 10 ? '<span class="termometro-div">Divergencia de ' + div + ' pts</span>' : '') +
-          '<span class="termometro-fuente">Fuente: Kalshi y Polymarket · ' + esc(d.hora || '') + '</span></span></li>';
-      }).join("");
-      if (!lista.children.length) return;
-      registrarPanel("panel-termo");
-    });
+    // TERMÓMETRO DE LA FED (11 dic 2026): salió del Tablero — vive
+    // como medidor visual en la sección «Termómetros» de la portada
+    // (termometros.js + termometros.json, con el VIX y la curva).
+    // termometro.json sigue siendo el dato dueño de La Previa.
 
     // ÁNIMO DEL MERCADO (10 dic 2026, §10.20): índice propio de
     // miedo/codicia 0-100 que calcula generar-animo.py en los

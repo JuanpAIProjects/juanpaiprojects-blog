@@ -568,7 +568,7 @@ def main():
         "sesion": sesion,
         "mercadosCerrados": cerrados,
         "rotulo": (f"Última sesión: {sesion}" if cerrados
-                   else f"Datos de la sesión de hoy, {sesion}"),
+                   else f"Datos de la sesión de hoy, en curso · {sesion}"),
         "metodo": METODO,
         "fuente": ("Listas públicas y gráficos diarios de Yahoo Finance y "
                    "noticias/perfiles de Finnhub, leídos por las rutas de "

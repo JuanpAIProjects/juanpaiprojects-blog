@@ -1,0 +1,39 @@
+/* TERMÓMETROS (11 dic 2026): medidores visuales de la portada.
+   Identidad crema de la casa; zonas de color sobrias, marcadores
+   con aguja. Sin librerías. */
+.tm-rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.tm-tarjeta { border: 1px solid var(--borde, #D8CDB4); border-radius: 14px;
+  background: var(--crema-2, #F7F1E3); padding: 1rem 1.1rem 1.1rem; }
+.tm-titulo { font-family: var(--titular, 'Archivo', sans-serif); font-weight: 800;
+  font-size: 1.02rem; color: var(--tinta, #00343F); margin: 0 0 .25rem; }
+.tm-evento { font-size: .86rem; color: var(--tinta-tenue, #5A6B6E); margin: 0 0 .8rem; }
+.tm-medidor { position: relative; height: 16px; border-radius: 8px; overflow: visible;
+  border: 1px solid var(--borde, #D8CDB4); margin: 1.1rem 0 .35rem; }
+.tm-zona { position: absolute; top: 0; height: 100%; }
+.tm-zona:first-child { border-radius: 8px 0 0 8px; }
+.tm-zona:last-of-type { border-radius: 0 8px 8px 0; }
+.tm-cero { position: absolute; left: 50%; top: -4px; width: 2px; height: 24px;
+  background: var(--tinta, #00343F); }
+.tm-marca { position: absolute; top: -6px; width: 4px; height: 28px; border-radius: 2px;
+  transform: translateX(-50%); background: var(--tinta, #00343F); z-index: 2; }
+.tm-marca::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 10px; height: 10px; border-radius: 50%; }
+.tm-marca-kalshi { background: #00343F; } .tm-marca-kalshi::after { top: -13px; background: #00343F; }
+.tm-marca-poly { background: #1D6A4A; } .tm-marca-poly::after { top: 24px; background: #1D6A4A; }
+.tm-marca-vix { background: #D73119; } .tm-marca-vix::after { top: -13px; background: #D73119; }
+.tm-marca-curva { background: #00343F; } .tm-marca-curva::after { top: -13px; background: #00343F; }
+.tm-escala { display: flex; justify-content: space-between; font-size: .72rem;
+  color: var(--tinta-tenue, #5A6B6E); margin: .3rem 0 .6rem; }
+.tm-lecturas { font-size: .92rem; color: var(--tinta, #00343F); margin: 0 0 .4rem;
+  display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.tm-chip { border: 1px solid var(--borde, #D8CDB4); border-radius: 999px;
+  padding: .15rem .6rem; font-size: .82rem; background: #FFFDF6; }
+.tm-div { font-size: .82rem; font-weight: 700; color: var(--coral, #D73119); }
+.tm-fuente { font-size: .78rem; color: var(--tinta-tenue, #5A6B6E); margin: 0; }
+.tm-nota { font-size: .82rem; color: var(--tinta-tenue, #5A6B6E); margin-top: .8rem; }
+@media (max-width: 620px) {
+  .tm-rejilla { grid-template-columns: 1fr; gap: .8rem; }
+  .tm-tarjeta { padding: .9rem .9rem 1rem; }
+  .tm-escala { font-size: .66rem; }
+  .tm-lecturas { font-size: .88rem; }
+}

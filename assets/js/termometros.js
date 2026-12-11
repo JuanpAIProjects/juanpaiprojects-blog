@@ -1,0 +1,65 @@
+/* TERMÓMETROS (11 dic 2026): pinta la sección visual de medidores
+   desde termometros.json — Fed (Kalshi + Polymarket como dos
+   marcadores del mismo medidor), Índice del Miedo (VIX) y Recesión
+   (curva 10−2 de FRED). Solo si el JSON es de HOY (America/Mexico_City):
+   un medidor viejo disfrazado de actual es exactamente el defecto
+   que esta sección vino a matar. Sin librerías. */
+(function () {
+  "use strict";
+  var sec = document.getElementById("termometros");
+  if (!sec) return;
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+  fetch("termometros.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || d.fecha !== hoyMX) return;
+    var alguno = false;
+    if (d.fed && isFinite(d.fed.kalshi) && isFinite(d.fed.polymarket)) {
+      document.getElementById("tm-fed-evento").textContent = d.fed.evento || "";
+      document.getElementById("tm-fed-kalshi").style.left = clamp(Number(d.fed.kalshi), 0, 100) + "%";
+      document.getElementById("tm-fed-poly").style.left = clamp(Number(d.fed.polymarket), 0, 100) + "%";
+      document.getElementById("tm-fed-medidor").setAttribute("aria-label",
+        "Probabilidad del próximo movimiento de la Fed: Kalshi " + d.fed.kalshi + "%, Polymarket " + d.fed.polymarket + "%");
+      var div = Math.abs(Number(d.fed.kalshi) - Number(d.fed.polymarket));
+      document.getElementById("tm-fed-lecturas").innerHTML =
+        '<span class="tm-chip tm-chip-k">Kalshi <strong>' + esc(d.fed.kalshi) + '%</strong></span>' +
+        '<span class="tm-chip tm-chip-p">Polymarket <strong>' + esc(d.fed.polymarket) + '%</strong></span>' +
+        (div >= 1 ? '<span class="tm-div">Divergencia de ' + div + ' pts</span>' : '<span class="tm-div">Sin divergencia</span>');
+      document.getElementById("tm-fed-fuente").textContent =
+        (d.fed.fuente || "Kalshi y Polymarket") + " · leído a las " + (d.fed.hora || d.hora || "");
+      document.getElementById("tm-fed").hidden = false;
+      alguno = true;
+    }
+    if (d.miedo && isFinite(d.miedo.vix)) {
+      var vix = Number(d.miedo.vix);
+      var zona = vix < 15 ? "Calma" : vix < 25 ? "Tensión" : vix < 40 ? "Miedo" : "Miedo extremo";
+      document.getElementById("tm-miedo-marca").style.left = clamp(vix, 0, 100) + "%";
+      document.getElementById("tm-miedo-medidor").setAttribute("aria-label",
+        "Índice del miedo (VIX) en " + vix + ", zona de " + zona);
+      document.getElementById("tm-miedo-lectura").innerHTML =
+        "VIX <strong>" + vix.toFixed(2) + "</strong> · zona de <strong>" + zona.toLowerCase() + "</strong>";
+      document.getElementById("tm-miedo-fuente").textContent =
+        (d.miedo.fuente || "") + " · a las " + (d.miedo.hora || d.hora || "");
+      document.getElementById("tm-miedo").hidden = false;
+      alguno = true;
+    }
+    if (d.recesion && isFinite(d.recesion.spread_pp)) {
+      var sp = Number(d.recesion.spread_pp);
+      var pos = clamp((sp + 1) / 2 * 100, 0, 100);
+      document.getElementById("tm-recesion-marca").style.left = pos + "%";
+      document.getElementById("tm-recesion-medidor").setAttribute("aria-label",
+        "Curva 10 menos 2 años en " + sp + " puntos porcentuales");
+      document.getElementById("tm-recesion-lectura").innerHTML =
+        "Curva en <strong>" + (sp >= 0 ? "+" : "−") + Math.abs(sp).toFixed(2) + " pp</strong> · " +
+        (sp < 0 ? "invertida: señal clásica de recesión" : "positiva: sin la señal clásica de recesión");
+      document.getElementById("tm-recesion-fuente").textContent =
+        (d.recesion.fuente || "") + (d.recesion.fecha_dato ? " · dato del " + d.recesion.fecha_dato : "");
+      document.getElementById("tm-recesion").hidden = false;
+      alguno = true;
+    }
+    if (!alguno) return;
+    document.getElementById("termometros-sello").textContent =
+      "Actualizado a las " + (d.hora || "") + " · cada medidor trae su propia hora y fuente";
+    sec.hidden = false;
+  }).catch(function () {});
+})();
