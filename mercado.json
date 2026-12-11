@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-10",
- "hora": "16:38",
+ "hora": "20:33",
  "items": [
   {
    "etiqueta": "S&P 500",
@@ -41,12 +41,13 @@
   {
    "etiqueta": "NVDA",
    "valor": "−5.5%",
-   "nivel": "$125.57",
+   "nivel": "$125.15",
    "nivel_tipo": "sesion",
-   "hora": "16:38",
+   "hora": "20:33",
    "protagonista": true,
    "motivo": "Protagonista del día · −5.5% hoy; Huang admitió ante el Congreso que chips de Nvidia fueron desviados a China y presentó el plan de propiedad retenida",
-   "fuente": "Cierre del día"
+   "fuente": "Sesión nocturna",
+   "nocturno": true
   },
   {
    "etiqueta": "Inflación (IPC) nov.",
@@ -56,5 +57,6 @@
    "cerrado": true,
    "fecha_publicacion": "2026-12-10"
   }
- ]
+ ],
+ "sesionNocturna": true
 }
