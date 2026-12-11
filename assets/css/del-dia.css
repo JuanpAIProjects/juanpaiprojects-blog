@@ -40,12 +40,7 @@
 }
 .herr-busca input[type="search"]:focus-visible,
 #dd-busca:focus-visible { outline: 2px solid #00343F; outline-offset: 2px; }
-.herr-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.55rem;
-  margin: 0 0 1.2rem;
-}
+.herr-chips { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top:.8rem; }
 .herr-chip {
   font: inherit;
   font-weight: 600;
