@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=52">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=53">
   <style>
     .abanico { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1.8rem 0 2.6rem; }
     .proyecto { background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
@@ -96,27 +96,52 @@
       const IJ = [{"ap": "aiprojects", "nombre": "Juanpaiprojects", "tag": "La casa", "que": "El negocio de contenido de IA aplicada que publica todo lo demás: el blog, los newsletters, las redes y los exámenes nacen aquí.", "estado": "La marca madre", "href": "/sobre-mi", "cta": "Conocer la casa", "directo": false}, {"ap": "averse", "nombre": "Juanpaverse", "tag": "El mapa", "que": "Esta misma pantalla: la vitrina de la familia y de todas las redes, alimentada en vivo por el mismo sistema que publica.", "estado": "En vivo · esta pantalla", "href": "#mapa-familia", "cta": "Ver el mapa aquí abajo", "directo": false}, {"ap": "Automatiza", "nombre": "JuanpAutomatiza", "tag": "El producto", "que": "El motor y el ritmo de esta casa, INSTALADOS en tu negocio: tu contenido corriendo en automático, por módulos y a tu ritmo.", "estado": "Se contrata por conversación", "href": "/servicios#juanpautomatiza", "cta": "Ver cómo se monta", "directo": true}, {"ap": "Analisis", "nombre": "JuanpAnalisis", "tag": "El examen", "que": "El examen de calidad de negocio de las empresas que cotizan en bolsa, calculado en casa desde los reportes que entregan a la SEC.", "estado": "En vivo · examen nuevo cada semana", "href": "/juanpanalisis", "cta": "Ver el examen", "directo": true}, {"ap": "Ayuda", "nombre": "JuanpAyuda", "tag": "La puerta abierta", "que": "Lo que el catálogo no cubre: encargos a la medida cotizados sobre tu caso, con el candado de regresar a precio fijo lo que ya es paquete. Y el centro de ayuda, con mini-guías gratis.", "estado": "En vivo · cotiza por correo", "href": "/juanpayuda", "cta": "Pedir a mi manera", "directo": true}, {"ap": "Aclara", "nombre": "JuanpAclara", "tag": "Las herramientas", "que": "La suite de herramientas de la casa: calculadoras que vuelven claros los números — interés compuesto, costo del desorden, pago de tarjeta — cada una con su explicación en humano.", "estado": "En vivo · en Herramientas", "href": "/herramientas", "cta": "Usar las herramientas", "directo": true}, {"ap": "Acierta", "nombre": "JuanpAcierta", "tag": "Los retos", "que": "El sistema de retos dentro de El Piso: Sin Jefe, Toro u Oso y Ganga o Trampa, con apuestas de confianza, calibración, XP, rachas y duelos. Atinarle al mercado — y que quede medido qué tan bien aciertas.", "estado": "En vivo · dentro de El Piso", "href": "/gimnasio", "cta": "Entrar a los retos", "directo": true}, {"ap": "Afirma", "nombre": "JuanpAfirma", "tag": "Los pronósticos firmados", "que": "El registro de pronósticos firmados de la casa: cada afirmación sobre el mercado queda asentada con fecha y se califica en público — aciertos, parciales y fallas. Afirmar hoy, con la firma puesta, y rendir cuentas después. Afirmar nunca es garantizar: el historial completo es la marca.", "estado": "En vivo · en Pronósticos", "href": "/pronosticos", "cta": "Ver el registro", "directo": true}, {"ap": "Algoritmo", "nombre": "JuanpAlgoritmo", "tag": "El motor", "que": "El estándar que PRODUCE el blog, las redes y los reportes de la casa: investiga, redacta, verifica y publica, a diario. La Previa y El Cierre salen de aquí.", "estado": "En vivo · publicando a diario", "href": "/el-juanpalgoritmo", "cta": "Ver el motor", "directo": true}, {"ap": "Avista", "nombre": "JuanpAvista", "tag": "El radar", "que": "El sistema que AVISTA qué viene: caza tendencias, arma el ranking de temas y el Top 3 de cada día y vigila el radar de oportunidades. Decide QUÉ se produce; JuanpAlgoritmo lo produce. Es proceso de la casa: no se vende, no tiene precio ni página de venta.", "estado": "Corre a diario · es proceso, no producto", "href": "/", "cta": "Ver el contenido de hoy", "directo": false}, {"ap": "Actualiza", "nombre": "JuanpActualiza", "tag": "El ciclo", "que": "El proceso que MANTIENE VIVO lo producido: las olas de frescura del blog con sus sellos de hora, los datos y precios al día, y el pulido semanal del motor. No es un producto: no se vende, no tiene precio ni página propia — es el ritmo de la casa.", "estado": "Corre a diario · es proceso, no producto", "href": "/servicios#juanpautomatiza", "cta": "Ese ritmo, instalado para clientes: JuanpAutomatiza", "directo": false}, {"ap": "Audita", "nombre": "JuanpAudita", "tag": "La verificación", "que": "El sistema que VERIFICA antes de que algo salga: la puerta de doble capa en cada pieza, las auditorías vivas del sitio y la conciliación de cada cifra contra su fuente. Nada se publica sin pasar por aquí. Es proceso de la casa: no se vende, no tiene precio ni página de venta.", "estado": "Corre a diario · es proceso, no producto", "href": "/asi-verificamos", "cta": "Así verificamos", "directo": true}, {"ap": "Avisa", "nombre": "JuanpAvisa", "tag": "Las alertas", "que": "El sistema que AVISA: el breaking con su protocolo tsunami, el push de la web app y el centro de Novedades. Hace que lo importante llegue en el momento en que pasa, no cuando sea. Es proceso de la casa: no se vende, no tiene precio ni página de venta.", "estado": "Corre a diario · es proceso, no producto", "href": "/", "cta": "Ver Novedades en la portada", "directo": false}];
       (function () {
         const lista = document.getElementById('ij-lista'), vp = document.getElementById('ij-viewport'), card = document.getElementById('ij-card');
-        let i = 0, timer = null;
+        const items = Array.prototype.slice.call(lista.children);
+        let i = 0, timer = null, lock = false, pending = 0, suppress = false;
         const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         function pinta() {
-          lista.style.transform = 'translateY(-' + (i * 1.1) + 'em)';
+          lista.style.transform = 'translateY(' + ((1 - i) * 1.1) + 'em)';
+          items.forEach(function (el, k) {
+            el.classList.toggle('ij-on', k === i);
+            el.classList.toggle('ij-vecino', k === (i + 1) % IJ.length || k === (i - 1 + IJ.length) % IJ.length);
+          });
           const e = IJ[i];
-          card.innerHTML = '<span class="pf-etiqueta">' + e.tag + '</span><h3>' + e.nombre + '</h3><p>' + e.que + '</p>' +
+          card.innerHTML = '<span class="pf-etiqueta">' + e.tag + ' \u00b7 ' + (i + 1) + ' de ' + IJ.length + '</span><h3>' + e.nombre + '</h3><p>' + e.que + '</p>' +
             '<p class="pf-estado">' + e.estado + '</p>' +
             '<div class="puertas"><a class="boton boton-solido" href="' + e.href + '">' + e.cta + '</a></div>';
         }
-        function ir(d) { i = (i + d + IJ.length) % IJ.length; pinta(); }
-        function auto() { if (!reducido && !timer) timer = setInterval(() => ir(1), 3000); }
+        function ir(d) {
+          if (lock) { pending = d; return; }
+          i = (i + d + IJ.length) % IJ.length; pinta();
+          lock = true;
+          setTimeout(function () { lock = false; if (pending) { const p = pending; pending = 0; ir(p); } }, 680);
+        }
+        function auto() { if (!reducido && !timer) timer = setInterval(function () { ir(1); }, 4600); }
         function pausa() { if (timer) { clearInterval(timer); timer = null; } }
         vp.addEventListener('pointerdown', pausa);
         vp.addEventListener('mouseenter', pausa);
         vp.addEventListener('mouseleave', auto);
-        vp.addEventListener('wheel', function (ev) { ev.preventDefault(); pausa(); ir(ev.deltaY > 0 ? 1 : -1); }, { passive: false });
+        let acc = 0, accT = null;
+        vp.addEventListener('wheel', function (ev) {
+          ev.preventDefault(); pausa();
+          let d = ev.deltaY;
+          if (ev.deltaMode === 1) d *= 16; else if (ev.deltaMode === 2) d *= 300;
+          acc += d;
+          if (accT) clearTimeout(accT);
+          accT = setTimeout(function () { acc = 0; }, 220);
+          if (Math.abs(acc) >= 55) { ir(acc > 0 ? 1 : -1); acc = 0; }
+        }, { passive: false });
         let ty = null;
         vp.addEventListener('touchstart', function (ev) { pausa(); ty = ev.touches[0].clientY; }, { passive: true });
-        vp.addEventListener('touchend', function (ev) { if (ty === null) return; const dy = ev.changedTouches[0].clientY - ty; if (Math.abs(dy) > 24) ir(dy < 0 ? 1 : -1); ty = null; }, { passive: true });
-        vp.addEventListener('click', function () { const e = IJ[i]; if (e.directo) window.location.href = e.href; });
-        vp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); const e = IJ[i]; if (e.directo) window.location.href = e.href; } if (ev.key === 'ArrowDown') { pausa(); ir(1); } if (ev.key === 'ArrowUp') { pausa(); ir(-1); } });
+        vp.addEventListener('touchend', function (ev) { if (ty === null) return; const dy = ev.changedTouches[0].clientY - ty; if (Math.abs(dy) > 30) { ir(dy < 0 ? 1 : -1); suppress = true; setTimeout(function () { suppress = false; }, 350); } ty = null; }, { passive: true });
+        function activar() { const e = IJ[i]; if (e.directo) window.location.href = e.href; }
+        vp.addEventListener('click', function (ev) {
+          if (suppress) return;
+          const t = ev.target.closest ? ev.target.closest('.ij-item') : null;
+          if (t) { const k = items.indexOf(t); if (k === i) { activar(); return; } if (k >= 0) { pausa(); i = k; pinta(); return; } }
+          activar();
+        });
+        vp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); activar(); } if (ev.key === 'ArrowDown') { pausa(); ir(1); } if (ev.key === 'ArrowUp') { pausa(); ir(-1); } });
         pinta(); auto();
       })();
       </script>
@@ -394,6 +419,7 @@
           img.src = datos.imagen;
           img.alt = "";
           img.loading = "lazy";
+          img.onerror = function () { img.remove(); };
           var et = card.querySelector(".proyecto-etiqueta");
           et.parentNode.insertBefore(img, et.nextSibling);
         }
