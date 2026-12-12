@@ -216,6 +216,45 @@
       <p class="tablero-nota">Datos de mercado con retraso, no en tiempo real. ¿Cada cuánto se actualiza? Varias veces al día: antes de la apertura (como a las 6:00–7:00), a media mañana (como a las 10:00), a mediodía (como a las 12:15) y después en barridos cada 4 horas (como a las 14:00, 18:00 y 22:00), siempre que un dato se haya movido 0.3 puntos o más. La hora de arriba es la del último refresco real. Y el mercado ya casi no duerme: opera en sesión extendida casi todo el día, así que los precios se siguen moviendo y refrescando después de las 15:00 — esa hora solo marca el cierre oficial de la sesión regular, no el fin de las actualizaciones. Contenido informativo y educativo; no es asesoría ni recomendación de inversión. <a href="asi-verificamos.html">Cómo verificamos y aviso legal</a></p>
     </section>
 
+    <!-- WEB APP (12 dic 2026, pedido de Juanpa): invitación discreta a
+         poner el blog en la pantalla de inicio. La pinta index.html y la
+         opera assets/js/novedades.js: se puede cerrar y no vuelve a
+         salir en ese dispositivo; el botón de avisos usa la misma
+         infraestructura push de main.js (VAPID propio + funciones de
+         Netlify). El texto distingue por plataforma lo que HOY es
+         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
+    <section class="seccion contenedor revelar" id="instala-app" aria-label="El blog como app">
+      <div class="instala">
+        <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
+        <p class="instala-kicker">El blog, en tu pantalla de inicio</p>
+        <h2 class="instala-titulo">JuanpAI Projects, como app</h2>
+        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, El Cierre y el reto de El Piso. Nada más: sin spam y sin avisos de terceros.</p>
+        <p class="instala-nota" id="instala-nota">En Android los avisos llegan como notificación del sistema. En iPhone también, pero solo con el blog ya instalado en la pantalla de inicio: es regla de Apple, no nuestra. Y sin instalar nada, la campana te muestra lo nuevo cada que entras.</p>
+        <div class="instala-botones">
+          <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
+          <button class="boton boton-claro" id="avisos-btn" type="button">Activar avisos</button>
+        </div>
+        <div class="instala-pasos" id="instala-pasos">
+          <div class="instala-pasos-col">
+            <p class="instala-pasos-titulo">iPhone y iPad · Safari</p>
+            <ol>
+              <li>Toca Compartir, el cuadro con la flecha hacia arriba.</li>
+              <li>Elige «Agregar a inicio».</li>
+              <li>Abre el blog desde su nuevo ícono y activa los avisos desde ahí.</li>
+            </ol>
+          </div>
+          <div class="instala-pasos-col">
+            <p class="instala-pasos-titulo">Android · Chrome</p>
+            <ol>
+              <li>Toca «Instalar la app» aquí arriba, o el menú de tres puntos del navegador.</li>
+              <li>Elige «Instalar app» o «Agregar a pantalla de inicio».</li>
+              <li>Activa los avisos con el botón de esta tarjeta.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- TERMÓMETROS (11 dic 2026, decisión de Juanpa: «que esté vivo
          cada byte»): tres medidores visuales con zonas de color y
          marcadores, pintados por termometros.js desde

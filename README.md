@@ -183,3 +183,33 @@ Renombres visibles ejecutados en el repo (las URLs nunca cambian):
 - «ROI de automatizar» → **Automatizar: ¿se paga solo?** (tarjeta en herramientas y página propia).
 - Residuo «La sobremesa» en la portada → **El Cierre** (consistencia con el renombre del 11 dic).
 PENDIENTE DE CABLEADO EN JOBS (no fingir que ya lo traen): el job `juanpaiprojects-blog-diario` regenera `index.html` a diario — su plantilla debe adoptar «El Cierre» como título de la sección del día y «Mis 10» donde hoy diga «Mi watchlist», o la próxima corrida revertirá esos dos textos en portada. Las demás superficies son estáticas y ya quedaron.
+
+## Web app y novedades — 12 dic 2026
+
+Estado verificado en esta pasada (repo y en vivo):
+
+- **Instalable de verdad**: `manifest.webmanifest` (nombre «JuanpAI Projects», corto «JuanpAI», `display: standalone`, theme `#00343F`) enlazado en las 110 páginas y en `posts/plantilla-post.html`; iconos `assets/img/icon-192.png` (192), `icon-512.png` (512, también maskable: el foco va centrado con margen seguro) e `icono-app.png` (180, apple-touch-icon). Cuatro posts recientes (9–11 dic) no traían el enlace al manifiesto ni theme-color: corregido en esta pasada, y la plantilla ya los trae para los que nazcan.
+- **Service worker** (`sw.js`): registra, maneja `push` y el globo del ícono (Badging API, estándar PRISMA ADR-182). **Sin caché de páginas a propósito**: su `fetch` no interviene; HTML y JSON siempre van a la red (con la caché corta de `netlify.toml`), así ninguna ola queda atrapada vieja en el teléfono de nadie.
+- **Push REAL, de la casa y gratis**: VAPID propio + `netlify/functions/push-suscribir.js` (guarda la suscripción en Netlify Blobs) + `netlify/functions/push-avisar.js` (avisa posts nuevos de `posts.json`, protegida por `PUSH_AVISO_KEY`, siembra estado la primera vez y borra suscripciones muertas). Variables `VAPID_PUBLIC`, `VAPID_PRIVATE`, `VAPID_SUBJECT` y `PUSH_AVISO_KEY` presentes en el sitio (verificado el 12 dic 2026 por la API de Netlify; las funciones responden 400/401 como deben). Sin OneSignal ni terceros: costo $0 dentro del plan Free LEGACY. El botón flotante «Avísame de los posts nuevos» de `main.js` y el botón «Activar avisos» de la tarjeta de instalación usan esta misma ruta.
+- **Novedades dentro de la web app** (`assets/js/novedades.js`, cargado en las 110 páginas tras `main.js`): campana en la cabecera con contador de no leídas y panel con la lista. Los datos viven en **`/novedades.json`**; lo leído se guarda solo en el dispositivo del visitante (localStorage `jp-novedades-leidas-v1`). La tarjeta de instalación de la portada (`#instala-app`, bajo el Tablero) se cierra y no vuelve a salir en ese dispositivo (`jp-instala-oculto-v1`).
+
+### Formato EXACTO de `novedades.json` (lo que un job debe escribir)
+
+```json
+{
+  "actualizado": "2026-12-12 07:16",
+  "entradas": [
+    {"id": "2026-12-12-post-previa", "tipo": "post", "titulo": "…", "texto": "…", "url": "posts/2026-12-12-la-previa.html", "fecha": "2026-12-12"},
+    {"id": "2026-12-12-cierre", "tipo": "cierre", "titulo": "El Cierre de hoy: …", "texto": "…", "url": "del-dia.html", "fecha": "2026-12-12"},
+    {"id": "2026-12-12-reto", "tipo": "reto", "titulo": "Reto de El Piso: …", "texto": "…", "url": "sube-o-baja.html?modo=reto", "fecha": "2026-12-12"},
+    {"id": "2026-12-12-breaking", "tipo": "breaking", "titulo": "…", "texto": "…", "url": "posts/…html", "fecha": "2026-12-12", "hora": "16:38"}
+  ]
+}
+```
+
+Reglas: `actualizado` = fecha y hora (America/Mexico_City) de la ola que escribe. `entradas` de la más nueva a la más vieja, **máximo 12** (la campana pinta las 12 primeras y el contador cuenta solo esas). `id` único y estable por novedad (fecha + tipo + slug): si un id se repite, el visitante que ya lo leyó no lo verá como nuevo. `tipo` ∈ `post | cierre | reto | breaking` (define la etiqueta del panel). `url` relativa a la raíz del sitio, sin barra inicial. `texto` opcional, una línea. `hora` opcional (solo breaking). El archivo se escribe completo en cada ola que agregue una novedad real (post nuevo al publicar, El Cierre al salir, reto nuevo al regenerarse, breaking al publicarse) y se empuja en el mismo bloque consolidado de esa ola.
+
+PENDIENTE DE CABLEADO EN JOBS (no fingir que ya lo traen):
+1. Que las olas escriban `novedades.json` con el formato de arriba (blog-diario al publicar el post y El Cierre; el generador de El Piso al regenerar el reto; breaking al publicar). Hoy el archivo trae la semilla manual del 12 dic 2026.
+2. La plantilla de `index.html` del job `juanpaiprojects-blog-diario` debe conservar el `<script src="assets/js/novedades.js" defer></script>` tras `main.js` y la sección `#instala-app` completa, o su próxima regeneración de portada los revertirá (la campana se inyecta por JS en cuanto el script cargue; sin el script no hay campana en portada).
+3. Quién llama a `push-avisar` tras cada deploy con post nuevo: la función y su llave existen y responden; el llamador automático (hook de deploy u ola de job) no quedó verificado en esta pasada — verificar antes de prometer que el push sale solo.
