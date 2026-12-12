@@ -131,7 +131,12 @@
   }
   function mostrar(id, html) {
     var r = document.getElementById(id);
-    if (r) { r.hidden = false; r.innerHTML = html; }
+    if (!r) { return; }
+    r.hidden = false; r.innerHTML = html;
+    try {
+      var t = r.getBoundingClientRect().top;
+      if (t > 190) { window.scrollBy(0, t - 190); }
+    } catch (e) {}
   }
 
   /* ============ 1. Valúa tu empresa ============ */
