@@ -1,0 +1,54 @@
+/* Gimnasio de Mercado — tokens locales (paleta del logo, estilos.css):
+   crema #EFE6D5 fondo · teal #00343F tinta · verde #1D6A4A acción ·
+   dorado #B98A1C acento · coral #D73119 solo pérdidas/alertas ·
+   borde #D8CBA9. Tipografía: Archivo titulares, Inter texto (del sitio).
+   Layout: una columna escaneable, rejilla de 2 solo en escritorio. */
+.gym-reto {
+  border: 2px solid var(--tinta); border-radius: var(--radio);
+  background: var(--crema-2, #F7F0DF); padding: 1.4rem 1.5rem; margin: 1.5rem 0;
+}
+.gym-reto .gym-fecha { font-weight: 700; color: var(--verde); letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; }
+.gym-rejilla { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0; }
+.gym-tarjeta {
+  border: 1px solid var(--borde); border-radius: var(--radio);
+  background: var(--hover); padding: 1.3rem 1.4rem;
+}
+.gym-tarjeta h3 { margin: .3rem 0 .5rem; }
+.gym-etq { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--verde); margin: 0; }
+.gym-diseno { border: 1px dashed var(--borde); border-radius: var(--radio); padding: 1.3rem 1.4rem; margin: 1.5rem 0; }
+.gym-panel {
+  border: 1px solid var(--borde); border-radius: var(--radio);
+  background: var(--hover); padding: 1.2rem 1.3rem; margin: 1rem 0;
+}
+.gym-cifras { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem 1rem; margin: 0; }
+.gym-cifras div { min-width: 0; }
+.gym-cifras dt { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-tenue); }
+.gym-cifras dd { margin: .15rem 0 0; font-size: 1.25rem; font-weight: 700; font-family: var(--titular); overflow-wrap: break-word; }
+.gym-medidor { height: 18px; border: 1px solid var(--tinta); border-radius: 999px; overflow: hidden; background: var(--crema); margin: .6rem 0 .3rem; }
+.gym-medidor-relleno { height: 100%; width: 0%; background: var(--verde); transition: width .5s ease; }
+.gym-ofertas { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+.gym-oferta { border: 1px solid var(--borde-suave); border-radius: 12px; padding: .9rem 1rem; background: var(--crema); }
+.gym-oferta h4 { margin: 0 0 .3rem; font-size: 1rem; }
+.gym-oferta p { margin: 0 0 .6rem; font-size: .92rem; }
+.gym-botones { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.gym-botones .boton { flex: 1 1 auto; text-align: center; }
+.gym-bitacora { font-size: .92rem; border-left: 3px solid var(--dorado); padding-left: .9rem; margin: 1rem 0; }
+.gym-bitacora li { margin: .25rem 0; }
+.gym-debrief { border-left: 3px solid var(--verde); padding: .7rem 1rem; background: var(--crema-2, #F7F0DF); margin: 1rem 0; font-size: .95rem; }
+.gym-debrief strong { color: var(--verde-oscuro); }
+.gym-negativo { color: var(--coral); }
+.gym-positivo { color: var(--verde); }
+.gym-grafica { width: 100%; max-width: 100%; height: auto; display: block; border: 1px solid var(--borde); border-radius: 12px; background: var(--crema); }
+.gym-marcador { font-family: var(--titular); font-weight: 700; font-size: 1.1rem; }
+.gym-niveles { display: flex; flex-wrap: wrap; gap: .6rem; }
+.gym-nivel[aria-pressed="true"] { background: var(--tinta); color: var(--crema); }
+@media (min-width: 700px) {
+  .gym-rejilla { grid-template-columns: 1fr 1fr; }
+  .gym-ofertas { grid-template-columns: repeat(3, 1fr); }
+  .gym-cifras { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 620px) {
+  .gym-reto, .gym-tarjeta, .gym-panel, .gym-diseno { padding: 1.1rem 1rem; }
+  .gym-botones .boton { flex: 1 1 100%; }
+  .gym-cifras dd { font-size: 1.1rem; }
+}
