@@ -1,7 +1,7 @@
 /* TERMÓMETROS (11 dic 2026): medidores visuales de la portada.
    Identidad crema de la casa; zonas de color sobrias, marcadores
    con aguja. Sin librerías. */
-.tm-rejilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.tm-rejilla { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .tm-tarjeta { border: 1px solid var(--borde, #D8CDB4); border-radius: 14px;
   background: var(--crema-2, #F7F1E3); padding: 1rem 1.1rem 1.1rem; }
 .tm-titulo { font-family: var(--titular, 'Archivo', sans-serif); font-weight: 800;
@@ -22,6 +22,7 @@
 .tm-marca-poly { background: #1D6A4A; } .tm-marca-poly::after { top: 24px; background: #1D6A4A; }
 .tm-marca-vix { background: #D73119; } .tm-marca-vix::after { top: -13px; background: #D73119; }
 .tm-marca-curva { background: #00343F; } .tm-marca-curva::after { top: -13px; background: #00343F; }
+.tm-marca-animo { background: #B98A1C; } .tm-marca-animo::after { top: -13px; background: #B98A1C; }
 .tm-escala { display: flex; justify-content: space-between; font-size: .72rem;
   color: var(--tinta-tenue, #5A6B6E); margin: .3rem 0 .6rem; }
 .tm-lecturas { font-size: .92rem; color: var(--tinta, #00343F); margin: 0 0 .4rem;
@@ -31,6 +32,9 @@
 .tm-div { font-size: .82rem; font-weight: 700; color: var(--coral, #D73119); }
 .tm-fuente { font-size: .78rem; color: var(--tinta-tenue, #5A6B6E); margin: 0; }
 .tm-nota { font-size: .82rem; color: var(--tinta-tenue, #5A6B6E); margin-top: .8rem; }
+@media (max-width: 900px) {
+  .tm-rejilla { grid-template-columns: repeat(2, 1fr); }
+}
 @media (max-width: 620px) {
   .tm-rejilla { grid-template-columns: 1fr; gap: .8rem; }
   .tm-tarjeta { padding: .9rem .9rem 1rem; }

@@ -61,5 +61,27 @@
     document.getElementById("termometros-sello").textContent =
       "Actualizado a las " + (d.hora || "") + " · cada medidor trae su propia hora y fuente";
     sec.hidden = false;
+    // ÁNIMO DEL MERCADO (12 dic 2026): el índice miedo/codicia de
+    // la casa (animo.json, de generar-animo.py) se mudó aquí desde
+    // el panel «Ánimo» del Tablero: su casa única es Termómetros,
+    // junto al VIX, donde el contexto lo hace fuerte. Solo si el
+    // cálculo es de HOY, como todo medidor de esta sección.
+    fetch("animo.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (a) {
+      if (!a || a.actualizado !== hoyMX || !isFinite(Number(a.valor))) return;
+      var v = clamp(Number(a.valor), 0, 100);
+      document.getElementById("tm-animo-marca").style.left = v + "%";
+      document.getElementById("tm-animo-medidor").setAttribute("aria-label",
+        "Ánimo del mercado (índice miedo/codicia) en " + v + " de 100: " + (a.etiqueta || ""));
+      var comps = (Array.isArray(a.componentes) ? a.componentes : []).filter(function (c) { return c && c.nombre && isFinite(Number(c.valor)); });
+      document.getElementById("tm-animo-lectura").innerHTML =
+        "Índice en <strong>" + v + "</strong> · <strong>" + esc(a.etiqueta || "") + "</strong>" +
+        comps.map(function (c) { return '<span class="tm-chip">' + esc(c.nombre) + " <strong>" + esc(c.valor) + "</strong></span>"; }).join("");
+      document.getElementById("tm-animo-fuente").textContent =
+        "Índice propio de la casa, calculado en cada barrido desde datos de mercado · leído a las " + (a.hora || "");
+      document.getElementById("tm-animo").hidden = false;
+      var sello = document.getElementById("termometros-sello");
+      if (sello && !sello.textContent) sello.textContent = "Actualizado a las " + (a.hora || "") + " · cada medidor trae su propia hora y fuente";
+      sec.hidden = false;
+    }).catch(function () {});
   }).catch(function () {});
 })();

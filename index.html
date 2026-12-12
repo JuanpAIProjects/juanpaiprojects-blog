@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="assets/css/estilos.css?v=50">
   <link rel="stylesheet" href="assets/css/movimientos.css?v=2">
   <link rel="stylesheet" href="assets/css/del-dia.css?v=2">
-  <link rel="stylesheet" href="assets/css/termometros.css?v=1">
+  <link rel="stylesheet" href="assets/css/termometros.css?v=2">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -196,17 +196,6 @@
             <div id="macro-spark-svg"></div>
           </div>
         </div>
-        <div class="tablero-panel" id="panel-animo" data-titulo="Ánimo del mercado" hidden>
-          <div class="animo-cuerpo">
-            <p class="animo-cifra"><strong id="animo-valor">—</strong> <span id="animo-etiqueta"></span></p>
-            <div class="animo-barra" role="img" aria-label="Escala de ánimo del mercado, de miedo extremo a codicia extrema">
-              <span class="animo-aguja" id="animo-aguja"></span>
-            </div>
-            <p class="animo-escala"><span>Miedo extremo</span><span>Neutral</span><span>Codicia extrema</span></p>
-            <ul class="pulso-lista" id="animo-lista"></ul>
-            <p class="animo-nota">El termómetro clásico de Wall Street: índice Fear &amp; Greed de CNN Business (0 = miedo extremo, 100 = codicia extrema), con su contexto oficial. <span id="animo-sello"></span></p>
-          </div>
-        </div>
         <div class="tablero-panel" id="panel-cal" data-titulo="Lo que viene" hidden>
 
           <div id="cal-cuerpo"></div>
@@ -216,47 +205,8 @@
       <p class="tablero-nota">Datos de mercado con retraso, no en tiempo real. ¿Cada cuánto se actualiza? Varias veces al día: antes de la apertura (como a las 6:00–7:00), a media mañana (como a las 10:00), a mediodía (como a las 12:15) y después en barridos cada 4 horas (como a las 14:00, 18:00 y 22:00), siempre que un dato se haya movido 0.3 puntos o más. La hora de arriba es la del último refresco real. Y el mercado ya casi no duerme: opera en sesión extendida casi todo el día, así que los precios se siguen moviendo y refrescando después de las 15:00 — esa hora solo marca el cierre oficial de la sesión regular, no el fin de las actualizaciones. Contenido informativo y educativo; no es asesoría ni recomendación de inversión. <a href="asi-verificamos.html">Cómo verificamos y aviso legal</a></p>
     </section>
 
-    <!-- WEB APP (12 dic 2026, pedido de Juanpa): invitación discreta a
-         poner el blog en la pantalla de inicio. La pinta index.html y la
-         opera assets/js/novedades.js: se puede cerrar y no vuelve a
-         salir en ese dispositivo; el botón de avisos usa la misma
-         infraestructura push de main.js (VAPID propio + funciones de
-         Netlify). El texto distingue por plataforma lo que HOY es
-         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
-    <section class="seccion contenedor revelar" id="instala-app" aria-label="El blog como app">
-      <div class="instala">
-        <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
-        <p class="instala-kicker">El blog, en tu pantalla de inicio</p>
-        <h2 class="instala-titulo">JuanpAI Projects, como app</h2>
-        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, El Cierre y el reto de El Piso. Nada más: sin spam y sin avisos de terceros.</p>
-        <p class="instala-nota" id="instala-nota">En Android los avisos llegan como notificación del sistema. En iPhone también, pero solo con el blog ya instalado en la pantalla de inicio: es regla de Apple, no nuestra. Y sin instalar nada, la campana te muestra lo nuevo cada que entras.</p>
-        <div class="instala-botones">
-          <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
-          <button class="boton boton-claro" id="avisos-btn" type="button">Activar avisos</button>
-        </div>
-        <div class="instala-pasos" id="instala-pasos">
-          <div class="instala-pasos-col">
-            <p class="instala-pasos-titulo">iPhone y iPad · Safari</p>
-            <ol>
-              <li>Toca Compartir, el cuadro con la flecha hacia arriba.</li>
-              <li>Elige «Agregar a inicio».</li>
-              <li>Abre el blog desde su nuevo ícono y activa los avisos desde ahí.</li>
-            </ol>
-          </div>
-          <div class="instala-pasos-col">
-            <p class="instala-pasos-titulo">Android · Chrome</p>
-            <ol>
-              <li>Toca «Instalar la app» aquí arriba, o el menú de tres puntos del navegador.</li>
-              <li>Elige «Instalar app» o «Agregar a pantalla de inicio».</li>
-              <li>Activa los avisos con el botón de esta tarjeta.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- TERMÓMETROS (11 dic 2026, decisión de Juanpa: «que esté vivo
-         cada byte»): tres medidores visuales con zonas de color y
+         cada byte»): cuatro medidores visuales con zonas de color y
          marcadores, pintados por termometros.js desde
          termometros.json (armado por refrescar-franja.py en cada
          pasada que toca datos: La Previa, generador y breaking).
@@ -264,6 +214,11 @@
          medidor, con su divergencia y hora de lectura. (2) Índice
          del Miedo: el VIX en vivo sobre escala 0–100 con zonas.
          (3) Recesión: curva 10−2 de FRED con su fecha de dato.
+         (4) Ánimo del mercado (12 dic 2026): el índice miedo/codicia
+         de la casa (animo.json) se mudó aquí desde el panel «Ánimo»
+         del Tablero — su casa única es Termómetros, junto al VIX;
+         en el Tablero ya no se pinta como bloque (en la cinta sigue
+         como dato de cinta, una línea, no un bloque).
          Solo se pinta si el JSON es de hoy: jamás un medidor viejo
          disfrazado de actual. Sustituye al viejo panel de texto del
          Termómetro dentro del Tablero. -->
@@ -287,6 +242,21 @@
           <p class="tm-escala"><span>0%</span><span>50%</span><span>100%</span></p>
           <p class="tm-lecturas" id="tm-fed-lecturas"></p>
           <p class="tm-fuente" id="tm-fed-fuente"></p>
+        </article>
+        <article class="tm-tarjeta" id="tm-animo" hidden>
+          <p class="tm-titulo">Ánimo del mercado</p>
+          <p class="tm-evento">Índice miedo/codicia de la casa · 0 a 100</p>
+          <div class="tm-medidor" role="img" id="tm-animo-medidor">
+            <span class="tm-zona" style="left:0;width:25%;background:#E88B76"></span>
+            <span class="tm-zona" style="left:25%;width:20%;background:#F2C48D"></span>
+            <span class="tm-zona" style="left:45%;width:10%;background:#E8DFC9"></span>
+            <span class="tm-zona" style="left:55%;width:20%;background:#BFD8C8"></span>
+            <span class="tm-zona" style="left:75%;width:25%;background:#1D6A4A"></span>
+            <span class="tm-marca tm-marca-animo" id="tm-animo-marca"></span>
+          </div>
+          <p class="tm-escala"><span>Miedo extremo</span><span>Neutral</span><span>Codicia extrema</span></p>
+          <p class="tm-lecturas" id="tm-animo-lectura"></p>
+          <p class="tm-fuente" id="tm-animo-fuente"></p>
         </article>
         <article class="tm-tarjeta" id="tm-miedo" hidden>
           <p class="tm-titulo">Índice del miedo</p>
@@ -331,6 +301,45 @@
       <p><a class="enlace-leer" href="watchlist.html">Arma tus Mis 10 con los de la casa y 40 símbolos más →</a> · <a class="enlace-leer" href="accion-cara-o-barata.html">¿Está cara o barata una acción? Calcúlalo →</a></p>
       <p>Este ranking se recalcula completo en cada refresco del día, desde cero: si a media tarde otras empresas superan a las de la mañana, entran ellas. Sin favoritos — ni los tickers de la casa tienen ventaja aquí.</p>
       <p>Cada martes, <strong>El Semanal</strong> trae «Los que movieron la semana»: los 10 de mayor movimiento en 5 sesiones, con su por qué. <a class="enlace-leer" href="#suscripcion">Suscríbete para recibirlo →</a></p>
+    </section>
+
+    <!-- WEB APP (12 dic 2026, pedido de Juanpa): invitación discreta a
+         poner el blog en la pantalla de inicio. La pinta index.html y la
+         opera assets/js/novedades.js: se puede cerrar y no vuelve a
+         salir en ese dispositivo; el botón de avisos usa la misma
+         infraestructura push de main.js (VAPID propio + funciones de
+         Netlify). El texto distingue por plataforma lo que HOY es
+         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
+    <section class="seccion contenedor revelar" id="instala-app" aria-label="El blog como app">
+      <div class="instala">
+        <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
+        <p class="instala-kicker">El blog, en tu pantalla de inicio</p>
+        <h2 class="instala-titulo">JuanpAI Projects, como app</h2>
+        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, El Cierre y el reto de El Piso. Nada más: sin spam y sin avisos de terceros.</p>
+        <p class="instala-nota" id="instala-nota">En Android los avisos llegan como notificación del sistema. En iPhone también, pero solo con el blog ya instalado en la pantalla de inicio: es regla de Apple, no nuestra. Y sin instalar nada, la campana te muestra lo nuevo cada que entras.</p>
+        <div class="instala-botones">
+          <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
+          <button class="boton boton-claro" id="avisos-btn" type="button">Activar avisos</button>
+        </div>
+        <div class="instala-pasos" id="instala-pasos">
+          <div class="instala-pasos-col">
+            <p class="instala-pasos-titulo">iPhone y iPad · Safari</p>
+            <ol>
+              <li>Toca Compartir, el cuadro con la flecha hacia arriba.</li>
+              <li>Elige «Agregar a inicio».</li>
+              <li>Abre el blog desde su nuevo ícono y activa los avisos desde ahí.</li>
+            </ol>
+          </div>
+          <div class="instala-pasos-col">
+            <p class="instala-pasos-titulo">Android · Chrome</p>
+            <ol>
+              <li>Toca «Instalar la app» aquí arriba, o el menú de tres puntos del navegador.</li>
+              <li>Elige «Instalar app» o «Agregar a pantalla de inicio».</li>
+              <li>Activa los avisos con el botón de esta tarjeta.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
     </section>
 
 
@@ -409,7 +418,7 @@
         <p class="analisis-resumen" id="analisis-resumen"></p>
         <p><a class="enlace-leer" id="analisis-enlace" href="#" hidden>Leer el análisis completo →</a></p>
         <div class="analisis-jp">
-          <p><strong>JUANPANALISIS a pedido:</strong> el examen de calidad de negocio de una empresa, calculado con los reportes que la empresa entrega a la SEC. Ejemplos ilustrativos de exámenes ya publicados: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong>. Contenido informativo y educativo; no es asesoría ni recomendación de inversión.</p>
+          <p><strong>JUANPANALISIS:</strong> exámenes de calidad de negocio ya publicados por la casa: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong>. <a href="juanpanalisis.html">Cómo pedir el tuyo →</a></p>
         </div>
       </article>
     </section>
@@ -743,9 +752,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=56"></script>
+  <script src="assets/js/main.js?v=57"></script>
   <script defer src="assets/js/movimientos.js?v=3"></script>
-  <script defer src="assets/js/termometros.js?v=1"></script>
+  <script defer src="assets/js/termometros.js?v=2"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
