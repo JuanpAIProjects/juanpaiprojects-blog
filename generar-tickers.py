@@ -51,8 +51,8 @@ TICKERS = [
     ("TSM", "TSMC", "ticker-tsm.html"),
     ("WMT", "Walmart", "ticker-wmt.html"),
     ("QTUM", "ETF cuántico Defiance", "ticker-qtum.html"),
-    ("IDNA", "ETF genómica iShares", "ticker-idna.html"),
-    ("BOTZ", "ETF robótica e IA Global X", "ticker-botz.html"),
+    ("META", "Meta Platforms", "ticker-meta.html"),
+    ("APP", "AppLovin", "ticker-app.html"),
     ("URNM", "ETF uranio Sprott", "ticker-urnm.html"),
     ("CIBR", "ETF ciberseguridad First Trust", "ticker-cibr.html"),
 ]
@@ -66,11 +66,8 @@ DEFS = {
     "WMT": (["WMT", "Walmart"], []),
     "QTUM": (["QTUM", "Defiance Quantum"],
              ["cuántico", "cuántica", "cuánticos", "computación cuántica"]),
-    "IDNA": (["IDNA", "iShares Genomics"],
-             ["genómica", "genoma", "CRISPR", "biotecnología",
-              "edición genética"]),
-    "BOTZ": (["BOTZ", "Global X Robotics"],
-             ["robótica", "robóticos", "robots"]),
+    "META": (["META", "Meta Platforms", "Meta"], []),
+    "APP": (["APP", "AppLovin"], []),
     "URNM": (["URNM", "Sprott Uranium"], ["uranio", "nuclear"]),
     "CIBR": (["CIBR", "First Trust Nasdaq Cybersecurity"],
              ["ciberseguridad", "CrowdStrike", "Zscaler"]),
@@ -97,8 +94,15 @@ def piezas_de(simbolo, posts):
             continue
         n_prop = 0
         for w in propias:
-            n_prop += t.count(w) if w.isupper() else len(
-                re.findall(re.escape(w), t, re.I))
+            if w == "Meta":
+                # «Meta» como nombre propio (la empresa), con mayúscula:
+                # en minúscula es la palabra española «meta» y contaría
+                # cientos de menciones falsas (verificado el 11 dic 2026:
+                # con mayúscula salen solo las 2 piezas reales).
+                n_prop += len(re.findall(r"(?<!\w)Meta(?!\w)", t))
+            else:
+                n_prop += t.count(w) if w.isupper() else len(
+                    re.findall(re.escape(w), t, re.I))
         n_tema = sum(len(re.findall(re.escape(w), t, re.I)) for w in tema)
         if n_prop:
             lista.append({"fecha": p["fecha"], "titulo": p["titulo"],

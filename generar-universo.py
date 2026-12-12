@@ -27,7 +27,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
-RESIDENTES = ["NVDA", "SPCX", "GOOGL", "TSM", "WMT", "QTUM", "IDNA", "BOTZ", "URNM", "CIBR"]
+RESIDENTES = ["NVDA", "SPCX", "GOOGL", "TSM", "WMT", "QTUM", "META", "APP", "URNM", "CIBR"]  # los 10 de la casa desde el 11 dic 2026
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"}
 

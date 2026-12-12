@@ -12,7 +12,7 @@ Fuentes, ambas de la casa y sin costo:
   demanda real.
 
 REGLA DE ROTACIÓN (firma de Juanpa, nunca automática): los 10 residentes
-(NVDA, SPCX, GOOGL, TSM, WMT, QTUM, IDNA, BOTZ, URNM, CIBR) no rotan.
+(NVDA, SPCX, GOOGL, TSM, WMT, QTUM, META, APP, URNM, CIBR) no rotan.
 Del resto del universo (40) puede proponerse en el resumen de los lunes
 un máximo de 1–2 cambios (sale el menos elegido sin cobertura viva ni
 predicciones abiertas; entra el más pedido fuera de las 50) y la
@@ -32,7 +32,7 @@ RAIZ = Path(__file__).resolve().parent
 BREVO = "/home/hatch/workspace/custom-connectors/custom.brevo/bin/brevo.py"
 NETLIFY_BIN = "/home/hatch/workspace/custom-connectors/custom.netlify-api/bin"
 SITE_ID = "a03d672c-226f-4029-bf77-1091747f1342"
-RESIDENTES = ["NVDA", "SPCX", "GOOGL", "TSM", "WMT", "QTUM", "IDNA", "BOTZ", "URNM", "CIBR"]
+RESIDENTES = ["NVDA", "SPCX", "GOOGL", "TSM", "WMT", "QTUM", "META", "APP", "URNM", "CIBR"]  # los 10 de la casa desde el 11 dic 2026
 
 
 def elegidos():

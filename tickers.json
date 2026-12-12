@@ -1,26 +1,34 @@
 {
- "actualizado": "2026-12-10",
- "hora": "10:08",
+ "actualizado": "2026-12-11",
+ "hora": "19:54",
+ "fuente": "Terminal de la casa (fuentes_extra.py intraday 5m 2d + cierres diarios de Yahoo, la ruta del conector custom.yahoo-finance); armado por generar-tickers.py",
+ "nota": "Cada ticker trae su propio sello: la hora y el nivel son los de SU última lectura, no la hora global del archivo (§10.16 de canon-breaking.md).",
  "tickers": [
   {
    "simbolo": "NVDA",
    "nombre": "NVIDIA",
    "pagina": "ticker-nvda.html",
-   "piezas_propias": 26,
+   "piezas_propias": 30,
    "piezas_tema": 0,
    "ultima_pieza": {
-    "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
-    "url": "posts/2026-12-09-la-previa.html",
-    "fecha": "2026-12-09",
+    "titulo": "LA PREVIA: el rebote tras la venta de ayer manda hoy; Oracle reporta el lunes",
+    "url": "posts/2026-12-11-la-previa.html",
+    "fecha": "2026-12-11",
     "tipo": "propia"
    },
-   "hora_lectura": "10:08",
+   "hora_lectura": "18:59",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
    "precio": 127.53,
-   "precio_nivel": "En la sesión",
-   "hora": "10:08",
-   "variacion_dia_pct": -3.98,
-   "cierre_anterior": 132.82,
-   "extendido": null
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 1.56,
+   "cierre_anterior": 125.57,
+   "extendido": {
+    "precio": 128.2887,
+    "variacion_pct": 0.595,
+    "hora": "18:59",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "SPCX",
@@ -34,13 +42,19 @@
     "fecha": "2026-12-08",
     "tipo": "propia"
    },
-   "hora_lectura": "10:08",
-   "precio": 139.47,
-   "precio_nivel": "En la sesión",
-   "hora": "10:08",
-   "variacion_dia_pct": 1.08,
-   "cierre_anterior": 137.98,
-   "extendido": null
+   "hora_lectura": "18:59",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 144.76,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 3.98,
+   "cierre_anterior": 139.22,
+   "extendido": {
+    "precio": 144.56,
+    "variacion_pct": -0.138,
+    "hora": "18:59",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "GOOGL",
@@ -54,33 +68,45 @@
     "fecha": "2026-12-06",
     "tipo": "propia"
    },
-   "hora_lectura": "10:08",
-   "precio": 274.65,
-   "precio_nivel": "En la sesión",
-   "hora": "10:08",
-   "variacion_dia_pct": -2.79,
-   "cierre_anterior": 282.54,
-   "extendido": null
+   "hora_lectura": "18:59",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 268.85,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -1.15,
+   "cierre_anterior": 271.98,
+   "extendido": {
+    "precio": 270.22,
+    "variacion_pct": 0.51,
+    "hora": "18:59",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "TSM",
    "nombre": "TSMC",
    "pagina": "ticker-tsm.html",
-   "piezas_propias": 4,
+   "piezas_propias": 6,
    "piezas_tema": 0,
    "ultima_pieza": {
-    "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
-    "url": "posts/2026-12-08-la-previa.html",
-    "fecha": "2026-12-08",
+    "titulo": "LA PREVIA: el rebote tras la venta de ayer manda hoy; Oracle reporta el lunes",
+    "url": "posts/2026-12-11-la-previa.html",
+    "fecha": "2026-12-11",
     "tipo": "propia"
    },
-   "hora_lectura": "10:08",
-   "precio": 327.95,
-   "precio_nivel": "En la sesión",
-   "hora": "10:08",
-   "variacion_dia_pct": -3.95,
-   "cierre_anterior": 341.43,
-   "extendido": null
+   "hora_lectura": "18:59",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 330.97,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 2.07,
+   "cierre_anterior": 324.26,
+   "extendido": {
+    "precio": 331.97,
+    "variacion_pct": 0.302,
+    "hora": "18:59",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "WMT",
@@ -94,13 +120,19 @@
     "fecha": "2026-12-06",
     "tipo": "propia"
    },
-   "hora_lectura": "10:08",
-   "precio": 124.13,
-   "precio_nivel": "En la sesión",
-   "hora": "10:08",
-   "variacion_dia_pct": -1.66,
-   "cierre_anterior": 126.22,
-   "extendido": null
+   "hora_lectura": "18:30",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 124.17,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.36,
+   "cierre_anterior": 124.62,
+   "extendido": {
+    "precio": 124.28,
+    "variacion_pct": 0.089,
+    "hora": "18:30",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "QTUM",
@@ -114,43 +146,66 @@
     "fecha": "2026-12-06",
     "tipo": "tema"
    },
-   "hora_lectura": "10:08",
-   "precio": 124.78,
-   "precio_nivel": "En la sesión",
-   "hora": "10:08",
-   "variacion_dia_pct": -2.35,
-   "cierre_anterior": 127.78,
-   "extendido": null
+   "hora_lectura": "15:00",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 122.82,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 0.52,
+   "cierre_anterior": 122.19,
+   "extendido": {
+    "precio": 122.82,
+    "variacion_pct": 0.0,
+    "hora": "15:00",
+    "nivel": "Sesión extendida"
+   }
   },
   {
-   "simbolo": "IDNA",
-   "nombre": "ETF genómica iShares",
-   "pagina": "ticker-idna.html",
+   "simbolo": "META",
+   "nombre": "Meta Platforms",
+   "pagina": "ticker-meta.html",
+   "piezas_propias": 2,
+   "piezas_tema": 0,
+   "ultima_pieza": {
+    "titulo": "El examen de los agentes: 105 veces más pedidos que el Black Friday pasado",
+    "url": "posts/2026-11-27-black-friday-agentes-compran.html",
+    "fecha": "2026-11-27",
+    "tipo": "propia"
+   },
+   "hora_lectura": "18:59",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 687.34,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 5.85,
+   "cierre_anterior": 649.34,
+   "extendido": {
+    "precio": 689.5,
+    "variacion_pct": 0.314,
+    "hora": "18:59",
+    "nivel": "Sesión extendida"
+   }
+  },
+  {
+   "simbolo": "APP",
+   "nombre": "AppLovin",
+   "pagina": "ticker-app.html",
    "piezas_propias": 0,
    "piezas_tema": 0,
    "ultima_pieza": null,
-   "hora_lectura": "10:07",
-   "precio": 40.11,
-   "precio_nivel": "En la sesión",
-   "hora": "10:07",
-   "variacion_dia_pct": -2.31,
-   "cierre_anterior": 41.06,
-   "extendido": null
-  },
-  {
-   "simbolo": "BOTZ",
-   "nombre": "ETF robótica e IA Global X",
-   "pagina": "ticker-botz.html",
-   "piezas_propias": 0,
-   "piezas_tema": 0,
-   "ultima_pieza": null,
-   "hora_lectura": "10:08",
-   "precio": 29.59,
-   "precio_nivel": "En la sesión",
-   "hora": "10:08",
-   "variacion_dia_pct": -2.44,
-   "cierre_anterior": 30.33,
-   "extendido": null
+   "hora_lectura": "18:54",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 448.53,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 2.32,
+   "cierre_anterior": 438.37,
+   "extendido": {
+    "precio": 448.53,
+    "variacion_pct": 0.0,
+    "hora": "18:54",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "URNM",
@@ -159,33 +214,45 @@
    "piezas_propias": 0,
    "piezas_tema": 0,
    "ultima_pieza": null,
-   "hora_lectura": "10:04",
-   "precio": 36.68,
-   "precio_nivel": "En la sesión",
-   "hora": "10:04",
-   "variacion_dia_pct": -2.86,
-   "cierre_anterior": 37.76,
-   "extendido": null
+   "hora_lectura": "16:49",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 36.33,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 0.89,
+   "cierre_anterior": 36.01,
+   "extendido": {
+    "precio": 36.4,
+    "variacion_pct": 0.193,
+    "hora": "16:49",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "CIBR",
    "nombre": "ETF ciberseguridad First Trust",
    "pagina": "ticker-cibr.html",
    "piezas_propias": 2,
-   "piezas_tema": 6,
+   "piezas_tema": 7,
    "ultima_pieza": {
-    "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
-    "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
-    "fecha": "2026-12-06",
-    "tipo": "propia"
+    "titulo": "LA PREVIA: el rebote tras la venta de ayer manda hoy; Oracle reporta el lunes",
+    "url": "posts/2026-12-11-la-previa.html",
+    "fecha": "2026-12-11",
+    "tipo": "tema"
    },
-   "hora_lectura": "10:08",
-   "precio": 108.18,
-   "precio_nivel": "En la sesión",
-   "hora": "10:08",
-   "variacion_dia_pct": -1.29,
-   "cierre_anterior": 109.59,
-   "extendido": null
+   "hora_lectura": "18:42",
+   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "precio": 106.08,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.12,
+   "cierre_anterior": 106.21,
+   "extendido": {
+    "precio": 106.89,
+    "variacion_pct": 0.764,
+    "hora": "18:42",
+    "nivel": "Sesión extendida"
+   }
   }
  ]
 }
