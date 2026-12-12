@@ -31,18 +31,18 @@
 <body>
 <header class="cabecera">
     <div class="contenedor cabecera-interna">
-      <a class="marca" href="index.html" aria-label="JuanpAI Projects — Inicio">
+      <a aria-label='JuanpAI Projects — Inicio' class='marca' href='/'>
         <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class="boton boton-solido nav-boton" href="index.html#suscripcion">Suscribirme</a>
+      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a href="index.html" class="nav-inicio">Inicio</a>
-<a href="del-dia.html" class="nav-inicio">Contenido</a>
-<a href="herramientas.html" class="nav-inicio">Herramientas</a>
-<a href="servicios.html" class="nav-inicio">Servicios</a>
-<a href="gimnasio.html" class="nav-inicio">El Piso</a>
-<a href="juanpaverse.html" class="nav-inicio">Juanpaverse</a>
+<a class='nav-inicio' href='/'>Inicio</a>
+<a class='nav-inicio' href='/del-dia'>Contenido</a>
+<a class='nav-inicio' href='/herramientas'>Herramientas</a>
+<a class='nav-inicio' href='/servicios'>Servicios</a>
+<a class='nav-inicio' href='/gimnasio'>El Piso</a>
+<a class='nav-inicio' href='/juanpaverse'>Juanpaverse</a>
 </nav>
     </div>
   </header>
@@ -76,14 +76,14 @@
       <p class="int-etq">Capa con correo · Guardar y resumen semanal</p>
       <p>La capa abierta ya funciona sin correo, en esta visita. Con correo desbloqueas el registro de tu lista en el servidor de la casa: tu correo entra a la lista <strong>«Watchlist» de Brevo</strong> (la plataforma de correo de la casa) junto a los tickers que elegiste, y recibes <strong>un solo resumen semanal</strong> — los martes — con los movimientos de TU watchlist y sus titulares principales. Baja en un clic en cada correo.</p>
       <p class="int-estado">Estado de la capa: el registro con correo está activo y verificado (9 de diciembre de 2026). Al guardar, tu lista queda registrada con tu correo en el servidor de la casa y en la lista «Watchlist» de Brevo, y puedes recuperarla en cualquier dispositivo con el botón «Recuperar mi lista» de abajo. Tu resumen semanal llega los martes a ese mismo correo.</p>
-      <form name="watchlist-guardar" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/gracias.html">
+      <form action='/gracias' method='POST' name='watchlist-guardar'>
         <input type="hidden" name="form-name" value="watchlist-guardar">
         <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
         <input type="hidden" name="tickers" id="wl-tickers-hidden" value="">
         <label for="wl-email"><strong>Tu correo</strong></label><br>
         <input type="email" id="wl-email" name="email" required autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;">
         <p><button class="boton boton-solido" type="submit">Guardar mi watchlist con correo</button></p>
-        <p class="int-estado">Al guardar aceptas el <a href="aviso-privacidad.html">aviso de privacidad</a>. Sin spam: un correo semanal como máximo.</p>
+        <p class="int-estado">Al guardar aceptas el <a href='/aviso-privacidad'>aviso de privacidad</a>. Sin spam: un correo semanal como máximo.</p>
       </form>
       <p style="margin-top:1.2rem;"><label for="wl-recuperar-email"><strong>¿Ya guardaste tu lista y estás en otro dispositivo?</strong></label><br>
       <input type="email" id="wl-recuperar-email" autocomplete="email" placeholder="El correo con el que la guardaste" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
@@ -92,45 +92,45 @@
     </section>
     <section class="int-bloque" aria-label="Pide un ticker fuera del universo">
       <p class="int-etq">¿Tu ticker no está en las 50?</p>
-      <p>Esta no está en el universo (todavía) — el buscador de arriba solo busca dentro de las 50, nunca fuera. Puedes pedirla: tu petición queda registrada como dato de demanda de la casa, y la ruta de hoy para analizarla es <a href="juanpanalisis.html">Juanpanalisis a pedido</a>.</p>
-      <form name="watchlist-peticion" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/gracias.html">
+      <p>Esta no está en el universo (todavía) — el buscador de arriba solo busca dentro de las 50, nunca fuera. Puedes pedirla: tu petición queda registrada como dato de demanda de la casa, y la ruta de hoy para analizarla es <a href='/juanpanalisis'>Juanpanalisis a pedido</a>.</p>
+      <form action='/gracias' method='POST' name='watchlist-peticion'>
         <input type="hidden" name="form-name" value="watchlist-peticion">
         <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
         <label for="wl-pide-ticker"><strong>Ticker que pides</strong></label><br>
         <input type="text" id="wl-pide-ticker" name="ticker" required maxlength="10" placeholder="Ej.: XYZ" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:14rem;text-transform:uppercase;">
         <label for="wl-pide-email" style="display:block;margin-top:.6rem;"><strong>Tu correo (opcional, si quieres que te avisemos)</strong></label>
         <input type="email" id="wl-pide-email" name="email" autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;">
-        <p><button class="boton boton-contorno" type="submit">Pídela</button> <a class="boton boton-solido" href="juanpanalisis.html">Pedir su Juanpanalisis hoy</a></p>
+        <p><button class="boton boton-contorno" type="submit">Pídela</button> <a class='boton boton-solido' href='/juanpanalisis'>Pedir su Juanpanalisis hoy</a></p>
       </form>
     </section>
     <section class="int-bloque" aria-label="Las páginas vivas de los tickers de la casa">
       <h2>Las páginas vivas de la casa</h2>
       <p>Cada ticker que esta casa sigue tiene su página viva: todo lo que hemos publicado y medido de él, con su examen y su sello de datos. Entra directo:</p>
       <p>
-        <a href="ticker-nvda.html">NVDA · NVIDIA</a> ·
-        <a href="ticker-spcx.html">SPCX · SpaceX</a> ·
-        <a href="ticker-googl.html">GOOGL · Alphabet · Google</a> ·
-        <a href="ticker-tsm.html">TSM · TSMC</a> ·
-        <a href="ticker-wmt.html">WMT · Walmart</a> ·
-        <a href="ticker-qtum.html">QTUM · ETF cuántico Defiance</a> ·
-        <a href="ticker-meta.html">META · Meta Platforms</a> ·
-        <a href="ticker-app.html">APP · AppLovin</a> ·
-        <a href="ticker-urnm.html">URNM · ETF uranio Sprott</a> ·
-        <a href="ticker-cibr.html">CIBR · ETF ciberseguridad First Trust</a> ·
-        <a href="ticker-botz.html">BOTZ · ETF robótica e IA Global X</a> ·
-        <a href="ticker-idna.html">IDNA · ETF genómica iShares</a>
+        <a href='/ticker-nvda'>NVDA · NVIDIA</a> ·
+        <a href='/ticker-spcx'>SPCX · SpaceX</a> ·
+        <a href='/ticker-googl'>GOOGL · Alphabet · Google</a> ·
+        <a href='/ticker-tsm'>TSM · TSMC</a> ·
+        <a href='/ticker-wmt'>WMT · Walmart</a> ·
+        <a href='/ticker-qtum'>QTUM · ETF cuántico Defiance</a> ·
+        <a href='/ticker-meta'>META · Meta Platforms</a> ·
+        <a href='/ticker-app'>APP · AppLovin</a> ·
+        <a href='/ticker-urnm'>URNM · ETF uranio Sprott</a> ·
+        <a href='/ticker-cibr'>CIBR · ETF ciberseguridad First Trust</a> ·
+        <a href='/ticker-botz'>BOTZ · ETF robótica e IA Global X</a> ·
+        <a href='/ticker-idna'>IDNA · ETF genómica iShares</a>
       </p>
     </section>
     <section class="int-bloque" aria-label="Fuera del universo">
       <p class="int-etq">¿Tu ticker no está en el universo?</p>
-      <p>No inventamos su dato: fuera del universo curado no hay precio ni semáforo aquí. Para ese caso está el canal de siempre: <a href="juanpanalisis.html">pide su Juanpanalisis</a> — el examen de calidad de negocio, gratis por correo en 24 a 48 horas.</p>
+      <p>No inventamos su dato: fuera del universo curado no hay precio ni semáforo aquí. Para ese caso está el canal de siempre: <a href='/juanpanalisis'>pide su Juanpanalisis</a> — el examen de calidad de negocio, gratis por correo en 24 a 48 horas.</p>
     </section>
     <aside class="int-bloque" data-constancia aria-label="Tu constancia lectora"></aside>
   </main>
 <footer class="pie">
     <div class="contenedor pie-grid pie-grid--dos">
       <div>
-        <a class="pie-logo" href="index.html" aria-label="JuanpAI Projects — Inicio">
+        <a aria-label='JuanpAI Projects — Inicio' class='pie-logo' href='/'>
           <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
         </a>
         <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
@@ -138,26 +138,26 @@
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href="index.html">Inicio</a>
-          <a href="archivo.html">Archivo de posts</a>
-          <a href="empieza-aqui.html">Empieza aquí</a>
-          <a href="archivo.html?tema=Finanzas%20personales">Finanzas personales</a>
-          <a href="archivo.html?tema=Motivaci%C3%B3n">Motivación</a>
-          <a href="sobre-mi.html">Sobre mí</a>
-          <a href="contacto.html">Contacto</a>
-          <a href="mediakit.html">Media kit</a>
-          <a href="asi-verificamos.html">Así verificamos</a>
-          <a href="aviso-privacidad.html">Aviso de privacidad</a>
-          <a href="pronosticos.html">Pronósticos</a>
-          <a href="herramientas.html">Herramientas y calculadoras</a>
-          <a href="watchlist.html">Mis 10</a>
-          <a href="juanpanalisis.html">JUANPANALISIS a pedido</a>
-          <a href="juanpautomatiza.html">JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href="juanpayuda.html">JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
-          <a href="juanpalgoritmo.html">JUANPALGORITMO: el motor de la casa</a>
-          <a href="juanpaverse.html">JUANPAVERSE: todo el universo en una página</a>
-          <a href="quiz-corre-solo.html">Quiz: ¿podría marchar solo?</a>
-          <a href="quiz.html">Quiz: tu exposición a la IA</a>
+          <a href='/'>Inicio</a>
+          <a href='/archivo'>Archivo de posts</a>
+          <a href='/empieza-aqui'>Empieza aquí</a>
+          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
+          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
+          <a href='/sobre-mi'>Sobre mí</a>
+          <a href='/contacto'>Contacto</a>
+          <a href='/mediakit'>Media kit</a>
+          <a href='/asi-verificamos'>Así verificamos</a>
+          <a href='/aviso-privacidad'>Aviso de privacidad</a>
+          <a href='/pronosticos'>Pronósticos</a>
+          <a href='/herramientas'>Herramientas y calculadoras</a>
+          <a href='/watchlist'>Mis 10</a>
+          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
+          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
+          <a href='/juanpayuda'>JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
+          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
+          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
+          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
+          <a href='/quiz'>Quiz: tu exposición a la IA</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en
@@ -170,7 +170,7 @@
       <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
     </div>
   </footer>
-  <script src="assets/js/main.js?v=59"></script>
+  <script src="assets/js/main.js?v=60"></script>
   <script src="assets/js/novedades.js" defer></script>
   <script defer src="assets/js/interactivo.js?v=6"></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
