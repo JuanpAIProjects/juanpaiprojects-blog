@@ -127,7 +127,17 @@
   </table>
   <p>Referencias reales ya publicadas por la casa sobre NVDA: cerró en $165.05 el 23 de noviembre de 2026 (+31.48% ese día, en su seguimiento publicado) y cotizaba en $129.26 el 8 de diciembre de 2026 (−1.2% en la sesión, según la cobertura en desarrollo de ese día). Nada de esto es asesoría de inversión.</p>
 </section>
-      <h2>Cómo pedir el tuyo</h2>
+      <h2 id="archivo-semanales">Los Juanpanalisis de cada semana</h2>
+      <p>Cada semana, la lista de cortesías recibe el Juanpanalisis de una empresa — y el reporte completo queda aquí, abierto, para que cualquiera compruebe cómo trabaja el examen antes de pedir el suyo. Esto es lo que recibe cada semana quien está en la lista: el reporte entero, sin recortes.</p>
+      <table class="int-tabla">
+        <tr><th>Fecha</th><th>Empresa</th><th>Score</th><th>Reporte</th></tr>
+        <tbody id="jp-archivo-semanales">
+          <tr><td>12 de diciembre de 2026</td><td>NVIDIA (NVDA)</td><td>100/100</td><td><a href="juanpanalisis-reportes/2026-12-12-NVDA.pdf">Leer el reporte (PDF)</a></td></tr>
+        </tbody>
+      </table>
+      <p>¿Quieres el de la empresa que traes en la mira? <a href="#pedir">Pide tu Juanpanalisis gratis</a>: al pedirlo, tu correo entra a la lista de cortesías y el de cada semana te llega solo.</p>
+
+      <h2 id="pedir">Cómo pedir el tuyo</h2>
       <ol class="jp-pasos">
         <li><strong>Pulsa el botón.</strong> Se abre tu correo con el asunto ya puesto: «JUANPANALISIS — ».</li>
         <li><strong>Escribe la empresa.</strong> Nombre o ticker, tal cual cotiza en la bolsa de Estados Unidos, y envía el correo.</li>
@@ -137,6 +147,7 @@
         <a class="boton boton-solido" href="mailto:juanpaiprojects@gmail.com?subject=JUANPANALISIS%20%E2%80%94%20%5Bempresa%20o%20ticker%5D&amp;body=Empresa%20que%20quiero%20que%20eval%C3%BAen%20(nombre%20o%20ticker%2C%20tal%20cual%20cotiza%20en%20la%20bolsa%20de%20EE.%20UU.)%3A%20">Pedir mi Juanpanalisis por correo</a>
       </p>
       <p>¿No se abrió tu correo? Escríbenos directo a <strong>juanpaiprojects@gmail.com</strong> con el asunto «JUANPANALISIS — » seguido de la empresa. Solo empresas que cotizan en la bolsa de Estados Unidos: el examen trabaja con los reportes que esas empresas entregan a la SEC.</p>
+      <p>¿La empresa que quieres analizar es <strong>la tuya</strong> y no cotiza en bolsa? También se puede, y en privado: baja a <a href="#personalizado">la opción de empresa personalizada</a> de esta misma página.</p>
 
 
       <h2>Pídelo con el formulario</h2>
@@ -151,12 +162,101 @@
         <p><button class="boton boton-solido" type="submit">Pedir mi Juanpanalisis gratis</button></p>
       </form>
 
+      <h2 id="personalizado">¿Tu empresa no cotiza en bolsa? También la analizamos — en privado</h2>
+      <p>Hay dos puertas en esta casa. La de arriba es para empresas que cotizan en bolsa: el examen corre con los reportes que entregan a la SEC. Esta es la otra: <strong>tu empresa, aunque no cotice</strong>. El mismo examen de calidad — margen, deuda pagable, colchón de caja, retiro sostenible — corrido con <strong>los datos que tú declaras</strong>, porque un negocio que no cotiza no tiene reportes públicos: sus números viven contigo.</p>
+      <p><strong>Y es privado de verdad.</strong> Tu reporte se te entrega solo a ti, adjunto a tu correo: <strong>nunca se publica, nunca entra al archivo de esta página y nunca se comparte</strong>. Por eso no te pedimos el nombre oficial de tu empresa: pídelo con un <strong>alias o nombre corto</strong> — «Taller R», «La fondita de la esquina», lo que quieras — y así lo nombramos en tu reporte. Ni siquiera nosotros necesitamos saber cómo se llama.</p>
+      <h3>El quiz: los números que necesitamos, uno por uno</h3>
+      <p>Son diez datos. Cada uno trae dónde vive ese número dentro de tu empresa, para que lo encuentres sin contador al lado. Si alguno no lo tienes, escribe «no lo sé» en ese campo: antes de correr el examen te decimos cómo sacarlo.</p>
+      <form id="jp-quiz" class="int-bloque" style="margin-top:1rem;">
+        <fieldset style="border:1.5px solid #00343F;border-radius:8px;padding:1rem;margin:0 0 1rem;">
+          <legend style="font-weight:700;padding:0 .4rem;">Paso 1 · Cómo te llamamos (en privado)</legend>
+          <p><label for="pq-correo"><strong>Tu correo</strong></label><br>
+          <input type="email" id="pq-correo" required autocomplete="email" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Ahí te llega el reporte, como respuesta a tu pedido. A ese correo queda ligado tu análisis, y a ningún otro lado.</small></p>
+          <p><label for="pq-alias"><strong>Alias de tu empresa</strong> (un nombre corto, NO el oficial)</label><br>
+          <input type="text" id="pq-alias" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>El apodo con el que tu reporte va a nombrar a tu empresa. Como el reporte es solo tuyo, el nombre real no hace falta.</small></p>
+          <p><label for="pq-giro"><strong>Giro o sector</strong></label><br>
+          <input type="text" id="pq-giro" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Qué vendes o qué servicio das: «taller mecánico», «renta de mobiliario para eventos», «tienda de abarrotes».</small></p>
+          <p><label for="pq-anios"><strong>Años operando</strong></label><br>
+          <input type="number" id="pq-anios" min="0" step="1" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Desde que abriste, aunque al principio fuera otro nombre o en otro local.</small></p>
+        </fieldset>
+        <fieldset style="border:1.5px solid #00343F;border-radius:8px;padding:1rem;margin:0 0 1rem;">
+          <legend style="font-weight:700;padding:0 .4rem;">Paso 2 · Lo que vendes y lo que te cuesta</legend>
+          <p><label for="pq-ventas"><strong>Ventas de tu último año</strong> (o de un mes típico)</label><br>
+          <input type="text" id="pq-ventas" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Todo lo que entró por ventas, antes de gastos. Vive en tu contabilidad, tus facturas o tus cortes de caja. Si pones un mes, escribe «al mes» junto al número.</small></p>
+          <p><label for="pq-costo"><strong>Costo de lo que vendes</strong> (el mismo periodo)</label><br>
+          <input type="text" id="pq-costo" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>La mercancía, los materiales o el costo directo de dar tu servicio. Vive en tus compras del periodo: cuánto te costó lo que vendiste.</small></p>
+          <p><label for="pq-gastos"><strong>Gastos fijos al mes</strong></label><br>
+          <input type="text" id="pq-gastos" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Renta, sueldos base, luz, internet, seguros: lo que pagas aunque no vendas nada. Vive en los pagos que salen de tu banco cada mes.</small></p>
+          <p><label for="pq-utilidad"><strong>Utilidad de tu último año</strong></label><br>
+          <input type="text" id="pq-utilidad" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Lo que quedó después de pagar todo: costo, gastos e intereses. Vive en tu declaración anual o en el cierre que te hace tu contador; si no la tienes separada, es ventas menos costo menos gastos del año.</small></p>
+        </fieldset>
+        <fieldset style="border:1.5px solid #00343F;border-radius:8px;padding:1rem;margin:0 0 1rem;">
+          <legend style="font-weight:700;padding:0 .4rem;">Paso 3 · Deuda, caja y tu retiro</legend>
+          <p><label for="pq-deuda"><strong>Deuda total de hoy</strong></label><br>
+          <input type="text" id="pq-deuda" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Todo lo que la empresa debe junto: bancos, tarjetas del negocio, proveedores a crédito, préstamos de familia al negocio. Vive en tus estados de cuenta y tus pagarés.</small></p>
+          <p><label for="pq-pago"><strong>Pago mensual de esa deuda</strong></label><br>
+          <input type="text" id="pq-pago" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Lo que sale cada mes para ir pagando la deuda, sumando todos los créditos. Si no debes nada, escribe 0 en este campo y en el anterior.</small></p>
+          <p><label for="pq-efectivo"><strong>Efectivo en caja y banco, hoy</strong></label><br>
+          <input type="text" id="pq-efectivo" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Lo que hay disponible hoy: la caja del negocio más los saldos de sus cuentas. Vive en tu corte de caja de hoy y en tu app del banco.</small></p>
+          <p><label for="pq-retiro"><strong>Cuánto retiras al mes como dueño</strong></label><br>
+          <input type="text" id="pq-retiro" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <small>Tu sueldo si te lo pagas, más los retiros y los gastos personales que salen del negocio. Sin pena y sin maquillar: este número decide media lectura del examen, y nadie más lo va a ver.</small></p>
+        </fieldset>
+        <p><button class="boton boton-solido" type="submit">Armar mi pedido privado</button></p>
+        <p><small>Al pulsar, se abre tu correo con el pedido ya armado, dirigido a <strong>juanpaiprojects@gmail.com</strong> y con el asunto «JUANPANALISIS PERSONALIZADO — » seguido de tu alias. Tú lo revisas y tú lo envías: nada sale de esta página sin que pase por tus manos. Tu reporte llega como respuesta a ese correo en 24 a 48 horas, adjunto en PDF y solo para ti. Al pedirlo, tu correo queda en nuestra lista de análisis personalizados — solo para este servicio, con baja en un clic — y tus cifras viajan únicamente en tu correo y en tu reporte: no se publican ni se comparten.</small></p>
+        <div id="pq-respaldo" hidden>
+          <p><strong>¿No se abrió tu correo?</strong> Copia este texto y pégalo en un correo nuevo a <strong>juanpaiprojects@gmail.com</strong>:</p>
+          <p><textarea id="pq-texto" rows="14" readonly style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:34rem;"></textarea></p>
+        </div>
+      </form>
+      <script>
+      (function () {
+        var f = document.getElementById('jp-quiz');
+        if (!f) return;
+        f.addEventListener('submit', function (ev) {
+          ev.preventDefault();
+          function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+          var alias = v('pq-alias') || 'sin alias';
+          var lineas = [
+            'Mi correo: ' + v('pq-correo'),
+            'Alias de mi empresa: ' + alias,
+            'Giro o sector: ' + v('pq-giro'),
+            'Años operando: ' + v('pq-anios'),
+            'Ventas (periodo declarado junto al número): ' + v('pq-ventas'),
+            'Costo de lo que vendo (mismo periodo): ' + v('pq-costo'),
+            'Gastos fijos al mes: ' + v('pq-gastos'),
+            'Utilidad del último año: ' + v('pq-utilidad'),
+            'Deuda total hoy: ' + v('pq-deuda'),
+            'Pago mensual de la deuda: ' + v('pq-pago'),
+            'Efectivo en caja y banco hoy: ' + v('pq-efectivo'),
+            'Cuánto retiro al mes como dueño: ' + v('pq-retiro')
+          ];
+          var cuerpo = lineas.join('\n');
+          var asunto = 'JUANPANALISIS PERSONALIZADO — ' + alias;
+          var caja = document.getElementById('pq-texto');
+          if (caja) { caja.value = 'Asunto: ' + asunto + '\n\n' + cuerpo; document.getElementById('pq-respaldo').hidden = false; }
+          window.location.href = 'mailto:juanpaiprojects@gmail.com?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(cuerpo);
+        });
+      })();
+      </script>
+
       <h2>Una cortesía, sin compromiso</h2>
       <p>Esto <strong>no es la suscripción al newsletter</strong>: es una cortesía de la casa, gratis y sin compromiso. Al pedirla, tu correo queda en nuestra <strong>lista de cortesías</strong>, y una vez a la semana puede llegarte el <strong>Juanpanalisis de la semana</strong> — el análisis más interesante de esos días — con una invitación a suscribirte a LA PREVIA, nuestro briefing diario. Nada más que eso: un correo semanal como máximo, y con <strong>baja en un clic</strong> cuando quieras.</p>
 
       <h2>Los límites, dichos de frente</h2>
       <div class="jp-limites">
-        <p>Para que cada análisis salga bien hecho, el servicio tiene cupo: <strong>máximo 10 evaluaciones al día</strong>, en orden de llegada — si el tuyo no entra hoy, entra mañana sin que hagas nada más — y <strong>una por persona cada semana</strong>. Cada persona tiene hasta <strong>dos cortesías</strong> — y las dos llegan en grande: cada cortesía ES un <strong>reporte completo de una página</strong>, desde la primera. A la tercera petición ya no hay cortesía: el análisis a pedido queda para la versión completa de Juanpanalisis, que está en preparación — y la lista de cortesías se entera primero. Y si una empresa no entrega datos verificables a la SEC, te avisamos con una línea amable en vez de inventar un número.</p>
+        <p>Para que cada análisis salga bien hecho, el servicio tiene cupo: <strong>máximo 10 evaluaciones al día</strong>, en orden de llegada — si el tuyo no entra hoy, entra mañana sin que hagas nada más — y <strong>una por persona cada semana</strong>. Cada persona tiene hasta <strong>dos cortesías</strong> — y las dos llegan en grande: cada cortesía ES un <strong>reporte completo en PDF</strong>, desde la primera. A la tercera petición ya no hay cortesía: el análisis a pedido queda para la versión completa de Juanpanalisis, que está en preparación — y la lista de cortesías se entera primero. Y si una empresa no entrega datos verificables a la SEC, te avisamos con una línea amable en vez de inventar un número.</p>
       </div>
 
       <h2>Descargos</h2>
