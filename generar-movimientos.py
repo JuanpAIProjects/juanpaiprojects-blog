@@ -161,6 +161,13 @@ QUE_HACE = {
     "HBAN": "Es Huntington Bancshares, un banco regional estadounidense del medio oeste (Ohio y sus estados vecinos).",
     "IREN": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial.",
     "CORT": "Farmacéutica cuyo producto es Korlym, un medicamento para el síndrome de Cushing; su valor depende mucho de la FDA.",
+    "SHOP": "Es Shopify, la plataforma con la que millones de negocios montan su tienda en línea, cobran y venden por internet.",
+    "TEVA": "Es Teva, la farmacéutica israelí que es la mayor fabricante de medicamentos genéricos del mundo.",
+    "LIFE": "Es Ethos, la aseguradora digital que vende seguros de vida en línea, con contratación en minutos desde el celular.",
+    "PR": "Es Permian Resources, petrolera que extrae crudo y gas de esquisto en la cuenca Pérmica de Texas y Nuevo México.",
+    "PFG": "Es Principal Financial Group, aseguradora estadounidense especializada en planes de retiro, pensiones e inversiones.",
+    "MMYT": "Es MakeMyTrip, la agencia de viajes en línea más grande de la India: vuelos, hoteles y paquetes.",
+    "TRLN": "Es Treeline Biosciences, biotecnológica en etapa clínica que desarrolla tratamientos contra el cáncer.",
 }
 
 # Traducción de industrias de Finnhub para la plantilla del «qué hace».
