@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=51">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=52">
   <style>
     .abanico { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1.8rem 0 2.6rem; }
     .proyecto { background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
@@ -68,26 +68,63 @@
       <p class="kicker"><span class="kicker-linea"></span>JUANPAVERSE · El universo, en vivo</p>
       <h1>Todo lo que hace JuanpAI, <em>en una página.</em></h1>
       <p class="lede">La última publicación de cada red y el último vistazo de cada newsletter, alimentados en vivo por el mismo sistema que los publica. Si se publicó, aquí se ve: esta página no se edita a mano, se actualiza sola.</p>
+      <div class="indice-juanp" id="indice-juanp" aria-label="Índice Juanp: gira para recorrer la familia">
+        <span class="ij-fijo">JUANP</span>
+        <div class="ij-viewport" id="ij-viewport" role="button" tabindex="0" aria-label="Nombre actual del índice; actívalo para entrar o ver su explicación">
+          <div class="ij-lista" id="ij-lista">
+          <div class="ij-item">AIPROJECTS</div>
+          <div class="ij-item">AVERSE</div>
+          <div class="ij-item">ALGORITMO</div>
+          <div class="ij-item">ACTUALIZA</div>
+          <div class="ij-item">AUTOMATIZA</div>
+          <div class="ij-item">ANALISIS</div>
+          <div class="ij-item">AYUDA</div>
+          </div>
+        </div>
+      </div>
+      <p class="ij-pista">Gira con el dedo o la rueda del mouse; toca un nombre para entrar — y si no tiene página propia, aquí mismo se explica.</p>
+      <article class="pf-card ij-card" id="ij-card" aria-live="polite"></article>
+      <script>
+      const IJ = [{"ap": "AIPROJECTS", "nombre": "Juanpaiprojects", "tag": "La casa", "que": "El negocio de contenido de IA aplicada que publica todo lo demás: el blog, los newsletters, las redes y los exámenes nacen aquí.", "estado": "La marca madre", "href": "/sobre-mi", "cta": "Conocer la casa", "directo": false}, {"ap": "AVERSE", "nombre": "Juanpaverse", "tag": "El mapa", "que": "Esta misma pantalla: la vitrina de la familia y de todas las redes, alimentada en vivo por el mismo sistema que publica.", "estado": "En vivo · esta pantalla", "href": "#mapa-familia", "cta": "Ver el mapa aquí abajo", "directo": false}, {"ap": "ALGORITMO", "nombre": "Juanpalgoritmo", "tag": "El motor", "que": "El estándar que PRODUCE el blog, las redes y los reportes de la casa: investiga, redacta, verifica y publica, a diario.", "estado": "En vivo · publicando a diario", "href": "/el-juanpalgoritmo", "cta": "Ver el motor", "directo": true}, {"ap": "ACTUALIZA", "nombre": "JuanpActualiza", "tag": "El ciclo", "que": "El proceso que MANTIENE VIVO lo producido: las olas de frescura del blog con sus sellos de hora, los datos y precios al día, y el pulido semanal del motor. No es un producto: no se vende, no tiene precio ni página propia — es el ritmo de la casa.", "estado": "Corre a diario · es proceso, no producto", "href": "/servicios#juanpautomatiza", "cta": "Ese ritmo, instalado para clientes: JuanpAutomatiza", "directo": false}, {"ap": "AUTOMATIZA", "nombre": "JuanpAutomatiza", "tag": "El producto", "que": "El motor y el ritmo de esta casa, INSTALADOS en tu negocio: tu contenido corriendo en automático, por módulos y a tu ritmo.", "estado": "Se contrata por conversación", "href": "/servicios#juanpautomatiza", "cta": "Ver cómo se monta", "directo": true}, {"ap": "ANALISIS", "nombre": "Juanpanalisis", "tag": "El examen", "que": "El examen de calidad de negocio de las empresas que cotizan en bolsa, calculado en casa desde los reportes que entregan a la SEC.", "estado": "En vivo · examen nuevo cada semana", "href": "/juanpanalisis", "cta": "Ver el examen", "directo": true}, {"ap": "AYUDA", "nombre": "JuanpAyuda", "tag": "La puerta abierta", "que": "Lo que el catálogo no cubre: encargos a la medida cotizados sobre tu caso, con el candado de regresar a precio fijo lo que ya es paquete. Y el centro de ayuda, con mini-guías gratis.", "estado": "En vivo · cotiza por correo", "href": "/juanpayuda", "cta": "Pedir a mi manera", "directo": true}];
+      (function () {
+        const lista = document.getElementById('ij-lista'), vp = document.getElementById('ij-viewport'), card = document.getElementById('ij-card');
+        let i = 0, timer = null;
+        const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function pinta() {
+          lista.style.transform = 'translateY(-' + (i * 1.1) + 'em)';
+          const e = IJ[i];
+          card.innerHTML = '<span class="pf-etiqueta">' + e.tag + '</span><h3>' + e.nombre + '</h3><p>' + e.que + '</p>' +
+            '<p class="pf-estado">' + e.estado + '</p>' +
+            '<div class="puertas"><a class="boton boton-solido" href="' + e.href + '">' + e.cta + '</a></div>';
+        }
+        function ir(d) { i = (i + d + IJ.length) % IJ.length; pinta(); }
+        function auto() { if (!reducido && !timer) timer = setInterval(() => ir(1), 3000); }
+        function pausa() { if (timer) { clearInterval(timer); timer = null; } }
+        vp.addEventListener('pointerdown', pausa);
+        vp.addEventListener('mouseenter', pausa);
+        vp.addEventListener('mouseleave', auto);
+        vp.addEventListener('wheel', function (ev) { ev.preventDefault(); pausa(); ir(ev.deltaY > 0 ? 1 : -1); }, { passive: false });
+        let ty = null;
+        vp.addEventListener('touchstart', function (ev) { pausa(); ty = ev.touches[0].clientY; }, { passive: true });
+        vp.addEventListener('touchend', function (ev) { if (ty === null) return; const dy = ev.changedTouches[0].clientY - ty; if (Math.abs(dy) > 24) ir(dy < 0 ? 1 : -1); ty = null; }, { passive: true });
+        vp.addEventListener('click', function () { const e = IJ[i]; if (e.directo) window.location.href = e.href; });
+        vp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); const e = IJ[i]; if (e.directo) window.location.href = e.href; } if (ev.key === 'ArrowDown') { pausa(); ir(1); } if (ev.key === 'ArrowUp') { pausa(); ir(-1); } });
+        pinta(); auto();
+      })();
+      </script>
     </section>
 
     <div class="sobre-texto" style="max-width: 46rem;">
-          <section id="mapa-familia">
+              <section id="mapa-familia">
       <div class="eyebrow">El mapa</div>
       <h2>La familia, en una pantalla</h2>
-      <p class="sub">Cuatro nombres, un motor y un catálogo — todo bajo Juanpaiprojects. Esta página es el mapa: cada tarjeta dice qué es cada pieza y te lleva a su casa real. Aquí no se vende nada; aquí se ordena.</p>
+      <p class="sub">Esta página es el mapa: cada tarjeta dice qué es cada pieza y te lleva a su casa real. Aquí no se vende nada; aquí se ordena. Y la familia se lee en dos pisos: lo que vende, y lo que lo sostiene.</p>
+      <h3 class="piso-titulo">La familia que vende</h3>
       <div class="pf-grid">
-        <article class="pf-card">
-          <span class="pf-etiqueta">El motor</span>
-          <h3>Juanpalgoritmo</h3>
-          <p>El sistema con el que esta casa investiga, produce y publica a diario: el blog, los newsletters y las redes salen de aquí. No se vende suelto — es lo que mueve a todo lo demás.</p>
-          <p><strong>Para quién:</strong> para quien quiere ver cómo trabaja una casa de contenido automatizada, por dentro.</p>
-          <p class="pf-estado">En vivo · publicando a diario</p>
-          <div class="puertas"><a class="boton boton-solido" href="/el-juanpalgoritmo">Ver el motor</a></div>
-        </article>
         <article class="pf-card">
           <span class="pf-etiqueta">El producto recurrente</span>
           <h3>JuanpAutomatiza</h3>
-          <p>Ese mismo motor, montado en tu negocio: tu contenido corriendo en automático, por módulos y a tu ritmo, con la promesa pública de una semana.</p>
+          <p>El motor de esta casa, montado en tu negocio: tu contenido corriendo en automático, por módulos y a tu ritmo, con la promesa pública de una semana.</p>
           <p><strong>Para quién:</strong> dueños de negocio que publican — o deberían publicar — cada semana.</p>
           <p class="pf-estado">Se contrata por conversación</p>
           <div class="puertas"><a class="boton boton-solido" href="/servicios#juanpautomatiza">Ver cómo se monta</a></div>
@@ -115,6 +152,41 @@
           <p><strong>Para quién:</strong> quien trae un encargo concreto y quiere precio fijo desde el inicio.</p>
           <p class="pf-estado">En vivo · cuatro ya en Fiverr</p>
           <div class="puertas"><a class="boton boton-solido" href="/servicios">Ver el catálogo</a></div>
+        </article>
+      </div>
+      <h3 class="piso-titulo">Las piezas que la sostienen</h3>
+      <div class="pf-grid">
+        <article class="pf-card">
+          <span class="pf-etiqueta">La casa</span>
+          <h3>Juanpaiprojects</h3>
+          <p>La marca madre: el negocio de contenido de IA aplicada que publica todo lo demás. Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación — todo es un sistema.</p>
+          <p><strong>Para quién:</strong> todo el que llega a este universo.</p>
+          <p class="pf-estado">La casa de todo lo demás</p>
+          <div class="puertas"><a class="boton boton-solido" href="/sobre-mi">Conocer la casa</a></div>
+        </article>
+        <article class="pf-card">
+          <span class="pf-etiqueta">El mapa</span>
+          <h3>Juanpaverse</h3>
+          <p>Esta pantalla: la vitrina del universo completo — la familia ordenada y, aquí abajo, la última publicación de cada red y de cada newsletter, en vivo.</p>
+          <p><strong>Para quién:</strong> quien quiere ver todo lo que hace la casa, de un vistazo.</p>
+          <p class="pf-estado">En vivo · se actualiza solo</p>
+          <div class="puertas"><a class="boton boton-solido" href="/juanpaverse">Estás aquí — ver las redes abajo</a></div>
+        </article>
+        <article class="pf-card">
+          <span class="pf-etiqueta">El motor</span>
+          <h3>Juanpalgoritmo</h3>
+          <p>El sistema con el que esta casa investiga, produce y publica a diario: el blog, los newsletters y las redes salen de aquí. No se vende suelto — es lo que mueve a todo lo demás.</p>
+          <p><strong>Para quién:</strong> quien quiere ver cómo trabaja una casa de contenido automatizada, por dentro.</p>
+          <p class="pf-estado">En vivo · publicando a diario</p>
+          <div class="puertas"><a class="boton boton-solido" href="/el-juanpalgoritmo">Ver el motor</a></div>
+        </article>
+        <article class="pf-card">
+          <span class="pf-etiqueta">El ciclo</span>
+          <h3>JuanpActualiza</h3>
+          <p>El proceso que mantiene vivo lo producido: las olas de frescura del blog con sus sellos de hora, los datos y precios al día, y el pulido semanal del motor. La distinción es simple: el Juanpalgoritmo PRODUCE, JuanpActualiza MANTIENE VIVO, JuanpAutomatiza lo INSTALA para clientes. No es un producto: no se vende, no tiene precio ni página propia.</p>
+          <p><strong>Para quién:</strong> nadie lo contrata: trabaja para todo el que lee la casa.</p>
+          <p class="pf-estado">Corre a diario · es proceso, no producto</p>
+          <div class="puertas"><a class="boton boton-solido" href="/servicios#juanpautomatiza">Ese ritmo, instalado para clientes</a></div>
         </article>
       </div>
     </section>

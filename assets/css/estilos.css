@@ -2959,3 +2959,15 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   .instala-pasos { border-top-color: rgba(239, 230, 213, 0.25); }
   .nov-globo { color: #052A1E; }
 }
+
+/* Índice Juanp (pasada 6, 12 dic 2026) */
+.indice-juanp{display:flex;align-items:center;gap:.45rem;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin-top:1.4rem}
+.ij-viewport{height:1.1em;overflow:hidden;cursor:pointer;border-bottom:3px solid currentColor}
+.ij-lista{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.ij-item{height:1.1em;display:flex;align-items:center;white-space:nowrap}
+.ij-pista{font-size:.85rem;opacity:.75;margin:.5rem 0 1rem}
+.ij-card{max-width:46rem;margin-bottom:1.6rem}
+.piso-titulo{font-family:Archivo,sans-serif;font-weight:800;font-size:1.15rem;margin:1.6rem 0 .4rem}
+.ij-mini{display:inline-flex;align-items:center;gap:.4rem;font-family:Archivo,sans-serif;font-weight:800;text-decoration:none;margin-top:.6rem}
+.ij-mini .ij-viewport{font-size:1.05rem;border-bottom-width:2px}
+@media (prefers-reduced-motion: reduce){.ij-lista{transition:none}}
