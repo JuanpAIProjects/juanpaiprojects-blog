@@ -85,3 +85,6 @@
   .piso-tabla { font-size: .88rem; }
   .piso-tabla th, .piso-tabla td { padding: .35rem .45rem; }
 }
+
+/* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
+html { scroll-padding-top: 120px; }

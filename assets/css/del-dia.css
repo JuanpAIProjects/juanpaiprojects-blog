@@ -75,3 +75,6 @@
  .herr-chip{color:var(--tinta);border-color:var(--tinta)}
  .herr-chip.activo{background:var(--tinta);color:var(--crema)}
 }
+
+/* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
+html { scroll-padding-top: 120px; }

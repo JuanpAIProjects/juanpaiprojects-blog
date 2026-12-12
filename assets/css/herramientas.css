@@ -79,3 +79,6 @@
  .herr-mini{background:var(--borde)}
  .herr-mini>span{background:var(--verde)}
 }
+
+/* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
+html { scroll-padding-top: 120px; }

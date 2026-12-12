@@ -806,6 +806,7 @@
   function pintarPrincipal() {
     var caja = document.getElementById("principal");
     if (!caja) return;
+    if (!document.getElementById("principal-titulo")) return; // solo la portada tiene historia principal
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     function traer(nombre) {
       return cargarJSON(nombre).catch(function () { return null; });

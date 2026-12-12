@@ -89,3 +89,6 @@
  .mv-tarjeta{background:var(--crema-2);border-color:var(--borde)}
  .mv-spark polyline,.mv-tarjeta svg polyline{stroke:var(--verde)}
 }
+
+/* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
+html { scroll-padding-top: 120px; }

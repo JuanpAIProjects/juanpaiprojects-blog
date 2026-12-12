@@ -44,3 +44,6 @@ main{padding-bottom:3.5rem}
  
  .int-slider{accent-color:var(--verde)}
 }
+
+/* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
+html { scroll-padding-top: 120px; }

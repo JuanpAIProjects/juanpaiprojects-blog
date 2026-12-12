@@ -58,3 +58,6 @@
  .tm-marca-vix::after{background:var(--coral)}
  .tm-zona{filter:brightness(0.55) saturate(0.85)}
 }
+
+/* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
+html { scroll-padding-top: 120px; }
