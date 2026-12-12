@@ -40,7 +40,7 @@
       .pf-card .boton { align-self: stretch; text-align: center; }
     }
   </style>
-</head>
+<style>.techo-servicios{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:1.5rem 0}.techo-servicios article{border:1px solid rgba(127,127,127,.35);border-radius:12px;padding:1rem}.techo-servicios h3{margin:.2rem 0 .5rem}.techo-servicios p{margin:.3rem 0 .7rem}@media (max-width:620px){.techo-servicios{grid-template-columns:1fr}}</style></head>
 <body>
 <header class="cabecera">
     <div class="contenedor cabecera-interna">
@@ -50,18 +50,13 @@
       </a>
       <a class="boton boton-solido nav-boton" href="index.html#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-        <a class="nav-inicio" href="index.html">Inicio</a>
-        <a href="archivo.html">Archivo</a>
-        <a href="herramientas.html">Herramientas</a>
-        <a href="del-dia.html">El Cierre</a>
-        <a href="gimnasio.html">El Piso</a>
-        <a href="sobre-mi.html">Sobre mí</a>
-        <a href="juanpanalisis.html">JUANPANALISIS</a>
-        <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
-        <a href="juanpautomatiza.html">JUANPAUTOMATIZA</a>
-        <a href="juanpayuda.html">JUANPAYUDA</a>
-        <a href="juanpaverse.html">JUANPAVERSE</a>
-      </nav>
+<a href="index.html" class="nav-inicio">Inicio</a>
+<a href="del-dia.html" class="nav-inicio">Contenido</a>
+<a href="herramientas.html" class="nav-inicio">Herramientas</a>
+<a href="servicios.html" class="nav-inicio">Servicios</a>
+<a href="gimnasio.html" class="nav-inicio">El Piso</a>
+<a href="juanpaverse.html" class="nav-inicio">Juanpaverse</a>
+</nav>
     </div>
   </header>
 
@@ -77,7 +72,18 @@
     </section>
 
     <section aria-label="How ordering works">
-      <h2>How it works</h2>
+      
+  <section class="techo" aria-label="Todo lo que puedes pedir">
+    <h2 id="datos">Servicios de datos</h2>
+    <p>Cuatro caminos, un mismo resultado: orden y tiempo de vuelta. Elige el tuyo.</p>
+    <div class="techo-servicios">
+      <article><h3>Servicios de datos</h3><p>Datos limpios, documentos listos y reportes claros, sin perder horas en trabajo manual. Siete servicios directos, con entrega lista para usar.</p><a href="#datos">Ver los servicios de datos</a></article>
+      <article><h3>JUANPANALISIS</h3><p>El examen de calidad de una empresa, a pedido por correo: sabes si el negocio es sólido antes de decidir.</p><a href="/juanpanalisis.html">Pedir mi Juanpanalisis</a></article>
+      <article><h3>JUANPAUTOMATIZA</h3><p>Sistemas que se publican y operan solos: tu contenido y tus procesos corriendo en automático, sin depender de ti cada día.</p><a href="/juanpautomatiza.html">Quiero automatizar</a></article>
+      <article><h3>JUANPAYUDA</h3><p>Ayuda exacta, cotizada sobre tu caso: el problema concreto que traes, resuelto sin dar vueltas.</p><a href="/juanpayuda.html">Pedir ayuda</a></article>
+    </div>
+  </section>
+<h2>How it works</h2>
       <ol class="pf-steps">
         <li><strong>Pick your service</strong> below and open it on Fiverr — ordering, payment, delivery and reviews all happen there, protected by the platform.</li>
         <li><strong>Send your file or your target.</strong> Several services start with a free check: a sample page, a 5-record sample, or a feasibility test before you pay anything.</li>
