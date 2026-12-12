@@ -151,6 +151,16 @@ QUE_HACE = {
     "URNM": "Fondo (ETF) de mineras de uranio (Sprott).",
     "CIBR": "Fondo (ETF) de empresas de ciberseguridad (First Trust).",
     "BRK.B": "Es Berkshire Hathaway, el conglomerado de Warren Buffett: seguros, energía, ferrocarriles y una cartera enorme de acciones.",
+    "GME": "Es GameStop, la cadena de tiendas de videojuegos que se convirtió en la acción meme original: la mueven los inversionistas minoristas organizados en internet.",
+    "PL": "Opera una constelación de satélites que fotografía toda la Tierra a diario y vende esas imágenes y datos a gobiernos y empresas.",
+    "ALK": "Es Alaska Airlines, la aerolínea estadounidense que compró Hawaiian Airlines y vuela sobre todo el oeste de EE. UU. y Hawái.",
+    "LTM": "Es LATAM Airlines, la aerolínea más grande de Sudamérica (Chile, Brasil, Perú, Colombia), que cotiza en Nueva York.",
+    "ULCC": "Es Frontier Airlines, la aerolínea estadounidense de ultra bajo costo: boletos baratos y cobro por todo lo demás.",
+    "AAL": "Es American Airlines, una de las aerolíneas más grandes del mundo por pasajeros y rutas.",
+    "UAL": "Es United Airlines, una de las aerolíneas más grandes del mundo, con centros de conexión en Chicago, Houston y Denver.",
+    "HBAN": "Es Huntington Bancshares, un banco regional estadounidense del medio oeste (Ohio y sus estados vecinos).",
+    "IREN": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial.",
+    "CORT": "Farmacéutica cuyo producto es Korlym, un medicamento para el síndrome de Cushing; su valor depende mucho de la FDA.",
 }
 
 # Traducción de industrias de Finnhub para la plantilla del «qué hace».
@@ -311,22 +321,39 @@ def resumir_titular(titular, simbolo, var, vol_rel):
     return "Titular del día: " + t[:117].rstrip() + "…"
 
 
+def _es_plantilla_generica(texto):
+    """La plantilla «empresa del sector de… que cotiza en bolsa»
+    NO presenta a la empresa: es un relleno. Se detecta para no
+    guardarla en el caché como si fuera una descripción real
+    (envenenaba descripciones-movimientos.json para siempre)."""
+    t = (texto or "").lower()
+    return ("que cotiza en bolsa en estados unidos" in t
+            or "empresa del sector de" in t)
+
+
 def que_hace_de(simbolo, nombre, industria, cache):
+    generico = False
     if simbolo in QUE_HACE:
         texto = QUE_HACE[simbolo]
-    elif simbolo in cache and cache[simbolo].get("que_hace"):
+    elif (simbolo in cache and cache[simbolo].get("que_hace")
+          and not _es_plantilla_generica(cache[simbolo]["que_hace"])):
         texto = cache[simbolo]["que_hace"]
-        if industria and f"sector de {industria.lower()}" in texto:
-            ind = INDUSTRIAS_ES.get(industria, industria.lower())
-            texto = (f"{nombre}: empresa del sector de {ind} que "
-                     f"cotiza en bolsa en Estados Unidos.")
     elif industria:
         ind = INDUSTRIAS_ES.get(industria, industria.lower())
         texto = f"{nombre}: empresa del sector de {ind} que cotiza en bolsa en Estados Unidos."
+        generico = True
     else:
         texto = f"{nombre}: empresa que cotiza en bolsa en Estados Unidos."
-    cache[simbolo] = {"nombre": nombre, "industria": industria,
-                      "que_hace": texto}
+        generico = True
+    if generico:
+        # El relleno se usa en la tarjeta de hoy pero NO se persiste
+        # como descripción: la entrada del caché queda sin que_hace
+        # para que una descripción curada (QUE_HACE o caché real)
+        # pueda ganar en la siguiente corrida.
+        cache[simbolo] = {"nombre": nombre, "industria": industria}
+    else:
+        cache[simbolo] = {"nombre": nombre, "industria": industria,
+                          "que_hace": texto}
     return texto
 
 
@@ -539,6 +566,12 @@ def main():
             noticia["texto"] = resumir_titular(
                 noticia.pop("_titular"), sim,
                 c["variacion_dia_pct"], c["volumen_relativo"])
+        if noticia.get("url") and "finnhub.io" in noticia["url"]:
+            # Finnhub devuelve su propia URL de API como «url» del
+            # ítem: no es un artículo legible para el visitante (es
+            # un endpoint con llave). Se conserva la FUENTE nombrada
+            # y se quita el enlace: la tarjeta jamás enlaza a la API.
+            noticia["url"] = None
         entradas.append({
             "rango": i,
             "simbolo": sim,

@@ -613,11 +613,11 @@
 
     // ÁNIMO DEL MERCADO: el panel «Ánimo» del Tablero se retiró
     // el 12 dic 2026 (caza de redundancias, orden de Juanpa): el
-    // índice miedo/codicia vive ahora SOLO como medidor en la
-    // sección «Termómetros» de la portada (termometros.js +
-    // animo.json), su casa única, junto al VIX. Aquí queda
-    // únicamente su chip de la cinta (dato de cinta, más abajo en
-    // este mismo archivo). No reintroducir el panel en el Tablero.
+    // índice miedo/codicia vive SOLO como medidor en la sección
+    // «Termómetros» de la portada (termometros.js + animo.json),
+    // su casa única, junto al VIX. Tampoco va en la cinta (la
+    // cinta solo lleva cotizaciones reales; decisión del
+    // 12 dic 2026). No reintroducir ni el panel ni el chip.
 
     traer("calendario.json").then(function (d) {
       if (!d || d.fecha !== hoyMX || !Array.isArray(d.dias) || !d.dias.length) return;
@@ -1280,19 +1280,12 @@
         sello.textContent = (d.actualizado === hoy ? "Mercados hoy" : "Mercados · " + f.dia + " " + MESES_CORTOS[f.mes]) +
           (d.sesionNocturna ? " · sesión nocturna" : "") + (horaSello ? " · actualizado a las " + horaSello : "");
       }
-      // CHIP DE ÁNIMO EN LA CINTA (10 dic 2026, §10.20): el índice
-      // miedo/codicia abre la cinta cuando su cálculo es de hoy;
-      // de otro día, no se pinta (la cinta jamás mezcla sellos).
-      cargarJSON("animo.json").then(function (a) {
-        if (!a || a.actualizado !== hoy || !isFinite(Number(a.valor))) return;
-        var el = document.getElementById("cinta-items");
-        if (!el || el.querySelector(".cinta-animo")) return;
-        var chip = document.createElement("span");
-        chip.className = "cinta-item cinta-animo";
-        chip.innerHTML = '<span class="cinta-etq">Ánimo</span> <strong class="cinta-cifra">' +
-          esc(a.valor) + '</strong> <span class="cinta-var">' + esc(a.etiqueta || "") + "</span>";
-        el.insertBefore(chip, el.firstChild);
-      }).catch(function () {});
+      // SIN CHIP DE ÁNIMO EN LA CINTA (12 dic 2026, decisión de
+      // Juanpa): la cinta lleva SOLO cotizaciones reales (índices,
+      // VIX, bono, dólar, protagonista). El Ánimo es un índice
+      // derivado cuya gracia es la interpretación: su único hogar
+      // es su tarjeta en «Termómetros» (termometros.js). No
+      // reintroducir el chip aquí (casas únicas, canon-blog).
       document.getElementById("cinta-items").innerHTML = elegidos.map(function (i) {
         var partes = String(i.valor).split(" · ");
         var cifra = partes.shift();

@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="assets/css/estilos.css?v=50">
   <link rel="stylesheet" href="assets/css/movimientos.css?v=2">
   <link rel="stylesheet" href="assets/css/del-dia.css?v=2">
-  <link rel="stylesheet" href="assets/css/termometros.css?v=2">
+  <link rel="stylesheet" href="assets/css/termometros.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -206,7 +206,7 @@
     </section>
 
     <!-- TERMÓMETROS (11 dic 2026, decisión de Juanpa: «que esté vivo
-         cada byte»): cuatro medidores visuales con zonas de color y
+         cada byte»): cinco medidores visuales con zonas de color y
          marcadores, pintados por termometros.js desde
          termometros.json (armado por refrescar-franja.py en cada
          pasada que toca datos: La Previa, generador y breaking).
@@ -217,8 +217,13 @@
          (4) Ánimo del mercado (12 dic 2026): el índice miedo/codicia
          de la casa (animo.json) se mudó aquí desde el panel «Ánimo»
          del Tablero — su casa única es Termómetros, junto al VIX;
-         en el Tablero ya no se pinta como bloque (en la cinta sigue
-         como dato de cinta, una línea, no un bloque).
+         en el Tablero ya no se pinta como bloque, y desde el
+         12 dic 2026 (08:27) tampoco va en la cinta: la cinta solo
+         lleva cotizaciones reales y el Ánimo vive SOLO aquí.
+         (5) Valuación (12 dic 2026): el Shiller CAPE, el único
+         medidor que dice qué tan CARA está la bolsa contra su
+         historia. Es dato MENSUAL y su tarjeta lo dice con su mes
+         de corte — jamás disfrazado de dato diario.
          Solo se pinta si el JSON es de hoy: jamás un medidor viejo
          disfrazado de actual. Sustituye al viejo panel de texto del
          Termómetro dentro del Tablero. -->
@@ -284,6 +289,20 @@
           <p class="tm-escala"><span>−1 pp · invertida</span><span>0</span><span>+1 pp · normal</span></p>
           <p class="tm-lecturas" id="tm-recesion-lectura"></p>
           <p class="tm-fuente" id="tm-recesion-fuente"></p>
+        </article>
+        <article class="tm-tarjeta" id="tm-valuacion" hidden>
+          <p class="tm-titulo">Termómetro de valuación</p>
+          <p class="tm-evento">Shiller CAPE · cuánto se paga por cada dólar de ganancias promedio de los últimos 10 años</p>
+          <div class="tm-medidor" role="img" id="tm-valuacion-medidor">
+            <span class="tm-zona" style="left:0;width:30%;background:#BFD8C8"></span>
+            <span class="tm-zona" style="left:30%;width:10%;background:#E8DFC9"></span>
+            <span class="tm-zona" style="left:40%;width:20%;background:#F2C48D"></span>
+            <span class="tm-zona" style="left:60%;width:40%;background:#E88B76"></span>
+            <span class="tm-marca tm-marca-cape" id="tm-valuacion-marca"></span>
+          </div>
+          <p class="tm-escala"><span>Barata</span><span>Su zona histórica</span><span>Cara</span><span>Muy cara</span></p>
+          <p class="tm-lecturas" id="tm-valuacion-lectura"></p>
+          <p class="tm-fuente" id="tm-valuacion-fuente"></p>
         </article>
       </div>
       <p class="tm-nota">Las probabilidades de la Fed son precios de mercados de predicción, no pronósticos de la casa. La curva invertida (bajo cero) ha anticipado recesiones; positiva no garantiza nada. Contenido informativo y educativo; no es asesoría de inversión.</p>
@@ -752,9 +771,9 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=57"></script>
-  <script defer src="assets/js/movimientos.js?v=3"></script>
-  <script defer src="assets/js/termometros.js?v=2"></script>
+  <script src="assets/js/main.js?v=58"></script>
+  <script defer src="assets/js/movimientos.js?v=4"></script>
+  <script defer src="assets/js/termometros.js?v=3"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

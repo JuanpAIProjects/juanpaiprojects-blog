@@ -37,5 +37,14 @@
   "spread_pp": 0.14,
   "fecha_dato": "2026-12-11",
   "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
+ },
+ "valuacion": {
+  "valor": 40.27,
+  "promedio_historico": 17.8,
+  "mediana": 16.61,
+  "corte": "octubre 2026",
+  "corte_iso": "2026-10",
+  "fuente": "Shiller PE (CAPE) de Robert Shiller (Yale), vía testfol.io — espejo nombrado de la casa (multpl no respondió en esta lectura)",
+  "ruta": "testfol"
  }
 }

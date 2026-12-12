@@ -71,6 +71,12 @@
           '" target="_blank" rel="noopener">Fuente' +
           (m.por_que_hoy.fuente ? ": " + m.por_que_hoy.fuente : "") +
           " →</a>";
+      } else if (m.por_que_hoy.fuente) {
+        // Sin URL legible (Finnhub devuelve su propia URL de API
+        // como «url»: no es un artículo para el visitante), la
+        // fuente se nombra en texto — jamás un enlace a la API.
+        porque += ' <span class="mv-fuente">Fuente: ' +
+          m.por_que_hoy.fuente + "</span>";
       }
       porque += "</p>";
     }

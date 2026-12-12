@@ -16,10 +16,18 @@ relativo — variación y texto cuentan la misma historia. Si
 movimientos.json no es de hoy, NO hay protagonista nuevo: se retira
 la marca de protagonista (nadie hereda el título por inercia).
 
-TERMÓMETROS: escribe termometros.json con los tres medidores de la
+TERMÓMETROS: escribe termometros.json con los medidores de la
 portada — Fed (Kalshi/Polymarket desde termometro.json, dueño La
-Previa), Índice del Miedo (el VIX en vivo de esta misma pasada) y
-Recesión (curva 10−2 de FRED vía la Terminal, con su fecha de dato).
+Previa), Índice del Miedo (el VIX en vivo de esta misma pasada),
+Recesión (curva 10−2 de FRED vía la Terminal, con su fecha de dato)
+y Valuación (Shiller CAPE, agregado el 12 dic 2026). El CAPE es
+dato MENSUAL: se lee en esta misma ola diaria por la ruta de la
+casa del resumen diario (multpl; si multpl no devuelve, el espejo
+nombrado testfol.io/charts/shiller-pe — la misma serie oficial de
+Shiller/Yale) y cambia solo cuando la fuente publica el mes nuevo;
+la tarjeta pinta su mes de corte, jamás se disfraza de dato
+diario. Si la lectura falla, se conserva el último valor con su
+corte y esta corrida lo declara en su salida (AVISO Shiller).
 
 Fuentes: Yahoo Finance (API pública de gráficos, ruta de la casa
 custom.yahoo-finance) y FRED vía la Terminal. Python stdlib puro.
@@ -27,7 +35,7 @@ Si Yahoo no responde en absoluto, no escribe nada y sale con error:
 la franja queda como estaba y la corrida lo reporta — jamás cifras
 de memoria.
 """
-import json, subprocess, sys, urllib.request
+import json, re, subprocess, sys, urllib.request
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -54,6 +62,91 @@ def yahoo(sym):
 
 def fmt_pct(v):
     return f"{'+' if v >= 0 else '−'}{abs(v):.1f}%"
+
+
+_MESES_EN = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6,
+             "jul": 7, "aug": 8, "sep": 9, "oct": 10, "nov": 11, "dec": 12}
+_MESES_LARGOS_EN = {"january": 1, "february": 2, "march": 3, "april": 4,
+                    "may": 5, "june": 6, "july": 7, "august": 8,
+                    "september": 9, "october": 10, "november": 11,
+                    "december": 12}
+_MESES_ES = {1: "enero", 2: "febrero", 3: "marzo", 4: "abril",
+             5: "mayo", 6: "junio", 7: "julio", 8: "agosto",
+             9: "septiembre", 10: "octubre", 11: "noviembre",
+             12: "diciembre"}
+
+
+def _cape_dict(valor, promedio, mediana, anio, mes, ruta, fuente):
+    return {
+        "valor": round(float(valor), 2),
+        "promedio_historico": round(float(promedio), 2),
+        "mediana": (round(float(mediana), 2) if mediana else None),
+        "corte": f"{_MESES_ES[mes]} {anio}",
+        "corte_iso": f"{anio}-{mes:02d}",
+        "fuente": fuente,
+        "ruta": ruta,
+    }
+
+
+def shiller_cape():
+    """Shiller PE (CAPE) MENSUAL por la ruta de la casa (la misma
+    del resumen diario): multpl primero; si multpl no devuelve la
+    tabla, el espejo nombrado testfol.io/charts/shiller-pe (serie
+    oficial de Shiller/Yale; espejo verificado el 8 dic 2026). Se
+    toma el último mes publicado por la fuente — jamás la
+    estimación diaria del mes en curso disfrazada de mensual.
+    Devuelve el dict del campo `valuacion` o None si ambas rutas
+    fallan (el llamador conserva el último valor y lo declara)."""
+    # Ruta 1: multpl, tabla por mes.
+    try:
+        req = urllib.request.Request(
+            "https://www.multpl.com/shiller-pe/table/by-month",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; "
+                     "Win64; x64) AppleWebKit/537.36 (KHTML, like "
+                     "Gecko) Chrome/120.0 Safari/537.36"})
+        html = urllib.request.urlopen(req, timeout=30).read().decode(
+            "utf-8", "ignore")
+        filas = re.findall(
+            r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
+            r"\s+\d{1,2},\s*(20\d{2})</td>\s*<td[^>]*>\s*([\d.]+)", html)
+        if filas:
+            mes_c, anio_c, val_c = max(
+                filas, key=lambda f: (int(f[1]), _MESES_EN[f[0].lower()]))
+            mprom = re.search(r"Mean:?\s*</td>\s*<td[^>]*>\s*([\d.]+)", html)
+            prom = float(mprom.group(1)) if mprom else 17.8
+            return _cape_dict(
+                val_c, prom, None, int(anio_c), _MESES_EN[mes_c.lower()],
+                "multpl",
+                "Shiller PE (CAPE) de Robert Shiller (Yale), vía "
+                "multpl — la ruta del resumen diario de la casa")
+    except Exception as e:
+        print(f"AVISO Shiller multpl: {e}", file=sys.stderr)
+    # Ruta 2 (espejo nombrado): testfol.io/charts/shiller-pe.
+    try:
+        req = urllib.request.Request(
+            "https://testfol.io/charts/shiller-pe",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; "
+                     "Win64; x64) AppleWebKit/537.36 (KHTML, like "
+                     "Gecko) Chrome/120.0 Safari/537.36"})
+        html = urllib.request.urlopen(req, timeout=30).read().decode(
+            "utf-8", "ignore")
+        m = re.search(r"Latest completed month in the sample:\s*"
+                      r"([\d.]+)\s*\(([A-Za-z]+)\s+(20\d{2})\)", html)
+        if m:
+            mprom = re.search(r"\bMean\s+([\d.]+)", html)
+            mmed = re.search(r"\bMedian\s+([\d.]+)", html)
+            return _cape_dict(
+                m.group(1),
+                float(mprom.group(1)) if mprom else 17.8,
+                float(mmed.group(1)) if mmed else None,
+                int(m.group(3)), _MESES_LARGOS_EN[m.group(2).lower()],
+                "testfol",
+                "Shiller PE (CAPE) de Robert Shiller (Yale), vía "
+                "testfol.io — espejo nombrado de la casa (multpl no "
+                "respondió en esta lectura)")
+    except Exception as e:
+        print(f"AVISO Shiller testfol: {e}", file=sys.stderr)
+    return None
 
 
 def main():
@@ -193,6 +286,26 @@ def main():
                          "fuente": "FRED vía la Terminal de la casa (macro.json de hoy)"}
     if curva:
         termo["recesion"] = curva
+    # VALUACIÓN — Shiller CAPE (mensual): se lee en esta ola; si la
+    # lectura falla, se conserva el último valor publicado con su
+    # corte y se declara en la salida de la corrida (jamás se
+    # inventa ni se re-fecha un CAPE viejo como nuevo).
+    cape = shiller_cape()
+    if cape is None:
+        tprev_path = RAIZ / "termometros.json"
+        if tprev_path.exists():
+            try:
+                tprev = json.loads(tprev_path.read_text(encoding="utf-8"))
+                if tprev.get("valuacion"):
+                    cape = tprev["valuacion"]
+                    print(f"AVISO Shiller: sin lectura nueva; se "
+                          f"conserva el CAPE de corte "
+                          f"{cape.get('corte')} — declarado, no "
+                          f"disfrazado.", file=sys.stderr)
+            except Exception:
+                pass
+    if cape:
+        termo["valuacion"] = cape
     (RAIZ / "termometros.json").write_text(
         json.dumps(termo, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"termometros.json: medidores {sorted(k for k in termo if k not in ('fecha','hora'))}")

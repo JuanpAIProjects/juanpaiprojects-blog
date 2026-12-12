@@ -1,7 +1,9 @@
 /* TERMÓMETROS (11 dic 2026): pinta la sección visual de medidores
    desde termometros.json — Fed (Kalshi + Polymarket como dos
-   marcadores del mismo medidor), Índice del Miedo (VIX) y Recesión
-   (curva 10−2 de FRED). Solo si el JSON es de HOY (America/Mexico_City):
+   marcadores del mismo medidor), Índice del Miedo (VIX), Recesión
+   (curva 10−2 de FRED), Ánimo (índice miedo/codicia de la casa) y
+   Valuación (Shiller CAPE mensual, con su mes de corte pintado).
+   Solo si el JSON es de HOY (America/Mexico_City):
    un medidor viejo disfrazado de actual es exactamente el defecto
    que esta sección vino a matar. Sin librerías. */
 (function () {
@@ -55,6 +57,28 @@
       document.getElementById("tm-recesion-fuente").textContent =
         (d.recesion.fuente || "") + (d.recesion.fecha_dato ? " · dato del " + d.recesion.fecha_dato : "");
       document.getElementById("tm-recesion").hidden = false;
+      alguno = true;
+    }
+    if (d.valuacion && isFinite(d.valuacion.valor)) {
+      // VALUACIÓN (12 dic 2026): el Shiller CAPE — el único medidor
+      // que dice qué tan CARA está la bolsa contra su historia. Es
+      // dato MENSUAL: viaja dentro del termometros.json del día
+      // pero su tarjeta pinta su mes de corte, jamás se disfraza
+      // de dato diario. Escala 0–50 (su máximo histórico es 44.2).
+      var cape = Number(d.valuacion.valor);
+      var prom = isFinite(d.valuacion.promedio_historico) ? Number(d.valuacion.promedio_historico) : 17.8;
+      var zonaV = cape < 15 ? "barata contra su historia" : cape < 20 ? "en su zona histórica" : cape < 30 ? "cara contra su historia" : "muy cara contra su historia";
+      document.getElementById("tm-valuacion-marca").style.left = clamp(cape / 50 * 100, 0, 100) + "%";
+      document.getElementById("tm-valuacion-medidor").setAttribute("aria-label",
+        "Shiller CAPE en " + cape + ": la bolsa está " + zonaV + " (promedio histórico " + prom + ")");
+      document.getElementById("tm-valuacion-lectura").innerHTML =
+        "CAPE en <strong>" + cape.toFixed(1).replace(".", ",") + "</strong> · <strong>" +
+        (cape / prom).toFixed(1).replace(".", ",") + "×</strong> su promedio histórico (" +
+        String(prom).replace(".", ",") + ") · " + zonaV;
+      document.getElementById("tm-valuacion-fuente").textContent =
+        (d.valuacion.fuente || "Shiller PE (CAPE), Robert Shiller (Yale)") +
+        " · dato mensual, corte " + (d.valuacion.corte || "");
+      document.getElementById("tm-valuacion").hidden = false;
       alguno = true;
     }
     if (!alguno) return;
