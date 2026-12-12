@@ -139,6 +139,10 @@
 
   /* ---- Calculadoras (P4b) ---- */
   function fmt(n) { return "$" + Math.round(n).toLocaleString("es-MX"); }
+  function acomodarResultado(el) {
+    if (!el) { return; }
+    try { var t = el.getBoundingClientRect().top; if (t > 190) { window.scrollBy(0, t - 190); } } catch (e) {}
+  }
   var fIC = document.getElementById("calc-ic-form");
   if (fIC) fIC.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -148,17 +152,19 @@
     for (var m = 0; m < anios * 12; m++) { saldo = saldo * (1 + tasa / 12) + ap; aportado += ap; }
     document.getElementById("ic-resultado").hidden = false;
     document.getElementById("ic-resultado").innerHTML = "<p>Saldo final estimado: <strong>" + fmt(saldo) + "</strong></p><p>De tu bolsillo salieron " + fmt(aportado) + "; el interés compuesto puso " + fmt(saldo - aportado) + ".</p><p>Supuesto: tasa fija de " + (tasa * 100).toFixed(1) + "% anual con capitalización mensual y aportes al final de cada mes. Es una proyección educativa, no una promesa de rendimiento.</p>";
+    acomodarResultado(document.getElementById("ic-resultado"));
   });
   var fTC = document.getElementById("calc-tc-form");
   if (fTC) fTC.addEventListener("submit", function (e) {
     e.preventDefault();
     var deuda = +document.getElementById("tc-deuda").value || 0, cat = (+document.getElementById("tc-cat").value || 0) / 100,
         pago = +document.getElementById("tc-pago").value || 0, r = cat / 12, saldo = deuda, meses = 0, intereses = 0;
-    if (pago <= deuda * r) { document.getElementById("tc-resultado").hidden = false; document.getElementById("tc-resultado").innerHTML = "<p>Con ese pago mensual no cubres ni el interés del primer mes (" + fmt(deuda * r) + "): la deuda crecería. Sube el pago por encima de esa cifra y vuelve a calcular.</p>"; return; }
+    if (pago <= deuda * r) { document.getElementById("tc-resultado").hidden = false; document.getElementById("tc-resultado").innerHTML = "<p>Con ese pago mensual no cubres ni el interés del primer mes (" + fmt(deuda * r) + "): la deuda crecería. Sube el pago por encima de esa cifra y vuelve a calcular.</p>"; acomodarResultado(document.getElementById("tc-resultado")); return; }
     while (saldo > 0 && meses < 1200) { var inte = saldo * r; intereses += inte; saldo = saldo + inte - pago; meses++; }
     if (saldo < 0) saldo = 0;
     document.getElementById("tc-resultado").hidden = false;
     document.getElementById("tc-resultado").innerHTML = "<p>Pagando " + fmt(pago) + " al mes, liquidas en <strong>" + meses + " meses</strong>.</p><p>Intereses totales estimados: <strong>" + fmt(intereses) + "</strong> — eso es lo que cuesta la deuda además de lo que debes.</p><p>Supuesto: CAT fijo aplicado como tasa mensual simple, sin compras nuevas ni comisiones. Proyección educativa.</p>";
+    acomodarResultado(document.getElementById("tc-resultado"));
   });
   var fDO = document.getElementById("calc-do-form");
   if (fDO) fDO.addEventListener("submit", function (e) {
@@ -168,6 +174,7 @@
     var mes = horas * personas * costo * 4.33, anio = mes * 12;
     var r = document.getElementById("do-resultado"); r.hidden = false;
     r.innerHTML = "<p>El desorden operativo te cuesta, estimado: <strong>" + fmt(mes) + " al mes</strong> · <strong>" + fmt(anio) + " al año</strong>.</p><p>Son " + (horas * personas * 4.33).toFixed(1) + " horas al mes repartidas entre " + personas + (personas === 1 ? " persona" : " personas") + ", a " + fmt(costo) + " la hora.</p><p>Si un sistema ordenara solo la mitad de ese tiempo, el ahorro estimado sería " + fmt(mes / 2) + " al mes.</p>";
+    acomodarResultado(r);
     var cta = document.getElementById("do-cta"); if (cta) cta.hidden = false;
   });
 
