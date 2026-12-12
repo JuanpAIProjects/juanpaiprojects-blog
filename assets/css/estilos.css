@@ -39,7 +39,7 @@
    antes la llevaban solo .seccion y #sib-form como scroll-margin,
    y padding + margin se SUMAN, así que la compensación vive solo
    aquí y aplica a todo destino con id. */
-html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+html { scroll-behavior: smooth; scroll-padding-top: 160px; }
 
 body {
   background: var(--crema);

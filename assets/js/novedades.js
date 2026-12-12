@@ -30,7 +30,7 @@
       var i = s.src.indexOf("assets/js/novedades.js");
       if (i >= 0) return s.src.slice(0, i);
     }
-    return /\/posts\//.test(location.pathname) ? "../" : "";
+    return "/";
   }
   var BASE = base();
 
