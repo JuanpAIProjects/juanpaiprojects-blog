@@ -2265,10 +2265,46 @@
     setTimeout(ir, 1400);
   }
 
+
+  // Aterrizaje de anclas INTERNAS (clic dentro de la misma pagina):
+  // el salto nativo se calcula con la cabecera expandida y, cuando la
+  // cabecera se compacta a mitad del desplazamiento, el destino queda
+  // medio tapado (visto en vivo el 12 dic 2026: el hero de Servicios
+  // aterrizaba en #datos con la primera linea oculta). Se re-aplica el
+  // mismo aterrizaje que ya se usa al cargar con hash, con su misma
+  // regla: si el visitante toca el scroll por su cuenta, se cancela.
+  function activarAnclasInternas() {
+    document.addEventListener("click", function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      var id = (a.getAttribute("href") || "").slice(1);
+      if (!id) return;
+      var destino = null;
+      try { destino = document.getElementById(decodeURIComponent(id)); } catch (e) { destino = document.getElementById(id); }
+      if (!destino) return;
+      var cancelado = false;
+      function cancelar() { cancelado = true; }
+      window.addEventListener("wheel", cancelar, { passive: true, once: true });
+      window.addEventListener("touchstart", cancelar, { passive: true, once: true });
+      window.addEventListener("keydown", cancelar, { once: true });
+      function ir() {
+        if (cancelado) return;
+        var html = document.documentElement;
+        var previo = html.style.scrollBehavior;
+        html.style.scrollBehavior = "auto";
+        destino.scrollIntoView({ block: "start" });
+        html.style.scrollBehavior = previo;
+      }
+      setTimeout(ir, 500);
+      setTimeout(ir, 1450);
+    });
+  }
+
   function iniciar() {
     var anio = document.getElementById("anio");
     if (anio) anio.textContent = new Date().getFullYear();
     activarAnclaInicial();
+    activarAnclasInternas();
     activarCabeceraCompacta();
     activarCopiar();
     activarCompartir();
