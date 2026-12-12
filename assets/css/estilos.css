@@ -104,7 +104,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   }
 }
 /* Objetivo táctil único: ningún botón de la casa baja de 44px de alto */
-.boton, .boton-solido, .int-btn, .herr-btn, .piso-boton { min-height: 44px; }
+.boton, .boton-solido, .int-btn { min-height: 44px; }
 
 /* ---------- Barra de progreso de lectura (solo posts) ---------- */
 
@@ -790,7 +790,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 
 /* El formulario del hero delega en el de cierre (ver main.js): aquí
    solo vive su presentación. */
-.hero-form { margin-top: 1.9rem; max-width: 34rem; }
+
 
 .hero-form-fila { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
@@ -822,8 +822,8 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .enlace-leer:hover { text-decoration: underline; }
 
 /* (La franja de registro público de la portada se retiró el
-   3 dic 2026: su línea vive ahora dentro de la tarjeta única de
-   LA PREVIA, con las clases .previa-registro de abajo.) */
+   3 dic 2026; la tarjeta .previa-hoy que la absorbió se retiró
+   a su vez con el rediseño «portada de medio» del 4 dic 2026.) */
 
 /* Línea compacta «La pieza de hoy también en…»: solo el texto y
    los iconos circulares. Sin tarjetas ni portadas repetidas.
@@ -984,25 +984,12 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .suscripcion-texto p { color: var(--sobre-tinta); max-width: 420px; }
 
 /* ---------- LA PREVIA en la portada ----------
-   UNA sola tarjeta (rediseño 3 dic 2026, corrección de Juanpa:
-   la serie aparecía dos veces en la portada): teal oscuro fijo
-   de la serie, con el titular de la edición pintado desde
-   posts.json, SU formulario propio incrustado (el #previa-form,
-   espejo de Brevo, lista 11 — en los posts de la serie la misma
-   .previa-tira se presenta como tarjeta suelta, con su fondo y
-   su sombra) y la línea del registro público al pie de la
-   tarjeta. Sin anchos fijos: filas flexibles que se apilan
-   en móvil. */
+   La tarjeta .previa-hoy del rediseño del 3 dic 2026 se retiró
+   con la «portada de medio» del 4 dic 2026: la edición de hoy
+   vive en la historia principal y en el río, y la .previa-tira
+   con el #previa-form quedó solo en los posts de la serie. */
 
-.previa-hoy {
-  background: #00343F;
-  background: var(--tinta);
-  color: var(--crema);
-  border-top: 5px solid var(--dorado);
-  border-radius: 20px;
-  padding: 1.35rem 1.6rem 1.45rem;
-  box-shadow: 0 18px 42px rgba(0, 52, 63, 0.28);
-}
+
 
 .previa-tira {
   background: #00343F;
@@ -1029,35 +1016,16 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   .recibo-tabla td { white-space: normal; }
 }
 
-/* El #previa-form DENTRO de la tarjeta .previa-hoy de la portada:
-   la tarjeta ya trae el fondo teal, la franja dorada y la sombra,
-   así que la tira se presenta sin su propio fondo ni sombra y con
-   un separador fino sobre el titular (en los posts de la serie,
-   donde la tira va suelta, manda el estilo base de .previa-tira). */
-.previa-hoy .previa-tira {
-  background: transparent;
-  box-shadow: none;
-  border-radius: 0;
-  margin-top: 1rem;
-  border-top: 1px solid rgba(239, 230, 213, 0.18);
-  padding: 1rem 0 0;
-}
+/* (La variante de la tira dentro de la tarjeta de portada se
+   retiró con esa tarjeta; en los posts de la serie manda el
+   estilo base de .previa-tira.) */
+
 
 /* La línea del registro público al pie de la tarjeta de LA
    PREVIA (sin cifras: decisión de Juanpa, 27 nov 2026 — fuera el
    contador de días y el % de acierto; el % vuelve cuando haya
    ~20 calificados; las cifras viven en pronosticos.html). */
-.previa-registro {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.3rem 1.2rem;
-  margin-top: 1rem;
-  border-top: 1px solid rgba(239, 230, 213, 0.18);
-  padding-top: 0.9rem;
-  font-size: 0.95rem;
-  color: var(--sobre-tinta);
-}
+
 
 /* ---------- Formulario de suscripción (Brevo) ----------
    La captura vive en Brevo (lista "Blog — Suscriptores", atributos
@@ -1625,8 +1593,8 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   margin-bottom: 1rem;
 }
 
-.pie-ig p { color: var(--sobre-tinta); font-size: 0.95rem; margin-bottom: 1rem; }
-.pie-ig .boton { margin-right: 0.5rem; margin-bottom: 0.5rem; }
+
+
 
 .pie-base {
   display: flex;
@@ -1816,15 +1784,7 @@ html.con-js .revelar.visible {
    score, pasos para pedirlo y caja de límites. Sin anchos
    fijos: la retícula de ejemplos se apila sola en móvil. */
 
-.juanpanalisis-cta {
-  background: #00343F;
-  background: var(--tinta);
-  color: var(--crema);
-  border-top: 5px solid var(--verde-claro);
-  border-radius: 20px;
-  padding: 1.35rem 1.6rem 1.45rem;
-  box-shadow: 0 18px 42px rgba(0, 52, 63, 0.28);
-}
+
 
 .jp-ejemplos {
   display: grid;
@@ -1875,7 +1835,7 @@ html.con-js .revelar.visible {
 .jp-pasos li { margin-bottom: 0.55rem; }
 .jp-pasos li strong { color: var(--tinta); }
 
-.jp-boton-fila { margin: 0.4rem 0 1.15rem; }
+
 
 .jp-limites {
   background: var(--crema-3);
@@ -1886,9 +1846,9 @@ html.con-js .revelar.visible {
 .jp-limites p { margin: 0; }
 
 @media (max-width: 620px) {
-  .juanpanalisis-cta .boton { width: 100%; text-align: center; }
+  
   .jp-score { font-size: 1.6rem; }
-  .jp-boton-fila .boton { display: block; text-align: center; }
+  
   .jp-limites { padding: 1rem 1.1rem; }
 }
 
@@ -1914,7 +1874,7 @@ html.con-js .revelar.visible {
   gap: 1.1rem;
   align-items: stretch;
 }
-.vitrina-tarjeta-teal .boton { margin-top: auto; align-self: flex-start; }
+
 
 /* (La botonera de redes .vitrina-redes / .red-boton que vivía en
    la tarjeta de JUANPAVERSE se retiró el 4 dic 2026: duplicaba la
@@ -1942,7 +1902,7 @@ html.con-js .revelar.visible {
 .modalidades a { color: var(--crema); font-weight: 700; }
 
 @media (max-width: 620px) {
-  .vitrina-tarjeta-teal .boton { width: 100%; text-align: center; }
+  
 }
 
 /* ---------- Dato primero (4 dic 2026) ----------
@@ -1985,18 +1945,11 @@ html.con-js .revelar.visible {
   margin-bottom: 0.35rem;
 }
 
-.previa-marcador {
-  margin-top: 0.9rem;
-  border-top: 1px solid rgba(239, 230, 213, 0.18);
-  padding-top: 0.85rem;
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--sobre-tinta);
-}
-.previa-marcador[hidden] { display: none; }
-.previa-marcador strong { color: var(--dorado); font-weight: 800; }
-.previa-marcador a { font-weight: 700; color: var(--dorado); text-decoration: none; white-space: nowrap; }
-.previa-marcador a:hover { text-decoration: underline; }
+
+
+
+
+
 
 /* Archivo buscable */
 .archivo-controles {
@@ -2317,16 +2270,10 @@ html.con-js .revelar.visible {
 }
 
 /* El pulso: deck de datos vivos de la casa */
-.pulso {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 2.2rem;
-  border-bottom: 2px solid var(--tinta);
-  padding: 1.25rem 0 1.35rem;
-}
 
-.pulso[hidden] { display: none; }
-.pulso > .pulso-col[hidden] + .pulso-col { border-left: none; padding-left: 0; }
+
+
+
 
 .pulso-lista { list-style: none; }
 
@@ -2364,7 +2311,7 @@ html.con-js .revelar.visible {
 .cal-texto { font-size: 0.92rem; color: var(--tinta-suave); line-height: 1.45; }
 
 @media (max-width: 920px) {
-  .pulso { grid-template-columns: 1fr; gap: 1.3rem 0; }
+  
 }
 
 /* ===== PULIDO VISUAL SOTA (4 dic 2026, tercera pasada) =====
@@ -2793,17 +2740,12 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 /* ÁNIMO DEL MERCADO (10 dic 2026, §10.20): medidor miedo/codicia
    del Tablero — barra con degradado coral→ámbar→verde y aguja en
    el valor del día; la cifra manda, los componentes la auditan. */
-.animo-cifra { font-size: 1.9rem; margin: 0 0 .4rem; }
-.animo-cifra strong { font-size: 2.4rem; }
-.animo-barra { position: relative; height: 12px; border-radius: 6px;
-  background: linear-gradient(90deg, #C0392B 0%, #E67E22 30%, #E9C46A 50%, #7FB069 72%, #1D6A4A 100%); }
-.animo-aguja { position: absolute; top: -5px; width: 4px; height: 22px;
-  background: var(--hatch-widget-text, #1a1a1a); background: #1a1a1a;
-  border-radius: 2px; transform: translateX(-50%);
-  box-shadow: 0 0 0 2px #fff; }
-.animo-escala { display: flex; justify-content: space-between;
-  font-size: .78rem; opacity: .75; margin: .35rem 0 .8rem; }
-.animo-nota { font-size: .85rem; opacity: .8; margin-top: .6rem; }
+
+
+
+
+
+
 
 /* === FORMATO UNIVERSO 2026-12-11 (P1 P2 P3 P5) === */
 .chip-veredicto{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-weight:800;font-size:.82em;letter-spacing:.02em;color:#fff}
@@ -2839,13 +2781,12 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
  .destacado{background:var(--crema-2)}
  .prompt{background:var(--crema-2)}
  .barra-riel{background:var(--borde)}
- .animo-barra{filter:brightness(0.8)}
- .animo-aguja{background:#EFE6D5;box-shadow:0 0 0 2px #062A33}
+ 
+ 
  /* Secciones invertidas: oscuras también en oscuro */
- .suscripcion,.pie,.cta-post,.paper-cta,.juanpanalisis-cta,.cinta,.barra-correo{background:#0B3A45;color:#EFE6D5}
- .previa-hoy,.previa-tira{background:#0B3A45;color:#EFE6D5}
- .previa-hoy-marca,.previa-titular a,.previa-registro strong,
- .juanpanalisis-cta-ejemplos strong,.cinta-cifra,.cta-post .compartir-titulo{color:#EFE6D5}
+ .suscripcion, .pie, .cta-post, .paper-cta, .cinta, .barra-correo {background:#0B3A45;color:#EFE6D5}
+ .previa-tira {background:#0B3A45;color:#EFE6D5}
+ .cinta-cifra, .cta-post .compartir-titulo {color:#EFE6D5}
  .cta-post .compartir-btn{color:#EFE6D5;border-color:rgba(239,230,213,0.55)}
  .cta-post .compartir-btn:hover{background:#EFE6D5;color:#00343F}
  .boton-claro{color:#EFE6D5;border-color:rgba(239,230,213,0.55)}

@@ -970,7 +970,7 @@
   // blog del día, que es lo que el motor publica). Sin pieza, la
   // línea queda oculta y la tarjeta conserva su texto y su enlace.
   function pintarVitrina(posts) {
-    var el = document.getElementById("mod-algoritmo-recibo") || document.getElementById("jpalg-prueba");
+    var el = document.getElementById("mod-algoritmo-recibo");
     if (!el || !Array.isArray(posts)) return;
     var pieza = null;
     posts.forEach(function (p) {
@@ -982,24 +982,6 @@
     el.innerHTML = "Su pieza más reciente: <a href=\"" + esc(base() + pieza.url) + "\">" +
       esc(pieza.titulo) + "</a> · " + esc(fechaCorta(pieza.fecha));
     el.hidden = false;
-  }
-
-  // Prueba viva de la tarjeta de JUANPAVERSE en la vitrina: lo
-  // último publicado en Instagram (la primera entrada de ig.json,
-  // la misma fuente que alimenta la página de JUANPAVERSE). Si la
-  // carga falla o no hay publicaciones, la línea queda oculta.
-  function pintarJuanpaverseMini() {
-    var el = document.getElementById("jv-prueba");
-    if (!el) return;
-    cargarJSON("ig.json").then(function (d) {
-      if (!d || !d.publicaciones || !d.publicaciones.length) return;
-      var p = d.publicaciones[0];
-      if (!p || !p.titulo || !p.url) return;
-      el.innerHTML = "Lo último en Instagram: <a href=\"" + esc(p.url) +
-        "\" target=\"_blank\" rel=\"noopener\">" + esc(p.titulo) + "</a>" +
-        (p.fecha ? " · " + esc(fechaCorta(p.fecha)) : "");
-      el.hidden = false;
-    }).catch(function () {});
   }
 
   // Sección «Seguimiento» dentro de cada post: si la historia de un post
@@ -1743,7 +1725,7 @@
   // calificados, la línea queda oculta y la tarjeta queda como
   // está: nunca cifras escritas en el HTML.
   function pintarPreviaMarcador() {
-    var el = document.getElementById("mod-previa-recibo") || document.getElementById("previa-marcador");
+    var el = document.getElementById("mod-previa-recibo");
     if (!el) return;
     cargarJSON("pronosticos.json").then(function (d) {
       var items = (d && Array.isArray(d.pronosticos)) ? d.pronosticos : [];
@@ -2334,7 +2316,6 @@
       else if (mqTablero.addListener) mqTablero.addListener(acomodarTablero);
     }
     if (document.querySelector(".pieza-iconos")) pintarIconosRedes();
-    if (document.getElementById("jv-prueba")) pintarJuanpaverseMini();
     if (document.getElementById("registro-mini")) pintarRegistroMini();
   }
 

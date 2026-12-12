@@ -19,7 +19,7 @@
    calculadoras; el reset global deja los <p> sin margen y ningún
    margen inferior del input lo compensaba). Regla compartida en
    estilos.css para todo el sitio; esta la refuerza en las calcs. */
-.int-calc form>p:has(>button){margin-top:1rem}
+
 .int-correo form>button{margin-top:1rem}
 .int-resultado{background:#00343F;color:#EFE6D5;border-radius:12px;padding:1rem 1.2rem;margin-top:1rem}
 .int-resultado p{margin:.3rem 0}
@@ -40,7 +40,7 @@ main{padding-bottom:3.5rem}
  .int-estado strong{color:var(--verde)}
  .int-correo input[type="email"]{background:var(--crema-2);color:var(--tinta)}
  .int-tabla th,.int-tabla td{border-color:var(--borde)}
- .int-ticker{background:var(--crema-2);color:var(--tinta);border-color:var(--borde)}
- .int-ticker span{color:var(--tinta-tenue)}
+ 
+ 
  .int-slider{accent-color:var(--verde)}
 }
