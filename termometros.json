@@ -1,19 +1,19 @@
 {
- "fecha": "2026-12-11",
- "hora": "10:13",
+ "fecha": "2026-12-12",
+ "hora": "06:40",
  "fed": {
   "evento": "Decisión de la Fed, 27 ene 2027: alza de 25 puntos base",
-  "kalshi": 65,
-  "polymarket": 67,
+  "kalshi": 72,
+  "polymarket": 74,
   "divergencia": 2,
   "hora": "06:40",
   "fuente": "Kalshi y Polymarket, leídos por La Previa de hoy"
  },
  "miedo": {
-  "vix": 23.85,
+  "vix": 26.23,
   "escala_max": 100,
-  "hora": "10:13",
-  "fuente": "VIX en la sesión, vía Yahoo (Terminal de la casa)",
+  "hora": "06:40",
+  "fuente": "FRED (serie VIXCLS), dato del 10 dic, vía la Terminal de la casa",
   "zonas": [
    {
     "hasta": 15,
@@ -34,8 +34,8 @@
   ]
  },
  "recesion": {
-  "spread_pp": 0.15,
-  "fecha_dato": "2026-12-10",
+  "spread_pp": 0.14,
+  "fecha_dato": "2026-12-11",
   "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
  }
 }
