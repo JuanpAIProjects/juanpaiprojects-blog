@@ -131,6 +131,45 @@
       </article>
     </section>
 
+<!-- WEB APP (12 dic 2026, pedido de Juanpa; REUBICADA el 12 dic por la tarde tras la auditoría de Juanpa: estaba enterrada tras «Los 10 que mueven el día» y él no la encontró — ahora va justo tras la Historia principal, en el primer recorrido, con título literal de instalación; una sola tarjeta, sin duplicar): invitación discreta a
+         poner el blog en la pantalla de inicio. La pinta index.html y la
+         opera assets/js/novedades.js: se puede cerrar y no vuelve a
+         salir en ese dispositivo; el botón de avisos usa la misma
+         infraestructura push de main.js (VAPID propio + funciones de
+         Netlify). El texto distingue por plataforma lo que HOY es
+         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
+    <section class="seccion contenedor revelar" id="instala-app" aria-label="Instalar el blog como web app: agregar a pantalla de inicio">
+      <div class="instala">
+        <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
+        <p class="instala-kicker">Instala el blog como web app</p>
+        <h2 class="instala-titulo">Agregar a pantalla de inicio: JuanpAI Projects, como app</h2>
+        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, El Cierre y el reto de El Piso. Nada más: sin spam y sin avisos de terceros.</p>
+        <p class="instala-nota" id="instala-nota">En Android los avisos llegan como notificación del sistema. En iPhone también, pero solo con el blog ya instalado en la pantalla de inicio: es regla de Apple, no nuestra. Y sin instalar nada, la campana te muestra lo nuevo cada que entras.</p>
+        <div class="instala-botones">
+          <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
+          <button class="boton boton-claro" id="avisos-btn" type="button">Activar avisos</button>
+        </div>
+        <div class="instala-pasos" id="instala-pasos">
+          <div class="instala-pasos-col">
+            <p class="instala-pasos-titulo">iPhone y iPad · Safari</p>
+            <ol>
+              <li>Toca Compartir, el cuadro con la flecha hacia arriba.</li>
+              <li>Elige «Agregar a inicio».</li>
+              <li>Abre el blog desde su nuevo ícono y activa los avisos desde ahí.</li>
+            </ol>
+          </div>
+          <div class="instala-pasos-col">
+            <p class="instala-pasos-titulo">Android · Chrome</p>
+            <ol>
+              <li>Toca «Instalar la app» aquí arriba, o el menú de tres puntos del navegador.</li>
+              <li>Elige «Instalar app» o «Agregar a pantalla de inicio».</li>
+              <li>Activa los avisos con el botón de esta tarjeta.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SALA DE SITUACIÓN (4 dic 2026, tercera pasada — orden de
          Juanpa): mosaico de las historias del día y las vivas de
          ayer, cada tarjeta con su imagen cuando el sistema la
@@ -331,44 +370,6 @@
       <p>Cada martes, <strong>El Semanal</strong> trae «Los que movieron la semana»: los 10 de mayor movimiento en 5 sesiones, con su por qué. <a class="enlace-leer" href="#suscripcion">Suscríbete para recibirlo →</a></p>
     </section>
 
-    <!-- WEB APP (12 dic 2026, pedido de Juanpa): invitación discreta a
-         poner el blog en la pantalla de inicio. La pinta index.html y la
-         opera assets/js/novedades.js: se puede cerrar y no vuelve a
-         salir en ese dispositivo; el botón de avisos usa la misma
-         infraestructura push de main.js (VAPID propio + funciones de
-         Netlify). El texto distingue por plataforma lo que HOY es
-         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
-    <section class="seccion contenedor revelar" id="instala-app" aria-label="El blog como app">
-      <div class="instala">
-        <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
-        <p class="instala-kicker">El blog, en tu pantalla de inicio</p>
-        <h2 class="instala-titulo">JuanpAI Projects, como app</h2>
-        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, El Cierre y el reto de El Piso. Nada más: sin spam y sin avisos de terceros.</p>
-        <p class="instala-nota" id="instala-nota">En Android los avisos llegan como notificación del sistema. En iPhone también, pero solo con el blog ya instalado en la pantalla de inicio: es regla de Apple, no nuestra. Y sin instalar nada, la campana te muestra lo nuevo cada que entras.</p>
-        <div class="instala-botones">
-          <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
-          <button class="boton boton-claro" id="avisos-btn" type="button">Activar avisos</button>
-        </div>
-        <div class="instala-pasos" id="instala-pasos">
-          <div class="instala-pasos-col">
-            <p class="instala-pasos-titulo">iPhone y iPad · Safari</p>
-            <ol>
-              <li>Toca Compartir, el cuadro con la flecha hacia arriba.</li>
-              <li>Elige «Agregar a inicio».</li>
-              <li>Abre el blog desde su nuevo ícono y activa los avisos desde ahí.</li>
-            </ol>
-          </div>
-          <div class="instala-pasos-col">
-            <p class="instala-pasos-titulo">Android · Chrome</p>
-            <ol>
-              <li>Toca «Instalar la app» aquí arriba, o el menú de tres puntos del navegador.</li>
-              <li>Elige «Instalar app» o «Agregar a pantalla de inicio».</li>
-              <li>Activa los avisos con el botón de esta tarjeta.</li>
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
 
 
 
