@@ -83,11 +83,17 @@
     ctx.clearRect(0, 0, W, H);
     function x(i, n) { return pad + (i / (n - 1)) * (W - 2 * pad); }
     function y(v) { return pad + (1 - (v - min) / rango) * (H - 2 * pad); }
-    ctx.lineWidth = 2.5; ctx.strokeStyle = "#00343F"; ctx.beginPath();
+    /* Colores según el tema activo (12 dic 2026): el lienzo se pinta
+       sobre var(--crema) — teal fijo en oscuro era casi invisible. */
+    var oscuro = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var colLinea = oscuro ? "#EFE6D5" : "#00343F";
+    var colSube = oscuro ? "#63D199" : "#1D6A4A";
+    var colBaja = oscuro ? "#FFA08A" : "#D73119";
+    ctx.lineWidth = 2.5; ctx.strokeStyle = colLinea; ctx.beginPath();
     serie.forEach(function (v, i) { var px = x(i, todos.length), py = y(v); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); });
     ctx.stroke();
     if (siguiente) {
-      ctx.strokeStyle = siguiente[siguiente.length - 1] >= serie[serie.length - 1] ? "#1D6A4A" : "#D73119";
+      ctx.strokeStyle = siguiente[siguiente.length - 1] >= serie[serie.length - 1] ? colSube : colBaja;
       ctx.beginPath();
       ctx.moveTo(x(serie.length - 1, todos.length), y(serie[serie.length - 1]));
       siguiente.forEach(function (v, i) { ctx.lineTo(x(serie.length + i, todos.length), y(v)); });

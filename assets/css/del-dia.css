@@ -59,3 +59,20 @@
   .herr-busca input[type="search"],
   #dd-busca { max-width: 100%; }
 }
+
+/* TEMA OSCURO (12 dic 2026): las tarjetas nacieron con fondo duro
+   #fffdf8 y el texto heredado volteaba a crema = ilegible; el buscador
+   y los chips del archivo (#dd-busca, .herr-chip) traen la misma
+   enfermedad (#00343F sobre fondo oscuro). En oscuro todo usa las
+   superficies del sistema. El claro no cambia. */
+@media (prefers-color-scheme: dark){
+ .dd-tarjeta{background:var(--crema-2);border-color:var(--borde);border-top-color:var(--tinta)}
+ .dd-tarjeta.dd-efemeride{border-top-color:var(--coral)}
+ .dd-tarjeta.dd-frase{border-top-color:var(--verde)}
+ .dd-tipo{color:var(--tinta)}
+ .dd-efemeride .dd-tipo{color:var(--coral)}
+ .dd-frase-tipo{color:var(--verde)}
+ .herr-busca input[type="search"],#dd-busca{background:var(--crema-2);color:var(--tinta);border-color:var(--tinta)}
+ .herr-chip{color:var(--tinta);border-color:var(--tinta)}
+ .herr-chip.activo{background:var(--tinta);color:var(--crema)}
+}

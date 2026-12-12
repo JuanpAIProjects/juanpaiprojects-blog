@@ -24,6 +24,7 @@
   --sobre-tinta-tenue: #93ACA0;
   --borde: #D8CBA9;
   --borde-suave: #E2D7B9;
+  --cabecera-fondo: rgba(239, 230, 213, 0.92); /* fondo translúcido de la cabecera fija */
   --titular: "Archivo", "Inter", -apple-system, "Segoe UI", sans-serif;
   --sans: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ancho: 1140px;
@@ -93,7 +94,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(239, 230, 213, 0.92);
+  background: var(--cabecera-fondo);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--borde-suave);
@@ -3106,6 +3107,55 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .cifra-dia{border:1px solid var(--borde);border-top:5px solid var(--verde);border-radius:10px;padding:.7rem;background:var(--crema-2)}
 .cifra-dia .cd-val{font-family:var(--titular);font-size:1.5rem;font-weight:900}.cifra-dia .cd-etq{font-size:.85rem;color:var(--tinta-tenue)}
 @media (prefers-color-scheme: dark){
- :root{--crema:#062A33;--crema-2:#0B3A45;--crema-3:#0B4A57;--tinta:#EFE6D5;--tinta-suave:#C9D8CE;--tinta-tenue:#93ACA0;--borde:#33555F;--borde-suave:#33555F;--hover:#0B4A57}
+ /* TEMA OSCURO (completado el 12 dic 2026 — auditoría de contraste):
+    el bloque original solo volteaba crema/tinta y dejaba rotas las
+    secciones invertidas (pie, suscripción, cinta, previas), los
+    acentos (verde/coral/dorado quedaban bajo AA sobre el fondo
+    oscuro) y las superficies duras. Aquí se redefine la paleta
+    completa y se cierran esas superficies: en oscuro, las secciones
+    «invertidas» se quedan oscuras (teal un paso más claro que el
+    fondo) con su texto crema, nunca parches crema. El tema claro
+    no cambia en nada: todo esto vive dentro de la media query. */
+ :root{
+  --crema:#062A33;--crema-2:#0B3A45;--crema-3:#0B4A57;
+  --tinta:#EFE6D5;--tinta-suave:#C9D8CE;--tinta-tenue:#93ACA0;
+  --borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;
+  --verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;
+  --coral:#FFA08A;--dorado:#DFA92E;
+  --cabecera-fondo:rgba(4,32,40,0.92);
+ }
  body{background:var(--crema);color:var(--tinta)}
+ /* Superficies duras (hex que no voltea con las variables) */
+ .destacado{background:var(--crema-2)}
+ .prompt{background:var(--crema-2)}
+ .barra-riel{background:var(--borde)}
+ .animo-barra{filter:brightness(0.8)}
+ .animo-aguja{background:#EFE6D5;box-shadow:0 0 0 2px #062A33}
+ /* Secciones invertidas: oscuras también en oscuro */
+ .suscripcion,.pie,.cta-post,.paper-cta,.juanpanalisis-cta,.cinta,.barra-correo{background:#0B3A45;color:#EFE6D5}
+ .previa-hoy,.previa-tira{background:#0B3A45;color:#EFE6D5}
+ .previa-hoy-marca,.previa-titular a,.previa-registro strong,
+ .juanpanalisis-cta-ejemplos strong,.cinta-cifra,.cta-post .compartir-titulo{color:#EFE6D5}
+ .cta-post .compartir-btn{color:#EFE6D5;border-color:rgba(239,230,213,0.55)}
+ .cta-post .compartir-btn:hover{background:#EFE6D5;color:#00343F}
+ .boton-claro{color:#EFE6D5;border-color:rgba(239,230,213,0.55)}
+ .boton-claro:hover{background:#EFE6D5;color:#00343F}
+ .barra-correo-cerrar{color:#EFE6D5}
+ .barra-correo-boton{background:var(--verde);color:#052A1E}
+ .pie-logo{background:#EFE6D5}
+ .pie :focus-visible,.suscripcion :focus-visible,.cta-post :focus-visible{outline-color:#EFE6D5}
+ /* Campos claros: su texto se queda teal (si no, tinta volteada = crema sobre blanco) */
+ .previa-input{color:#00343F}
+ .previa-input::placeholder{color:#4A6572}
+ .brevo .input{color:#00343F}
+ .brevo .input::placeholder{color:#4A6572}
+ /* Acentos que en oscuro llevan texto oscuro o fondo propio */
+ .boton-solido{color:#052A1E}
+ .brevo .sib-form-block__button{color:#052A1E}
+ .ed-badge{background:#0B4A57;color:#EFE6D5}
+ .uh-badge{background:#D73119;color:#FFFFFF}
+ .chip-veredicto{color:#062A33}
+ .boton-copiar:hover{color:#EFE6D5}
+ .int-ticker .tk-nombre{color:var(--tinta-tenue)}
+ #macro-spark-svg polyline{stroke:var(--verde)}
 }

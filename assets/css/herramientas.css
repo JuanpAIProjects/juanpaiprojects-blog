@@ -61,3 +61,22 @@
 }
 
 .herr-mini{height:10px;background:#D8CCB2;border-radius:999px;overflow:hidden;margin:.6rem 0}.herr-mini>span{display:block;height:100%;background:#1D6A4A}
+
+/* TEMA OSCURO (12 dic 2026): tarjetas, botones de categoría y campos
+   nacieron con hex duros de la paleta clara (#FBF7EE, #00343F sobre
+   fondo oscuro = ilegible). En oscuro usan las variables del sistema. */
+@media (prefers-color-scheme: dark){
+ .herr-filtro input[type="search"]{background:var(--crema-2);color:var(--tinta);border-color:var(--tinta)}
+ .herr-cat{color:var(--tinta);border-color:var(--tinta)}
+ .herr-cat[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
+ .herr-tarjeta{background:var(--crema-2);border-color:var(--borde)}
+ .herr-tarjeta[data-categoria="dinero"]{border-top-color:var(--verde)}
+ .herr-tarjeta[data-categoria="negocio"]{border-top-color:var(--tinta)}
+ .herr-tarjeta[data-categoria="inversion"]{border-top-color:var(--coral)}
+ .herr-num{color:var(--tinta)}
+ .herr-tarjeta .herr-abrir{color:var(--verde)}
+ .herr-form input,.herr-form select{background:var(--crema-2);color:var(--tinta);border-color:var(--tinta)}
+ .herr-formula{background:var(--crema-2)}
+ .herr-mini{background:var(--borde)}
+ .herr-mini>span{background:var(--verde)}
+}

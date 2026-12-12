@@ -35,3 +35,19 @@
    la de Netlify) nunca tapan el último contenido de ninguna página. */
 main{padding-bottom:3.5rem}
 @media (max-width:620px){.int-bloque{padding:1rem}.int-opciones{gap:.8rem .7rem}.int-btn{padding:.55rem .9rem}.int-tickers{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:.8rem}main{padding-bottom:5rem}}
+
+/* TEMA OSCURO (12 dic 2026): bloques y botones nacieron con hex duros
+   de la paleta clara (#FBF7EE con texto heredado crema, #00343F sobre
+   fondo oscuro = ilegible). En oscuro usan las variables del sistema. */
+@media (prefers-color-scheme: dark){
+ .int-bloque{background:var(--crema-2);border-color:var(--borde);border-left-color:var(--tinta)}
+ .int-etq{color:var(--verde)}
+ .int-btn{color:var(--tinta);border-color:var(--tinta)}
+ .int-btn[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
+ .int-estado strong{color:var(--verde)}
+ .int-correo input[type="email"]{background:var(--crema-2);color:var(--tinta)}
+ .int-tabla th,.int-tabla td{border-color:var(--borde)}
+ .int-ticker{background:var(--crema-2);color:var(--tinta);border-color:var(--borde)}
+ .int-ticker span{color:var(--tinta-tenue)}
+ .int-slider{accent-color:var(--verde)}
+}

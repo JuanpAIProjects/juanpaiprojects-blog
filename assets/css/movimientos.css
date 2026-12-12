@@ -81,3 +81,11 @@
   .mv-precio { font-size: 1.15rem; }
   .mv-spark { width: 96px; height: 28px; }
 }
+
+/* TEMA OSCURO (12 dic 2026): la tarjeta nació con fondo duro #fffdf8
+   y su texto (var(--tinta)) volteaba a crema = ilegible. En oscuro
+   usa la superficie del sistema y la sparkline toma el verde oscuro. */
+@media (prefers-color-scheme: dark){
+ .mv-tarjeta{background:var(--crema-2);border-color:var(--borde)}
+ .mv-spark polyline,.mv-tarjeta svg polyline{stroke:var(--verde)}
+}

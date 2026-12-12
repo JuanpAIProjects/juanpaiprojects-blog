@@ -37,3 +37,18 @@
   .tm-escala { font-size: .66rem; }
   .tm-lecturas { font-size: .88rem; }
 }
+
+/* TEMA OSCURO (12 dic 2026): el chip nació con fondo duro #FFFDF6 y
+   texto heredado crema = ilegible; las marcas Kalshi/curva (#00343F)
+   se perdían sobre la tarjeta oscura. Las zonas de color se atenúan
+   para integrarse al fondo. */
+@media (prefers-color-scheme: dark){
+ .tm-chip{background:var(--crema-3);color:var(--tinta)}
+ .tm-marca-kalshi,.tm-marca-curva{background:var(--tinta)}
+ .tm-marca-kalshi::after,.tm-marca-curva::after{background:var(--tinta)}
+ .tm-marca-poly{background:var(--verde)}
+ .tm-marca-poly::after{background:var(--verde)}
+ .tm-marca-vix{background:var(--coral)}
+ .tm-marca-vix::after{background:var(--coral)}
+ .tm-zona{filter:brightness(0.55) saturate(0.85)}
+}
