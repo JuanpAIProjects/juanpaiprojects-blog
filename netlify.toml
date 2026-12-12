@@ -49,3 +49,17 @@
   to = "/juanpautomatiza.html"
   status = 301
   force = true
+
+# Fusion del 12 dic 2026: la vitrina vieja de ayudas se fundo en el
+# catalogo unico de Servicios; su ruta redirige para no romper enlaces.
+[[redirects]]
+  from = "/juanpayuda"
+  to = "/servicios.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/juanpayuda.html"
+  to = "/servicios.html"
+  status = 301
+  force = true
