@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=53">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=54">
   <link rel="stylesheet" href="assets/css/movimientos.css?v=2">
   <link rel="stylesheet" href="assets/css/del-dia.css?v=3">
   <link rel="stylesheet" href="assets/css/termometros.css?v=4">
@@ -80,7 +80,7 @@
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
     <div class="contenedor"><a class="ij-mini" href="/juanpaverse" aria-label="Ver el mapa completo del universo Juanp en Juanpaverse"><span class="ij-fijo">Juanp</span><span class="ij-viewport"><span class="ij-lista" id="ij-mini-lista"><span class="ij-item">aiprojects</span><span class="ij-item">averse</span><span class="ij-item">Automatiza</span><span class="ij-item">Analisis</span><span class="ij-item">Ayuda</span><span class="ij-item">Aclara</span><span class="ij-item">Acierta</span><span class="ij-item">Afirma</span><span class="ij-item">Algoritmo</span><span class="ij-item">Avista</span><span class="ij-item">Actualiza</span><span class="ij-item">Audita</span><span class="ij-item">Avisa</span></span></span></span></span><span>· el universo, en un mapa →</span></a></div>
-    <script>(function(){var l=document.getElementById('ij-mini-lista');if(!l)return;var i=0;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){i=(i+1)%13;l.style.transform='translateY(-'+(i*1.1)+'em)';},4600);})();</script>
+    <script>(function(){var l=document.getElementById('ij-mini-lista');if(!l)return;var items=l.children,N=items.length,i=0;function pintar(){l.style.transform='translateY('+((1-i)*1.1)+'em)';for(var k=0;k<N;k++){items[k].classList.toggle('ij-on',k===i);items[k].classList.toggle('ij-vecino',k===i-1||k===i+1);}}pintar();if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){i=(i+1)%N;pintar();},4600);})();</script>
 
     <!-- CINTA DE MERCADOS (rediseño de portada, 9 dic 2026 — patrón
          CNBC destilado en la investigación de medios del mismo día;
