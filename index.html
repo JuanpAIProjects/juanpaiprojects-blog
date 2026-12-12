@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="assets/css/estilos.css?v=50">
   <link rel="stylesheet" href="assets/css/movimientos.css?v=2">
   <link rel="stylesheet" href="assets/css/del-dia.css?v=2">
-  <link rel="stylesheet" href="assets/css/termometros.css?v=3">
+  <link rel="stylesheet" href="assets/css/termometros.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -290,6 +290,20 @@
           <p class="tm-lecturas" id="tm-recesion-lectura"></p>
           <p class="tm-fuente" id="tm-recesion-fuente"></p>
         </article>
+        <article class="tm-tarjeta" id="tm-credito" hidden>
+          <p class="tm-titulo">Termómetro de crédito</p>
+          <p class="tm-evento">Spread high-yield · cuánto extra exige el mercado por prestarle a las empresas más débiles</p>
+          <div class="tm-medidor" role="img" id="tm-credito-medidor">
+            <span class="tm-zona" style="left:0;width:30%;background:#BFD8C8"></span>
+            <span class="tm-zona" style="left:30%;width:15%;background:#E8DFC9"></span>
+            <span class="tm-zona" style="left:45%;width:15%;background:#F2C48D"></span>
+            <span class="tm-zona" style="left:60%;width:40%;background:#E88B76"></span>
+            <span class="tm-marca tm-marca-credito" id="tm-credito-marca"></span>
+          </div>
+          <p class="tm-escala"><span>0 · calma</span><span>3</span><span>4,5 · tensión</span><span>6 · estrés</span><span>10 · crisis</span></p>
+          <p class="tm-lecturas" id="tm-credito-lectura"></p>
+          <p class="tm-fuente" id="tm-credito-fuente"></p>
+        </article>
         <article class="tm-tarjeta" id="tm-valuacion" hidden>
           <p class="tm-titulo">Termómetro de valuación</p>
           <p class="tm-evento">Shiller CAPE · cuánto se paga por cada dólar de ganancias promedio de los últimos 10 años</p>
@@ -305,7 +319,7 @@
           <p class="tm-fuente" id="tm-valuacion-fuente"></p>
         </article>
       </div>
-      <p class="tm-nota">Las probabilidades de la Fed son precios de mercados de predicción, no pronósticos de la casa. La curva invertida (bajo cero) ha anticipado recesiones; positiva no garantiza nada. Contenido informativo y educativo; no es asesoría de inversión.</p>
+      <p class="tm-nota">Las probabilidades de la Fed son precios de mercados de predicción, no pronósticos de la casa. La curva invertida (bajo cero) ha anticipado recesiones; positiva no garantiza nada. El CAPE mide valuación de largo plazo — precio contra 10 años de ganancias reales — y no es señal de timing: la bolsa puede seguir «muy cara» contra su historia durante años. El spread de crédito es el precio que el mercado cobra por el riesgo de las empresas débiles; suele moverse antes que las acciones cuando el ánimo cambia. Contenido informativo y educativo; no es asesoría de inversión.</p>
     </section>
 
     <section class="seccion contenedor revelar" aria-label="Los 10 que mueven el día">
@@ -773,7 +787,7 @@
 
   <script src="assets/js/main.js?v=58"></script>
   <script defer src="assets/js/movimientos.js?v=4"></script>
-  <script defer src="assets/js/termometros.js?v=3"></script>
+  <script defer src="assets/js/termometros.js?v=4"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

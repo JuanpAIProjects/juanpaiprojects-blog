@@ -1,8 +1,10 @@
 /* TERMÓMETROS (11 dic 2026): pinta la sección visual de medidores
    desde termometros.json — Fed (Kalshi + Polymarket como dos
    marcadores del mismo medidor), Índice del Miedo (VIX), Recesión
-   (curva 10−2 de FRED), Ánimo (índice miedo/codicia de la casa) y
-   Valuación (Shiller CAPE mensual, con su mes de corte pintado).
+   (curva 10−2 de FRED), Crédito (spread high-yield de FRED,
+   agregado el 12 dic 2026), Ánimo (índice miedo/codicia de la
+   casa) y Valuación (Shiller CAPE mensual, con su mes de corte
+   pintado).
    Solo si el JSON es de HOY (America/Mexico_City):
    un medidor viejo disfrazado de actual es exactamente el defecto
    que esta sección vino a matar. Sin librerías. */
@@ -57,6 +59,24 @@
       document.getElementById("tm-recesion-fuente").textContent =
         (d.recesion.fuente || "") + (d.recesion.fecha_dato ? " · dato del " + d.recesion.fecha_dato : "");
       document.getElementById("tm-recesion").hidden = false;
+      alguno = true;
+    }
+    if (d.credito && isFinite(d.credito.spread_pp)) {
+      // CRÉDITO (12 dic 2026): el spread high-yield (ICE BofA US
+      // HY OAS de FRED) — lo que el mercado cobra de más por el
+      // riesgo de las empresas débiles. Es la dimensión que suele
+      // girar ANTES que las acciones. Dato diario de FRED: su
+      // fecha de dato se pinta como tal, como la curva.
+      var sc = Number(d.credito.spread_pp);
+      var zonaCr = sc < 3 ? "crédito muy tranquilo" : sc < 4.5 ? "crédito tranquilo" : sc < 6 ? "tensión de crédito" : sc < 8.5 ? "estrés de crédito" : "crisis de crédito";
+      document.getElementById("tm-credito-marca").style.left = clamp(sc / 10 * 100, 0, 100) + "%";
+      document.getElementById("tm-credito-medidor").setAttribute("aria-label",
+        "Spread high-yield en " + sc + " puntos porcentuales: " + zonaCr);
+      document.getElementById("tm-credito-lectura").innerHTML =
+        "Spread en <strong>" + sc.toFixed(2).replace(".", ",") + " pp</strong> · <strong>" + zonaCr + "</strong>";
+      document.getElementById("tm-credito-fuente").textContent =
+        (d.credito.fuente || "") + (d.credito.fecha_dato ? " · dato del " + d.credito.fecha_dato : "");
+      document.getElementById("tm-credito").hidden = false;
       alguno = true;
     }
     if (d.valuacion && isFinite(d.valuacion.valor)) {

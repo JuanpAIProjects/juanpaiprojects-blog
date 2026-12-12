@@ -38,13 +38,40 @@
   "fecha_dato": "2026-12-11",
   "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
  },
+ "credito": {
+  "spread_pp": 3.76,
+  "fecha_dato": "2026-12-10",
+  "fuente": "FRED (ICE BofA US High Yield OAS, serie BAMLH0A0HYM2) vía el conector FRED de la casa",
+  "zonas": [
+   {
+    "hasta": 3,
+    "etiqueta": "Muy tranquilo"
+   },
+   {
+    "hasta": 4.5,
+    "etiqueta": "Tranquilo"
+   },
+   {
+    "hasta": 6,
+    "etiqueta": "Tensión"
+   },
+   {
+    "hasta": 8.5,
+    "etiqueta": "Estrés"
+   },
+   {
+    "hasta": 10,
+    "etiqueta": "Crisis"
+   }
+  ]
+ },
  "valuacion": {
   "valor": 40.27,
   "promedio_historico": 17.8,
   "mediana": 16.61,
   "corte": "octubre 2026",
   "corte_iso": "2026-10",
-  "fuente": "Shiller PE (CAPE) de Robert Shiller (Yale), vía testfol.io — espejo nombrado de la casa (multpl no respondió en esta lectura)",
+  "fuente": "Shiller PE (CAPE) de Robert Shiller (Yale), vía testfol.io — republica la serie oficial y nombra el último mes completo",
   "ruta": "testfol"
  }
 }

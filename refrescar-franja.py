@@ -19,15 +19,27 @@ la marca de protagonista (nadie hereda el título por inercia).
 TERMÓMETROS: escribe termometros.json con los medidores de la
 portada — Fed (Kalshi/Polymarket desde termometro.json, dueño La
 Previa), Índice del Miedo (el VIX en vivo de esta misma pasada),
-Recesión (curva 10−2 de FRED vía la Terminal, con su fecha de dato)
-y Valuación (Shiller CAPE, agregado el 12 dic 2026). El CAPE es
-dato MENSUAL: se lee en esta misma ola diaria por la ruta de la
-casa del resumen diario (multpl; si multpl no devuelve, el espejo
-nombrado testfol.io/charts/shiller-pe — la misma serie oficial de
-Shiller/Yale) y cambia solo cuando la fuente publica el mes nuevo;
+Recesión (curva 10−2 de FRED vía la Terminal, con su fecha de
+dato), Crédito (spread high-yield ICE BofA de FRED, serie
+BAMLH0A0HYM2, vía el conector FRED de la casa, con su fecha de
+dato; agregado el 12 dic 2026) y Valuación (Shiller CAPE,
+agregado el 12 dic 2026). El CAPE es dato MENSUAL: se lee en esta
+misma ola diaria por la ruta de la casa del resumen diario —
+PRIMERO testfol.io/charts/shiller-pe, que republica la serie
+oficial de Shiller y nombra explícito el último MES COMPLETO (el
+ie_data.xls de Yale quedó congelado en 2023: Shiller migró la
+distribución viva a shillerdata.com, y la copia de Yale trae
+datos hasta sep 2023 — verificado el 12 dic 2026 contra el
+archivo primario); de respaldo, multpl con GUARDA DE MES
+COMPLETO (su tabla fecha al día 1 y trae además la estimación
+del mes en curso: jamás se pinta una estimación como mes
+oficial) — y cambia solo cuando la fuente publica el mes nuevo;
 la tarjeta pinta su mes de corte, jamás se disfraza de dato
 diario. Si la lectura falla, se conserva el último valor con su
 corte y esta corrida lo declara en su salida (AVISO Shiller).
+Con el Crédito rige la misma regla de conservación: si FRED no
+devuelve, se conserva el último spread con su fecha y se declara
+(AVISO crédito).
 
 Fuentes: Yahoo Finance (API pública de gráficos, ruta de la casa
 custom.yahoo-finance) y FRED vía la Terminal. Python stdlib puro.
@@ -90,38 +102,21 @@ def _cape_dict(valor, promedio, mediana, anio, mes, ruta, fuente):
 
 def shiller_cape():
     """Shiller PE (CAPE) MENSUAL por la ruta de la casa (la misma
-    del resumen diario): multpl primero; si multpl no devuelve la
-    tabla, el espejo nombrado testfol.io/charts/shiller-pe (serie
-    oficial de Shiller/Yale; espejo verificado el 8 dic 2026). Se
-    toma el último mes publicado por la fuente — jamás la
-    estimación diaria del mes en curso disfrazada de mensual.
-    Devuelve el dict del campo `valuacion` o None si ambas rutas
-    fallan (el llamador conserva el último valor y lo declara)."""
-    # Ruta 1: multpl, tabla por mes.
-    try:
-        req = urllib.request.Request(
-            "https://www.multpl.com/shiller-pe/table/by-month",
-            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; "
-                     "Win64; x64) AppleWebKit/537.36 (KHTML, like "
-                     "Gecko) Chrome/120.0 Safari/537.36"})
-        html = urllib.request.urlopen(req, timeout=30).read().decode(
-            "utf-8", "ignore")
-        filas = re.findall(
-            r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
-            r"\s+\d{1,2},\s*(20\d{2})</td>\s*<td[^>]*>\s*([\d.]+)", html)
-        if filas:
-            mes_c, anio_c, val_c = max(
-                filas, key=lambda f: (int(f[1]), _MESES_EN[f[0].lower()]))
-            mprom = re.search(r"Mean:?\s*</td>\s*<td[^>]*>\s*([\d.]+)", html)
-            prom = float(mprom.group(1)) if mprom else 17.8
-            return _cape_dict(
-                val_c, prom, None, int(anio_c), _MESES_EN[mes_c.lower()],
-                "multpl",
-                "Shiller PE (CAPE) de Robert Shiller (Yale), vía "
-                "multpl — la ruta del resumen diario de la casa")
-    except Exception as e:
-        print(f"AVISO Shiller multpl: {e}", file=sys.stderr)
-    # Ruta 2 (espejo nombrado): testfol.io/charts/shiller-pe.
+    del resumen diario), reordenada el 12 dic 2026 tras verificar
+    la fuente primaria: testfol.io/charts/shiller-pe PRIMERO —
+    republica la serie oficial de Shiller y nombra explícito el
+    último MES COMPLETO («Latest completed month in the sample»),
+    separándolo de su estimación diaria del mes en curso; el
+    ie_data.xls de Yale ya no es la distribución viva (congelado
+    en 2023; Shiller migró a shillerdata.com). De respaldo,
+    multpl con GUARDA DE MES COMPLETO: su tabla por mes fecha al
+    día 1 e incluye una fila de estimación del mes en curso (con
+    fecha de mediados de mes) — solo se aceptan filas con día 1
+    de meses YA CERRADOS, jamás la estimación del mes en curso
+    disfrazada de mensual. Devuelve el dict del campo `valuacion`
+    o None si ambas rutas fallan (el llamador conserva el último
+    valor y lo declara)."""
+    # Ruta 1: testfol.io/charts/shiller-pe (mes completo oficial).
     try:
         req = urllib.request.Request(
             "https://testfol.io/charts/shiller-pe",
@@ -142,10 +137,76 @@ def shiller_cape():
                 int(m.group(3)), _MESES_LARGOS_EN[m.group(2).lower()],
                 "testfol",
                 "Shiller PE (CAPE) de Robert Shiller (Yale), vía "
-                "testfol.io — espejo nombrado de la casa (multpl no "
-                "respondió en esta lectura)")
+                "testfol.io — republica la serie oficial y nombra "
+                "el último mes completo")
     except Exception as e:
         print(f"AVISO Shiller testfol: {e}", file=sys.stderr)
+    # Ruta 2 (respaldo): multpl, tabla por mes, con guarda de mes
+    # completo (solo filas de día 1 de meses ya cerrados).
+    try:
+        req = urllib.request.Request(
+            "https://www.multpl.com/shiller-pe/table/by-month",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; "
+                     "Win64; x64) AppleWebKit/537.36 (KHTML, like "
+                     "Gecko) Chrome/120.0 Safari/537.36"})
+        html = urllib.request.urlopen(req, timeout=30).read().decode(
+            "utf-8", "ignore")
+        filas = re.findall(
+            r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
+            r"\s+(\d{1,2}),\s*(20\d{2})</td>\s*<td[^>]*>\s*([\d.]+)",
+            html)
+        ahora = datetime.now(MX)
+        cerradas = [
+            f for f in filas
+            if int(f[1]) == 1
+            and (int(f[2]), _MESES_EN[f[0].lower()])
+            < (ahora.year, ahora.month)]
+        if cerradas:
+            mes_c, _dia, anio_c, val_c = max(
+                cerradas,
+                key=lambda f: (int(f[2]), _MESES_EN[f[0].lower()]))
+            mprom = re.search(r"Mean:?\s*</td>\s*<td[^>]*>\s*([\d.]+)", html)
+            prom = float(mprom.group(1)) if mprom else 17.8
+            return _cape_dict(
+                val_c, prom, None, int(anio_c), _MESES_EN[mes_c.lower()],
+                "multpl",
+                "Shiller PE (CAPE) de Robert Shiller (Yale), vía "
+                "multpl (respaldo de la casa; su tabla fecha al "
+                "día 1: es su cálculo del mes ya cerrado)")
+    except Exception as e:
+        print(f"AVISO Shiller multpl: {e}", file=sys.stderr)
+    return None
+
+
+def credito_hy():
+    """Spread high-yield (ICE BofA US High Yield OAS, FRED
+    BAMLH0A0HYM2) vía el conector FRED de la casa: dato DIARIO de
+    cierre, con su fecha de dato. Devuelve el dict del campo
+    `credito` o None si la lectura falla (el llamador conserva el
+    último valor con su fecha y lo declara)."""
+    try:
+        out = subprocess.run(
+            ["python3", str(Path.home() / "workspace/custom-connectors/"
+                            "custom.fred/bin/fred.py"),
+             "series", "BAMLH0A0HYM2", "--limit", "3"],
+            capture_output=True, text=True, timeout=60)
+        f = json.loads(out.stdout)
+        obs = f["observations"][0]
+        return {
+            "spread_pp": float(obs["value"]),
+            "fecha_dato": obs["date"],
+            "fuente": "FRED (ICE BofA US High Yield OAS, serie "
+                      "BAMLH0A0HYM2) vía el conector FRED de la casa",
+            "zonas": [
+                {"hasta": 3, "etiqueta": "Muy tranquilo"},
+                {"hasta": 4.5, "etiqueta": "Tranquilo"},
+                {"hasta": 6, "etiqueta": "Tensión"},
+                {"hasta": 8.5, "etiqueta": "Estrés"},
+                {"hasta": 10, "etiqueta": "Crisis"},
+            ],
+        }
+    except Exception as e:
+        print(f"AVISO crédito FRED: {e}", file=sys.stderr)
     return None
 
 
@@ -286,6 +347,26 @@ def main():
                          "fuente": "FRED vía la Terminal de la casa (macro.json de hoy)"}
     if curva:
         termo["recesion"] = curva
+    # CRÉDITO — spread high-yield de FRED (diario): se lee en esta
+    # ola; si la lectura falla, se conserva el último valor con su
+    # fecha de dato y se declara (jamás se re-fecha un spread viejo
+    # como de hoy: su fecha_dato viaja con él y se pinta como tal).
+    credito = credito_hy()
+    if credito is None:
+        tprev_path = RAIZ / "termometros.json"
+        if tprev_path.exists():
+            try:
+                tprev = json.loads(tprev_path.read_text(encoding="utf-8"))
+                if tprev.get("credito"):
+                    credito = tprev["credito"]
+                    print(f"AVISO crédito: sin lectura nueva; se "
+                          f"conserva el spread con fecha de dato "
+                          f"{credito.get('fecha_dato')} — declarado, "
+                          f"no disfrazado.", file=sys.stderr)
+            except Exception:
+                pass
+    if credito:
+        termo["credito"] = credito
     # VALUACIÓN — Shiller CAPE (mensual): se lee en esta ola; si la
     # lectura falla, se conserva el último valor publicado con su
     # corte y se declara en la salida de la corrida (jamás se

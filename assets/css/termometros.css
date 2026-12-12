@@ -24,6 +24,7 @@
 .tm-marca-curva { background: #00343F; } .tm-marca-curva::after { top: -13px; background: #00343F; }
 .tm-marca-animo { background: #B98A1C; } .tm-marca-animo::after { top: -13px; background: #B98A1C; }
 .tm-marca-cape { background: #00343F; } .tm-marca-cape::after { top: -13px; background: #00343F; }
+.tm-marca-credito { background: #00343F; } .tm-marca-credito::after { top: -13px; background: #00343F; }
 .tm-escala { display: flex; justify-content: space-between; font-size: .72rem;
   color: var(--tinta-tenue, #5A6B6E); margin: .3rem 0 .6rem; }
 .tm-lecturas { font-size: .92rem; color: var(--tinta, #00343F); margin: 0 0 .4rem;
@@ -49,8 +50,8 @@
    para integrarse al fondo. */
 @media (prefers-color-scheme: dark){
  .tm-chip{background:var(--crema-3);color:var(--tinta)}
- .tm-marca-kalshi,.tm-marca-curva,.tm-marca-cape{background:var(--tinta)}
- .tm-marca-kalshi::after,.tm-marca-curva::after,.tm-marca-cape::after{background:var(--tinta)}
+ .tm-marca-kalshi,.tm-marca-curva,.tm-marca-cape,.tm-marca-credito{background:var(--tinta)}
+ .tm-marca-kalshi::after,.tm-marca-curva::after,.tm-marca-cape::after,.tm-marca-credito::after{background:var(--tinta)}
  .tm-marca-poly{background:var(--verde)}
  .tm-marca-poly::after{background:var(--verde)}
  .tm-marca-vix{background:var(--coral)}
