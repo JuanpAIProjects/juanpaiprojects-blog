@@ -106,7 +106,7 @@
   }
   function mostrarRonda() {
     var r = rondas[actual];
-    $("to-ronda-num").textContent = duelo ? "Duelo · Ronda " + (actual + 1) + " de " + rondas.length
+    $("to-ronda-num").textContent = duelo ? "Duelo · Ronda " + (actual + 1) + " de " + rondas.length + " · Meta de quien te retó: " + (duelo.puntos > 0 ? "+" : "") + duelo.puntos + " pts" + (duelo.aciertos != null && duelo.total ? " · " + duelo.aciertos + "/" + duelo.total + " aciertos" : "")
       : esReto && actual === 0 ? "Reto diario" : "Ronda " + (actual + 1) + " de " + rondas.length;
     $("to-revelado").hidden = true;
     $("to-eleccion").hidden = false;

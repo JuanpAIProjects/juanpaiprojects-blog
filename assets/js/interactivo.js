@@ -224,7 +224,7 @@
         });
       });
       var origPintar = pintar;
-      pintar = function () { origPintar(); var h = document.getElementById("wl-tickers-hidden"); if (h) h.value = sel.join(","); };
+      pintar = function () { origPintar(); var h = document.getElementById("wl-tickers-hidden"); if (h) h.value = sel.join(","); var rk = window.__demRank; var per2 = document.getElementById("demanda-personal"); if (rk && per2) { var et = sel.filter(function (t) { return rk.some(function (x) { return x.ticker === t; }); }).length; per2.textContent = et + " de tus " + sel.length + " están en el top de la casa."; } };
       /* Guardado en servidor (Blobs) en paralelo al formulario Netlify:
          es el registro que hace recuperable la lista en otro dispositivo. */
       var formG = document.querySelector("form[name=\"watchlist-guardar\"]");
@@ -247,7 +247,7 @@
             return "<li><strong>" + x.ticker + "</strong> — en " + x.guardados + (x.guardados === 1 ? " lista guardada" : " listas guardadas") + "</li>";
           }).join("") + "</ol>" +
           "<p class=\"int-estado\">Base del conteo: " + d.listas_guardadas + (d.listas_guardadas === 1 ? " lista guardada" : " listas guardadas") + " con correo hasta hoy. Sin ningún dato personal: solo conteos.</p>";
-          var enTop = sel.filter(function (t) { return rank.some(function (x) { return x.ticker === t; }); }).length;
+          window.__demRank = rank; var enTop = sel.filter(function (t) { return rank.some(function (x) { return x.ticker === t; }); }).length;
           var per = document.getElementById("demanda-personal");
           if (per) per.textContent = enTop + " de tus " + sel.length + " están en el top de la casa.";
         }
