@@ -1,8 +1,17 @@
-/* ¿Sube o baja? — lógica pura separada del DOM. Las rondas vienen de
-   gimnasio/datos/rondas.json (datos reales, Yahoo vía helper de la casa). */
+/* TORO U OSO (antes «¿Sube o baja?») — El Piso.
+   Gráficas reales anonimizadas (rondas.json, Yahoo vía helper de la casa)
+   + apuesta con confianza 10/25/50 + calibración + duelos por enlace.
+   La lógica pura está separada del DOM para probarla en Node. */
 (function () {
   "use strict";
   function acierto(ronda, eleccion) { return ronda.direccion === eleccion; }
+  function puntosApuesta(apuesta, acerto) { return acerto ? apuesta : -apuesta; }
+  function xpRonda(apuesta, acerto) {
+    var xp = 2; /* por jugar la ronda */
+    if (acerto) xp += 8;
+    if (acerto && apuesta === 50) xp += 4; /* convicción que sí era */
+    return xp;
+  }
   function reflexion(ronda, eleccion, acerto) {
     var subio = ronda.direccion === "subio";
     if (acerto && subio) return "Acertaste: la gráfica traía impulso y la semana lo confirmó. Ojo con el sesgo de recencia: que una subida siga a otra subida no es ley, solo fue esta vez.";
@@ -10,14 +19,63 @@
     if (!acerto && subio) return "Fallaste: la gráfica se veía débil y aun así subió " + Math.abs(ronda.pct_real) + "%. El sesgo que engaña aquí es el miedo: una caída reciente no anuncia la siguiente. La señal que pesó fue el evento de esa semana, no el dibujo.";
     return "Fallaste: la gráfica se veía fuerte y aun así bajó " + Math.abs(ronda.pct_real) + "%. El sesgo que engaña aquí es la euforia: venía subiendo y la recencia te hizo proyectarlo. La señal que pesó fue el evento de esa semana, no el dibujo.";
   }
-  var api = { acierto: acierto, reflexion: reflexion };
+  function b64codificar(txt) {
+    if (typeof btoa !== "undefined") return btoa(unescape(encodeURIComponent(txt))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    return Buffer.from(txt, "utf8").toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function b64decodificar(b64) {
+    var limpio = b64.replace(/-/g, "+").replace(/_/g, "/");
+    while (limpio.length % 4) limpio += "=";
+    if (typeof atob !== "undefined") return decodeURIComponent(escape(atob(limpio)));
+    return Buffer.from(limpio, "base64").toString("utf8");
+  }
+  function codificarDuelo(datos) { return b64codificar(JSON.stringify(datos)); }
+  function decodificarDuelo(txt) {
+    try {
+      var d = JSON.parse(b64decodificar(txt));
+      if (!d || d.v !== 1 || !Array.isArray(d.rondas) || typeof d.puntos !== "number") return null;
+      return d;
+    } catch (e) { return null; }
+  }
+  function filtrarRondasDuelo(rondas, claves) {
+    var salida = [];
+    claves.forEach(function (par) {
+      for (var i = 0; i < rondas.length; i++) {
+        if (rondas[i].ticker === par[0] && rondas[i].fecha_corte === par[1]) { salida.push(rondas[i]); break; }
+      }
+    });
+    return salida;
+  }
+  function veredicto(puntosMios, puntosRetador) {
+    if (puntosMios > puntosRetador) return "ganaste";
+    if (puntosMios < puntosRetador) return "perdiste";
+    return "empate";
+  }
+  function textoCalibracion(resumen, implicito) {
+    var filas = Object.keys(resumen).map(function (k) {
+      var r = resumen[k];
+      return { apuesta: +k, n: r.n, real: r.real, implicito: implicito[k], dif: r.real - implicito[k] };
+    });
+    if (!filas.length) return "";
+    var peor = filas.slice().sort(function (a, b) { return Math.abs(b.dif) - Math.abs(a.dif); })[0];
+    if (peor.dif <= -20) return "Tu confianza va adelante de tu lectura: cuando apuestas " + peor.apuesta + " (como decir " + peor.implicito + "% seguro) solo aciertas el " + peor.real + "%. Baja el tamaño hasta que tu acierto alcance a tu boca.";
+    if (peor.dif >= 20) return "Eres mejor de lo que apuestas: con " + peor.apuesta + " puntos implicas " + peor.implicito + "% de seguridad y aciertas el " + peor.real + "%. Tu lectura merece apuestas más grandes cuando la señal es así de clara.";
+    return "Tu confianza y tu acierto caminan cerca: la mayor distancia es de " + Math.abs(peor.dif) + " puntos. Eso es calibrar: saber cuánto sabes, ronda por ronda.";
+  }
+  var api = {
+    acierto: acierto, puntosApuesta: puntosApuesta, xpRonda: xpRonda, reflexion: reflexion,
+    codificarDuelo: codificarDuelo, decodificarDuelo: decodificarDuelo,
+    filtrarRondasDuelo: filtrarRondasDuelo, veredicto: veredicto, textoCalibracion: textoCalibracion
+  };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
   /* ===== DOM ===== */
   function $(id) { return document.getElementById(id); }
-  var rondas = [], actual = 0, aciertos = 0, respondidas = 0, esReto = false;
+  var rondas = [], actual = 0, aciertos = 0, respondidas = 0, puntos = 0;
+  var apuestaActual = 25, apuestasSesion = [], esReto = false, duelo = null, sesionRegistrada = false;
   function dibujar(serie, siguiente) {
-    var cv = $("gym-grafica"), ctx = cv.getContext("2d");
+    var cv = $("to-grafica"); if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext("2d");
     var W = cv.width, H = cv.height, pad = 14;
     var todos = siguiente ? serie.concat(siguiente) : serie.slice();
     var min = Math.min.apply(null, todos), max = Math.max.apply(null, todos), rango = (max - min) || 1;
@@ -36,56 +94,141 @@
       ctx.stroke();
     }
   }
+  function pintarMarcador() {
+    $("to-marcador").textContent = "Aciertos: " + aciertos + " de " + respondidas;
+    $("to-puntos").textContent = "Puntos de la sesión: " + (puntos > 0 ? "+" : "") + puntos;
+  }
   function mostrarRonda() {
     var r = rondas[actual];
-    $("gym-ronda-num").textContent = esReto ? "Reto diario" : "Ronda " + (actual + 1) + " de " + rondas.length;
-    $("gym-marcador").textContent = "Aciertos: " + aciertos + " de " + respondidas;
-    $("gym-revelado").hidden = true;
-    $("gym-eleccion").hidden = false;
+    $("to-ronda-num").textContent = duelo ? "Duelo · Ronda " + (actual + 1) + " de " + rondas.length
+      : esReto && actual === 0 ? "Reto diario" : "Ronda " + (actual + 1) + " de " + rondas.length;
+    $("to-revelado").hidden = true;
+    $("to-eleccion").hidden = false;
+    pintarMarcador();
     dibujar(r.serie, null);
   }
   function revelar(eleccion) {
     var r = rondas[actual];
     var ok = acierto(r, eleccion);
-    respondidas++; if (ok) aciertos++;
+    var delta = puntosApuesta(apuestaActual, ok);
+    puntos += delta; respondidas++; if (ok) aciertos++;
+    apuestasSesion.push({ apuesta: apuestaActual, acierto: ok });
+    var xp = 0;
+    if (window.Piso) {
+      window.Piso.aplicarApuesta(apuestaActual, ok);
+      xp = window.Piso.sumarXP(xpRonda(apuestaActual, ok));
+    }
     dibujar(r.serie, r.serie_siguiente);
-    $("gym-eleccion").hidden = true;
-    var caja = $("gym-revelado"); caja.hidden = false;
-    $("gym-rev-titulo").textContent = ok ? "Acertaste: " + (r.direccion === "subio" ? "sí subió" : "sí bajó") : "No: " + (r.direccion === "subio" ? "subió" : "bajó");
-    $("gym-rev-datos").textContent = "Era " + r.empresa + " (" + r.ticker + "). Cerró en $" + r.cierre_inicial +
+    $("to-eleccion").hidden = true;
+    var caja = $("to-revelado"); caja.hidden = false;
+    var titulo = $("to-rev-titulo");
+    titulo.textContent = ok ? "Era toro: sí subió" : "Era oso: sí bajó";
+    if (!ok) titulo.textContent = r.direccion === "subio" ? "Era toro: subió y apostaste oso" : "Era oso: bajó y apostaste toro";
+    if (ok) titulo.textContent = r.direccion === "subio" ? "Acertaste: era toro, sí subió" : "Acertaste: era oso, sí bajó";
+    var pts = $("to-rev-puntos");
+    pts.textContent = (delta > 0 ? "+" : "") + delta + " puntos con tu apuesta de " + apuestaActual;
+    pts.className = delta > 0 ? "piso-delta piso-positivo piso-pop" : "piso-delta piso-negativo piso-pop";
+    $("to-rev-datos").textContent = "Era " + r.empresa + " (" + r.ticker + "). Cerró en $" + r.cierre_inicial +
       " el " + r.fecha_corte + " y en $" + r.cierre_siguiente + " el " + r.fecha_siguiente +
       ": " + (r.pct_real > 0 ? "+" : "") + r.pct_real + "% en las 5 sesiones siguientes. Fuente: " + r.fuente + ".";
-    $("gym-debrief").innerHTML = "<strong>Para pensar:</strong> " + reflexion(r, eleccion, ok);
-    var enlace = $("gym-semaforo");
+    $("to-debrief").innerHTML = "<strong>Para pensar:</strong> " + reflexion(r, eleccion, ok);
+    $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de El Piso con esta ronda." : "";
+    var enlace = $("to-semaforo");
     enlace.href = "accion-cara-o-barata.html?s=" + encodeURIComponent(r.ticker);
     enlace.textContent = "Ver si " + r.empresa + " (" + r.ticker + ") está cara o barata en el semáforo de la casa";
-    $("gym-siguiente").textContent = actual + 1 < rondas.length ? "Jugar la siguiente ronda" : "Ver mi marcador final";
-    $("gym-marcador").textContent = "Aciertos: " + aciertos + " de " + respondidas;
+    $("to-siguiente").textContent = actual + 1 < rondas.length ? "Jugar la siguiente ronda" : "Ver mi marcador y mi calibración";
+    pintarMarcador();
   }
-  function siguiente() {
-    if (actual + 1 < rondas.length) { actual++; mostrarRonda(); }
-    else {
-      $("gym-revelado").hidden = true; $("gym-eleccion").hidden = true;
-      var fin = $("gym-fin"); fin.hidden = false;
-      $("gym-fin-txt").textContent = "Marcador final: " + aciertos + " aciertos de " + rondas.length + " rondas con datos reales. Sin saber el nombre ni la fecha, tu lectura de la pura gráfica acertó el " + Math.round((aciertos / rondas.length) * 100) + "%.";
+  function pintarCalibracion(contenedor, lista, titulo) {
+    if (!window.Piso) { contenedor.innerHTML = ""; return; }
+    var resumen = window.Piso.api.resumenCalibracion(lista);
+    var claves = Object.keys(resumen);
+    if (!claves.length) { contenedor.innerHTML = ""; return; }
+    var html = "<h3>" + titulo + "</h3><table class='piso-tabla'><thead><tr><th>Tu apuesta</th><th>Lo que implicaba</th><th>Tu acierto real</th><th>Rondas</th></tr></thead><tbody>";
+    claves.forEach(function (k) {
+      var r = resumen[k];
+      html += "<tr><td>" + k + " pts</td><td>" + r.implicito + "% seguro</td><td>" + r.real + "%</td><td>" + r.n + "</td></tr>";
+    });
+    html += "</tbody></table><p>" + textoCalibracion(resumen, window.Piso.api.IMPLICITO) + "</p>";
+    contenedor.innerHTML = html;
+  }
+  function terminar() {
+    $("to-revelado").hidden = true; $("to-eleccion").hidden = true;
+    var fin = $("to-fin"); fin.hidden = false;
+    $("to-fin-txt").textContent = "Marcador final: " + aciertos + " aciertos de " + rondas.length + " rondas y " +
+      (puntos > 0 ? "+" : "") + puntos + " puntos de sesión. Sin saber el nombre ni la fecha, tu lectura de la pura gráfica acertó el " +
+      Math.round((aciertos / rondas.length) * 100) + "%.";
+    pintarCalibracion($("to-calibracion"), apuestasSesion, "Tu calibración de esta sesión");
+    if (window.Piso && !sesionRegistrada) {
+      sesionRegistrada = true;
+      window.Piso.registrarSesion("toro", { aciertos: aciertos, duelo: !!duelo });
+    }
+    if (duelo) {
+      var v = veredicto(puntos, duelo.puntos);
+      var caja = $("to-duelo-veredicto"); caja.hidden = false;
+      caja.innerHTML = v === "ganaste"
+        ? "<strong>Ganaste el duelo:</strong> tus " + (puntos > 0 ? "+" : "") + puntos + " puntos contra los " + (duelo.puntos > 0 ? "+" : "") + duelo.puntos + " de quien te retó."
+        : v === "perdiste"
+          ? "<strong>Perdiste el duelo:</strong> quien te retó hizo " + (duelo.puntos > 0 ? "+" : "") + duelo.puntos + " puntos y tú " + (puntos > 0 ? "+" : "") + puntos + ". La revancha es el mismo enlace, otra vez."
+          : "<strong>Empate:</strong> los dos cerraron en " + (puntos > 0 ? "+" : "") + puntos + " puntos. El desempate natural: quién acertó más rondas — tú " + aciertos + ", quien te retó " + (duelo.aciertos != null ? duelo.aciertos : "—") + ".";
     }
   }
-  function cargar(url, reto) {
-    esReto = reto;
-    fetch(url).then(function (r) { if (!r.ok) throw new Error("sin datos"); return r.json(); }).then(function (d) {
-      rondas = reto ? [d.reto].concat(d.rondas.filter(function (x) { return x.ticker !== d.reto.ticker || x.fecha_corte !== d.reto.fecha_corte; })) : d.rondas;
-      actual = 0; aciertos = 0; respondidas = 0;
-      $("gym-fin").hidden = true;
-      mostrarRonda();
-    }).catch(function () {
-      $("gym-error").hidden = false;
-    });
+  function siguiente() {
+    if (actual + 1 < rondas.length) { actual++; mostrarRonda(); } else terminar();
   }
-  $("gym-sube").addEventListener("click", function () { revelar("subio"); });
-  $("gym-baja").addEventListener("click", function () { revelar("bajo"); });
-  $("gym-siguiente").addEventListener("click", siguiente);
-  $("gym-reintentar").addEventListener("click", function () { cargar("gimnasio/datos/rondas.json", false); });
-  var esPaginaReto = false;
-  try { esPaginaReto = new URLSearchParams(location.search).get("modo") === "reto"; } catch (e) {}
-  cargar(esPaginaReto ? "gimnasio/datos/reto-diario.json" : "gimnasio/datos/rondas.json", esPaginaReto);
+  function crearDuelo() {
+    var datos = {
+      v: 1, puntos: puntos, aciertos: aciertos, total: rondas.length,
+      rondas: rondas.map(function (r) { return [r.ticker, r.fecha_corte]; })
+    };
+    var enlace = location.href.split("?")[0] + "?duelo=" + codificarDuelo(datos);
+    var salida = $("to-duelo-salida"); salida.hidden = false;
+    $("to-duelo-enlace").value = enlace;
+    var abrir = $("to-duelo-abrir"); abrir.href = enlace;
+    if (window.Piso) window.Piso.otorgar("duelista");
+  }
+  function cargar(url, modo) {
+    fetch(url).then(function (r) { if (!r.ok) throw new Error("sin datos"); return r.json(); }).then(function (d) {
+      var sello = $("to-sello");
+      if (sello) {
+        if (modo === "reto" && d.fecha) sello.textContent = "Reto diario del " + d.fecha + " · Datos de mercado: rondas de Yahoo Finance verificadas con el helper de la casa.";
+        else if (d.generado) sello.textContent = "Datos de mercado al " + d.generado + ": rondas de Yahoo Finance verificadas con el helper de la casa.";
+      }
+      var todas = d.rondas || (d.reto ? [d.reto] : []);
+      if (modo === "duelo" && duelo) {
+        rondas = filtrarRondasDuelo(todas, duelo.rondas);
+        if (!rondas.length) throw new Error("duelo sin rondas");
+      } else if (modo === "reto") {
+        esReto = true;
+        rondas = [d.reto].concat(todas.filter(function (x) { return x.ticker !== d.reto.ticker || x.fecha_corte !== d.reto.fecha_corte; }));
+      } else {
+        rondas = todas;
+      }
+      actual = 0; aciertos = 0; respondidas = 0; puntos = 0; apuestasSesion = []; sesionRegistrada = false;
+      $("to-fin").hidden = true;
+      mostrarRonda();
+    }).catch(function () { $("to-error").hidden = false; });
+  }
+  document.querySelectorAll("[data-apuesta]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      apuestaActual = +b.getAttribute("data-apuesta");
+      document.querySelectorAll("[data-apuesta]").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    });
+  });
+  $("to-toro").addEventListener("click", function () { revelar("subio"); });
+  $("to-oso").addEventListener("click", function () { revelar("bajo"); });
+  $("to-siguiente").addEventListener("click", siguiente);
+  $("to-duelo-crear").addEventListener("click", crearDuelo);
+  $("to-reintentar").addEventListener("click", function () { cargar("gimnasio/datos/rondas.json", "normal"); });
+  var params = null;
+  try { params = new URLSearchParams(location.search); } catch (e) {}
+  if (params && params.get("duelo")) {
+    duelo = decodificarDuelo(params.get("duelo"));
+    if (duelo) { cargar("gimnasio/datos/rondas.json", "duelo"); }
+    else cargar("gimnasio/datos/rondas.json", "normal");
+  } else if (params && params.get("modo") === "reto") {
+    cargar("gimnasio/datos/reto-diario.json", "reto");
+  } else {
+    cargar("gimnasio/datos/rondas.json", "normal");
+  }
 })();

@@ -1,5 +1,7 @@
-/* Sal de la Carrera — juego propio de la casa. Lógica pura separada del
-   DOM: la partida vive solo en memoria; nada se guarda ni se envía. */
+/* SIN JEFE (antes «Sal de la Carrera») — juego propio de la casa.
+   Lógica pura separada del DOM: la partida vive solo en memoria.
+   El progreso de El Piso (XP, racha e insignias) se guarda solo en
+   este dispositivo, vía gimnasio-progreso.js; nada sale de aquí. */
 (function () {
   "use strict";
   var NIVELES = {
@@ -126,7 +128,7 @@
     if (!p) return;
     $("gym-mes").textContent = Math.min(p.mes, p.cfg.mesesMax) + " de " + p.cfg.mesesMax;
     $("gym-efectivo").textContent = dinero(p.efectivo);
-    $("gym-efectivo").className = p.efectivo < 0 ? "gym-negativo" : "";
+    $("gym-efectivo").className = p.efectivo < 0 ? "piso-negativo" : "";
     $("gym-gastos").textContent = dinero(p.gastos) + "/mes";
     $("gym-pasivo").textContent = dinero(p.pasivo) + "/mes";
     var pct = Math.min(100, Math.round((p.pasivo / p.gastos) * 100));
@@ -135,14 +137,14 @@
     $("gym-deuda").textContent = dinero(p.deuda);
     var of = $("gym-ofertas"); of.innerHTML = "";
     p.ofertas.forEach(function (a, i) {
-      var d = document.createElement("div"); d.className = "gym-oferta";
+      var d = document.createElement("div"); d.className = "piso-oferta";
       d.innerHTML = "<h4></h4><p></p>";
       d.querySelector("h4").textContent = a.nombre;
       d.querySelector("p").textContent = "Cuesta " + dinero(a.costo) + " y paga " + dinero(a.renta) + " al mes.";
       var b = document.createElement("button"); b.type = "button"; b.className = "boton boton-solido";
       b.textContent = p.efectivo >= a.costo ? "Comprar por " + dinero(a.costo) : "Te faltan " + dinero(a.costo - p.efectivo);
       b.disabled = p.efectivo < a.costo;
-      b.addEventListener("click", function () { comprarActivo(p, i); pintar(); });
+      b.addEventListener("click", function () { if (comprarActivo(p, i) && window.Piso) window.Piso.sumarXP(3); pintar(); });
       d.appendChild(b); of.appendChild(d);
     });
     if (!p.ofertas.length) of.innerHTML = "<p>Ya compraste las ofertas de este mes. Cierra el mes para ver las siguientes.</p>";
@@ -152,7 +154,7 @@
       g.innerHTML = "<p><strong>El gustito del mes:</strong> <span></span> — cuesta <strong></strong>.</p>";
       g.querySelector("span").textContent = p.gustito.nombre;
       g.querySelectorAll("strong")[1].textContent = dinero(p.gustito.costo);
-      var fila = document.createElement("div"); fila.className = "gym-botones";
+      var fila = document.createElement("div"); fila.className = "piso-botones";
       [["Comprarlo en efectivo", "efectivo"], ["Pasarlo a la tarjeta", "tarjeta"], ["Pasar este gustito", "pasar"]].forEach(function (par) {
         var b = document.createElement("button"); b.type = "button"; b.className = "boton boton-contorno"; b.textContent = par[0];
         b.addEventListener("click", function () { resolverGustito(p, par[1]); pintar(); });
@@ -166,6 +168,16 @@
       fin.hidden = false;
       $("gym-fin-titulo").textContent = p.resultado === "ganaste" ? "Saliste de la carrera en el mes " + (p.mes - 1) : (p.resultado === "quebraste" ? "El efectivo quedó en negativo" : "Se acabaron los meses");
       $("gym-debrief").innerHTML = "<strong>Para pensar:</strong> " + debrief(p);
+      if (!p.xpRegistrado) {
+        p.xpRegistrado = true;
+        if (window.Piso) {
+          var xpGanado = p.resultado === "ganaste" ? 50 : 15;
+          window.Piso.sumarXP(xpGanado);
+          window.Piso.registrarSesion("jefe", { resultado: p.resultado });
+          var nota = $("gym-xp-nota");
+          if (nota) nota.textContent = "Sumaste " + xpGanado + " XP de El Piso con esta partida" + (p.resultado === "ganaste" ? " y ganaste la insignia Sin jefe." : ".");
+        }
+      }
       $("gym-acciones").hidden = true;
     } else { fin.hidden = true; $("gym-acciones").hidden = false; }
   }
@@ -177,7 +189,7 @@
       nueva();
     });
   });
-  $("gym-cerrar").addEventListener("click", function () { cerrarMes(p); pintar(); });
+  $("gym-cerrar").addEventListener("click", function () { cerrarMes(p); if (window.Piso) window.Piso.sumarXP(1); pintar(); });
   $("gym-pagar-tarjeta").addEventListener("click", function () { pagarTarjeta(p); pintar(); });
   $("gym-reiniciar").addEventListener("click", nueva);
   $("gym-otra").addEventListener("click", nueva);

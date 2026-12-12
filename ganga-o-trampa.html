@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ganga o Trampa — El Piso · JuanpAI Projects</title>
+  <meta name="description" content="Ganga o Trampa: precio, EPS y P/E reales del semáforo de la casa y 30 segundos para sellar cada empresa. Juego de El Piso, con datos de valuacion.json.">
+  <link rel="canonical" href="https://juanpaiprojects.com/gimnasio.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JuanpAI Projects">
+  <meta property="og:title" content="Ganga o Trampa — El Piso · JuanpAI Projects">
+  <meta property="og:description" content="Ganga o Trampa: precio, EPS y P/E reales del semáforo de la casa y 30 segundos para sellar cada empresa. Juego de El Piso, con datos de valuacion.json.">
+  <meta property="og:url" content="https://juanpaiprojects.com/gimnasio.html">
+  <meta property="og:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ganga o Trampa — El Piso · JuanpAI Projects">
+  <meta name="twitter:description" content="Ganga o Trampa: precio, EPS y P/E reales del semáforo de la casa y 30 segundos para sellar cada empresa. Juego de El Piso, con datos de valuacion.json.">
+  <meta name="twitter:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
+  <script>document.documentElement.className += " con-js";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=49">
+  <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
+  <link rel="stylesheet" href="assets/css/herramientas.css?v=2">
+  <link rel="stylesheet" href="assets/css/gimnasio.css?v=2">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#00343F">
+</head>
+<body>
+<header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="index.html" aria-label="JuanpAI Projects — Inicio">
+        <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
+        <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
+      </a>
+      <a class="boton boton-solido nav-boton" href="index.html#suscripcion">Suscribirme</a>
+      <nav class="nav" aria-label="Navegación principal">
+        <a class="nav-inicio" href="index.html">Inicio</a>
+        <a href="archivo.html">Archivo</a>
+        <a href="herramientas.html">Herramientas</a>
+        <a href="del-dia.html">El Cierre</a>
+        <a href="gimnasio.html">El Piso</a>
+        <a href="sobre-mi.html">Sobre mí</a>
+        <a href="juanpanalisis.html">JUANPANALISIS</a>
+        <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
+        <a href="juanpautomatiza.html">JUANPAUTOMATIZA</a>
+        <a href="juanpayuda.html">JUANPAYUDA</a>
+        <a href="juanpaverse.html">JUANPAVERSE</a>
+      </nav>
+    </div>
+  </header>
+<main class="contenedor">
+    <section class="hero" style="padding-bottom: 1.6rem;">
+      <p class="kicker"><span class="kicker-linea"></span>El Piso · Juego 3</p>
+      <h1>Ganga o <em>Trampa</em></h1>
+      <p class="lede">El semáforo de la casa sella cada empresa con una sola regla, su P/E: menor a 15 es ganga, de 15 a 25 está en rango, de 25 a 40 está cara y mayor a 40 es trampa. Aquí ves precio, EPS y P/E de una empresa real — sin nombre — y tienes 30 segundos para sellarla igual que el semáforo. Sello exacto: 100 puntos; un paso al lado: 40.</p>
+      <p class="piso-sello" id="gt-sello-fecha">Cargando el sello de fecha de valuacion.json…</p>
+      <p><a href="gimnasio.html">Volver a El Piso</a></p>
+    </section>
+
+    <section class="piso-panel piso-hud" aria-label="Tu progreso en El Piso">
+      <p class="piso-etq">Tu progreso · Solo en este dispositivo</p>
+      <dl class="piso-hud-cifras">
+        <div><dt>Nivel</dt><dd id="piso-hud-nivel">Espectador</dd></div>
+        <div><dt>Experiencia</dt><dd id="piso-hud-xp">0 XP</dd></div>
+        <div><dt>Racha</dt><dd id="piso-hud-racha">0 días</dd></div>
+        <div><dt>Insignias</dt><dd id="piso-hud-insignias">Todavía ninguna</dd></div>
+      </dl>
+      <div class="piso-hud-barra-fondo" aria-hidden="true"><div class="piso-hud-barra" id="piso-hud-barra"></div></div>
+      <p class="piso-sello" id="piso-hud-siguiente"></p>
+      <p class="piso-sello">Tu progreso vive en este dispositivo, sin cuenta y sin servidor: nada de lo que juegas sale de tu navegador, y cada XP y cada día de racha se guardan en el acto, en la jugada en que los ganas.</p>
+    </section>
+
+    <section class="piso-panel" aria-label="Ronda">
+      <p class="piso-etq" id="gt-ronda-num">Ronda</p>
+      <p class="piso-marcador" id="gt-marcador">Sellos exactos: 0 de 0</p>
+      <p class="piso-marcador" id="gt-puntos">Puntos de la sesión: 0</p>
+      <p class="piso-reloj-txt" id="gt-reloj-txt">30 s</p>
+      <div class="piso-reloj-fondo" aria-hidden="true"><div class="piso-reloj-barra" id="gt-reloj-barra"></div></div>
+      <dl class="piso-cifras">
+        <div><dt>Precio</dt><dd id="gt-precio">—</dd></div>
+        <div><dt>EPS TTM</dt><dd id="gt-eps">—</dd></div>
+        <div><dt>P/E</dt><dd id="gt-pe">—</dd></div>
+      </dl>
+      <div id="gt-eleccion">
+        <div class="piso-botones">
+          <button type="button" class="boton boton-solido" data-sello="ganga">Es ganga · P/E menor a 15</button>
+          <button type="button" class="boton boton-contorno" data-sello="rango">Está en rango · P/E de 15 a 25</button>
+          <button type="button" class="boton boton-contorno" data-sello="cara">Está cara · P/E de 25 a 40</button>
+          <button type="button" class="boton boton-contorno" data-sello="trampa">Es trampa · P/E mayor a 40</button>
+        </div>
+      </div>
+      <div id="gt-revelado" hidden>
+        <h2 id="gt-rev-titulo">Resultado</h2>
+        <p class="piso-delta" id="gt-rev-puntos"></p>
+        <p id="gt-rev-datos"></p>
+        <p><a class="boton boton-solido" id="gt-semaforo" href="accion-cara-o-barata.html">Ver esta empresa en el semáforo</a></p>
+        <p><button type="button" class="boton boton-contorno" id="gt-siguiente">Jugar la siguiente ronda</button></p>
+      </div>
+      <div id="gt-fin" hidden>
+        <h2>Fin de las rondas</h2>
+        <p id="gt-fin-txt"></p>
+        <div class="piso-debrief"><strong>Para pensar:</strong> el P/E es una foto, no la película: dice cuánto pagas por cada dólar de ganancia de hoy, no si esas ganancias van a crecer. El semáforo completo pone esta misma lectura junto a la empresa, con su nombre y su contexto.</div>
+        <p><a class="boton boton-solido" href="accion-cara-o-barata.html">Abrir el semáforo completo ¿Está cara o barata?</a></p>
+      </div>
+      <div id="gt-error" hidden>
+        <p>Las rondas no cargaron desde valuacion.json, el archivo sellado del semáforo. Revisa tu conexión y vuelve a intentarlo; sin ese archivo, este juego no inventa empresas ni sellos.</p>
+        <p><button type="button" class="boton boton-solido" id="gt-reintentar">Reintentar cargar las rondas</button></p>
+      </div>
+    </section>
+    <p class="herr-nota">Datos del valuacion.json de la casa (precios de Yahoo Finance y EPS reales de Finnhub, por las rutas de la casa). El sello es una lectura simple del P/E: información educativa, no asesoría de inversión.</p>
+</main>
+<footer class="pie">
+    <div class="contenedor pie-grid pie-grid--dos">
+      <div>
+        <a class="pie-logo" href="index.html" aria-label="JuanpAI Projects — Inicio">
+          <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+        </a>
+        <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
+      </div>
+      <div>
+        <p class="pie-titulo">El blog</p>
+        <nav class="pie-nav" aria-label="Enlaces del pie">
+          <a href="index.html">Inicio</a>
+          <a href="archivo.html">Archivo de posts</a>
+          <a href="empieza-aqui.html">Empieza aquí</a>
+          <a href="archivo.html?tema=Finanzas%20personales">Finanzas personales</a>
+          <a href="archivo.html?tema=Motivaci%C3%B3n">Motivación</a>
+          <a href="sobre-mi.html">Sobre mí</a>
+          <a href="contacto.html">Contacto</a>
+          <a href="mediakit.html">Media kit</a>
+          <a href="asi-verificamos.html">Así verificamos</a>
+          <a href="aviso-privacidad.html">Aviso de privacidad</a>
+          <a href="pronosticos.html">Pronósticos</a>
+          <a href="herramientas.html">Herramientas y calculadoras</a>
+          <a href="watchlist.html">Mi watchlist</a>
+          <a href="juanpanalisis.html">JUANPANALISIS a pedido</a>
+          <a href="juanpautomatiza.html">JUANPAUTOMATIZA: sistemas que se publican solos</a>
+          <a href="juanpayuda.html">JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
+          <a href="juanpalgoritmo.html">JUANPALGORITMO: el motor de la casa</a>
+          <a href="juanpaverse.html">JUANPAVERSE: todo el universo en una página</a>
+          <a href="quiz-corre-solo.html">Quiz: ¿podría marchar solo?</a>
+          <a href="quiz.html">Quiz: tu exposición a la IA</a>
+        </nav>
+      </div>
+      <!-- La botonera de redes salió del pie (3 dic 2026): vive en
+           la tarjeta de JUANPAVERSE de la vitrina de la portada,
+           que es la sección que enseña lo último de cada red. -->
+    </div>
+    <div class="contenedor pie-base">
+      <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
+      <p>Escrito desde proyectos reales, no desde un escritorio de consultoría.</p>
+      <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
+    </div>
+  </footer>
+  <script src="assets/js/main.js?v=52"></script>
+  
+  
+</body>
+</html>
+  <script defer src="assets/js/gimnasio-progreso.js?v=1"></script>
+  <script defer src="assets/js/gimnasio-ganga.js?v=1"></script>
+</body>
+</html>

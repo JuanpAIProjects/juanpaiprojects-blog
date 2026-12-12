@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¿Sube o baja? — Gimnasio de Mercado</title>
-  <meta name="description" content="Gráficas reales anonimizadas: decide si la semana siguiente subió o bajó y descubre qué empresa era, con las cifras reales. Datos de Yahoo Finance vía el helper de la casa.">
+  <title>Toro u Oso — El Piso · JuanpAI Projects</title>
+  <meta name="description" content="Toro u Oso: gráficas reales anonimizadas, apuestas de 10, 25 o 50 puntos según tu seguridad y tu calibración al cerrar. Juego de El Piso, con datos de Yahoo Finance.">
   <link rel="canonical" href="https://juanpaiprojects.com/gimnasio.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
-  <meta property="og:title" content="¿Sube o baja? — Gimnasio de Mercado">
-  <meta property="og:description" content="Gráficas reales anonimizadas: decide si la semana siguiente subió o bajó y descubre qué empresa era, con las cifras reales. Datos de Yahoo Finance vía el helper de la casa.">
+  <meta property="og:title" content="Toro u Oso — El Piso · JuanpAI Projects">
+  <meta property="og:description" content="Toro u Oso: gráficas reales anonimizadas, apuestas de 10, 25 o 50 puntos según tu seguridad y tu calibración al cerrar. Juego de El Piso, con datos de Yahoo Finance.">
   <meta property="og:url" content="https://juanpaiprojects.com/gimnasio.html">
   <meta property="og:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="¿Sube o baja? — Gimnasio de Mercado">
-  <meta name="twitter:description" content="Gráficas reales anonimizadas: decide si la semana siguiente subió o bajó y descubre qué empresa era, con las cifras reales. Datos de Yahoo Finance vía el helper de la casa.">
+  <meta name="twitter:title" content="Toro u Oso — El Piso · JuanpAI Projects">
+  <meta name="twitter:description" content="Toro u Oso: gráficas reales anonimizadas, apuestas de 10, 25 o 50 puntos según tu seguridad y tu calibración al cerrar. Juego de El Piso, con datos de Yahoo Finance.">
   <meta name="twitter:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="assets/css/estilos.css?v=49">
   <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
   <link rel="stylesheet" href="assets/css/herramientas.css?v=2">
-  <link rel="stylesheet" href="assets/css/gimnasio.css?v=1">
+  <link rel="stylesheet" href="assets/css/gimnasio.css?v=2">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 </head>
@@ -42,8 +42,8 @@
         <a class="nav-inicio" href="index.html">Inicio</a>
         <a href="archivo.html">Archivo</a>
         <a href="herramientas.html">Herramientas</a>
-        <a href="del-dia.html">Sobremesa</a>
-        <a href="gimnasio.html">Gimnasio</a>
+        <a href="del-dia.html">El Cierre</a>
+        <a href="gimnasio.html">El Piso</a>
         <a href="sobre-mi.html">Sobre mí</a>
         <a href="juanpanalisis.html">JUANPANALISIS</a>
         <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
@@ -54,43 +54,74 @@
     </div>
   </header>
 <main class="contenedor">
-
     <section class="hero" style="padding-bottom: 1.6rem;">
-      <p class="kicker"><span class="kicker-linea"></span>Gimnasio de Mercado · Juego 2</p>
-      <h1>¿Sube o <em>baja?</em></h1>
-      <p class="lede">La gráfica es real: 20 sesiones de una empresa que la casa sigue, sin nombre, sin fecha y sin precios en los ejes. Decide si en las 5 sesiones siguientes subió o bajó. Al revelar ves la continuación real de la gráfica, qué empresa era y las cifras exactas.</p>
-      <p><a href="gimnasio.html">Volver al Gimnasio</a></p>
+      <p class="kicker"><span class="kicker-linea"></span>El Piso · Juego 2</p>
+      <h1>Toro u <em>Oso</em></h1>
+      <p class="lede">La gráfica es real: 20 sesiones de una empresa que la casa sigue, sin nombre, sin fecha y sin precios en los ejes. Eliges si las 5 sesiones siguientes fueron de toro (subió) o de oso (bajó), y apuestas según tu seguridad: 10 puntos es corazonada (como decir 55% seguro), 25 es lectura clara (70%) y 50 es convicción (90%). Acertar apostando fuerte paga más; fallar apostando fuerte cuesta más. Al cerrar la sesión ves tu calibración: tu acierto real contra lo que tus apuestas decían de ti.</p>
+      <p class="piso-sello" id="to-sello">Datos de mercado: rondas verificadas de Yahoo Finance, leídas con el helper de la casa.</p>
+      <p><a href="gimnasio.html">Volver a El Piso</a></p>
     </section>
-    <section class="gym-panel" aria-label="Ronda">
-      <p class="gym-etq" id="gym-ronda-num">Ronda</p>
-      <p class="gym-marcador" id="gym-marcador">Aciertos: 0 de 0</p>
-      <canvas class="gym-grafica" id="gym-grafica" width="720" height="360" role="img" aria-label="Gráfica anonimizada de 20 sesiones de una acción real"></canvas>
-      <div id="gym-eleccion">
-        <div class="gym-botones">
-          <button type="button" class="boton boton-solido" id="gym-sube">Apuesto a que subió</button>
-          <button type="button" class="boton boton-contorno" id="gym-baja">Apuesto a que bajó</button>
+
+    <section class="piso-panel piso-hud" aria-label="Tu progreso en El Piso">
+      <p class="piso-etq">Tu progreso · Solo en este dispositivo</p>
+      <dl class="piso-hud-cifras">
+        <div><dt>Nivel</dt><dd id="piso-hud-nivel">Espectador</dd></div>
+        <div><dt>Experiencia</dt><dd id="piso-hud-xp">0 XP</dd></div>
+        <div><dt>Racha</dt><dd id="piso-hud-racha">0 días</dd></div>
+        <div><dt>Insignias</dt><dd id="piso-hud-insignias">Todavía ninguna</dd></div>
+      </dl>
+      <div class="piso-hud-barra-fondo" aria-hidden="true"><div class="piso-hud-barra" id="piso-hud-barra"></div></div>
+      <p class="piso-sello" id="piso-hud-siguiente"></p>
+      <p class="piso-sello">Tu progreso vive en este dispositivo, sin cuenta y sin servidor: nada de lo que juegas sale de tu navegador, y cada XP y cada día de racha se guardan en el acto, en la jugada en que los ganas.</p>
+    </section>
+
+    <section class="piso-panel" aria-label="Ronda">
+      <p class="piso-etq" id="to-ronda-num">Ronda</p>
+      <p class="piso-marcador" id="to-marcador">Aciertos: 0 de 0</p>
+      <p class="piso-marcador" id="to-puntos">Puntos de la sesión: 0</p>
+      <canvas class="piso-grafica" id="to-grafica" width="720" height="360" role="img" aria-label="Gráfica anonimizada de 20 sesiones de una acción real"></canvas>
+      <div id="to-eleccion">
+        <p class="piso-etq">¿Cuánto apuestas a tu lectura?</p>
+        <div class="piso-botones">
+          <button type="button" class="boton boton-contorno piso-apuesta" data-apuesta="10" aria-pressed="false">10 pts · Corazonada</button>
+          <button type="button" class="boton boton-contorno piso-apuesta" data-apuesta="25" aria-pressed="true">25 pts · Lectura clara</button>
+          <button type="button" class="boton boton-contorno piso-apuesta" data-apuesta="50" aria-pressed="false">50 pts · Convicción</button>
+        </div>
+        <div class="piso-botones">
+          <button type="button" class="boton boton-solido" id="to-toro">Era toro: subió</button>
+          <button type="button" class="boton boton-contorno" id="to-oso">Era oso: bajó</button>
         </div>
       </div>
-      <div id="gym-revelado" hidden>
-        <h2 id="gym-rev-titulo">Resultado</h2>
-        <p id="gym-rev-datos"></p>
-        <div class="gym-debrief" id="gym-debrief"></div>
-        <p><a class="boton boton-solido" id="gym-semaforo" href="accion-cara-o-barata.html">Ver el semáforo de esta empresa</a></p>
-        <p><button type="button" class="boton boton-contorno" id="gym-siguiente">Jugar la siguiente ronda</button></p>
+      <div id="to-revelado" hidden>
+        <h2 id="to-rev-titulo">Resultado</h2>
+        <p class="piso-delta" id="to-rev-puntos"></p>
+        <p id="to-rev-datos"></p>
+        <div class="piso-debrief" id="to-debrief"></div>
+        <p id="to-xp-nota"></p>
+        <p><a class="boton boton-solido" id="to-semaforo" href="accion-cara-o-barata.html">Ver el semáforo de esta empresa</a></p>
+        <p><button type="button" class="boton boton-contorno" id="to-siguiente">Jugar la siguiente ronda</button></p>
       </div>
-      <div id="gym-fin" hidden>
+      <div id="to-fin" hidden>
         <h2>Fin de las rondas</h2>
-        <p id="gym-fin-txt"></p>
-        <div class="gym-debrief"><strong>Para pensar:</strong> acertar gráficas sin contexto es solo la mitad del músculo; la otra mitad es saber si el precio ya trae la noticia adentro. Eso se mira en el semáforo, empresa por empresa.</div>
+        <p id="to-fin-txt"></p>
+        <div id="to-calibracion"></div>
+        <div class="piso-debrief" id="to-duelo-veredicto" hidden></div>
+        <h3>Retar a alguien con estas mismas rondas</h3>
+        <p>El enlace lleva tu marcador y las rondas de esta sesión: quien lo abra juega las mismas gráficas y al cerrar ve quién ganó el duelo. Sin cuentas y sin servidor: el duelo viaja en el enlace.</p>
+        <p><button type="button" class="boton boton-solido" id="to-duelo-crear">Crear mi enlace de duelo</button></p>
+        <div id="to-duelo-salida" hidden>
+          <p><input type="text" class="piso-duelo-enlace" id="to-duelo-enlace" readonly aria-label="Tu enlace de duelo"></p>
+          <p><a class="boton boton-contorno" id="to-duelo-abrir" href="#">Abrir mi enlace de duelo</a></p>
+        </div>
+        <div class="piso-debrief"><strong>Para pensar:</strong> acertar gráficas sin contexto es solo la mitad del músculo; la otra mitad es saber si el precio ya trae la noticia adentro. Eso se mira en el semáforo, empresa por empresa.</div>
         <p><a class="boton boton-solido" href="accion-cara-o-barata.html">Abrir el semáforo ¿Está cara o barata?</a></p>
       </div>
-      <div id="gym-error" hidden>
+      <div id="to-error" hidden>
         <p>Las rondas no cargaron desde el archivo de datos de la casa. Revisa tu conexión y vuelve a intentarlo; sin datos reales verificados, este juego no inventa rondas.</p>
-        <p><button type="button" class="boton boton-solido" id="gym-reintentar">Reintentar cargar las rondas</button></p>
+        <p><button type="button" class="boton boton-solido" id="to-reintentar">Reintentar cargar las rondas</button></p>
       </div>
     </section>
     <p class="herr-nota">Datos reales de Yahoo Finance leídos con el helper de la casa; cada ronda guarda su fuente y sus cifras en gimnasio/datos/rondas.json. Información educativa: no es asesoría de inversión.</p>
-
 </main>
 <footer class="pie">
     <div class="contenedor pie-grid pie-grid--dos">
@@ -136,7 +167,11 @@
     </div>
   </footer>
   <script src="assets/js/main.js?v=52"></script>
-  <script defer src="assets/js/gimnasio-sube.js?v=1"></script>
   
+  
+</body>
+</html>
+  <script defer src="assets/js/gimnasio-progreso.js?v=1"></script>
+  <script defer src="assets/js/gimnasio-sube.js?v=2"></script>
 </body>
 </html>

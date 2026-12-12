@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gimnasio de Mercado — JuanpAI Projects</title>
-  <meta name="description" content="Dos juegos cortos de la casa con datos reales: Sal de la Carrera y ¿Sube o baja?, más el reto diario. Todo corre en tu navegador, sin cuenta y sin guardar tu partida.">
+  <title>El Piso — Juegos de la casa · JuanpAI Projects</title>
+  <meta name="description" content="El Piso: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
   <link rel="canonical" href="https://juanpaiprojects.com/gimnasio.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
-  <meta property="og:title" content="Gimnasio de Mercado — JuanpAI Projects">
-  <meta property="og:description" content="Dos juegos cortos de la casa con datos reales: Sal de la Carrera y ¿Sube o baja?, más el reto diario. Todo corre en tu navegador, sin cuenta y sin guardar tu partida.">
+  <meta property="og:title" content="El Piso — Juegos de la casa · JuanpAI Projects">
+  <meta property="og:description" content="El Piso: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
   <meta property="og:url" content="https://juanpaiprojects.com/gimnasio.html">
   <meta property="og:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Gimnasio de Mercado — JuanpAI Projects">
-  <meta name="twitter:description" content="Dos juegos cortos de la casa con datos reales: Sal de la Carrera y ¿Sube o baja?, más el reto diario. Todo corre en tu navegador, sin cuenta y sin guardar tu partida.">
+  <meta name="twitter:title" content="El Piso — Juegos de la casa · JuanpAI Projects">
+  <meta name="twitter:description" content="El Piso: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
   <meta name="twitter:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="assets/css/estilos.css?v=49">
   <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
   <link rel="stylesheet" href="assets/css/herramientas.css?v=2">
-  <link rel="stylesheet" href="assets/css/gimnasio.css?v=1">
+  <link rel="stylesheet" href="assets/css/gimnasio.css?v=2">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 </head>
@@ -42,8 +42,8 @@
         <a class="nav-inicio" href="index.html">Inicio</a>
         <a href="archivo.html">Archivo</a>
         <a href="herramientas.html">Herramientas</a>
-        <a href="del-dia.html">Sobremesa</a>
-        <a href="gimnasio.html">Gimnasio</a>
+        <a href="del-dia.html">El Cierre</a>
+        <a href="gimnasio.html">El Piso</a>
         <a href="sobre-mi.html">Sobre mí</a>
         <a href="juanpanalisis.html">JUANPANALISIS</a>
         <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
@@ -54,38 +54,69 @@
     </div>
   </header>
 <main class="contenedor">
-
     <section class="hero" style="padding-bottom: 2rem;">
-      <p class="kicker"><span class="kicker-linea"></span>Gimnasio de Mercado · Juegos de la casa</p>
-      <h1>Entrena el ojo. <em>Sin arriesgar un peso.</em></h1>
-      <p class="lede">Dos juegos cortos con datos reales y reglas claras. Todo corre en tu navegador: sin cuenta, sin correo y sin guardar nada de tu partida.</p>
+      <p class="kicker"><span class="kicker-linea"></span>El Piso · Juegos de la casa</p>
+      <h1>El Piso: juega el mercado. <em>Sin arriesgar un peso.</em></h1>
+      <p class="lede">Tres juegos cortos con datos reales y reglas claras: despide a tu jefe a punta de activos, apuesta si la gráfica era toro u oso con la confianza en puntos, y sella empresas contra el reloj. Tu progreso vive en este dispositivo, sin cuenta y sin servidor.</p>
     </section>
-    <section class="gym-reto" aria-label="Reto diario">
-      <p class="gym-fecha">Reto diario · Viernes 11 de diciembre de 2026</p>
-      <h2>¿Sube o baja? El reto de hoy</h2>
-      <p>Una gráfica real, sin nombre ni fecha: tú decides si la semana siguiente subió o bajó. Al revelar sabes qué empresa era y qué pasó de verdad, con las cifras.</p>
+    <section class="piso-reto" aria-label="Reto diario">
+      <p class="piso-fecha" id="piso-sello-reto">Reto diario</p>
+      <h2>Toro u Oso: el reto de hoy</h2>
+      <p>Una gráfica real, sin nombre ni fecha: apuestas si la semana siguiente fue de toro o de oso, y cuánto — 10, 25 o 50 puntos según tu seguridad. Al revelar sabes qué empresa era, qué pasó de verdad y qué tan bien calibras tu confianza.</p>
       <p><a class="boton boton-solido" href="sube-o-baja.html?modo=reto">Jugar el reto de hoy</a></p>
     </section>
-    <section class="gym-rejilla" aria-label="Los juegos">
-      <article class="gym-tarjeta">
-        <p class="gym-etq">Juego 1 · Flujo y activos</p>
-        <h3>Sal de la Carrera</h3>
-        <p>Sueldo fijo, gastos que suben solos cada mes, gustitos que tientan y activos que pagan renta. Ganas el día en que tu ingreso pasivo cubre tus gastos. Partidas de 3 a 5 minutos, en tres niveles.</p>
+
+    <section class="piso-panel piso-hud" aria-label="Tu progreso en El Piso">
+      <p class="piso-etq">Tu progreso · Solo en este dispositivo</p>
+      <dl class="piso-hud-cifras">
+        <div><dt>Nivel</dt><dd id="piso-hud-nivel">Espectador</dd></div>
+        <div><dt>Experiencia</dt><dd id="piso-hud-xp">0 XP</dd></div>
+        <div><dt>Racha</dt><dd id="piso-hud-racha">0 días</dd></div>
+        <div><dt>Insignias</dt><dd id="piso-hud-insignias">Todavía ninguna</dd></div>
+      </dl>
+      <div class="piso-hud-barra-fondo" aria-hidden="true"><div class="piso-hud-barra" id="piso-hud-barra"></div></div>
+      <p class="piso-sello" id="piso-hud-siguiente"></p>
+      <p class="piso-sello">Tu progreso vive en este dispositivo, sin cuenta y sin servidor: nada de lo que juegas sale de tu navegador, y cada XP y cada día de racha se guardan en el acto, en la jugada en que los ganas.</p>
+    </section>
+
+    <section class="piso-rejilla" aria-label="Los juegos">
+      <article class="piso-tarjeta">
+        <p class="piso-etq">Juego 1 · Flujo y activos</p>
+        <h3>Sin Jefe</h3>
+        <p>Sueldo fijo, gastos que suben solos cada mes, gustitos que tientan y activos que pagan renta. Ganas el día en que tu ingreso pasivo cubre tus gastos y despides a tu jefe. Partidas de 3 a 5 minutos, en tres niveles.</p>
         <p><a class="boton boton-solido" href="sal-de-la-carrera.html">Empezar una partida</a></p>
       </article>
-      <article class="gym-tarjeta">
-        <p class="gym-etq">Juego 2 · Lectura de gráficas</p>
-        <h3>¿Sube o baja?</h3>
-        <p>8 rondas con gráficas reales anonimizadas de empresas que la casa sigue. Sin nombre ni fecha: solo la gráfica y tu lectura. Cada revelado trae la empresa, las fechas y el porcentaje real.</p>
-        <p><a class="boton boton-solido" href="sube-o-baja.html">Jugar las 8 rondas</a></p>
+      <article class="piso-tarjeta">
+        <p class="piso-etq">Juego 2 · Lectura de gráficas</p>
+        <h3>Toro u Oso</h3>
+        <p>8 rondas con gráficas reales anonimizadas de empresas que la casa sigue. Eliges lado y apuestas 10, 25 o 50 puntos según tu seguridad; al cerrar la sesión, tu calibración te dice si tu confianza acierta lo que promete. También puedes retar a alguien con un enlace de duelo.</p>
+        <p><a class="boton boton-solido" href="sube-o-baja.html">Apostar en las 8 rondas</a></p>
+      </article>
+      <article class="piso-tarjeta">
+        <p class="piso-etq">Juego 3 · Valuación contra el reloj</p>
+        <h3>Ganga o Trampa</h3>
+        <p>Precio, EPS y P/E de una empresa real del semáforo de la casa, y 30 segundos para sellarla: ganga, en rango, cara o trampa. La respuesta sale del semáforo sellado de valuacion.json; si una empresa no está en ese archivo, no entra al juego.</p>
+        <p><a class="boton boton-solido" href="ganga-o-trampa.html">Jugar contra el reloj</a></p>
       </article>
     </section>
-    <section class="gym-diseno" aria-label="Juego 3 en diseño">
-      <p class="gym-etq">Juego 3 · En diseño, todavía no jugable</p>
-      <h2>Cara o Barata en 30 segundos</h2>
-      <p><strong>Mecánica:</strong> aparece una empresa con tres datos en pantalla — precio contra su rango del año, P/E y crecimiento de EPS — y un reloj de 30 segundos para decir si está cara, en rango o barata. Sin botones de compra ni de venta: solo tu juicio contra el reloj.</p>
-      <p><strong>Conexión con el semáforo:</strong> la respuesta correcta sale del semáforo de valuación de la casa, el mismo que publica <a href="accion-cara-o-barata.html">¿Está cara o barata esta acción?</a> con los datos sellados de valuacion.json. Al revelar, el juego enlaza a esa empresa ya cargada en el semáforo para que veas el detalle.</p>
-      <p><strong>Datos que necesitará:</strong> por empresa, el sello vigente de valuacion.json (precio, P/E, PEG, crecimiento de EPS y color del semáforo) y nada más; si una empresa no está en el archivo sellado, no entra al juego. Se construye en una pasada futura; esta página no promete fecha.</p>
+    <section class="piso-panel" aria-label="Así se refresca esto">
+      <p class="piso-etq">Frescura visible</p>
+      <h2>Así se refresca esto</h2>
+      <p>El blog se mueve en olas, y cada superficie dice de qué ola viene:</p>
+      <div class="piso-olas">
+        <div><strong>06:37 · La Previa</strong><br>El briefing de mercados del día, antes de que abra.</div>
+        <div><strong>Cada 4 horas · Última hora</strong><br>Breaking verificado que alimenta la portada y las redes.</div>
+        <div><strong>11:30 · El corte del blog</strong><br>Post del día, los que más se mueven, termómetros, El Cierre y el Reto Diario de El Piso.</div>
+        <div><strong>11:50 · El newsletter</strong><br>La pieza del día, por correo.</div>
+        <div><strong>12:16 · Las redes</strong><br>La pieza del día publicada en las redes de la casa.</div>
+      </div>
+      <p class="piso-sello" id="piso-sello-valuacion">Ganga o Trampa juega con el valuacion.json sellado del semáforo; su fecha aparece en la página del juego.</p>
+      <p><strong>Y lo tuyo no espera ninguna ola:</strong> lo que ganas o guardas jugando se guarda al momento en tu dispositivo.</p>
+    </section>
+    <section class="piso-panel" aria-label="La liga global">
+      <p class="piso-etq">Multiplayer</p>
+      <h2>Duelos hoy; la liga, cuando haya servidor</h2>
+      <p>El multiplayer vivo de El Piso son los <strong>duelos por enlace</strong> de Toro u Oso: terminas tu sesión, compartes el enlace y quien lo abre juega tus mismas rondas contra tu marcador. La liga global con cuentas está en diseño: necesita un servidor de la casa que el blog todavía no tiene, y no la vamos a pintar como si existiera. Cuando exista, jugar seguirá sin exigir cuenta — la cuenta será solo para quien quiera entrar a la liga.</p>
     </section>
     <section class="int-bloque" aria-label="De los juegos a las herramientas">
       <p class="int-etq">Siguiente paso</p>
@@ -93,7 +124,6 @@
       <p>Las calculadoras de la casa hacen con tus cifras lo que los juegos entrenan con cifras de práctica.</p>
       <p><a class="boton boton-contorno" href="herramientas.html">Ver las 10 herramientas de la casa</a></p>
     </section>
-
 </main>
 <footer class="pie">
     <div class="contenedor pie-grid pie-grid--dos">
@@ -141,5 +171,18 @@
   <script src="assets/js/main.js?v=52"></script>
   
   
+</body>
+</html>
+  <script defer src="assets/js/gimnasio-progreso.js?v=1"></script>
+  <script>
+    fetch("gimnasio/datos/reto-diario.json").then(function (r) { return r.json(); }).then(function (d) {
+      var el = document.getElementById("piso-sello-reto");
+      if (el && d.fecha) el.textContent = "Reto diario · " + d.fecha;
+    }).catch(function () {});
+    fetch("valuacion.json").then(function (r) { return r.json(); }).then(function (d) {
+      var el = document.getElementById("piso-sello-valuacion");
+      if (el && d.generado) el.textContent = "Ganga o Trampa juega con la valuación sellada el " + d.generado + (d.hora ? " a las " + d.hora : "") + " (valuacion.json, el mismo archivo del semáforo).";
+    }).catch(function () {});
+  </script>
 </body>
 </html>

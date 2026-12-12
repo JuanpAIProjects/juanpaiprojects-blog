@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sal de la Carrera — Gimnasio de Mercado</title>
-  <meta name="description" content="Juego propio de la casa: sueldo, gastos que suben solos y activos que pagan renta. Ganas cuando tu ingreso pasivo cubre tus gastos. En tu navegador, sin guardar nada.">
+  <title>Sin Jefe — El Piso · JuanpAI Projects</title>
+  <meta name="description" content="Sin Jefe: sueldo, gastos que suben solos y activos que pagan renta. Despides a tu jefe cuando tu ingreso pasivo cubre tus gastos. Juego de El Piso, en tu navegador.">
   <link rel="canonical" href="https://juanpaiprojects.com/gimnasio.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
-  <meta property="og:title" content="Sal de la Carrera — Gimnasio de Mercado">
-  <meta property="og:description" content="Juego propio de la casa: sueldo, gastos que suben solos y activos que pagan renta. Ganas cuando tu ingreso pasivo cubre tus gastos. En tu navegador, sin guardar nada.">
+  <meta property="og:title" content="Sin Jefe — El Piso · JuanpAI Projects">
+  <meta property="og:description" content="Sin Jefe: sueldo, gastos que suben solos y activos que pagan renta. Despides a tu jefe cuando tu ingreso pasivo cubre tus gastos. Juego de El Piso, en tu navegador.">
   <meta property="og:url" content="https://juanpaiprojects.com/gimnasio.html">
   <meta property="og:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Sal de la Carrera — Gimnasio de Mercado">
-  <meta name="twitter:description" content="Juego propio de la casa: sueldo, gastos que suben solos y activos que pagan renta. Ganas cuando tu ingreso pasivo cubre tus gastos. En tu navegador, sin guardar nada.">
+  <meta name="twitter:title" content="Sin Jefe — El Piso · JuanpAI Projects">
+  <meta name="twitter:description" content="Sin Jefe: sueldo, gastos que suben solos y activos que pagan renta. Despides a tu jefe cuando tu ingreso pasivo cubre tus gastos. Juego de El Piso, en tu navegador.">
   <meta name="twitter:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="assets/css/estilos.css?v=49">
   <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
   <link rel="stylesheet" href="assets/css/herramientas.css?v=2">
-  <link rel="stylesheet" href="assets/css/gimnasio.css?v=1">
+  <link rel="stylesheet" href="assets/css/gimnasio.css?v=2">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 </head>
@@ -42,8 +42,8 @@
         <a class="nav-inicio" href="index.html">Inicio</a>
         <a href="archivo.html">Archivo</a>
         <a href="herramientas.html">Herramientas</a>
-        <a href="del-dia.html">Sobremesa</a>
-        <a href="gimnasio.html">Gimnasio</a>
+        <a href="del-dia.html">El Cierre</a>
+        <a href="gimnasio.html">El Piso</a>
         <a href="sobre-mi.html">Sobre mí</a>
         <a href="juanpanalisis.html">JUANPANALISIS</a>
         <a href="juanpalgoritmo.html">JUANPALGORITMO</a>
@@ -54,61 +54,74 @@
     </div>
   </header>
 <main class="contenedor">
-
     <section class="hero" style="padding-bottom: 1.6rem;">
-      <p class="kicker"><span class="kicker-linea"></span>Gimnasio de Mercado · Juego 1</p>
-      <h1>Sal de la <em>Carrera</em></h1>
-      <p class="lede">Cada mes entra tu sueldo y salen tus gastos, que suben solos. Con el efectivo que juntes puedes comprar activos que pagan renta cada mes. Sales de la carrera el mes en que tu ingreso pasivo cubre el 100% de tus gastos. Si el efectivo queda en negativo al cerrar un mes, quebraste.</p>
-      <p><a href="gimnasio.html">Volver al Gimnasio</a></p>
+      <p class="kicker"><span class="kicker-linea"></span>El Piso · Juego 1</p>
+      <h1>Sin <em>Jefe</em></h1>
+      <p class="lede">Cada mes entra tu sueldo y salen tus gastos, que suben solos. Con el efectivo que juntes puedes comprar activos que pagan renta cada mes. Despides a tu jefe el mes en que tu ingreso pasivo cubre el 100% de tus gastos. Si el efectivo queda en negativo al cerrar un mes, quebraste.</p>
+      <p><a href="gimnasio.html">Volver a El Piso</a></p>
     </section>
-    <section class="gym-panel" aria-label="Nivel de dificultad">
-      <p class="gym-etq">Nivel</p>
-      <div class="gym-niveles gym-botones">
-        <button type="button" class="boton boton-contorno gym-nivel" data-nivel="tranqui" aria-pressed="false">Tranqui: gastos suben 1% al mes</button>
-        <button type="button" class="boton boton-contorno gym-nivel" data-nivel="normal" aria-pressed="true">Normal: gastos suben 1.5% al mes</button>
-        <button type="button" class="boton boton-contorno gym-nivel" data-nivel="bravo" aria-pressed="false">Bravo: gastos suben 2% al mes y tarjeta al 5% mensual</button>
+
+    <section class="piso-panel piso-hud" aria-label="Tu progreso en El Piso">
+      <p class="piso-etq">Tu progreso · Solo en este dispositivo</p>
+      <dl class="piso-hud-cifras">
+        <div><dt>Nivel</dt><dd id="piso-hud-nivel">Espectador</dd></div>
+        <div><dt>Experiencia</dt><dd id="piso-hud-xp">0 XP</dd></div>
+        <div><dt>Racha</dt><dd id="piso-hud-racha">0 días</dd></div>
+        <div><dt>Insignias</dt><dd id="piso-hud-insignias">Todavía ninguna</dd></div>
+      </dl>
+      <div class="piso-hud-barra-fondo" aria-hidden="true"><div class="piso-hud-barra" id="piso-hud-barra"></div></div>
+      <p class="piso-sello" id="piso-hud-siguiente"></p>
+      <p class="piso-sello">Tu progreso vive en este dispositivo, sin cuenta y sin servidor: nada de lo que juegas sale de tu navegador, y cada XP y cada día de racha se guardan en el acto, en la jugada en que los ganas.</p>
+    </section>
+
+    <section class="piso-panel" aria-label="Nivel de dificultad">
+      <p class="piso-etq">Nivel</p>
+      <div class="piso-botones">
+        <button type="button" class="boton boton-contorno piso-nivel" data-nivel="tranqui" aria-pressed="false">Tranqui: gastos suben 1% al mes</button>
+        <button type="button" class="boton boton-contorno piso-nivel" data-nivel="normal" aria-pressed="true">Normal: gastos suben 1.5% al mes</button>
+        <button type="button" class="boton boton-contorno piso-nivel" data-nivel="bravo" aria-pressed="false">Bravo: gastos suben 2% al mes y tarjeta al 5% mensual</button>
       </div>
       <p>Elegir un nivel empieza una partida nueva.</p>
     </section>
-    <section class="gym-panel" aria-label="Tu tablero">
-      <dl class="gym-cifras">
+    <section class="piso-panel" aria-label="Tu tablero">
+      <dl class="piso-cifras">
         <div><dt>Mes</dt><dd id="gym-mes">1</dd></div>
         <div><dt>Efectivo</dt><dd id="gym-efectivo">$0</dd></div>
         <div><dt>Gastos</dt><dd id="gym-gastos">$0/mes</dd></div>
         <div><dt>Ingreso pasivo</dt><dd id="gym-pasivo">$0/mes</dd></div>
         <div><dt>Deuda de tarjeta</dt><dd id="gym-deuda">$0</dd></div>
       </dl>
-      <div class="gym-medidor" aria-hidden="true"><div class="gym-medidor-relleno" id="gym-medidor-relleno"></div></div>
+      <div class="piso-medidor" aria-hidden="true"><div class="piso-medidor-relleno" id="gym-medidor-relleno"></div></div>
       <p id="gym-medidor-txt">Libertad: 0%</p>
     </section>
-    <section class="gym-panel" aria-label="Activos en venta este mes">
+    <section class="piso-panel" aria-label="Activos en venta este mes">
       <h2>Activos en venta este mes</h2>
-      <div class="gym-ofertas" id="gym-ofertas"></div>
+      <div class="piso-ofertas" id="gym-ofertas"></div>
     </section>
-    <section class="gym-panel" aria-label="El gustito del mes">
+    <section class="piso-panel" aria-label="El gustito del mes">
       <h2>El gustito del mes</h2>
       <div id="gym-gustito"></div>
     </section>
     <div id="gym-acciones">
-      <div class="gym-botones">
+      <div class="piso-botones">
         <button type="button" class="boton boton-contorno" id="gym-pagar-tarjeta">Abonar todo lo posible a la tarjeta</button>
         <button type="button" class="boton boton-solido" id="gym-cerrar">Cerrar el mes y cobrar</button>
       </div>
       <p><button type="button" class="boton boton-contorno" id="gym-reiniciar">Empezar de nuevo esta partida</button></p>
     </div>
-    <section class="gym-panel" id="gym-fin" hidden aria-label="Fin de la partida">
+    <section class="piso-panel" id="gym-fin" hidden aria-label="Fin de la partida">
       <h2 id="gym-fin-titulo">Fin de la partida</h2>
-      <div class="gym-debrief" id="gym-debrief"></div>
+      <div class="piso-debrief" id="gym-debrief"></div>
+      <p id="gym-xp-nota"></p>
       <p>El número que este juego entrena, con tus cifras reales, es tu colchón:</p>
       <p><a class="boton boton-solido" href="cuantos-meses-aguantas.html">Calcular cuántos meses aguanto sin ingresos</a></p>
       <p><button type="button" class="boton boton-contorno" id="gym-otra">Jugar otra partida</button></p>
     </section>
-    <section class="gym-panel" aria-label="Bitácora de la partida">
+    <section class="piso-panel" aria-label="Bitácora de la partida">
       <h2>Bitácora</h2>
-      <ul class="gym-bitacora" id="gym-bitacora"></ul>
+      <ul class="piso-bitacora" id="gym-bitacora"></ul>
     </section>
-    <p class="herr-nota">Juego educativo con cifras inventadas de práctica: no es asesoría financiera. Tu partida vive solo en esta pestaña; no se guarda ni se envía nada.</p>
-
+    <p class="herr-nota">Juego educativo con cifras inventadas de práctica: no usa datos de mercado y no es asesoría financiera. Tu partida vive solo en esta pestaña; tu progreso de El Piso (XP, racha e insignias) se guarda solo en este dispositivo, en el acto.</p>
 </main>
 <footer class="pie">
     <div class="contenedor pie-grid pie-grid--dos">
@@ -154,7 +167,11 @@
     </div>
   </footer>
   <script src="assets/js/main.js?v=52"></script>
-  <script defer src="assets/js/gimnasio-carrera.js?v=1"></script>
   
+  
+</body>
+</html>
+  <script defer src="assets/js/gimnasio-progreso.js?v=1"></script>
+  <script defer src="assets/js/gimnasio-carrera.js?v=2"></script>
 </body>
 </html>

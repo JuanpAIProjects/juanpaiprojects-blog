@@ -1,54 +1,87 @@
-/* Gimnasio de Mercado — tokens locales (paleta del logo, estilos.css):
-   crema #EFE6D5 fondo · teal #00343F tinta · verde #1D6A4A acción ·
-   dorado #B98A1C acento · coral #D73119 solo pérdidas/alertas ·
-   borde #D8CBA9. Tipografía: Archivo titulares, Inter texto (del sitio).
-   Layout: una columna escaneable, rejilla de 2 solo en escritorio. */
-.gym-reto {
+/* EL PISO — sistema de diseño del área de juegos (v2).
+   Tokens (de estilos.css, la paleta del logo — no se inventan colores):
+   crema #EFE6D5 fondo · crema-2 #F8F3E6 superficies · teal #00343F tinta ·
+   verde #1D6A4A acción y aciertos · dorado #B98A1C acento ·
+   coral #D73119 solo pérdidas y alertas · borde #D8CBA9.
+   Tipografía: Archivo titulares, Inter texto (del sitio).
+   Movimiento con intención: el medidor de Libertad crece, el delta de
+   puntos salta al revelarse, los paneles entran suaves. Sin librerías.
+   Layout: una columna escaneable; rejilla solo en escritorio (≥700px). */
+.piso-reto {
   border: 2px solid var(--tinta); border-radius: var(--radio);
   background: var(--crema-2, #F7F0DF); padding: 1.4rem 1.5rem; margin: 1.5rem 0;
 }
-.gym-reto .gym-fecha { font-weight: 700; color: var(--verde); letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; }
-.gym-rejilla { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0; }
-.gym-tarjeta {
+.piso-reto .piso-fecha { font-weight: 700; color: var(--verde); letter-spacing: .04em; text-transform: uppercase; font-size: .8rem; }
+.piso-rejilla { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.5rem 0; }
+.piso-tarjeta {
   border: 1px solid var(--borde); border-radius: var(--radio);
   background: var(--hover); padding: 1.3rem 1.4rem;
 }
-.gym-tarjeta h3 { margin: .3rem 0 .5rem; }
-.gym-etq { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--verde); margin: 0; }
-.gym-diseno { border: 1px dashed var(--borde); border-radius: var(--radio); padding: 1.3rem 1.4rem; margin: 1.5rem 0; }
-.gym-panel {
+.piso-tarjeta h3 { margin: .3rem 0 .5rem; }
+.piso-etq { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--verde); margin: 0; }
+.piso-panel {
   border: 1px solid var(--borde); border-radius: var(--radio);
   background: var(--hover); padding: 1.2rem 1.3rem; margin: 1rem 0;
+  animation: piso-entra .35s ease both;
 }
-.gym-cifras { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem 1rem; margin: 0; }
-.gym-cifras div { min-width: 0; }
-.gym-cifras dt { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-tenue); }
-.gym-cifras dd { margin: .15rem 0 0; font-size: 1.25rem; font-weight: 700; font-family: var(--titular); overflow-wrap: break-word; }
-.gym-medidor { height: 18px; border: 1px solid var(--tinta); border-radius: 999px; overflow: hidden; background: var(--crema); margin: .6rem 0 .3rem; }
-.gym-medidor-relleno { height: 100%; width: 0%; background: var(--verde); transition: width .5s ease; }
-.gym-ofertas { display: grid; grid-template-columns: 1fr; gap: .8rem; }
-.gym-oferta { border: 1px solid var(--borde-suave); border-radius: 12px; padding: .9rem 1rem; background: var(--crema); }
-.gym-oferta h4 { margin: 0 0 .3rem; font-size: 1rem; }
-.gym-oferta p { margin: 0 0 .6rem; font-size: .92rem; }
-.gym-botones { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
-.gym-botones .boton { flex: 1 1 auto; text-align: center; }
-.gym-bitacora { font-size: .92rem; border-left: 3px solid var(--dorado); padding-left: .9rem; margin: 1rem 0; }
-.gym-bitacora li { margin: .25rem 0; }
-.gym-debrief { border-left: 3px solid var(--verde); padding: .7rem 1rem; background: var(--crema-2, #F7F0DF); margin: 1rem 0; font-size: .95rem; }
-.gym-debrief strong { color: var(--verde-oscuro); }
-.gym-negativo { color: var(--coral); }
-.gym-positivo { color: var(--verde); }
-.gym-grafica { width: 100%; max-width: 100%; height: auto; display: block; border: 1px solid var(--borde); border-radius: 12px; background: var(--crema); }
-.gym-marcador { font-family: var(--titular); font-weight: 700; font-size: 1.1rem; }
-.gym-niveles { display: flex; flex-wrap: wrap; gap: .6rem; }
-.gym-nivel[aria-pressed="true"] { background: var(--tinta); color: var(--crema); }
+.piso-sello { font-size: .85rem; color: var(--tinta-tenue); margin: .4rem 0 0; }
+.piso-hud { border: 2px solid var(--verde); }
+.piso-hud-cifras { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem 1rem; margin: 0; }
+.piso-hud-cifras dt { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-tenue); }
+.piso-hud-cifras dd { margin: .15rem 0 0; font-size: 1.25rem; font-weight: 700; font-family: var(--titular); overflow-wrap: break-word; }
+.piso-hud-barra-fondo { height: 12px; border: 1px solid var(--tinta); border-radius: 999px; overflow: hidden; background: var(--crema); margin: .7rem 0 .3rem; }
+.piso-hud-barra { height: 100%; width: 0%; background: var(--dorado); transition: width .6s ease; }
+.piso-cifras { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem 1rem; margin: 0; }
+.piso-cifras div { min-width: 0; }
+.piso-cifras dt { font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-tenue); }
+.piso-cifras dd { margin: .15rem 0 0; font-size: 1.25rem; font-weight: 700; font-family: var(--titular); overflow-wrap: break-word; }
+.piso-medidor { height: 18px; border: 1px solid var(--tinta); border-radius: 999px; overflow: hidden; background: var(--crema); margin: .6rem 0 .3rem; }
+.piso-medidor-relleno { height: 100%; width: 0%; background: var(--verde); transition: width .5s ease; }
+.piso-ofertas { display: grid; grid-template-columns: 1fr; gap: .8rem; }
+.piso-oferta { border: 1px solid var(--borde-suave); border-radius: 12px; padding: .9rem 1rem; background: var(--crema); }
+.piso-oferta h4 { margin: 0 0 .3rem; font-size: 1rem; }
+.piso-oferta p { margin: 0 0 .6rem; font-size: .92rem; }
+.piso-botones { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.piso-botones .boton { flex: 1 1 auto; text-align: center; }
+.piso-apuesta[aria-pressed="true"] { background: var(--tinta); color: var(--crema); }
+.piso-nivel[aria-pressed="true"] { background: var(--tinta); color: var(--crema); }
+.piso-bitacora { font-size: .92rem; border-left: 3px solid var(--dorado); padding-left: .9rem; margin: 1rem 0; }
+.piso-bitacora li { margin: .25rem 0; }
+.piso-debrief { border-left: 3px solid var(--verde); padding: .7rem 1rem; background: var(--crema-2, #F7F0DF); margin: 1rem 0; font-size: .95rem; }
+.piso-debrief strong { color: var(--verde-oscuro); }
+.piso-negativo { color: var(--coral); }
+.piso-positivo { color: var(--verde); }
+.piso-delta { font-family: var(--titular); font-weight: 800; font-size: 1.5rem; margin: .4rem 0; }
+.piso-grafica { width: 100%; max-width: 100%; height: auto; display: block; border: 1px solid var(--borde); border-radius: 12px; background: var(--crema); }
+.piso-marcador { font-family: var(--titular); font-weight: 700; font-size: 1.1rem; margin: .2rem 0; }
+.piso-tabla { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .95rem; }
+.piso-tabla th, .piso-tabla td { border: 1px solid var(--borde); padding: .45rem .6rem; text-align: left; }
+.piso-tabla th { background: var(--crema-3, #E9DFC6); font-family: var(--titular); }
+.piso-reloj-fondo { height: 12px; border: 1px solid var(--tinta); border-radius: 999px; overflow: hidden; background: var(--crema); margin: .5rem 0; }
+.piso-reloj-barra { height: 100%; width: 100%; background: var(--dorado); transition: width 1s linear; }
+.piso-reloj-txt { font-family: var(--titular); font-weight: 800; font-size: 1.3rem; }
+.piso-olas { display: grid; grid-template-columns: 1fr; gap: .5rem 1rem; margin: .8rem 0; }
+.piso-olas div { border-left: 3px solid var(--dorado); padding-left: .8rem; }
+.piso-olas strong { font-family: var(--titular); }
+.piso-duelo-enlace { width: 100%; max-width: 100%; padding: .6rem .8rem; border: 1px solid var(--borde); border-radius: 8px; background: var(--crema); color: var(--tinta); font-size: .9rem; }
+@keyframes piso-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes piso-pop-kf { 0% { transform: scale(.85); opacity: 0; } 60% { transform: scale(1.06); } 100% { transform: scale(1); opacity: 1; } }
+.piso-pop { display: inline-block; animation: piso-pop-kf .35s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .piso-panel, .piso-pop { animation: none; }
+  .piso-medidor-relleno, .piso-hud-barra, .piso-reloj-barra { transition: none; }
+}
 @media (min-width: 700px) {
-  .gym-rejilla { grid-template-columns: 1fr 1fr; }
-  .gym-ofertas { grid-template-columns: repeat(3, 1fr); }
-  .gym-cifras { grid-template-columns: repeat(4, 1fr); }
+  .piso-rejilla { grid-template-columns: 1fr 1fr 1fr; }
+  .piso-ofertas { grid-template-columns: repeat(3, 1fr); }
+  .piso-cifras { grid-template-columns: repeat(4, 1fr); }
+  .piso-hud-cifras { grid-template-columns: repeat(4, 1fr); }
+  .piso-olas { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 620px) {
-  .gym-reto, .gym-tarjeta, .gym-panel, .gym-diseno { padding: 1.1rem 1rem; }
-  .gym-botones .boton { flex: 1 1 100%; }
-  .gym-cifras dd { font-size: 1.1rem; }
+  .piso-reto, .piso-tarjeta, .piso-panel { padding: 1.1rem 1rem; }
+  .piso-botones .boton { flex: 1 1 100%; }
+  .piso-cifras dd, .piso-hud-cifras dd { font-size: 1.1rem; }
+  .piso-tabla { font-size: .88rem; }
+  .piso-tabla th, .piso-tabla td { padding: .35rem .45rem; }
 }
