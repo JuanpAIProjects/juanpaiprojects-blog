@@ -12,7 +12,7 @@ export default async (req) => {
   if (!process.env.PUSH_AVISO_KEY || key !== process.env.PUSH_AVISO_KEY) {
     return new Response('Sin llave', { status: 401 });
   }
-  const base = process.env.URL || 'https://juanpaiprojects.netlify.app';
+  const base = process.env.URL || 'https://juanpaiprojects.com';
   let posts;
   try {
     posts = await (await fetch(base + '/posts.json')).json();

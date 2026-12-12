@@ -2,7 +2,7 @@
 
 Blog estático de **JuanpAI Projects**: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios reales. HTML/CSS/JS planos, **sin paso de build**: Netlify sirve los archivos tal cual desde la raíz del repo.
 
-- URL: https://juanpaiprojects.netlify.app (en vivo; Netlify despliega solo con cada push al repo)
+- URL: https://juanpaiprojects.com (en vivo; Netlify despliega solo con cada push al repo)
 - Instagram: https://www.instagram.com/juanpaiprojects/
 - X: https://x.com/juanpaiprojects
 - TikTok: https://www.tiktok.com/@juanpaiprojects
@@ -149,7 +149,7 @@ La pieza del día llega en versión newsletter (5 secciones: dato, herramienta, 
    - Si un párrafo es largo, se puede partir en dos `<p>` dentro de la misma sección.
    - La barra de progreso, los botones de compartir y el formulario de suscripción (Brevo) del CTA vienen en la plantilla y funcionan solos: no llevan marcadores ni hay que tocarlos.
 3. **Actualizar `posts.json`.** Agregar la entrada nueva **hasta arriba** del arreglo (el primero es el destacado del inicio), con su campo `tipo` y su `lectura` (ej. `"2 min"`). La `url` es la ruta relativa: `posts/AAAA-MM-DD-slug.html`.
-4. **Actualizar `sitemap.xml`.** Agregar un `<url>` con la URL absoluta del post (`https://juanpaiprojects.netlify.app/posts/AAAA-MM-DD-slug.html`) y `lastmod` con la fecha del post. Actualizar también el `lastmod` de la portada y del archivo.
+4. **Actualizar `sitemap.xml`.** Agregar un `<url>` con la URL absoluta del post (`https://juanpaiprojects.com/posts/AAAA-MM-DD-slug.html`) y `lastmod` con la fecha del post. Actualizar también el `lastmod` de la portada y del archivo.
 5. **Registrar el Instagram del día en `ig.json`.** Cuando el carrusel del día esté publicado en @juanpaiprojects, agregar su entrada **hasta arriba** de `publicaciones` con la URL real del post de Instagram y, si se tiene a la mano, la URL pública de la primera foto en el campo `imagen`.
 6. **Registrar el X del día en `x.json`.** Cuando el post de X esté publicado, agregar su entrada **hasta arriba** de `entradas` con el texto tal cual y su URL (la del post; si no se conoce, la del perfil).
 7. **Guardar los cambios en el repo** (commit y push). Netlify despliega solo con cada push; no hay build que esperar.
@@ -160,7 +160,7 @@ Verificación rápida antes de dar por publicado: abrir el HTML nuevo y confirma
 
 El sitio ya está desplegado: repo en GitHub conectado a Netlify, publish directory `.` y sin comando de build (ver `netlify.toml`). Cada push despliega solo. La suscripción por correo la opera Brevo (ver "Piezas de engagement"); Netlify solo sirve el sitio y ya no captura correos.
 
-**(Futuro) Dominio propio**: cuando exista un dominio (ej. juanpaiprojects.com), conectarlo en Netlify y buscar y reemplazar `https://juanpaiprojects.netlify.app` por el dominio final en todo el repo (canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`).
+**(Futuro) Dominio propio**: cuando exista un dominio (ej. juanpaiprojects.com), conectarlo en Netlify y buscar y reemplazar `https://juanpaiprojects.com` por el dominio final en todo el repo (canonical, Open Graph, JSON-LD, `sitemap.xml`, `robots.txt`).
 
 ## Notas técnicas
 
@@ -210,4 +210,4 @@ Estado verificado en esta pasada (repo y en vivo):
 Reglas: `actualizado` = fecha y hora (America/Mexico_City) de la ola que escribe. `entradas` de la más nueva a la más vieja, **máximo 12** (la campana pinta las 12 primeras y el contador cuenta solo esas). `id` único y estable por novedad (fecha + tipo + slug): si un id se repite, el visitante que ya lo leyó no lo verá como nuevo. `tipo` ∈ `post | cierre | reto | breaking` (define la etiqueta del panel). `url` relativa a la raíz del sitio, sin barra inicial. `texto` opcional, una línea. `hora` opcional (solo breaking). El archivo se escribe completo en cada ola que agregue una novedad real (post nuevo al publicar, El Cierre al salir, reto nuevo al regenerarse, breaking al publicarse) y se empuja en el mismo bloque consolidado de esa ola.
 
 CABLEADO EN EL JOB (12 dic 2026): el cuerpo de `juanpaiprojects-blog-diario` trae la instrucción permanente de portada y novedades — conserva el `<script src="assets/js/novedades.js" defer></script>` tras `main.js` y la sección `#instala-app` completa al regenerar `index.html`, y en la misma corrida escribe `novedades.json` con las entradas del post, El Cierre y el reto regenerado, en el formato de arriba, dentro de su push consolidado. (La campana se inyecta por JS en cuanto el script cargue; sin el script no hay campana en portada.) El breaking sigue debiendo su propia entrada cuando publique.
-PENDIENTE — llamador de `push-avisar` (verificado el 12 dic 2026): la función está diseñada para llamarse desde el aviso de despliegue de Netlify (su propio comentario lo dice: header `x-aviso-key` o `?k=`), pero NO existe ningún llamador: los hooks del sitio en Netlify son solo los de la GitHub App (estado de commits y checks) y los correos de deploy requests — ningún webhook saliente apunta a la función — y ningún cuerpo de job la menciona. Ruta exacta para activarlo: crear en Netlify un webhook saliente (API: POST /api/v1/hooks, type «url», event «deploy_succeeded», site_id del blog) con data.url = `https://juanpaiprojects.netlify.app/.netlify/functions/push-avisar?k=<PUSH_AVISO_KEY>`. Hasta crearlo, el push NO sale solo: no prometerlo.
+PENDIENTE — llamador de `push-avisar` (verificado el 12 dic 2026): la función está diseñada para llamarse desde el aviso de despliegue de Netlify (su propio comentario lo dice: header `x-aviso-key` o `?k=`), pero NO existe ningún llamador: los hooks del sitio en Netlify son solo los de la GitHub App (estado de commits y checks) y los correos de deploy requests — ningún webhook saliente apunta a la función — y ningún cuerpo de job la menciona. Ruta exacta para activarlo: crear en Netlify un webhook saliente (API: POST /api/v1/hooks, type «url», event «deploy_succeeded», site_id del blog) con data.url = `https://juanpaiprojects.com/.netlify/functions/push-avisar?k=<PUSH_AVISO_KEY>`. Hasta crearlo, el push NO sale solo: no prometerlo.
