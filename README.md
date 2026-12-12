@@ -176,3 +176,10 @@ Instagram, X y este blog se mandan tráfico entre sí de forma natural, nunca fo
 
 
 > **Actualización (16 nov 2026):** la estrategia se amplió. X, TikTok y YouTube Shorts ya publican automático vía Buffer (la versión de X ya no se pega a mano) y las superficies oficiales son seis: blog, Instagram, X, TikTok, YouTube y Facebook (espejo de Instagram). El tráfico cruzado natural entre canales se mantiene como regla.
+
+## Naming — pasada total 12 dic 2026
+Renombres visibles ejecutados en el repo (las URLs nunca cambian):
+- «Mi watchlist» → **Mis 10** (nombre en portada, herramientas, página propia y pies de página; la palabra *watchlist* queda solo en descriptores).
+- «ROI de automatizar» → **Automatizar: ¿se paga solo?** (tarjeta en herramientas y página propia).
+- Residuo «La sobremesa» en la portada → **El Cierre** (consistencia con el renombre del 11 dic).
+PENDIENTE DE CABLEADO EN JOBS (no fingir que ya lo traen): el job `juanpaiprojects-blog-diario` regenera `index.html` a diario — su plantilla debe adoptar «El Cierre» como título de la sección del día y «Mis 10» donde hoy diga «Mi watchlist», o la próxima corrida revertirá esos dos textos en portada. Las demás superficies son estáticas y ya quedaron.

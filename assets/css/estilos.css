@@ -15,11 +15,11 @@
   --tinta-2: #0B4A57;        /* teal de hover */
   --tinta-suave: #33555F;    /* texto secundario sobre crema */
   --tinta-tenue: #4A6572;    /* metadatos sobre crema (contraste 4.99:1, AA) */
-  --dorado: #B98A1C;         /* acento de la serie LA PREVIA */
+  --dorado: #7C5A0B;         /* acento de la serie LA PREVIA (oscurecido 12 dic 2026: AA como texto sobre crema, 5.1:1, y blanco sobre dorado 6.3:1) */
   --verde: #1D6A4A;          /* acento principal y botones */
   --verde-oscuro: #144E35;
   --verde-claro: #2E7D5B;
-  --coral: #D73119;          /* solo última hora, noticias y detalles */
+  --coral: #C02812;          /* solo última hora, noticias y detalles (oscurecido 12 dic 2026: AA como texto sobre crema, 4.8:1; blanco sobre coral 5.9:1) */
   --sobre-tinta: #C9D8CE;    /* texto secundario sobre teal */
   --sobre-tinta-tenue: #93ACA0;
   --borde: #D8CBA9;
@@ -75,6 +75,36 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   width: min(var(--ancho), 100% - 3rem);
   margin-inline: auto;
 }
+
+
+/* ============================================================
+   SISTEMA DE DISEÑO v2 (pasada total, 12 dic 2026)
+   Escala única de la casa. Los componentes la consumen por
+   variable; las hojas de sección solo guardan lo propio.
+   Tipografía: --fs-display (hero) / --fs-h1 (titular de página)
+   / --fs-h2 (titular de sección) / --fs-h3 (tarjeta) / --fs-base.
+   Espaciado: --esp-1..6 en progresión de 4px.
+   Movimiento: --transicion es LA transición de la casa; todo
+   hover/foco de enlace, botón y campo la usa, y solo corre con
+   (prefers-reduced-motion: no-preference).
+   ============================================================ */
+:root {
+  --fs-display: clamp(2.6rem, 6.4vw, 4.5rem);
+  --fs-h1: clamp(2rem, 4.6vw, 3.05rem);
+  --fs-h2: 1.4rem;
+  --fs-h3: 1.12rem;
+  --fs-base: 17px;
+  --esp-1: 0.25rem; --esp-2: 0.5rem; --esp-3: 0.75rem;
+  --esp-4: 1rem; --esp-5: 1.5rem; --esp-6: 2.5rem;
+  --transicion: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+@media (prefers-reduced-motion: no-preference) {
+  a, button, input, select, textarea, .tarjeta, .herr-tarjeta, .mv-tarjeta, .dd-tarjeta {
+    transition: var(--transicion);
+  }
+}
+/* Objetivo táctil único: ningún botón de la casa baja de 44px de alto */
+.boton, .boton-solido, .int-btn, .herr-btn, .piso-boton { min-height: 44px; }
 
 /* ---------- Barra de progreso de lectura (solo posts) ---------- */
 
@@ -383,8 +413,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   margin-bottom: 2.2rem;
 }
 
-.hero-acciones { display: flex; flex-wrap: wrap; gap: 0.9rem; }
-
 /* Regla tricolor de la marca (teal, verde, coral: los colores del foco) */
 .regla-marca {
   height: 5px;
@@ -420,13 +448,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   height: 2px;
   border-radius: 1px;
   background: var(--borde);
-}
-
-.seccion-nota {
-  color: var(--tinta-suave);
-  max-width: 560px;
-  margin-top: -0.8rem;
-  margin-bottom: 1.8rem;
 }
 
 /* TEMA: la ÚNICA píldora outline del sistema de chips (pulido
@@ -502,21 +523,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .ultima-hora:hover { border-color: var(--coral); transform: translateY(-1px); }
 .ultima-hora[hidden] { display: none; }
 
-.uh-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--coral);
-  color: #FFFFFF;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.35rem 0.7rem;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-
 .uh-punto {
   width: 8px;
   height: 8px;
@@ -528,21 +534,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 @keyframes uh-pulso {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.25; }
-}
-
-.uh-titulo {
-  font-family: var(--titular);
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.35;
-  flex: 1;
-  min-width: 0;
-}
-
-.uh-fecha {
-  font-size: 0.82rem;
-  color: var(--tinta-tenue);
-  white-space: nowrap;
 }
 
 /* ---------- En desarrollo (historia del día) ---------- */
@@ -586,23 +577,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   font-size: 0.82rem;
   color: var(--tinta-tenue);
   white-space: nowrap;
-}
-
-.ed-titulo {
-  font-family: var(--titular);
-  font-weight: 700;
-  font-size: 1.3rem;
-  line-height: 1.3;
-  color: var(--tinta);
-}
-
-.ed-titulo a { color: inherit; text-decoration: none; }
-.ed-titulo a:hover { color: var(--verde); }
-
-.ed-resumen {
-  margin-top: 0.35rem;
-  color: var(--tinta-suave);
-  line-height: 1.5;
 }
 
 .ed-lista {
@@ -672,10 +646,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .seg-cierre { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--borde); line-height: 1.5; }
 .seg-cierre-rotulo { font-weight: 700; color: var(--verde); }
 .seg-cierre a { color: var(--verde); font-weight: 600; }
-
-.ed-t-cierre { color: var(--tinta-suave); }
-.ed-t-sello { font-weight: 700; color: var(--verde); }
-.ed-t-cierre a { color: var(--verde); }
 
 .meta {
   font-size: 0.88rem;
@@ -822,14 +792,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
    solo vive su presentación. */
 .hero-form { margin-top: 1.9rem; max-width: 34rem; }
 
-.hero-form-etiqueta {
-  display: block;
-  font-family: var(--titular);
-  font-weight: 800;
-  font-size: 1.02rem;
-  margin-bottom: 0.55rem;
-}
-
 .hero-form-fila { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
 .hero-form-fila input {
@@ -848,9 +810,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   outline: 3px solid var(--verde);
   outline-offset: 2px;
 }
-
-.hero-form-nota { margin-top: 0.65rem; font-size: 0.88rem; color: var(--tinta-suave); }
-.hero-form-nota a { color: var(--verde); font-weight: 700; }
 
 .hero-leer { margin-top: 1.15rem; font-size: 0.98rem; color: var(--tinta-suave); }
 
@@ -1045,45 +1004,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   box-shadow: 0 18px 42px rgba(0, 52, 63, 0.28);
 }
 
-.previa-hoy[hidden] { display: none; }
-
-.previa-hoy-cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.previa-hoy-marca {
-  font-family: var(--titular);
-  font-size: 1.3rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--crema);
-}
-
-.previa-etiqueta {
-  color: var(--dorado);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.previa-titular { font-size: 1.08rem; font-weight: 700; line-height: 1.4; }
-
-.previa-titular a {
-  color: var(--crema);
-  text-decoration: underline;
-  text-decoration-color: rgba(185, 138, 28, 0.6);
-  text-underline-offset: 4px;
-}
-
-.previa-titular a:hover { color: var(--dorado); }
-
 .previa-tira {
   background: #00343F;
   background: var(--tinta);
@@ -1096,68 +1016,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   flex-direction: column;
   gap: 0.65rem;
 }
-
-.previa-tira-linea { font-size: 1.02rem; color: var(--sobre-tinta); }
-
-.previa-tira-marca {
-  font-family: var(--titular);
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--crema);
-}
-
-.previa-tira-fila {
-  display: flex;
-  align-items: flex-end;
-  gap: 0.8rem;
-}
-
-.previa-tira-campo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
-.previa-campo-etiqueta {
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--dorado);
-}
-
-.previa-input {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  min-height: 50px;
-  font: inherit;
-  font-size: 1.05rem;
-  color: var(--tinta);
-  background: #FFFDF6;
-  border: 2px solid #FFFDF6;
-  border-radius: 14px;
-  padding: 0.7rem 1.05rem;
-}
-
-.previa-input::placeholder { color: var(--tinta-tenue); opacity: 1; }
-
-.previa-input:focus-visible {
-  outline: 3px solid var(--dorado);
-  outline-offset: 2px;
-}
-
-.previa-tira-boton {
-  flex: 0 0 auto;
-  min-height: 50px;
-  padding: 0.8rem 1.5rem;
-  font-size: 1rem;
-  white-space: nowrap;
-}
-
-.previa-tira-nota { font-size: 0.85rem; color: var(--sobre-tinta-tenue); }
 
 /* Recibo de La Previa en el blog (11 dic 2026): en escritorio la tabla
    de rendición se queda; a ≤620 px se apila por marca, sin partir
@@ -1185,8 +1043,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   padding: 1rem 0 0;
 }
 
-.previa-titular[hidden] { display: none; }
-
 /* La línea del registro público al pie de la tarjeta de LA
    PREVIA (sin cifras: decisión de Juanpa, 27 nov 2026 — fuera el
    contador de días y el % de acierto; el % vuelve cuando haya
@@ -1202,17 +1058,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   font-size: 0.95rem;
   color: var(--sobre-tinta);
 }
-
-.previa-registro strong { font-family: var(--titular); font-size: 1.05rem; color: var(--crema); }
-
-.previa-registro-enlace {
-  margin-left: auto;
-  font-weight: 700;
-  color: var(--dorado);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.previa-registro-enlace:hover { text-decoration: underline; }
 
 /* ---------- Formulario de suscripción (Brevo) ----------
    La captura vive en Brevo (lista "Blog — Suscriptores", atributos
@@ -1823,7 +1668,6 @@ html.con-js .revelar.visible {
      (texto e iconos), sin desborde horizontal. */
   .pieza-en { gap: 0.7rem 1rem; }
   .pieza-iconos a.icono-red { width: 40px; height: 40px; }
-  .fr-enlace { margin-left: 0; }
   .barra-correo { font-size: 0.85rem; gap: 0.6rem; padding-left: 0.95rem; }
   body { font-size: 16px; }
   .contenedor { width: calc(100% - 2.2rem); }
@@ -1860,13 +1704,8 @@ html.con-js .revelar.visible {
      con fecha») sí puede partirse en dos renglones en el teléfono:
      en una sola línea desbordaba su tarjeta (auditoría 2 dic 2026). */
   .ed-badge { white-space: normal; }
-  .uh-fecha { width: 100%; }
   .suscripcion { padding: 1.8rem 1.4rem; }
-  .previa-hoy { padding: 1.15rem 1.25rem 1.25rem; }
   .previa-tira { padding: 1.05rem 1.1rem 1.15rem; }
-  .previa-tira-fila { flex-direction: column; align-items: stretch; }
-  .previa-tira-boton { width: 100%; text-align: center; }
-  .previa-input { min-height: 50px; font-size: 1rem; padding: 0.7rem 1rem; }
   .brevo #sib-container { padding: 1.25rem 1.1rem; }
   .brevo .sib-form-block__button { width: 100%; text-align: center; }
   .cta-post { padding: 1.8rem 1.4rem; }
@@ -1928,16 +1767,6 @@ html.con-js .revelar.visible {
 .paper-cta p { color: var(--sobre-tinta); max-width: 38rem; }
 .paper-cta .boton { flex: none; }
 
-.paper-datos { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
-.paper-datos span {
-  border: 1px solid var(--borde);
-  background: var(--crema-2);
-  border-radius: 999px;
-  padding: .35rem .9rem;
-  font-weight: 600;
-  font-size: .92rem;
-}
-
 .paper-lista { list-style: none; margin: 0 0 1.15rem; }
 .paper-lista li {
   position: relative;
@@ -1996,11 +1825,6 @@ html.con-js .revelar.visible {
   padding: 1.35rem 1.6rem 1.45rem;
   box-shadow: 0 18px 42px rgba(0, 52, 63, 0.28);
 }
-
-.juanpanalisis-cta-texto { max-width: 44rem; }
-
-.juanpanalisis-cta-ejemplos { margin-top: 0.7rem; color: var(--sobre-tinta); }
-.juanpanalisis-cta-ejemplos strong { color: var(--crema); }
 
 .jp-ejemplos {
   display: grid;
@@ -2062,7 +1886,6 @@ html.con-js .revelar.visible {
 .jp-limites p { margin: 0; }
 
 @media (max-width: 620px) {
-  .juanpanalisis-cta { padding: 1.15rem 1.25rem 1.25rem; }
   .juanpanalisis-cta .boton { width: 100%; text-align: center; }
   .jp-score { font-size: 1.6rem; }
   .jp-boton-fila .boton { display: block; text-align: center; }
@@ -2091,59 +1914,7 @@ html.con-js .revelar.visible {
   gap: 1.1rem;
   align-items: stretch;
 }
-
-.vitrina-tarjeta {
-  background: var(--crema-2);
-  border: 2px solid var(--tinta);
-  border-radius: 20px;
-  box-shadow: var(--sombra);
-  padding: 1.35rem 1.6rem 1.45rem;
-  display: flex;
-  flex-direction: column;
-}
-
-/* La tarjeta de JUANPANALISIS conserva su estilo teal de serie
-   (.juanpanalisis-cta) y solo toma el comportamiento de celda. */
-.vitrina-tarjeta-teal { display: flex; flex-direction: column; }
 .vitrina-tarjeta-teal .boton { margin-top: auto; align-self: flex-start; }
-
-.vitrina-cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.35rem 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.vitrina-marca {
-  font-family: var(--titular);
-  font-size: 1.3rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  color: var(--tinta);
-}
-
-.vitrina-etiqueta {
-  color: var(--verde);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.vitrina-texto { color: var(--tinta-suave); }
-
-.vitrina-prueba {
-  margin-top: 0.7rem;
-  font-size: 0.95rem;
-  color: var(--tinta-suave);
-}
-.vitrina-prueba[hidden] { display: none; }
-.vitrina-prueba a { color: var(--verde); font-weight: 700; }
-
-.vitrina-accion { margin-top: auto; padding-top: 1.1rem; }
 
 /* (La botonera de redes .vitrina-redes / .red-boton que vivía en
    la tarjeta de JUANPAVERSE se retiró el 4 dic 2026: duplicaba la
@@ -2171,9 +1942,7 @@ html.con-js .revelar.visible {
 .modalidades a { color: var(--crema); font-weight: 700; }
 
 @media (max-width: 620px) {
-  .vitrina-tarjeta { padding: 1.15rem 1.25rem 1.25rem; }
   .vitrina-tarjeta-teal .boton { width: 100%; text-align: center; }
-  .previa-registro-enlace { margin-left: 0; }
 }
 
 /* ---------- Dato primero (4 dic 2026) ----------
@@ -2214,16 +1983,6 @@ html.con-js .revelar.visible {
   text-transform: uppercase;
   color: var(--tinta);
   margin-bottom: 0.35rem;
-}
-
-.dato-lista { max-width: 52rem; }
-
-.dato-ctx {
-  flex-basis: 100%;
-  font-size: 0.8rem;
-  color: var(--tinta-tenue);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 .previa-marcador {
@@ -2503,17 +2262,6 @@ html.con-js .revelar.visible {
   gap: 2.2rem;
 }
 
-.riel-titulo {
-  font-family: var(--titular);
-  font-weight: 800;
-  font-size: 0.95rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--tinta);
-  border-bottom: 2px solid var(--tinta);
-  padding-bottom: 0.45rem;
-}
-
 .riel-lista { list-style: none; }
 
 .riel-lista li {
@@ -2578,23 +2326,7 @@ html.con-js .revelar.visible {
 }
 
 .pulso[hidden] { display: none; }
-.pulso-col[hidden] { display: none; }
-
-.pulso-col + .pulso-col { border-left: 1px solid var(--borde); padding-left: 2.2rem; }
 .pulso > .pulso-col[hidden] + .pulso-col { border-left: none; padding-left: 0; }
-
-/* Voz única de titular de sección (pulido SOTA, 4 dic 2026):
-   Archivo 800 en mayúsculas en todos los niveles — h2 de sección
-   grande, sub-bloques como este a 0.92rem con tracking. */
-.pulso-titulo {
-  font-family: var(--titular);
-  font-weight: 800;
-  font-size: 0.92rem;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--tinta);
-  margin-bottom: 0.55rem;
-}
 
 .pulso-lista { list-style: none; }
 
@@ -2619,13 +2351,6 @@ html.con-js .revelar.visible {
 .pulso-spark { margin-top: 0.7rem; }
 .pulso-spark-etq { font-size: 0.8rem; font-weight: 700; color: var(--tinta-suave); margin-bottom: 0.25rem; }
 
-.termo-div {
-  flex-basis: 100%;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--coral);
-}
-
 .cal-dia {
   font-size: 0.78rem;
   font-weight: 700;
@@ -2640,7 +2365,6 @@ html.con-js .revelar.visible {
 
 @media (max-width: 920px) {
   .pulso { grid-template-columns: 1fr; gap: 1.3rem 0; }
-  .pulso-col + .pulso-col { border-left: none; padding-left: 0; border-top: 1px solid var(--borde); padding-top: 1.1rem; }
 }
 
 /* ===== PULIDO VISUAL SOTA (4 dic 2026, tercera pasada) =====
@@ -3023,23 +2747,11 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .datos-tabla tbody tr:last-child th, .datos-tabla tbody tr:last-child td { border-bottom: none; }
 .dt-etq { font-size: 0.95rem; font-weight: 600; color: var(--tinta); }
 .dt-ctx { display: block; font-size: 0.8rem; font-weight: 400; color: var(--tinta-suave); margin-top: 0.15rem; }
-.dt-fuente { display: block; font-size: 0.76rem; font-weight: 400; color: var(--tinta-tenue); margin-top: 0.1rem; }
 .dt-val { font-weight: 800; color: var(--tinta); white-space: nowrap; text-align: right !important; }
 .dt-var { font-weight: 700; white-space: nowrap; text-align: right !important; }
 .dt-hora { font-size: 0.82rem; color: var(--tinta-tenue); white-space: nowrap; text-align: right !important; }
 .datos-tabla thead th:nth-child(2), .datos-tabla thead th:nth-child(3), .datos-tabla thead th:nth-child(4) { text-align: right; }
-
-/* --- Tarjetas de ticker vivas (portada) --- */
-.int-ticker .tk-cab { text-decoration: none; color: inherit; }
-.int-ticker .tk-cab strong { display: block; font-family: Archivo, Arial, sans-serif; font-size: 1.05rem; color: var(--tinta); }
-.int-ticker .tk-nombre { font-size: 0.85rem; color: #5a5142; }
-.tk-precio { font-family: var(--titular); font-weight: 800; font-size: 1.3rem; color: var(--tinta); margin-top: 0.45rem; font-variant-numeric: tabular-nums; }
 .tk-var { font-weight: 700; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
-.tk-sello { font-size: 0.78rem; color: var(--tinta-tenue); margin-top: 0.3rem; font-variant-numeric: tabular-nums; }
-.tk-ext { font-size: 0.8rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
-.tk-pieza { font-size: 0.85rem; margin-top: 0.55rem; border-top: 1px solid var(--borde-suave); padding-top: 0.5rem; }
-.tk-pieza a { color: var(--verde); font-weight: 600; text-decoration: none; }
-.tk-pieza a:hover { text-decoration: underline; }
 
 /* --- Bloque vivo en las páginas ticker --- */
 .tk-vivo {
@@ -3074,7 +2786,6 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   .cinta-item { font-size: 0.9rem; }
   .datos-tabla thead th, .datos-tabla tbody th, .datos-tabla tbody td { padding-right: 0.35rem; }
   .dt-etq { font-size: 0.9rem; }
-  .dt-fuente { font-size: 0.72rem; }
   .tk-vivo { padding: 0.9rem 1rem; }
   .tk-vivo-precio { font-size: 1.35rem; }
 }
@@ -3101,8 +2812,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .termometro-fila{margin:.55rem 0}.termometro-fila .tf-etq{display:flex;justify-content:space-between;font-weight:700}
 .termometro-fila .tf-pct{font-family:var(--titular);font-size:1.35rem;font-weight:900}
 .barra-riel{height:14px;background:#D8CCB2;border-radius:999px;overflow:hidden}
-.barra-riel>span{display:block;height:100%}.barra-kalshi{background:var(--tinta)} .barra-poly{background:var(--dorado)}
-.termometro-div{font-weight:800;color:var(--coral)} .termometro-fuente{font-size:.85rem;color:var(--tinta-tenue)}
+.barra-riel>span{display:block;height:100%}.barra-kalshi{background:var(--tinta)} .barra-poly{background:var(--dorado)} .termometro-fuente{font-size:.85rem;color:var(--tinta-tenue)}
 .cifras-dia{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem;margin:1rem 0}
 .cifra-dia{border:1px solid var(--borde);border-top:5px solid var(--verde);border-radius:10px;padding:.7rem;background:var(--crema-2)}
 .cifra-dia .cd-val{font-family:var(--titular);font-size:1.5rem;font-weight:900}.cifra-dia .cd-etq{font-size:.85rem;color:var(--tinta-tenue)}
@@ -3144,18 +2854,13 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
  .barra-correo-boton{background:var(--verde);color:#052A1E}
  .pie-logo{background:#EFE6D5}
  .pie :focus-visible,.suscripcion :focus-visible,.cta-post :focus-visible{outline-color:#EFE6D5}
- /* Campos claros: su texto se queda teal (si no, tinta volteada = crema sobre blanco) */
- .previa-input{color:#00343F}
- .previa-input::placeholder{color:#4A6572}
  .brevo .input{color:#00343F}
  .brevo .input::placeholder{color:#4A6572}
  /* Acentos que en oscuro llevan texto oscuro o fondo propio */
  .boton-solido{color:#052A1E}
  .brevo .sib-form-block__button{color:#052A1E}
  .ed-badge{background:#0B4A57;color:#EFE6D5}
- .uh-badge{background:#D73119;color:#FFFFFF}
  .chip-veredicto{color:#062A33}
  .boton-copiar:hover{color:#EFE6D5}
- .int-ticker .tk-nombre{color:var(--tinta-tenue)}
  #macro-spark-svg polyline{stroke:var(--verde)}
 }

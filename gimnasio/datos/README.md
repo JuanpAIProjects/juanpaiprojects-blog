@@ -80,3 +80,6 @@ Diseño listo para cuando exista el proyecto propio del blog:
 - El cliente sincroniza el progreso local al entrar a la liga; jugar
   NUNCA exige cuenta: sin cuenta, todo sigue local como hoy.
 - «Voto de la casa» se pinta solo cuando el conteo venga de esa tabla.
+
+## Naming (12 dic 2026)
+«Mis 10» (antes Mi watchlist) y «Automatizar: ¿se paga solo?» (antes ROI de automatizar) quedaron renombrados en el repo; ver la sección Naming de `README.md` para el pendiente de cableado en el job del blog diario.

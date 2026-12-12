@@ -14,9 +14,6 @@
 .int-tabla{width:100%;border-collapse:collapse;font-size:.95rem;margin:1rem 0}
 .int-tabla th,.int-tabla td{border:1px solid #D8CBA9;padding:.5rem .6rem;text-align:left}
 .int-tabla th{background:#00343F;color:#EFE6D5}
-.int-calc{display:grid;gap:1.4rem}
-.int-calc label{display:block;font-weight:600;margin:.6rem 0 .2rem}
-.int-calc input{font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:20rem}
 /* Aire antes del botón de envío (9 dic 2026 — captura de Juanpa: el
    botón «Calcular» nacía pegado al último input en las tres
    calculadoras; el reset global deja los <p> sin margen y ningún
@@ -26,15 +23,11 @@
 .int-correo form>button{margin-top:1rem}
 .int-resultado{background:#00343F;color:#EFE6D5;border-radius:12px;padding:1rem 1.2rem;margin-top:1rem}
 .int-resultado p{margin:.3rem 0}
-.int-tickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.95rem;margin:1rem 0}
-.int-ticker{display:block;border:1px solid #D8CBA9;border-radius:10px;padding:.7rem .8rem;text-decoration:none;color:#00343F;background:#FBF7EE}
-.int-ticker strong{display:block;font-family:Archivo,Arial,sans-serif;font-size:1.05rem}
-.int-ticker span{font-size:.85rem;color:#5a5142}
 .int-quiz-op{display:block;width:100%;text-align:left;margin:.65rem 0}
 /* Zona segura inferior: las píldoras flotantes (aviso de posts nuevos y
    la de Netlify) nunca tapan el último contenido de ninguna página. */
 main{padding-bottom:3.5rem}
-@media (max-width:620px){.int-bloque{padding:1rem}.int-opciones{gap:.8rem .7rem}.int-btn{padding:.55rem .9rem}.int-tickers{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:.8rem}main{padding-bottom:5rem}}
+@media (max-width:620px){.int-bloque{padding:1rem}.int-opciones{gap:.8rem .7rem}.int-btn{padding:.55rem .9rem}main{padding-bottom:5rem}}
 
 /* TEMA OSCURO (12 dic 2026): bloques y botones nacieron con hex duros
    de la paleta clara (#FBF7EE con texto heredado crema, #00343F sobre
