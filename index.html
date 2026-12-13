@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales. Cada día: qué pasó, por qué importa y qué hacer. Sin anestesia.">
-  <meta name="jp-build" content="20261213-3">
+  <meta name="jp-build" content="20261213-4">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -49,7 +49,7 @@
   <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
   <style>
   /* CSS CRITICO DE PORTADA (12 dic 2026, 2a pasada de rendimiento):
-     lo above-the-fold de estilos.css?v=67 en linea (variables y base,
+     lo above-the-fold de estilos.css?v=68 en linea (variables y base,
      cabecera, masthead, mapa Juanp, cinta, historia principal y
      su reserva anti-CLS, en claro y en oscuro) para pintar sin esperar
      la hoja completa, que carga diferida justo despues. Las reglas son
@@ -61,8 +61,8 @@
   
 html,body{overflow-x:clip}
   </style><style>.ed-lista li,.ed-tambien-lista li{gap:0}.ed-hora{flex:none;min-width:3.6rem;margin-right:0.9rem}</style>
-  <link rel="preload" as="style" href="assets/css/estilos.css?v=67" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=67"></noscript>
+  <link rel="preload" as="style" href="assets/css/estilos.css?v=68" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=68"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
@@ -137,7 +137,6 @@ html,body{overflow-x:clip}
 <script>
 (function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
 </script>
-
 
   <main>
     <!-- Tagline del medio: UNA línea bajo el masthead. El bloque del
@@ -264,88 +263,6 @@ html,body{overflow-x:clip}
       <p class="tablero-nota">Datos de mercado con retraso, no en tiempo real. ¿Cada cuánto se actualiza? Varias veces al día: antes de la apertura (como a las 6:00–7:00), a media mañana (como a las 10:00), a mediodía (como a las 12:15) y después en barridos cada 4 horas (como a las 14:00, 18:00 y 22:00), siempre que un dato se haya movido 0.3 puntos o más. La hora de arriba es la del último refresco real.</p>
 <p class="tablero-nota">Y el mercado ya casi no duerme: opera en sesión extendida casi todo el día, así que los precios se siguen moviendo y refrescando después de las 15:00 — esa hora solo marca el cierre oficial de la sesión regular, no el fin de las actualizaciones. Contenido informativo y educativo; no es asesoría ni recomendación de inversión. <a href='/asi-verificamos'>Cómo verificamos y aviso legal</a></p>
     </section>
-
-<!-- WEB APP (12 dic 2026, pedido de Juanpa; REUBICADA el 12 dic por la tarde tras la auditoría de Juanpa: estaba enterrada tras «Los 10 que mueven el día» y él no la encontró — ahora va justo tras la Historia principal, en el primer recorrido, con título literal de instalación; una sola tarjeta, sin duplicar): invitación discreta a
-         poner el blog en la pantalla de inicio. La pinta index.html y la
-         opera assets/js/novedades.js: se puede cerrar y no vuelve a
-         salir en ese dispositivo; el botón de avisos usa la misma
-         infraestructura push de main.js (VAPID propio + funciones de
-         Netlify). El texto distingue por plataforma lo que HOY es
-         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
-    <section class="buscador buscador-compacto" data-buscador data-modo="soluciones" data-compacto="1" aria-label="Buscador de soluciones">
-      <h2>¿Qué necesitas solucionar?</h2>
-      <p class="buscador-sub">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
-      <div class="buscador-campo">
-        <label class="sr-solo" for="buscador-input-compacto" style="position:absolute;left:-9999px;">¿Qué necesitas solucionar?</label>
-        <input class="buscador-input" id="buscador-input-compacto" type="search" autocomplete="off"
-               placeholder="Ej.: mis datos son un desorden, necesito una app, quiero invertir mejor…">
-      </div>
-      <div class="buscador-chips" role="group" aria-label="Problemas frecuentes">
-        <button type="button" class="buscador-chip" data-busqueda="no tengo tiempo">No tengo tiempo</button>
-        <button type="button" class="buscador-chip" data-busqueda="mis datos son un desorden">Mis datos son un desorden</button>
-        <button type="button" class="buscador-chip" data-busqueda="quiero vender en redes">Quiero vender en redes</button>
-        <button type="button" class="buscador-chip" data-busqueda="no entiendo mis números">No entiendo mis números</button>
-        <button type="button" class="buscador-chip" data-busqueda="necesito una app">Necesito una app</button>
-        <button type="button" class="buscador-chip" data-busqueda="quiero invertir mejor">Quiero invertir mejor</button>
-        <button type="button" class="buscador-chip" data-busqueda="mis archivos están en PDF">Mis archivos están en PDF</button>
-        <button type="button" class="buscador-chip" data-busqueda="busco trabajo">Busco trabajo</button>
-        <button type="button" class="buscador-chip" data-busqueda="quiero contenido sin salir en cámara">Quiero contenido sin salir en cámara</button>
-        <button type="button" class="buscador-chip" data-busqueda="necesito investigar algo">Necesito investigar algo</button>
-      </div>
-      <p class="buscador-estado" role="status"></p>
-      <div class="buscador-resultados"></div>
-      <a class="buscador-vertodo" href="juanpayuda.html" hidden>Ver todo en JuanpAyuda →</a>
-    </section>
-    <section class="seccion contenedor revelar" id="instala-app" aria-label="Instalar el blog como web app: agregar a pantalla de inicio">
-      <div class="instala">
-        <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
-        <p class="instala-linea"><strong>El blog, como app:</strong> agrégalo a tu pantalla de inicio y activa los avisos para enterarte de cada post nuevo. Sin tienda y sin spam.</p>
-        <p class="instala-nota" id="instala-nota">En iPhone los avisos se activan desde el blog ya instalado en tu pantalla de inicio: es regla de Apple, no nuestra.</p>
-        <div class="instala-botones">
-          <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
-          <button class="boton boton-claro" id="avisos-btn" type="button">Activar avisos</button>
-        </div>
-        <details class="instala-pasos" id="instala-pasos"><summary class="instala-pasos-resumen">Cómo se instala, paso a paso</summary><div class="instala-pasos-cols">
-          <div class="instala-pasos-col">
-            <p class="instala-pasos-titulo">iPhone y iPad · Safari</p>
-            <ol>
-              <li>Toca Compartir, el cuadro con la flecha hacia arriba.</li>
-              <li>Elige «Agregar a inicio».</li>
-              <li>Abre el blog desde su nuevo ícono y activa los avisos desde ahí.</li>
-            </ol>
-          </div>
-          <div class="instala-pasos-col">
-            <p class="instala-pasos-titulo">Android · Chrome</p>
-            <ol>
-              <li>Toca «Instalar la app» aquí arriba, o el menú de tres puntos del navegador.</li>
-              <li>Elige «Instalar app» o «Agregar a pantalla de inicio».</li>
-              <li>Activa los avisos con el botón de esta tarjeta.</li>
-            </ol>
-          </div>
-        </div></details>
-      </div>
-    </section>
-
-    <!-- SALA DE SITUACIÓN (4 dic 2026, tercera pasada — orden de
-         Juanpa): mosaico de las historias del día y las vivas de
-         ayer, cada tarjeta con su imagen cuando el sistema la
-         genera y su LÍNEA DE SEGUIMIENTO visible (cómo va y qué
-         cambió), pintado por main.js desde posts.json,
-         en-desarrollo.json, seguimientos.json e ig.json. La línea
-         de seguimiento solo dice lo que esos datos sostienen: sin
-         dato de evolución, la tarjeta declara su estado real
-         («Publicada hoy», «Abierta») y nada más. Sin historias,
-         la sección no aparece. -->
-    <section class="seccion contenedor revelar" id="mosaico" hidden>
-      <div class="seccion-encabezado">
-        <h2>JuanpApertura</h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota">Cada historia, con su seguimiento</span>
-      </div>
-      <div class="mosaico-grid" id="mosaico-grid"></div>
-    </section>
-
-    
 
     <!-- TERMÓMETROS (11 dic 2026, decisión de Juanpa: «que esté vivo
          cada byte»): cinco medidores visuales con zonas de color y
@@ -479,11 +396,91 @@ html,body{overflow-x:clip}
       <p>Cada martes, <strong>JuanpAgrupa</strong> trae «Los que movieron la semana»: los 10 de mayor movimiento en 5 sesiones, con su por qué. <a class="enlace-leer" href="#suscripcion">Suscríbete para recibirlo →</a></p>
     </section>
 
+<!-- WEB APP (12 dic 2026, pedido de Juanpa; REUBICADA el 12 dic por la tarde tras la auditoría de Juanpa: estaba enterrada tras «Los 10 que mueven el día» y él no la encontró — ahora va justo tras la Historia principal, en el primer recorrido, con título literal de instalación; una sola tarjeta, sin duplicar): invitación discreta a
+         poner el blog en la pantalla de inicio. La pinta index.html y la
+         opera assets/js/novedades.js: se puede cerrar y no vuelve a
+         salir en ese dispositivo; el botón de avisos usa la misma
+         infraestructura push de main.js (VAPID propio + funciones de
+         Netlify). El texto distingue por plataforma lo que HOY es
+         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
+    <section class="buscador buscador-compacto" data-buscador data-modo="soluciones" data-compacto="1" aria-label="Buscador de soluciones">
+      <h2>¿Qué necesitas solucionar?</h2>
+      <p class="buscador-sub">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
+      <div class="buscador-campo">
+        <label class="sr-solo" for="buscador-input-compacto" style="position:absolute;left:-9999px;">¿Qué necesitas solucionar?</label>
+        <input class="buscador-input" id="buscador-input-compacto" type="search" autocomplete="off"
+               placeholder="Ej.: mis datos son un desorden, necesito una app, quiero invertir mejor…">
+      </div>
+      <div class="buscador-chips" role="group" aria-label="Problemas frecuentes">
+        <button type="button" class="buscador-chip" data-busqueda="no tengo tiempo">No tengo tiempo</button>
+        <button type="button" class="buscador-chip" data-busqueda="mis datos son un desorden">Mis datos son un desorden</button>
+        <button type="button" class="buscador-chip" data-busqueda="quiero vender en redes">Quiero vender en redes</button>
+        <button type="button" class="buscador-chip" data-busqueda="no entiendo mis números">No entiendo mis números</button>
+        <button type="button" class="buscador-chip" data-busqueda="necesito una app">Necesito una app</button>
+        <button type="button" class="buscador-chip" data-busqueda="quiero invertir mejor">Quiero invertir mejor</button>
+        <button type="button" class="buscador-chip" data-busqueda="mis archivos están en PDF">Mis archivos están en PDF</button>
+        <button type="button" class="buscador-chip" data-busqueda="busco trabajo">Busco trabajo</button>
+        <button type="button" class="buscador-chip" data-busqueda="quiero contenido sin salir en cámara">Quiero contenido sin salir en cámara</button>
+        <button type="button" class="buscador-chip" data-busqueda="necesito investigar algo">Necesito investigar algo</button>
+      </div>
+      <p class="buscador-estado" role="status"></p>
+      <div class="buscador-resultados"></div>
+      <a class="buscador-vertodo" href="juanpayuda.html" hidden>Ver todo en JuanpAyuda →</a>
+    </section>
+    <section class="seccion contenedor revelar" id="instala-app" aria-label="Instalar el blog como web app: agregar a pantalla de inicio">
+      <div class="instala">
+        <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
+        <p class="instala-linea"><strong>El blog, como app:</strong> agrégalo a tu pantalla de inicio y activa los avisos para enterarte de cada post nuevo. Sin tienda y sin spam.</p>
+        <p class="instala-nota" id="instala-nota">En iPhone los avisos se activan desde el blog ya instalado en tu pantalla de inicio: es regla de Apple, no nuestra.</p>
+        <div class="instala-botones">
+          <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
+          <button class="boton boton-claro" id="avisos-btn" type="button">Activar avisos</button>
+        </div>
+        <details class="instala-pasos" id="instala-pasos"><summary class="instala-pasos-resumen">Cómo se instala, paso a paso</summary><div class="instala-pasos-cols">
+          <div class="instala-pasos-col">
+            <p class="instala-pasos-titulo">iPhone y iPad · Safari</p>
+            <ol>
+              <li>Toca Compartir, el cuadro con la flecha hacia arriba.</li>
+              <li>Elige «Agregar a inicio».</li>
+              <li>Abre el blog desde su nuevo ícono y activa los avisos desde ahí.</li>
+            </ol>
+          </div>
+          <div class="instala-pasos-col">
+            <p class="instala-pasos-titulo">Android · Chrome</p>
+            <ol>
+              <li>Toca «Instalar la app» aquí arriba, o el menú de tres puntos del navegador.</li>
+              <li>Elige «Instalar app» o «Agregar a pantalla de inicio».</li>
+              <li>Activa los avisos con el botón de esta tarjeta.</li>
+            </ol>
+          </div>
+        </div></details>
+      </div>
+    </section>
 
+    <!-- SALA DE SITUACIÓN (4 dic 2026, tercera pasada — orden de
+         Juanpa): mosaico de las historias del día y las vivas de
+         ayer, cada tarjeta con su imagen cuando el sistema la
+         genera y su LÍNEA DE SEGUIMIENTO visible (cómo va y qué
+         cambió), pintado por main.js desde posts.json,
+         en-desarrollo.json, seguimientos.json e ig.json. La línea
+         de seguimiento solo dice lo que esos datos sostienen: sin
+         dato de evolución, la tarjeta declara su estado real
+         («Publicada hoy», «Abierta») y nada más. Sin historias,
+         la sección no aparece. -->
+    <section class="seccion contenedor revelar" id="mosaico" hidden>
+      <div class="seccion-encabezado">
+        <h2>JuanpApertura</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota">Cada historia, con su seguimiento</span>
+      </div>
+      <div class="mosaico-grid" id="mosaico-grid"></div>
+    </section>
 
+    
 
+    
 
-
+    
 
     <!-- EL PULSO (4 dic 2026, ampliación de Juanpa: exprimir las
          fuentes de la casa): los datos vivos de la casa en un deck
@@ -652,8 +649,6 @@ html,body{overflow-x:clip}
         </span>
       </p>
     </section>
-
-
 
     <!-- DEL DÍA (10 dic 2026): los 4 segmentos diarios de la casa —
          Dato, Efeméride, Frase y Tip — en versión pública para
