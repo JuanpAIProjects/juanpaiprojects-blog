@@ -52,3 +52,32 @@
 
 # 12 dic 2026 (correccion): /juanpayuda NO redirige — es pagina viva,
 # la puerta abierta y centro de ayuda dentro de Servicios.
+
+# Rendimiento (12 dic 2026): CSS/JS versionados (?v=) a 30 dias.
+# netlify.toml manda sobre _headers en esta cuenta (verificado en
+# vivo: /assets/* del toml dejaba TODO en 7 dias). Imagenes, audio
+# y video conservan 7 dias con sus rutas mas especificas.
+[[headers]]
+  for = "/assets/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/audio/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/assets/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
