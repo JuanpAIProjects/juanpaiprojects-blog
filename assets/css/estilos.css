@@ -3058,3 +3058,9 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 .cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
 @media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
 
+
+/* ===== Acabado del menú Juanpaverse (13 dic 2026) ===== */
+.nav-menu-nombre .nm-ap{color:var(--verde)}
+.nav-menu-panel{animation:navMenuIn .16s ease-out}
+@keyframes navMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.nav-menu-panel{animation:none}}
