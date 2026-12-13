@@ -33,7 +33,7 @@ def main():
 <h1 style="font-family:Archivo,Arial,sans-serif;">Tu watchlist esta semana</h1>
 <p>Los movimientos de tus tickers y los titulares del archivo propio que los mencionan, con los datos del refresco diario de la casa ({d['generado']}). Sin análisis generado por usuario: son los mismos datos que lee todo el mundo en el blog.</p>
 <table style="width:100%;border-collapse:collapse;">{''.join(filas)}</table>
-<p style="margin-top:18px;">¿Quieres más contexto? El <strong>Diario</strong> trae el post completo cada mañana, el <strong>Semanal</strong> resume la semana los lunes, <strong>LA PREVIA</strong> anticipa los mercados cada mañana de Wall Street y con <a href="https://juanpaiprojects.netlify.app/juanpanalisis.html">Juanpanalisis</a> pides el examen de cualquier empresa de la bolsa de EE. UU., gratis por correo.</p>
+<p style="margin-top:18px;">¿Quieres más contexto? El <strong>Diario</strong> trae el post completo cada mañana, el <strong>Semanal</strong> resume la semana los lunes, <strong>JUANPANTICIPA</strong> anticipa los mercados cada mañana de Wall Street y con <a href="https://juanpaiprojects.netlify.app/juanpanalisis.html">Juanpanalisis</a> pides el examen de cualquier empresa de la bolsa de EE. UU., gratis por correo.</p>
 <p style="color:#5a5142;font-size:.9rem;">Recibes este correo porque registraste tu watchlist en juanpaiprojects. Un solo correo semanal, nunca más. <a href="{{{{ unsubscribe }}}}">Date de baja en un clic</a>.</p>
 </body></html>"""
     open(salida, "w", encoding="utf-8").write(cuerpo)

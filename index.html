@@ -153,7 +153,7 @@
     <span class="spot-desc" id="spot-desc">Tu contenido y tu operación, en automático.</span>
     <span class="spot-cta">Entrar <span aria-hidden="true">→</span></span>
   </a>
-  <div class="spot-dots" id="spot-dots"><button type="button" class="spot-dot activo" data-i="0" aria-label="Ver JuanpAutomatiza"></button><button type="button" class="spot-dot" data-i="1" aria-label="Ver JuanpAnalisis"></button><button type="button" class="spot-dot" data-i="2" aria-label="Ver JuanpAyuda"></button><button type="button" class="spot-dot" data-i="3" aria-label="Ver JuanpAclara"></button><button type="button" class="spot-dot" data-i="4" aria-label="Ver JuanpAcierta"></button><button type="button" class="spot-dot" data-i="5" aria-label="Ver JuanpAfirma"></button><button type="button" class="spot-dot" data-i="6" aria-label="Ver JuanpAnota"></button></div>
+  <div class="spot-dots" id="spot-dots"><button type="button" class="spot-dot activo" data-i="0" aria-label="Ver JuanpAutomatiza"></button><button type="button" class="spot-dot" data-i="1" aria-label="Ver JuanpAnalisis"></button><button type="button" class="spot-dot" data-i="2" aria-label="Ver JuanpAyuda"></button><button type="button" class="spot-dot" data-i="3" aria-label="Ver JuanpAclara"></button><button type="button" class="spot-dot" data-i="4" aria-label="Ver JuanpAtina"></button><button type="button" class="spot-dot" data-i="5" aria-label="Ver JuanpAfirma"></button><button type="button" class="spot-dot" data-i="6" aria-label="Ver JuanpAnota"></button></div>
   <a class="spot-todo" href="/juanpaverse">El universo entero <span aria-hidden="true">→</span></a>
 </div>
 <script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Acierta","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, efeméride, frase y tip: la nota que cierra el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null;function show(n){i=n;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");},180);}function play(){t=setInterval(function(){show((i+1)%S.length)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);sp.addEventListener("touchstart",stop,{passive:true});if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script></div>
@@ -246,7 +246,7 @@
         <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
         <p class="instala-kicker">Instala el blog como web app</p>
         <h2 class="instala-titulo">Agregar a pantalla de inicio: JuanpAI Projects, como app</h2>
-        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, JuanpAnota y el reto de JuanpAcierta. Nada más: sin spam y sin avisos de terceros.</p>
+        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, JuanpAnota y el reto de JuanpAtina. Nada más: sin spam y sin avisos de terceros.</p>
         <p class="instala-nota" id="instala-nota">En Android los avisos llegan como notificación del sistema. En iPhone también, pero solo con el blog ya instalado en la pantalla de inicio: es regla de Apple, no nuestra. Y sin instalar nada, la campana te muestra lo nuevo cada que entras.</p>
         <div class="instala-botones">
           <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
@@ -698,12 +698,12 @@
          texto base de abajo: ningún dato inventado. -->
     <section class="seccion contenedor revelar" id="gimnasio">
       <div class="seccion-encabezado">
-        <h2>JuanpAcierta · los retos</h2>
+        <h2>JuanpAtina · los retos</h2>
         <span class="regla"></span>
       </div>
       <p>Tres juegos cortos con datos reales para entrenar el ojo sin arriesgar un peso, y un reto nuevo cada día:</p>
       <p><a class='enlace-leer' href='/sube-o-baja?modo=reto'>Reto diario de Toro u Oso: una gráfica real sin nombre ni fecha, tú apuestas si subió o bajó y con cuánta seguridad →</a></p>
-      <p><a class='enlace-leer' href='/sal-de-la-carrera'>Sin Jefe: despide a tu jefe el mes en que tu ingreso pasivo cubre tus gastos →</a> · <a class='enlace-leer' href='/ganga-o-trampa'>Ganga o Trampa: sella empresas contra el reloj con el P/E real del semáforo →</a> · <a class='enlace-leer' href='/gimnasio'>Entrar a JuanpAcierta →</a></p>
+      <p><a class='enlace-leer' href='/sal-de-la-carrera'>Sin Jefe: despide a tu jefe el mes en que tu ingreso pasivo cubre tus gastos →</a> · <a class='enlace-leer' href='/ganga-o-trampa'>Ganga o Trampa: sella empresas contra el reloj con el P/E real del semáforo →</a> · <a class='enlace-leer' href='/gimnasio'>Entrar a JuanpAtina →</a></p>
     </section>
     <section class="seccion contenedor revelar" id="suscripcion">
       <div class="suscripcion">
@@ -861,7 +861,7 @@
           <a href='/juanpanalisis'>JuanpAnalisis</a>
           <a href='/juanpayuda'>JuanpAyuda</a>
           <a href='/herramientas'>JuanpAclara</a>
-          <a href='/gimnasio'>JuanpAcierta</a>
+          <a href='/gimnasio'>JuanpAtina</a>
           <a href='/pronosticos'>JuanpAfirma</a>
           <a href='/del-dia'>JuanpAnota</a>
           <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>

@@ -1,4 +1,4 @@
-/* GANGA O TRAMPA — JuanpAcierta.
+/* GANGA O TRAMPA — JuanpAtina.
    Las rondas salen del valuacion.json REAL del semáforo de la casa: si
    una empresa no está en el archivo sellado con P/E válido, no entra.
    El semáforo sella por P/E: <15 ganga · 15–25 en rango · 25–40 cara ·
@@ -8,6 +8,10 @@
   "use strict";
   var TICKERS = ["NVDA", "JPM", "GOOGL", "MSFT", "AVGO", "AAPL", "TSLA", "WMT"];
   var SEGUNDOS = 30;
+  var SEGUNDOS_PIT = 10;
+  var MODO_PIT = false;
+  function segundosRonda() { return MODO_PIT ? SEGUNDOS_PIT : SEGUNDOS; }
+  function puntosVelocidad(restante) { return Math.round((restante / SEGUNDOS_PIT) * 50); }
   function categoriaDe(semaforo) {
     if (semaforo === "Barata por P/E") return "ganga";
     if (semaforo === "En rango") return "rango";
@@ -53,7 +57,7 @@
     return rangoTxt[ronda.categoria] + ". Ojo: el sello es una lectura simple de ese múltiplo, no una recomendación de compra o venta.";
   }
   var api = {
-    TICKERS: TICKERS, SEGUNDOS: SEGUNDOS, categoriaDe: categoriaDe,
+    TICKERS: TICKERS, SEGUNDOS: SEGUNDOS, SEGUNDOS_PIT: SEGUNDOS_PIT, segundosRonda: segundosRonda, puntosVelocidad: puntosVelocidad, categoriaDe: categoriaDe,
     construirRondas: construirRondas, puntosRonda: puntosRonda,
     xpRonda: xpRonda, explicacion: explicacion
   };
@@ -71,12 +75,12 @@
   function pintarReloj() {
     $("gt-reloj-txt").textContent = restante + " s";
     var barra = $("gt-reloj-barra");
-    if (barra) barra.style.width = Math.max(0, Math.round((restante / SEGUNDOS) * 100)) + "%";
+    if (barra) barra.style.width = Math.max(0, Math.round((restante / segundosRonda()) * 100)) + "%";
     $("gt-reloj-txt").className = restante <= 8 ? "piso-negativo" : "";
   }
   function arrancarReloj() {
     detenerReloj();
-    restante = SEGUNDOS; pintarReloj();
+    restante = segundosRonda(); pintarReloj();
     temporizador = setInterval(function () {
       restante -= 1;
       if (restante <= 0) { restante = 0; pintarReloj(); resolver(null); return; }
@@ -86,7 +90,7 @@
   function mostrarRonda() {
     var r = rondas[actual];
     resuelta = false;
-    $("gt-ronda-num").textContent = "Ronda " + (actual + 1) + " de " + rondas.length;
+    $("gt-ronda-num").textContent = (MODO_PIT ? "Modo Pit · " : "") + "Ronda " + (actual + 1) + " de " + rondas.length;
     $("gt-precio").textContent = "$" + r.precio;
     $("gt-eps").textContent = "$" + r.eps_ttm;
     $("gt-pe").textContent = r.pe + "×";
@@ -101,6 +105,8 @@
     detenerReloj();
     var r = rondas[actual];
     var pts = puntosRonda(elegida, r.categoria);
+    var bonusVel = 0;
+    if (MODO_PIT && elegida) { bonusVel = puntosVelocidad(restante); pts += bonusVel; }
     puntos += pts; respondidas++;
     var exacto = elegida === r.categoria;
     if (exacto) exactos++;
@@ -115,7 +121,7 @@
           ? "Casi: el sello era " + r.semaforo
           : "No: el sello era " + r.semaforo;
     var ptsEl = $("gt-rev-puntos");
-    ptsEl.textContent = (pts > 0 ? "+" : "") + pts + " puntos";
+    ptsEl.textContent = (pts > 0 ? "+" : "") + pts + " puntos" + (MODO_PIT && bonusVel ? " (incluye +" + bonusVel + " por velocidad)" : "");
     ptsEl.className = pts > 0 ? "piso-delta piso-positivo piso-pop" : "piso-delta piso-negativo piso-pop";
     $("gt-rev-datos").textContent = "Era " + r.empresa + " (" + r.ticker + "): precio $" + r.precio +
       ", EPS TTM $" + r.eps_ttm + ", P/E " + r.pe + "×. " + explicacion(r);
@@ -155,6 +161,15 @@
   document.querySelectorAll("[data-sello]").forEach(function (b) {
     b.addEventListener("click", function () { resolver(b.getAttribute("data-sello")); });
   });
+  var btnNormal = $("gt-modo-normal"), btnPit = $("gt-modo-pit");
+  function fijarModo(pit) {
+    MODO_PIT = pit;
+    if (btnNormal) btnNormal.setAttribute("aria-pressed", pit ? "false" : "true");
+    if (btnPit) btnPit.setAttribute("aria-pressed", pit ? "true" : "false");
+    cargar();
+  }
+  if (btnNormal) btnNormal.addEventListener("click", function () { fijarModo(false); });
+  if (btnPit) btnPit.addEventListener("click", function () { fijarModo(true); });
   $("gt-siguiente").addEventListener("click", siguiente);
   $("gt-reintentar").addEventListener("click", cargar);
   cargar();

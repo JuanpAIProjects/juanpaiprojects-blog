@@ -1,4 +1,4 @@
-/* TORO U OSO (antes «¿Sube o baja?») — JuanpAcierta.
+/* TORO U OSO (antes «¿Sube o baja?») — JuanpAtina.
    Gráficas reales anonimizadas (rondas.json, Yahoo vía helper de la casa)
    + apuesta con confianza 10/25/50 + calibración + duelos por enlace.
    La lógica pura está separada del DOM para probarla en Node. */
@@ -110,6 +110,8 @@
       : esReto && actual === 0 ? "Reto diario" : "Ronda " + (actual + 1) + " de " + rondas.length;
     $("to-revelado").hidden = true;
     $("to-eleccion").hidden = false;
+    if (r.leyenda) $("to-ronda-num").textContent += " · Ronda leyenda";
+    document.body.classList.toggle("ticker-papel", !!r.retro);
     pintarMarcador();
     dibujar(r.serie, null);
   }
@@ -136,9 +138,9 @@
     pts.className = delta > 0 ? "piso-delta piso-positivo piso-pop" : "piso-delta piso-negativo piso-pop";
     $("to-rev-datos").textContent = "Era " + r.empresa + " (" + r.ticker + "). Cerró en $" + r.cierre_inicial +
       " el " + r.fecha_corte + " y en $" + r.cierre_siguiente + " el " + r.fecha_siguiente +
-      ": " + (r.pct_real > 0 ? "+" : "") + r.pct_real + "% en las 5 sesiones siguientes. Fuente: " + r.fuente + ".";
+      ": " + (r.pct_real > 0 ? "+" : "") + r.pct_real + "% en las 5 " + (r.leyenda ? "semanas" : "sesiones") + " siguientes. Fuente: " + r.fuente + "." + (r.leyenda ? " RONDA LEYENDA: era " + r.evento + ". " + (r.desenlace || "") : "");
     $("to-debrief").innerHTML = "<strong>Para pensar:</strong> " + reflexion(r, eleccion, ok);
-    $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de JuanpAcierta con esta ronda." : "";
+    $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de JuanpAtina con esta ronda." : "";
     var enlace = $("to-semaforo");
     enlace.href = "accion-cara-o-barata.html?s=" + encodeURIComponent(r.ticker);
     enlace.textContent = "Ver si " + r.empresa + " (" + r.ticker + ") está cara o barata en el semáforo de la casa";
@@ -208,7 +210,12 @@
         esReto = true;
         rondas = [d.reto].concat(todas.filter(function (x) { return x.ticker !== d.reto.ticker || x.fecha_corte !== d.reto.fecha_corte; }));
       } else {
-        rondas = todas;
+        var leyendas = todas.filter(function (x) { return x.leyenda; });
+        rondas = todas.filter(function (x) { return !x.leyenda; });
+        if (leyendas.length) {
+          var leg = leyendas[Math.floor(Date.now() / (7 * 24 * 3600 * 1000)) % leyendas.length];
+          rondas.splice(Math.min(4, rondas.length), 0, leg);
+        }
       }
       actual = 0; aciertos = 0; respondidas = 0; puntos = 0; apuestasSesion = []; sesionRegistrada = false;
       $("to-fin").hidden = true;
@@ -226,6 +233,40 @@
   $("to-siguiente").addEventListener("click", siguiente);
   $("to-duelo-crear").addEventListener("click", crearDuelo);
   $("to-reintentar").addEventListener("click", function () { cargar("gimnasio/datos/rondas.json", "normal"); });
+  /* GUIÑO OG (13 dic 2026): Konami en escritorio o 7 toques al marcador
+     en móvil despiertan UNA ronda retro en cinta de papel (la leyenda de
+     la semana, con la estética de las cintas de ticker). Al terminar la
+     ronda, el diseño normal vuelve solo: nada retro es permanente. */
+  var retroHecha = false;
+  function desbloquearRetro() {
+    if (retroHecha || !rondas.length) return;
+    var leg = null;
+    for (var i = 0; i < rondas.length; i++) if (rondas[i].leyenda) { leg = rondas[i]; break; }
+    if (!leg) return;
+    retroHecha = true;
+    var copia = JSON.parse(JSON.stringify(leg)); copia.retro = true;
+    rondas.splice(actual + 1, 0, copia);
+    var aviso = $("to-ronda-num");
+    if (aviso) aviso.textContent += " · Se despertó una ronda en cinta de papel: es la siguiente.";
+  }
+  var KONAMI = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  var konamiPos = 0;
+  document.addEventListener("keydown", function (ev) {
+    var k = (ev.key || "").length === 1 ? ev.key.toLowerCase() : ev.key;
+    konamiPos = (k === KONAMI[konamiPos]) ? konamiPos + 1 : (k === KONAMI[0] ? 1 : 0);
+    if (konamiPos === KONAMI.length) { konamiPos = 0; desbloquearRetro(); }
+  });
+  var toquesMarcador = 0, ultimoToque = 0;
+  var marcadorEl = $("to-marcador");
+  if (marcadorEl) marcadorEl.addEventListener("click", function () {
+    var ahora = Date.now();
+    toquesMarcador = (ahora - ultimoToque < 1200) ? toquesMarcador + 1 : 1;
+    ultimoToque = ahora;
+    if (toquesMarcador >= 7) { toquesMarcador = 0; desbloquearRetro(); }
+  });
+  var estiloRetro = document.createElement("style");
+  estiloRetro.textContent = "body.ticker-papel .piso-panel, body.ticker-papel .piso-hud { background: #f6efdb; } body.ticker-papel .piso-grafica { background: #fbf6e7; border: 1px dashed #8a7a4d; } body.ticker-papel .piso-etq, body.ticker-papel .piso-marcador { font-family: 'Courier New', monospace; letter-spacing: .04em; }";
+  document.head.appendChild(estiloRetro);
   var params = null;
   try { params = new URLSearchParams(location.search); } catch (e) {}
   if (params && params.get("duelo")) {

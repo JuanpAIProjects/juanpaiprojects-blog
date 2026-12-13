@@ -1,16 +1,16 @@
-# Datos de EL PISO (antes «Gimnasio de Mercado»)
+# Datos de JUANPATINA (antes «Gimnasio de Mercado»)
 
 ## Sistema de nombres vigentes (v2, 11 dic 2026)
 
-Los nombres visibles del área son: **JuanpAcierta** (la sección, `gimnasio.html`),
+Los nombres visibles del área son: **JuanpAtina** (la sección, `gimnasio.html`),
 **Sin Jefe** (`sal-de-la-carrera.html`), **Toro u Oso** (`sube-o-baja.html`)
 y **Ganga o Trampa** (`ganga-o-trampa.html`). Las URLs no cambian: romper
 enlaces está prohibido. La sección del archivo diario (`del-dia.html`) se
-llama visiblemente **JuanpAnota** (antes «La Sobremesa»).
+llama visiblemente **JuanpAnota** (antes «JuanpAnota»).
 
 **PENDIENTE DE CABLEADO EN JOBS (no hecho en la pasada v2):** los jobs que
 generan el contenido diario de `del-dia.html` a diario siguen produciendo
-con el nombre «La Sobremesa» en sus plantillas internas. Las pasadas futuras
+con el nombre «JuanpAnota» en sus plantillas internas. Las pasadas futuras
 de esos jobs deben usar el nombre visible **JuanpAnota** en todo texto que
 llegue a una superficie pública (blog, newsletter y redes). La URL y el
 archivo `del-dia.html` no cambian.
@@ -59,7 +59,7 @@ retador. Sin cuentas, sin servidor: el duelo viaja en el enlace.
 ## Liga global con cuentas — FASE SIGUIENTE (diseño, no viva)
 
 Estado real al 11 dic 2026: **la liga NO está viva** y la portada de
-JuanpAcierta lo dice así. Causa concreta, verificada en vivo esa fecha: los
+JuanpAtina lo dice así. Causa concreta, verificada en vivo esa fecha: los
 dos proyectos Supabase de la casa son de producción de otros sistemas
 (PRISMA OPS, conector `custom.supabase`, y Reportes GSR, conectores
 `custom.supabase-gsr` / `custom.supabase-mgmt`) y sus tokens son de solo

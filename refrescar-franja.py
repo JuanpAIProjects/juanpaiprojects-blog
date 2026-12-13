@@ -313,7 +313,7 @@ def main():
                 "polymarket": e["polymarket"],
                 "divergencia": abs(e["kalshi"] - e["polymarket"]),
                 "hora": t.get("hora", hora),
-                "fuente": "Kalshi y Polymarket, leídos por La Previa de hoy",
+                "fuente": "Kalshi y Polymarket, leídos por JuanpAnticipa de hoy",
             }
     if vix_vivo is not None:
         termo["miedo"] = {

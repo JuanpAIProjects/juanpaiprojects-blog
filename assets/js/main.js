@@ -1228,6 +1228,27 @@
   // del último refresco real. La cinta NO finge tiempo real: su
   // sello dice «actualizado a las HH:MM» y el cliente re-consulta
   // el JSON cada 12 minutos con la pestaña visible, como la tabla.
+  // GUIÑO OG DE JUANPANTENA (13 dic 2026): SOLO el día del aniversario
+  // de un crash famoso, la cinta abre con el titular de ESE día,
+  // rotulado como historia. El resto del año, ni rastro.
+  var HISTORIA_CINTA = {
+    "10-19": "19 de octubre de 1987 · Lunes Negro: el Dow Jones cayó 22.6% en una sola sesión, la peor de su historia.",
+    "03-10": "10 de marzo de 2000 · El Nasdaq cerró en 5,048 puntos, el techo de la burbuja dot-com.",
+    "09-15": "15 de septiembre de 2008 · Lehman Brothers se declaró en quiebra y el pánico fue global.",
+    "03-16": "16 de marzo de 2020 · Lunes de pánico por el COVID: el S&P 500 cayó 12% en una sesión, su peor día desde 1987."
+  };
+  function pintarHistoriaCinta() {
+    var cont = document.getElementById("cinta-items");
+    if (!cont) return;
+    var md = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", month: "2-digit", day: "2-digit" }).format(new Date());
+    var txt = HISTORIA_CINTA[md];
+    if (!txt) return;
+    var span = document.createElement("span");
+    span.className = "cinta-item";
+    span.innerHTML = '<span class="cinta-etq">Historia · tal día como hoy</span> <strong class="cinta-cifra"></strong>';
+    span.querySelector("strong").textContent = txt;
+    cont.insertBefore(span, cont.firstChild);
+  }
   var cintaTimer = null;
   function pintarCinta() {
     var caja = document.getElementById("cinta");
@@ -1330,6 +1351,7 @@
           '<strong class="cinta-cifra">' + esc(cifra) + "</strong>" +
           (variacion && variacion !== cifra ? ' <span class="cinta-var ' + clase + '">' + esc(variacion) + "</span>" : "") + cierreHtml + extHtml + "</span>";
       }).join("");
+      pintarHistoriaCinta();
       pintarSesionCinta();
       caja.hidden = false;
       if (!cintaTimer) {

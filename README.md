@@ -182,7 +182,7 @@ Renombres visibles ejecutados en el repo (las URLs nunca cambian):
 - «Mi watchlist» → **Mis 10** (nombre en portada, herramientas, página propia y pies de página; la palabra *watchlist* queda solo en descriptores).
 - «ROI de automatizar» → **Automatizar: ¿se paga solo?** (tarjeta en herramientas y página propia).
 - Residuo «La sobremesa» en la portada → **JuanpAnota** (consistencia con el renombre del 11 dic).
-CABLEADO EN EL JOB (12 dic 2026): el cuerpo de `juanpaiprojects-blog-diario` trae la instrucción permanente «NOMBRES FIJOS DE PORTADA Y RETO DIARIO DE EL PISO»: al regenerar `index.html` usa «JuanpAnota», «Mis 10» y «Automatizar: ¿se paga solo?», con prohibición de reintroducir los nombres viejos, y en la misma corrida regenera `gimnasio/datos/reto-diario.json` con la fecha del día. Las demás superficies son estáticas y ya quedaron.
+CABLEADO EN EL JOB (12 dic 2026): el cuerpo de `juanpaiprojects-blog-diario` trae la instrucción permanente «NOMBRES FIJOS DE PORTADA Y RETO DIARIO DE JUANPATINA»: al regenerar `index.html` usa «JuanpAnota», «Mis 10» y «Automatizar: ¿se paga solo?», con prohibición de reintroducir los nombres viejos, y en la misma corrida regenera `gimnasio/datos/reto-diario.json` con la fecha del día. Las demás superficies son estáticas y ya quedaron.
 
 ## Web app y novedades — 12 dic 2026
 
@@ -201,7 +201,7 @@ Estado verificado en esta pasada (repo y en vivo):
   "entradas": [
     {"id": "2026-12-12-post-previa", "tipo": "post", "titulo": "…", "texto": "…", "url": "posts/2026-12-12-la-previa.html", "fecha": "2026-12-12"},
     {"id": "2026-12-12-cierre", "tipo": "cierre", "titulo": "JuanpAnota de hoy: …", "texto": "…", "url": "del-dia.html", "fecha": "2026-12-12"},
-    {"id": "2026-12-12-reto", "tipo": "reto", "titulo": "Reto de JuanpAcierta: …", "texto": "…", "url": "sube-o-baja.html?modo=reto", "fecha": "2026-12-12"},
+    {"id": "2026-12-12-reto", "tipo": "reto", "titulo": "Reto de JuanpAtina: …", "texto": "…", "url": "sube-o-baja.html?modo=reto", "fecha": "2026-12-12"},
     {"id": "2026-12-12-breaking", "tipo": "breaking", "titulo": "…", "texto": "…", "url": "posts/…html", "fecha": "2026-12-12", "hora": "16:38"}
   ]
 }
