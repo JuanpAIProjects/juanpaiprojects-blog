@@ -57,7 +57,7 @@
   }
 
   /* ============ 1) La campana de novedades ============ */
-  var ETIQUETAS = { post: "Post nuevo", cierre: "JuanpAnota", reto: "Reto de JuanpAcierta", breaking: "Última hora" };
+  var ETIQUETAS = { post: "Post nuevo", cierre: "JuanpAnota", reto: "Reto de JuanpAcierta", breaking: "JuanpAlerta" };
 
   function pintarCampana() {
     var interna = document.querySelector(".cabecera-interna");
@@ -66,7 +66,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "nov-campana";
-    btn.setAttribute("aria-label", "Novedades del blog");
+    btn.setAttribute("aria-label", "JuanpAgrega — lo nuevo del blog");
     btn.setAttribute("aria-haspopup", "true");
     btn.setAttribute("aria-expanded", "false");
     btn.innerHTML =
@@ -79,9 +79,9 @@
     panel.className = "nov-panel";
     panel.hidden = true;
     panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Novedades del blog");
+    panel.setAttribute("aria-label", "JuanpAgrega — lo nuevo del blog");
     panel.innerHTML =
-      '<p class="nov-panel-titulo">Novedades <span class="nov-panel-sello"></span></p>' +
+      '<p class="nov-panel-titulo">JuanpAgrega <span class="nov-panel-sello"></span></p>' +
       '<div class="nov-lista"><p class="nov-vacio">Cargando…</p></div>' +
       '<p class="nov-panel-pie">Se actualiza con cada ola del blog. Lo que ya viste se guarda solo en este dispositivo.</p>';
 
@@ -101,7 +101,7 @@
       var n = noLeidas();
       globo.hidden = n === 0;
       globo.textContent = n > 9 ? "9+" : String(n);
-      btn.setAttribute("aria-label", n > 0 ? "Novedades del blog: " + n + " sin leer" : "Novedades del blog");
+      btn.setAttribute("aria-label", n > 0 ? "JuanpAgrega: " + n + " sin leer" : "JuanpAgrega — lo nuevo del blog");
     }
     function pintarLista() {
       var lista = panel.querySelector(".nov-lista");

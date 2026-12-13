@@ -15,7 +15,7 @@
   --tinta-2: #0B4A57;        /* teal de hover */
   --tinta-suave: #33555F;    /* texto secundario sobre crema */
   --tinta-tenue: #4A6572;    /* metadatos sobre crema (contraste 4.99:1, AA) */
-  --dorado: #7C5A0B;         /* acento de la serie LA PREVIA (oscurecido 12 dic 2026: AA como texto sobre crema, 5.1:1, y blanco sobre dorado 6.3:1) */
+  --dorado: #7C5A0B;         /* acento de la serie JUANPANTICIPA (oscurecido 12 dic 2026: AA como texto sobre crema, 5.1:1, y blanco sobre dorado 6.3:1) */
   --verde: #1D6A4A;          /* acento principal y botones */
   --verde-oscuro: #144E35;
   --verde-claro: #2E7D5B;
@@ -983,7 +983,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 
 .suscripcion-texto p { color: var(--sobre-tinta); max-width: 420px; }
 
-/* ---------- LA PREVIA en la portada ----------
+/* ---------- JUANPANTICIPA en la portada ----------
    La tarjeta .previa-hoy del rediseño del 3 dic 2026 se retiró
    con la «portada de medio» del 4 dic 2026: la edición de hoy
    vive en la historia principal y en el río, y la .previa-tira
@@ -1004,7 +1004,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   gap: 0.65rem;
 }
 
-/* Recibo de La Previa en el blog (11 dic 2026): en escritorio la tabla
+/* Recibo de JuanpAnticipa en el blog (11 dic 2026): en escritorio la tabla
    de rendición se queda; a ≤620 px se apila por marca, sin partir
    palabras jamás. */
 .recibo-tabla { border-collapse: collapse; width: 100%; overflow-wrap: break-word; }
@@ -1789,7 +1789,7 @@ html.con-js .revelar.visible {
 /* ===== JUANPANALISIS A PEDIDO (2 dic 2026) =====
    Tarjeta de invitación en portada (teal de la casa con franja
    verde claro, su acento propio de serie, distinto del dorado
-   de LA PREVIA) y página juanpanalisis.html: ejemplos con su
+   de JUANPANTICIPA) y página juanpanalisis.html: ejemplos con su
    score, pasos para pedirlo y caja de límites. Sin anchos
    fijos: la retícula de ejemplos se apila sola en móvil. */
 
@@ -1916,7 +1916,7 @@ html.con-js .revelar.visible {
 
 /* ---------- Dato primero (4 dic 2026) ----------
    Hero compacto de portada, tira de mercado (Operate: tabular,
-   escaneable, sin decoración), marcador de la tarjeta La Previa
+   escaneable, sin decoración), marcador de la tarjeta JuanpAnticipa
    y controles del archivo buscable. Sin fondos inset nuevos:
    todo vive sobre la crema de la casa o la superficie crema-2. */
 
@@ -2139,7 +2139,7 @@ html.con-js .revelar.visible {
   margin-top: 0.4rem;
 }
 
-/* SERIE (LA PREVIA): etiqueta de texto dorada con punto, el
+/* SERIE (JUANPANTICIPA): etiqueta de texto dorada con punto, el
    mismo token visual que el tipo — no una píldora más (pulido
    SOTA, 4 dic 2026). chipSeccion la emite con clase tema-chip
    + serie-chip; aquí se le quita la píldora. */
@@ -2365,7 +2365,7 @@ html.con-js .revelar.visible {
 }
 
 /* ===== SALA DE SITUACIÓN (4 dic 2026, tercera pasada) =====
-   Mosaico «Historias del día»: tarjetas con la gramática de la
+   Mosaico «JuanpApertura»: tarjetas con la gramática de la
    casa (filete fino, superficie crema-2, radio del sistema, sin
    sombras de kit) y jerarquía real: la pieza del día ocupa dos
    columnas con imagen grande; los hilos en seguimiento se
@@ -2389,7 +2389,7 @@ html.con-js .revelar.visible {
   gap: 1.1rem;
 }
 
-/* Historias del día compacta (10 dic 2026): con 1–2 tarjetas la
+/* JuanpApertura compacta (10 dic 2026): con 1–2 tarjetas la
    cuadrícula se contiene a una columna; sin huecos. */
 .mosaico-grid.mosa-compacto {
   grid-template-columns: 1fr;
@@ -2511,7 +2511,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
    del análisis. Paleta de la casa: crema, tinta, verde, dorado.
    Sin fondos nuevos fuera del sistema ni gradientes. */
 
-/* ---------- Tablero de hoy ---------- */
+/* ---------- JuanpAntena ---------- */
 .tablero { margin-top: 0.4rem; }
 .tablero[hidden] { display: none; }
 
@@ -3030,7 +3030,7 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
   .brevo #success-message { color: #144E35; }
 }
 
-/* Formulario de La Previa dentro de .previa-tira (posts y El Piso): el
+/* Formulario de JuanpAnticipa dentro de .previa-tira (posts y JuanpAcierta): el
    embed de Brevo nace sin clases; sin estas reglas el campo y el botón se
    veían con el estilo crudo del navegador sobre la banda oscura.
    Barrido total 12 dic 2026. */

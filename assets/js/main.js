@@ -3,7 +3,7 @@
    Lee posts.json, ig.json, x.json, threads.json, tiktok.json, youtube.json,
    ultima-hora.json, en-desarrollo.json, seguimientos.json y
    pronosticos.json y pinta:
-   la historia principal de la portada con su línea en vivo, el mosaico «Historias del día» con la línea de seguimiento de cada historia, la franja de datos de hoy con su sello de actualización real, el río de noticias, la sección
+   la historia principal de la portada con su línea en vivo, el mosaico «JuanpApertura» con la línea de seguimiento de cada historia, la franja de datos de hoy con su sello de actualización real, el río de noticias, la sección
    «Seguimiento» dentro de los posts cuya historia siguió, el
    registro público de pronósticos, destacado, recientes,
    archivo por mes, el contador de racha de días seguidos
@@ -219,7 +219,7 @@
     }
   }
 
-  // SALA DE SITUACIÓN — mosaico «Historias del día» (4 dic 2026,
+  // SALA DE SITUACIÓN — mosaico «JuanpApertura» (4 dic 2026,
   // tercera pasada, orden de Juanpa): tarjetas con imagen cuando
   // el sistema la genera y LÍNEA DE SEGUIMIENTO visible por
   // historia. Fuentes, todas reales y ya servidas por el sitio:
