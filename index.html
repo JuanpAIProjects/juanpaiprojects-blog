@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales. Cada día: qué pasó, por qué importa y qué hacer. Sin anestesia.">
-  <meta name="jp-build" content="20261213-8">
+  <meta name="jp-build" content="20261213-9">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -65,8 +65,8 @@ html,body{overflow-x:clip}
   <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=70"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
-  <link rel="preload" as="style" href="assets/css/del-dia.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/del-dia.css?v=3"></noscript>
+  <link rel="preload" as="style" href="assets/css/del-dia.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/del-dia.css?v=4"></noscript>
   <link rel="preload" as="style" href="assets/css/termometros.css?v=5" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/termometros.css?v=5"></noscript>
   <link rel="preload" as="style" href="assets/css/fuentes.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
@@ -105,7 +105,7 @@ html,body{overflow-x:clip}
 </style>
   <link rel="preload" as="style" href="assets/css/buscador.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/buscador.css?v=1"></noscript>
-  <link rel="preload" as="script" href="assets/js/main.js?v=67">
+  <link rel="preload" as="script" href="assets/js/main.js?v=68">
 </head>
 <body>
 
@@ -127,7 +127,7 @@ html,body{overflow-x:clip}
           <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
           <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
           <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
-          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, efeméride, frase y tip: la nota que cierra el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
           </span>
         </span>
        <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
@@ -164,7 +164,20 @@ html,body{overflow-x:clip}
   <p class="deck-siguiente" id="deck-siguiente">Sigue: JuanpAnalisis</p>
   <a class="spot-todo" href="/juanpaverse">El universo entero <span aria-hidden="true">→</span></a>
 </div>
-<script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Acierta","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, efeméride, frase y tip: la nota que cierra el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),sig=document.getElementById("deck-siguiente"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null,verde=null;function show(n){i=(n+S.length)%S.length;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];if(sig)sig.textContent="Sigue: Juanp"+S[(i+1)%S.length][0];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");card.classList.add("deck-verde");clearTimeout(verde);verde=setTimeout(function(){card.classList.remove("deck-verde")},950);},180);}function play(){t=setInterval(function(){show(i+1)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var pila=document.getElementById("deck-pila"),x0=null;pila.addEventListener("touchstart",function(e){stop();x0=e.touches[0].clientX;},{passive:true});pila.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>42)show(i+(dx<0?1:-1));play();},{passive:true});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script></div>
+
+    <section class="seccion contenedor revelar anota-compacta" id="del-dia" hidden>
+      <div class="seccion-encabezado">
+        <div>
+          <p class="seccion-kicker">Para abrir el día</p>
+          <h2>La nota que cierra el día</h2>
+          <span class="regla"></span>
+        </div>
+        <a class='enlace-suave' href='/del-dia'>Archivo completo</a>
+      </div>
+      <p class="seccion-intro">La plática de cierre del día: un dato, una efeméride, una frase y un tip — sobre los temas de la casa: finanzas, IA, tecnología, negocios y mentalidad. Rota a diario y nunca se repite; lo de ayer queda en el archivo.</p>
+      <div class="dd-rejilla" id="dd-rejilla"></div>
+    </section>
+<script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Atina","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, sabías que, efeméride, frase y tip: la nota que abre el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),sig=document.getElementById("deck-siguiente"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null,verde=null;function show(n){i=(n+S.length)%S.length;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];if(sig)sig.textContent="Sigue: Juanp"+S[(i+1)%S.length][0];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");card.classList.add("deck-verde");clearTimeout(verde);verde=setTimeout(function(){card.classList.remove("deck-verde")},950);},180);}function play(){t=setInterval(function(){show(i+1)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var pila=document.getElementById("deck-pila"),x0=null;pila.addEventListener("touchstart",function(e){stop();x0=e.touches[0].clientX;},{passive:true});pila.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>42)show(i+(dx<0?1:-1));play();},{passive:true});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script></div>
 
     
 
@@ -513,18 +526,6 @@ html,body{overflow-x:clip}
       </div>
     </section>
 
-    <section class="seccion contenedor revelar anota-compacta" id="del-dia" hidden>
-      <div class="seccion-encabezado">
-        <div>
-          <p class="seccion-kicker">Cada día, sin repetir</p>
-          <h2>La nota que cierra el día</h2>
-          <span class="regla"></span>
-        </div>
-        <a class='enlace-suave' href='/del-dia'>Archivo completo</a>
-      </div>
-      <p class="seccion-intro">La plática de cierre del día: un dato, una efeméride, una frase y un tip — sobre los temas de la casa: finanzas, IA, tecnología, negocios y mentalidad. Rota a diario y nunca se repite; lo de ayer queda en el archivo.</p>
-      <div class="dd-rejilla" id="dd-rejilla"></div>
-    </section>
 
 <!-- WEB APP (12 dic 2026, pedido de Juanpa; REUBICADA el 12 dic por la tarde tras la auditoría de Juanpa: estaba enterrada tras «Los 10 que mueven el día» y él no la encontró — ahora va justo tras la Historia principal, en el primer recorrido, con título literal de instalación; una sola tarjeta, sin duplicar): invitación discreta a
          poner el blog en la pantalla de inicio. La pinta index.html y la
@@ -754,7 +755,7 @@ html,body{overflow-x:clip}
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=67"></script>
+  <script src="assets/js/main.js?v=68"></script>
   <script src="assets/js/novedades.js?v=2" defer></script>
   <script defer src="assets/js/movimientos.js?v=5"></script>
   <script defer src="assets/js/termometros.js?v=4"></script>

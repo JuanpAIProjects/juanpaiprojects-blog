@@ -24,7 +24,8 @@
         tarjetas.push(tarjeta(clase, lbl, tema, texto, autor));
       }
       if (d.dato) entra("dato", "", "Dato del día", d.dato.tema, d.dato.texto, null);
-      if (d.efemeride) entra("efemeride", "dd-efemeride", "Efeméride", d.efemeride.tema, d.efemeride.texto, null);
+      if (d.sabias) entra("sabias", "dd-sabias", "Sabías que", d.sabias.tema, d.sabias.texto, null);
+      if (d.efemeride) entra("efemeride", "dd-efemeride", "Un día como hoy", d.efemeride.tema, d.efemeride.texto, null);
       if (d.frase) entra("frase", "dd-frase", "Frase del día", null, "«" + d.frase.texto + "»", d.frase.autor);
       if (d.tip) entra("tip", "dd-tip", "Tip del día", d.tip.tema, d.tip.texto, null);
       if (!tarjetas.length) return;

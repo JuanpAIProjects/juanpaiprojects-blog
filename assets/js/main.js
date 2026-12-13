@@ -567,7 +567,8 @@
       }
       document.getElementById("dd-rejilla").innerHTML =
         tarjeta("Dato del día", "", d.dato.tema, d.dato.texto, null) +
-        tarjeta("Efeméride", "dd-efemeride", d.efemeride.tema, d.efemeride.texto, null) +
+        (d.sabias ? tarjeta("Sabías que", "dd-sabias", d.sabias.tema, d.sabias.texto, null) : "") +
+        tarjeta("Un día como hoy", "dd-efemeride", d.efemeride.tema, d.efemeride.texto, null) +
         tarjeta("Frase del día", "dd-frase", null, "«" + d.frase.texto + "»", d.frase.autor) +
         tarjeta("Tip del día", "dd-tip", d.tip.tema, d.tip.texto, null);
       sec.hidden = false;
@@ -768,7 +769,7 @@
     }
   }
 
-  // LA APLICABLE DE HOY (7 dic 2026, auditoría aplicada): la
+  // EL PARA LLEVAR DE HOY (7 dic 2026, auditoría aplicada): la
   // herramienta del día y el tipo del para llevar del post
   // principal de hoy, desde los campos «herramienta» y
   // «paraLlevarTipo» de posts.json, con enlace directo a la caja
