@@ -315,7 +315,7 @@
       // en ningún JSON del sistema; no se inventa ninguna).
       deHoy.forEach(function (p) {
         if (p.tipo === "previa" && p !== grande) {
-          tarjetas.push({ post: p, imagen: "", kicker: "JuanpAnticipa de hoy",
+          tarjetas.push({ post: p, imagen: "", kicker: "La previa de hoy",
             linea: "", cuando: "" });
         }
       });
@@ -899,40 +899,7 @@
           li.appendChild(h); li.appendChild(tx);
           lista.appendChild(li);
         });
-        var seg = Array.isArray(edHoy.seguimiento) ? edHoy.seguimiento.slice(0, 4)
-          : (Array.isArray(edHoy.tambien) ? edHoy.tambien.slice(0, 2) : []);
-        if (seg.length) {
-          var tl = document.getElementById("principal-seg-lista");
-          seg.forEach(function (s) {
-            var li = document.createElement("li");
-            if (s.hora) {
-              var sh = document.createElement("span");
-              sh.className = "ed-hora";
-              sh.textContent = (s.fecha && s.fecha !== edHoy.fecha ? fechaCorta(s.fecha) + " · " : "") + s.hora;
-              li.appendChild(sh);
-            }
-            var cuerpo = document.createElement("span");
-            var tt = document.createElement("span");
-            tt.className = "ed-t-titulo";
-            if (s.url) {
-              var a2 = document.createElement("a");
-              if (/^https?:\/\//.test(s.url)) { a2.href = s.url; a2.target = "_blank"; a2.rel = "noopener"; }
-              else { a2.href = base() + s.url; }
-              a2.textContent = s.titulo || "";
-              tt.appendChild(a2);
-            } else { tt.textContent = s.titulo || ""; }
-            cuerpo.appendChild(tt);
-            if (s.estado) {
-              var te = document.createElement("span");
-              te.className = "ed-t-estado";
-              te.textContent = " — " + s.estado;
-              cuerpo.appendChild(te);
-            }
-            li.appendChild(cuerpo);
-            tl.appendChild(li);
-          });
-          document.getElementById("principal-seg").hidden = false;
-        }
+        var seg = []; // El héroe NO lleva seguimiento (13 dic 2026): vive solo en su sección.
         // Última revisión de la banda (canon-breaking §10.7): si
         // el barrido revisó la historia sin encontrar cambios, el
         // JSON trae «revision» y la banda lo enseña — «en vivo»

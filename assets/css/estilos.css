@@ -1659,7 +1659,7 @@ html.con-js .revelar.visible {
   .nav { gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 0.76rem; letter-spacing: 0.05em; white-space: nowrap; padding: 0.55rem 0; }
-  .nav a.nav-inicio { display: none; }
+  .nav a.nav-inicio { display: inline-block; } /* JuanpArranca visible también en móvil (spec 13 dic 2026) */
   /* Compacta en móvil: una sola hilera y la nav se desliza. */
   .cabecera.compacto .cabecera-interna { gap: 0.6rem; padding: 0.4rem 0; }
   .cabecera.compacto .nav { gap: 0.85rem; }
@@ -3205,3 +3205,10 @@ html, body { overflow-x: clip; }
 .instala-botones { margin-top: 0.65rem; }
 .instala-pasos { margin-top: 0.7rem; padding-top: 0.6rem; }
 #spot { scroll-margin-top: 170px; }
+
+/* ================================================================
+   HEADER SEGÚN SPEC (13 dic 2026): la campana vive dentro de la nav,
+   tras la lupa — sin el margin-left:auto ni el order de cuando
+   quedaba en la hilera del logo.
+   ================================================================ */
+.nav .nov-campana { order: 0; margin-left: 0; width: 40px; height: 40px; flex: none; }

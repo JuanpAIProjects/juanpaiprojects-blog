@@ -85,8 +85,10 @@
       '<div class="nov-lista"><p class="nov-vacio">Cargando…</p></div>' +
       '<p class="nov-panel-pie">Se actualiza con cada ola del blog. Lo que ya viste se guarda solo en este dispositivo.</p>';
 
-    var botonSuscribir = interna.querySelector(".nav-boton");
-    if (botonSuscribir) interna.insertBefore(btn, botonSuscribir);
+    // Spec de cabecera (13 dic 2026): logo, JuanpArranca, Juanpaverse,
+    // lupa, CAMPANA, Suscribirme — la campana cierra la nav, tras la lupa.
+    var nav = interna.querySelector(".nav");
+    if (nav) nav.appendChild(btn);
     else interna.appendChild(btn);
     document.body.appendChild(panel);
 
