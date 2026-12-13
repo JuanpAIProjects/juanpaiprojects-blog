@@ -81,3 +81,15 @@
   for = "/assets/video/*"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[redirects]]
+  from = "/sobre-mi"
+  to = "/juanpaverse"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sobre-mi.html"
+  to = "/juanpaverse"
+  status = 301
+  force = true

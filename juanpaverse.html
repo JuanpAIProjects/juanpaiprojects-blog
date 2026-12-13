@@ -70,6 +70,19 @@
 @media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
 </style>
   <link rel="stylesheet" href="assets/css/buscador.css?v=1">
+<style id="sm-visual">
+.sobre-mi-bloque{border:2px solid var(--tinta);border-radius:16px;background:var(--crema-2);padding:1.4rem 1.5rem;margin:1.6rem 0 2.2rem}
+.sm-cab{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+.sm-cab img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.sm-cab h2{margin:.1rem 0 .3rem}
+.sm-cab p{margin:0;color:var(--tinta-suave);max-width:34rem}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin:1.1rem 0}
+.sm-dato{border:1px solid var(--borde);border-radius:12px;padding:.8rem .9rem}
+.sm-dato strong{display:block;margin-bottom:.2rem}
+.sm-dato span{color:var(--tinta-suave);font-size:.9rem;line-height:1.4;display:block}
+.sm-pitch{margin:.4rem 0 0}
+@media (max-width:620px){.sm-cab img{width:64px;height:64px}}
+</style>
 </head>
 <body>
 
@@ -82,7 +95,6 @@
       <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
         <a class='nav-inicio' href='/'>JuanpArranca</a>
-        <a href='/sobre-mi'>JuanpAutor</a>
         <span class="nav-menu">
           <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
           <span class="nav-menu-panel" id="nav-menu-panel" hidden>
@@ -111,6 +123,23 @@
       <p class="lede">La última publicación de cada red y el último vistazo de cada newsletter, alimentados en vivo por el mismo sistema que los publica. Si se publicó, aquí se ve: esta página no se edita a mano, se actualiza sola.</p>
       
     </section>
+    <section id="sobre-mi" class="sobre-mi-bloque" aria-label="Sobre mí">
+      <div class="sm-cab">
+        <img src="assets/img/logo-sm.jpg" alt="Logo de JuanpAI Projects" width="84" height="84">
+        <div>
+          <h2>Hola, soy Juanpa</h2>
+          <p>Sigo la noticia del día en IA, finanzas y temas globales, la verifico y la cuento con su consecuencia práctica. Y construyo los sistemas que automatizan negocios reales.</p>
+        </div>
+      </div>
+      <div class="sm-grid">
+        <div class="sm-dato"><strong>Opero</strong><span>Negocios y proyectos reales, todos los días.</span></div>
+        <div class="sm-dato"><strong>Construyo</strong><span>Los sistemas que los automatizan: gestión, finanzas y contenido.</span></div>
+        <div class="sm-dato"><strong>Verifico</strong><span>Cada dato se cruza contra su fuente antes de publicarse.</span></div>
+        <div class="sm-dato"><strong>La regla</strong><span>Nivel experto, lenguaje humano. Sin humo.</span></div>
+      </div>
+      <p class="sm-pitch">Todo eso vive aquí: este es el universo completo de la casa. Cada tarjeta de abajo es una pieza — qué es, para quién y dónde vive — y te lleva directo a su casa.</p>
+    </section>
+    
 
     <div class="sobre-texto">
                   <section id="mapa-familia">
@@ -184,7 +213,7 @@
           <p>La marca madre: el negocio de contenido de IA aplicada que publica todo lo demás. Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación — todo es un sistema.</p>
           <p><strong>Para quién:</strong> todo el que llega a este universo.</p>
           <p class="pf-estado">La casa de todo lo demás</p>
-          <div class="puertas"><a class="boton boton-solido" href="/sobre-mi">Conocer la casa</a></div>
+          <div class="puertas"><a class="boton boton-solido" href="/juanpaverse">Conocer la casa</a></div>
         </article>
         <article class="pf-card">
           <span class="pf-etiqueta">El mapa</span>
@@ -328,7 +357,6 @@
           <a href='/'>JuanpArranca</a>
           <a href='/archivo'>JuanpArchivo</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/sobre-mi'>JuanpAutor</a>
           <a href='/contacto'>Contacto</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>

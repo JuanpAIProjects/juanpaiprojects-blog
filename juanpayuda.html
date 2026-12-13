@@ -53,6 +53,25 @@
 @media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
 </style>
   <link rel="stylesheet" href="assets/css/buscador.css?v=1">
+<style id="ja-visual">
+.ja-precios{width:100%;border-collapse:collapse;margin:1rem 0 2rem;font-size:.95rem}
+.ja-precios th,.ja-precios td{border-bottom:1px solid var(--borde-suave);padding:.5rem .6rem;text-align:left}
+.ja-precios td.precio{font-weight:700;white-space:nowrap}
+.ja-precios a{font-weight:600;text-decoration:none}
+.ja-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0}
+.ja-chips a{border:1px solid var(--borde);border-radius:999px;padding:.3rem .75rem;text-decoration:none;font-size:.88rem;background:var(--crema-2)}
+.guia-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin:1.2rem 0 2.2rem}
+.guia-card{background:var(--crema-2);border:1px solid var(--borde);border-radius:var(--radio);box-shadow:var(--sombra);padding:1.15rem 1.25rem}
+.guia-card h3{margin:.1rem 0 .35rem}
+.guia-resuelve{color:var(--tinta-suave);margin:.2rem 0 .8rem}
+.guia-pasos{list-style:none;padding:0;margin:0 0 .8rem;display:flex;flex-direction:column;gap:.45rem}
+.guia-pasos li{display:flex;gap:.55rem;align-items:flex-start;line-height:1.45}
+.paso-num{flex:0 0 auto;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--verde);color:#fff;font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:.05rem}
+.guia-detalle{border-top:1px solid var(--borde-suave);padding-top:.6rem;margin-top:.4rem}
+.guia-detalle summary{cursor:pointer;font-weight:600;font-size:.92rem}
+.guia-detalle p{color:var(--tinta-suave);font-size:.93rem}
+@media (max-width:620px){.guia-grid{grid-template-columns:1fr}.ja-precios{font-size:.88rem}}
+</style>
 </head>
 <body>
 <header class="cabecera">
@@ -64,7 +83,6 @@
       <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
         <a class='nav-inicio' href='/'>JuanpArranca</a>
-        <a href='/sobre-mi'>JuanpAutor</a>
         <span class="nav-menu">
           <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
           <span class="nav-menu-panel" id="nav-menu-panel" hidden>
@@ -121,10 +139,28 @@
       <div class="buscador-resultados"></div>
       <button type="button" class="buscador-vermas" hidden>Ver más resultados</button>
     </section>
+    <section aria-label="Catálogo con precios">
+      <h2>El catálogo, con precios — en un toque</h2>
+      <p>Esto es lo que hay, con su precio fijo. Toca y caes en la tarjeta exacta.</p>
+      <table class="ja-precios"><thead><tr><th>Servicio</th><th>Precio</th><th></th></tr></thead><tbody>
+<tr><td>App a tu medida en 3 días</td><td class="precio">$2,900</td><td><a href="/servicios#sku-app">Ver su tarjeta →</a></td></tr>
+<tr><td>Shorts sin rostro guiados por datos</td><td class="precio">$40</td><td><a href="/servicios#sku-shorts">Ver su tarjeta →</a></td></tr>
+<tr><td>Dashboard en Excel o Sheets: tus números en una sola pantalla</td><td class="precio">$35</td><td><a href="/servicios#sku-dashboard">Ver su tarjeta →</a></td></tr>
+<tr><td>Limpieza de datos Excel / CSV</td><td class="precio">$15</td><td><a href="/servicios#sku-limpieza">Ver su tarjeta →</a></td></tr>
+<tr><td>Web scraping a CSV, Excel o JSON</td><td class="precio">$25</td><td><a href="/servicios#sku-scraping">Ver su tarjeta →</a></td></tr>
+<tr><td>Investigación web verificada y listas</td><td class="precio">$20</td><td><a href="/servicios#sku-investigacion">Ver su tarjeta →</a></td></tr>
+<tr><td>PDF escaneado o financiero a Excel</td><td class="precio">$20</td><td><a href="/servicios#sku-pdf">Ver su tarjeta →</a></td></tr>
+<tr><td>CV que pasa el filtro ATS + carta + LinkedIn</td><td class="precio">$24</td><td><a href="/servicios#sku-cv">Ver su tarjeta →</a></td></tr>
+<tr><td>Corrección y edición de textos EN/ES</td><td class="precio">$12</td><td><a href="/servicios#sku-correccion">Ver su tarjeta →</a></td></tr>
+<tr><td>Respaldo de ChatGPT organizado</td><td class="precio">$30</td><td><a href="/servicios#sku-respaldo">Ver su tarjeta →</a></td></tr>
+<tr><td>Corrección de transcripciones EN/ES + SRT exacto</td><td class="precio">$20</td><td><a href="/servicios#sku-transcripcion">Ver su tarjeta →</a></td></tr>
+      </tbody></table>
+    </section>
+
     <section id="puerta" aria-label="La puerta abierta">
       <h2>¿No está lo que necesitas? Pídelo a tu manera</h2>
       <p><a href="/servicios#catalogo">El catálogo</a> cubre lo que se repite, con paquete y precio fijo. Esta puerta es para lo demás: un trabajo de datos, documentos o web que no es ningún paquete — se describe, se cotiza sobre el caso exacto (alcance, precio y fecha) y se entrega con la misma regla de la casa: la evidencia de que está bien hecho.</p>
-      <p><strong>El chequeo de 10 segundos antes de escribir:</strong> si tu pedido es limpiar una hoja, pasar un PDF a Excel, una lista investigada, una transcripción, corregir un texto, un CV, extraer datos de un sitio, unos shorts, tu respaldo de ChatGPT, un dashboard o <strong>una app de un solo flujo</strong> (pedidos, inventario, agenda o el proceso que hoy vive en tu Excel o tu WhatsApp), eso <strong>ya es un paquete del catálogo con precio fijo</strong> — pídelo en <a href="/servicios#catalogo">su tarjeta</a>. JuanpAyuda solo cotiza lo que el catálogo no cubre; si tu correo cae en un servicio del catálogo, te regresamos directo a ese paquete con su precio, sin cotización inventada. Y ojo con las apps: si tu app es de <strong>más de un flujo</strong> o ya es todo un sistema, eso NO es el paquete de 3 días — se cotiza aquí como expansión, hasta donde tu operación pida.</p>
+      <p><strong>El chequeo de 10 segundos:</strong> si lo tuyo está aquí, ya es paquete con precio fijo — pídelo en su tarjeta:</p><div class="ja-chips"><a href="/servicios#sku-app">App a tu medida en 3 días</a><a href="/servicios#sku-shorts">Shorts sin rostro guiados por datos</a><a href="/servicios#sku-dashboard">Dashboard en Excel o Sheets: tus números en una sola pantalla</a><a href="/servicios#sku-limpieza">Limpieza de datos Excel / CSV</a><a href="/servicios#sku-scraping">Web scraping a CSV, Excel o JSON</a><a href="/servicios#sku-investigacion">Investigación web verificada y listas</a><a href="/servicios#sku-pdf">PDF escaneado o financiero a Excel</a><a href="/servicios#sku-cv">CV que pasa el filtro ATS + carta + LinkedIn</a><a href="/servicios#sku-correccion">Corrección y edición de textos EN/ES</a><a href="/servicios#sku-respaldo">Respaldo de ChatGPT organizado</a><a href="/servicios#sku-transcripcion">Corrección de transcripciones EN/ES + SRT exacto</a></div><details class="guia-detalle"><summary>¿Y si mi app es más grande?</summary><p>Si tu app es de más de un flujo o ya es todo un sistema, no es el paquete de 3 días: se cotiza aquí como expansión, hasta donde tu operación pida. Y si tu correo cae en un servicio del catálogo, te regresamos directo a ese paquete con su precio, sin cotización inventada.</p></details>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;">
         <a class="boton boton-solido" href="mailto:juanpaiprojects@gmail.com?subject=JUANPAYUDA+%E2%80%94+PEDIDO+ABIERTO&amp;body=Hola%2C+quiero+pedir+algo+a+mi+manera+%28fuera+de+cat%C3%A1logo%29%3A%0A%0A1.+%C2%BFQu%C3%A9+necesitas+que+salga+de+este+pedido%3F+%28el+resultado%2C+en+una+frase%29%0A2.+%C2%BFQu%C3%A9+tienes+hoy%3F+%28archivos%2C+ligas%2C+textos%2C+accesos+p%C3%BAblicos%E2%80%A6%29%0A3.+%C2%BFQu%C3%A9+tama%C3%B1o+es%3F+%28filas%2C+p%C3%A1ginas%2C+registros%2C+minutos%2C+palabras%E2%80%A6%29%0A4.+%C2%BFPara+cu%C3%A1ndo+lo+necesitas%3F%0A5.+%C2%BFC%C3%B3mo+se+ve+el+resultado+perfecto%3F+%28un+ejemplo+vale+m%C3%A1s+que+diez+adjetivos%29%0A%0A%28Si+mi+pedido+cae+en+un+servicio+del+cat%C3%A1logo%2C+regr%C3%A9senme+directo+a+ese+paquete+con+su+precio+fijo+%E2%80%94+no+quiero+cotizaci%C3%B3n+inventada+de+algo+que+ya+tiene+paquete.%29">Pedir a mi manera</a>
         <a class="boton boton-contorno" href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">o por DM en Instagram</a>
@@ -133,47 +169,51 @@
 
     <section aria-label="Mini-guías de la casa">
       <h2>Mini-guías: llega preparado</h2>
-      <p>Son cortas a propósito. Cada una resuelve el paso que más se atora antes de pedir — y si al final decides pedirlo hecho, cada guía te deja en la tarjeta exacta del catálogo.</p>
-
-      <article id="guia-exportar-chatgpt">
-        <h3>Cómo exportar tu ChatGPT paso a paso</h3>
-        <ol>
-          <li><strong>Entra a ChatGPT</strong> con tu cuenta (en la computadora es más cómodo).</li>
-          <li>Abajo a la izquierda, toca <strong>tu nombre o tu foto</strong> y entra a <strong>Configuración</strong> (Settings).</li>
-          <li>En el menú de la izquierda, elige <strong>Controles de datos</strong> (Data controls).</li>
-          <li>En «Exportar datos» (Export data), toca <strong>Exportar</strong> y confirma. ChatGPT prepara tu archivo: puede tardar minutos o, en cuentas muy grandes, algunas horas.</li>
-          <li>Te llega un <strong>correo con la liga de descarga</strong>. Descarga el ZIP en cuanto puedas: la liga caduca en 24 horas.</li>
-          <li><strong>Ese ZIP es lo que nos mandas</strong> — tal cual, sin abrirlo ni reordenarlo. Nunca nos mandes tu contraseña: nadie de esta casa te la va a pedir, jamás.</li>
+      <p>Cada guía resuelve en 5 pasos el paso que más se atora. El detalle va tras el despliegue, solo si lo quieres.</p>
+      <div class="guia-grid">
+      <article class="guia-card" id="guia-exportar-chatgpt">
+        <h3>Exportar tu ChatGPT</h3>
+        <p class="guia-resuelve">Resuelve: sacar el ZIP de tu cuenta, listo para convertir.</p>
+        <ol class="guia-pasos">
+          <li><span class="paso-num">1</span>Entra a ChatGPT y toca tu foto → Configuración.</li>
+          <li><span class="paso-num">2</span>Controles de datos → Exportar datos → Exportar.</li>
+          <li><span class="paso-num">3</span>Espera el correo con la liga (minutos a horas).</li>
+          <li><span class="paso-num">4</span>Descarga el ZIP en 24 h, sin abrirlo.</li>
+          <li><span class="paso-num">5</span>Mándalo tal cual. Nunca tu contraseña.</li>
         </ol>
-        <p>Qué trae el ZIP: tus conversaciones en un formato de máquina (ilegible para humanos), tus datos de cuenta y, a veces, archivos que subiste. Qué NO siempre trae: todos los adjuntos ni la estructura exacta de tus proyectos — por eso el servicio incluye el reporte honesto de faltantes.</p>
-        <p><a href="/servicios#sku-respaldo">Quiero que lo conviertan por mí: ver el servicio Respaldo →</a></p>
+        <details class="guia-detalle"><summary>Qué trae y qué no trae el ZIP</summary>
+        <p>Trae tus conversaciones en formato de máquina (ilegible para humanos), tus datos de cuenta y a veces archivos que subiste. No siempre trae todos los adjuntos ni la estructura exacta de tus proyectos: por eso el servicio incluye el reporte honesto de faltantes.</p></details>
+        <p><a class="boton boton-contorno" href="/servicios#sku-respaldo">Que lo conviertan por mí →</a></p>
       </article>
-
-      <article id="guia-preparar-csv">
-        <h3>Cómo preparar tu CSV o Excel antes de pedir una limpieza</h3>
-        <ol>
-          <li><strong>Una sola hoja.</strong> Si tu archivo trae cinco pestañas, decide cuál es LA tabla; las demás sobran o van aparte.</li>
-          <li><strong>Encabezados en la primera fila</strong>, una columna por dato: nombre, teléfono, fecha — nunca dos datos pegados en una celda («Juan 555-1234»).</li>
-          <li><strong>Sin celdas combinadas ni filas de título</strong> arriba de la tabla: cada fila debe ser un registro completo.</li>
-          <li><strong>No arregles las fechas a mano.</strong> Si vienen mezcladas (03/04, abril 3, 2026-04-03), déjalas: detectar el patrón es parte del trabajo, y «corregirlas» a ojo antes destruye la pista.</li>
-          <li><strong>Guarda una copia intacta</strong> y manda esa. Tu original nunca se toca: la limpieza trabaja sobre la copia y te regresa el archivo limpio con su reporte de cambios.</li>
+      <article class="guia-card" id="guia-preparar-csv">
+        <h3>Preparar tu CSV o Excel</h3>
+        <p class="guia-resuelve">Resuelve: que tu archivo entre a limpieza sin retrabajo.</p>
+        <ol class="guia-pasos">
+          <li><span class="paso-num">1</span>Una sola hoja: decide cuál es LA tabla.</li>
+          <li><span class="paso-num">2</span>Encabezados en la fila 1, un dato por columna.</li>
+          <li><span class="paso-num">3</span>Sin celdas combinadas ni títulos arriba.</li>
+          <li><span class="paso-num">4</span>Cada fila, un registro completo.</li>
+          <li><span class="paso-num">5</span>Las fechas, tal cual: no las arregles a mano.</li>
         </ol>
-        <p>Con eso, tu archivo entra casi listo y la limpieza se concentra en lo que sí requiere criterio: duplicados, categorías y valores dudosos.</p>
-        <p><a href="/servicios#sku-limpieza">Pedir la limpieza con paquete fijo →</a></p>
+        <details class="guia-detalle"><summary>El error que más cuesta</summary>
+        <p>Dos datos pegados en una celda («Juan 555-1234») obligan a separarlos a mano, registro por registro. Si tu archivo viene así, dilo en el pedido: se cotiza sabiéndolo, sin sorpresas.</p></details>
+        <p><a class="boton boton-contorno" href="/servicios#sku-limpieza">Que lo limpien por mí →</a></p>
       </article>
-
-      <article id="guia-buen-brief">
-        <h3>Qué hace un buen brief (y por qué te ahorra dinero)</h3>
-        <p>Un pedido vago se cotiza con colchón; un pedido exacto se cotiza justo. Cinco respuestas bastan:</p>
-        <ol>
-          <li><strong>El resultado en una frase:</strong> «quiero una hoja donde cada cliente aparezca una sola vez», no «quiero arreglar mi Excel».</li>
-          <li><strong>Lo que tienes hoy:</strong> el archivo, la liga, el texto — tal como está, sin maquillarlo.</li>
-          <li><strong>El tamaño:</strong> filas, páginas, registros, minutos o palabras, aunque sea estimado.</li>
-          <li><strong>La fecha real:</strong> «para el viernes» cotiza distinto que «cuando puedas» — y lo segundo suele salir más barato.</li>
-          <li><strong>Un ejemplo de salida:</strong> una fila, una página o una captura de cómo se ve el resultado perfecto. Un ejemplo vale más que diez adjetivos.</li>
+      <article class="guia-card" id="guia-buen-brief">
+        <h3>Escribir un buen brief</h3>
+        <p class="guia-resuelve">Resuelve: cotización justa, sin colchón por vaguedad.</p>
+        <ol class="guia-pasos">
+          <li><span class="paso-num">1</span>El resultado, en una frase.</li>
+          <li><span class="paso-num">2</span>Lo que tienes hoy, tal como está.</li>
+          <li><span class="paso-num">3</span>El tamaño: filas, páginas, minutos o palabras.</li>
+          <li><span class="paso-num">4</span>La fecha en que lo necesitas.</li>
+          <li><span class="paso-num">5</span>Un ejemplo del resultado perfecto.</li>
         </ol>
-        <p>¿Tu brief ya suena a paquete del catálogo? Entonces no es puerta abierta: es <a href="/servicios#catalogo">el catálogo</a>, con precio fijo. ¿No suena a ninguno? <a href="#puerta">Pídelo a tu manera</a>.</p>
+        <details class="guia-detalle"><summary>Por qué te ahorra dinero</summary>
+        <p>Un pedido vago se cotiza con colchón; un pedido exacto se cotiza justo. Cinco respuestas bastan, y si tu pedido resulta ser un paquete del catálogo, te regresamos a su precio fijo.</p></details>
+        <p><a class="boton boton-contorno" href="#puerta">Pedir a mi manera →</a></p>
       </article>
+      </div>
     </section>
   </main>
 
@@ -191,7 +231,6 @@
           <a href='/'>JuanpArranca</a>
           <a href='/archivo'>JuanpArchivo</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/sobre-mi'>JuanpAutor</a>
           <a href='/contacto'>Contacto</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
