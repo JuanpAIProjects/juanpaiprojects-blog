@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=55">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=58">
   <style>
     .abanico { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1.8rem 0 2.6rem; }
     .proyecto { background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
@@ -118,12 +118,14 @@
         }
         function auto() { if (!reducido && !timer) timer = setInterval(function () { ir(1); }, 4600); }
         function pausa() { if (timer) { clearInterval(timer); timer = null; } }
+        let resumeT = null;
+        function reanudar() { if (resumeT) clearTimeout(resumeT); resumeT = setTimeout(auto, 4000); }
         vp.addEventListener('pointerdown', pausa);
         vp.addEventListener('mouseenter', pausa);
         vp.addEventListener('mouseleave', auto);
         let acc = 0, accT = null;
         vp.addEventListener('wheel', function (ev) {
-          ev.preventDefault(); pausa();
+          ev.preventDefault(); pausa(); reanudar();
           let d = ev.deltaY;
           if (ev.deltaMode === 1) d *= 16; else if (ev.deltaMode === 2) d *= 300;
           acc += d;
@@ -133,15 +135,15 @@
         }, { passive: false });
         let ty = null;
         vp.addEventListener('touchstart', function (ev) { pausa(); ty = ev.touches[0].clientY; }, { passive: true });
-        vp.addEventListener('touchend', function (ev) { if (ty === null) return; const dy = ev.changedTouches[0].clientY - ty; if (Math.abs(dy) > 30) { ir(dy < 0 ? 1 : -1); suppress = true; setTimeout(function () { suppress = false; }, 350); } ty = null; }, { passive: true });
+        vp.addEventListener('touchend', function (ev) { if (ty === null) return; const dy = ev.changedTouches[0].clientY - ty; if (Math.abs(dy) > 30) { ir(dy < 0 ? 1 : -1); suppress = true; setTimeout(function () { suppress = false; }, 350); } reanudar(); ty = null; }, { passive: true });
         function activar() { const e = IJ[i]; if (e.directo) window.location.href = e.href; }
         vp.addEventListener('click', function (ev) {
           if (suppress) return;
           const t = ev.target.closest ? ev.target.closest('.ij-item') : null;
-          if (t) { const k = items.indexOf(t); if (k === i) { activar(); return; } if (k >= 0) { pausa(); i = k; pinta(); return; } }
+          if (t) { const k = items.indexOf(t); if (k === i) { activar(); return; } if (k >= 0) { pausa(); i = k; pinta(); reanudar(); return; } }
           activar();
         });
-        vp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); activar(); } if (ev.key === 'ArrowDown') { pausa(); ir(1); } if (ev.key === 'ArrowUp') { pausa(); ir(-1); } });
+        vp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); activar(); } if (ev.key === 'ArrowDown') { pausa(); ir(1); reanudar(); } if (ev.key === 'ArrowUp') { pausa(); ir(-1); reanudar(); } });
         pinta(); auto();
       })();
       </script>
@@ -353,7 +355,7 @@
     <div class="contenedor pie-grid pie-grid--dos">
       <div>
         <a aria-label='JuanpAI Projects — Inicio' class='pie-logo' href='/'>
-          <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+          <img src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="256" height="256">
         </a>
         <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
       </div>
@@ -392,7 +394,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=60"></script>
+  <script src="assets/js/main.js?v=62"></script>
   <script src="assets/js/novedades.js" defer></script>
   <script>
     // JUANPAVERSE en vivo: cada tarjeta se pinta desde el mismo JSON

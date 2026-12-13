@@ -44,7 +44,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="style" href="https://sibforms.com/forms/end-form/build/sib-styles.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
-  <link rel="stylesheet" href="assets/css/estilos.css?v=57">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=58">
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
@@ -103,7 +103,7 @@
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
     <div class="contenedor"><a class="ij-mini" href="/juanpaverse" aria-label="Ver el mapa completo del universo Juanp en Juanpaverse"><span class="ij-fijo">Juanp</span><span class="ij-viewport"><span class="ij-lista" id="ij-mini-lista"><span class="ij-item">aiprojects</span><span class="ij-item">averse</span><span class="ij-item">Automatiza</span><span class="ij-item">Analisis</span><span class="ij-item">Ayuda</span><span class="ij-item">Aclara</span><span class="ij-item">Acierta</span><span class="ij-item">Afirma</span><span class="ij-item">Algoritmo</span><span class="ij-item">Avista</span><span class="ij-item">Actualiza</span><span class="ij-item">Audita</span><span class="ij-item">Avisa</span></span></span></span></span><span>· el universo, en un mapa →</span></a></div>
-    <script>(function(){var l=document.getElementById('ij-mini-lista');if(!l)return;var items=l.children,N=items.length,i=0;function pintar(){l.style.transform='translateY('+((1-i)*1.1)+'em)';for(var k=0;k<N;k++){items[k].classList.toggle('ij-on',k===i);items[k].classList.toggle('ij-vecino',k===i-1||k===i+1);}}pintar();if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;setInterval(function(){i=(i+1)%N;pintar();},4600);})();</script>
+    <script>(function(){var l=document.getElementById('ij-mini-lista');if(!l)return;var items=l.children,N=items.length,i=0,timer=null;function pintar(){l.style.transform='translateY('+((1-i)*1.1)+'em)';for(var k=0;k<N;k++){items[k].classList.toggle('ij-on',k===i);items[k].classList.toggle('ij-vecino',k===(i-1+N)%N||k===(i+1)%N);}}function auto(){if(!timer)timer=setInterval(function(){i=(i+1)%N;pintar();},4600);}function pausa(){if(timer){clearInterval(timer);timer=null;}}pintar();if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;auto();var pill=l.closest('a');if(pill){pill.addEventListener('mouseenter',pausa);pill.addEventListener('mouseleave',auto);pill.addEventListener('pointerdown',pausa);}})();</script>
 
     <!-- CINTA DE MERCADOS (rediseño de portada, 9 dic 2026 — patrón
          CNBC destilado en la investigación de medios del mismo día;
@@ -766,7 +766,7 @@
     <div class="contenedor pie-grid pie-grid--dos">
       <div>
         <a aria-label='JuanpAI Projects — Inicio' class='pie-logo' href='/'>
-          <img loading="lazy" src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="1024" height="1024">
+          <img src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="256" height="256">
         </a>
         <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
       </div>
@@ -807,7 +807,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=61"></script>
+  <script src="assets/js/main.js?v=62"></script>
   <script src="assets/js/novedades.js" defer></script>
   <script defer src="assets/js/movimientos.js?v=4"></script>
   <script defer src="assets/js/termometros.js?v=4"></script>

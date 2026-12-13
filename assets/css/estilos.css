@@ -24,7 +24,7 @@
   --sobre-tinta-tenue: #93ACA0;
   --borde: #D8CBA9;
   --borde-suave: #E2D7B9;
-  --cabecera-fondo: rgba(239, 230, 213, 0.92); /* fondo translúcido de la cabecera fija */
+  --cabecera-fondo: rgba(239, 230, 213, 0.97); /* fondo translúcido de la cabecera fija */
   --titular: "Archivo", "Inter", -apple-system, "Segoe UI", sans-serif;
   --sans: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ancho: 1140px;
@@ -2774,7 +2774,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   --borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;
   --verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;
   --coral:#FFA08A;--dorado:#DFA92E;
-  --cabecera-fondo:rgba(4,32,40,0.92);
+  --cabecera-fondo:rgba(4,32,40,0.97);
  }
  body{background:var(--crema);color:var(--tinta)}
  /* Superficies duras (hex que no voltea con las variables) */
@@ -3007,4 +3007,34 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 @media (max-width: 620px) {
   section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]) { min-height: 6.4rem; }
   section[aria-label="Historia principal"]:has(> .principal[hidden]) { min-height: 14rem; }
+}
+
+/* ============================================================
+   CONTRASTE EN BANDAS OSCURAS (12 dic 2026 — recorrido en el
+   iPhone de Juanpa, pasada maniaca). Causa raiz medida: varias
+   reglas de texto sobre las secciones invertidas (teal) usan
+   color: var(--crema) o var(--tinta) esperando el valor CLARO,
+   pero en prefers-color-scheme: dark esas variables se voltean
+   (--crema pasa a #062A33, el fondo oscuro) y el texto quedaba
+   a 1.23:1 sobre su banda — invisible. Y .form-nota sobre el
+   teal ya nacia a 2.17:1 en claro. Regla de la casa desde hoy:
+   el texto que vive sobre una banda oscura lleva su tinte claro
+   LITERAL dentro del ambito de la banda (como .cinta .var-pos),
+   nunca una variable que se voltea con el tema. Contrastes
+   calculados contra el fondo real de cada banda: crema literal
+   #EFE6D5 = 9.94:1 sobre #0B3A45 y 10.84:1 sobre #00343F;
+   #C9D8CE = 9.08:1 sobre teal; #7BDCA9 = 8.10:1 sobre teal. */
+.suscripcion .form-nota, .previa-tira .form-nota { color: #C9D8CE; }
+.suscripcion .form-nota a, .previa-tira .form-nota a { color: #7BDCA9; }
+@media (prefers-color-scheme: dark) {
+  .instala-texto, .instala-pasos-titulo { color: #EFE6D5; }
+  .modalidades strong, .modalidades a { color: #EFE6D5; }
+  /* El formulario de Brevo conserva su identidad clara en ambos
+     temas: tarjeta crema y tinta teal literales, para que ningun
+     volteo de variables lo deje ilegible. */
+  .brevo #sib-container { background: #EFE6D5; border-color: #D8CBA9; }
+  .brevo .entry__label, .brevo .entry__choice label, .brevo .brevo-titulo p { color: #00343F; }
+  .brevo .sib-text-form-block p { color: #33555F; }
+  .brevo .entry__specification { color: #4A6572; }
+  .brevo #success-message { color: #144E35; }
 }
