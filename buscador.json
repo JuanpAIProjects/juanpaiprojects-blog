@@ -1,6 +1,6 @@
 {
  "generado": "generar-buscador.py",
- "total": 84,
+ "total": 86,
  "entradas": [
   {
    "tipo": "Servicio",
@@ -144,7 +144,7 @@
   {
    "tipo": "Análisis",
    "titulo": "Pronósticos: lo que viene, con registro público",
-   "resumen": "La Previa y el registro de pronósticos de la casa: qué reportan las empresas esta semana, qué espera el mercado y cómo se calificó cada pronóstico, en lenguaje de lector.",
+   "resumen": "JuanpAnticipa y el registro de pronósticos de la casa: qué reportan las empresas esta semana, qué espera el mercado y cómo se calificó cada pronóstico, en lenguaje de lector.",
    "url": "pronosticos.html",
    "problemas": [
     "quiero invertir mejor"
@@ -189,11 +189,11 @@
   },
   {
    "tipo": "Sección",
-   "titulo": "La nota del día: dato, efeméride, frase y tip",
-   "resumen": "La nota que cierra el día: un dato, una efeméride, una frase con sustancia y un tip aplicable.",
+   "titulo": "La nota del día: dato, sabías que, efeméride, frase y tip",
+   "resumen": "La nota que abre el día: un dato, un sabías que, una efeméride, una frase con sustancia y un tip aplicable.",
    "url": "del-dia.html",
    "problemas": [],
-   "palabras": "dia dato efemeride frase tip nota cierre diario",
+   "palabras": "dia dato sabias efemeride frase tip nota abre diario",
    "orden": 4
   },
   {
@@ -207,6 +207,15 @@
   },
   {
    "tipo": "Sección",
+   "titulo": "JuanpApunta: los newsletters de la casa",
+   "resumen": "Los cinco correos de la casa en un solo lugar: el diario, el de anticipación, el semanal, el de alertas y el análisis de la semana, cada uno con su archivo de ediciones.",
+   "url": "juanpapunta.html",
+   "problemas": [],
+   "palabras": "apunta newsletters correos suscripcion aldia agrupa anticipa alerta analisis semanal archivo ediciones",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
    "titulo": "Servicios: el catálogo completo",
    "resumen": "Los 11 servicios del catálogo con sus paquetes y precios: datos, documentos, investigación, contenido, dashboards y tu app en 3 días.",
    "url": "servicios.html",
@@ -216,11 +225,11 @@
   },
   {
    "tipo": "Sección",
-   "titulo": "El Piso: retos para jugar el mercado",
+   "titulo": "JuanpAtina: retos para jugar el mercado",
    "resumen": "Sin Jefe, Toro u Oso y Ganga o Trampa: tres retos cortos con datos reales para practicar decisiones sin arriesgar un peso.",
    "url": "gimnasio.html",
    "problemas": [],
-   "palabras": "piso retos juegos mercado toro oso ganga trampa jugar practicar",
+   "palabras": "juanpatina retos juegos mercado toro oso ganga trampa jugar practicar",
    "orden": 4
   },
   {
@@ -344,6 +353,28 @@
    ],
    "palabras": "accion cara barata ticker precio pe peg semaforo bolsa invertir ¿esta cara o barata esta accion?",
    "orden": 2
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "66 días no es una promesa, es una mediana: lo que un hábito tarda de verdad en volverse automático",
+   "resumen": "Cuánto tarda un hábito en formarse: la mediana medida por Lally y su equipo de University College London fue 66 días, no 21 — rango de 18 a 254 días, y fallar un día no reinicia nada. Con el plan de 66 días listo para copiar, el quiz de la semana y la agenda del 14 al 18.",
+   "url": "posts/2026-12-13-habito-66-dias.html",
+   "problemas": [],
+   "palabras": "dias promesa, mediana: habito tarda verdad volverse automatico cuanto formarse: mediana medida lally equipo university college london dias, rango fallar reinicia nada. plan listo copiar, quiz semana agenda motivacion",
+   "orden": 5,
+   "fecha": "2026-12-13",
+   "tema": "Motivación"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Cómo decidir con una hoja de decisión en Gemini, gratis",
+   "resumen": "Cómo usar Gemini gratis para decidir: la hoja de decisión en cinco pasos, con su plantilla lista para copiar y la pregunta que audita la decisión.",
+   "url": "posts/2026-12-13-hoja-decision-gemini-gratis.html",
+   "problemas": [],
+   "palabras": "decidir hoja decision gemini, gratis usar gemini decidir: cinco pasos, plantilla lista copiar pregunta audita decision. aplicada",
+   "orden": 5,
+   "fecha": "2026-12-13",
+   "tema": "IA aplicada"
   },
   {
    "tipo": "Artículo",
@@ -916,15 +947,6 @@
    "orden": 5,
    "fecha": "2026-11-15",
    "tema": "IA aplicada"
-  },
-  {
-   "tipo": "Sección",
-   "titulo": "JuanpApunta: los newsletters de la casa",
-   "resumen": "Los cinco correos de la casa en un solo lugar: el diario, el briefing de las 7:00, el resumen del lunes, las alertas mayores y el examen semanal, cada uno en una línea y con su archivo.",
-   "url": "juanpapunta.html",
-   "problemas": [],
-   "palabras": "juanpapunta newsletters correos suscripcion aldia anticipa agrupa alerta analisis semanal boletines correo",
-   "orden": 4
   }
  ]
 }
