@@ -3235,3 +3235,21 @@ html, body { overflow-x: clip; }
   .cabecera-interna > .nav-boton { min-height: 40px; display: inline-flex; align-items: center; padding: 0.45rem 1rem; font-size: 0.8rem; }
   .cabecera.compacto .nav-boton { min-height: 36px; display: inline-flex; align-items: center; padding: 0.34rem 0.85rem; }
 }
+
+/* ================================================================
+   DECK: GEOMETRÍA DE TARJETA (13 dic 2026, captura del iPhone de
+   Juanpa): la frontal gana su caja completa — fondo, borde, radio
+   y padding — para que el título viva DENTRO del cuadro; las de
+   atrás se asoman alineadas abajo; el CTA cierra la tarjeta sin
+   huecos muertos (margin-top:auto) y la altura es pareja al rotar.
+   ================================================================ */
+.deck-frente { background: var(--crema-2); border: 1px solid var(--borde); border-radius: calc(var(--radio) + 6px); padding: 1.05rem 1.15rem 1rem; min-height: 9.8rem; }
+.deck-carta { background: var(--crema-3); }
+.deck-carta-1 { transform: translateY(7px) scale(0.985); }
+.deck-carta-2 { transform: translateY(14px) scale(0.97); }
+.deck-frente .spot-desc { min-height: 0; }
+.deck-frente .spot-cta { margin-top: auto; padding-top: 0.55rem; }
+@media (max-width: 620px) {
+  .deck-frente { min-height: 10.2rem; padding: 1rem 1.05rem 0.95rem; }
+  .spot-nombre { font-size: 1.38rem; line-height: 1.15; }
+}
