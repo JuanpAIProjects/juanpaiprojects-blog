@@ -1744,22 +1744,22 @@
         }
         if (i.nocturno) ctx = "Sesión nocturna" + (ctx ? " · " + ctx : "");
         var claseVar = !variacion ? "" : (/^[-−]/.test(variacion) ? "var-neg" : (/^[+]/.test(variacion) ? "var-pos" : ""));
+        // Nombre corto fijo: el nombre jamás se parte en dos líneas
+        // ni descuadra la retícula; la forma larga vive en el Detalle.
+        var nombreCorto = { "Bono EE. UU. 10 años": "Bono 10 años", "Inflación (IPC) nov.": "Inflación (IPC)" }[i.etiqueta] || i.etiqueta;
         var fila = "<tr>" +
-          '<th scope="row"><span class="dt-etq">' + esc(i.etiqueta) + "</span></th>" +
+          '<th scope="row"><span class="dt-etq">' + esc(nombreCorto) + "</span></th>" +
           '<td class="dt-val">' + esc(val) + "</td>" +
           '<td class="dt-var ' + claseVar + '">' + (variacion ? esc(variacion) : "—") + "</td>" +
           '<td class="dt-hora">' + (i.hora ? esc(i.hora) : "—") + "</td></tr>";
-        if (ctx) {
-          // FILA ÚNICA (13 dic 2026): el contexto NO vive dentro de la
-          // celda del indicador (la apretaba y la fila se deformaba):
-          // va en su propia fila de ancho completo bajo la fila, y si
-          // pasa de 90 caracteres, tras disclosure <details>.
-          fila += '<tr class="dt-ctx-fila"><td colspan="4">' +
-            (ctx.length > 90
-              ? '<details class="fila-detalle"><summary>Detalle</summary><p>' + esc(ctx) + "</p></details>"
-              : '<span class="dt-ctx">' + esc(ctx) + "</span>") +
-            "</td></tr>";
-        }
+        // ANATOMÍA ÚNICA (13 dic 2026, 2ª pasada): TODA fila lleva su
+        // fila de Detalle — nunca nota suelta en unas sí y en otras
+        // no. El detalle junta la fuente del dato y el contexto; la
+        // fuente existe en todo indicador, así que nunca va vacío.
+        var detalleTxt = [i.fuente, ctx].filter(function (x) { return !!x; }).join(" · ") || "Dato de la sesión de hoy";
+        fila += '<tr class="dt-ctx-fila"><td colspan="4">' +
+          '<details class="fila-detalle"><summary>Detalle</summary><p>' + esc(detalleTxt) + "</p></details>" +
+          "</td></tr>";
         return fila;
       }).join("") + "</tbody></table>";
       caja.hidden = false;

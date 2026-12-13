@@ -3154,3 +3154,30 @@ html, body { overflow-x: clip; }
   main table:not(.datos-tabla):not(.recibo-tabla) td, main table:not(.datos-tabla):not(.recibo-tabla) th { overflow-wrap: break-word; }
   iframe, video { max-width: 100%; }
 }
+
+/* ============================================================
+   ANATOMÍA ÚNICA DEL TABLERO Y COLUMNA DE HORA (13 dic 2026,
+   2ª pasada — capturas de Juanpa de las 12:23: sub-notas solo en
+   unas filas, el Detalle solo en GME, «Bono EE. UU. 10 años»
+   partido en dos líneas, y la hora de Actualizaciones pegada
+   al texto: «11:35La pieza…», medido 2 px contra 16 px de los
+   demás ítems)
+   ============================================================ */
+/* El nombre del indicador jamás se parte ni descuadra la
+   retícula: una línea; si no cabe, elipsis (la forma larga
+   vive en el Detalle de su fila). */
+.datos-tabla th[scope="row"] { overflow: hidden; }
+.dt-etq { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Columna de hora de las listas en vivo (Actualizaciones y En
+   seguimiento): ancho fijo y separación con margin-right, sin
+   depender del gap de flex: la hora y el texto jamás se tocan. */
+.ed-lista li, .ed-tambien-lista li { gap: 0; }
+.ed-hora { flex: none; min-width: 3.6rem; margin-right: 0.9rem; }
+.ed-lista li > span:last-child, .ed-tambien-lista li > span:last-child { min-width: 0; }
+@media (max-width: 620px) {
+  .datos-tabla thead th:nth-child(2) { width: 6rem; }
+  .datos-tabla thead th:nth-child(3) { width: 5.4rem; }
+  .datos-tabla thead th:nth-child(4) { width: 3.4rem; }
+  .dt-etq { font-size: 0.88rem; }
+  .ed-hora { min-width: 3.2rem; margin-right: 0.7rem; }
+}
