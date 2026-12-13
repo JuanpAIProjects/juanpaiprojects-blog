@@ -1015,6 +1015,13 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   .recibo-tabla tr { margin-bottom: 0.6rem; }
   .recibo-tabla td { white-space: normal; }
 }
+/* Recibo apilado en móvil: al ocultarse el thead, cada celda lleva su
+   etiqueta de columna (Esperado/Resultado) o el apilado se lee sin saber
+   qué es qué. Puerta del barrido total 12 dic 2026. */
+@media (max-width: 620px) {
+  .recibo-tabla td:nth-of-type(2)::before { content: "Esperado — "; font-weight: 700; color: var(--tinta); }
+  .recibo-tabla td:nth-of-type(3)::before { content: "Resultado — "; font-weight: 700; color: var(--tinta); }
+}
 
 /* (La variante de la tira dentro de la tarjeta de portada se
    retiró con esa tarjeta; en los posts de la serie manda el
