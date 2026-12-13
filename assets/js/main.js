@@ -1709,8 +1709,17 @@
         });
         if (!variacion && esVariacion(val)) {
           variacion = val;
-          if (i.nivel) val = String(i.nivel);
-          else { var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/); val = mf ? mf[1] : "—"; }
+          var nivelTxt = i.nivel ? String(i.nivel).trim() : "";
+          if (/^[$+\-−]?\d[\d.,]*\s*(%|pp)?$/.test(nivelTxt)) {
+            val = nivelTxt;
+          } else if (nivelTxt) {
+            // El «nivel» trae prosa (IPC: «−0.1% en el mes»): su token
+            // de variación va a Variación, el resto baja a contexto y
+            // Valor conserva la cifra original. Prosa en la celda de
+            // Valor = fila deformada (fila única, 13 dic 2026).
+            var mn = nivelTxt.match(/^([+−-]?\d+(?:[.,]\d+)?\s*(?:%|pp))\s*(.*)$/);
+            if (mn) { variacion = mn[1]; if (mn[2]) resto.push(mn[2]); }
+          } else { var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/); val = mf ? mf[1] : "—"; }
         }
         var ctx = resto.join(" · ");
         // PROTAGONISTA DEL DÍA (10 dic 2026): el motivo breve y
@@ -1735,13 +1744,23 @@
         }
         if (i.nocturno) ctx = "Sesión nocturna" + (ctx ? " · " + ctx : "");
         var claseVar = !variacion ? "" : (/^[-−]/.test(variacion) ? "var-neg" : (/^[+]/.test(variacion) ? "var-pos" : ""));
-        return "<tr>" +
-          '<th scope="row"><span class="dt-etq">' + esc(i.etiqueta) + "</span>" +
-          (ctx ? '<span class="dt-ctx">' + esc(ctx) + "</span>" : "") +
-          "</th>" +
+        var fila = "<tr>" +
+          '<th scope="row"><span class="dt-etq">' + esc(i.etiqueta) + "</span></th>" +
           '<td class="dt-val">' + esc(val) + "</td>" +
           '<td class="dt-var ' + claseVar + '">' + (variacion ? esc(variacion) : "—") + "</td>" +
           '<td class="dt-hora">' + (i.hora ? esc(i.hora) : "—") + "</td></tr>";
+        if (ctx) {
+          // FILA ÚNICA (13 dic 2026): el contexto NO vive dentro de la
+          // celda del indicador (la apretaba y la fila se deformaba):
+          // va en su propia fila de ancho completo bajo la fila, y si
+          // pasa de 90 caracteres, tras disclosure <details>.
+          fila += '<tr class="dt-ctx-fila"><td colspan="4">' +
+            (ctx.length > 90
+              ? '<details class="fila-detalle"><summary>Detalle</summary><p>' + esc(ctx) + "</p></details>"
+              : '<span class="dt-ctx">' + esc(ctx) + "</span>") +
+            "</td></tr>";
+        }
+        return fila;
       }).join("") + "</tbody></table>";
       caja.hidden = false;
       if (!mercadoTimer) {

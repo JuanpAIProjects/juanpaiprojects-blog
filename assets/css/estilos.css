@@ -3113,3 +3113,44 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 .nov-panel-sello{display:inline-block;animation:selloPulso .6s ease-out 1}
 @keyframes selloPulso{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.mv-tarjeta{animation:none}.nov-panel-sello{animation:none}}
+
+/* === FILA ÚNICA Y CERO OVERFLOW HORIZONTAL (13 dic 2026) ===
+   Defecto cazado por Juanpa en su iPhone: al hacer zoom out, todo el
+   contenido se veía en una franja a la izquierda con una banda crema
+   vacía a la derecha (overflow horizontal: la tabla de Datos de hoy no
+   podía encogerse por debajo del contenido nowrap de sus celdas y
+   empujaba el ancho de la página), y las filas del Tablero se
+   deformaban: el contexto largo vivía DENTRO de la celda del
+   indicador, la apretaba a una columna estrecha y la fila crecía sin
+   medida (GME: 114 px contra 48 px de una fila normal, medido en vivo).
+   Patrón único de fila para TODA tabla/lista de filas del sitio
+   (.datos-tabla, .pulso-lista, .recibo-tabla, .ed-lista): nombre a la
+   izquierda con min-width:0, cifras en tabular-nums, padding vertical
+   0.6rem y filete --borde-suave; el texto largo NUNCA dentro de la
+   celda: vive en su propia fila de ancho completo (.dt-ctx-fila) y,
+   si pasa de 90 caracteres, tras disclosure (.fila-detalle <details>).
+   Puerta permanente en qc-visible.py (check_filas_overflow). */
+html, body { overflow-x: clip; }
+.datos-tabla { table-layout: fixed; }
+.datos-tabla thead th:nth-child(2) { width: 9rem; }
+.datos-tabla thead th:nth-child(3) { width: 7.5rem; }
+.datos-tabla thead th:nth-child(4) { width: 4.6rem; }
+.datos-tabla tbody th, .datos-tabla tbody td { overflow-wrap: break-word; }
+.datos-tabla tbody tr:has(+ .dt-ctx-fila) th, .datos-tabla tbody tr:has(+ .dt-ctx-fila) td { border-bottom: none; padding-bottom: 0.2rem; }
+.dt-ctx-fila td { padding: 0 0.5rem 0.65rem 0; border-bottom: 1px solid var(--borde-suave); font-size: 0.82rem; font-weight: 400; color: var(--tinta-suave); line-height: 1.45; text-align: left !important; }
+.dt-ctx-fila .dt-ctx { display: inline; margin-top: 0; font-size: inherit; }
+.fila-detalle summary { cursor: pointer; font-weight: 700; color: var(--verde); font-size: 0.8rem; padding: 0.3rem 0; }
+.fila-detalle p { margin-top: 0.25rem; }
+.pulso-lista li { padding: 0.6rem 0; }
+.pulso-lista li > *, .ed-lista li > * { min-width: 0; }
+.pulso-etq, .cal-texto { overflow-wrap: break-word; }
+.pulso-val, .pulso-fecha { flex: none; white-space: nowrap; }
+.recibo-tabla th, .recibo-tabla td { padding: 0.6rem 0.5rem 0.6rem 0; }
+@media (max-width: 620px) {
+  .datos-tabla thead th:nth-child(2) { width: 6.4rem; }
+  .datos-tabla thead th:nth-child(3) { width: 5.6rem; }
+  .datos-tabla thead th:nth-child(4) { width: 3.6rem; }
+  main table:not(.datos-tabla):not(.recibo-tabla) { max-width: 100%; }
+  main table:not(.datos-tabla):not(.recibo-tabla) td, main table:not(.datos-tabla):not(.recibo-tabla) th { overflow-wrap: break-word; }
+  iframe, video { max-width: 100%; }
+}
