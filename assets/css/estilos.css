@@ -3091,3 +3091,25 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 #mapa-familia .pf-card:hover{transform:translateY(-3px)}
 @keyframes pfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){#mapa-familia .pf-card{animation:none;transition:none}#spot-card{transition:none}}
+
+/* ===== Sistema de movimiento de la casa (13 dic 2026) ===== */
+.mv-tarjeta{animation:pfIn .45s ease-out both}
+.mv-tarjeta:nth-child(2){animation-delay:.05s}
+.mv-tarjeta:nth-child(3){animation-delay:.10s}
+.mv-tarjeta:nth-child(4){animation-delay:.15s}
+.mv-tarjeta:nth-child(5){animation-delay:.20s}
+.mv-tarjeta:nth-child(6){animation-delay:.25s}
+.mv-tarjeta:nth-child(7){animation-delay:.30s}
+.mv-tarjeta:nth-child(8){animation-delay:.35s}
+.mv-tarjeta:nth-child(9){animation-delay:.40s}
+.mv-tarjeta:nth-child(10){animation-delay:.45s}
+.mv-tarjeta[hidden]{display:none}
+.btn-ver-todos{display:inline-block;margin-top:.9rem;font:inherit;font-weight:700;font-size:.92rem;color:var(--verde);background:none;border:1.5px solid var(--verde);border-radius:99px;padding:.5rem 1.1rem;cursor:pointer}
+.btn-ver-todos:hover{background:var(--verde);color:#fff}
+.fila-oculta{display:none}
+.archivo-cerrado .lista-posts{display:none}
+.archivo-mes[data-archivo-toggle]{cursor:pointer}
+.archivo-flecha{color:var(--verde)}
+.nov-panel-sello{display:inline-block;animation:selloPulso .6s ease-out 1}
+@keyframes selloPulso{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.mv-tarjeta{animation:none}.nov-panel-sello{animation:none}}

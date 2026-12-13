@@ -346,5 +346,5 @@
 <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
   <script defer src="assets/js/interactivo.js?v=5"></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
-</body>
+<script>(function(){document.querySelectorAll("table.int-tabla").forEach(function(tb){var rows=tb.querySelectorAll("tr");if(rows.length<=6)return;for(var i=6;i<rows.length;i++)rows[i].classList.add("fila-oculta");var b=document.createElement("button");b.type="button";b.className="btn-ver-todos";b.textContent="Ver todos";b.setAttribute("aria-expanded","false");b.addEventListener("click",function(){var ab=b.getAttribute("aria-expanded")==="true";for(var j=6;j<rows.length;j++)rows[j].classList.toggle("fila-oculta",ab);b.setAttribute("aria-expanded",String(!ab));b.textContent=ab?"Ver todos":"Ver menos";});tb.parentNode.insertBefore(b,tb.nextSibling);});})();</script></body>
 </html>

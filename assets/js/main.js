@@ -1825,10 +1825,10 @@
       }
       grupos[clave].posts.push(post);
     });
-    el.innerHTML = orden.map(function (clave) {
+    el.innerHTML = orden.map(function (clave, gi) {
       var g = grupos[clave];
       return (
-        '<div class="archivo-grupo"><h2 class="archivo-mes">' + esc(g.titulo) + "</h2>" +
+        '<div class="archivo-grupo' + (gi > 0 && !buscando ? ' archivo-cerrado' : '') + '"><h2 class="archivo-mes"' + (gi > 0 && !buscando ? ' data-archivo-toggle="1" role="button" tabindex="0"' : '') + '>' + esc(g.titulo) + (gi > 0 && !buscando ? ' <span class="archivo-flecha" aria-hidden="true">▾</span>' : '') + "</h2>" +
         '<div class="lista-posts">' + g.posts.map(filaPost).join("") + "</div></div>"
       );
     }).join("");

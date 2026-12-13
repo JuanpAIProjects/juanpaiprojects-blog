@@ -111,6 +111,22 @@
               : "Última sesión cerrada: " + fechaLarga(d.sesion));
       }
       caja.innerHTML = lista.map(tarjeta).join("");
+      var tarjetas = caja.querySelectorAll(".mv-tarjeta");
+      if (tarjetas.length > 3) {
+        for (var k = 3; k < tarjetas.length; k++) tarjetas[k].hidden = true;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-ver-todos";
+        btn.textContent = "Ver los 10 completos";
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", function () {
+          var abierto = btn.getAttribute("aria-expanded") === "true";
+          for (var k2 = 3; k2 < tarjetas.length; k2++) tarjetas[k2].hidden = abierto;
+          btn.setAttribute("aria-expanded", String(!abierto));
+          btn.textContent = abierto ? "Ver los 10 completos" : "Ver menos";
+        });
+        caja.parentNode.insertBefore(btn, caja.nextSibling);
+      }
     })
     .catch(function () { /* sin JSON, queda el texto base del HTML */ });
 })();
