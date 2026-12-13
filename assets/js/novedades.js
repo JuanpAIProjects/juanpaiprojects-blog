@@ -5,7 +5,7 @@
    1) LA CAMPANA: vive en la cabecera de todas las páginas. Lee /novedades.json
       (el archivo estático que las olas de los jobs actualizan) y pinta un
       contador de no leídas; lo leído vive SOLO en este dispositivo
-      (localStorage «jp-novedades-leidas-v1», como el progreso de El Piso).
+      (localStorage «jp-novedades-leidas-v1», como el progreso de JuanpAcierta).
       Abrir el panel marca todo como leído en este dispositivo.
    2) LA TARJETA DE INSTALACIÓN (#instala-app, solo en la portada): explica
       cómo poner el blog en la pantalla de inicio y deja activar los avisos
@@ -57,7 +57,7 @@
   }
 
   /* ============ 1) La campana de novedades ============ */
-  var ETIQUETAS = { post: "Post nuevo", cierre: "El Cierre", reto: "Reto de El Piso", breaking: "Última hora" };
+  var ETIQUETAS = { post: "Post nuevo", cierre: "JuanpAnota", reto: "Reto de JuanpAcierta", breaking: "Última hora" };
 
   function pintarCampana() {
     var interna = document.querySelector(".cabecera-interna");

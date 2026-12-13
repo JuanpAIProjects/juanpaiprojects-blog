@@ -135,7 +135,7 @@
   }
 
   // Chip de sección de una pieza del río: la serie manda cuando el
-  // post la trae (LA PREVIA, en dorado); si no, su tema.
+  // post la trae (JUANPANTICIPA, en dorado); si no, su tema.
   function chipSeccion(post) {
     if (post.serie) return '<span class="tema-chip serie-chip">' + esc(post.serie) + "</span>";
     return '<span class="tema-chip">' + esc(post.tema || "") + "</span>";
@@ -172,7 +172,7 @@
     var el = document.getElementById("rio-lista");
     if (!el || !Array.isArray(posts)) return;
     // EL RÍO ABRE CON LO DE HOY (pase v2, 9 dic 2026 — orden de
-    // Juanpa tras su captura: el río abría con LA PREVIA del 8 dic
+    // Juanpa tras su captura: el río abría con JUANPANTICIPA del 8 dic
     // y las cuatro piezas del 9 no se veían arriba). La causa: el
     // pintado EXCLUÍA las piezas de hoy (una deduplicación con el
     // mosaico llevada al extremo el 7 dic) y se fiaba del orden del
@@ -284,7 +284,7 @@
       }
       var tarjetas = [];
       // 1) La pieza del día, GRANDE: la primera pieza de hoy que
-      // no es el exprés (la principal) ni La Previa.
+      // no es el exprés (la principal) ni JuanpAnticipa.
       var deHoy = posts.filter(function (p) { return p && p.url && p.titulo && p.fecha === hoyMX && !p.expres; });
       var grande = null;
       deHoy.forEach(function (p) { if (!grande && p.tipo !== "previa") grande = p; });
@@ -304,16 +304,16 @@
             linea: corta(h.estado, 190), cuando: "" });
         });
       }
-      // 3) La Previa de hoy: tarjeta tipográfica (no tiene imagen
+      // 3) JuanpAnticipa de hoy: tarjeta tipográfica (no tiene imagen
       // en ningún JSON del sistema; no se inventa ninguna).
       deHoy.forEach(function (p) {
         if (p.tipo === "previa" && p !== grande) {
-          tarjetas.push({ post: p, imagen: "", kicker: "La Previa de hoy",
+          tarjetas.push({ post: p, imagen: "", kicker: "JuanpAnticipa de hoy",
             linea: "", cuando: "" });
         }
       });
       // 3b) Las demás piezas de hoy (noticias y tips del día que no
-      // son ni la grande ni La Previa): también son historias del
+      // son ni la grande ni JuanpAnticipa): también son historias del
       // día y entran como tarjetas normales — la sección no queda
       // con una sola tarjeta y el resto hueco (captura 10 dic).
       deHoy.forEach(function (p) {
@@ -524,9 +524,9 @@
   }
 
   // EL PULSO de la portada: tres columnas de datos vivos de la casa.
-  // macro.json — FRED vía la Terminal (lo produce La Previa cada
+  // macro.json — FRED vía la Terminal (lo produce JuanpAnticipa cada
   // mañana y lo refresca el breaking cuando ya empuja sus JSON);
-  // termometro.json — Kalshi vs Polymarket de La Previa, con la
+  // termometro.json — Kalshi vs Polymarket de JuanpAnticipa, con la
   // divergencia calculada aquí (10+ puntos se marca: es noticia);
   // calendario.json — la agenda verificada de hoy y lo que viene.
   // Cada columna se oculta si su JSON falla, viene vacío o no es
@@ -621,7 +621,7 @@
     // TERMÓMETRO DE LA FED (11 dic 2026): salió del Tablero — vive
     // como medidor visual en la sección «Termómetros» de la portada
     // (termometros.js + termometros.json, con el VIX y la curva).
-    // termometro.json sigue siendo el dato dueño de La Previa.
+    // termometro.json sigue siendo el dato dueño de JuanpAnticipa.
 
     // ÁNIMO DEL MERCADO: el panel «Ánimo» del Tablero se retiró
     // el 12 dic 2026 (caza de redundancias, orden de Juanpa): el
@@ -674,7 +674,7 @@
   }
 
   // LA SÍNTESIS DE LA CASA: la tira se pinta desde sintesis.json,
-  // que produce La Previa cada mañana. La síntesis llega YA
+  // que produce JuanpAnticipa cada mañana. La síntesis llega YA
   // escrita en voz de la casa desde el JSON; aquí solo se pinta.
   // Las probabilidades del mercado NO se pintan aquí: viven solo
   // en el Termómetro, su dueño único. El recibo muestra la última
@@ -683,7 +683,7 @@
   // LA SÍNTESIS DE LA CASA SALIÓ DE LA PORTADA (10 dic 2026, orden
   // de Juanpa): el bloque colapsó — del Tablero se pasa directo al
   // Río de Noticias. Su contenido, cuando vale, vive dentro de la
-  // pieza del día (La Previa), no como bloque propio en portada.
+  // pieza del día (JuanpAnticipa), no como bloque propio en portada.
   // pintarSintesis y el panel-sintesis se borraron en esta pasada.
 
   // TABLERO DE HOY (7 dic 2026, auditoría aplicada — progressive
@@ -978,7 +978,7 @@
 
   // Prueba viva de la tarjeta del JUANPALGORITMO en la vitrina de
   // la portada: su pieza más reciente (la última entrada de
-  // posts.json que no es de la serie LA PREVIA — el destacado y
+  // posts.json que no es de la serie JUANPANTICIPA — el destacado y
   // los recientes ya pintan posts[0]; aquí se nombra la pieza del
   // blog del día, que es lo que el motor publica). Sin pieza, la
   // línea queda oculta y la tarjeta conserva su texto y su enlace.
@@ -1502,7 +1502,7 @@
   // La sesión nocturna pertenece a la fecha de operación del día
   // siguiente: la noche que termina el martes ES la sesión del
   // martes. Feriados NYSE completos 2026–2027 (la misma lista de
-  // feriados-nyse-2026.md y del PASO 0 de La Previa para 2027);
+  // feriados-nyse-2026.md y del PASO 0 de JuanpAnticipa para 2027);
   // cierres tempranos: la regular termina 13:00 ET y la extendida
   // 17:00 ET.
   var FERIADOS_NYSE = {
@@ -1730,7 +1730,7 @@
     }).catch(function () { caja.hidden = true; });
   }
 
-  // Marcador del registro en la tarjeta de LA PREVIA de la
+  // Marcador del registro en la tarjeta de JUANPANTICIPA de la
   // portada: conteos reales desde pronosticos.json (totales del
   // registro completo, eventos + contenido). Regla de la casa:
   // el % se oculta hasta 20+ calificados de una sección, así que
@@ -1786,7 +1786,7 @@
 
   // Archivo buscable (4 dic 2026): buscador por texto y filtro
   // por serie 100% cliente sobre posts.json. La «serie» de cada
-  // post es su campo «serie» cuando lo trae (LA PREVIA); los posts
+  // post es su campo «serie» cuando lo trae (JUANPANTICIPA); los posts
   // sin serie se agrupan por su «tema», el campo que sí traen
   // todos — no se inventa ningún dato. Los filtros ?tema=/?tipo=
   // de los enlaces del pie siguen aplicando como base.
@@ -1898,7 +1898,7 @@
   // escribe antes y se califica a la vista» + el enlace a
   // pronosticos.html, sin cifras por la decisión de Juanpa del
   // 27 nov 2026 — vive ahora como HTML fijo al pie de la tarjeta
-  // única de LA PREVIA.)
+  // única de JUANPANTICIPA.)
 
   // Línea compacta «La pieza de hoy también en…» (portada): los
   // iconos ya vienen en el HTML enlazando a cada perfil; aquí solo
@@ -1971,17 +1971,17 @@
     });
   }
 
-  // El checkbox «Quiero también LA PREVIA» del formulario principal
+  // El checkbox «Quiero también JUANPANTICIPA» del formulario principal
   // (#sib-form): el formulario de Brevo del newsletter NO trae ese
   // campo — su definición solo tiene FRECUENCIA, ULTIMAHORA y EMAIL,
   // así que la casilla era decorativa (probado de punta a punta el
   // 2 dic 2026: el contacto de prueba entró a la lista maestra sin
-  // rastro de la casilla y sin entrar a La Previa). Cableado real:
+  // rastro de la casilla y sin entrar a JuanpAnticipa). Cableado real:
   // si la casilla va marcada, el mismo correo se envía también al
-  // formulario propio de La Previa de la página (#previa-form), la
+  // formulario propio de JuanpAnticipa de la página (#previa-form), la
   // ruta probada — quien la marca recibe el correo de confirmación
-  // de La Previa y, al confirmarlo, entra a su lista, exactamente
-  // como si se hubiera suscrito en el formulario de La Previa.
+  // de JuanpAnticipa y, al confirmarlo, entra a su lista, exactamente
+  // como si se hubiera suscrito en el formulario de JuanpAnticipa.
   function activarEspejoPrevia() {
     var form = document.getElementById("sib-form");
     if (!form) return;
@@ -2229,7 +2229,7 @@
   // URL con #ancla): el salto nativo del navegador ocurre en cuanto
   // parsea el destino, ANTES de que las secciones dinámicas de la
   // página terminen de pintarse. En la portada, la banda de última
-  // hora, el titular de la tarjeta de La Previa, «En desarrollo»,
+  // hora, el titular de la tarjeta de JuanpAnticipa, «En desarrollo»,
   // el destacado y los recientes arrancan ocultos o vacíos
   // y CRECEN cuando llega su JSON: el destino se desplaza hacia
   // abajo después del salto y el visitante aterriza pantallas arriba

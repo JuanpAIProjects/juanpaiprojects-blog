@@ -2972,31 +2972,11 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 }
 
 /* Índice Juanp (pasada 6, 12 dic 2026) */
-.indice-juanp{display:flex;align-items:center;gap:.45rem;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin-top:1.4rem}
-.ij-viewport{height:3.3em;overflow:hidden;cursor:pointer;position:relative}
-#ij-viewport{touch-action:none}
-.indice-juanp .ij-viewport{border-left:3px solid var(--verde);padding-left:.55rem}
 
-.ij-fijo{color:var(--tinta);text-transform:uppercase;letter-spacing:.07em}
-.ij-lista{transition:transform .7s cubic-bezier(.25,.9,.25,1)}
-.ij-item{height:1.1em;display:flex;align-items:center;white-space:nowrap;color:var(--tinta-suave);opacity:.22;transform:scale(.78);transform-origin:left center;transition:opacity .45s ease,transform .45s ease,color .45s ease;cursor:pointer}
 
-.ij-item.ij-vecino{opacity:.5;transform:scale(.9)}
 
-.ij-item.ij-on{color:var(--verde);opacity:1;transform:scale(1)}
-.ij-pista{font-size:.85rem;opacity:.75;margin:.5rem 0 1rem}
-.ij-card{max-width:46rem;margin-bottom:1.6rem}
 .piso-titulo{font-family:Archivo,sans-serif;font-weight:800;font-size:1.15rem;margin:1.6rem 0 .4rem}
-.ij-mini{display:inline-flex;align-items:center;gap:.4rem;font-family:Archivo,sans-serif;font-weight:800;text-decoration:none;margin-top:.6rem}
-.ij-mini{background:var(--crema-2);border:1px solid var(--borde);border-radius:999px;padding:.35rem 1.05rem;gap:.55rem;box-shadow:0 1px 2px rgba(0,52,63,.06);transition:border-color .3s ease,box-shadow .3s ease}
-.ij-mini:hover{border-color:var(--verde);box-shadow:0 2px 10px rgba(0,52,63,.10)}
-.ij-mini{font-size:.98rem;line-height:1.1}
-.ij-mini .ij-viewport{font-size:1em;height:3.3em;border-left:2px solid var(--verde);padding-left:.55rem}
-.ij-mini .ij-fijo{display:flex;align-items:center;height:3.3em;letter-spacing:.12em}
-.ij-mini>span:last-child{font-weight:700;font-size:.92rem}
-@media (prefers-reduced-motion: reduce){.ij-lista{transition:none}}
 
-@media (prefers-reduced-motion: reduce){.ij-item{transition:none}}
 
 /* ============================================================
    RENDIMIENTO — RESERVA DE ESPACIO + PINTADO DIFERIDO (12 dic 2026)
@@ -3062,3 +3042,19 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 /* La sección de instalación no necesita el aire completo de .seccion:
    es una invitación, no un capítulo. Barrido 13 dic 2026. */
 #instala-app { padding: 1.1rem 0; }
+
+/* ===== Menú Juanpaverse (13 dic 2026) ===== */
+
+
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:90;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+

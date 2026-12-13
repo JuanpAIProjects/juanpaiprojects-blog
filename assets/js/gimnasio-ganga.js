@@ -1,4 +1,4 @@
-/* GANGA O TRAMPA — El Piso.
+/* GANGA O TRAMPA — JuanpAcierta.
    Las rondas salen del valuacion.json REAL del semáforo de la casa: si
    una empresa no está en el archivo sellado con P/E válido, no entra.
    El semáforo sella por P/E: <15 ganga · 15–25 en rango · 25–40 cara ·

@@ -48,18 +48,18 @@
   <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
   <style>
   /* CSS CRITICO DE PORTADA (12 dic 2026, 2a pasada de rendimiento):
-     lo above-the-fold de estilos.css?v=62 en linea (variables y base,
-     cabecera, masthead, mini-rueda Juanp, cinta, historia principal y
+     lo above-the-fold de estilos.css?v=63 en linea (variables y base,
+     cabecera, masthead, mapa Juanp, cinta, historia principal y
      su reserva anti-CLS, en claro y en oscuro) para pintar sin esperar
      la hoja completa, que carga diferida justo despues. Las reglas son
      COPIA EXACTA de estilos.css: al cargar la hoja, la cascada queda
      identica. Si una pasada toca reglas de esos ambitos en estilos.css,
      re-extrae este bloque en la misma pasada. Puerta en canon-blog.md. */
 @font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
-:root{--crema:#EFE6D5;--crema-2:#F8F3E6;--crema-3:#E9DFC6;--hover:#F4EDDB;--tinta:#00343F;--tinta-2:#0B4A57;--tinta-suave:#33555F;--tinta-tenue:#4A6572;--dorado:#7C5A0B;--verde:#1D6A4A;--verde-oscuro:#144E35;--verde-claro:#2E7D5B;--coral:#C02812;--sobre-tinta:#C9D8CE;--sobre-tinta-tenue:#93ACA0;--borde:#D8CBA9;--borde-suave:#E2D7B9;--cabecera-fondo:rgba(239,230,213,0.97);--titular:"Archivo","Inter",-apple-system,"Segoe UI",sans-serif;--sans:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ancho:1140px;--radio:16px;--sombra:0 12px 32px rgba(0,52,63,0.10)}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:160px}body{background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}::selection{background:var(--verde);color:var(--crema-2)}img{max-width:100%;height:auto;display:block}a:focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:6px}.contenedor{width:min(var(--ancho),100% - 3rem);margin-inline:auto}:root{--fs-display:clamp(2.6rem,6.4vw,4.5rem);--fs-h1:clamp(2rem,4.6vw,3.05rem);--fs-h2:1.4rem;--fs-h3:1.12rem;--fs-base:17px;--esp-1:0.25rem;--esp-2:0.5rem;--esp-3:0.75rem;--esp-4:1rem;--esp-5:1.5rem;--esp-6:2.5rem;--transicion:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}.boton,.boton-solido{min-height:44px}.cabecera{position:sticky;top:0;z-index:50;background:var(--cabecera-fondo);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--borde-suave)}.cabecera-interna{display:flex;flex-wrap:wrap;align-items:center;gap:0.85rem 1.5rem;padding:0.85rem 0 0.75rem;transition:padding 0.25s ease,gap 0.25s ease}.marca{display:inline-flex;align-items:center;text-decoration:none;flex:none;order:1}.marca-completa{display:block;line-height:0}.marca-completa img{display:block;width:58px;height:58px;max-width:none}.marca-foco{display:none;width:48px;height:39px;overflow:hidden;border-radius:9px;line-height:0}.marca-foco img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}.cabecera-interna>.nav-boton{order:2;margin-left:auto;flex:none;color:var(--crema);padding:0.55rem 1.15rem}.cabecera-interna>.nav-boton:hover{color:var(--crema);background:var(--verde-oscuro)}.nav{display:flex;align-items:center;gap:1.6rem;flex:1 1 100%;order:3;flex-wrap:wrap;row-gap:0.35rem}.nav a{font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:var(--tinta-suave);transition:color 0.2s ease}.nav a:hover{color:var(--verde)}.cabecera.compacto .cabecera-interna{flex-wrap:nowrap;gap:0.9rem;padding:0.45rem 0}.cabecera.compacto .marca-completa{display:none}.cabecera.compacto .marca-foco{display:block}.cabecera.compacto .nav{order:2;flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:1.1rem}.cabecera.compacto .nav::-webkit-scrollbar{display:none}.cabecera.compacto .nav a{white-space:nowrap;flex:0 0 auto;font-size:0.8rem}.cabecera.compacto .nav-boton{order:3;margin-left:0;padding:0.4rem 0.85rem;font-size:0.8rem}.boton{display:inline-block;font-family:var(--sans);font-size:0.88rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;padding:0.8rem 1.5rem;border-radius:999px;cursor:pointer;transition:background 0.2s ease,color 0.2s ease,border-color 0.2s ease,transform 0.2s ease}.boton-solido{background:var(--verde);color:#FFF8EC;border:1.5px solid var(--verde)}.boton-solido:hover{background:var(--verde-oscuro);border-color:var(--verde-oscuro);transform:translateY(-1px)}.boton-contorno{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}.boton-contorno:hover{background:var(--tinta);color:var(--crema);transform:translateY(-1px)}.boton-claro{background:transparent;color:var(--crema);border:1.5px solid rgba(239,230,213,0.55)}.boton-claro:hover{background:var(--crema);color:var(--tinta)}.enlace-suave{font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--tinta-tenue);text-decoration:none;white-space:nowrap;transition:color 0.2s ease}.enlace-suave:hover{color:var(--verde)}.enlace-leer{font-weight:700;color:var(--verde);text-decoration:none}.enlace-leer:hover{color:var(--verde-oscuro);text-decoration:underline;text-underline-offset:4px}.ultima-hora{display:flex;align-items:center;gap:1.1rem;background:var(--crema-2);border:1px solid var(--borde);border-left:5px solid var(--coral);border-radius:12px;padding:1rem 1.3rem;text-decoration:none;box-shadow:0 4px 18px rgba(0,52,63,0.06);transition:border-color 0.2s ease,transform 0.2s ease}.ultima-hora:hover{border-color:var(--coral);transform:translateY(-1px)}.ultima-hora[hidden]{display:none}.uh-punto{width:8px;height:8px;border-radius:50%;background:#FFFFFF;animation:uh-pulso 1.6s ease-in-out infinite}@keyframes uh-pulso{0%,100%{opacity:1}50%{opacity:0.25}}.ed-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--tinta);color:#FFFFFF;font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.35rem 0.7rem;border-radius:6px;white-space:nowrap}.ed-lista{list-style:none;margin-top:0.9rem;border-top:1px solid var(--borde-suave)}.ed-lista li{display:flex;gap:0.9rem;padding:0.55rem 0;border-bottom:1px solid var(--borde-suave);line-height:1.45}.ed-lista li:last-child{border-bottom:none}.ed-hora{font-weight:700;color:var(--verde);white-space:nowrap;font-size:0.9rem;padding-top:0.05rem}.ed-revision{margin-top:0.7rem;font-size:0.82rem;color:var(--tinta-tenue)}.ed-tambien{margin-top:1rem}.ed-tambien-titulo{font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--tinta-tenue);margin-bottom:0.4rem}.ed-tambien-lista{list-style:none}.ed-tambien-lista li{display:flex;gap:0.9rem;padding:0.45rem 0;line-height:1.45}.ed-tambien-lista .ed-t-titulo{font-weight:700;color:var(--tinta)}.ed-tambien-lista a.ed-t-titulo{text-decoration:none}.ed-tambien-lista a.ed-t-titulo:hover{color:var(--verde)}.ed-tambien-lista .ed-t-estado{color:var(--tinta-suave)}.hero-racha{margin-top:1rem;font-size:0.92rem;font-weight:600;color:var(--tinta-suave)}.hero-racha strong{color:var(--dorado);font-weight:800}.enlace-leer{color:var(--verde);font-weight:700;text-decoration:none}.enlace-leer:hover{text-decoration:underline}html.con-js .revelar{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease}html.con-js .revelar.visible{opacity:1;transform:none}@media (max-width:620px){.cabecera-interna>.nav-boton{padding:0.45rem 0.9rem;font-size:0.78rem}.cabecera.compacto .nav-boton{padding:0.34rem 0.7rem;font-size:0.74rem}body{font-size:16px}.contenedor{width:calc(100% - 2.2rem)}.cabecera-interna{gap:0.7rem 1rem;padding:0.7rem 0 0.65rem}.marca-completa img{width:50px;height:50px}.marca-foco{width:40px;height:32px;border-radius:8px}.nav{gap:0.85rem;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{font-size:0.76rem;letter-spacing:0.05em;white-space:nowrap;padding:0.55rem 0}.nav a.nav-inicio{display:none}.cabecera.compacto .cabecera-interna{gap:0.6rem;padding:0.4rem 0}.cabecera.compacto .nav{gap:0.85rem}.cabecera.compacto .nav a{font-size:0.78rem}.ultima-hora{flex-wrap:wrap;gap:0.7rem}.ed-badge{white-space:normal}}@media (max-width:430px){.marca-completa img{width:46px;height:46px}.nav{gap:0.8rem}.nav a{font-size:0.74rem;letter-spacing:0.02em}.cabecera.compacto .nav{gap:0.75rem}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}html.con-js .revelar{opacity:1;transform:none}}.masthead-tag{display:flex;align-items:baseline;justify-content:space-between;gap:0.6rem 1.6rem;flex-wrap:wrap;padding-top:0.95rem}.mast-tag{font-size:0.97rem;color:var(--tinta-suave)}.mast-tag strong{color:var(--verde)}.mast-racha{margin-top:0;white-space:nowrap}.principal{border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta);padding:1.35rem 0 1.5rem;margin-top:1.05rem}.principal[hidden]{display:none}.principal-sello{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.74rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--coral)}.principal-punto{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:uh-pulso 1.6s ease-in-out infinite}.principal-hora{color:var(--tinta-tenue);font-weight:600;letter-spacing:0.02em;text-transform:none;white-space:nowrap}.principal-titulo{font-family:var(--titular);font-weight:900;font-size:clamp(2.05rem,6vw,3.35rem);line-height:1.07;letter-spacing:-0.01em;color:var(--tinta);margin-top:0.55rem;max-width:22ch}.principal-bajada{margin-top:0.75rem;font-size:1.1rem;line-height:1.55;color:var(--tinta-suave);max-width:46rem}.principal-leer{margin-top:0.85rem}.principal-vivo{margin-top:1.25rem;border-top:1px solid var(--borde);padding-top:0.85rem;max-width:52rem}.vivo-titulo{font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--tinta-tenue);margin-bottom:0.35rem}.principal-vivo .ed-lista{margin-top:0.3rem;border-top:none}.principal-vivo .ed-tambien{margin-top:0.9rem}@media (max-width:620px){.masthead-tag{padding-top:0.8rem}.mast-racha{white-space:normal}.principal{padding:1.1rem 0 1.25rem;margin-top:0.9rem}.principal-bajada{font-size:1.02rem}}@media (max-width:430px){.principal-sello{flex-wrap:wrap}.principal-hora{white-space:normal}}.cabecera .cabecera-interna>a.nav-boton{background:transparent;border:1.5px solid var(--tinta);color:var(--tinta)}.cabecera .cabecera-interna>a.nav-boton:hover{background:var(--tinta);border-color:var(--tinta);color:var(--crema)}.cabecera.compacto .nav{padding-right:1.4rem;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 88%,transparent 100%)}@media (max-width:620px){.nav{padding-right:1.2rem;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 88%,transparent 100%)}}.cinta{background:var(--tinta);color:var(--crema);border-radius:14px;padding:0.65rem 0.95rem 0.75rem;margin-top:0.9rem;font-variant-numeric:tabular-nums}.cinta[hidden]{display:none}.cinta-cab{display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.8rem;margin-bottom:0.45rem}.cinta-sesion{font-family:var(--titular);font-weight:800;font-size:0.74rem;letter-spacing:0.07em;text-transform:uppercase;white-space:nowrap;color:var(--tinta);background:var(--crema);border-radius:999px;padding:0.22rem 0.65rem}.cinta-sello{font-family:var(--titular);font-weight:800;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--sobre-tinta);white-space:nowrap}.cinta-items{display:flex;flex-wrap:nowrap;gap:0.25rem 1.3rem;overflow-x:auto;padding-bottom:0.15rem;scrollbar-width:thin;scrollbar-color:var(--sobre-tinta-tenue) transparent}.cinta-item{white-space:nowrap;font-size:0.95rem}.cinta-etq{color:var(--sobre-tinta);font-size:0.88rem}.cinta-cifra{font-weight:800;color:var(--crema)}.cinta-var{font-weight:700}.cinta .var-pos{color:#7BDCA9}.cinta .var-neg{color:#FF9D8A}@media (max-width:620px){.cinta{padding:0.6rem 0.8rem 0.7rem}.cinta-item{font-size:0.9rem}}@media (prefers-color-scheme:dark){:root{--crema:#062A33;--crema-2:#0B3A45;--crema-3:#0B4A57;--tinta:#EFE6D5;--tinta-suave:#C9D8CE;--tinta-tenue:#93ACA0;--borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;--verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;--coral:#FFA08A;--dorado:#DFA92E;--cabecera-fondo:rgba(4,32,40,0.97)}body{background:var(--crema);color:var(--tinta)}.cinta{background:#0B3A45;color:#EFE6D5}.cinta-cifra{color:#EFE6D5}.boton-claro{color:#EFE6D5;border-color:rgba(239,230,213,0.55)}.boton-claro:hover{background:#EFE6D5;color:#00343F}.boton-solido{color:#052A1E}.ed-badge{background:#0B4A57;color:#EFE6D5}}.nov-campana{order:2;margin-left:auto;flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2);color:var(--tinta);cursor:pointer}.nov-campana:hover{background:var(--hover);color:var(--verde)}.cabecera-interna>.nov-campana+.nav-boton{margin-left:0}.nov-globo{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--verde);color:var(--crema-2);font-size:11.5px;font-weight:700;line-height:20px;text-align:center;box-shadow:0 2px 8px rgba(0,52,63,0.3)}@media (prefers-color-scheme:dark){.nov-globo{color:#052A1E}}.ij-viewport{height:3.3em;overflow:hidden;cursor:pointer;position:relative}.ij-fijo{color:var(--tinta);text-transform:uppercase;letter-spacing:.07em}.ij-lista{transition:transform .7s cubic-bezier(.25,.9,.25,1)}.ij-item{height:1.1em;display:flex;align-items:center;white-space:nowrap;color:var(--tinta-suave);opacity:.22;transform:scale(.78);transform-origin:left center;transition:opacity .45s ease,transform .45s ease,color .45s ease;cursor:pointer}.ij-item.ij-vecino{opacity:.5;transform:scale(.9)}.ij-item.ij-on{color:var(--verde);opacity:1;transform:scale(1)}.ij-mini{display:inline-flex;align-items:center;gap:.4rem;font-family:Archivo,sans-serif;font-weight:800;text-decoration:none;margin-top:.6rem}.ij-mini{background:var(--crema-2);border:1px solid var(--borde);border-radius:999px;padding:.35rem 1.05rem;gap:.55rem;box-shadow:0 1px 2px rgba(0,52,63,.06);transition:border-color .3s ease,box-shadow .3s ease}.ij-mini:hover{border-color:var(--verde);box-shadow:0 2px 10px rgba(0,52,63,.10)}.ij-mini{font-size:.98rem;line-height:1.1}.ij-mini .ij-viewport{font-size:1em;height:3.3em;border-left:2px solid var(--verde);padding-left:.55rem}.ij-mini .ij-fijo{display:flex;align-items:center;height:3.3em;letter-spacing:.12em}.ij-mini>span:last-child{font-weight:700;font-size:.92rem}@media (prefers-reduced-motion:reduce){.ij-lista{transition:none}}@media (prefers-reduced-motion:reduce){.ij-item{transition:none}}section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){min-height:5.4rem}section[aria-label="Cinta de mercados"].sin-reserva{min-height:0}section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva){min-height:12rem}section[aria-label="Historia principal"].sin-reserva{min-height:0}@media (max-width:620px){section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){min-height:6.4rem}section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva){min-height:14rem}}
+:root{--crema:#EFE6D5;--crema-2:#F8F3E6;--crema-3:#E9DFC6;--hover:#F4EDDB;--tinta:#00343F;--tinta-2:#0B4A57;--tinta-suave:#33555F;--tinta-tenue:#4A6572;--dorado:#7C5A0B;--verde:#1D6A4A;--verde-oscuro:#144E35;--verde-claro:#2E7D5B;--coral:#C02812;--sobre-tinta:#C9D8CE;--sobre-tinta-tenue:#93ACA0;--borde:#D8CBA9;--borde-suave:#E2D7B9;--cabecera-fondo:rgba(239,230,213,0.97);--titular:"Archivo","Inter",-apple-system,"Segoe UI",sans-serif;--sans:"Inter",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--ancho:1140px;--radio:16px;--sombra:0 12px 32px rgba(0,52,63,0.10)}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:160px}body{background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}::selection{background:var(--verde);color:var(--crema-2)}img{max-width:100%;height:auto;display:block}a:focus-visible{outline:3px solid var(--verde);outline-offset:3px;border-radius:6px}.contenedor{width:min(var(--ancho),100% - 3rem);margin-inline:auto}:root{--fs-display:clamp(2.6rem,6.4vw,4.5rem);--fs-h1:clamp(2rem,4.6vw,3.05rem);--fs-h2:1.4rem;--fs-h3:1.12rem;--fs-base:17px;--esp-1:0.25rem;--esp-2:0.5rem;--esp-3:0.75rem;--esp-4:1rem;--esp-5:1.5rem;--esp-6:2.5rem;--transicion:color .18s ease,background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}.boton,.boton-solido{min-height:44px}.cabecera{position:sticky;top:0;z-index:50;background:var(--cabecera-fondo);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--borde-suave)}.cabecera-interna{display:flex;flex-wrap:wrap;align-items:center;gap:0.85rem 1.5rem;padding:0.85rem 0 0.75rem;transition:padding 0.25s ease,gap 0.25s ease}.marca{display:inline-flex;align-items:center;text-decoration:none;flex:none;order:1}.marca-completa{display:block;line-height:0}.marca-completa img{display:block;width:58px;height:58px;max-width:none}.marca-foco{display:none;width:48px;height:39px;overflow:hidden;border-radius:9px;line-height:0}.marca-foco img{display:block;width:100%;height:100%;max-width:none;object-fit:cover}.cabecera-interna>.nav-boton{order:2;margin-left:auto;flex:none;color:var(--crema);padding:0.55rem 1.15rem}.cabecera-interna>.nav-boton:hover{color:var(--crema);background:var(--verde-oscuro)}.nav{display:flex;align-items:center;gap:1.6rem;flex:1 1 100%;order:3;flex-wrap:wrap;row-gap:0.35rem}.nav a{font-size:0.85rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:var(--tinta-suave);transition:color 0.2s ease}.nav a:hover{color:var(--verde)}.cabecera.compacto .cabecera-interna{flex-wrap:nowrap;gap:0.9rem;padding:0.45rem 0}.cabecera.compacto .marca-completa{display:none}.cabecera.compacto .marca-foco{display:block}.cabecera.compacto .nav{order:2;flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:1.1rem}.cabecera.compacto .nav::-webkit-scrollbar{display:none}.cabecera.compacto .nav a{white-space:nowrap;flex:0 0 auto;font-size:0.8rem}.cabecera.compacto .nav-boton{order:3;margin-left:0;padding:0.4rem 0.85rem;font-size:0.8rem}.boton{display:inline-block;font-family:var(--sans);font-size:0.88rem;font-weight:600;letter-spacing:0.03em;text-decoration:none;padding:0.8rem 1.5rem;border-radius:999px;cursor:pointer;transition:background 0.2s ease,color 0.2s ease,border-color 0.2s ease,transform 0.2s ease}.boton-solido{background:var(--verde);color:#FFF8EC;border:1.5px solid var(--verde)}.boton-solido:hover{background:var(--verde-oscuro);border-color:var(--verde-oscuro);transform:translateY(-1px)}.boton-contorno{background:transparent;color:var(--tinta);border:1.5px solid var(--tinta)}.boton-contorno:hover{background:var(--tinta);color:var(--crema);transform:translateY(-1px)}.boton-claro{background:transparent;color:var(--crema);border:1.5px solid rgba(239,230,213,0.55)}.boton-claro:hover{background:var(--crema);color:var(--tinta)}.enlace-suave{font-size:0.85rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--tinta-tenue);text-decoration:none;white-space:nowrap;transition:color 0.2s ease}.enlace-suave:hover{color:var(--verde)}.enlace-leer{font-weight:700;color:var(--verde);text-decoration:none}.enlace-leer:hover{color:var(--verde-oscuro);text-decoration:underline;text-underline-offset:4px}.ultima-hora{display:flex;align-items:center;gap:1.1rem;background:var(--crema-2);border:1px solid var(--borde);border-left:5px solid var(--coral);border-radius:12px;padding:1rem 1.3rem;text-decoration:none;box-shadow:0 4px 18px rgba(0,52,63,0.06);transition:border-color 0.2s ease,transform 0.2s ease}.ultima-hora:hover{border-color:var(--coral);transform:translateY(-1px)}.ultima-hora[hidden]{display:none}.uh-punto{width:8px;height:8px;border-radius:50%;background:#FFFFFF;animation:uh-pulso 1.6s ease-in-out infinite}@keyframes uh-pulso{0%,100%{opacity:1}50%{opacity:0.25}}.ed-badge{display:inline-flex;align-items:center;gap:0.5rem;background:var(--tinta);color:#FFFFFF;font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;padding:0.35rem 0.7rem;border-radius:6px;white-space:nowrap}.ed-lista{list-style:none;margin-top:0.9rem;border-top:1px solid var(--borde-suave)}.ed-lista li{display:flex;gap:0.9rem;padding:0.55rem 0;border-bottom:1px solid var(--borde-suave);line-height:1.45}.ed-lista li:last-child{border-bottom:none}.ed-hora{font-weight:700;color:var(--verde);white-space:nowrap;font-size:0.9rem;padding-top:0.05rem}.ed-revision{margin-top:0.7rem;font-size:0.82rem;color:var(--tinta-tenue)}.ed-tambien{margin-top:1rem}.ed-tambien-titulo{font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--tinta-tenue);margin-bottom:0.4rem}.ed-tambien-lista{list-style:none}.ed-tambien-lista li{display:flex;gap:0.9rem;padding:0.45rem 0;line-height:1.45}.ed-tambien-lista .ed-t-titulo{font-weight:700;color:var(--tinta)}.ed-tambien-lista a.ed-t-titulo{text-decoration:none}.ed-tambien-lista a.ed-t-titulo:hover{color:var(--verde)}.ed-tambien-lista .ed-t-estado{color:var(--tinta-suave)}.hero-racha{margin-top:1rem;font-size:0.92rem;font-weight:600;color:var(--tinta-suave)}.hero-racha strong{color:var(--dorado);font-weight:800}.enlace-leer{color:var(--verde);font-weight:700;text-decoration:none}.enlace-leer:hover{text-decoration:underline}html.con-js .revelar{opacity:0;transform:translateY(16px);transition:opacity 0.7s ease,transform 0.7s ease}html.con-js .revelar.visible{opacity:1;transform:none}@media (max-width:620px){.cabecera-interna>.nav-boton{padding:0.45rem 0.9rem;font-size:0.78rem}.cabecera.compacto .nav-boton{padding:0.34rem 0.7rem;font-size:0.74rem}body{font-size:16px}.contenedor{width:calc(100% - 2.2rem)}.cabecera-interna{gap:0.7rem 1rem;padding:0.7rem 0 0.65rem}.marca-completa img{width:50px;height:50px}.marca-foco{width:40px;height:32px;border-radius:8px}.nav{gap:0.85rem;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{font-size:0.76rem;letter-spacing:0.05em;white-space:nowrap;padding:0.55rem 0}.nav a.nav-inicio{display:none}.cabecera.compacto .cabecera-interna{gap:0.6rem;padding:0.4rem 0}.cabecera.compacto .nav{gap:0.85rem}.cabecera.compacto .nav a{font-size:0.78rem}.ultima-hora{flex-wrap:wrap;gap:0.7rem}.ed-badge{white-space:normal}}@media (max-width:430px){.marca-completa img{width:46px;height:46px}.nav{gap:0.8rem}.nav a{font-size:0.74rem;letter-spacing:0.02em}.cabecera.compacto .nav{gap:0.75rem}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}html.con-js .revelar{opacity:1;transform:none}}.masthead-tag{display:flex;align-items:baseline;justify-content:space-between;gap:0.6rem 1.6rem;flex-wrap:wrap;padding-top:0.95rem}.mast-tag{font-size:0.97rem;color:var(--tinta-suave)}.mast-tag strong{color:var(--verde)}.mast-racha{margin-top:0;white-space:nowrap}.principal{border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta);padding:1.35rem 0 1.5rem;margin-top:1.05rem}.principal[hidden]{display:none}.principal-sello{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.74rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--coral)}.principal-punto{width:8px;height:8px;border-radius:50%;background:var(--coral);animation:uh-pulso 1.6s ease-in-out infinite}.principal-hora{color:var(--tinta-tenue);font-weight:600;letter-spacing:0.02em;text-transform:none;white-space:nowrap}.principal-titulo{font-family:var(--titular);font-weight:900;font-size:clamp(2.05rem,6vw,3.35rem);line-height:1.07;letter-spacing:-0.01em;color:var(--tinta);margin-top:0.55rem;max-width:22ch}.principal-bajada{margin-top:0.75rem;font-size:1.1rem;line-height:1.55;color:var(--tinta-suave);max-width:46rem}.principal-leer{margin-top:0.85rem}.principal-vivo{margin-top:1.25rem;border-top:1px solid var(--borde);padding-top:0.85rem;max-width:52rem}.vivo-titulo{font-size:0.72rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--tinta-tenue);margin-bottom:0.35rem}.principal-vivo .ed-lista{margin-top:0.3rem;border-top:none}.principal-vivo .ed-tambien{margin-top:0.9rem}@media (max-width:620px){.masthead-tag{padding-top:0.8rem}.mast-racha{white-space:normal}.principal{padding:1.1rem 0 1.25rem;margin-top:0.9rem}.principal-bajada{font-size:1.02rem}}@media (max-width:430px){.principal-sello{flex-wrap:wrap}.principal-hora{white-space:normal}}.cabecera .cabecera-interna>a.nav-boton{background:transparent;border:1.5px solid var(--tinta);color:var(--tinta)}.cabecera .cabecera-interna>a.nav-boton:hover{background:var(--tinta);border-color:var(--tinta);color:var(--crema)}.cabecera.compacto .nav{padding-right:1.4rem;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 88%,transparent 100%)}@media (max-width:620px){.nav{padding-right:1.2rem;-webkit-mask-image:linear-gradient(to right,#000 88%,transparent 100%);mask-image:linear-gradient(to right,#000 88%,transparent 100%)}}.cinta{background:var(--tinta);color:var(--crema);border-radius:14px;padding:0.65rem 0.95rem 0.75rem;margin-top:0.9rem;font-variant-numeric:tabular-nums}.cinta[hidden]{display:none}.cinta-cab{display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.8rem;margin-bottom:0.45rem}.cinta-sesion{font-family:var(--titular);font-weight:800;font-size:0.74rem;letter-spacing:0.07em;text-transform:uppercase;white-space:nowrap;color:var(--tinta);background:var(--crema);border-radius:999px;padding:0.22rem 0.65rem}.cinta-sello{font-family:var(--titular);font-weight:800;font-size:0.78rem;letter-spacing:0.07em;text-transform:uppercase;color:var(--sobre-tinta);white-space:nowrap}.cinta-items{display:flex;flex-wrap:nowrap;gap:0.25rem 1.3rem;overflow-x:auto;padding-bottom:0.15rem;scrollbar-width:thin;scrollbar-color:var(--sobre-tinta-tenue) transparent}.cinta-item{white-space:nowrap;font-size:0.95rem}.cinta-etq{color:var(--sobre-tinta);font-size:0.88rem}.cinta-cifra{font-weight:800;color:var(--crema)}.cinta-var{font-weight:700}.cinta .var-pos{color:#7BDCA9}.cinta .var-neg{color:#FF9D8A}@media (max-width:620px){.cinta{padding:0.6rem 0.8rem 0.7rem}.cinta-item{font-size:0.9rem}}@media (prefers-color-scheme:dark){:root{--crema:#062A33;--crema-2:#0B3A45;--crema-3:#0B4A57;--tinta:#EFE6D5;--tinta-suave:#C9D8CE;--tinta-tenue:#93ACA0;--borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;--verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;--coral:#FFA08A;--dorado:#DFA92E;--cabecera-fondo:rgba(4,32,40,0.97)}body{background:var(--crema);color:var(--tinta)}.cinta{background:#0B3A45;color:#EFE6D5}.cinta-cifra{color:#EFE6D5}.boton-claro{color:#EFE6D5;border-color:rgba(239,230,213,0.55)}.boton-claro:hover{background:#EFE6D5;color:#00343F}.boton-solido{color:#052A1E}.ed-badge{background:#0B4A57;color:#EFE6D5}}.nov-campana{order:2;margin-left:auto;flex:none;position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2);color:var(--tinta);cursor:pointer}.nov-campana:hover{background:var(--hover);color:var(--verde)}.cabecera-interna>.nov-campana+.nav-boton{margin-left:0}.nov-globo{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--verde);color:var(--crema-2);font-size:11.5px;font-weight:700;line-height:20px;text-align:center;box-shadow:0 2px 8px rgba(0,52,63,0.3)}@media (prefers-color-scheme:dark){.nov-globo{color:#052A1E}}section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){min-height:5.4rem}section[aria-label="Cinta de mercados"].sin-reserva{min-height:0}section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva){min-height:12rem}section[aria-label="Historia principal"].sin-reserva{min-height:0}@media (max-width:620px){section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){min-height:6.4rem}section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva){min-height:14rem}}
   </style>
-  <link rel="preload" as="style" href="assets/css/estilos.css?v=62" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=62"></noscript>
+  <link rel="preload" as="style" href="assets/css/estilos.css?v=63" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=63"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
@@ -86,6 +86,20 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "JuanpAI Projects", "url": "https://juanpaiprojects.com/", "email": "hola@juanpaiprojects.com", "logo": "https://juanpaiprojects.com/assets/img/logo.jpg", "sameAs": ["https://www.instagram.com/juanpaiprojects/", "https://x.com/juanpaiprojects", "https://www.tiktok.com/@juanpaiprojects", "https://www.youtube.com/@juanpaiprojects", "https://www.facebook.com/100573032979969"]}</script>
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:90;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
 </head>
 <body>
 
@@ -97,15 +111,27 @@
       </a>
       <a class="boton boton-solido nav-boton" href="#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a class='nav-inicio' href='/'>Inicio</a>
-<a href='/del-dia'>El Cierre</a>
-<a href='/herramientas'>JuanpAclara</a>
-<a href='/servicios'>Servicios</a>
-<a href='/gimnasio'>JuanpAcierta</a>
-<a href='/juanpaverse'>Juanpaverse</a>
-</nav>
+        <a class='nav-inicio' href='/'>Inicio</a>
+        <a href='/sobre-mi'>Sobre mí</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">JuanpAutomatiza</span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">JuanpAnalisis</span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">JuanpAyuda</span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">JuanpAclara</span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">JuanpAcierta</span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">JuanpAfirma</span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">JuanpAnota</span><span class="nav-menu-desc">Dato, efeméride, frase y tip: la nota que cierra el día.</span></a>
+          </span>
+        </span>
+      </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target))cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});})();
+</script>
+
 
   <main>
     <!-- Tagline del medio: UNA línea bajo el masthead. El bloque del
@@ -119,8 +145,7 @@
       <p class="mast-tag">Noticias verificadas de IA, negocios y finanzas: qué pasó, por qué importa y qué hacer. <strong>Sin anestesia.</strong></p>
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
-    <div class="contenedor"><a class="ij-mini" href="/juanpaverse" aria-label="Ver el mapa completo del universo Juanp en Juanpaverse"><span class="ij-fijo">Juanp</span><span class="ij-viewport"><span class="ij-lista" id="ij-mini-lista"><span class="ij-item">aiprojects</span><span class="ij-item">averse</span><span class="ij-item">Automatiza</span><span class="ij-item">Analisis</span><span class="ij-item">Ayuda</span><span class="ij-item">Aclara</span><span class="ij-item">Acierta</span><span class="ij-item">Afirma</span><span class="ij-item">Algoritmo</span><span class="ij-item">Avista</span><span class="ij-item">Actualiza</span><span class="ij-item">Audita</span><span class="ij-item">Avisa</span></span></span></span></span><span>· el universo, en un mapa →</span></a></div>
-    <script>(function(){var l=document.getElementById('ij-mini-lista');if(!l)return;var items=l.children,N=items.length,i=0,timer=null;function pintar(){l.style.transform='translateY('+((1-i)*1.1)+'em)';for(var k=0;k<N;k++){items[k].classList.toggle('ij-on',k===i);items[k].classList.toggle('ij-vecino',k===(i-1+N)%N||k===(i+1)%N);}}function auto(){if(!timer)timer=setInterval(function(){i=(i+1)%N;pintar();},4600);}function pausa(){if(timer){clearInterval(timer);timer=null;}}pintar();if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;auto();var pill=l.closest('a');if(pill){pill.addEventListener('mouseenter',pausa);pill.addEventListener('mouseleave',auto);pill.addEventListener('pointerdown',pausa);}})();</script>
+    <div class="contenedor"><a class="boton boton-contorno" href="/juanpaverse">Juanpaverse: el universo, en un mapa →</a></div>
 
     <!-- CINTA DE MERCADOS (rediseño de portada, 9 dic 2026 — patrón
          CNBC destilado en la investigación de medios del mismo día;
@@ -186,7 +211,7 @@
         <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
         <p class="instala-kicker">Instala el blog como web app</p>
         <h2 class="instala-titulo">Agregar a pantalla de inicio: JuanpAI Projects, como app</h2>
-        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, El Cierre y el reto de El Piso. Nada más: sin spam y sin avisos de terceros.</p>
+        <p class="instala-texto">Sin tienda y sin descargar nada raro: el blog se instala desde tu navegador y queda con su foco en tu pantalla. Las novedades se pintan aquí dentro, con su contador en la campana de arriba, y con los avisos activados te llega uno con cada post nuevo, JuanpAnota y el reto de JuanpAcierta. Nada más: sin spam y sin avisos de terceros.</p>
         <p class="instala-nota" id="instala-nota">En Android los avisos llegan como notificación del sistema. En iPhone también, pero solo con el blog ya instalado en la pantalla de inicio: es regla de Apple, no nuestra. Y sin instalar nada, la campana te muestra lo nuevo cada que entras.</p>
         <div class="instala-botones">
           <button class="boton boton-solido" id="instala-btn" type="button">Instalar la app</button>
@@ -286,7 +311,7 @@
          cada byte»): cinco medidores visuales con zonas de color y
          marcadores, pintados por termometros.js desde
          termometros.json (armado por refrescar-franja.py en cada
-         pasada que toca datos: La Previa, generador y breaking).
+         pasada que toca datos: JuanpAnticipa, generador y breaking).
          (1) Fed: Kalshi y Polymarket como DOS marcadores del mismo
          medidor, con su divergencia y hora de lectura. (2) Índice
          del Miedo: el VIX en vivo sobre escala 0–100 con zonas.
@@ -422,7 +447,7 @@
     <!-- EL PULSO (4 dic 2026, ampliación de Juanpa: exprimir las
          fuentes de la casa): los datos vivos de la casa en un deck
          de tres columnas — macro de FRED vía la Terminal, el
-         termómetro Kalshi vs Polymarket de La Previa y la agenda
+         termómetro Kalshi vs Polymarket de JuanpAnticipa y la agenda
          verificada de lo que viene. Cada columna se pinta desde su
          JSON (macro.json, termometro.json, calendario.json), con su
          fuente y la fecha/hora de cada dato a la vista. Si un JSON
@@ -450,16 +475,16 @@
     </section>
 
     <!-- RÍO DE NOTICIAS: flujo cronológico inverso de lo que
-         publica el medio — La Previa, posts y análisis — una línea
+         publica el medio — JuanpAnticipa, posts y análisis — una línea
          por pieza con su fecha y su chip de sección. Se pinta desde
-         posts.json (que alimentan el generador, La Previa y el job
+         posts.json (que alimentan el generador, JuanpAnticipa y el job
          de breaking): cada pieza nueva aterriza aquí sola, sin
          trabajo manual. posts.json no trae hora: el río muestra la
          fecha, sin inventar horas. El río abre SIEMPRE con lo de
          hoy primero (pase v2, 9 dic 2026, orden de Juanpa): el
          pintado ordena por fecha descendente real en el cliente y
          ya no excluye el día — excluirlo dejaba el río abriendo con
-         La Previa de ayer aunque hubiera cuatro piezas de hoy. -->
+         JuanpAnticipa de ayer aunque hubiera cuatro piezas de hoy. -->
     <section class="seccion contenedor revelar" id="rio">
       <div class="seccion-encabezado">
         <h2>El río de noticias</h2>
@@ -496,18 +521,18 @@
     </section>
 
     <!-- UPSELL SIN INVASIÓN (4 dic 2026): UN solo módulo entre el río
-         y los rieles, ROTANDO por día entre La Previa,
+         y los rieles, ROTANDO por día entre JuanpAnticipa,
          JuanpAutomatiza, JUANPAYUDA y el Juanpalgoritmo (main.js
          elige por día del año: todos los visitantes del día ven el
          mismo). Cada módulo trae su recibo real: el marcador del
          registro (pronosticos.json), los sistemas en marcha o la
          pieza más reciente del motor (posts.json). La vitrina de
-         tarjetas y el formulario de La Previa SALIERON de la
+         tarjetas y el formulario de JuanpAnticipa SALIERON de la
          portada: el único formulario de la home es el de cierre. -->
     <section class="contenedor revelar" aria-label="De la casa">
       <div class="modulo" id="modulo">
         <div class="modulo-item" data-modulo="previa" hidden>
-          <p class="modulo-marca">La Previa</p>
+          <p class="modulo-marca">JuanpAnticipa</p>
           <p class="modulo-texto">El briefing de mercados de las 7:00 am: lo que va a pasar hoy, antes de que pase. Cada predicción se escribe antes de que pase y se califica a la vista, acierte o falle.</p>
           <p class="modulo-recibo" id="mod-previa-recibo" hidden></p>
           <p class="modulo-accion"><a class='enlace-leer' href='/pronosticos'>Ver el registro público →</a></p>
@@ -599,7 +624,7 @@
       <div class="seccion-encabezado">
         <div>
           <p class="seccion-kicker">Cada día, sin repetir</p>
-          <h2>El Cierre</h2>
+          <h2>JuanpAnota</h2>
           <span class="regla"></span>
         </div>
         <a class='enlace-suave' href='/del-dia'>Archivo completo</a>
@@ -612,10 +637,10 @@
          bloque con TODAS las modalidades, una línea por modalidad,
          y UN solo camino de suscripción — este formulario completo,
          donde se elige el ritmo (Diario/Semanal) y las extras
-         (Última hora y LA PREVIA por casilla; la casilla de LA
-         PREVIA se espejea al #previa-form de la tarjeta de La Previa
+         (Última hora y JUANPANTICIPA por casilla; la casilla de LA
+         PREVIA se espejea al #previa-form de la tarjeta de JuanpAnticipa
          vía main.js). Sin formularios nuevos repetidos: la portada
-         captura en la tarjeta de La Previa (tras el post del día) y
+         captura en la tarjeta de JuanpAnticipa (tras el post del día) y
          en este formulario completo de cierre. JUANPANALISIS DE LA SEMANA no tiene casilla
          porque su lista es la de quienes pidieron su Juanpanalisis:
          su camino es pedirlo, y la línea lo dice tal cual. -->
@@ -638,12 +663,12 @@
          texto base de abajo: ningún dato inventado. -->
     <section class="seccion contenedor revelar" id="gimnasio">
       <div class="seccion-encabezado">
-        <h2>JuanpAcierta · los retos de El Piso</h2>
+        <h2>JuanpAcierta · los retos</h2>
         <span class="regla"></span>
       </div>
       <p>Tres juegos cortos con datos reales para entrenar el ojo sin arriesgar un peso, y un reto nuevo cada día:</p>
       <p><a class='enlace-leer' href='/sube-o-baja?modo=reto'>Reto diario de Toro u Oso: una gráfica real sin nombre ni fecha, tú apuestas si subió o bajó y con cuánta seguridad →</a></p>
-      <p><a class='enlace-leer' href='/sal-de-la-carrera'>Sin Jefe: despide a tu jefe el mes en que tu ingreso pasivo cubre tus gastos →</a> · <a class='enlace-leer' href='/ganga-o-trampa'>Ganga o Trampa: sella empresas contra el reloj con el P/E real del semáforo →</a> · <a class='enlace-leer' href='/gimnasio'>Entrar a El Piso →</a></p>
+      <p><a class='enlace-leer' href='/sal-de-la-carrera'>Sin Jefe: despide a tu jefe el mes en que tu ingreso pasivo cubre tus gastos →</a> · <a class='enlace-leer' href='/ganga-o-trampa'>Ganga o Trampa: sella empresas contra el reloj con el P/E real del semáforo →</a> · <a class='enlace-leer' href='/gimnasio'>Entrar a JuanpAcierta →</a></p>
     </section>
     <section class="seccion contenedor revelar" id="suscripcion">
       <div class="suscripcion">
@@ -659,7 +684,7 @@
           <ul class="modalidades">
             <li><strong>El Diario</strong> — el post completo cada mañana: la noticia verificada en IA, negocios y finanzas, con su para llevar del día, el paso a paso listo para aplicar.</li>
             <li><strong>El Semanal</strong> — el resumen de la semana, cada lunes: lo importante de los siete días en una sola lectura.</li>
-            <li><strong>LA PREVIA</strong> — el briefing de mercados de las 7:00 am, de lunes a sábado: entre semana, lo que va a pasar hoy antes de que pase; el sábado, la semana que viene completa. Casilla en este formulario.</li>
+            <li><strong>JUANPANTICIPA</strong> — el briefing de mercados de las 7:00 am, de lunes a sábado: entre semana, lo que va a pasar hoy antes de que pase; el sábado, la semana que viene completa. Casilla en este formulario.</li>
             <li><strong>Última hora</strong> — solo las noticias mayores, siempre verificadas, cuando pasan. Casilla en este formulario.</li>
             <li><strong>JUANPANALISIS DE LA SEMANA</strong> — cada viernes, el análisis de la semana; llega a quienes ya pidieron su Juanpanalisis. <a href='/juanpanalisis'>Pide el tuyo →</a></li>
           </ul>
@@ -729,11 +754,11 @@
                   <div class="sib-optin sib-form-block">
                     <div class="form__entry entry_mcq">
                       <div class="form__label-row">
-                        <label class="entry__label" for="LAPREVIA">La Previa</label>
+                        <label class="entry__label" for="LAPREVIA">JuanpAnticipa</label>
                         <div class="entry__choice">
                           <label>
                             <input type="checkbox" class="input_replaced" value="1" id="LAPREVIA" name="LAPREVIA">
-                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también LA PREVIA: el briefing de mercados de las 7:00 am, de lunes a sábado</span>
+                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también JUANPANTICIPA: el briefing de mercados de las 7:00 am, de lunes a sábado</span>
                           </label>
                         </div>
                       </div>
@@ -793,23 +818,19 @@
           <a href='/'>Inicio</a>
           <a href='/archivo'>Archivo de posts</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
-          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
           <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
-          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/pronosticos'>Pronósticos</a>
-          <a href='/herramientas'>Herramientas y calculadoras</a>
-          <a href='/watchlist'>Mis 10</a>
-          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
-          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
-          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
-          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
-          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
-          <a href='/quiz'>Quiz: tu exposición a la IA</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAcierta</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026) y su

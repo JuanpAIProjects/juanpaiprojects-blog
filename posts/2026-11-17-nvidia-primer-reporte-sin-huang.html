@@ -24,7 +24,7 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=62">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=63">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,6 +45,20 @@
   </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:90;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
 </head>
 <body>
 
@@ -56,17 +70,29 @@
         <span class="marca-completa"><img src="../assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="../assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
+      <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a class='nav-inicio' href='/'>Inicio</a>
-<a href='/del-dia'>El Cierre</a>
-<a href='/herramientas'>JuanpAclara</a>
-<a href='/servicios'>Servicios</a>
-<a href='/gimnasio'>JuanpAcierta</a>
-<a href='/juanpaverse'>Juanpaverse</a>
-</nav>
+        <a class='nav-inicio' href='/'>Inicio</a>
+        <a href='/sobre-mi'>Sobre mí</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">JuanpAutomatiza</span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">JuanpAnalisis</span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">JuanpAyuda</span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">JuanpAclara</span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">JuanpAcierta</span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">JuanpAfirma</span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">JuanpAnota</span><span class="nav-menu-desc">Dato, efeméride, frase y tip: la nota que cierra el día.</span></a>
+          </span>
+        </span>
+      </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target))cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});})();
+</script>
+
 
   <main class="contenedor">
     <article class="articulo">
@@ -318,23 +344,19 @@
           <a href='/'>Inicio</a>
           <a href='/archivo'>Archivo de posts</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
-          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
           <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
-          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/pronosticos'>Pronósticos</a>
-          <a href='/herramientas'>Herramientas y calculadoras</a>
-          <a href='/watchlist'>Mis 10</a>
-          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
-          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
-          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
-          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
-          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
-          <a href='/quiz'>Quiz: tu exposición a la IA</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAcierta</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en

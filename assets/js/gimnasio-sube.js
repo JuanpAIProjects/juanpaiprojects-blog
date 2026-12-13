@@ -1,4 +1,4 @@
-/* TORO U OSO (antes «¿Sube o baja?») — El Piso.
+/* TORO U OSO (antes «¿Sube o baja?») — JuanpAcierta.
    Gráficas reales anonimizadas (rondas.json, Yahoo vía helper de la casa)
    + apuesta con confianza 10/25/50 + calibración + duelos por enlace.
    La lógica pura está separada del DOM para probarla en Node. */
@@ -138,7 +138,7 @@
       " el " + r.fecha_corte + " y en $" + r.cierre_siguiente + " el " + r.fecha_siguiente +
       ": " + (r.pct_real > 0 ? "+" : "") + r.pct_real + "% en las 5 sesiones siguientes. Fuente: " + r.fuente + ".";
     $("to-debrief").innerHTML = "<strong>Para pensar:</strong> " + reflexion(r, eleccion, ok);
-    $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de El Piso con esta ronda." : "";
+    $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de JuanpAcierta con esta ronda." : "";
     var enlace = $("to-semaforo");
     enlace.href = "accion-cara-o-barata.html?s=" + encodeURIComponent(r.ticker);
     enlace.textContent = "Ver si " + r.empresa + " (" + r.ticker + ") está cara o barata en el semáforo de la casa";

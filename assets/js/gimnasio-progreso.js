@@ -20,8 +20,8 @@
     "primera-apuesta": { nombre: "Primera apuesta", detalle: "Jugaste tu primera ronda de Toro u Oso." },
     "ojo-fino": { nombre: "Ojo fino", detalle: "Acertaste 6 o más rondas en una sesión de Toro u Oso." },
     "bien-calibrado": { nombre: "Bien calibrado", detalle: "Con 8 o más apuestas, tu acierto real quedó a 15 puntos o menos de lo que tu apuesta implicaba." },
-    "racha-3": { nombre: "Tres días seguidos", detalle: "Volviste a El Piso tres días seguidos." },
-    "racha-7": { nombre: "Una semana en el piso", detalle: "Siete días seguidos jugando en El Piso." },
+    "racha-3": { nombre: "Tres días seguidos", detalle: "Volviste a JuanpAcierta tres días seguidos." },
+    "racha-7": { nombre: "Una semana en el piso", detalle: "Siete días seguidos jugando en JuanpAcierta." },
     "sin-jefe": { nombre: "Sin jefe", detalle: "Ganaste una partida de Sin Jefe: tu pasivo cubrió tus gastos." },
     "cazagangas": { nombre: "Cazagangas", detalle: "Acertaste el sello exacto en 6 o más rondas de una sesión de Ganga o Trampa." },
     "duelista": { nombre: "Duelista", detalle: "Retaste a alguien o aceptaste un duelo de Toro u Oso." }
@@ -157,7 +157,7 @@
     }
     pon("piso-hud-siguiente", sig
       ? "Te faltan " + (sig.xp - estado.xp) + " XP para " + sig.nombre + "."
-      : "Ya estás en el nivel más alto de El Piso.");
+      : "Ya estás en el nivel más alto de JuanpAcierta.");
   }
   window.Piso = {
     estado: function () { return estado; },

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JUANPAVERSE — JuanpAI Projects</title>
-  <meta name="description" content="Todo lo que hace JuanpAI, en una página: la última publicación de cada red y el último vistazo de cada newsletter — el Diario, el Semanal, LA PREVIA y el Juanpanalisis — alimentado en vivo.">
+  <meta name="description" content="Todo lo que hace JuanpAI, en una página: la última publicación de cada red y el último vistazo de cada newsletter — el Diario, el Semanal, JUANPANTICIPA y el Juanpanalisis — alimentado en vivo.">
   <link rel="canonical" href="https://juanpaiprojects.com/juanpaverse.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=62">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=63">
   <style>
     .abanico { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1.8rem 0 2.6rem; }
     .proyecto { background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
@@ -55,6 +55,20 @@
       .pf-card .boton { align-self: stretch; text-align: center; }
     }
   </style>
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:90;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
 </head>
 <body>
 
@@ -64,102 +78,36 @@
         <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
+      <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a class='nav-inicio' href='/'>Inicio</a>
-<a href='/del-dia'>El Cierre</a>
-<a href='/herramientas'>JuanpAclara</a>
-<a href='/servicios'>Servicios</a>
-<a href='/gimnasio'>JuanpAcierta</a>
-<a href='/juanpaverse'>Juanpaverse</a>
-</nav>
+        <a class='nav-inicio' href='/'>Inicio</a>
+        <a href='/sobre-mi'>Sobre mí</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">JuanpAutomatiza</span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">JuanpAnalisis</span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">JuanpAyuda</span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">JuanpAclara</span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">JuanpAcierta</span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">JuanpAfirma</span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">JuanpAnota</span><span class="nav-menu-desc">Dato, efeméride, frase y tip: la nota que cierra el día.</span></a>
+          </span>
+        </span>
+      </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target))cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});})();
+</script>
+
 
   <main class="contenedor">
     <section class="hero" style="padding-bottom: 2.4rem;">
       <p class="kicker"><span class="kicker-linea"></span>JUANPAVERSE · El universo, en vivo</p>
       <h1>Todo lo que hace JuanpAI, <em>en una página.</em></h1>
       <p class="lede">La última publicación de cada red y el último vistazo de cada newsletter, alimentados en vivo por el mismo sistema que los publica. Si se publicó, aquí se ve: esta página no se edita a mano, se actualiza sola.</p>
-      <div class="indice-juanp" id="indice-juanp" aria-label="Índice Juanp: gira para recorrer la familia">
-        <span class="ij-fijo">Juanp</span>
-        <div class="ij-viewport" id="ij-viewport" role="button" tabindex="0" aria-label="Nombre actual del índice; actívalo para entrar o ver su explicación">
-          <div class="ij-lista" id="ij-lista">
-          <div class="ij-item">aiprojects</div>
-          <div class="ij-item">averse</div>
-          <div class="ij-item">Automatiza</div>
-          <div class="ij-item">Analisis</div>
-          <div class="ij-item">Ayuda</div>
-          <div class="ij-item">Aclara</div>
-          <div class="ij-item">Acierta</div>
-          <div class="ij-item">Afirma</div>
-          <div class="ij-item">Algoritmo</div>
-          <div class="ij-item">Avista</div>
-          <div class="ij-item">Actualiza</div>
-          <div class="ij-item">Audita</div>
-          <div class="ij-item">Avisa</div>
-          </div>
-          </div>
-          </div>
-        </div>
-      </div>
-      <p class="ij-pista">Gira con el dedo o la rueda del mouse; toca un nombre para entrar — y si no tiene página propia, aquí mismo se explica.</p>
-      <article class="pf-card ij-card" id="ij-card" aria-live="polite"></article>
-      <script>
-      const IJ = [{"ap": "aiprojects", "nombre": "Juanpaiprojects", "tag": "La casa", "que": "El negocio de contenido de IA aplicada que publica todo lo demás: el blog, los newsletters, las redes y los exámenes nacen aquí.", "estado": "La marca madre", "href": "/sobre-mi", "cta": "Conocer la casa", "directo": false}, {"ap": "averse", "nombre": "Juanpaverse", "tag": "El mapa", "que": "Esta misma pantalla: la vitrina de la familia y de todas las redes, alimentada en vivo por el mismo sistema que publica.", "estado": "En vivo · esta pantalla", "href": "#mapa-familia", "cta": "Ver el mapa aquí abajo", "directo": false}, {"ap": "Automatiza", "nombre": "JuanpAutomatiza", "tag": "El producto", "que": "El motor y el ritmo de esta casa, INSTALADOS en tu negocio: tu contenido corriendo en automático, por módulos y a tu ritmo.", "estado": "Se contrata por conversación", "href": "/servicios#juanpautomatiza", "cta": "Ver cómo se monta", "directo": true}, {"ap": "Analisis", "nombre": "JuanpAnalisis", "tag": "El examen", "que": "El examen de calidad de negocio de las empresas que cotizan en bolsa, calculado en casa desde los reportes que entregan a la SEC.", "estado": "En vivo · examen nuevo cada semana", "href": "/juanpanalisis", "cta": "Ver el examen", "directo": true}, {"ap": "Ayuda", "nombre": "JuanpAyuda", "tag": "La puerta abierta", "que": "Lo que el catálogo no cubre: encargos a la medida cotizados sobre tu caso, con el candado de regresar a precio fijo lo que ya es paquete. Y el centro de ayuda, con mini-guías gratis.", "estado": "En vivo · cotiza por correo", "href": "/juanpayuda", "cta": "Pedir a mi manera", "directo": true}, {"ap": "Aclara", "nombre": "JuanpAclara", "tag": "Las herramientas", "que": "La suite de herramientas de la casa: calculadoras que vuelven claros los números — interés compuesto, costo del desorden, pago de tarjeta — cada una con su explicación en humano.", "estado": "En vivo · en Herramientas", "href": "/herramientas", "cta": "Usar las herramientas", "directo": true}, {"ap": "Acierta", "nombre": "JuanpAcierta", "tag": "Los retos", "que": "El sistema de retos dentro de El Piso: Sin Jefe, Toro u Oso y Ganga o Trampa, con apuestas de confianza, calibración, XP, rachas y duelos. Atinarle al mercado — y que quede medido qué tan bien aciertas.", "estado": "En vivo · dentro de El Piso", "href": "/gimnasio", "cta": "Entrar a los retos", "directo": true}, {"ap": "Afirma", "nombre": "JuanpAfirma", "tag": "Los pronósticos firmados", "que": "El registro de pronósticos firmados de la casa: cada afirmación sobre el mercado queda asentada con fecha y se califica en público — aciertos, parciales y fallas. Afirmar hoy, con la firma puesta, y rendir cuentas después. Afirmar nunca es garantizar: el historial completo es la marca.", "estado": "En vivo · en Pronósticos", "href": "/pronosticos", "cta": "Ver el registro", "directo": true}, {"ap": "Algoritmo", "nombre": "JuanpAlgoritmo", "tag": "El motor", "que": "El estándar que PRODUCE el blog, las redes y los reportes de la casa: investiga, redacta, verifica y publica, a diario. La Previa y El Cierre salen de aquí.", "estado": "En vivo · publicando a diario", "href": "/el-juanpalgoritmo", "cta": "Ver el motor", "directo": true}, {"ap": "Avista", "nombre": "JuanpAvista", "tag": "El radar", "que": "El sistema que AVISTA qué viene: caza tendencias, arma el ranking de temas y el Top 3 de cada día y vigila el radar de oportunidades. Decide QUÉ se produce; JuanpAlgoritmo lo produce. Es proceso de la casa: no se vende, no tiene precio ni página de venta.", "estado": "Corre a diario · es proceso, no producto", "href": "/", "cta": "Ver el contenido de hoy", "directo": false}, {"ap": "Actualiza", "nombre": "JuanpActualiza", "tag": "El ciclo", "que": "El proceso que MANTIENE VIVO lo producido: las olas de frescura del blog con sus sellos de hora, los datos y precios al día, y el pulido semanal del motor. No es un producto: no se vende, no tiene precio ni página propia — es el ritmo de la casa.", "estado": "Corre a diario · es proceso, no producto", "href": "/servicios#juanpautomatiza", "cta": "Ese ritmo, instalado para clientes: JuanpAutomatiza", "directo": false}, {"ap": "Audita", "nombre": "JuanpAudita", "tag": "La verificación", "que": "El sistema que VERIFICA antes de que algo salga: la puerta de doble capa en cada pieza, las auditorías vivas del sitio y la conciliación de cada cifra contra su fuente. Nada se publica sin pasar por aquí. Es proceso de la casa: no se vende, no tiene precio ni página de venta.", "estado": "Corre a diario · es proceso, no producto", "href": "/asi-verificamos", "cta": "Así verificamos", "directo": true}, {"ap": "Avisa", "nombre": "JuanpAvisa", "tag": "Las alertas", "que": "El sistema que AVISA: el breaking con su protocolo tsunami, el push de la web app y el centro de Novedades. Hace que lo importante llegue en el momento en que pasa, no cuando sea. Es proceso de la casa: no se vende, no tiene precio ni página de venta.", "estado": "Corre a diario · es proceso, no producto", "href": "/", "cta": "Ver Novedades en la portada", "directo": false}];
-      (function () {
-        const lista = document.getElementById('ij-lista'), vp = document.getElementById('ij-viewport'), card = document.getElementById('ij-card');
-        const items = Array.prototype.slice.call(lista.children);
-        let i = 0, timer = null, lock = false, pending = 0, suppress = false;
-        const reducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function pinta() {
-          lista.style.transform = 'translateY(' + ((1 - i) * 1.1) + 'em)';
-          items.forEach(function (el, k) {
-            el.classList.toggle('ij-on', k === i);
-            el.classList.toggle('ij-vecino', k === (i + 1) % IJ.length || k === (i - 1 + IJ.length) % IJ.length);
-          });
-          const e = IJ[i];
-          card.innerHTML = '<span class="pf-etiqueta">' + e.tag + ' \u00b7 ' + (i + 1) + ' de ' + IJ.length + '</span><h3>' + e.nombre + '</h3><p>' + e.que + '</p>' +
-            '<p class="pf-estado">' + e.estado + '</p>' +
-            '<div class="puertas"><a class="boton boton-solido" href="' + e.href + '">' + e.cta + '</a></div>';
-        }
-        function ir(d) {
-          if (lock) { pending = d; return; }
-          i = (i + d + IJ.length) % IJ.length; pinta();
-          lock = true;
-          setTimeout(function () { lock = false; if (pending) { const p = pending; pending = 0; ir(p); } }, 680);
-        }
-        function auto() { if (!reducido && !timer) timer = setInterval(function () { ir(1); }, 4600); }
-        function pausa() { if (timer) { clearInterval(timer); timer = null; } }
-        let resumeT = null;
-        function reanudar() { if (resumeT) clearTimeout(resumeT); resumeT = setTimeout(auto, 4000); }
-        vp.addEventListener('pointerdown', pausa);
-        vp.addEventListener('mouseenter', pausa);
-        vp.addEventListener('mouseleave', auto);
-        let acc = 0, accT = null;
-        vp.addEventListener('wheel', function (ev) {
-          ev.preventDefault(); pausa(); reanudar();
-          let d = ev.deltaY;
-          if (ev.deltaMode === 1) d *= 16; else if (ev.deltaMode === 2) d *= 300;
-          acc += d;
-          if (accT) clearTimeout(accT);
-          accT = setTimeout(function () { acc = 0; }, 220);
-          if (Math.abs(acc) >= 55) { ir(acc > 0 ? 1 : -1); acc = 0; }
-        }, { passive: false });
-        let ty = null;
-        vp.addEventListener('touchstart', function (ev) { pausa(); ty = ev.touches[0].clientY; }, { passive: true });
-        vp.addEventListener('touchend', function (ev) { if (ty === null) return; const dy = ev.changedTouches[0].clientY - ty; if (Math.abs(dy) > 30) { ir(dy < 0 ? 1 : -1); suppress = true; setTimeout(function () { suppress = false; }, 350); } reanudar(); ty = null; }, { passive: true });
-        function activar() { const e = IJ[i]; if (e.directo) window.location.href = e.href; }
-        vp.addEventListener('click', function (ev) {
-          if (suppress) return;
-          const t = ev.target.closest ? ev.target.closest('.ij-item') : null;
-          if (t) { const k = items.indexOf(t); if (k === i) { activar(); return; } if (k >= 0) { pausa(); i = k; pinta(); reanudar(); return; } }
-          activar();
-        });
-        vp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); activar(); } if (ev.key === 'ArrowDown') { pausa(); ir(1); reanudar(); } if (ev.key === 'ArrowUp') { pausa(); ir(-1); reanudar(); } });
-        pinta(); auto();
-      })();
-      </script>
+      
     </section>
 
     <div class="sobre-texto">
@@ -195,7 +143,7 @@
         </article>
         <article class="pf-card">
           <span class="pf-etiqueta">El catálogo</span>
-          <h3>Servicios</h3>
+          <h3>JuanpAyuda</h3>
           <p>Los diez servicios con paquete y precio fijo: limpieza de datos, PDF a Excel, investigación, transcripciones, corrección, CV, scraping, shorts, respaldo de ChatGPT y dashboards. Dos puertas al mismo precio: Fiverr o directo aquí.</p>
           <p><strong>Para quién:</strong> quien trae un encargo concreto y quiere precio fijo desde el inicio.</p>
           <p class="pf-estado">En vivo · cuatro ya en Fiverr</p>
@@ -212,9 +160,9 @@
         <article class="pf-card">
           <span class="pf-etiqueta">Los retos</span>
           <h3>JuanpAcierta</h3>
-          <p>El sistema de retos que vive dentro de El Piso: Sin Jefe, Toro u Oso y Ganga o Trampa, con apuestas de confianza, calibración, XP, rachas y duelos por liga. Atinarle al mercado — y que quede medido qué tan bien aciertas.</p>
+          <p>El sistema de retos que vive dentro de JuanpAcierta: Sin Jefe, Toro u Oso y Ganga o Trampa, con apuestas de confianza, calibración, XP, rachas y duelos por liga. Atinarle al mercado — y que quede medido qué tan bien aciertas.</p>
           <p><strong>Para quién:</strong> quien quiere poner a prueba su instinto de mercado, sin dinero de por medio.</p>
-          <p class="pf-estado">En vivo · dentro de El Piso</p>
+          <p class="pf-estado">En vivo · dentro de JuanpAcierta</p>
           <div class="puertas"><a class="boton boton-solido" href="/gimnasio">Entrar a los retos</a></div>
         </article>
         <article class="pf-card">
@@ -341,7 +289,7 @@
         <a class='boton boton-contorno' href='/#suscripcion'>Suscribirme</a>
       </div>
       <div class="proyecto" id="nl-previa">
-        <span class="proyecto-etiqueta">LA PREVIA · Antes de que abra Wall Street</span>
+        <span class="proyecto-etiqueta">JUANPANTICIPA · Antes de que abra Wall Street</span>
         <h3>Cargando la última edición…</h3>
         <p>El briefing de anticipación: qué reporta hoy, qué se mueve y qué vigilar.</p>
         <a class='boton boton-contorno' href='/#suscripcion'>Suscribirme</a>
@@ -378,23 +326,19 @@
           <a href='/'>Inicio</a>
           <a href='/archivo'>Archivo de posts</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
-          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
           <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
-          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/pronosticos'>Pronósticos</a>
-          <a href='/herramientas'>Herramientas y calculadoras</a>
-          <a href='/watchlist'>Mis 10</a>
-          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
-          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
-          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
-          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
-          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
-          <a href='/quiz'>Quiz: tu exposición a la IA</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAcierta</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en

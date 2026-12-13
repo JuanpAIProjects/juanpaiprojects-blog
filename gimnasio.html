@@ -3,30 +3,44 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JuanpAcierta — los retos de El Piso · JuanpAI Projects</title>
-  <meta name="description" content="El Piso: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
+  <title>JuanpAcierta — los retos de JuanpAcierta · JuanpAI Projects</title>
+  <meta name="description" content="JuanpAcierta: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
   <link rel="canonical" href="https://juanpaiprojects.com/gimnasio.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
-  <meta property="og:title" content="El Piso — Juegos de la casa · JuanpAI Projects">
-  <meta property="og:description" content="El Piso: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
+  <meta property="og:title" content="JuanpAcierta — Juegos de la casa · JuanpAI Projects">
+  <meta property="og:description" content="JuanpAcierta: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
   <meta property="og:url" content="https://juanpaiprojects.com/gimnasio.html">
   <meta property="og:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <meta property="og:locale" content="es_MX">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="El Piso — Juegos de la casa · JuanpAI Projects">
-  <meta name="twitter:description" content="El Piso: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
+  <meta name="twitter:title" content="JuanpAcierta — Juegos de la casa · JuanpAI Projects">
+  <meta name="twitter:description" content="JuanpAcierta: tres juegos cortos con datos reales — Sin Jefe, Toro u Oso y Ganga o Trampa — más el reto diario. Tu progreso vive en tu dispositivo, sin cuenta y sin servidor.">
   <meta name="twitter:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=62">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=63">
   <link rel="stylesheet" href="assets/css/interactivo.css?v=4">
   <link rel="stylesheet" href="assets/css/herramientas.css?v=2">
   <link rel="stylesheet" href="assets/css/gimnasio.css?v=2">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:90;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
 </head>
 <body>
 <header class="cabecera">
@@ -35,22 +49,34 @@
         <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
+      <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a class='nav-inicio' href='/'>Inicio</a>
-<a href='/del-dia'>El Cierre</a>
-<a href='/herramientas'>JuanpAclara</a>
-<a href='/servicios'>Servicios</a>
-<a href='/gimnasio'>JuanpAcierta</a>
-<a href='/juanpaverse'>Juanpaverse</a>
-</nav>
+        <a class='nav-inicio' href='/'>Inicio</a>
+        <a href='/sobre-mi'>Sobre mí</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">JuanpAutomatiza</span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">JuanpAnalisis</span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">JuanpAyuda</span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">JuanpAclara</span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">JuanpAcierta</span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">JuanpAfirma</span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">JuanpAnota</span><span class="nav-menu-desc">Dato, efeméride, frase y tip: la nota que cierra el día.</span></a>
+          </span>
+        </span>
+      </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target))cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});})();
+</script>
+
 <main class="contenedor">
     <section class="hero" style="padding-bottom: 2rem;">
-      <p class="kicker"><span class="kicker-linea"></span>El Piso · Juegos de la casa</p>
+      <p class="kicker"><span class="kicker-linea"></span>JuanpAcierta · Juegos de la casa</p>
       <h1>JuanpAcierta: juega el mercado. <em>Sin arriesgar un peso.</em></h1>
-      <div class="franja-jp"><p><strong>JuanpAcierta</strong> — el sistema de retos de El Piso: Sin Jefe, Toro u Oso y Ganga o Trampa, con apuestas de confianza, calibración, XP, rachas y duelos. Atinarle al mercado — y que quede medido qué tan bien aciertas.</p></div>
+      <div class="franja-jp"><p><strong>JuanpAcierta</strong> — el sistema de retos de JuanpAcierta: Sin Jefe, Toro u Oso y Ganga o Trampa, con apuestas de confianza, calibración, XP, rachas y duelos. Atinarle al mercado — y que quede medido qué tan bien aciertas.</p></div>
       <p class="lede">Tres juegos cortos con datos reales y reglas claras: despide a tu jefe a punta de activos, apuesta si la gráfica era toro u oso con la confianza en puntos, y sella empresas contra el reloj.</p>
     </section>
     <section class="piso-reto" aria-label="Reto diario">
@@ -60,7 +86,7 @@
       <p><a class='boton boton-solido' href='/sube-o-baja?modo=reto'>Jugar el reto de hoy</a></p>
     </section>
 
-    <section class="piso-panel piso-hud" aria-label="Tu progreso en El Piso">
+    <section class="piso-panel piso-hud" aria-label="Tu progreso en JuanpAcierta">
       <p class="piso-etq">Tu progreso · Solo en este dispositivo</p>
       <dl class="piso-hud-cifras">
         <div><dt>Nivel</dt><dd id="piso-hud-nivel">Espectador</dd></div>
@@ -98,25 +124,25 @@
       <h2>Así se refresca esto</h2>
       <p>El blog se mueve en olas, y cada superficie dice de qué ola viene:</p>
       <div class="piso-olas">
-        <div><strong>06:37 · La Previa</strong><br>El briefing de mercados del día, antes de que abra.</div>
+        <div><strong>06:37 · JuanpAnticipa</strong><br>El briefing de mercados del día, antes de que abra.</div>
         <div><strong>Cada 4 horas · Última hora</strong><br>Breaking verificado que alimenta la portada y las redes.</div>
-        <div><strong>11:30 · El corte del blog</strong><br>Post del día, los que más se mueven, termómetros, El Cierre y el Reto Diario de El Piso.</div>
+        <div><strong>11:30 · El corte del blog</strong><br>Post del día, los que más se mueven, termómetros, JuanpAnota y el Reto Diario de JuanpAcierta.</div>
         <div><strong>11:50 · El newsletter</strong><br>La pieza del día, por correo.</div>
         <div><strong>12:16 · Las redes</strong><br>La pieza del día publicada en las redes de la casa.</div>
       </div>
       <p class="piso-sello" id="piso-sello-valuacion">Ganga o Trampa juega con el valuacion.json sellado del semáforo; su fecha aparece en la página del juego.</p>
       <p><strong>Y lo tuyo no espera ninguna ola:</strong> lo que ganas o guardas jugando se guarda al momento en tu dispositivo.</p>
     </section>
-    <section id="previa-form" class="previa-tira" style="margin:1.6rem 0;" aria-label="La Previa en tu correo">
-      <h3>LA PREVIA, en tu correo</h3>
-      <p>Los juegos entrenan el ojo con datos de práctica; LA PREVIA te trae el mercado de verdad: llega gratis a tu correo cada mañana, antes de la apertura, con el briefing del día y su dato para llevar.</p>
+    <section id="previa-form" class="previa-tira" style="margin:1.6rem 0;" aria-label="JuanpAnticipa en tu correo">
+      <h3>JUANPANTICIPA, en tu correo</h3>
+      <p>Los juegos entrenan el ojo con datos de práctica; JUANPANTICIPA te trae el mercado de verdad: llega gratis a tu correo cada mañana, antes de la apertura, con el briefing del día y su dato para llevar.</p>
       <form method="POST" action="https://3c274dd5.sibforms.com/serve/MUIFAKBlp5xGZmNNKx0YqRda-tq7VWvBXuRuMYKozPcLp5PHSrsYuehf7lIajb0If311ZFQt1-61wjR3tEIT0LLJ4_SCG3XwUNtMr-hsT6zMWuyQfMkZZr6qNglRrSuhJW3aTsbFctpYv7joHX2ZdF7hRShukweRDqqhYsD9FSk4OVpHaxupHeX9FHf5xQTf-O2FJXYKi00t70aCRg==" data-type="subscription"><input type="email" name="EMAIL" required placeholder="tu@correo.com" autocomplete="email" aria-label="Tu correo"><input type="text" name="email_address_check" value="" style="display:none;" tabindex="-1" autocomplete="off"><input type="hidden" name="locale" value="es"><button type="submit">Suscribirme gratis</button></form>
     </section>
 
     <section class="piso-panel" aria-label="La liga global">
       <p class="piso-etq">Multiplayer</p>
       <h2>Duelos hoy; la liga, cuando haya servidor</h2>
-      <p>El multiplayer vivo de El Piso son los <strong>duelos por enlace</strong> de Toro u Oso: terminas tu sesión, compartes el enlace y quien lo abre juega tus mismas rondas contra tu marcador. La liga global con cuentas está en diseño: necesita un servidor de la casa que el blog todavía no tiene, y no la vamos a pintar como si existiera. Cuando exista, jugar seguirá sin exigir cuenta — la cuenta será solo para quien quiera entrar a la liga.</p>
+      <p>El multiplayer vivo de JuanpAcierta son los <strong>duelos por enlace</strong> de Toro u Oso: terminas tu sesión, compartes el enlace y quien lo abre juega tus mismas rondas contra tu marcador. La liga global con cuentas está en diseño: necesita un servidor de la casa que el blog todavía no tiene, y no la vamos a pintar como si existiera. Cuando exista, jugar seguirá sin exigir cuenta — la cuenta será solo para quien quiera entrar a la liga.</p>
     </section>
     <section class="int-bloque" aria-label="De los juegos a las herramientas">
       <p class="int-etq">Siguiente paso</p>
@@ -139,23 +165,19 @@
           <a href='/'>Inicio</a>
           <a href='/archivo'>Archivo de posts</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
-          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
           <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
-          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/pronosticos'>Pronósticos</a>
-          <a href='/herramientas'>Herramientas y calculadoras</a>
-          <a href='/watchlist'>Mis 10</a>
-          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
-          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
-          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
-          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
-          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
-          <a href='/quiz'>Quiz: tu exposición a la IA</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAcierta</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en
