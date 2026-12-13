@@ -85,7 +85,7 @@
       "<strong>" + m.simbolo + '</strong> <span class="mv-nombre">' +
       (m.nombre || "") + "</span></p>" +
       '<p class="mv-precio">' + fmtPrecio(m.precio) +
-      ' <span class="mv-var ' + clase + '">' + varTxt + "</span></p>" +
+      ' · <span class="mv-var ' + clase + '">' + varTxt + "</span></p>" +
       '<p class="mv-vol">' + vol + "</p>" +
       sparkline(m.sparkline, (m.variacion_dia_pct || 0) >= 0) +
       porque +

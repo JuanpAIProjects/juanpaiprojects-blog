@@ -3189,3 +3189,19 @@ html, body { overflow-x: clip; }
    Actualizaciones: la hora/fecha es un solo token, nowrap)
    ============================================================ */
 .mosa-kicker, .mosa-linea-etq, .rio-fecha { white-space: nowrap; }
+
+/* ================================================================
+   TARJETA DE INSTALACIÓN COMPACTA (13 dic 2026, orden de Juanpa:
+   «el mega anuncio de poner el blog de app sigue gigante, un caos»)
+   La tarjeta es UNA línea de qué es + botones + cerrar; el paso a
+   paso vive tras el despliegue, cerrado por defecto. Si ya se
+   cerró una vez, novedades.js la retira y no vuelve (llave
+   jp-instala-oculto-v1). Nada de kicker + titular + dos párrafos.
+   ================================================================ */
+#instala-app { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+.instala { padding: 0.95rem 1.1rem 0.9rem; }
+.instala-linea { font-size: 1.02rem; line-height: 1.45; color: var(--crema); max-width: 68ch; }
+.instala-nota { margin-top: 0.35rem; font-size: 0.88rem; }
+.instala-botones { margin-top: 0.65rem; }
+.instala-pasos { margin-top: 0.7rem; padding-top: 0.6rem; }
+#spot { scroll-margin-top: 170px; }
