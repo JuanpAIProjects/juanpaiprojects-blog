@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=59">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=60">
   <style>
     .abanico { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1.8rem 0 2.6rem; }
     .proyecto { background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
@@ -40,6 +40,21 @@
   </style>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
+<style>
+    .pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.5rem 0 2.5rem; }
+    .pf-card { background: var(--crema-2); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; }
+    .pf-card h3 { margin-top: 0.35rem; }
+    .pf-card p { color: var(--tinta-suave); }
+    .pf-etiqueta { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--verde); margin-bottom: 0.45rem; }
+    .pf-estado { font-size: 0.88rem; font-weight: 600; color: var(--tinta-tenue); margin-top: auto; padding-top: 0.8rem; }
+    .pf-card .puertas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .pf-card .boton { align-self: flex-start; }
+    @media (max-width: 620px) {
+      .pf-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .pf-card { padding: 1.15rem 1.15rem 1.3rem; }
+      .pf-card .boton { align-self: stretch; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
@@ -147,7 +162,7 @@
       </script>
     </section>
 
-    <div class="sobre-texto" style="max-width: 46rem;">
+    <div class="sobre-texto">
                   <section id="mapa-familia">
       <div class="eyebrow">El mapa</div>
       <h2>La familia, en una pantalla</h2>

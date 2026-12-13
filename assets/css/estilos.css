@@ -1254,6 +1254,8 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   font-weight: 900;
   color: var(--coral);
   letter-spacing: 0.08em;
+  flex: none;
+  white-space: nowrap;
 }
 
 /* Índice del post plegado: desplegable cerrado por defecto tras la
@@ -3045,3 +3047,12 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
   .brevo .entry__specification { color: #4A6572; }
   .brevo #success-message { color: #144E35; }
 }
+
+/* Formulario de La Previa dentro de .previa-tira (posts y El Piso): el
+   embed de Brevo nace sin clases; sin estas reglas el campo y el botón se
+   veían con el estilo crudo del navegador sobre la banda oscura.
+   Barrido total 12 dic 2026. */
+.previa-tira form { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
+.previa-tira form input[type="email"] { flex: 1 1 220px; font: inherit; padding: 0.7rem 1rem; border-radius: 999px; border: 1.5px solid var(--borde); background: var(--crema-2); color: #00343F; }
+.previa-tira form button { font: inherit; font-weight: 700; padding: 0.7rem 1.4rem; border-radius: 999px; border: 1.5px solid var(--verde); background: var(--verde); color: #FFF8EC; cursor: pointer; }
+.previa-tira form button:hover { background: var(--verde-oscuro); border-color: var(--verde-oscuro); }

@@ -34,10 +34,17 @@
     cont.innerHTML = html;
     vacio.hidden = alguno;
   }
-  fetch("del-dia-archivo.json").then(function (r) { return r.json(); }).then(function (d) {
-    datos = (d.dias || []).slice().sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
-    pintar();
-  }).catch(function () {});
+  function cargar(quedan) {
+    fetch("del-dia-archivo.json").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (d) {
+      datos = (d.dias || []).slice().sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+      pintar();
+    }).catch(function () {
+      if (quedan > 0) { setTimeout(function () { cargar(quedan - 1); }, 1200); return; }
+      var v = document.getElementById("dd-vacio");
+      if (v) { v.textContent = "El archivo no cargó. Recarga la página para verlo."; v.hidden = false; }
+    });
+  }
+  cargar(2);
   document.querySelectorAll(".herr-chip").forEach(function (b) {
     b.addEventListener("click", function () {
       document.querySelectorAll(".herr-chip").forEach(function (x) { x.classList.remove("activo"); });

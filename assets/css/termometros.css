@@ -25,7 +25,7 @@
 .tm-marca-animo { background: #B98A1C; } .tm-marca-animo::after { top: -13px; background: #B98A1C; }
 .tm-marca-cape { background: #00343F; } .tm-marca-cape::after { top: -13px; background: #00343F; }
 .tm-marca-credito { background: #00343F; } .tm-marca-credito::after { top: -13px; background: #00343F; }
-.tm-escala { display: flex; justify-content: space-between; font-size: .72rem;
+.tm-escala { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .6rem; font-size: .72rem;
   color: var(--tinta-tenue, #5A6B6E); margin: .3rem 0 .6rem; }
 .tm-lecturas { font-size: .92rem; color: var(--tinta, #00343F); margin: 0 0 .4rem;
   display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
