@@ -214,6 +214,7 @@
       }
       if (pasos) {
         pasos.hidden = false;
+        pasos.open = true;
         pasos.setAttribute("tabindex", "-1");
         pasos.focus({ preventScroll: false });
       }

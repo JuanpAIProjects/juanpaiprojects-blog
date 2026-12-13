@@ -2948,7 +2948,9 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .instala-nota { max-width: 62ch; margin-top: 0.7rem; font-size: 0.92rem; color: var(--sobre-tinta); }
 .instala-botones { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.8rem; }
 .instala-botones .boton { display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
-.instala-pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.5rem; border-top: 1px solid rgba(239, 230, 213, 0.25); padding-top: 1.1rem; }
+.instala-pasos { margin-top: 1rem; border-top: 1px solid rgba(239, 230, 213, 0.25); padding-top: 0.9rem; }
+.instala-pasos-resumen { cursor: pointer; font-weight: 700; color: var(--crema); }
+.instala-pasos-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 0.9rem; }
 .instala-pasos-titulo { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--crema); }
 .instala-pasos ol { margin-left: 1.15rem; font-size: 0.9rem; color: var(--sobre-tinta); }
 .instala-pasos li { margin-bottom: 0.3rem; }
@@ -2956,7 +2958,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 @media (max-width: 620px) {
   .instala { padding: 1.5rem 1.2rem 1.3rem; }
   .instala-titulo { font-size: 1.4rem; }
-  .instala-pasos { grid-template-columns: 1fr; }
+  .instala-pasos-cols { grid-template-columns: 1fr; }
   .nov-panel { top: 64px; }
 }
 
