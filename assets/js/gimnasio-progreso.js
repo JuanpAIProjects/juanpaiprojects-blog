@@ -141,12 +141,39 @@
   }
   actividad(estado, fechaLocal());
   guardar();
+  /* Constancia lectora plegada a este progreso (13 dic 2026): la
+     misma llave y la misma regla de interactivo.js (semana ISO, una
+     semana de gracia); un solo marcador local, sin cuentas. */
+  function semanaISO(d) {
+    var f = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var dia = (f.getUTCDay() + 6) % 7; f.setUTCDate(f.getUTCDate() - dia + 3);
+    var primero = new Date(Date.UTC(f.getUTCFullYear(), 0, 4));
+    var pd = (primero.getUTCDay() + 6) % 7; primero.setUTCDate(primero.getUTCDate() - pd + 3);
+    return f.getUTCFullYear() + "-S" + String(1 + Math.round((f - primero) / 6048e5)).padStart(2, "0");
+  }
+  function numSemana(s) { var q = s.split("-S"); return (+q[0]) * 54 + (+q[1]); }
+  function rachaLectora() {
+    var v = [];
+    try { v = JSON.parse(localStorage.getItem("jp_constancia_semanas") || "[]"); } catch (e) { v = []; }
+    var hoyS = semanaISO(new Date());
+    if (v.indexOf(hoyS) === -1) { v.push(hoyS); v.sort(); try { localStorage.setItem("jp_constancia_semanas", JSON.stringify(v)); } catch (e) {} }
+    if (!v.length) return 0;
+    var orden = v.slice().sort(function (a, b) { return numSemana(a) - numSemana(b); });
+    var racha = 1;
+    for (var i = 1; i < orden.length; i++) {
+      var dif = numSemana(orden[i]) - numSemana(orden[i - 1]);
+      racha = (dif === 1 || dif === 2) ? racha + 1 : 1;
+    }
+    if (numSemana(hoyS) - numSemana(orden[orden.length - 1]) > 2) return 0;
+    return racha;
+  }
   function pintarHUD() {
     var nivel = nivelDe(estado.xp), sig = siguienteNivel(estado.xp);
     function pon(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
     pon("piso-hud-xp", estado.xp + " XP");
     pon("piso-hud-nivel", nivel.nombre);
     pon("piso-hud-racha", estado.racha.actual + (estado.racha.actual === 1 ? " día" : " días"));
+    var _rl = rachaLectora(); pon("piso-hud-constancia", _rl + (_rl === 1 ? " semana" : " semanas"));
     pon("piso-hud-insignias", estado.insignias.length
       ? estado.insignias.map(function (id) { return INSIGNIAS[id] ? INSIGNIAS[id].nombre : id; }).join(" · ")
       : "Todavía ninguna: juega una ronda para ganar la primera.");

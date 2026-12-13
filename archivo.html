@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=69">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=70">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 
@@ -78,6 +78,17 @@
       <p class="kicker"><span class="kicker-linea"></span>JuanpArchivo</p>
       <h1>Todos los <em>posts</em>.</h1>
       <p class="lede">La herramienta para encontrar cualquier pieza publicada: busca por texto, filtra por serie o tema y baja por mes. Aquí vive todo el histórico; la portada solo trae lo vivo de hoy.</p>
+    </section>
+
+    <section class="seccion contenedor revelar" id="rio">
+      <div class="seccion-encabezado">
+        <h2>El río de noticias</h2>
+        <span class="regla"></span>
+      </div>
+      <div class="rio-lista" id="rio-lista">
+        <p class="lista-vacia">Cargando las piezas más recientes…</p>
+      </div>
+      <p class="rio-toggle-fila"><button type="button" class="rio-toggle" id="rio-toggle" hidden>Ver más piezas recientes</button></p>
     </section>
 
     <!-- Se pinta desde posts.json, agrupado por mes -->

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales. Cada día: qué pasó, por qué importa y qué hacer. Sin anestesia.">
-  <meta name="jp-build" content="20261213-6">
+  <meta name="jp-build" content="20261213-7">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -49,7 +49,7 @@
   <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
   <style>
   /* CSS CRITICO DE PORTADA (12 dic 2026, 2a pasada de rendimiento):
-     lo above-the-fold de estilos.css?v=69 en linea (variables y base,
+     lo above-the-fold de estilos.css?v=70 en linea (variables y base,
      cabecera, masthead, mapa Juanp, cinta, historia principal y
      su reserva anti-CLS, en claro y en oscuro) para pintar sin esperar
      la hoja completa, que carga diferida justo despues. Las reglas son
@@ -61,8 +61,8 @@
   
 html,body{overflow-x:clip}
   </style><style>.ed-lista li,.ed-tambien-lista li{gap:0}.ed-hora{flex:none;min-width:3.6rem;margin-right:0.9rem}</style>
-  <link rel="preload" as="style" href="assets/css/estilos.css?v=69" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=69"></noscript>
+  <link rel="preload" as="style" href="assets/css/estilos.css?v=70" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=70"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
@@ -150,36 +150,23 @@ html,body{overflow-x:clip}
       <p class="mast-tag">Noticias verificadas de IA, negocios y finanzas: qué pasó, por qué importa y qué hacer. <strong>Sin anestesia.</strong></p>
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
-    <div class="contenedor"><div class="spot" id="spot">
-  <a class="spot-card" id="spot-card" href="/juanpautomatiza">
+    <div class="contenedor"><div class="spot deck" id="spot">
+  <div class="deck-pila" id="deck-pila">
+    <span class="deck-carta deck-carta-2" aria-hidden="true"></span>
+    <span class="deck-carta deck-carta-1" aria-hidden="true"></span>
+    <a class="spot-card deck-frente" id="spot-card" href="/juanpautomatiza">
     <span class="spot-nombre" id="spot-nombre">Juanp<span class="nm-ap">Automatiza</span></span>
     <span class="spot-desc" id="spot-desc">Tu contenido y tu operación, en automático.</span>
     <span class="spot-cta">Entrar <span aria-hidden="true">→</span></span>
   </a>
+  </div>
   <div class="spot-dots" id="spot-dots"><button type="button" class="spot-dot activo" data-i="0" aria-label="Ver JuanpAutomatiza"></button><button type="button" class="spot-dot" data-i="1" aria-label="Ver JuanpAnalisis"></button><button type="button" class="spot-dot" data-i="2" aria-label="Ver JuanpAyuda"></button><button type="button" class="spot-dot" data-i="3" aria-label="Ver JuanpAclara"></button><button type="button" class="spot-dot" data-i="4" aria-label="Ver JuanpAtina"></button><button type="button" class="spot-dot" data-i="5" aria-label="Ver JuanpAfirma"></button><button type="button" class="spot-dot" data-i="6" aria-label="Ver JuanpAnota"></button></div>
+  <p class="deck-siguiente" id="deck-siguiente">Sigue: JuanpAnalisis</p>
   <a class="spot-todo" href="/juanpaverse">El universo entero <span aria-hidden="true">→</span></a>
 </div>
-<script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Acierta","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, efeméride, frase y tip: la nota que cierra el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null;function show(n){i=n;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");},180);}function play(){t=setInterval(function(){show((i+1)%S.length)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);sp.addEventListener("touchstart",stop,{passive:true});if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script></div>
+<script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Acierta","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, efeméride, frase y tip: la nota que cierra el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),sig=document.getElementById("deck-siguiente"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null,verde=null;function show(n){i=(n+S.length)%S.length;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];if(sig)sig.textContent="Sigue: Juanp"+S[(i+1)%S.length][0];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");card.classList.add("deck-verde");clearTimeout(verde);verde=setTimeout(function(){card.classList.remove("deck-verde")},950);},180);}function play(){t=setInterval(function(){show(i+1)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var pila=document.getElementById("deck-pila"),x0=null;pila.addEventListener("touchstart",function(e){stop();x0=e.touches[0].clientX;},{passive:true});pila.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>42)show(i+(dx<0?1:-1));play();},{passive:true});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script></div>
 
-    <!-- CINTA DE MERCADOS (rediseño de portada, 9 dic 2026 — patrón
-         CNBC destilado en la investigación de medios del mismo día;
-         banda oscura y pastilla de sesión desde el pase v2 del mismo
-         día): una línea escaneable con índices, VIX, bono y
-         protagonista, pintada por main.js desde mercado.json con el
-         sello del último refresco real («actualizado a las HH:MM») y,
-         en la misma banda, la SESIÓN calculada en vivo desde la hora
-         de Nueva York (el mismo calculador del Tablero) con la hora
-         NY y CDMX. Los precios son los del refresco sellado; la
-         sesión sí es en vivo. Sin datos en el JSON, no hay cinta. -->
-    <section class="contenedor" aria-label="Cinta de mercados">
-      <div class="cinta" id="cinta" hidden>
-        <div class="cinta-cab">
-          <span class="cinta-sesion" id="cinta-sesion"></span>
-          <span class="cinta-sello" id="cinta-sello"></span>
-        </div>
-        <div class="cinta-items" id="cinta-items"></div>
-      </div>
-    </section>
+    
 
     <!-- HISTORIA PRINCIPAL (rediseño «portada de medio», 4 dic 2026):
          el hecho mayor del día en grande — titular display, bajada y
@@ -201,11 +188,7 @@ html,body{overflow-x:clip}
         <h1 class="principal-titulo" id="principal-titulo">La historia del día</h1>
         <p class="principal-bajada" id="principal-bajada" hidden></p>
         <p class="principal-leer" id="principal-leer" hidden><a class="enlace-leer" id="principal-enlace" href="#"></a></p>
-        <div class="principal-vivo" id="principal-vivo" hidden>
-          <p class="vivo-titulo">Actualizaciones</p>
-          <ul class="ed-lista" id="principal-lista"></ul>
-          <p class="ed-revision" id="principal-revision" hidden></p>
-        </div>
+        
       </article>
     </section>
 
@@ -269,6 +252,26 @@ html,body{overflow-x:clip}
   }).catch(function(){/* main.js pinta al llegar, como siempre */});
 })();
 </script>
+
+    <!-- CINTA DE MERCADOS (rediseño de portada, 9 dic 2026 — patrón
+         CNBC destilado en la investigación de medios del mismo día;
+         banda oscura y pastilla de sesión desde el pase v2 del mismo
+         día): una línea escaneable con índices, VIX, bono y
+         protagonista, pintada por main.js desde mercado.json con el
+         sello del último refresco real («actualizado a las HH:MM») y,
+         en la misma banda, la SESIÓN calculada en vivo desde la hora
+         de Nueva York (el mismo calculador del Tablero) con la hora
+         NY y CDMX. Los precios son los del refresco sellado; la
+         sesión sí es en vivo. Sin datos en el JSON, no hay cinta. -->
+    <section class="contenedor" aria-label="Cinta de mercados">
+      <div class="cinta" id="cinta" hidden>
+        <div class="cinta-cab">
+          <span class="cinta-sesion" id="cinta-sesion"></span>
+          <span class="cinta-sello" id="cinta-sello"></span>
+        </div>
+        <div class="cinta-items" id="cinta-items"></div>
+      </div>
+    </section>
 
     <section class="contenedor revelar" aria-label="Mercados hoy">
       <div class="seccion-encabezado">
@@ -438,13 +441,23 @@ html,body{overflow-x:clip}
       <p>Cada martes, <strong>JuanpAgrupa</strong> trae «Los que movieron la semana»: los 10 de mayor movimiento en 5 sesiones, con su por qué. <a class="enlace-leer" href="#suscripcion">Suscríbete para recibirlo →</a></p>
     </section>
 
-<!-- WEB APP (12 dic 2026, pedido de Juanpa; REUBICADA el 12 dic por la tarde tras la auditoría de Juanpa: estaba enterrada tras «Los 10 que mueven el día» y él no la encontró — ahora va justo tras la Historia principal, en el primer recorrido, con título literal de instalación; una sola tarjeta, sin duplicar): invitación discreta a
-         poner el blog en la pantalla de inicio. La pinta index.html y la
-         opera assets/js/novedades.js: se puede cerrar y no vuelve a
-         salir en ese dispositivo; el botón de avisos usa la misma
-         infraestructura push de main.js (VAPID propio + funciones de
-         Netlify). El texto distingue por plataforma lo que HOY es
-         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
+    <section class="seccion contenedor revelar" id="mosaico" hidden>
+      <div class="seccion-encabezado">
+        <h2>En seguimiento</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota">Cada historia, con su seguimiento</span>
+      </div>
+      <div class="mosaico-grid" id="mosaico-grid"></div>
+    </section>
+
+    <section class="contenedor revelar" id="actualizaciones" aria-label="Actualizaciones">
+      <div class="principal-vivo" id="principal-vivo" hidden>
+          <div class="seccion-encabezado"><div><p class="seccion-kicker">Lo que se mueve hoy</p><h2>Actualizaciones</h2><span class="regla"></span></div></div>
+          <ul class="ed-lista" id="principal-lista"></ul>
+          <p class="ed-revision" id="principal-revision" hidden></p>
+        </div>
+    </section>
+
     <section class="buscador buscador-compacto" data-buscador data-modo="soluciones" data-compacto="1" aria-label="Buscador de soluciones">
       <h2>¿Qué necesitas solucionar?</h2>
       <p class="buscador-sub">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
@@ -469,6 +482,7 @@ html,body{overflow-x:clip}
       <div class="buscador-resultados"></div>
       <a class="buscador-vertodo" href="juanpayuda.html" hidden>Ver todo en JuanpAyuda →</a>
     </section>
+
     <section class="seccion contenedor revelar" id="instala-app" aria-label="Instalar el blog como web app: agregar a pantalla de inicio">
       <div class="instala">
         <button class="instala-cerrar" id="instala-cerrar" type="button" aria-label="No mostrar esta invitación en este dispositivo">&times;</button>
@@ -499,6 +513,29 @@ html,body{overflow-x:clip}
       </div>
     </section>
 
+    <section class="seccion contenedor revelar anota-compacta" id="del-dia" hidden>
+      <div class="seccion-encabezado">
+        <div>
+          <p class="seccion-kicker">Cada día, sin repetir</p>
+          <h2>La nota que cierra el día</h2>
+          <span class="regla"></span>
+        </div>
+        <a class='enlace-suave' href='/del-dia'>Archivo completo</a>
+      </div>
+      <p class="seccion-intro">La plática de cierre del día: un dato, una efeméride, una frase y un tip — sobre los temas de la casa: finanzas, IA, tecnología, negocios y mentalidad. Rota a diario y nunca se repite; lo de ayer queda en el archivo.</p>
+      <div class="dd-rejilla" id="dd-rejilla"></div>
+    </section>
+
+<!-- WEB APP (12 dic 2026, pedido de Juanpa; REUBICADA el 12 dic por la tarde tras la auditoría de Juanpa: estaba enterrada tras «Los 10 que mueven el día» y él no la encontró — ahora va justo tras la Historia principal, en el primer recorrido, con título literal de instalación; una sola tarjeta, sin duplicar): invitación discreta a
+         poner el blog en la pantalla de inicio. La pinta index.html y la
+         opera assets/js/novedades.js: se puede cerrar y no vuelve a
+         salir en ese dispositivo; el botón de avisos usa la misma
+         infraestructura push de main.js (VAPID propio + funciones de
+         Netlify). El texto distingue por plataforma lo que HOY es
+         verdad: push en iPhone solo con el blog instalado (iOS 16.4+). -->
+    
+    
+
     <!-- SALA DE SITUACIÓN (4 dic 2026, tercera pasada — orden de
          Juanpa): mosaico de las historias del día y las vivas de
          ayer, cada tarjeta con su imagen cuando el sistema la
@@ -509,14 +546,7 @@ html,body{overflow-x:clip}
          dato de evolución, la tarjeta declara su estado real
          («Publicada hoy», «Abierta») y nada más. Sin historias,
          la sección no aparece. -->
-    <section class="seccion contenedor revelar" id="mosaico" hidden>
-      <div class="seccion-encabezado">
-        <h2>En seguimiento</h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota">Cada historia, con su seguimiento</span>
-      </div>
-      <div class="mosaico-grid" id="mosaico-grid"></div>
-    </section>
+    
 
     
 
@@ -535,162 +565,17 @@ html,body{overflow-x:clip}
          jamás una cifra vieja disfrazada de actual. -->
     
 
-    <!-- LA APLICABLE DE HOY (7 dic 2026, auditoría aplicada): superficie
-         compacta en la capa 1 que toma del post principal de hoy su
-         herramienta del día y el tipo de su para llevar (campos
-         «herramienta» y «paraLlevarTipo» de posts.json, los llena el
-         generador) y enlaza directo a la caja «Para copiar y aplicar»
-         de ese post. Sin campos ese día, el bloque no aparece. -->
-    <section class="seccion contenedor revelar" id="aplicable" hidden>
-      <div class="seccion-encabezado">
-        <h2>La aplicable de hoy</h2>
-        <span class="regla"></span>
-      </div>
-      <div class="aplicable-caja">
-        <p class="aplicable-tipo" id="aplicable-tipo"></p>
-        <p class="aplicable-herramienta" id="aplicable-herramienta"></p>
-        <p class="aplicable-post" id="aplicable-post"></p>
-        <p class="aplicable-accion"><a class="enlace-leer" id="aplicable-enlace" href="#">Ir a la caja para copiar y aplicar →</a></p>
-      </div>
-    </section>
+    
 
-    <!-- RÍO DE NOTICIAS: flujo cronológico inverso de lo que
-         publica el medio — JuanpAnticipa, posts y análisis — una línea
-         por pieza con su fecha y su chip de sección. Se pinta desde
-         posts.json (que alimentan el generador, JuanpAnticipa y el job
-         de breaking): cada pieza nueva aterriza aquí sola, sin
-         trabajo manual. posts.json no trae hora: el río muestra la
-         fecha, sin inventar horas. El río abre SIEMPRE con lo de
-         hoy primero (pase v2, 9 dic 2026, orden de Juanpa): el
-         pintado ordena por fecha descendente real en el cliente y
-         ya no excluye el día — excluirlo dejaba el río abriendo con
-         JuanpAnticipa de ayer aunque hubiera cuatro piezas de hoy. -->
-    <section class="seccion contenedor revelar" id="rio">
-      <div class="seccion-encabezado">
-        <h2>El río de noticias</h2>
-        <span class="regla"></span>
-        <a class='enlace-suave' href='/archivo'>Ver archivo</a>
-      </div>
-      <div class="rio-lista" id="rio-lista">
-        <p class="lista-vacia">Cargando las piezas más recientes…</p>
-      </div>
-      <p class="rio-toggle-fila"><button type="button" class="rio-toggle" id="rio-toggle" hidden>Ver más piezas recientes</button></p>
-    </section>
+    
 
-    <!-- ANÁLISIS: el análisis de fondo vigente del medio en bloque
-         destacado: el deep dive más reciente, marcado «analisis» en
-         posts.json (pintado por main.js). Debajo, SOLO la línea-recibo
-         de JUANPANALISIS con sus notas reales ya publicadas. Sin CTA
-         de venta dentro del bloque: vender vive en el módulo «De la
-         casa» y en la página de Juanpanalisis, no en el análisis. -->
-    <section class="seccion contenedor revelar" id="analisis">
-      <div class="seccion-encabezado">
-        <h2>Análisis</h2>
-        <span class="regla"></span>
-      </div>
-      <article class="analisis">
-        <p class="meta" id="analisis-meta"></p>
-        <p class="analisis-antiguedad" id="analisis-antiguedad" hidden></p>
-        <h3 class="analisis-titulo" id="analisis-titulo">Cargando el análisis vigente…</h3>
-        <p class="analisis-resumen" id="analisis-resumen"></p>
-        <p><a class="enlace-leer" id="analisis-enlace" href="#" hidden>Leer el análisis completo →</a></p>
-        <div class="analisis-jp">
-          <p><strong>JUANPANALISIS:</strong> exámenes de calidad de negocio ya publicados por la casa: <strong>NVDA 100/100</strong> · <strong>GOOGL 90/100</strong> · <strong>WMT 90/100</strong>. <a href='/juanpanalisis'>Cómo pedir el tuyo →</a></p>
-        </div>
-      </article>
-    </section>
+    
 
-    <!-- UPSELL SIN INVASIÓN (4 dic 2026): UN solo módulo entre el río
-         y los rieles, ROTANDO por día entre JuanpAnticipa,
-         JuanpAutomatiza, JUANPAYUDA y el Juanpalgoritmo (main.js
-         elige por día del año: todos los visitantes del día ven el
-         mismo). Cada módulo trae su recibo real: el marcador del
-         registro (pronosticos.json), los sistemas en marcha o la
-         pieza más reciente del motor (posts.json). La vitrina de
-         tarjetas y el formulario de JuanpAnticipa SALIERON de la
-         portada: el único formulario de la home es el de cierre. -->
-    <section class="contenedor revelar" aria-label="De la casa">
-      <div class="modulo" id="modulo">
-        <div class="modulo-item" data-modulo="previa" hidden>
-          <p class="modulo-marca">JuanpAnticipa</p>
-          <p class="modulo-texto">El briefing de mercados de las 7:00 am: lo que va a pasar hoy, antes de que pase. Cada predicción se escribe antes de que pase y se califica a la vista, acierte o falle.</p>
-          <p class="modulo-recibo" id="mod-previa-recibo" hidden></p>
-          <p class="modulo-accion"><a class='enlace-leer' href='/pronosticos'>Ver el registro público →</a></p>
-        </div>
-        <div class="modulo-item" data-modulo="automatiza" hidden>
-          <p class="modulo-marca">JuanpAutomatiza</p>
-          <p class="modulo-texto">No te falta un agente: te falta pedir en grande y un sistema que verifique antes de publicar. Eso es lo que se monta para tu empresa o tu proyecto personal.</p>
-          <p class="modulo-recibo">En marcha: este blog y Don Rosendo, el canal de Grupo Santa Rosa.</p>
-          <p class="modulo-accion"><a class='enlace-leer' href='/juanpautomatiza'>Verlo en marcha →</a></p>
-        </div>
-        <div class="modulo-item" data-modulo="ayuda" hidden>
-          <p class="modulo-marca">Juanpayuda</p>
-          <p class="modulo-texto">La puerta abierta de Servicios: ¿no está lo que necesitas en el catálogo? Pídelo a tu manera — se cotiza sobre tu caso exacto, y su centro de ayuda trae las mini-guías para llegar preparado.</p>
-          <p class="modulo-accion"><a class='enlace-leer' href='/juanpayuda'>Pedir algo a mi manera →</a></p>
-        </div>
-        <div class="modulo-item" data-modulo="algoritmo" hidden>
-          <p class="modulo-marca">Juanpalgoritmo</p>
-          <p class="modulo-texto">El sistema que investiga, verifica, publica y mide este blog solo, cada día. El motor no se enseña en vitrina; se ven sus resultados.</p>
-          <p class="modulo-recibo" id="mod-algoritmo-recibo" hidden></p>
-          <p class="modulo-accion"><a class='enlace-leer' href='/juanpalgoritmo'>Ver los recibos →</a></p>
-        </div>
-      </div>
-    </section>
+    
 
-    <!-- RIELES POR SECCIÓN: las piezas reales de cada tema desde
-         posts.json (main.js). Una sección sin piezas todavía muestra
-         su vacío honesto y el enlace a su archivo, jamás piezas de
-         otro tema disfrazadas. -->
-    <section class="seccion contenedor revelar" aria-label="Secciones">
-      <div class="seccion-encabezado">
-        <h2>Por sección</h2>
-        <span class="regla"></span>
-      </div>
-      <div class="seccion-tabs" role="tablist" aria-label="Secciones del blog">
-        <button type="button" class="seccion-tab tab-activa" data-panel="panel-riel-ia" role="tab" aria-expanded="true">IA y negocios</button>
-        <button type="button" class="seccion-tab" data-panel="panel-riel-finanzas" role="tab" aria-expanded="false">Finanzas personales</button>
-        <button type="button" class="seccion-tab" data-panel="panel-riel-motivacion" role="tab" aria-expanded="false">Motivación</button>
-      </div>
-      <div class="rieles rieles-tabs">
-        <div class="riel riel-panel panel-on" id="panel-riel-ia">
-          <ul class="riel-lista" id="riel-ia"></ul>
-          <p class="riel-mas"><a class='enlace-suave' href='/archivo'>Ver más en el archivo</a></p>
-        </div>
-        <div class="riel riel-panel" id="panel-riel-finanzas">
-          <ul class="riel-lista" id="riel-finanzas"></ul>
-          <p class="riel-mas"><a class='enlace-suave' href='/archivo?tema=Finanzas%20personales'>Ver la sección</a></p>
-        </div>
-        <div class="riel riel-panel" id="panel-riel-motivacion">
-          <ul class="riel-lista" id="riel-motivacion"></ul>
-          <p class="riel-mas"><a class='enlace-suave' href='/archivo?tema=Motivaci%C3%B3n'>Ver la sección</a></p>
-        </div>
-      </div>
-    </section>
+    
 
-    <!-- La pieza de hoy también en…: UNA línea compacta — el texto y
-         los 5 iconos circulares, con el mismo estilo que los de la
-         cabecera. Sin tarjetas ni portadas repetidas. Los iconos de
-         Instagram, X, Threads, TikTok y YouTube enlazan a la pieza de
-         hoy en cada red (main.js toma la URL de ig.json, x.json,
-         threads.json, tiktok.json y youtube.json; si un JSON no trae
-         pieza, queda el perfil).
-         Facebook no tiene JSON: su icono enlaza a la Página. Esta
-         fila es la única botonera de redes de la portada desde el
-         4 dic 2026 (la de pastillas con @ de la tarjeta de
-         JUANPAVERSE se retiró por duplicarla). -->
-    <section class="seccion contenedor revelar" id="redes">
-      <p class="pieza-en">
-        <span class="pieza-en-texto">La pieza de hoy también en…</span>
-        <span class="pieza-iconos">
-          <a class="icono-red" data-red="ig" href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener" aria-label="Instagram — @juanpaiprojects"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.25"/><circle cx="17.35" cy="6.65" r="0.5" fill="currentColor" stroke="none"/></svg></a>
-          <a class="icono-red" data-red="x" href="https://x.com/juanpaiprojects" target="_blank" rel="noopener" aria-label="X — @juanpaiprojects"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
-          <a class="icono-red" data-red="th" href="https://www.threads.com/@juanpaiprojects" target="_blank" rel="noopener" aria-label="Threads — @juanpaiprojects"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a>
-          <a class="icono-red" data-red="tk" href="https://www.tiktok.com/@juanpaiprojects" target="_blank" rel="noopener" aria-label="TikTok — @juanpaiprojects"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
-          <a class="icono-red" data-red="yt" href="https://www.youtube.com/@juanpaiprojects" target="_blank" rel="noopener" aria-label="YouTube — @juanpaiprojects"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.87-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
-          <a class="icono-red" href="https://www.facebook.com/100573032979969" target="_blank" rel="noopener" aria-label="Facebook — Juanpaiprojects"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg></a>
-        </span>
-      </p>
-    </section>
+    
 
     <!-- DEL DÍA (10 dic 2026): los 4 segmentos diarios de la casa —
          Dato, Efeméride, Frase y Tip — en versión pública para
@@ -698,56 +583,10 @@ html,body{overflow-x:clip}
          en el contenido de la casa, nunca repetidos: su archivo
          completo vive en del-dia.html). Se pinta de del-dia.json;
          si no es de hoy, la sección no aparece. -->
-    <section class="seccion contenedor revelar" id="del-dia" hidden>
-      <div class="seccion-encabezado">
-        <div>
-          <p class="seccion-kicker">Cada día, sin repetir</p>
-          <h2>La nota que cierra el día</h2>
-          <span class="regla"></span>
-        </div>
-        <a class='enlace-suave' href='/del-dia'>Archivo completo</a>
-      </div>
-      <p class="seccion-intro">La plática de cierre del día: un dato, una efeméride, una frase y un tip — sobre los temas de la casa: finanzas, IA, tecnología, negocios y mentalidad. Rota a diario y nunca se repite; lo de ayer queda en el archivo.</p>
-      <div class="dd-rejilla" id="dd-rejilla"></div>
-    </section>
+    
 
-    <!-- LOS NEWSLETTERS DE LA CASA (rediseño 3 dic 2026): un solo
-         bloque con TODAS las modalidades, una línea por modalidad,
-         y UN solo camino de suscripción — este formulario completo,
-         donde se elige el ritmo (JuanpAlDía/JuanpAgrupa) y las extras
-         (JuanpAlerta y JUANPANTICIPA por casilla; la casilla de LA
-         PREVIA se espejea al #previa-form de la tarjeta de JuanpAnticipa
-         vía main.js). Sin formularios nuevos repetidos: la portada
-         captura en la tarjeta de JuanpAnticipa (tras el post del día) y
-         en este formulario completo de cierre. JUANPANALISIS DE LA SEMANA no tiene casilla
-         porque su lista es la de quienes pidieron su Juanpanalisis:
-         su camino es pedirlo, y la línea lo dice tal cual. -->
-    <section class="seccion contenedor revelar" id="herramientas">
-      <div class="seccion-encabezado">
-        <h2>Las herramientas de la casa</h2>
-        <span class="regla"></span>
-      </div>
-      <p>Diez calculadoras gratis que puedes usar ahora mismo, sin correo y sin pagar nada:</p>
-      <p><a class='enlace-leer' href='/herramientas'>Calculadoras: valúa tu empresa, punto de equilibrio, ponle precio, costo de un empleado, cuántos meses aguantas, Automatizar: ¿se paga solo?, interés compuesto, pago de tarjeta, costo del desorden operativo y si una acción está cara o barata →</a></p>
-      <p><a class='enlace-leer' href='/watchlist'>Mis 10: elige tus 10 de estas 50 y síguelas con precio y semáforo →</a></p>
-      <p><a class='enlace-leer' href='/quiz'>Quiz: ¿qué tan expuesto estás a la IA? →</a> · <a class='enlace-leer' href='/quiz-corre-solo'>Quiz: ¿tu proyecto podría marchar solo? →</a></p>
-    </section>
-    <!-- LOS 10 QUE MUEVEN EL DÍA (10 dic 2026, §10.21): el ranking
-         del mercado manda en la portada, ya no la lista fija de la
-         casa. Las tarjetas se pintan desde movimientos.json (ranking
-         por volumen relativo, movimiento del día y volumen total,
-         con su noticia y su «qué hace»); la watchlist de los 10 de la
-         casa vive en su herramienta. Sin JS o sin JSON, queda el
-         texto base de abajo: ningún dato inventado. -->
-    <section class="seccion contenedor revelar" id="gimnasio">
-      <div class="seccion-encabezado">
-        <h2>Los retos</h2>
-        <span class="regla"></span>
-      </div>
-      <p>Tres juegos cortos con datos reales para entrenar el ojo sin arriesgar un peso, y un reto nuevo cada día:</p>
-      <p><a class='enlace-leer' href='/sube-o-baja?modo=reto'>Reto diario de Toro u Oso: una gráfica real sin nombre ni fecha, tú apuestas si subió o bajó y con cuánta seguridad →</a></p>
-      <p><a class='enlace-leer' href='/sal-de-la-carrera'>Sin Jefe: despide a tu jefe el mes en que tu ingreso pasivo cubre tus gastos →</a> · <a class='enlace-leer' href='/ganga-o-trampa'>Ganga o Trampa: sella empresas contra el reloj con el P/E real del semáforo →</a> · <a class='enlace-leer' href='/gimnasio'>Entrar a JuanpAtina →</a></p>
-    </section>
+    
+    
     <section class="seccion contenedor revelar" id="suscripcion">
       <div class="suscripcion">
         <div class="suscripcion-texto">
@@ -766,7 +605,7 @@ html,body{overflow-x:clip}
             <li><strong>JuanpAlerta</strong> — solo las noticias mayores, siempre verificadas, cuando pasan. Casilla en este formulario.</li>
             <li><strong>JUANPANALISIS DE LA SEMANA</strong> — cada viernes, el análisis de la semana; llega a quienes ya pidieron su Juanpanalisis. <a href='/juanpanalisis'>Pide el tuyo →</a></li>
           </ul>
-          <p style="margin-top: 1rem;">¿Primera vez? <a href="#rio">Lee la edición de hoy →</a></p>
+          <p style="margin-top: 1rem;">¿Primera vez? <a href="/archivo">Lee la edición de hoy →</a></p>
         </div>
         <!-- Formulario de Brevo (lista "Blog — Suscriptores"); se viste con estilos.css -->
         <div class="brevo">
@@ -872,14 +711,7 @@ html,body{overflow-x:clip}
         </div>
       </div>
     </section>
-    <!-- CONSTANCIA (rediseño 9 dic 2026): sale de su bloque gigante
-         ANTES de las noticias y queda como pastilla compacta de
-         cierre, tras la suscripción: es un dato personal del lector,
-         no contenido editorial, y ya no desplaza a la historia
-         principal media pantalla. -->
-    <div class="contenedor constancia-final">
-      <aside class="int-bloque" data-constancia aria-label="Tu constancia lectora"></aside>
-    </div>
+    
   </main>
 
   <footer class="pie">

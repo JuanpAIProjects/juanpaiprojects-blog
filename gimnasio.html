@@ -21,7 +21,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=69">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=70">
   <link rel="stylesheet" href="assets/css/interactivo.css?v=4">
   <link rel="stylesheet" href="assets/css/herramientas.css?v=2">
   <link rel="stylesheet" href="assets/css/gimnasio.css?v=2">
@@ -91,6 +91,7 @@
         <div><dt>Nivel</dt><dd id="piso-hud-nivel">Espectador</dd></div>
         <div><dt>Experiencia</dt><dd id="piso-hud-xp">0 XP</dd></div>
         <div><dt>Racha</dt><dd id="piso-hud-racha">0 días</dd></div>
+        <div><dt>Constancia lectora</dt><dd id="piso-hud-constancia">0 semanas</dd></div>
         <div><dt>Insignias</dt><dd id="piso-hud-insignias">Todavía ninguna</dd></div>
       </dl>
       <div class="piso-hud-barra-fondo" aria-hidden="true"><div class="piso-hud-barra" id="piso-hud-barra"></div></div>
@@ -197,7 +198,7 @@
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 </body>
 </html>
-  <script defer src="assets/js/gimnasio-progreso.js?v=1"></script>
+  <script defer src="assets/js/gimnasio-progreso.js?v=2"></script>
   <script>
     fetch("gimnasio/datos/reto-diario.json").then(function (r) { return r.json(); }).then(function (d) {
       var el = document.getElementById("piso-sello-reto");

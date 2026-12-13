@@ -3212,3 +3212,26 @@ html, body { overflow-x: clip; }
    quedaba en la hilera del logo.
    ================================================================ */
 .nav .nov-campana { order: 0; margin-left: 0; width: 40px; height: 40px; flex: none; }
+
+/* ================================================================
+   DECK JUANPARRANCA, ORDEN FINAL Y SUSCRIBIRME (13 dic 2026,
+   arquitectura aprobada 14:50): la vitrina es una baraja contenida
+   — se asoma la carta siguiente, la activa se pinta de verde al
+   rotar y se desliza con el dedo. Actualizaciones es sección
+   propia; Anota va compacto en tarjeta; el botón Suscribirme se
+   alinea con el resto del header en móvil, en sus dos alturas.
+   ================================================================ */
+.deck-pila { position: relative; margin-bottom: 1.15rem; }
+.deck-carta { position: absolute; inset: 0; border-radius: calc(var(--radio) + 6px); background: var(--crema-2); border: 1px solid var(--borde); }
+.deck-carta-1 { transform: translateY(9px) scale(0.982); opacity: 0.75; }
+.deck-carta-2 { transform: translateY(18px) scale(0.964); opacity: 0.45; }
+.deck-frente { position: relative; z-index: 2; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.deck-frente.deck-verde { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }
+.deck-siguiente { font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }
+#actualizaciones .principal-vivo { border-top: none; margin-top: 0; padding-top: 0.3rem; }
+#del-dia.anota-compacta { padding-top: 1.3rem; padding-bottom: 1.3rem; }
+#del-dia.anota-compacta .dd-rejilla { gap: 0.7rem; margin-top: 0.8rem; }
+@media (max-width: 620px) {
+  .cabecera-interna > .nav-boton { min-height: 40px; display: inline-flex; align-items: center; padding: 0.45rem 1rem; font-size: 0.8rem; }
+  .cabecera.compacto .nav-boton { min-height: 36px; display: inline-flex; align-items: center; padding: 0.34rem 0.85rem; }
+}
