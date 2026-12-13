@@ -20,6 +20,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
+  <link rel="preload" as="fetch" href="en-desarrollo.json" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="ultima-hora.json" crossorigin="anonymous">
   <script>
   /* RENDIMIENTO (12 dic 2026): la portada pinta su historia principal,
      su cinta y su rio desde estos JSON; su descarga arranca AQUI, en
@@ -846,7 +848,48 @@
     };
     var AUTOHIDE = Boolean(0);
   </script>
-  <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
+  <!-- Brevo PEREZOSO EN PORTADA (12 dic 2026, 4a pasada de rendimiento):
+       el main.js de sibforms (117.7 KiB de transferencia, 94.5 KiB
+       marcados sin usar en la portada) ya NO baja con la pagina:
+       competia en ancho de banda y en hilo con el pintado de la
+       historia principal (el elemento LCP). Se carga cuando la
+       seccion de suscripcion (#suscripcion) entra a 600px del
+       viewport o a la primera interaccion con el formulario, lo
+       primero que ocurra; sin IntersectionObserver, respaldo a los
+       4 s. El HTML del formulario y su CSS diferido NO se tocan, y
+       sin este JS el formulario sigue enviando por su action
+       nativo. Los globales de validacion (script anterior) quedan
+       definidos desde el inicio y main.js los lee al cargar.
+       Puerta permanente en canon-blog.md. Alcance: SOLO portada;
+       posts y demas paginas conservan su carga actual de Brevo. -->
+  <script>
+  (function () {
+    var cargado = false;
+    function cargarBrevo() {
+      if (cargado) return; cargado = true;
+      var s = document.createElement("script");
+      s.src = "https://sibforms.com/forms/end-form/build/main.js";
+      document.body.appendChild(s);
+    }
+    var form = document.getElementById("sib-form");
+    if (form) {
+      ["pointerdown", "focusin", "click"].forEach(function (ev) {
+        form.addEventListener(ev, cargarBrevo, { once: true });
+      });
+    }
+    var seccion = document.getElementById("suscripcion");
+    if (seccion && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting) { cargarBrevo(); io.disconnect(); }
+        });
+      }, { rootMargin: "600px" });
+      io.observe(seccion);
+    } else {
+      setTimeout(cargarBrevo, 4000);
+    }
+  })();
+  </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script><!-- End Cloudflare Web Analytics -->
 <link rel="stylesheet" href="assets/css/interactivo.css?v=4">
   <script defer src="assets/js/interactivo.js?v=7"></script>
