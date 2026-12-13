@@ -2986,3 +2986,29 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 @media (prefers-reduced-motion: reduce){.ij-lista{transition:none}}
 
 @media (prefers-reduced-motion: reduce){.ij-item{transition:none}}
+
+/* ============================================================
+   RENDIMIENTO — RESERVA DE ESPACIO + PINTADO DIFERIDO (12 dic 2026)
+   CLS: la cinta y la historia principal nacen [hidden] y se
+   desocultan cuando su JSON llega; sin reserva, su aparicion
+   empujaba TODO lo de abajo (CLS medido 0.033-0.144, inestable).
+   La seccion reserva la altura tipica mientras el bloque sigue
+   oculto; si el dato no llega, main.js marca la seccion con
+   .sin-reserva y la reserva cae a 0 (sin dato, sin hueco: la
+   regla de la casa sigue intacta). El tambor del Indice Juanp
+   ya reservaba (viewport de 3.3em, solo transform) y las
+   imagenes del mosaico ya traian aspect-ratio 16/9: verificados,
+   no se tocan. Puertas permanentes en canon-blog.md.
+   ============================================================ */
+section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]) { min-height: 5.4rem; }
+section[aria-label="Cinta de mercados"].sin-reserva { min-height: 0; }
+section[aria-label="Historia principal"]:has(> .principal[hidden]) { min-height: 12rem; }
+section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
+@media (max-width: 620px) {
+  section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]) { min-height: 6.4rem; }
+  section[aria-label="Historia principal"]:has(> .principal[hidden]) { min-height: 14rem; }
+}
+/* Secciones bajo el pliegue de la portada: el navegador salta su
+   pintado hasta acercarlas (content-visibility) con su tamano
+   intrinseco recordado; ids unicos de index.html, verificados. */
+#rio, #analisis, #redes, #del-dia { content-visibility: auto; contain-intrinsic-size: auto 480px; }

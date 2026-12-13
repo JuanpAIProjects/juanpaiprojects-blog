@@ -63,6 +63,18 @@
   }
 
   function cargarJSON(nombre) {
+    // RENDIMIENTO (12 dic 2026): en la portada, los JSON de la
+    // historia principal, la cinta y el rio arrancan a descargarse
+    // desde el <head> (window.__jpEarly, ver index.html) en paralelo
+    // con el CSS; aqui se recoge esa promesa en vez de abrir un
+    // segundo viaje en serie tras ejecutar todo main.js. La promesa
+    // se consume UNA vez (se borra): los refrescos posteriores
+    // (la cinta cada 12 min, etc.) van directos a la red.
+    var temprano = window.__jpEarly && window.__jpEarly[nombre];
+    if (temprano) {
+      delete window.__jpEarly[nombre];
+      return temprano;
+    }
     return fetch(base() + nombre, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("No se pudo cargar " + nombre);
       return r.json();
@@ -815,7 +827,7 @@
       var ed = rs[0], uh = rs[1];
       var edHoy = ed && ed.titulo && ed.fecha === hoyMX ? ed : null;
       var uhHoy = uh && uh.titulo && uh.url && uh.fecha === hoyMX ? uh : null;
-      if (!edHoy && !uhHoy) { caja.hidden = true; return; }
+      if (!edHoy && !uhHoy) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
 
       // Última actualización de En desarrollo (actuaciones y seguimiento).
       var ultH = "";
@@ -924,7 +936,7 @@
         if (acts.length || seg.length) document.getElementById("principal-vivo").hidden = false;
       }
       caja.hidden = false;
-    }).catch(function () { caja.hidden = true; });
+    }).catch(function () { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); });
   }
 
   // Contador de racha de la portada (restaurado el 4 dic 2026; se
@@ -1222,7 +1234,7 @@
     if (!caja) return;
     cargarJSON("mercado.json").then(function (d) {
       var items = (d && Array.isArray(d.items)) ? d.items.filter(function (i) { return i && i.etiqueta && i.valor; }) : [];
-      if (!items.length || !d.actualizado) { caja.hidden = true; return; }
+      if (!items.length || !d.actualizado) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
       var orden = ["S&P 500", "Nasdaq", "Dow Jones", "VIX", "Bono EE. UU. 10 años"];
       var elegidos = [];
       orden.forEach(function (etq) {
@@ -1231,7 +1243,7 @@
       items.forEach(function (i) {
         if ((i.protagonista || /protagonista/i.test(String(i.valor))) && elegidos.indexOf(i) === -1) elegidos.push(i);
       });
-      if (!elegidos.length) { caja.hidden = true; return; }
+      if (!elegidos.length) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
       var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
       var f = partirFecha(d.actualizado);
       // DOBLE SELLO (captura de Juanpa, 9 dic 19:09 — registro 67,
@@ -1325,7 +1337,7 @@
           if (document.visibilityState === "visible") pintarCinta();
         }, 12 * 60 * 1000);
       }
-    }).catch(function () { caja.hidden = true; });
+    }).catch(function () { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); });
   }
 
   // LA SESIÓN, EN LA CINTA (pase v2, 9 dic 2026 — captura de Juanpa:

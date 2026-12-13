@@ -20,14 +20,37 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
+  <script>
+  /* RENDIMIENTO (12 dic 2026): la portada pinta su historia principal,
+     su cinta y su rio desde estos JSON; su descarga arranca AQUI, en
+     el <head>, en paralelo con el CSS, en vez de esperar a que
+     main.js (122 KB) descargue y ejecute al final del body y RECIEN
+     ahi abra los viajes. main.js recoge estas promesas en cargarJSON
+     (window.__jpEarly). Sin este arranque, el titular principal —el
+     LCP de la portada— paga dos viajes extra en serie. No quitar:
+     puertas de rendimiento en canon-blog.md. */
+  window.__jpEarly = {};
+  (function () {
+    ["en-desarrollo.json", "ultima-hora.json", "mercado.json", "posts.json"].forEach(function (n) {
+      window.__jpEarly[n] = fetch(n, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error(n);
+        return r.json();
+      }).catch(function () { return null; });
+    });
+  })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=55">
-  <link rel="stylesheet" href="assets/css/movimientos.css?v=2">
-  <link rel="stylesheet" href="assets/css/del-dia.css?v=3">
-  <link rel="stylesheet" href="assets/css/termometros.css?v=4">
+  <link rel="preload" as="style" href="https://sibforms.com/forms/end-form/build/sib-styles.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
+  <link rel="stylesheet" href="assets/css/estilos.css?v=56">
+  <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
+  <link rel="preload" as="style" href="assets/css/del-dia.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/del-dia.css?v=3"></noscript>
+  <link rel="preload" as="style" href="assets/css/termometros.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/termometros.css?v=4"></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -784,7 +807,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=60"></script>
+  <script src="assets/js/main.js?v=61"></script>
   <script src="assets/js/novedades.js" defer></script>
   <script defer src="assets/js/movimientos.js?v=4"></script>
   <script defer src="assets/js/termometros.js?v=4"></script>
