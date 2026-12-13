@@ -5,6 +5,7 @@
    para que el sitio se pueda instalar; la navegación sigue yendo a la red como siempre. */
 
 var CACHE_CONTEO = 'jp-globo-v1';
+var VERSION_SW = 'jp-sw-20261213-3';
 var CLAVE_CONTEO = 'conteo';
 
 function leerConteo() {
@@ -30,7 +31,19 @@ function fijarGlobo(n) {
 }
 
 self.addEventListener('install', function () { self.skipWaiting(); });
-self.addEventListener('activate', function (event) { event.waitUntil(self.clients.claim()); });
+self.addEventListener('activate', function (event) {
+  // Endurecido (13 dic 2026): al activarse una versión nueva del
+  // worker, se borra toda caché que no sea la del conteo del globo
+  // y el worker toma control de las páginas abiertas al instante —
+  // la web app instalada nunca se queda sirviendo una copia vieja.
+  event.waitUntil(
+    caches.keys().then(function (nombres) {
+      return Promise.all(nombres.map(function (n) {
+        return n === CACHE_CONTEO ? null : caches.delete(n);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
 self.addEventListener('fetch', function () { /* sin intervención: la red manda */ });
 
 self.addEventListener('push', function (event) {

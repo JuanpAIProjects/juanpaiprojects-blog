@@ -57,6 +57,13 @@
     return f.dia + " de " + MESES[f.mes] + " de " + f.anio;
   }
 
+  var DIAS_SEMANA = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+  function fechaDiaLarga(iso) {
+    var f = partirFecha(iso);
+    var ds = DIAS_SEMANA[new Date(Date.UTC(f.anio, f.mes, f.dia)).getUTCDay()];
+    return ds + " " + f.dia + " de " + MESES[f.mes];
+  }
+
   function fechaCorta(iso) {
     var f = partirFecha(iso);
     return f.dia + " " + MESES_CORTOS[f.mes] + " " + f.anio;
@@ -857,8 +864,12 @@
       var titular = mandaBanda ? uhHoy.titulo : edHoy.titulo;
       var url = mandaBanda ? uhHoy.url : (edHoy.url || "");
       var hora = mandaBanda ? (uhHoy.hora || "") : ultH;
-      sello.textContent = mandaBanda ? "Última hora" : "En desarrollo";
-      horaEl.textContent = hora ? " · " + fechaCorta(hoyMX) + " · " + hora : " · " + fechaCorta(hoyMX);
+      // Etiqueta del héroe (13 dic 2026, decisión de Juanpa):
+      // nombra la sección y la fecha del día, literal: «Post del
+      // día · domingo 13 de diciembre». La hora vive en
+      // Actualizaciones, no en el chip.
+      sello.textContent = "Post del día";
+      horaEl.textContent = " · " + fechaDiaLarga(hoyMX);
       titEl.textContent = titular;
       var bajada = edHoy ? (edHoy.resumen || "") : "";
       if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }
@@ -2414,6 +2425,28 @@
   } else {
     iniciar();
   }
+})();
+
+/* ——— Auto-actualización de la web app instalada (13 dic 2026) ———
+   La app instalada de Juanpa se quedó con la copia vieja tras un
+   deploy y su captura mandó sobre la verificación en navegador
+   limpio. Cada portada trae su sello de build en <meta
+   name="jp-build"> y el servidor publica el build vigente en
+   /version.json: si no coinciden, la página se recarga UNA vez
+   por build nuevo (guardia en sessionStorage) y la copia vieja
+   muere sola, sin que nadie borre caché a mano. */
+(function () {
+  var meta = document.querySelector('meta[name="jp-build"]');
+  if (!meta || !window.fetch) return;
+  var mio = meta.getAttribute("content");
+  fetch("/version.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+    if (!v || !v.build || v.build === mio) return;
+    try {
+      if (sessionStorage.getItem("jp-build-reload") === v.build) return;
+      sessionStorage.setItem("jp-build-reload", v.build);
+    } catch (e) { return; }
+    location.reload();
+  }).catch(function () { /* sin red, la página sigue como está */ });
 })();
 
 /* ——— Avisos de posts nuevos (Web Push con globo, mismo estándar que PRISMA) ———

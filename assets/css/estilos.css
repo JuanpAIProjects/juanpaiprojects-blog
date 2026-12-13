@@ -3181,3 +3181,11 @@ html, body { overflow-x: clip; }
   .dt-etq { font-size: 0.88rem; }
   .ed-hora { min-width: 3.2rem; margin-right: 0.7rem; }
 }
+
+/* ============================================================
+   HORAS Y FECHAS QUE NO SE PARTEN (13 dic 2026, 3ª pasada —
+   en JuanpApertura las horas salían «11: 35», partidas tras los
+   dos puntos; misma cura que la columna de hora de
+   Actualizaciones: la hora/fecha es un solo token, nowrap)
+   ============================================================ */
+.mosa-kicker, .mosa-linea-etq, .rio-fecha { white-space: nowrap; }

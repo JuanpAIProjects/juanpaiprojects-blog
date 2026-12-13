@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales. Cada día: qué pasó, por qué importa y qué hacer. Sin anestesia.">
+  <meta name="jp-build" content="20261213-3">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -48,7 +49,7 @@
   <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
   <style>
   /* CSS CRITICO DE PORTADA (12 dic 2026, 2a pasada de rendimiento):
-     lo above-the-fold de estilos.css?v=65 en linea (variables y base,
+     lo above-the-fold de estilos.css?v=66 en linea (variables y base,
      cabecera, masthead, mapa Juanp, cinta, historia principal y
      su reserva anti-CLS, en claro y en oscuro) para pintar sin esperar
      la hoja completa, que carga diferida justo despues. Las reglas son
@@ -60,8 +61,8 @@
   
 html,body{overflow-x:clip}
   </style><style>.ed-lista li,.ed-tambien-lista li{gap:0}.ed-hora{flex:none;min-width:3.6rem;margin-right:0.9rem}</style>
-  <link rel="preload" as="style" href="assets/css/estilos.css?v=65" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=65"></noscript>
+  <link rel="preload" as="style" href="assets/css/estilos.css?v=66" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=66"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
@@ -102,7 +103,9 @@ html,body{overflow-x:clip}
 .cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
 @media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
 </style>
-  <link rel="stylesheet" href="assets/css/buscador.css?v=1">
+  <link rel="preload" as="style" href="assets/css/buscador.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/buscador.css?v=1"></noscript>
+  <link rel="preload" as="script" href="assets/js/main.js?v=65">
 </head>
 <body>
 
@@ -211,6 +214,57 @@ html,body{overflow-x:clip}
       </article>
     </section>
 
+    <!-- Datos de hoy: se pinta desde mercado.json (datos reales
+         del día, cada campo con su fuente y hora en el JSON) con la
+         gramática única de dato de la casa; desde el rediseño del
+         9 dic 2026 se pinta como TABLA de medio financiero
+         (Indicador / Valor / Variación / Hora), sin tarjeta.
+         FRESCURA (4 dic 2026, tercera pasada): la franja la refresca
+         el job de breaking en cada barrido si un dato se movió y el
+         post-auto de las 12:16 la garantiza al mediodía (canon-
+         breaking §10); la cabecera dice «actualizado a las HH:MM»
+         con la hora del último refresco real, un ítem de evento ya
+         publicado se rotula «Dato cerrado del día» y el cliente
+         re-consulta el JSON cada 12 min con la pestaña visible.
+         Las probabilidades de la Fed NO se pintan aquí: su dueño
+         es el Termómetro. Si el fetch falla o el JSON viene vacío,
+         el bloque queda oculto: nunca cifras sin fecha. -->
+    <section class="contenedor revelar" aria-label="JuanpAntena">
+      <div class="seccion-encabezado">
+        <h2>JuanpAntena</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota">Las cifras del día y, a un toque, el detalle</span>
+      </div>
+      <div class="sesion-reloj" id="sesion-reloj">
+        <p class="sesion-reloj-linea"><span class="sesion-reloj-etq">Sesión en Nueva York</span> <strong class="sesion-reloj-nombre" id="sesion-nombre">Calculando…</strong> <span class="sesion-reloj-detalle" id="sesion-detalle"></span></p>
+        <p class="sesion-reloj-sub" id="sesion-horas"></p>
+        <p class="sesion-reloj-nota">La sesión se calcula desde tu reloj con la hora de Nueva York. Los precios de abajo son los del último refresco, con retraso: no son precios en tiempo real. <a href='/guia-trading-23-5'>Guía completa del trading 23/5</a></p>
+      </div>
+      <div class="mercado" id="mercado" hidden>
+        <p class="mercado-cabecera" id="mercado-fecha"></p>
+        <div id="mercado-lista"></div>
+      </div>
+      <div class="tablero" id="tablero" hidden>
+        <div class="tablero-tabs" id="tablero-tabs" role="tablist" aria-label="Paneles del tablero"></div>
+        <div class="tablero-paneles" id="tablero-paneles">
+        <div class="tablero-panel" id="panel-macro" data-titulo="Macro · Estados Unidos" hidden>
+
+          <ul class="pulso-lista" id="macro-lista"></ul>
+          <div class="pulso-spark" id="macro-spark" hidden>
+            <p class="pulso-spark-etq" id="macro-spark-etq"></p>
+            <div id="macro-spark-svg"></div>
+          </div>
+        </div>
+        <div class="tablero-panel" id="panel-cal" data-titulo="Lo que viene" hidden>
+
+          <div id="cal-cuerpo"></div>
+        </div>
+      </div>
+      </div>
+      <p class="tablero-nota">Datos de mercado con retraso, no en tiempo real. ¿Cada cuánto se actualiza? Varias veces al día: antes de la apertura (como a las 6:00–7:00), a media mañana (como a las 10:00), a mediodía (como a las 12:15) y después en barridos cada 4 horas (como a las 14:00, 18:00 y 22:00), siempre que un dato se haya movido 0.3 puntos o más. La hora de arriba es la del último refresco real.</p>
+<p class="tablero-nota">Y el mercado ya casi no duerme: opera en sesión extendida casi todo el día, así que los precios se siguen moviendo y refrescando después de las 15:00 — esa hora solo marca el cierre oficial de la sesión regular, no el fin de las actualizaciones. Contenido informativo y educativo; no es asesoría ni recomendación de inversión. <a href='/asi-verificamos'>Cómo verificamos y aviso legal</a></p>
+    </section>
+
 <!-- WEB APP (12 dic 2026, pedido de Juanpa; REUBICADA el 12 dic por la tarde tras la auditoría de Juanpa: estaba enterrada tras «Los 10 que mueven el día» y él no la encontró — ahora va justo tras la Historia principal, en el primer recorrido, con título literal de instalación; una sola tarjeta, sin duplicar): invitación discreta a
          poner el blog en la pantalla de inicio. La pinta index.html y la
          opera assets/js/novedades.js: se puede cerrar y no vuelve a
@@ -293,56 +347,7 @@ html,body{overflow-x:clip}
       <div class="mosaico-grid" id="mosaico-grid"></div>
     </section>
 
-    <!-- Datos de hoy: se pinta desde mercado.json (datos reales
-         del día, cada campo con su fuente y hora en el JSON) con la
-         gramática única de dato de la casa; desde el rediseño del
-         9 dic 2026 se pinta como TABLA de medio financiero
-         (Indicador / Valor / Variación / Hora), sin tarjeta.
-         FRESCURA (4 dic 2026, tercera pasada): la franja la refresca
-         el job de breaking en cada barrido si un dato se movió y el
-         post-auto de las 12:16 la garantiza al mediodía (canon-
-         breaking §10); la cabecera dice «actualizado a las HH:MM»
-         con la hora del último refresco real, un ítem de evento ya
-         publicado se rotula «Dato cerrado del día» y el cliente
-         re-consulta el JSON cada 12 min con la pestaña visible.
-         Las probabilidades de la Fed NO se pintan aquí: su dueño
-         es el Termómetro. Si el fetch falla o el JSON viene vacío,
-         el bloque queda oculto: nunca cifras sin fecha. -->
-    <section class="contenedor revelar" aria-label="JuanpAntena">
-      <div class="seccion-encabezado">
-        <h2>JuanpAntena</h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota">Las cifras del día y, a un toque, el detalle</span>
-      </div>
-      <div class="sesion-reloj" id="sesion-reloj">
-        <p class="sesion-reloj-linea"><span class="sesion-reloj-etq">Sesión en Nueva York</span> <strong class="sesion-reloj-nombre" id="sesion-nombre">Calculando…</strong> <span class="sesion-reloj-detalle" id="sesion-detalle"></span></p>
-        <p class="sesion-reloj-sub" id="sesion-horas"></p>
-        <p class="sesion-reloj-nota">La sesión se calcula desde tu reloj con la hora de Nueva York. Los precios de abajo son los del último refresco, con retraso: no son precios en tiempo real. <a href='/guia-trading-23-5'>Guía completa del trading 23/5</a></p>
-      </div>
-      <div class="mercado" id="mercado" hidden>
-        <p class="mercado-cabecera" id="mercado-fecha"></p>
-        <div id="mercado-lista"></div>
-      </div>
-      <div class="tablero" id="tablero" hidden>
-        <div class="tablero-tabs" id="tablero-tabs" role="tablist" aria-label="Paneles del tablero"></div>
-        <div class="tablero-paneles" id="tablero-paneles">
-        <div class="tablero-panel" id="panel-macro" data-titulo="Macro · Estados Unidos" hidden>
-
-          <ul class="pulso-lista" id="macro-lista"></ul>
-          <div class="pulso-spark" id="macro-spark" hidden>
-            <p class="pulso-spark-etq" id="macro-spark-etq"></p>
-            <div id="macro-spark-svg"></div>
-          </div>
-        </div>
-        <div class="tablero-panel" id="panel-cal" data-titulo="Lo que viene" hidden>
-
-          <div id="cal-cuerpo"></div>
-        </div>
-      </div>
-      </div>
-      <p class="tablero-nota">Datos de mercado con retraso, no en tiempo real. ¿Cada cuánto se actualiza? Varias veces al día: antes de la apertura (como a las 6:00–7:00), a media mañana (como a las 10:00), a mediodía (como a las 12:15) y después en barridos cada 4 horas (como a las 14:00, 18:00 y 22:00), siempre que un dato se haya movido 0.3 puntos o más. La hora de arriba es la del último refresco real.</p>
-<p class="tablero-nota">Y el mercado ya casi no duerme: opera en sesión extendida casi todo el día, así que los precios se siguen moviendo y refrescando después de las 15:00 — esa hora solo marca el cierre oficial de la sesión regular, no el fin de las actualizaciones. Contenido informativo y educativo; no es asesoría ni recomendación de inversión. <a href='/asi-verificamos'>Cómo verificamos y aviso legal</a></p>
-    </section>
+    
 
     <!-- TERMÓMETROS (11 dic 2026, decisión de Juanpa: «que esté vivo
          cada byte»): cinco medidores visuales con zonas de color y
@@ -882,7 +887,7 @@ html,body{overflow-x:clip}
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=64"></script>
+  <script src="assets/js/main.js?v=65"></script>
   <script src="assets/js/novedades.js?v=1" defer></script>
   <script defer src="assets/js/movimientos.js?v=4"></script>
   <script defer src="assets/js/termometros.js?v=4"></script>
