@@ -1,0 +1,930 @@
+{
+ "generado": "generar-buscador.py",
+ "total": 84,
+ "entradas": [
+  {
+   "tipo": "Servicio",
+   "titulo": "App a tu medida en 3 días",
+   "resumen": "Tu negocio corre sobre un Excel y un WhatsApp: en 3 días laborables corre sobre tu propia app web, construida para un solo flujo (pedidos, inventario o agenda). Desde $2,900 MXN.",
+   "url": "servicios.html#sku-app",
+   "problemas": [
+    "necesito una app",
+    "no tengo tiempo"
+   ],
+   "palabras": "app aplicacion web sistema pedidos inventario agenda negocio whatsapp excel flujo programa software medida 3 dias pagina tiempo horas",
+   "orden": 1
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "Shorts sin rostro guiados por datos",
+   "resumen": "Videos cortos para TikTok, Reels y Shorts sin salir en cámara: rankings, gráficas animadas y noticias de tu nicho, con voz profesional y subtítulos exactos. Desde $40 USD.",
+   "url": "servicios.html#sku-shorts",
+   "problemas": [
+    "quiero vender en redes",
+    "quiero contenido sin salir en cámara",
+    "no tengo tiempo"
+   ],
+   "palabras": "shorts videos tiktok reels youtube redes sociales contenido rostro camara vender marketing viral voz subtitulos",
+   "orden": 2
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "Dashboard en Excel o Sheets: tus números en una sola pantalla",
+   "resumen": "Tus ventas, costos y operación en una sola pantalla que se actualiza sola: KPIs al frente, gráficas que se leen en tres segundos y filtros por mes, sucursal o línea. Desde $35 USD.",
+   "url": "servicios.html#sku-dashboard",
+   "problemas": [
+    "no entiendo mis números",
+    "mis datos son un desorden"
+   ],
+   "palabras": "dashboard tablero excel sheets graficas kpi ventas costos numeros pantalla indicadores reporte negocio",
+   "orden": 3
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "Limpieza de datos Excel / CSV",
+   "resumen": "Tu hoja desordenada regresa como un solo conjunto de datos limpio y listo para analizar: duplicados fuera, fechas, números y categorías estandarizados, con reporte de cambios. Desde $15 USD.",
+   "url": "servicios.html#sku-limpieza",
+   "problemas": [
+    "mis datos son un desorden"
+   ],
+   "palabras": "limpieza datos excel csv desorden duplicados ordenar limpiar hoja archivo sucio estandarizar",
+   "orden": 4
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "Web scraping a CSV, Excel o JSON",
+   "resumen": "Los datos que están en esas páginas — productos, precios, listados, directorios — entregados en un solo archivo limpio con tu esquema exacto, deduplicado y con campos tipados. Desde $25 USD.",
+   "url": "servicios.html#sku-scraping",
+   "problemas": [
+    "necesito datos de internet",
+    "no tengo tiempo"
+   ],
+   "palabras": "scraping datos web extraer precios productos listados directorios csv excel json automatizar recopilar",
+   "orden": 5
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "Investigación web verificada y listas",
+   "resumen": "Nada de horas googleando: una lista terminada y accionable hoy — prospectos, competidores, proveedores, productos y precios — cada registro con su fuente y fecha de verificación. Desde $20 USD.",
+   "url": "servicios.html#sku-investigacion",
+   "problemas": [
+    "necesito investigar algo",
+    "no tengo tiempo"
+   ],
+   "palabras": "investigacion web lista prospectos competidores proveedores precios fuentes verificar buscar informacion googleando",
+   "orden": 6
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "PDF escaneado o financiero a Excel",
+   "resumen": "Facturas escaneadas, estados de cuenta o listas de precios convertidos a Excel estructurado, cifra por cifra revisada y totales que cuadran contra el documento original. Desde $20 USD.",
+   "url": "servicios.html#sku-pdf",
+   "problemas": [
+    "mis archivos están en PDF"
+   ],
+   "palabras": "pdf excel convertir escaneado factura estado cuenta documento pasar tabla extraer cifras",
+   "orden": 7
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "CV que pasa el filtro ATS + carta + LinkedIn",
+   "resumen": "La mayoría de los CV los filtra un software antes de que un humano los vea: el tuyo se reconstruye alrededor de la vacante que quieres, con logros con números reales y las palabras clave del puesto. Desde $24 USD.",
+   "url": "servicios.html#sku-cv",
+   "problemas": [
+    "busco trabajo"
+   ],
+   "palabras": "cv curriculum ats empleo trabajo vacante linkedin carta filtro reclutador puesto",
+   "orden": 8
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "Corrección y edición de textos EN/ES",
+   "resumen": "Tu documento regresa pulido — gramática, ortografía, puntuación, claridad y fluidez — con control de cambios y la versión final limpia, en inglés o español. Desde $12 USD.",
+   "url": "servicios.html#sku-correccion",
+   "problemas": [
+    "quiero que mis textos se vean profesionales"
+   ],
+   "palabras": "correccion edicion textos ortografia gramatica ingles espanol documento pulir redactar ebook reporte",
+   "orden": 9
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "Respaldo de ChatGPT organizado",
+   "resumen": "La exportación de tu ChatGPT — ese ZIP ilegible de JSON — convertida en archivos legibles por conversación, con título, fecha, índice buscable y reporte honesto de faltantes. Desde $30 USD.",
+   "url": "servicios.html#sku-respaldo",
+   "problemas": [
+    "quiero guardar mis conversaciones de IA"
+   ],
+   "palabras": "respaldo chatgpt conversaciones exportacion zip organizar historial ia archivo indice",
+   "orden": 10
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "Corrección de transcripciones EN/ES + SRT exacto",
+   "resumen": "La transcripción automática se nota: nombres mal y subtítulos despegados de la voz. La tuya regresa verificada contra el audio, línea por línea, con SRT sincronizado en inglés y español. Desde $20 USD.",
+   "url": "servicios.html#sku-transcripcion",
+   "problemas": [
+    "quiero contenido sin salir en cámara"
+   ],
+   "palabras": "transcripcion subtitulos srt audio video podcast episodio corregir sincronizar voz texto",
+   "orden": 11
+  },
+  {
+   "tipo": "Análisis",
+   "titulo": "JuanpAnalisis: ¿esta empresa es tan buena como parece?",
+   "resumen": "El examen de calidad de negocio de la casa, calculado desde los reportes oficiales que cada empresa entrega a la SEC: qué tan buen negocio es y si su precio está caro, en rango o atractivo contra su propia historia.",
+   "url": "juanpanalisis.html",
+   "problemas": [
+    "quiero invertir mejor",
+    "no entiendo mis números"
+   ],
+   "palabras": "analisis empresa acciones buffett inversion bolsa examen calidad cara barata valuacion sec nvidia ticker",
+   "orden": 3
+  },
+  {
+   "tipo": "Análisis",
+   "titulo": "Pronósticos: lo que viene, con registro público",
+   "resumen": "La Previa y el registro de pronósticos de la casa: qué reportan las empresas esta semana, qué espera el mercado y cómo se calificó cada pronóstico, en lenguaje de lector.",
+   "url": "pronosticos.html",
+   "problemas": [
+    "quiero invertir mejor"
+   ],
+   "palabras": "pronosticos previa prevision mercado semana reportes empresas calendario resultados expectativas",
+   "orden": 4
+  },
+  {
+   "tipo": "Sistema",
+   "titulo": "JuanpAutomatiza: tu contenido, publicándose solo",
+   "resumen": "El sistema de contenido de la casa montado para tu negocio o tu proyecto personal: blog, newsletter y redes publicando con ritmo, sin que tengas que estar encima todos los días.",
+   "url": "juanpautomatiza.html",
+   "problemas": [
+    "no tengo tiempo",
+    "quiero vender en redes",
+    "quiero contenido sin salir en cámara"
+   ],
+   "palabras": "automatiza automatizar contenido redes blog newsletter publicar solo sistema ritmo audiencia vender",
+   "orden": 2
+  },
+  {
+   "tipo": "Servicio",
+   "titulo": "¿No está en el catálogo? Pídelo a la medida en JuanpAyuda",
+   "resumen": "La puerta abierta de la casa: si tu problema no es un paquete cerrado, cuéntalo tal cual y recibes cotización sobre tu caso en 24 horas.",
+   "url": "juanpayuda.html#puerta",
+   "problemas": [
+    "necesito una app",
+    "no tengo tiempo",
+    "mis datos son un desorden"
+   ],
+   "palabras": "ayuda medida cotizacion problema especial pedir encargo personalizado resolver duda",
+   "orden": 1
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "El archivo: todos los posts",
+   "resumen": "Todo el histórico publicado, buscable por texto y filtrable por serie, tema y mes.",
+   "url": "archivo.html",
+   "problemas": [],
+   "palabras": "archivo posts todos historico buscar piezas publicadas",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "La nota del día: dato, efeméride, frase y tip",
+   "resumen": "La nota que cierra el día: un dato, una efeméride, una frase con sustancia y un tip aplicable.",
+   "url": "del-dia.html",
+   "problemas": [],
+   "palabras": "dia dato efemeride frase tip nota cierre diario",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "Juanpaverse: el mapa del universo",
+   "resumen": "El mapa completo de los proyectos de la casa y la última publicación de cada canal.",
+   "url": "juanpaverse.html",
+   "problemas": [],
+   "palabras": "juanpaverse mapa universo proyectos canales",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "Servicios: el catálogo completo",
+   "resumen": "Los 11 servicios del catálogo con sus paquetes y precios: datos, documentos, investigación, contenido, dashboards y tu app en 3 días.",
+   "url": "servicios.html",
+   "problemas": [],
+   "palabras": "servicios catalogo precios paquetes contratar",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "Sobre mí",
+   "resumen": "Quién está detrás de JuanpAI Projects y por qué este blog publica con sistema.",
+   "url": "sobre-mi.html",
+   "problemas": [],
+   "palabras": "sobre mi quien juanpa autor historia",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "El Piso: retos para jugar el mercado",
+   "resumen": "Sin Jefe, Toro u Oso y Ganga o Trampa: tres retos cortos con datos reales para practicar decisiones sin arriesgar un peso.",
+   "url": "gimnasio.html",
+   "problemas": [],
+   "palabras": "piso retos juegos mercado toro oso ganga trampa jugar practicar",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "El Juanpalgoritmo: el sistema detrás del blog",
+   "resumen": "La vitrina del motor que investiga, redacta y publica este blog todos los días, con recibos verificables.",
+   "url": "juanpalgoritmo.html",
+   "problemas": [],
+   "palabras": "juanpalgoritmo sistema motor blog automatico publica solo",
+   "orden": 4
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "Valúa tu empresa como Wall Street",
+   "resumen": "Cinco datos y tu sector: un rango de valor por ventas, por EBITDA y por DCF, con la fórmula de cada método.",
+   "url": "valua-tu-empresa.html",
+   "problemas": [
+    "quiero vender mi negocio",
+    "no entiendo mis números"
+   ],
+   "palabras": "valua empresa valor wall street ebitda dcf vender negocio cuanto vale valua tu empresa como wall street",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "Interés compuesto",
+   "resumen": "Proyecta tu saldo con aportes mensuales y separa lo que pusiste tú de lo que puso el interés.",
+   "url": "interes-compuesto.html",
+   "problemas": [
+    "quiero invertir mejor"
+   ],
+   "palabras": "interes compuesto ahorro inversion proyectar saldo aportes rendimiento interes compuesto",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "Pago de tarjeta: sal de la deuda",
+   "resumen": "En cuántos meses liquidas tu tarjeta con un pago fijo, y cuánto interés pagas en el camino.",
+   "url": "pago-tarjeta.html",
+   "problemas": [
+    "quiero salir de deudas"
+   ],
+   "palabras": "tarjeta deuda pagar credito meses interes liquidar pago de tarjeta: sal de la deuda",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "Costo del desorden operativo",
+   "resumen": "Cuánto te cuesta al mes y al año el tiempo que tu operación pierde buscando y re-haciendo.",
+   "url": "costo-desorden.html",
+   "problemas": [
+    "mis datos son un desorden",
+    "no tengo tiempo"
+   ],
+   "palabras": "costo desorden operativo tiempo perder rehacer operacion caos costo del desorden operativo",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "Punto de equilibrio",
+   "resumen": "Cuántas unidades y cuántas ventas al mes necesitas para dejar de perder.",
+   "url": "punto-equilibrio.html",
+   "problemas": [
+    "no entiendo mis números"
+   ],
+   "palabras": "punto equilibrio ventas perder ganar unidades mes negocio punto de equilibrio",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "Ponle precio bien",
+   "resumen": "El precio final que sí te deja tu margen, después de impuestos y comisión.",
+   "url": "ponle-precio.html",
+   "problemas": [
+    "no entiendo mis números",
+    "quiero vender en redes"
+   ],
+   "palabras": "precio margen impuestos comision poner precio producto vender ponle precio bien",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "Costo real de un empleado",
+   "resumen": "El costo total empresa de un sueldo en México, con los supuestos a la vista.",
+   "url": "costo-empleado.html",
+   "problemas": [
+    "quiero contratar sin sorpresas"
+   ],
+   "palabras": "costo empleado sueldo mexico empresa contratar nomina total costo real de un empleado",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "¿Cuántos meses aguantas?",
+   "resumen": "Tu runway: cuántos meses cubre tu efectivo con tu gasto neto, en tu casa o en tu negocio.",
+   "url": "cuantos-meses-aguantas.html",
+   "problemas": [
+    "quiero salir de deudas"
+   ],
+   "palabras": "meses aguantas runway efectivo gasto emergencia fondo liquido ¿cuantos meses aguantas?",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "Automatizar: ¿se paga solo?",
+   "resumen": "En cuántos meses se paga sola una automatización, según las horas que hoy se pierden.",
+   "url": "roi-automatizar.html",
+   "problemas": [
+    "no tengo tiempo"
+   ],
+   "palabras": "automatizar roi paga solo horas automatizacion inversion automatizar: ¿se paga solo?",
+   "orden": 2
+  },
+  {
+   "tipo": "Herramienta",
+   "titulo": "¿Está cara o barata esta acción?",
+   "resumen": "Precio, P/E, PEG y el semáforo de la casa de un ticker, desde los datos sellados.",
+   "url": "accion-cara-o-barata.html",
+   "problemas": [
+    "quiero invertir mejor"
+   ],
+   "palabras": "accion cara barata ticker precio pe peg semaforo bolsa invertir ¿esta cara o barata esta accion?",
+   "orden": 2
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: Oracle abre mañana con $21,748 millones y Micron cierra la semana el jueves",
+   "resumen": "Oracle reporta mañana tras el cierre regular con $21,748 millones esperados, Micron cierra la semana el jueves y el termómetro de la Fed de enero se emparejó en 74% en Kalshi y Polymarket.",
+   "url": "posts/2026-12-13-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: oracle abre manana $21,748 millones micron cierra semana jueves reporta cierre regular esperados, termometro enero emparejo kalshi polymarket. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-13",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: Con Wall Street cerrado hoy, la apuesta por otra alza en enero saltó 7 puntos en un día",
+   "resumen": "Oracle reporta el lunes tras el cierre regular, Micron el jueves y el termómetro de la Fed de enero saltó a 72% en Kalshi.",
+   "url": "posts/2026-12-12-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: wall street cerrado hoy, apuesta otra alza enero salto puntos oracle reporta lunes cierre regular, micron jueves termometro kalshi. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-12",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Anthropic Explore: antes de construir, busca si ya existe",
+   "resumen": "Anthropic Explore, la tienda de creaciones públicas de Claude: antes de construir tu próxima herramienta de IA desde cero, busca si alguien ya la publicó y adáptala sin programar.",
+   "url": "posts/2026-12-12-anthropic-explore-antes-de-construir.html",
+   "problemas": [],
+   "palabras": "anthropic explore: antes construir, busca existe explore, tienda creaciones publicas claude: construir proxima herramienta cero, alguien publico adaptala programar. aplicada",
+   "orden": 5,
+   "fecha": "2026-12-12",
+   "tema": "IA aplicada"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: el rebote tras la venta de ayer manda hoy; Oracle reporta el lunes",
+   "resumen": "Sin dato mayor hoy: manda el rebote tras la venta de ayer; Oracle reporta el lunes tras el cierre regular.",
+   "url": "posts/2026-12-11-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: rebote venta ayer manda hoy; oracle reporta lunes dato mayor hoy: ayer; cierre regular. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-11",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "No fue la inflación, fue el dinero: Nvidia trae el examen perfecto y el peor mes de la lista",
+   "resumen": "Nvidia 10-Q fondeo neoclouds examen 100: su informe oficial advierte que los clientes que le compran a crédito batallan por dinero y energía, y la acción acumula −25.6% en el mes.",
+   "url": "posts/2026-12-11-nvidia-examen-perfecto-peor-mes.html",
+   "problemas": [],
+   "palabras": "inflacion, dinero: nvidia trae examen perfecto peor lista 10-q fondeo neoclouds 100: informe oficial advierte clientes compran credito batallan dinero energia, accion acumula −25.6% mes. finanzas",
+   "orden": 5,
+   "fecha": "2026-12-11",
+   "tema": "Finanzas e IA"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: la inflación de noviembre se conoce hoy a las 7:30; el dato a fondo de hoy es TSMC",
+   "resumen": "El IPC de noviembre sale hoy a las 7:30 am; Costco reporta tras el cierre regular y el dato a fondo de hoy es TSMC: dos de sus directivos compraron acciones en noviembre.",
+   "url": "posts/2026-12-10-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: inflacion noviembre conoce 7:30; dato fondo tsmc sale 7:30 costco reporta cierre regular tsmc: directivos compraron acciones noviembre. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-10",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Bad Bunny, Icon of the Year: US$1,000 millones de taquilla sin cantar en inglés",
+   "resumen": "Bad Bunny Icon of the Year 2026 cifras: TIME lo nombró Icon of the Year, su taquilla de carrera cruzó US$1,000 millones y lleva 506 días sin lanzar música nueva.",
+   "url": "posts/2026-12-10-bad-bunny-icon-of-the-year.html",
+   "problemas": [],
+   "palabras": "bunny, icon year: us$1,000 millones taquilla cantar ingles bunny year 2026 cifras: time nombro year, carrera cruzo lleva dias lanzar musica nueva. negocios",
+   "orden": 5,
+   "fecha": "2026-12-10",
+   "tema": "Negocios y música"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Huang lo admite: chips de Nvidia sí fueron desviados a China",
+   "resumen": "Jensen Huang reconoció ante el Comité de Inteligencia de la Cámara que chips de Nvidia fueron desviados a China. Su plan: Nvidia conservará la propiedad de los sistemas para rastrearlos, con inspecciones físicas.",
+   "url": "posts/2026-12-10-huang-admite-desvio-chips.html",
+   "problemas": [],
+   "palabras": "huang admite: chips nvidia fueron desviados china jensen reconocio comite inteligencia camara china. plan: conservara propiedad sistemas rastrearlos, inspecciones fisicas. tecnologia",
+   "orden": 5,
+   "fecha": "2026-12-10",
+   "tema": "Tecnología e IA"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular",
+   "resumen": "La Fed decide hoy a las 13:00, hora de México; el mercado paga 99% en Kalshi y 98% en Polymarket a un alza de 25 puntos base.",
+   "url": "posts/2026-12-09-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: decide hoy; broadcom adobe reportan cierre regular 13:00, hora mexico; mercado paga kalshi polymarket alza puntos base. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-09",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "La Fed sube hoy: la noticia es la fila de 2027",
+   "resumen": "La alza de 25 puntos base está pagada al 99% en Kalshi y al 98% en Polymarket. Lo que se decide a las 13:00 es la fila de 2027 del gráfico de puntos: la Fed dibujó 4.1% y el mercado paga cerca de 4.65%.",
+   "url": "posts/2026-12-09-fed-fila-2027.html",
+   "problemas": [],
+   "palabras": "sube hoy: noticia fila 2027 alza puntos base pagada kalshi polymarket. decide 13:00 grafico puntos: dibujo 4.1% mercado paga cerca 4.65%. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-09",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "La Fed sube la tasa a 4.00–4.25% y avisa: vienen dos alzas más en 2027",
+   "resumen": "La Reserva Federal subió su tasa un cuarto de punto, a 4.00%–4.25%, con voto unánime de 12 a 0. La tasa era lo esperado; la noticia es el gráfico de puntos: dos alzas más dibujadas para 2027 y una tasa neutral más alta. Qué pasó, por qué importa y qué vigilar.",
+   "url": "posts/2026-12-09-la-fed-sube-y-avisa-mas-alzas.html",
+   "problemas": [],
+   "palabras": "sube tasa 4.00–4.25% avisa: vienen alzas 2027 reserva federal subio cuarto punto, 4.00%–4.25%, voto unanime esperado; noticia grafico puntos: dibujadas neutral alta. paso, importa vigilar. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-09",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Qué es un agente de IA y cómo funciona por dentro",
+   "resumen": "qué es un agente de IA: un modelo con memoria, herramientas y permisos que ejecuta tareas completas, no solo conversa. Así funciona por dentro, pieza por pieza, y así lo pruebas gratis.",
+   "url": "posts/2026-12-09-que-es-un-agente-de-ia.html",
+   "problemas": [],
+   "palabras": "agente funciona dentro modelo memoria, herramientas permisos ejecuta tareas completas, solo conversa. dentro, pieza pieza, pruebas gratis. aplicada",
+   "orden": 5,
+   "fecha": "2026-12-09",
+   "tema": "IA aplicada"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular",
+   "resumen": "La Fed decide mañana a las 14:00 ET; el mercado paga 98% a un alza de 25 pb en Kalshi y en Polymarket.",
+   "url": "posts/2026-12-08-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: decide manana; synopsys reporta cierre regular manana 14:00 mercado paga alza kalshi polymarket. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-08",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "La Fed sube mañana contra el empleo: lo que se juega no es el cuarto de punto",
+   "resumen": "La Fed empezó hoy su última reunión del año y mañana decide con el empleo en contra: el mercado descuenta 95% una subida a 4.00–4.25%. Lo que mueve el precio no es la tasa: es la guía de Warsh para 2027, con el dólar rozando los 20 pesos.",
+   "url": "posts/2026-12-08-fed-sube-contra-el-empleo-dot-plot.html",
+   "problemas": [],
+   "palabras": "sube manana empleo: juega cuarto punto empezo ultima reunion decide empleo contra: mercado descuenta subida 4.00–4.25%. mueve precio tasa: guia warsh 2027, dolar rozando pesos. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-08",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "SpaceX rentó las GPU: el mercado ya votó",
+   "resumen": "SpaceX rentó 51,300 millones de dólares en GPU y su acción cayó 2.89% en la primera sesión completa con el trato conocido: el mercado lo leyó como deuda, no como crecimiento.",
+   "url": "posts/2026-12-08-spacex-rento-gpu-mercado-voto.html",
+   "problemas": [],
+   "palabras": "spacex rento gpu: mercado voto 51,300 millones dolares accion cayo 2.89% primera sesion completa trato conocido: leyo deuda, crecimiento. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-08",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular",
+   "resumen": "La Fed decide el miércoles 9 a las 14:00 ET; el mercado paga 98% a un alza de 25 pb.",
+   "url": "posts/2026-12-07-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: decide dias toll brothers reporta cierre regular miercoles 14:00 mercado paga alza economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-07",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Tesla y SpaceX rompen: la fusión más grande de la historia no va",
+   "resumen": "SpaceX confirmó en su reporte 8-K ante la SEC que las pláticas de fusión con Tesla terminaron sin acuerdo en el precio: Tesla cae 10.9% en la sesión y SpaceX, −1.0%.",
+   "url": "posts/2026-12-07-tesla-spacex-rompen-fusion.html",
+   "problemas": [],
+   "palabras": "tesla spacex rompen: fusion grande historia confirmo reporte platicas terminaron acuerdo precio: 10.9% sesion spacex, −1.0%. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-07",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Tus acciones ya se mueven mientras duermes: hoy arrancó el trading 23/5",
+   "resumen": "Cinco bolsas de EE. UU. estrenaron la jornada de 23 horas: la sesión nocturna corre de 20:00 a 03:00, hora de México. El mapa completo de la nueva jornada, los frenos de la noche y por qué la respuesta no es vigilar: es dejar reglas puestas.",
+   "url": "posts/2026-12-07-bolsa-no-duerme-trading-23-horas.html",
+   "problemas": [],
+   "palabras": "acciones mueven mientras duermes: arranco trading 23/5 cinco bolsas estrenaron jornada horas: sesion nocturna corre 20:00 03:00, hora mexico. mapa completo nueva jornada, frenos noche respuesta vigilar: dejar reglas puestas. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-07",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo",
+   "resumen": "cómo cumplir lo que te propones el lunes: decidir de antemano con la frase «si pasa esto, entonces hago esto» rinde 0.65 contra 0.33 de las ganas, medido en 94 estudios con más de 8,000 personas (Gollwitzer & Sheeran, 2006).",
+   "url": "posts/2026-12-06-semana-no-necesita-ganas.html",
+   "problemas": [],
+   "palabras": "semana necesita ganas: decidir antes rinde doble proponertelo cumplir propones lunes: antemano frase pasa esto, entonces hago esto» 0.65 0.33 ganas, medido estudios 8,000 personas (gollwitzer sheeran, 2006). motivacion",
+   "orden": 5,
+   "fecha": "2026-12-06",
+   "tema": "Motivación"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Cómo hacer que todas tus IAs compartan la misma memoria",
+   "resumen": "cómo hacer que ChatGPT y Claude compartan contexto: una sola memoria por proyecto que todas tus IAs leen, con el paso a paso completo y gratis (AI Context Flow).",
+   "url": "posts/2026-12-06-ias-compartan-misma-memoria.html",
+   "problemas": [],
+   "palabras": "hacer todas compartan misma memoria chatgpt claude contexto: sola proyecto leen, paso completo gratis context flow). aplicada",
+   "orden": 5,
+   "fecha": "2026-12-06",
+   "tema": "IA aplicada"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "SpaceX se financia como un hyperscaler de IA: US$51,300 millones en GPU rentadas a Apollo",
+   "resumen": "El 8-K del viernes: SpaceX firmó el arrendamiento maestro con una entidad de Apollo — hasta US$51,300 millones en pods de GPU para sus centros de datos, 15% por adelantado y rentas trimestrales al 8.28%. Entró a las 16:13 ET, con la bolsa cerrada.",
+   "url": "posts/2026-12-06-spacex-renta-gpus-apollo.html",
+   "problemas": [],
+   "palabras": "spacex financia hyperscaler us$51,300 millones rentadas apollo viernes: firmo arrendamiento maestro entidad pods centros datos, adelantado rentas trimestrales 8.28%. entro 16:13 bolsa cerrada. mercados",
+   "orden": 5,
+   "fecha": "2026-12-06",
+   "tema": "Mercados e IA"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "OpenAI dejó de acelerar y el viernes todo el complejo de IA pagó la diferencia",
+   "resumen": "Por qué cayó Nvidia 7.81%: OpenAI cerró noviembre en ~US$50,000 millones anualizados, plano contra dos meses atrás y ~20% abajo de su meta interna (WSJ) — y el Nasdaq cayó 2.37% en un día.",
+   "url": "posts/2026-12-05-openai-dejo-de-acelerar.html",
+   "problemas": [],
+   "palabras": "openai dejo acelerar viernes complejo pago diferencia cayo nvidia 7.81%: cerro noviembre ~us$50,000 millones anualizados, plano meses atras ~20% abajo meta interna (wsj) nasdaq 2.37% dia. mercados",
+   "orden": 5,
+   "fecha": "2026-12-05",
+   "tema": "Mercados e IA"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "El candado se volvió el negocio: la ciberseguridad tras el llamado poscuántico",
+   "resumen": "Ciberseguridad poscuántica: el fondo $CIBR subió 8.33% en un día tras el llamado de la NSA y ocho gigantes a cambiar los candados digitales — el mercado no compró un ataque, compró años de gasto obligatorio.",
+   "url": "posts/2026-12-04-el-candado-se-volvio-negocio.html",
+   "problemas": [],
+   "palabras": "candado volvio negocio: ciberseguridad llamado poscuantico poscuantica: fondo $cibr subio 8.33% ocho gigantes cambiar candados digitales mercado compro ataque, anos gasto obligatorio. mercados",
+   "orden": 5,
+   "fecha": "2026-12-04",
+   "tema": "Ciberseguridad y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Empleo en −6,000, Nvidia −7.6% y OpenAI bajo su meta: el triple golpe de hoy",
+   "resumen": "El empleo de noviembre salió en −6,000 plazas contra un consenso de +85,000/+90,000, Nvidia cae 7.6% tras un reporte sin confirmar sobre su 10-Q y OpenAI quedó ~20% abajo de su meta interna, según el WSJ. Qué está confirmado, qué no, y qué vigilar.",
+   "url": "posts/2026-12-04-empleo-nvidia-openai.html",
+   "problemas": [],
+   "palabras": "empleo −6,000, nvidia −7.6% openai bajo meta: triple golpe noviembre salio −6,000 plazas consenso +85,000/+90,000, 7.6% reporte confirmar 10-q quedo ~20% abajo meta interna, segun wsj. confirmado, vigilar. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-04",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: el empleo de noviembre sale hoy a las 7:30 am y la Fed decide en 5 días",
+   "resumen": "El informe oficial de empleo de noviembre sale hoy a las 7:30 am (hora de México): consenso de 86,000 plazas, el último dato duro antes de la Fed del 9 de diciembre.",
+   "url": "posts/2026-12-04-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: empleo noviembre sale 7:30 decide dias informe oficial (hora mexico): consenso 86,000 plazas, ultimo dato duro antes diciembre. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-04",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am",
+   "resumen": "Jensen Huang declara hoy en público ante el Senado (9:00 am, hora de México) y tras el cierre reportan Ulta, Veeva y DocuSign.",
+   "url": "posts/2026-12-03-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: jensen huang declara publico senado, 9:00 senado (9:00 hora mexico) cierre reportan ulta, veeva docusign. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-03",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Berkshire sin Buffett: el día después ya estaba diseñado",
+   "resumen": "Sucesión de Berkshire Hathaway: Warren Buffett murió el 1 de diciembre a los 96 años y no hubo crisis — Greg Abel ya dirigía la empresa desde enero, Howard Buffett custodia la cultura desde el consejo, y la pregunta abierta es qué hará Abel con más de US$350,000 millones en efectivo.",
+   "url": "posts/2026-12-03-berkshire-sin-buffett.html",
+   "problemas": [],
+   "palabras": "berkshire buffett: despues estaba disenado sucesion hathaway: warren buffett murio diciembre anos hubo crisis greg abel dirigia empresa enero, howard custodia cultura consejo, pregunta abierta hara us$350,000 millones efectivo. negocios",
+   "orden": 5,
+   "fecha": "2026-12-03",
+   "tema": "Negocios"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "«No había evidencia»: bajo juramento, Huang aceptó que los chips sí llegaron a China",
+   "resumen": "Jensen Huang aceptó bajo juramento que chips de Nvidia sí se desviaron a China, según legisladores de ambos partidos, el mismo día en que el New York Times contó casi 400 servidores con sus chips en Mongolia Interior, Shanghái y Anhui. Mañana lo repite en público ante el Senado.",
+   "url": "posts/2026-12-02-huang-bajo-juramento.html",
+   "problemas": [],
+   "palabras": "habia evidencia»: bajo juramento, huang acepto chips llegaron china jensen juramento nvidia desviaron china, segun legisladores ambos partidos, mismo york times conto casi servidores mongolia interior, shanghai anhui. manana repite publico senado. negocios",
+   "orden": 5,
+   "fecha": "2026-12-02",
+   "tema": "IA y negocios"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Cómo saber si una empresa de IA gana dinero de verdad (y no solo levanta rondas)",
+   "resumen": "Los 4 números que se buscan en cualquier reporte — ingresos, margen bruto, flujo de caja y guía — y las 3 señales de humo de una empresa de IA que vive de rondas.",
+   "url": "posts/2026-12-02-empresa-ia-rentable-de-verdad.html",
+   "problemas": [],
+   "palabras": "saber empresa gana dinero verdad solo levanta rondas) numeros buscan cualquier reporte ingresos, margen bruto, flujo caja guia senales humo vive rondas. negocios",
+   "orden": 5,
+   "fecha": "2026-12-02",
+   "tema": "IA y negocios"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Bad Bunny: el número uno del mundo sin lanzar nada en 506 días",
+   "resumen": "Bad Bunny es el artista más escuchado del mundo por quinta vez en Spotify, sin lanzar música nueva en 506 días: más de 19,500 millones de streams en 2026, una gira de 467.5 millones de dólares y una carrera que supera los 1,000 millones en taquilla. La economía de Benito, dato por dato.",
+   "url": "posts/2026-12-02-bad-bunny-economia-benito.html",
+   "problemas": [],
+   "palabras": "bunny: numero mundo lanzar nada dias bunny artista escuchado quinta spotify, musica nueva dias: 19,500 millones streams 2026, gira 467.5 dolares carrera supera 1,000 taquilla. economia benito, dato dato. negocios",
+   "orden": 5,
+   "fecha": "2026-12-02",
+   "tema": "Negocios"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: empleo ADP hoy a las 7:15 am y Salesforce reporta tras el cierre",
+   "resumen": "Empleo ADP de noviembre hoy a las 7:15 am (hora de México) y Salesforce reporta tras el cierre.",
+   "url": "posts/2026-12-02-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: empleo 7:15 salesforce reporta cierre noviembre (hora mexico) cierre. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-02",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Murió Warren Buffett a los 96: las reglas que se quedan",
+   "resumen": "Murió Warren Buffett: Berkshire Hathaway confirmó hoy el fallecimiento de su presidente emérito, a los 96 años. Este es su legado operativo: las reglas que quedan vivas, cómo usarlas y la pregunta que abre la era de Greg Abel.",
+   "url": "posts/2026-12-01-murio-warren-buffett-legado.html",
+   "problemas": [],
+   "palabras": "murio warren buffett reglas quedan buffett: berkshire hathaway confirmo fallecimiento presidente emerito, anos. legado operativo: vivas, usarlas pregunta abre greg abel. finanzas personales",
+   "orden": 5,
+   "fecha": "2026-12-01",
+   "tema": "Finanzas personales"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "$13,300 millones en papeles: el día en que Huang tuvo que explicarlo en el Congreso",
+   "resumen": "Megaspeed y los $13,300 millones en chips de Nvidia: Reuters revisó 110 registros de la intermediaria sancionada el mismo día en que Jensen Huang declara a puerta cerrada en la Cámara; el jueves la audiencia es pública en el Senado.",
+   "url": "posts/2026-12-01-megaspeed-13300-millones.html",
+   "problemas": [],
+   "palabras": "$13,300 millones papeles: huang tuvo explicarlo congreso megaspeed chips nvidia: reuters reviso registros intermediaria sancionada mismo jensen declara puerta cerrada camara; jueves audiencia publica senado. negocios",
+   "orden": 5,
+   "fecha": "2026-12-01",
+   "tema": "IA y negocios"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "LA PREVIA: ISM y JOLTS hoy a las 9:00 am y Marvell reporta tras el cierre",
+   "resumen": "Hoy a las 9:00 am (hora de México) salen el ISM manufacturero y las vacantes JOLTS: la primera lectura de la semana de empleo que cierra el viernes y marca el tono rumbo a la decisión de la Fed del 9 de diciembre.",
+   "url": "posts/2026-12-01-la-previa.html",
+   "problemas": [],
+   "palabras": "previa: jolts 9:00 marvell reporta cierre (hora mexico) salen manufacturero vacantes jolts: primera lectura semana empleo cierra viernes marca tono rumbo decision diciembre. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-01",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "La compra récord de ciberseguridad no cierra hasta 2027: el qué pasó después",
+   "resumen": "Cómo leer una compra de empresas sin que te vendan el titular: CrowdStrike firmó la compra de Zscaler por 43,900 millones de dólares y el propio acuerdo dice que no cierra hasta la segunda mitad de 2027, con una multa de 1,400 millones si alguien se baja.",
+   "url": "posts/2026-11-30-trato-no-cierra-2027.html",
+   "problemas": [],
+   "palabras": "compra record ciberseguridad cierra 2027: paso despues leer empresas vendan titular: crowdstrike firmo zscaler 43,900 millones dolares propio acuerdo dice segunda mitad 2027, multa 1,400 alguien baja.",
+   "orden": 5,
+   "fecha": "2026-11-30",
+   "tema": "Ciberseguridad"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "¿Funcionó el bloqueo? China entrenó sin Nvidia y el modelo ya es de todos",
+   "resumen": "China entrenó un modelo de 1.6 billones de parámetros sin una sola tarjeta de Nvidia, y hoy sus pesos son abiertos y gratis para cualquiera: LongCat-2.5 está en Hugging Face bajo licencia MIT. El otro hilo sigue abierto: California citó a Nvidia el 19 de noviembre, sin conclusiones, y Huang comparece en el Congreso el 1 y el 3 de diciembre.",
+   "url": "posts/2026-11-29-bloqueo-china-sin-nvidia.html",
+   "problemas": [],
+   "palabras": "¿funciono bloqueo? china entreno nvidia modelo todos billones parametros sola tarjeta nvidia, pesos abiertos gratis cualquiera: longcat-2.5 hugging face bajo licencia mit. otro hilo sigue abierto: california cito noviembre, conclusiones, huang comparece congreso diciembre. negocios",
+   "orden": 5,
+   "fecha": "2026-11-29",
+   "tema": "IA y negocios"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "cómo hacer un video de tu app en un teléfono 3D gratis con Mockreel",
+   "resumen": "cómo hacer un video de tu app en un teléfono 3D gratis con Mockreel: graba tu pantalla, suéltala en el navegador y exporta un demo en MP4 hasta 4K, sin cuenta, sin marca de agua y sin subir nada a servidores.",
+   "url": "posts/2026-11-29-video-app-telefono-3d-mockreel.html",
+   "problemas": [],
+   "palabras": "hacer video telefono gratis mockreel mockreel: graba pantalla, sueltala navegador exporta demo cuenta, marca agua subir nada servidores. herramientas",
+   "orden": 5,
+   "fecha": "2026-11-29",
+   "tema": "Herramientas"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "OpenAI demandó a Apple: la guerra de la IA ya se pelea por la gente y por las fábricas",
+   "resumen": "OpenAI contrademandó a Apple en California: dice que Apple obliga a su gente a guardar archivos de trabajo en su iCloud personal y la deja salir el mismo día que avisa que se va, para poder acusarla de robo de secretos; y que presiona a los proveedores de hardware para que no fabriquen sus aparatos. Con la tabla de qué afirma cada parte y el prompt gratis para contrastar dos versiones que se contradicen.",
+   "url": "posts/2026-11-28-openai-demanda-apple.html",
+   "problemas": [],
+   "palabras": "openai demando apple: guerra pelea gente fabricas contrademando apple california: dice obliga guardar archivos trabajo icloud personal deja salir mismo avisa poder acusarla robo secretos; presiona proveedores hardware fabriquen aparatos. tabla afirma cada parte prompt gratis contrastar versiones contradicen. negocios",
+   "orden": 5,
+   "fecha": "2026-11-28",
+   "tema": "IA y negocios"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "El examen de los agentes: 105 veces más pedidos que el Black Friday pasado",
+   "resumen": "Black Friday, primera gran prueba del comercio agéntico: los pedidos hechos por agentes de IA ya van 105 veces arriba de la temporada pasada (74 al corte de anoche, medido en vivo hoy por Forter), el ticket del agente es de $220 contra $104 de la compra directa, y hoy se proyectan 12,900 millones de dólares en ventas en línea en un solo día en EE. UU.",
+   "url": "posts/2026-11-27-black-friday-agentes-compran.html",
+   "problemas": [],
+   "palabras": "examen agentes: veces pedidos black friday pasado friday, primera gran prueba comercio agentico: hechos agentes arriba temporada pasada corte anoche, medido vivo forter), ticket agente $220 $104 compra directa, proyectan 12,900 millones dolares ventas linea solo",
+   "orden": 5,
+   "fecha": "2026-11-27",
+   "tema": "IA y comercio"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Un millón de satélites que son centros de datos",
+   "resumen": "La FCC autorizó a SpaceX hasta 1,000,000 de satélites Starmind que procesan datos de IA en órbita: 90 veces los ~11,000 Starlink actuales, con hitos duros en 2033, 2035, 2038 y 2040. La para llevar: tu stack de IA en cero pesos, con Gemini gratis, agentes abiertos en tu máquina y video hecho en casa.",
+   "url": "posts/2026-11-26-millon-satelites-centros-datos.html",
+   "problemas": [],
+   "palabras": "millon satelites centros datos autorizo spacex 1,000,000 starmind procesan orbita: veces ~11,000 starlink actuales, hitos duros 2033, 2035, 2038 2040. llevar: stack cero pesos, gemini gratis, agentes abiertos maquina video hecho casa. espacio",
+   "orden": 5,
+   "fecha": "2026-11-26",
+   "tema": "IA y espacio"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "El PIB subió a 4.3% y la inflación no cedió: la Fed quedó sin espacio",
+   "resumen": "El PIB de EE. UU. se revisó a 4.3% anualizado y el PCE subyacente quedó en 3.3% anual, arriba del 3.2% esperado: crecimiento fuerte con inflación pegada deja a la Fed sin espacio para recortar en diciembre.",
+   "url": "posts/2026-11-25-pib-43-inflacion-no-cede.html",
+   "problemas": [],
+   "palabras": "subio 4.3% inflacion cedio: quedo espacio reviso anualizado subyacente 3.3% anual, arriba 3.2% esperado: crecimiento fuerte pegada deja recortar diciembre. economia mercados",
+   "orden": 5,
+   "fecha": "2026-11-25",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "952,000 millones en un día. Hoy el mercado pregunta si fue euforia",
+   "resumen": "Nvidia sumó 952,000 millones de dólares en un día por el regreso de Jensen Huang: hoy la acción cae en la sesión y esta noche Dell decide si el rebote era negocio o solo alivio.",
+   "url": "posts/2026-11-24-nvidia-rebote-952-mil-millones.html",
+   "problemas": [],
+   "palabras": "952,000 millones dia. mercado pregunta euforia nvidia sumo dolares regreso jensen huang: accion sesion noche dell decide rebote negocio solo alivio. mercados",
+   "orden": 5,
+   "fecha": "2026-11-24",
+   "tema": "IA y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "43,900 millones por seguridad: la compra más grande de la ciberseguridad",
+   "resumen": "CrowdStrike compra Zscaler por 43,900 millones de dólares, todo en acciones y con prima de 34%: la compra más grande en la historia de la ciberseguridad, firmada tras la peor semana de Wall Street desde 2020. La empresa combinada superaría 10,000 millones al año en ingresos recurrentes, y la para llevar de hoy es AI Context Flow, gratis, para que todas tus IAs lean la misma memoria.",
+   "url": "posts/2026-11-23-crowdstrike-zscaler.html",
+   "problemas": [],
+   "palabras": "43,900 millones seguridad: compra grande ciberseguridad crowdstrike zscaler dolares, acciones prima 34%: historia ciberseguridad, firmada peor semana wall street 2020. empresa combinada superaria 10,000 ingresos recurrentes, llevar context flow, gratis, todas lean misma memoria.",
+   "orden": 5,
+   "fecha": "2026-11-23",
+   "tema": "Ciberseguridad"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Los agentes ya compran, y repiten: 80 veces más gasto en dos meses",
+   "resumen": "Cómo vender cuando tu cliente ya es una IA: el gasto hecho por agentes va 80 veces arriba de inicios de septiembre (índice 7,982) y se duplicó en el último mes; el 43% fue viajes y el 56% de quienes compraron con un agente ya repitió. Con la confirmación de Forter (órdenes +229% en un mes y ticket de $227 contra $133 humano), la prueba del viernes y el paso a paso gratis de Mockreel para tu demo en 3D.",
+   "url": "posts/2026-11-22-agentes-ya-compran.html",
+   "problemas": [],
+   "palabras": "agentes compran, repiten: veces gasto meses vender cliente hecho arriba inicios septiembre (indice 7,982) duplico ultimo mes; viajes quienes compraron agente repitio. confirmacion forter (ordenes +229% ticket $227 $133 humano), prueba viernes paso gratis mockreel demo negocios",
+   "orden": 5,
+   "fecha": "2026-11-22",
+   "tema": "IA y negocios"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Cómo hacer que un agente haga tareas por ti con Qwen Chat gratis",
+   "resumen": "La guía paso a paso para delegarle a un agente, gratis, la investigación y la comparación: abrir Qwen Chat, describir la tarea con el resultado esperado, pedir el plan antes de ejecutar, revisar la evidencia y repetir solo lo que funcionó. Con el prompt completo listo para copiar.",
+   "url": "posts/2026-11-22-agente-tareas-qwen-chat-gratis.html",
+   "problemas": [],
+   "palabras": "hacer agente haga tareas qwen chat gratis guia paso delegarle agente, gratis, investigacion comparacion: abrir chat, describir tarea resultado esperado, pedir plan antes ejecutar, revisar evidencia repetir solo funciono. prompt completo listo copiar. aplicada",
+   "orden": 5,
+   "fecha": "2026-11-22",
+   "tema": "IA aplicada"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Corrección oficial: la IA no se cayó, se cayó el precio que pagaban por ella",
+   "resumen": "Cómo saber si una corrección de bolsa ya es oficial: el S&P 500 cayó 3.70% y firmó su séptima caída seguida, y Anthropic tocó 83.05 dólares, a cinco centavos de su precio de salida, dos días después del IPO más grande de la historia. Nvidia reportó el trimestre más grande de su historia y cayó 14.01% en un día. Con la tabla completa del cierre del viernes, la lista de qué vigilar el lunes y el paso a paso gratis de TestSprite 4.0.",
+   "url": "posts/2026-11-21-correccion-oficial-ia.html",
+   "problemas": [],
+   "palabras": "correccion oficial: cayo, cayo precio pagaban ella saber bolsa 3.70% firmo septima caida seguida, anthropic toco 83.05 dolares, cinco centavos salida, dias despues grande historia. nvidia reporto trimestre historia 14.01% dia. tabla completa cierre viernes, lista vigilar lunes paso gratis testsprite 4.0. mercados",
+   "orden": 5,
+   "fecha": "2026-11-21",
+   "tema": "IA y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "La fiesta que se volteó: ni el IPO más grande de la historia frenó la venta",
+   "resumen": "Cómo proteger tu dinero cuando la bolsa cae: Asia perdió 8.5% en una semana, su peor semana desde 2020 — Taiwán cayó 17.5%, su peor marca desde 1990 — y ni el IPO más grande de la historia frenó la venta: Anthropic abrió en 111.50 y cerró en 97.17. Con la tabla del día, el checklist de la semana de pánico y el paso a paso gratis de InteraOne.",
+   "url": "posts/2026-11-20-la-fiesta-que-se-volteo.html",
+   "problemas": [],
+   "palabras": "fiesta volteo: grande historia freno venta proteger dinero bolsa cae: asia perdio 8.5% semana, peor semana 2020 taiwan cayo 17.5%, marca 1990 venta: anthropic abrio 111.50 cerro 97.17. tabla dia, checklist panico paso gratis interaone. mercados",
+   "orden": 5,
+   "fecha": "2026-11-20",
+   "tema": "IA y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "81,310 millones en un día: hoy la IA tiene precio de bolsa",
+   "resumen": "Anthropic debuta hoy en el Nasdaq como ANT a 83 dólares, arriba del rango de 70 a 78: captó 81,310 millones de dólares, la salida a bolsa más grande de la historia. La columna es Darío Amodei, que dejó OpenAI para fundar al rival seguro, con la tabla completa de la operación, el remate de FTX y el prompt gratis para leer cualquier debut en 10 minutos.",
+   "url": "posts/2026-11-19-anthropic-ipo-mas-grande.html",
+   "problemas": [],
+   "palabras": "81,310 millones dia: tiene precio bolsa anthropic debuta nasdaq dolares, arriba rango capto salida grande historia. columna dario amodei, dejo openai fundar rival seguro, tabla completa operacion, remate prompt gratis leer cualquier debut minutos. mercados",
+   "orden": 5,
+   "fecha": "2026-11-19",
+   "tema": "IA y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Google ya llama y paga por ti. En México todavía no es gratis",
+   "resumen": "Qué es Gemini Tasks: el agente de Google que llama a negocios, entra a webs y cierra compras ya es gratis en solo 6 países, y México no está en la lista; aquí la alternativa gratis de hoy es Qwen Chat, con el paso a paso para delegarle tu próxima comparación de compras.",
+   "url": "posts/2026-11-18-google-llama-y-paga-por-ti.html",
+   "problemas": [],
+   "palabras": "google llama paga mexico todavia gratis gemini tasks: agente negocios, entra webs cierra compras solo paises, lista; aqui alternativa qwen chat, paso delegarle proxima comparacion compras. aplicada",
+   "orden": 5,
+   "fecha": "2026-11-18",
+   "tema": "IA aplicada"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "108 mil millones en un trimestre. Y por primera vez, sin su fundador",
+   "resumen": "Nvidia presenta su tercer trimestre sin Jensen Huang: la vara es su guía de 108,000 millones de dólares y margen bruto de 74%, y la guía de enero será la primera escrita por Colette Kress. Con la predicción para votar y el paso a paso en Gemini gratis para leer el reporte en cuanto salga.",
+   "url": "posts/2026-11-17-nvidia-primer-reporte-sin-huang.html",
+   "problemas": [],
+   "palabras": "millones trimestre. primera vez, fundador nvidia presenta tercer trimestre jensen huang: vara guia 108,000 dolares margen bruto 74%, enero sera escrita colette kress. prediccion votar paso gemini gratis leer reporte cuanto salga. mercados",
+   "orden": 5,
+   "fecha": "2026-11-17",
+   "tema": "IA y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "China entrenó su IA más fuerte sin una sola tarjeta de Nvidia",
+   "resumen": "Meituan liberó LongCat 2.5, un modelo abierto para agentes entrenado solo con hardware chino que quedó a un paso del mejor modelo cerrado del mundo. Y el tutorial del día convierte un artefacto de Claude en un panel vivo que se actualiza solo, gratis con Composio.",
+   "url": "posts/2026-11-16-china-ia-sin-nvidia.html",
+   "problemas": [],
+   "palabras": "china entreno fuerte sola tarjeta nvidia meituan libero longcat 2.5, modelo abierto agentes entrenado solo hardware chino quedo paso mejor cerrado mundo. tutorial convierte artefacto claude panel vivo actualiza solo, gratis composio. chips",
+   "orden": 5,
+   "fecha": "2026-11-16",
+   "tema": "IA y chips"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "El jueves la IA sale a bolsa. Y tu contestador todavía suena a 1998",
+   "resumen": "Anthropic, la empresa detrás de Claude, hace la salida a bolsa más grande de la historia. Y tu negocio puede sonar a 2026 en cinco minutos, gratis: un buzón de voz hecho con Google AI Studio y el prompt exacto para escribir el guion.",
+   "url": "posts/2026-11-15-la-ia-sale-a-bolsa.html",
+   "problemas": [],
+   "palabras": "jueves sale bolsa. contestador todavia suena 1998 anthropic, empresa detras claude, hace salida bolsa grande historia. negocio puede sonar 2026 cinco minutos, gratis: buzon hecho google studio prompt exacto escribir guion. aplicada",
+   "orden": 5,
+   "fecha": "2026-11-15",
+   "tema": "IA aplicada"
+  }
+ ]
+}

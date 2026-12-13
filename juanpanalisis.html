@@ -38,6 +38,7 @@
 .cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
 @media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
 </style>
+  <link rel="stylesheet" href="assets/css/buscador.css?v=1">
 </head>
 <body>
 
@@ -63,6 +64,7 @@
           <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, efeméride, frase y tip: la nota que cierra el día.</span></a>
           </span>
         </span>
+       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
       </nav>
     </div>
   </header>
@@ -346,5 +348,6 @@
 <link rel="stylesheet" href="assets/css/interactivo.css?v=3">
   <script defer src="assets/js/interactivo.js?v=5"></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
-<script>(function(){document.querySelectorAll("table.int-tabla").forEach(function(tb){var rows=tb.querySelectorAll("tr");if(rows.length<=6)return;for(var i=6;i<rows.length;i++)rows[i].classList.add("fila-oculta");var b=document.createElement("button");b.type="button";b.className="btn-ver-todos";b.textContent="Ver todos";b.setAttribute("aria-expanded","false");b.addEventListener("click",function(){var ab=b.getAttribute("aria-expanded")==="true";for(var j=6;j<rows.length;j++)rows[j].classList.toggle("fila-oculta",ab);b.setAttribute("aria-expanded",String(!ab));b.textContent=ab?"Ver todos":"Ver menos";});tb.parentNode.insertBefore(b,tb.nextSibling);});})();</script></body>
+<script>(function(){document.querySelectorAll("table.int-tabla").forEach(function(tb){var rows=tb.querySelectorAll("tr");if(rows.length<=6)return;for(var i=6;i<rows.length;i++)rows[i].classList.add("fila-oculta");var b=document.createElement("button");b.type="button";b.className="btn-ver-todos";b.textContent="Ver todos";b.setAttribute("aria-expanded","false");b.addEventListener("click",function(){var ab=b.getAttribute("aria-expanded")==="true";for(var j=6;j<rows.length;j++)rows[j].classList.toggle("fila-oculta",ab);b.setAttribute("aria-expanded",String(!ab));b.textContent=ab?"Ver todos":"Ver menos";});tb.parentNode.insertBefore(b,tb.nextSibling);});})();</script>  <script src="assets/js/buscador.js?v=1" defer></script>
+</body>
 </html>
