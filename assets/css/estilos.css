@@ -2918,7 +2918,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   background: var(--tinta);
   color: var(--crema);
   border-radius: calc(var(--radio) + 6px);
-  padding: 2rem 2.1rem 1.8rem;
+  padding: 1.25rem 1.4rem 1.15rem;
   box-shadow: var(--sombra);
 }
 .instala-cerrar {
@@ -2943,10 +2943,10 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   color: #DFA92E;
   margin-bottom: 0.5rem;
 }
-.instala-titulo { font-family: var(--titular); font-size: 1.7rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.7rem; }
+.instala-titulo { font-family: var(--titular); font-size: 1.3rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.45rem; }
 .instala-texto { max-width: 62ch; color: var(--crema); }
 .instala-nota { max-width: 62ch; margin-top: 0.7rem; font-size: 0.92rem; color: var(--sobre-tinta); }
-.instala-botones { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+.instala-botones { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.8rem; }
 .instala-botones .boton { display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
 .instala-pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.5rem; border-top: 1px solid rgba(239, 230, 213, 0.25); padding-top: 1.1rem; }
 .instala-pasos-titulo { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--crema); }
@@ -3009,13 +3009,13 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
    imagenes del mosaico ya traian aspect-ratio 16/9: verificados,
    no se tocan. Puertas permanentes en canon-blog.md.
    ============================================================ */
-section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]) { min-height: 5.4rem; }
+section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva) { min-height: 5.4rem; }
 section[aria-label="Cinta de mercados"].sin-reserva { min-height: 0; }
-section[aria-label="Historia principal"]:has(> .principal[hidden]) { min-height: 12rem; }
+section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 12rem; }
 section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 @media (max-width: 620px) {
-  section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]) { min-height: 6.4rem; }
-  section[aria-label="Historia principal"]:has(> .principal[hidden]) { min-height: 14rem; }
+  section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva) { min-height: 6.4rem; }
+  section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 14rem; }
 }
 
 /* ============================================================
@@ -3056,3 +3056,7 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 .previa-tira form input[type="email"] { flex: 1 1 220px; font: inherit; padding: 0.7rem 1rem; border-radius: 999px; border: 1.5px solid var(--borde); background: var(--crema-2); color: #00343F; }
 .previa-tira form button { font: inherit; font-weight: 700; padding: 0.7rem 1.4rem; border-radius: 999px; border: 1.5px solid var(--verde); background: var(--verde); color: #FFF8EC; cursor: pointer; }
 .previa-tira form button:hover { background: var(--verde-oscuro); border-color: var(--verde-oscuro); }
+
+/* La sección de instalación no necesita el aire completo de .seccion:
+   es una invitación, no un capítulo. Barrido 13 dic 2026. */
+#instala-app { padding: 1.1rem 0; }
