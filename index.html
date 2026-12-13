@@ -145,7 +145,16 @@
       <p class="mast-tag">Noticias verificadas de IA, negocios y finanzas: qué pasó, por qué importa y qué hacer. <strong>Sin anestesia.</strong></p>
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
-    <div class="contenedor"><a class="boton boton-contorno" href="/juanpaverse">Juanpaverse: el universo, en un mapa →</a></div>
+    <div class="contenedor"><div class="spot" id="spot">
+  <a class="spot-card" id="spot-card" href="/juanpautomatiza">
+    <span class="spot-nombre" id="spot-nombre">Juanp<span class="nm-ap">Automatiza</span></span>
+    <span class="spot-desc" id="spot-desc">Tu contenido y tu operación, en automático.</span>
+    <span class="spot-cta">Entrar <span aria-hidden="true">→</span></span>
+  </a>
+  <div class="spot-dots" id="spot-dots"><button type="button" class="spot-dot activo" data-i="0" aria-label="Ver JuanpAutomatiza"></button><button type="button" class="spot-dot" data-i="1" aria-label="Ver JuanpAnalisis"></button><button type="button" class="spot-dot" data-i="2" aria-label="Ver JuanpAyuda"></button><button type="button" class="spot-dot" data-i="3" aria-label="Ver JuanpAclara"></button><button type="button" class="spot-dot" data-i="4" aria-label="Ver JuanpAcierta"></button><button type="button" class="spot-dot" data-i="5" aria-label="Ver JuanpAfirma"></button><button type="button" class="spot-dot" data-i="6" aria-label="Ver JuanpAnota"></button></div>
+  <a class="spot-todo" href="/juanpaverse">El universo entero <span aria-hidden="true">→</span></a>
+</div>
+<script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Acierta","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, efeméride, frase y tip: la nota que cierra el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null;function show(n){i=n;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");},180);}function play(){t=setInterval(function(){show((i+1)%S.length)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);sp.addEventListener("touchstart",stop,{passive:true});if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script></div>
 
     <!-- CINTA DE MERCADOS (rediseño de portada, 9 dic 2026 — patrón
          CNBC destilado en la investigación de medios del mismo día;
