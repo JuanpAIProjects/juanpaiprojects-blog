@@ -89,19 +89,19 @@
 
       <div class="campo">
         <p class="campo-titulo"><span class="campo-num">1.</span>Tu nombre</p>
-        <input type="text" id="f-nombre" name="nombre" required autocomplete="name" placeholder="¿Cómo te llamas?">
+        <input type="text" id="f-nombre" name="nombre" required autocomplete="name" placeholder="¿Cómo te llamas?" aria-label="Tu nombre">
       </div>
 
       <div class="campo">
         <p class="campo-titulo"><span class="campo-num">2.</span>Tu correo</p>
         <p class="campo-ayuda">A este correo te respondo. No se usa para nada más.</p>
-        <input type="email" id="f-correo" name="correo" required autocomplete="email" placeholder="tunombre@correo.com">
+        <input type="email" id="f-correo" name="correo" required autocomplete="email" placeholder="tunombre@correo.com" aria-label="Tu correo">
       </div>
 
       <div class="campo">
         <p class="campo-titulo"><span class="campo-num">3.</span>¿De qué se trata?</p>
         <p class="campo-ayuda">Si es una corrección, dime en qué post y qué dato: la verifico contra la fuente antes de tocar nada, y si procede se corrige en el mismo enlace, con su nota visible.</p>
-        <select id="f-tipo" name="tipo" required>
+        <select id="f-tipo" name="tipo" required aria-label="¿De qué se trata?">
           <option value="" selected disabled>Elige una opción</option>
           <option value="Corrección">Corrección</option>
           <option value="Tema que debería cubrir">Tema que debería cubrir</option>
@@ -112,7 +112,7 @@
 
       <div class="campo">
         <p class="campo-titulo"><span class="campo-num">4.</span>Tu mensaje</p>
-        <textarea id="f-mensaje" name="mensaje" rows="6" required placeholder="Cuéntame. Con el dato concreto, si es una corrección o un tema: qué pasó, dónde lo viste."></textarea>
+        <textarea id="f-mensaje" name="mensaje" rows="6" required placeholder="Cuéntame. Con el dato concreto, si es una corrección o un tema: qué pasó, dónde lo viste." aria-label="Tu mensaje"></textarea>
       </div>
 
       <div class="form-error" id="form-error">Algo falló al enviar. Inténtalo de nuevo en un momento, por favor.</div>
