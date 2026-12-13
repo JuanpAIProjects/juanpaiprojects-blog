@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales. Cada día: qué pasó, por qué importa y qué hacer. Sin anestesia.">
-  <meta name="jp-build" content="20261213-9">
+  <meta name="jp-build" content="20261213-10">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -169,12 +169,12 @@ html,body{overflow-x:clip}
       <div class="seccion-encabezado">
         <div>
           <p class="seccion-kicker">Para abrir el día</p>
-          <h2>La nota que cierra el día</h2>
+          <h2>La nota que abre el día</h2>
           <span class="regla"></span>
         </div>
         <a class='enlace-suave' href='/del-dia'>Archivo completo</a>
       </div>
-      <p class="seccion-intro">La plática de cierre del día: un dato, una efeméride, una frase y un tip — sobre los temas de la casa: finanzas, IA, tecnología, negocios y mentalidad. Rota a diario y nunca se repite; lo de ayer queda en el archivo.</p>
+      <p class="seccion-intro">Para abrir el día: un dato, un sabías que, una efeméride, una frase y un tip — sobre los temas de la casa: finanzas, IA, tecnología, negocios y mentalidad. Rota a diario y nunca se repite; lo de ayer queda en el archivo.</p>
       <div class="dd-rejilla" id="dd-rejilla"></div>
     </section>
 <script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Atina","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, sabías que, efeméride, frase y tip: la nota que abre el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),sig=document.getElementById("deck-siguiente"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null,verde=null;function show(n){i=(n+S.length)%S.length;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];if(sig)sig.textContent="Sigue: Juanp"+S[(i+1)%S.length][0];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");card.classList.add("deck-verde");clearTimeout(verde);verde=setTimeout(function(){card.classList.remove("deck-verde")},950);},180);}function play(){t=setInterval(function(){show(i+1)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var pila=document.getElementById("deck-pila"),x0=null;pila.addEventListener("touchstart",function(e){stop();x0=e.touches[0].clientX;},{passive:true});pila.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>42)show(i+(dx<0?1:-1));play();},{passive:true});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script></div>
@@ -295,7 +295,7 @@ html,body{overflow-x:clip}
       <div class="sesion-reloj" id="sesion-reloj">
         <p class="sesion-reloj-linea"><span class="sesion-reloj-etq">Sesión en Nueva York</span> <strong class="sesion-reloj-nombre" id="sesion-nombre">Calculando…</strong> <span class="sesion-reloj-detalle" id="sesion-detalle"></span></p>
         <p class="sesion-reloj-sub" id="sesion-horas"></p>
-        <p class="sesion-reloj-nota">La sesión se calcula desde tu reloj con la hora de Nueva York. Los precios de abajo son los del último refresco, con retraso: no son precios en tiempo real. <a href='/guia-trading-23-5'>Guía completa del trading 23/5</a></p>
+        <p class="sesion-reloj-nota">Precios del último refresco, con retraso: no son tiempo real.</p>
       </div>
       <div class="mercado" id="mercado" hidden>
         <p class="mercado-cabecera" id="mercado-fecha"></p>
@@ -318,8 +318,7 @@ html,body{overflow-x:clip}
         </div>
       </div>
       </div>
-      <p class="tablero-nota">Datos de mercado con retraso, no en tiempo real. ¿Cada cuánto se actualiza? Varias veces al día: antes de la apertura (como a las 6:00–7:00), a media mañana (como a las 10:00), a mediodía (como a las 12:15) y después en barridos cada 4 horas (como a las 14:00, 18:00 y 22:00), siempre que un dato se haya movido 0.3 puntos o más. La hora de arriba es la del último refresco real.</p>
-<p class="tablero-nota">Y el mercado ya casi no duerme: opera en sesión extendida casi todo el día, así que los precios se siguen moviendo y refrescando después de las 15:00 — esa hora solo marca el cierre oficial de la sesión regular, no el fin de las actualizaciones. Contenido informativo y educativo; no es asesoría ni recomendación de inversión. <a href='/asi-verificamos'>Cómo verificamos y aviso legal</a></p>
+      <p class="tablero-nota">Datos con retraso, no en tiempo real; se refrescan varias veces al día, también en sesión extendida.</p>
     </section>
 
     <!-- TERMÓMETROS (11 dic 2026, decisión de Juanpa: «que esté vivo
