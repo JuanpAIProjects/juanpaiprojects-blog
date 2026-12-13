@@ -888,6 +888,7 @@
       // «En seguimiento», dentro del mismo bloque (sin tarjeta).
       if (edHoy) {
         var lista = document.getElementById("principal-lista");
+        lista.innerHTML = ""; // el pintor temprano ya pudo pintar: se repinta limpio, sin duplicar
         var acts = Array.isArray(edHoy.actualizaciones) ? edHoy.actualizaciones.slice(-6).reverse() : [];
         acts.forEach(function (a) {
           var li = document.createElement("li");

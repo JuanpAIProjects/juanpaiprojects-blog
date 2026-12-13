@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales. Cada día: qué pasó, por qué importa y qué hacer. Sin anestesia.">
-  <meta name="jp-build" content="20261213-5">
+  <meta name="jp-build" content="20261213-6">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -105,7 +105,7 @@ html,body{overflow-x:clip}
 </style>
   <link rel="preload" as="style" href="assets/css/buscador.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/buscador.css?v=1"></noscript>
-  <link rel="preload" as="script" href="assets/js/main.js?v=66">
+  <link rel="preload" as="script" href="assets/js/main.js?v=67">
 </head>
 <body>
 
@@ -224,6 +224,52 @@ html,body{overflow-x:clip}
          Las probabilidades de la Fed NO se pintan aquí: su dueño
          es el Termómetro. Si el fetch falla o el JSON viene vacío,
          el bloque queda oculto: nunca cifras sin fecha. -->
+    <script>
+/* PINTOR TEMPRANO DEL HÉROE (13 dic 2026): la historia del día se
+   pinta en cuanto llegan los JSON precargados, sin esperar a que
+   main.js (131 KB al final del body) baje y ejecute. Pinta lo mismo
+   que pintarPrincipal; main.js repinta idéntico encima. */
+(function () {
+  var caja = document.getElementById("principal");
+  if (!caja) return;
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var MESES_C = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  function pf(iso){var p=String(iso||"").split("-");return{anio:+p[0]||2000,mes:((+p[1]||1)-1),dia:+p[2]||1};}
+  function larga(iso){var f=pf(iso);return DIAS[new Date(Date.UTC(f.anio,f.mes,f.dia)).getUTCDay()]+" "+f.dia+" de "+MESES[f.mes];}
+  function corta(iso){var f=pf(iso);return f.dia+" "+MESES_C[f.mes]+" "+f.anio;}
+  var hoy = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City"}).format(new Date());
+  function traer(n){return fetch(n).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  Promise.all([traer("en-desarrollo.json"),traer("ultima-hora.json")]).then(function(rs){
+    var ed=rs[0],uh=rs[1];
+    var edHoy=ed&&ed.titulo&&ed.fecha===hoy?ed:null;
+    var uhHoy=uh&&uh.titulo&&uh.url&&uh.fecha===hoy?uh:null;
+    if(!edHoy&&!uhHoy){caja.hidden=true;if(caja.parentElement)caja.parentElement.classList.add("sin-reserva");return;}
+    var ultH="";
+    if(edHoy){var cand=[];(Array.isArray(edHoy.actualizaciones)?edHoy.actualizaciones:[]).forEach(function(a){if(a&&a.hora)cand.push(a.hora);});var sg=Array.isArray(edHoy.seguimiento)?edHoy.seguimiento:(Array.isArray(edHoy.tambien)?edHoy.tambien:[]);sg.forEach(function(s){if(s&&s.hora&&(!s.fecha||s.fecha===edHoy.fecha))cand.push(s.hora);});cand.sort();ultH=cand.length?cand[cand.length-1]:"";}
+    var banda=!!(uhHoy&&(!edHoy||(uhHoy.hora||"")>ultH));
+    document.getElementById("principal-sello").textContent="Post del día";
+    document.getElementById("principal-hora").textContent=" · "+larga(hoy);
+    document.getElementById("principal-titulo").textContent=banda?uhHoy.titulo:edHoy.titulo;
+    var baj=edHoy?(edHoy.resumen||""):"";
+    var bajEl=document.getElementById("principal-bajada");
+    if(baj){bajEl.textContent=baj;bajEl.hidden=false;}
+    var url=banda?uhHoy.url:(edHoy.url||"");
+    if(url){var en=document.getElementById("principal-enlace");
+      if(/^https?:\/\//.test(url)){en.href=url;en.target="_blank";en.rel="noopener";en.textContent=/twitter\.com|x\.com/.test(url)?"Seguir la historia en X →":"Seguir la historia →";}
+      else{en.href="/"+url.replace(/^\//,"");en.textContent="Leer el post completo →";}
+      document.getElementById("principal-leer").hidden=false;}
+    if(edHoy){
+      var lista=document.getElementById("principal-lista");
+      var acts=(Array.isArray(edHoy.actualizaciones)?edHoy.actualizaciones:[]).slice(-6).reverse();
+      acts.forEach(function(a){var li=document.createElement("li");var h=document.createElement("span");h.className="ed-hora";h.textContent=(a.fecha&&a.fecha!==edHoy.fecha?corta(a.fecha)+" · ":"")+(a.hora||"");var tx=document.createElement("span");tx.textContent=a.texto||"";li.appendChild(h);li.appendChild(tx);lista.appendChild(li);});
+      if(acts.length)document.getElementById("principal-vivo").hidden=false;
+    }
+    caja.hidden=false;
+  }).catch(function(){/* main.js pinta al llegar, como siempre */});
+})();
+</script>
+
     <section class="contenedor revelar" aria-label="Mercados hoy">
       <div class="seccion-encabezado">
         <h2>Mercados hoy</h2>
@@ -876,7 +922,7 @@ html,body{overflow-x:clip}
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=66"></script>
+  <script src="assets/js/main.js?v=67"></script>
   <script src="assets/js/novedades.js?v=2" defer></script>
   <script defer src="assets/js/movimientos.js?v=5"></script>
   <script defer src="assets/js/termometros.js?v=4"></script>
