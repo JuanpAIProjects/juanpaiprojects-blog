@@ -3008,7 +3008,3 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
   section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]) { min-height: 6.4rem; }
   section[aria-label="Historia principal"]:has(> .principal[hidden]) { min-height: 14rem; }
 }
-/* Secciones bajo el pliegue de la portada: el navegador salta su
-   pintado hasta acercarlas (content-visibility) con su tamano
-   intrinseco recordado; ids unicos de index.html, verificados. */
-#rio, #analisis, #redes, #del-dia { content-visibility: auto; contain-intrinsic-size: auto 480px; }
