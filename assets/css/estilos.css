@@ -1577,7 +1577,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 }
 
 .pie-logo:hover { transform: translateY(-2px); }
-.pie-logo img { border-radius: 7px; }
+.pie-logo img { border-radius: 7px; aspect-ratio: 1 / 1; width: 100%; }
 
 .pie-tag { color: var(--sobre-tinta); font-size: 0.92rem; margin-top: 0.7rem; max-width: 300px; }
 
@@ -2009,6 +2009,24 @@ html.con-js .revelar.visible {
   flex-wrap: wrap;
   padding-top: 0.95rem;
 }
+/* R3 CLS (14 dic): reserva del masthead con la racha pintada (por idioma y
+   banda): #racha nace hidden y al desocultarse empujaba la seccion del heroe
+   (~0.036 en PSI). Con la reserva, la altura es la final desde la 1a pintada. */
+.masthead-tag { min-height: 4.75rem; }
+html[data-lang="en"] .masthead-tag { min-height: 7.2rem; }
+@media (max-width: 920px) {
+  .masthead-tag { min-height: 6.35rem; }
+  html[data-lang="en"] .masthead-tag { min-height: 8.8rem; }
+}
+@media (max-width: 620px) {
+  .masthead-tag { min-height: 7.85rem; }
+  html[data-lang="en"] .masthead-tag { min-height: 11.75rem; }
+}
+@media (max-width: 430px) {
+  .masthead-tag { min-height: 9.55rem; }
+  html[data-lang="en"] .masthead-tag { min-height: 13.25rem; }
+}
+
 
 .mast-tag { font-size: 0.97rem; color: var(--tinta-suave); }
 .mast-tag strong { color: var(--verde); }
