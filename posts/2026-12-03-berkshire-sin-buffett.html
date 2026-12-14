@@ -3,6 +3,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
+  <style>html{background:#EFE6D5}@media (prefers-color-scheme:dark){html{background:#062A33}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Berkshire sin Buffett: el día después ya estaba diseñado — JuanpAI Projects</title>
   <meta name="description" content="Sucesión de Berkshire Hathaway: Warren Buffett murió el 1 de diciembre a los 96 años y no hubo crisis — Greg Abel ya dirigía la empresa desde enero y Howard Buffett custodia la cultura desde el consejo.">
@@ -24,7 +26,7 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=71">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=58">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,21 +47,6 @@
   </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
-
-<style id="navjuanp-style">
-.nav-menu{position:relative;display:inline-block}
-.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
-.nav-menu-boton:hover{color:var(--verde)}
-.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
-.nav-menu-panel[hidden]{display:none}
-.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
-.nav-menu-item:hover{background:var(--hover)}
-.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
-.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
-.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
-@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
-</style>
-  <link rel="stylesheet" href="../assets/css/buscador.css?v=1">
 </head>
 <body>
 
@@ -71,29 +58,17 @@
         <span class="marca-completa"><img src="../assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="../assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
+      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-        <a class='nav-inicio' href='/'>JuanpArranca</a>
-        <span class="nav-menu">
-          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
-          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
-          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
-          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
-          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
-          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
-          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
-          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
-          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
-          </span>
-        </span>
-       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
-      </nav>
+<a class='nav-inicio' href='/'>Inicio</a>
+<a href='/del-dia'>Contenido</a>
+<a href='/herramientas'>Herramientas</a>
+<a href='/servicios'>Servicios</a>
+<a href='/gimnasio'>El Piso</a>
+<a href='/juanpaverse'>Juanpaverse</a>
+</nav>
     </div>
   </header>
-<script>
-(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
-</script>
-
 
   <main class="contenedor">
     <article class="articulo">
@@ -156,17 +131,13 @@
 
       
       <h2 id="el-dato"><span class="num">01</span>El dato</h2>
-      <p>Warren Buffett — el inversionista que convirtió una textilera en quiebra en el conglomerado más respetado del mundo — murió el 1 de diciembre a los 96 años, y Berkshire Hathaway no amaneció con una crisis de sucesión: amaneció con el plan ya ejecutado.</p>
-<p>El comunicado oficial de la empresa (Business Wire, 1 de diciembre) lo deja en dos firmas: Greg Abel, el ejecutivo que dirige Berkshire desde el 1 de enero de 2026, firmó el tributo como director general, y Howard Buffett, el hijo mayor, habló ya como presidente del consejo.</p>
-      <p>La sucesión se diseñó en pasos públicos. En mayo de 2025 Buffett anunció en la asamblea anual que Abel sería su sucesor; el consejo lo aprobó por unanimidad; Abel tomó la dirección el 1 de enero de 2026; y en septiembre de 2026 Buffett dejó también la presidencia del consejo y quedó como presidente emérito. El reparto quedó escrito por el propio Buffett: Greg dirige la compañía; Howard custodia su cultura y sus valores.</p>
-<p>Associated Press, la agencia de noticias estadounidense, lo resumió el 2 de diciembre: tras la muerte del fundador, se espera que muy poco cambie en Berkshire, al menos de inmediato.</p>
-      <p>Y Abel ya trae decisiones con firma propia: una inversión de US$10,000 millones en Alphabet, la empresa matriz de Google, a los cinco meses de tomar el cargo, y la compra de la constructora Taylor Morrison por US$8,500 millones, incluida la deuda.</p>
-<p>Lo que hereda no es menor: un conglomerado con unos 387,000 empleados, ingresos de US$371,444 millones en 2025 y más de US$350,000 millones en efectivo y bonos del Tesoro esperando asignación. En la sesión de hoy, la acción clase B cotiza en US$569.24, −1.17%: el mercado está descontando la noticia con la calma que el propio plan buscaba. La pieza del 1 de diciembre, <a href='/posts/2026-12-01-murio-warren-buffett-legado'>el legado de Buffett y las reglas que se quedan</a>, cuenta lo que el fundador dejó escrito; esta cuenta lo que pasó el día después.</p>
+      <p>Warren Buffett — el inversionista que convirtió una textilera en quiebra en el conglomerado más respetado del mundo — murió el 1 de diciembre a los 96 años, y Berkshire Hathaway no amaneció con una crisis de sucesión: amaneció con el plan ya ejecutado. El comunicado oficial de la empresa (Business Wire, 1 de diciembre) lo deja en dos firmas: Greg Abel, el ejecutivo que dirige Berkshire desde el 1 de enero de 2026, firmó el tributo como director general, y Howard Buffett, el hijo mayor, habló ya como presidente del consejo.</p>
+      <p>La sucesión se diseñó en pasos públicos. En mayo de 2025 Buffett anunció en la asamblea anual que Abel sería su sucesor; el consejo lo aprobó por unanimidad; Abel tomó la dirección el 1 de enero de 2026; y en septiembre de 2026 Buffett dejó también la presidencia del consejo y quedó como presidente emérito. El reparto quedó escrito por el propio Buffett: Greg dirige la compañía; Howard custodia su cultura y sus valores. Associated Press, la agencia de noticias estadounidense, lo resumió el 2 de diciembre: tras la muerte del fundador, se espera que muy poco cambie en Berkshire, al menos de inmediato.</p>
+      <p>Y Abel ya trae decisiones con firma propia: una inversión de US$10,000 millones en Alphabet, la empresa matriz de Google, a los cinco meses de tomar el cargo, y la compra de la constructora Taylor Morrison por US$8,500 millones, incluida la deuda. Lo que hereda no es menor: un conglomerado con unos 387,000 empleados, ingresos de US$371,444 millones en 2025 y más de US$350,000 millones en efectivo y bonos del Tesoro esperando asignación. En la sesión de hoy, la acción clase B cotiza en US$569.24, −1.17%: el mercado está descontando la noticia con la calma que el propio plan buscaba. La pieza del 1 de diciembre, <a href='/posts/2026-12-01-murio-warren-buffett-legado'>el legado de Buffett y las reglas que se quedan</a>, cuenta lo que el fundador dejó escrito; esta cuenta lo que pasó el día después.</p>
 
       
       <h2 id="herramienta"><span class="num">02</span>Herramienta del día</h2>
-      <p>El tip de hoy es el diseño, no la nostalgia: Buffett separó dos trabajos que casi todos los negocios funden en una sola persona — operar (decidir el dinero y el día a día) y custodiar (que la forma de hacer las cosas sobreviva al fundador). Cuando esos dos trabajos viven en la misma silla, la sucesión se vuelve una apuesta a encontrar un clon.</p>
-<p>Cuando se separan, cada trabajo se puede entregar por separado, con años de práctica supervisada: Abel operó las filiales no aseguradoras desde 2018, ocho años antes de quedarse con todo.</p>
+      <p>El tip de hoy es el diseño, no la nostalgia: Buffett separó dos trabajos que casi todos los negocios funden en una sola persona — operar (decidir el dinero y el día a día) y custodiar (que la forma de hacer las cosas sobreviva al fundador). Cuando esos dos trabajos viven en la misma silla, la sucesión se vuelve una apuesta a encontrar un clon. Cuando se separan, cada trabajo se puede entregar por separado, con años de práctica supervisada: Abel operó las filiales no aseguradoras desde 2018, ocho años antes de quedarse con todo.</p>
 
       
       <h2 id="para-copiar"><span class="num">03</span>Para copiar y aplicar</h2>
@@ -301,13 +272,13 @@ La letra pequeña honesta: es un archivo mantenido por terceros que reúne los d
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="1" required checked>
-                            <span class="radio-button"></span><span>JuanpAlDía</span>
+                            <span class="radio-button"></span><span>Diario</span>
                           </label>
                         </div>
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="2" required>
-                            <span class="radio-button"></span><span>JuanpAgrupa</span>
+                            <span class="radio-button"></span><span>Semanal</span>
                           </label>
                         </div>
                       </div>
@@ -318,11 +289,11 @@ La letra pequeña honesta: es un archivo mantenido por terceros que reúne los d
                 <div class="sib-optin sib-form-block">
                   <div class="form__entry entry_mcq">
                     <div class="form__label-row">
-                      <label class="entry__label" for="ULTIMAHORA">JuanpAlerta</label>
+                      <label class="entry__label" for="ULTIMAHORA">Última hora</label>
                       <div class="entry__choice">
                         <label>
                           <input type="checkbox" class="input_replaced" value="1" id="ULTIMAHORA" name="ULTIMAHORA">
-                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también JuanpAlerta (solo noticias de verdad grandes, verificadas)</span>
+                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también las noticias de última hora verificadas</span>
                         </label>
                       </div>
                     </div>
@@ -360,7 +331,7 @@ La letra pequeña honesta: es un archivo mantenido por terceros que reúne los d
 
     <nav class="post-nav" aria-label="Navegación del post">
       <a href='/archivo'>← Todos los posts</a>
-      <a href='/'>JuanpArranca</a>
+      <a href='/'>Inicio</a>
     </nav>
   </main>
 
@@ -375,21 +346,26 @@ La letra pequeña honesta: es un archivo mantenido por terceros que reúne los d
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href='/'>JuanpArranca</a>
-          <a href='/archivo'>JuanpArchivo</a>
+          <a href='/'>Inicio</a>
+          <a href='/archivo'>Archivo de posts</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
+          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
+          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
+          <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
+          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
-          <a href='/juanpanalisis'>JuanpAnalisis</a>
-          <a href='/juanpayuda'>JuanpAyuda</a>
-          <a href='/herramientas'>JuanpAclara</a>
-          <a href='/gimnasio'>JuanpAcierta</a>
-          <a href='/pronosticos'>JuanpAfirma</a>
-          <a href='/del-dia'>JuanpAnota</a>
-          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
-          <a href='/juanpaverse'>Juanpaverse</a>
+          <a href='/pronosticos'>Pronósticos</a>
+          <a href='/herramientas'>Herramientas y calculadoras</a>
+          <a href='/watchlist'>Mis 10</a>
+          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
+          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
+          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
+          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
+          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
+          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
+          <a href='/quiz'>Quiz: tu exposición a la IA</a>
         </nav>
       </div>
     </div>
@@ -399,8 +375,8 @@ La letra pequeña honesta: es un archivo mantenido por terceros que reúne los d
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=68"></script>
-  <script src="../assets/js/novedades.js?v=2" defer></script>
+  <script src="../assets/js/main.js?v=62"></script>
+  <script src="../assets/js/novedades.js" defer></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
@@ -426,6 +402,5 @@ La letra pequeña honesta: es un archivo mantenido por terceros que reúne los d
 <link rel="stylesheet" href="../assets/css/interactivo.css?v=4">
   <script defer src="../assets/js/interactivo.js?v=7"></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
-  <script src="../assets/js/buscador.js?v=1" defer></script>
 </body>
 </html>

@@ -2,9 +2,11 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
+  <style>html{background:#EFE6D5}@media (prefers-color-scheme:dark){html{background:#062A33}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAyuda: el catálogo completo | JUANPAI Projects</title>
-  <meta name="description" content="Un solo catálogo: los mismos servicios, paquetes y precios que en Fiverr — limpieza de datos, PDF a Excel, investigación web, transcripciones, corrección, CV…">
+  <meta name="description" content="Un solo catálogo: los mismos servicios, paquetes y precios que en Fiverr — limpieza de datos, PDF a Excel, investigación web, transcripciones, corrección, CV ATS, scraping y shorts sin rostro — para pedirlos en Fiverr o directo aquí, en español.">
   <link rel="canonical" href="https://juanpaiprojects.com/servicios.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -21,7 +23,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=71">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=63">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
   <style>
@@ -44,7 +46,7 @@
 .nav-menu{position:relative;display:inline-block}
 .nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
 .nav-menu-boton:hover{color:var(--verde)}
-.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel{position:fixed;z-index:90;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
 .nav-menu-panel[hidden]{display:none}
 .nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
 .nav-menu-item:hover{background:var(--hover)}
@@ -53,8 +55,7 @@
 .cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
 @media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
 </style>
-<style>.pf-ico{width:26px;height:26px;vertical-align:-6px;margin-right:.55rem;color:var(--verde);flex:none}</style>  <link rel="preload" as="style" href="assets/css/buscador.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/buscador.css?v=1"></noscript>
+<style>.pf-ico{width:26px;height:26px;vertical-align:-6px;margin-right:.55rem;color:var(--verde);flex:none}</style>  <link rel="stylesheet" href="assets/css/buscador.css?v=1">
 <style>.guia-detalle{border-top:1px solid var(--borde-suave);padding-top:.6rem;margin:.4rem 0 1rem}.guia-detalle summary{cursor:pointer;font-weight:600;font-size:.92rem}</style></head>
 <body>
 <header class="cabecera">
@@ -75,7 +76,7 @@
           <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
           <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
           <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
-          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, efeméride, frase y tip: la nota que cierra el día.</span></a>
           </span>
         </span>
        <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
@@ -83,14 +84,14 @@
     </div>
   </header>
 <script>
-(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target))cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});})();
 </script>
 
 
   <main class="contenedor">
     <style>
     .paq-wrap { overflow-x: auto; margin: 0.8rem 0 1rem; }
-    .paq { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .paq { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 520px; }
     .paq th, .paq td { text-align: left; padding: 0.45rem 0.5rem; border-bottom: 1px solid var(--borde-suave); vertical-align: top; }
     .paq-precio { font-weight: 700; white-space: nowrap; }
     .pf-en { font-size: 0.9rem; margin-top: -0.4rem; }
@@ -101,10 +102,7 @@
     .franja-motor p { margin: 0; }
     @media (max-width: 620px) {
       .puertas .boton { flex: 1 1 100%; text-align: center; }
-      .paq, .paq tbody, .paq tr, .paq td { display: block; width: 100%; }
-      .paq thead { display: none; }
-      .paq tr { margin-bottom: 0.6rem; padding-bottom: 0.4rem; }
-      .paq td { border-bottom: none; padding: 0.25rem 0; }
+      .paq { min-width: 480px; }
     }
     </style>
     <section class="hero" style="padding-bottom: 2.4rem;">
@@ -124,7 +122,7 @@
     <section class="techo" aria-label="Todo lo que puedes pedir">
       <h2>Todo lo que puedes pedir, en un solo techo</h2>
       <div class="techo-servicios">
-        <article><h3>Datos, documentos y video</h3><p>El catálogo de abajo: 4 servicios en vivo en Fiverr — entre ellos la app a tu medida en 3 días, el servicio nuevo de la casa —, 6 en camino que ya se piden directo aquí, y Respaldo, que nació en esta casa. Paquete y precio fijo desde el inicio, sin cotizaciones a ciegas.</p><a href="#catalogo">Ver el catálogo</a></article>
+        <article><h3>Datos, documentos y video</h3><p>El catálogo de abajo: 4 servicios en vivo en Fiverr, 5 en camino que ya se piden directo aquí, Respaldo, que nació en esta casa, y la app a tu medida en 3 días, el servicio nuevo de la casa. Paquete y precio fijo desde el inicio, sin cotizaciones a ciegas.</p><a href="#catalogo">Ver el catálogo</a></article>
         <article><h3>JUANPANALISIS</h3><p>El examen de calidad de una empresa, en tres rutas claras: el semanal gratis, el tuyo a pedido y el de tu propia empresa en privado.</p><a href="#juanpanalisis">Ver las tres rutas</a></article>
         <article><h3>JUANPAUTOMATIZA</h3><p>El escalón de arriba: si una de estas tareas la pides cada semana, deja de pedirla — un sistema que la haga solo, como el que publica esta casa.</p><a href="/juanpautomatiza">Quiero automatizar</a></article>
         <article><h3>JUANPAYUDA</h3><p>La puerta abierta: lo que el catálogo no cubre se pide a tu manera y se cotiza sobre tu caso — y su centro de ayuda trae las mini-guías para llegar preparado.</p><a href="#juanpayuda">Pedir a mi manera</a></article>
@@ -268,8 +266,7 @@
       <p>El catálogo cubre lo que se repite. Pero a veces lo que necesitas no es ningún paquete: es <strong>eso, a tu manera</strong>. Para eso está JuanpAyuda — no es otra vitrina (aquí no vive ninguna tarjeta del catálogo): es la puerta abierta del catálogo y su centro de ayuda.</p>
       <h3>¿No está lo que necesitas? Pídelo a tu manera</h3>
       <p>Describe tu caso y recibes cotización sobre el caso exacto: alcance, precio y fecha, sin plantillas. Lo que el catálogo no cubre, se cotiza; lo que sí cubre, no se disfraza.</p>
-      <p><strong>El chequeo de 10 segundos antes de escribir:</strong> si tu pedido es limpiar una hoja, pasar un PDF a Excel, una lista investigada, una transcripción, corregir un texto, un CV, extraer datos de un sitio, unos shorts, tu respaldo de ChatGPT, un dashboard o <strong>una app de un solo flujo</strong> (pedidos, inventario, agenda o el proceso que hoy vive en tu Excel o tu WhatsApp), eso <strong>ya es un paquete del catálogo con precio fijo</strong> — pídelo en <a href="#catalogo">su tarjeta</a>.</p>
-<p>JuanpAyuda solo cotiza lo que el catálogo no cubre; si tu correo cae en un servicio del catálogo, te regresamos directo a ese paquete con su precio, sin cotización inventada. Y ojo con las apps: si tu app es de <strong>más de un flujo</strong> o ya es todo un sistema, eso NO es el paquete de 3 días — se cotiza aquí como expansión, hasta donde tu operación pida.</p>
+      <p><strong>El chequeo de 10 segundos antes de escribir:</strong> si tu pedido es limpiar una hoja, pasar un PDF a Excel, una lista investigada, una transcripción, corregir un texto, un CV, extraer datos de un sitio, unos shorts, tu respaldo de ChatGPT, un dashboard o <strong>una app de un solo flujo</strong> (pedidos, inventario, agenda o el proceso que hoy vive en tu Excel o tu WhatsApp), eso <strong>ya es un paquete del catálogo con precio fijo</strong> — pídelo en <a href="#catalogo">su tarjeta</a>. JuanpAyuda solo cotiza lo que el catálogo no cubre; si tu correo cae en un servicio del catálogo, te regresamos directo a ese paquete con su precio, sin cotización inventada. Y ojo con las apps: si tu app es de <strong>más de un flujo</strong> o ya es todo un sistema, eso NO es el paquete de 3 días — se cotiza aquí como expansión, hasta donde tu operación pida.</p>
       <p style="display:flex;gap:.6rem;flex-wrap:wrap;">
         <a class="boton boton-solido" href="mailto:juanpaiprojects@gmail.com?subject=JUANPAYUDA+%E2%80%94+PEDIDO+ABIERTO&amp;body=Hola%2C+quiero+pedir+algo+a+mi+manera+%28fuera+de+cat%C3%A1logo%29%3A%0A%0A1.+%C2%BFQu%C3%A9+necesitas+que+salga+de+este+pedido%3F+%28el+resultado%2C+en+una+frase%29%0A2.+%C2%BFQu%C3%A9+tienes+hoy%3F+%28archivos%2C+ligas%2C+textos%2C+accesos+p%C3%BAblicos%E2%80%A6%29%0A3.+%C2%BFQu%C3%A9+tama%C3%B1o+es%3F+%28filas%2C+p%C3%A1ginas%2C+registros%2C+minutos%2C+palabras%E2%80%A6%29%0A4.+%C2%BFPara+cu%C3%A1ndo+lo+necesitas%3F%0A5.+%C2%BFC%C3%B3mo+se+ve+el+resultado+perfecto%3F+%28un+ejemplo+vale+m%C3%A1s+que+diez+adjetivos%29%0A%0A%28Si+mi+pedido+cae+en+un+servicio+del+cat%C3%A1logo%2C+regr%C3%A9senme+directo+a+ese+paquete+con+su+precio+fijo+%E2%80%94+no+quiero+cotizaci%C3%B3n+inventada+de+algo+que+ya+tiene+paquete.%29">Pedir a mi manera</a>
         <a class="boton boton-contorno" href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">o por DM en Instagram</a>
@@ -338,8 +335,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=68"></script>
-  <script src="assets/js/novedades.js?v=2" defer></script>
+  <script src="assets/js/main.js?v=62"></script>
+  <script src="assets/js/novedades.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script><!-- End Cloudflare Web Analytics -->
 <script defer src="assets/js/prefetch.js?v=1"></script>
   <script src="assets/js/buscador.js?v=1" defer></script>

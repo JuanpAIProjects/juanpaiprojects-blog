@@ -3,6 +3,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
+  <style>html{background:#EFE6D5}@media (prefers-color-scheme:dark){html{background:#062A33}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Corrección oficial: la IA no se cayó, se cayó el precio que pagaban por ella — JuanpAI Projects</title>
   <meta name="description" content="Cómo saber si una corrección de bolsa ya es oficial: el S&P 500 firmó su séptima caída seguida y Anthropic tocó 83.05, a cinco centavos de su precio de salida. El mercado dejó de pagar la promesa y ahora cobra pruebas.">
@@ -24,7 +26,7 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=71">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=58">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,21 +47,6 @@
   </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
-
-<style id="navjuanp-style">
-.nav-menu{position:relative;display:inline-block}
-.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
-.nav-menu-boton:hover{color:var(--verde)}
-.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
-.nav-menu-panel[hidden]{display:none}
-.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
-.nav-menu-item:hover{background:var(--hover)}
-.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
-.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
-.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
-@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
-</style>
-  <link rel="stylesheet" href="../assets/css/buscador.css?v=1">
 </head>
 <body>
 
@@ -71,29 +58,17 @@
         <span class="marca-completa"><img src="../assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="../assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
+      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-        <a class='nav-inicio' href='/'>JuanpArranca</a>
-        <span class="nav-menu">
-          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
-          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
-          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
-          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
-          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
-          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
-          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
-          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
-          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
-          </span>
-        </span>
-       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
-      </nav>
+<a class='nav-inicio' href='/'>Inicio</a>
+<a href='/del-dia'>Contenido</a>
+<a href='/herramientas'>Herramientas</a>
+<a href='/servicios'>Servicios</a>
+<a href='/gimnasio'>El Piso</a>
+<a href='/juanpaverse'>Juanpaverse</a>
+</nav>
     </div>
   </header>
-<script>
-(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
-</script>
-
 
   <main class="contenedor">
     <article class="articulo">
@@ -156,11 +131,8 @@
 
       
       <h2 id="el-dato"><span class="num">01</span>El dato</h2>
-      <p>Cómo saber si una corrección de bolsa ya es oficial se lee en el cierre de ayer. El negocio de la IA nunca estuvo mejor y la bolsa nunca cayó más rápido: Nvidia, el fabricante de los chips de IA, acaba de reportar el trimestre más grande de su historia — 115,840 millones de dólares en ingresos — y aun así su acción cayó 14.01% en un día, a 125.53 dólares, por un reporte de que el personal de la SEC,</p>
-<p>la Comisión de Bolsa y Valores de Estados Unidos, revisa su contabilidad. El S&P 500, el índice de las 500 empresas grandes de Estados Unidos, cayó 3.70% a 6,910.39 puntos: séptima caída seguida, su peor racha desde febrero de 2020, y ya está 11.6% abajo de su récord del 6 de octubre — eso, en el lenguaje del mercado, ya es corrección oficial. El Nasdaq, el índice cargado a tecnología,</p>
-<p>cayó 5.28% y borró sus ganancias de todo 2026. El VIX, el índice que mide el nerviosismo que espera el mercado, cerró en 35.89, contra un promedio histórico de 20: pánico abierto.</p>
-      <p>Y el termómetro más limpio es Anthropic, la empresa de IA detrás de Claude, su asistente: dos días después de captar 81,310 millones en <a href='/posts/2026-11-19-anthropic-ipo-mas-grande'>el debut bursátil más grande de la historia</a>, su acción tocó 83.05 dólares en el día — a cinco centavos de su propio precio de salida, 83 — y cerró en 88.91.</p>
-<p>De los diez nombres que esta cuenta vigila, solo uno cerró en verde: Walmart, la cadena de supermercados más grande del mundo, subió 1.52% porque en días así el dinero se refugia en lo que la gente no puede dejar de comprar. Nada de esto dice que la IA dejó de funcionar; dice que el mercado dejó de pagar la promesa por adelantado y ahora cobra pruebas.</p>
+      <p>Cómo saber si una corrección de bolsa ya es oficial se lee en el cierre de ayer. El negocio de la IA nunca estuvo mejor y la bolsa nunca cayó más rápido: Nvidia, el fabricante de los chips de IA, acaba de reportar el trimestre más grande de su historia — 115,840 millones de dólares en ingresos — y aun así su acción cayó 14.01% en un día, a 125.53 dólares, por un reporte de que el personal de la SEC, la Comisión de Bolsa y Valores de Estados Unidos, revisa su contabilidad. El S&P 500, el índice de las 500 empresas grandes de Estados Unidos, cayó 3.70% a 6,910.39 puntos: séptima caída seguida, su peor racha desde febrero de 2020, y ya está 11.6% abajo de su récord del 6 de octubre — eso, en el lenguaje del mercado, ya es corrección oficial. El Nasdaq, el índice cargado a tecnología, cayó 5.28% y borró sus ganancias de todo 2026. El VIX, el índice que mide el nerviosismo que espera el mercado, cerró en 35.89, contra un promedio histórico de 20: pánico abierto.</p>
+      <p>Y el termómetro más limpio es Anthropic, la empresa de IA detrás de Claude, su asistente: dos días después de captar 81,310 millones en <a href='/posts/2026-11-19-anthropic-ipo-mas-grande'>el debut bursátil más grande de la historia</a>, su acción tocó 83.05 dólares en el día — a cinco centavos de su propio precio de salida, 83 — y cerró en 88.91. De los diez nombres que esta cuenta vigila, solo uno cerró en verde: Walmart, la cadena de supermercados más grande del mundo, subió 1.52% porque en días así el dinero se refugia en lo que la gente no puede dejar de comprar. Nada de esto dice que la IA dejó de funcionar; dice que el mercado dejó de pagar la promesa por adelantado y ahora cobra pruebas.</p>
       <p><strong>El cierre del viernes, en una tabla:</strong></p>
       <table style="width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem;">
         <tr style="border-bottom:2px solid #00343F;text-align:left;"><th style="padding:6px 8px;">Índice o acción</th><th style="padding:6px 8px;">Cierre</th><th style="padding:6px 8px;">El dato</th></tr>
@@ -176,9 +148,7 @@
 
       
       <h2 id="herramienta"><span class="num">02</span>Herramienta del día</h2>
-      <p>La para llevar de hoy es TestSprite 4.0: un agente de pruebas independiente que prueba en navegadores reales lo que programó otro agente. Tú describes qué debe hacer tu aplicación y él genera las pruebas, las corre de punta a punta tras cada cambio, deja la evidencia paso a paso y pone la marca de verificado en GitHub, el repositorio donde vive el código.</p>
-<p>Salió el 19 de noviembre y fue el producto número 1 del día en Product Hunt, el escaparate diario de productos nuevos. Lo verificado hoy en su página oficial de precios: el plan gratuito cuesta 0 dólares, sin tarjeta, y da 150 créditos al mes, un entorno, el ciclo completo de pruebas (generar, correr y reportar), el chat del agente, la interfaz de línea de comandos,</p>
-<p>el complemento para tu editor y la prueba automática en los cambios de un repositorio. No es una demo recortada: para un proyecto, ese nivel gratis hace el trabajo completo — es, literalmente, tener un segundo agente cuyo único trabajo es no creerle al primero. Su medición interna del lanzamiento (dato de la propia empresa, dicho como tal): detectó 94% de los errores, contra 86% de los agentes que programan.</p>
+      <p>La para llevar de hoy es TestSprite 4.0: un agente de pruebas independiente que prueba en navegadores reales lo que programó otro agente. Tú describes qué debe hacer tu aplicación y él genera las pruebas, las corre de punta a punta tras cada cambio, deja la evidencia paso a paso y pone la marca de verificado en GitHub, el repositorio donde vive el código. Salió el 19 de noviembre y fue el producto número 1 del día en Product Hunt, el escaparate diario de productos nuevos. Lo verificado hoy en su página oficial de precios: el plan gratuito cuesta 0 dólares, sin tarjeta, y da 150 créditos al mes, un entorno, el ciclo completo de pruebas (generar, correr y reportar), el chat del agente, la interfaz de línea de comandos, el complemento para tu editor y la prueba automática en los cambios de un repositorio. No es una demo recortada: para un proyecto, ese nivel gratis hace el trabajo completo — es, literalmente, tener un segundo agente cuyo único trabajo es no creerle al primero. Su medición interna del lanzamiento (dato de la propia empresa, dicho como tal): detectó 94% de los errores, contra 86% de los agentes que programan.</p>
 
       
       <h2 id="para-copiar"><span class="num">03</span>Para copiar y aplicar</h2>
@@ -203,8 +173,7 @@
 
       
       <h2 id="cierre"><span class="num">04</span>Cierre</h2>
-      <p>El lunes no se decide con opiniones: se decide con dos datos — si Anthropic defiende sus 83 y si Nvidia aclara lo del regulador. La lista completa de qué vigilar: 1) si Anthropic defiende los $83; 2) si Nvidia aclara la revisión del regulador; 3) los datos de México (PIB y actividad económica) y los indicadores adelantados de Estados Unidos.</p>
-<p>Y la semana trae más: el miércoles 25 salen el PIB y la inflación PCE de Estados Unidos, y el jueves la bolsa cierra por Acción de Gracias. Hasta entonces, la posición también es no mover nada por susto.</p>
+      <p>El lunes no se decide con opiniones: se decide con dos datos — si Anthropic defiende sus 83 y si Nvidia aclara lo del regulador. La lista completa de qué vigilar: 1) si Anthropic defiende los $83; 2) si Nvidia aclara la revisión del regulador; 3) los datos de México (PIB y actividad económica) y los indicadores adelantados de Estados Unidos. Y la semana trae más: el miércoles 25 salen el PIB y la inflación PCE de Estados Unidos, y el jueves la bolsa cierra por Acción de Gracias. Hasta entonces, la posición también es no mover nada por susto.</p>
       <p>Reenvíale esto a quien tiene dinero invertido y está decidiendo hoy, con la pantalla en rojo, si vende todo: <a href="https://juanpaiprojects.com">https://juanpaiprojects.com</a></p>
       <p>El reel de hoy en mi Instagram trae el termómetro en 83.05 y las siete velas rojas en menos de un minuto: ahí sigue la conversación.</p>
       <p class="cita-cierre">El lunes, los 83 mandan.</p>
@@ -297,13 +266,13 @@
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="1" required checked>
-                            <span class="radio-button"></span><span>JuanpAlDía</span>
+                            <span class="radio-button"></span><span>Diario</span>
                           </label>
                         </div>
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="2" required>
-                            <span class="radio-button"></span><span>JuanpAgrupa</span>
+                            <span class="radio-button"></span><span>Semanal</span>
                           </label>
                         </div>
                       </div>
@@ -314,11 +283,11 @@
                 <div class="sib-optin sib-form-block">
                   <div class="form__entry entry_mcq">
                     <div class="form__label-row">
-                      <label class="entry__label" for="ULTIMAHORA">JuanpAlerta</label>
+                      <label class="entry__label" for="ULTIMAHORA">Última hora</label>
                       <div class="entry__choice">
                         <label>
                           <input type="checkbox" class="input_replaced" value="1" id="ULTIMAHORA" name="ULTIMAHORA">
-                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también JuanpAlerta (solo noticias de verdad grandes, verificadas)</span>
+                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también las noticias de última hora verificadas</span>
                         </label>
                       </div>
                     </div>
@@ -356,7 +325,7 @@
 
     <nav class="post-nav" aria-label="Navegación del post">
       <a href='/archivo'>← Todos los posts</a>
-      <a href='/'>JuanpArranca</a>
+      <a href='/'>Inicio</a>
     </nav>
   </main>
 
@@ -371,21 +340,26 @@
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href='/'>JuanpArranca</a>
-          <a href='/archivo'>JuanpArchivo</a>
+          <a href='/'>Inicio</a>
+          <a href='/archivo'>Archivo de posts</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
+          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
+          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
+          <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
+          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
-          <a href='/juanpanalisis'>JuanpAnalisis</a>
-          <a href='/juanpayuda'>JuanpAyuda</a>
-          <a href='/herramientas'>JuanpAclara</a>
-          <a href='/gimnasio'>JuanpAcierta</a>
-          <a href='/pronosticos'>JuanpAfirma</a>
-          <a href='/del-dia'>JuanpAnota</a>
-          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
-          <a href='/juanpaverse'>Juanpaverse</a>
+          <a href='/pronosticos'>Pronósticos</a>
+          <a href='/herramientas'>Herramientas y calculadoras</a>
+          <a href='/watchlist'>Mis 10</a>
+          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
+          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
+          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
+          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
+          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
+          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
+          <a href='/quiz'>Quiz: tu exposición a la IA</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en
@@ -398,8 +372,8 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=68"></script>
-  <script src="../assets/js/novedades.js?v=2" defer></script>
+  <script src="../assets/js/main.js?v=62"></script>
+  <script src="../assets/js/novedades.js" defer></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
@@ -423,6 +397,5 @@
   <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
-  <script src="../assets/js/buscador.js?v=1" defer></script>
 </body>
 </html>

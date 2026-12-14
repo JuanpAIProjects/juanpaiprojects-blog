@@ -15,7 +15,7 @@
   --tinta-2: #0B4A57;        /* teal de hover */
   --tinta-suave: #33555F;    /* texto secundario sobre crema */
   --tinta-tenue: #4A6572;    /* metadatos sobre crema (contraste 4.99:1, AA) */
-  --dorado: #7C5A0B;         /* acento de la serie JUANPANTICIPA (oscurecido 12 dic 2026: AA como texto sobre crema, 5.1:1, y blanco sobre dorado 6.3:1) */
+  --dorado: #7C5A0B;         /* acento de la serie LA PREVIA (oscurecido 12 dic 2026: AA como texto sobre crema, 5.1:1, y blanco sobre dorado 6.3:1) */
   --verde: #1D6A4A;          /* acento principal y botones */
   --verde-oscuro: #144E35;
   --verde-claro: #2E7D5B;
@@ -24,7 +24,7 @@
   --sobre-tinta-tenue: #93ACA0;
   --borde: #D8CBA9;
   --borde-suave: #E2D7B9;
-  --cabecera-fondo: rgba(239, 230, 213, 0.97); /* fondo translúcido de la cabecera fija */
+  --cabecera-fondo: rgba(239, 230, 213, 0.92); /* fondo translúcido de la cabecera fija */
   --titular: "Archivo", "Inter", -apple-system, "Segoe UI", sans-serif;
   --sans: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --ancho: 1140px;
@@ -39,7 +39,7 @@
    antes la llevaban solo .seccion y #sib-form como scroll-margin,
    y padding + margin se SUMAN, así que la compensación vive solo
    aquí y aplica a todo destino con id. */
-html { scroll-behavior: smooth; scroll-padding-top: 160px; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
 
 body {
   background: var(--crema);
@@ -983,7 +983,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 
 .suscripcion-texto p { color: var(--sobre-tinta); max-width: 420px; }
 
-/* ---------- JUANPANTICIPA en la portada ----------
+/* ---------- LA PREVIA en la portada ----------
    La tarjeta .previa-hoy del rediseño del 3 dic 2026 se retiró
    con la «portada de medio» del 4 dic 2026: la edición de hoy
    vive en la historia principal y en el río, y la .previa-tira
@@ -1004,7 +1004,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   gap: 0.65rem;
 }
 
-/* Recibo de JuanpAnticipa en el blog (11 dic 2026): en escritorio la tabla
+/* Recibo de La Previa en el blog (11 dic 2026): en escritorio la tabla
    de rendición se queda; a ≤620 px se apila por marca, sin partir
    palabras jamás. */
 .recibo-tabla { border-collapse: collapse; width: 100%; overflow-wrap: break-word; }
@@ -1014,13 +1014,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   .recibo-tabla thead { display: none; }
   .recibo-tabla tr { margin-bottom: 0.6rem; }
   .recibo-tabla td { white-space: normal; }
-}
-/* Recibo apilado en móvil: al ocultarse el thead, cada celda lleva su
-   etiqueta de columna (Esperado/Resultado) o el apilado se lee sin saber
-   qué es qué. Puerta del barrido total 12 dic 2026. */
-@media (max-width: 620px) {
-  .recibo-tabla td:nth-of-type(2)::before { content: "Esperado — "; font-weight: 700; color: var(--tinta); }
-  .recibo-tabla td:nth-of-type(3)::before { content: "Resultado — "; font-weight: 700; color: var(--tinta); }
 }
 
 /* (La variante de la tira dentro de la tarjeta de portada se
@@ -1254,8 +1247,6 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   font-weight: 900;
   color: var(--coral);
   letter-spacing: 0.08em;
-  flex: none;
-  white-space: nowrap;
 }
 
 /* Índice del post plegado: desplegable cerrado por defecto tras la
@@ -1659,7 +1650,7 @@ html.con-js .revelar.visible {
   .nav { gap: 0.85rem; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { font-size: 0.76rem; letter-spacing: 0.05em; white-space: nowrap; padding: 0.55rem 0; }
-  .nav a.nav-inicio { display: inline-block; } /* JuanpArranca visible también en móvil (spec 13 dic 2026) */
+  .nav a.nav-inicio { display: none; }
   /* Compacta en móvil: una sola hilera y la nav se desliza. */
   .cabecera.compacto .cabecera-interna { gap: 0.6rem; padding: 0.4rem 0; }
   .cabecera.compacto .nav { gap: 0.85rem; }
@@ -1789,7 +1780,7 @@ html.con-js .revelar.visible {
 /* ===== JUANPANALISIS A PEDIDO (2 dic 2026) =====
    Tarjeta de invitación en portada (teal de la casa con franja
    verde claro, su acento propio de serie, distinto del dorado
-   de JUANPANTICIPA) y página juanpanalisis.html: ejemplos con su
+   de LA PREVIA) y página juanpanalisis.html: ejemplos con su
    score, pasos para pedirlo y caja de límites. Sin anchos
    fijos: la retícula de ejemplos se apila sola en móvil. */
 
@@ -1916,7 +1907,7 @@ html.con-js .revelar.visible {
 
 /* ---------- Dato primero (4 dic 2026) ----------
    Hero compacto de portada, tira de mercado (Operate: tabular,
-   escaneable, sin decoración), marcador de la tarjeta JuanpAnticipa
+   escaneable, sin decoración), marcador de la tarjeta La Previa
    y controles del archivo buscable. Sin fondos inset nuevos:
    todo vive sobre la crema de la casa o la superficie crema-2. */
 
@@ -2139,7 +2130,7 @@ html.con-js .revelar.visible {
   margin-top: 0.4rem;
 }
 
-/* SERIE (JUANPANTICIPA): etiqueta de texto dorada con punto, el
+/* SERIE (LA PREVIA): etiqueta de texto dorada con punto, el
    mismo token visual que el tipo — no una píldora más (pulido
    SOTA, 4 dic 2026). chipSeccion la emite con clase tema-chip
    + serie-chip; aquí se le quita la píldora. */
@@ -2365,7 +2356,7 @@ html.con-js .revelar.visible {
 }
 
 /* ===== SALA DE SITUACIÓN (4 dic 2026, tercera pasada) =====
-   Mosaico «JuanpApertura»: tarjetas con la gramática de la
+   Mosaico «Historias del día»: tarjetas con la gramática de la
    casa (filete fino, superficie crema-2, radio del sistema, sin
    sombras de kit) y jerarquía real: la pieza del día ocupa dos
    columnas con imagen grande; los hilos en seguimiento se
@@ -2389,7 +2380,7 @@ html.con-js .revelar.visible {
   gap: 1.1rem;
 }
 
-/* JuanpApertura compacta (10 dic 2026): con 1–2 tarjetas la
+/* Historias del día compacta (10 dic 2026): con 1–2 tarjetas la
    cuadrícula se contiene a una columna; sin huecos. */
 .mosaico-grid.mosa-compacto {
   grid-template-columns: 1fr;
@@ -2511,7 +2502,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
    del análisis. Paleta de la casa: crema, tinta, verde, dorado.
    Sin fondos nuevos fuera del sistema ni gradientes. */
 
-/* ---------- JuanpAntena ---------- */
+/* ---------- Tablero de hoy ---------- */
 .tablero { margin-top: 0.4rem; }
 .tablero[hidden] { display: none; }
 
@@ -2783,9 +2774,9 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   --borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;
   --verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;
   --coral:#FFA08A;--dorado:#DFA92E;
-  --cabecera-fondo:rgba(4,32,40,0.97);
+  --cabecera-fondo:rgba(4,32,40,0.92);
  }
- body{background:var(--crema);color:var(--tinta)}
+ html{background:var(--crema)}body{background:var(--crema);color:var(--tinta)}
  /* Superficies duras (hex que no voltea con las variables) */
  .destacado{background:var(--crema-2)}
  .prompt{background:var(--crema-2)}
@@ -2918,7 +2909,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   background: var(--tinta);
   color: var(--crema);
   border-radius: calc(var(--radio) + 6px);
-  padding: 1.25rem 1.4rem 1.15rem;
+  padding: 2rem 2.1rem 1.8rem;
   box-shadow: var(--sombra);
 }
 .instala-cerrar {
@@ -2943,14 +2934,12 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   color: #DFA92E;
   margin-bottom: 0.5rem;
 }
-.instala-titulo { font-family: var(--titular); font-size: 1.3rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.45rem; }
+.instala-titulo { font-family: var(--titular); font-size: 1.7rem; font-weight: 800; line-height: 1.2; margin-bottom: 0.7rem; }
 .instala-texto { max-width: 62ch; color: var(--crema); }
 .instala-nota { max-width: 62ch; margin-top: 0.7rem; font-size: 0.92rem; color: var(--sobre-tinta); }
-.instala-botones { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.8rem; }
+.instala-botones { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
 .instala-botones .boton { display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
-.instala-pasos { margin-top: 1rem; border-top: 1px solid rgba(239, 230, 213, 0.25); padding-top: 0.9rem; }
-.instala-pasos-resumen { cursor: pointer; font-weight: 700; color: var(--crema); }
-.instala-pasos-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 0.9rem; }
+.instala-pasos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; margin-top: 1.5rem; border-top: 1px solid rgba(239, 230, 213, 0.25); padding-top: 1.1rem; }
 .instala-pasos-titulo { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.4rem; color: var(--crema); }
 .instala-pasos ol { margin-left: 1.15rem; font-size: 0.9rem; color: var(--sobre-tinta); }
 .instala-pasos li { margin-bottom: 0.3rem; }
@@ -2958,7 +2947,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 @media (max-width: 620px) {
   .instala { padding: 1.5rem 1.2rem 1.3rem; }
   .instala-titulo { font-size: 1.4rem; }
-  .instala-pasos-cols { grid-template-columns: 1fr; }
+  .instala-pasos { grid-template-columns: 1fr; }
   .nov-panel { top: 64px; }
 }
 
@@ -2969,287 +2958,4 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   .instala-nota, .instala-pasos ol { color: #C9D8CE; }
   .instala-pasos { border-top-color: rgba(239, 230, 213, 0.25); }
   .nov-globo { color: #052A1E; }
-}
-
-/* Índice Juanp (pasada 6, 12 dic 2026) */
-
-
-
-.piso-titulo{font-family:Archivo,sans-serif;font-weight:800;font-size:1.15rem;margin:1.6rem 0 .4rem}
-
-
-/* ============================================================
-   RENDIMIENTO — RESERVA DE ESPACIO + PINTADO DIFERIDO (12 dic 2026)
-   CLS: la cinta y la historia principal nacen [hidden] y se
-   desocultan cuando su JSON llega; sin reserva, su aparicion
-   empujaba TODO lo de abajo (CLS medido 0.033-0.144, inestable).
-   La seccion reserva la altura tipica mientras el bloque sigue
-   oculto; si el dato no llega, main.js marca la seccion con
-   .sin-reserva y la reserva cae a 0 (sin dato, sin hueco: la
-   regla de la casa sigue intacta). El tambor del Indice Juanp
-   ya reservaba (viewport de 3.3em, solo transform) y las
-   imagenes del mosaico ya traian aspect-ratio 16/9: verificados,
-   no se tocan. Puertas permanentes en canon-blog.md.
-   ============================================================ */
-section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva) { min-height: 5.4rem; }
-section[aria-label="Cinta de mercados"].sin-reserva { min-height: 0; }
-section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 12rem; }
-section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
-@media (max-width: 620px) {
-  section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva) { min-height: 6.4rem; }
-  section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 14rem; }
-}
-
-/* ============================================================
-   CONTRASTE EN BANDAS OSCURAS (12 dic 2026 — recorrido en el
-   iPhone de Juanpa, pasada maniaca). Causa raiz medida: varias
-   reglas de texto sobre las secciones invertidas (teal) usan
-   color: var(--crema) o var(--tinta) esperando el valor CLARO,
-   pero en prefers-color-scheme: dark esas variables se voltean
-   (--crema pasa a #062A33, el fondo oscuro) y el texto quedaba
-   a 1.23:1 sobre su banda — invisible. Y .form-nota sobre el
-   teal ya nacia a 2.17:1 en claro. Regla de la casa desde hoy:
-   el texto que vive sobre una banda oscura lleva su tinte claro
-   LITERAL dentro del ambito de la banda (como .cinta .var-pos),
-   nunca una variable que se voltea con el tema. Contrastes
-   calculados contra el fondo real de cada banda: crema literal
-   #EFE6D5 = 9.94:1 sobre #0B3A45 y 10.84:1 sobre #00343F;
-   #C9D8CE = 9.08:1 sobre teal; #7BDCA9 = 8.10:1 sobre teal. */
-.suscripcion .form-nota, .previa-tira .form-nota { color: #C9D8CE; }
-.suscripcion .form-nota a, .previa-tira .form-nota a { color: #7BDCA9; }
-@media (prefers-color-scheme: dark) {
-  .instala-texto, .instala-pasos-titulo { color: #EFE6D5; }
-  .modalidades strong, .modalidades a { color: #EFE6D5; }
-  /* El formulario de Brevo conserva su identidad clara en ambos
-     temas: tarjeta crema y tinta teal literales, para que ningun
-     volteo de variables lo deje ilegible. */
-  .brevo #sib-container { background: #EFE6D5; border-color: #D8CBA9; }
-  .brevo .entry__label, .brevo .entry__choice label, .brevo .brevo-titulo p { color: #00343F; }
-  .brevo .sib-text-form-block p { color: #33555F; }
-  .brevo .entry__specification { color: #4A6572; }
-  .brevo #success-message { color: #144E35; }
-}
-
-/* Formulario de JuanpAnticipa dentro de .previa-tira (posts y JuanpAtina): el
-   embed de Brevo nace sin clases; sin estas reglas el campo y el botón se
-   veían con el estilo crudo del navegador sobre la banda oscura.
-   Barrido total 12 dic 2026. */
-.previa-tira form { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
-.previa-tira form input[type="email"] { flex: 1 1 220px; font: inherit; padding: 0.7rem 1rem; border-radius: 999px; border: 1.5px solid var(--borde); background: var(--crema-2); color: #00343F; }
-.previa-tira form button { font: inherit; font-weight: 700; padding: 0.7rem 1.4rem; border-radius: 999px; border: 1.5px solid var(--verde); background: var(--verde); color: #FFF8EC; cursor: pointer; }
-.previa-tira form button:hover { background: var(--verde-oscuro); border-color: var(--verde-oscuro); }
-
-/* La sección de instalación no necesita el aire completo de .seccion:
-   es una invitación, no un capítulo. Barrido 13 dic 2026. */
-#instala-app { padding: 1.1rem 0; }
-
-/* ===== Menú Juanpaverse (13 dic 2026) ===== */
-
-
-.nav-menu{position:relative;display:inline-block}
-.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
-.nav-menu-boton:hover{color:var(--verde)}
-.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
-.nav-menu-panel[hidden]{display:none}
-.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
-.nav-menu-item:hover{background:var(--hover)}
-.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
-.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
-.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
-@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
-
-
-/* ===== Acabado del menú Juanpaverse (13 dic 2026) ===== */
-.nav-menu-nombre .nm-ap{color:var(--verde)}
-.nav-menu-panel{animation:navMenuIn .16s ease-out}
-@keyframes navMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.nav-menu-panel{animation:none}}
-
-/* ===== Spotlight del universo en Inicio (13 dic 2026) ===== */
-.spot{margin-top:1.1rem;max-width:520px}
-.spot-card{display:flex;flex-direction:column;gap:.15rem;text-decoration:none;color:inherit;padding:.4rem 0}
-.spot-nombre{font-size:1.7rem;font-weight:800;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
-.spot-desc{color:var(--tinta-suave);font-size:.98rem;line-height:1.35;min-height:2.6em}
-.spot-cta{font-weight:700;color:var(--verde);font-size:.92rem}
-#spot-card{transition:opacity .18s ease}
-#spot-card.spot-fuera{opacity:0}
-.spot-dots{display:flex;gap:.45rem;margin:.35rem 0 .3rem}
-.spot-dot{width:26px;height:5px;border-radius:99px;border:0;background:var(--borde);cursor:pointer;padding:0}
-.spot-dot.activo{background:var(--verde)}
-.spot-todo{font-size:.9rem;font-weight:600;color:var(--tinta-suave);text-decoration:none}
-.spot-todo:hover{color:var(--verde)}
-@media (max-width:620px){.spot-nombre{font-size:1.45rem}.spot-desc{min-height:2.7em}}
-/* ===== Cascada de la familia en Juanpaverse (13 dic 2026) ===== */
-#mapa-familia .pf-card{animation:pfIn .5s ease-out both;transition:transform .18s ease,box-shadow .18s ease}
-#mapa-familia .pf-card:nth-child(2){animation-delay:.06s}
-#mapa-familia .pf-card:nth-child(3){animation-delay:.12s}
-#mapa-familia .pf-card:nth-child(4){animation-delay:.18s}
-#mapa-familia .pf-card:nth-child(5){animation-delay:.24s}
-#mapa-familia .pf-card:nth-child(6){animation-delay:.30s}
-#mapa-familia .pf-card:nth-child(7){animation-delay:.36s}
-#mapa-familia .pf-card:nth-child(8){animation-delay:.42s}
-#mapa-familia .pf-card:hover{transform:translateY(-3px)}
-@keyframes pfIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){#mapa-familia .pf-card{animation:none;transition:none}#spot-card{transition:none}}
-
-/* ===== Sistema de movimiento de la casa (13 dic 2026) ===== */
-.mv-tarjeta{animation:pfIn .45s ease-out both}
-.mv-tarjeta:nth-child(2){animation-delay:.05s}
-.mv-tarjeta:nth-child(3){animation-delay:.10s}
-.mv-tarjeta:nth-child(4){animation-delay:.15s}
-.mv-tarjeta:nth-child(5){animation-delay:.20s}
-.mv-tarjeta:nth-child(6){animation-delay:.25s}
-.mv-tarjeta:nth-child(7){animation-delay:.30s}
-.mv-tarjeta:nth-child(8){animation-delay:.35s}
-.mv-tarjeta:nth-child(9){animation-delay:.40s}
-.mv-tarjeta:nth-child(10){animation-delay:.45s}
-.mv-tarjeta[hidden]{display:none}
-.btn-ver-todos{display:inline-block;margin-top:.9rem;font:inherit;font-weight:700;font-size:.92rem;color:var(--verde);background:none;border:1.5px solid var(--verde);border-radius:99px;padding:.5rem 1.1rem;cursor:pointer}
-.btn-ver-todos:hover{background:var(--verde);color:#fff}
-.fila-oculta{display:none}
-.archivo-cerrado .lista-posts{display:none}
-.archivo-mes[data-archivo-toggle]{cursor:pointer}
-.archivo-flecha{color:var(--verde)}
-.nov-panel-sello{display:inline-block;animation:selloPulso .6s ease-out 1}
-@keyframes selloPulso{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
-@media (prefers-reduced-motion: reduce){.mv-tarjeta{animation:none}.nov-panel-sello{animation:none}}
-
-/* === FILA ÚNICA Y CERO OVERFLOW HORIZONTAL (13 dic 2026) ===
-   Defecto cazado por Juanpa en su iPhone: al hacer zoom out, todo el
-   contenido se veía en una franja a la izquierda con una banda crema
-   vacía a la derecha (overflow horizontal: la tabla de Datos de hoy no
-   podía encogerse por debajo del contenido nowrap de sus celdas y
-   empujaba el ancho de la página), y las filas del Tablero se
-   deformaban: el contexto largo vivía DENTRO de la celda del
-   indicador, la apretaba a una columna estrecha y la fila crecía sin
-   medida (GME: 114 px contra 48 px de una fila normal, medido en vivo).
-   Patrón único de fila para TODA tabla/lista de filas del sitio
-   (.datos-tabla, .pulso-lista, .recibo-tabla, .ed-lista): nombre a la
-   izquierda con min-width:0, cifras en tabular-nums, padding vertical
-   0.6rem y filete --borde-suave; el texto largo NUNCA dentro de la
-   celda: vive en su propia fila de ancho completo (.dt-ctx-fila) y,
-   si pasa de 90 caracteres, tras disclosure (.fila-detalle <details>).
-   Puerta permanente en qc-visible.py (check_filas_overflow). */
-html, body { overflow-x: clip; }
-.datos-tabla { table-layout: fixed; }
-.datos-tabla thead th:nth-child(2) { width: 9rem; }
-.datos-tabla thead th:nth-child(3) { width: 7.5rem; }
-.datos-tabla thead th:nth-child(4) { width: 4.6rem; }
-.datos-tabla tbody th, .datos-tabla tbody td { overflow-wrap: break-word; }
-.datos-tabla tbody tr:has(+ .dt-ctx-fila) th, .datos-tabla tbody tr:has(+ .dt-ctx-fila) td { border-bottom: none; padding-bottom: 0.2rem; }
-.dt-ctx-fila td { padding: 0 0.5rem 0.65rem 0; border-bottom: 1px solid var(--borde-suave); font-size: 0.82rem; font-weight: 400; color: var(--tinta-suave); line-height: 1.45; text-align: left !important; }
-.dt-ctx-fila .dt-ctx { display: inline; margin-top: 0; font-size: inherit; }
-.fila-detalle summary { cursor: pointer; font-weight: 700; color: var(--verde); font-size: 0.8rem; padding: 0.3rem 0; }
-.fila-detalle p { margin-top: 0.25rem; }
-.pulso-lista li { padding: 0.6rem 0; }
-.pulso-lista li > *, .ed-lista li > * { min-width: 0; }
-.pulso-etq, .cal-texto { overflow-wrap: break-word; }
-.pulso-val, .pulso-fecha { flex: none; white-space: nowrap; }
-.recibo-tabla th, .recibo-tabla td { padding: 0.6rem 0.5rem 0.6rem 0; }
-@media (max-width: 620px) {
-  .datos-tabla thead th:nth-child(2) { width: 6.4rem; }
-  .datos-tabla thead th:nth-child(3) { width: 5.6rem; }
-  .datos-tabla thead th:nth-child(4) { width: 3.6rem; }
-  main table:not(.datos-tabla):not(.recibo-tabla) { max-width: 100%; }
-  main table:not(.datos-tabla):not(.recibo-tabla) td, main table:not(.datos-tabla):not(.recibo-tabla) th { overflow-wrap: break-word; }
-  iframe, video { max-width: 100%; }
-}
-
-/* ============================================================
-   ANATOMÍA ÚNICA DEL TABLERO Y COLUMNA DE HORA (13 dic 2026,
-   2ª pasada — capturas de Juanpa de las 12:23: sub-notas solo en
-   unas filas, el Detalle solo en GME, «Bono EE. UU. 10 años»
-   partido en dos líneas, y la hora de Actualizaciones pegada
-   al texto: «11:35La pieza…», medido 2 px contra 16 px de los
-   demás ítems)
-   ============================================================ */
-/* El nombre del indicador jamás se parte ni descuadra la
-   retícula: una línea; si no cabe, elipsis (la forma larga
-   vive en el Detalle de su fila). */
-.datos-tabla th[scope="row"] { overflow: hidden; }
-.dt-etq { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-/* Columna de hora de las listas en vivo (Actualizaciones y En
-   seguimiento): ancho fijo y separación con margin-right, sin
-   depender del gap de flex: la hora y el texto jamás se tocan. */
-.ed-lista li, .ed-tambien-lista li { gap: 0; }
-.ed-hora { flex: none; min-width: 3.6rem; margin-right: 0.9rem; }
-.ed-lista li > span:last-child, .ed-tambien-lista li > span:last-child { min-width: 0; }
-@media (max-width: 620px) {
-  .datos-tabla thead th:nth-child(2) { width: 6rem; }
-  .datos-tabla thead th:nth-child(3) { width: 5.4rem; }
-  .datos-tabla thead th:nth-child(4) { width: 3.4rem; }
-  .dt-etq { font-size: 0.88rem; }
-  .ed-hora { min-width: 3.2rem; margin-right: 0.7rem; }
-}
-
-/* ============================================================
-   HORAS Y FECHAS QUE NO SE PARTEN (13 dic 2026, 3ª pasada —
-   en JuanpApertura las horas salían «11: 35», partidas tras los
-   dos puntos; misma cura que la columna de hora de
-   Actualizaciones: la hora/fecha es un solo token, nowrap)
-   ============================================================ */
-.mosa-kicker, .mosa-linea-etq, .rio-fecha { white-space: nowrap; }
-
-/* ================================================================
-   TARJETA DE INSTALACIÓN COMPACTA (13 dic 2026, orden de Juanpa:
-   «el mega anuncio de poner el blog de app sigue gigante, un caos»)
-   La tarjeta es UNA línea de qué es + botones + cerrar; el paso a
-   paso vive tras el despliegue, cerrado por defecto. Si ya se
-   cerró una vez, novedades.js la retira y no vuelve (llave
-   jp-instala-oculto-v1). Nada de kicker + titular + dos párrafos.
-   ================================================================ */
-#instala-app { padding-top: 0.6rem; padding-bottom: 0.6rem; }
-.instala { padding: 0.95rem 1.1rem 0.9rem; }
-.instala-linea { font-size: 1.02rem; line-height: 1.45; color: var(--crema); max-width: 68ch; }
-.instala-nota { margin-top: 0.35rem; font-size: 0.88rem; }
-.instala-botones { margin-top: 0.65rem; }
-.instala-pasos { margin-top: 0.7rem; padding-top: 0.6rem; }
-#spot { scroll-margin-top: 170px; }
-
-/* ================================================================
-   HEADER SEGÚN SPEC (13 dic 2026): la campana vive dentro de la nav,
-   tras la lupa — sin el margin-left:auto ni el order de cuando
-   quedaba en la hilera del logo.
-   ================================================================ */
-.nav .nov-campana { order: 0; margin-left: 0; width: 40px; height: 40px; flex: none; }
-
-/* ================================================================
-   DECK JUANPARRANCA, ORDEN FINAL Y SUSCRIBIRME (13 dic 2026,
-   arquitectura aprobada 14:50): la vitrina es una baraja contenida
-   — se asoma la carta siguiente, la activa se pinta de verde al
-   rotar y se desliza con el dedo. Actualizaciones es sección
-   propia; Anota va compacto en tarjeta; el botón Suscribirme se
-   alinea con el resto del header en móvil, en sus dos alturas.
-   ================================================================ */
-.deck-pila { position: relative; margin-bottom: 1.15rem; }
-.deck-carta { position: absolute; inset: 0; border-radius: calc(var(--radio) + 6px); background: var(--crema-2); border: 1px solid var(--borde); }
-.deck-carta-1 { transform: translateY(9px) scale(0.982); opacity: 0.75; }
-.deck-carta-2 { transform: translateY(18px) scale(0.964); opacity: 0.45; }
-.deck-frente { position: relative; z-index: 2; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
-.deck-frente.deck-verde { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }
-.deck-siguiente { font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }
-#actualizaciones .principal-vivo { border-top: none; margin-top: 0; padding-top: 0.3rem; }
-#del-dia.anota-compacta { padding-top: 1.3rem; padding-bottom: 1.3rem; }
-#del-dia.anota-compacta .dd-rejilla { gap: 0.7rem; margin-top: 0.8rem; }
-@media (max-width: 620px) {
-  .cabecera-interna > .nav-boton { min-height: 40px; display: inline-flex; align-items: center; padding: 0.45rem 1rem; font-size: 0.8rem; }
-  .cabecera.compacto .nav-boton { min-height: 36px; display: inline-flex; align-items: center; padding: 0.34rem 0.85rem; }
-}
-
-/* ================================================================
-   DECK: GEOMETRÍA DE TARJETA (13 dic 2026, captura del iPhone de
-   Juanpa): la frontal gana su caja completa — fondo, borde, radio
-   y padding — para que el título viva DENTRO del cuadro; las de
-   atrás se asoman alineadas abajo; el CTA cierra la tarjeta sin
-   huecos muertos (margin-top:auto) y la altura es pareja al rotar.
-   ================================================================ */
-.deck-frente { background: var(--crema-2); border: 1px solid var(--borde); border-radius: calc(var(--radio) + 6px); padding: 1.05rem 1.15rem 1rem; min-height: 9.8rem; }
-.deck-carta { background: var(--crema-3); }
-.deck-carta-1 { transform: translateY(7px) scale(0.985); }
-.deck-carta-2 { transform: translateY(14px) scale(0.97); }
-.deck-frente .spot-desc { min-height: 0; }
-.deck-frente .spot-cta { margin-top: auto; padding-top: 0.55rem; }
-@media (max-width: 620px) {
-  .deck-frente { min-height: 10.2rem; padding: 1rem 1.05rem 0.95rem; }
-  .spot-nombre { font-size: 1.38rem; line-height: 1.15; }
 }
