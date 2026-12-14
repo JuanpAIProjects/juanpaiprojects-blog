@@ -5,7 +5,7 @@
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
   <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
   <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
-  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}</style>
+  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ganga o Trampa — JuanpAtina · JuanpAI Projects</title>
   <meta name="description" content="Ganga o Trampa: precio, EPS y P/E reales del semáforo de la casa y 30 segundos para sellar cada empresa. Juego de JuanpAtina, con datos de valuacion.json.">
@@ -195,8 +195,7 @@
 </body>
 </html>
   <script defer src="assets/js/gimnasio-progreso.js?v=1"></script>
-  <script defer src="assets/js/gimnasio-ganga.js?v=2"></script>
+  <script defer src="assets/js/gimnasio-ganga.js?v=1"></script>
 <script src="assets/js/tema.js?v=1" defer></script>
-<script src="assets/js/idioma.js?v=3" defer></script>
 </body>
 </html>

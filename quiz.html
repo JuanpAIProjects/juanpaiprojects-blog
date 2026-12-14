@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
   <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
-  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}</style>
+  <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
+  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>¿Qué tan expuesto estás a la IA? — El quiz — JuanpAI Projects</title>
   <meta name="description" content="Siete preguntas, dos minutos: descubre tu nivel de exposición a la IA en tu trabajo, tu dinero y tu negocio, con tu lectura frente por frente y una para llevar…">
@@ -26,6 +27,7 @@
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
   <link rel="stylesheet" href="assets/css/estilos.css?v=72">
+  <link rel="stylesheet" href="assets/css/idioma.css?v=1">
   <style>
     .quiz { background: var(--crema-2); border: 1px solid var(--borde); border-left: 5px solid var(--verde); border-radius: 12px; padding: 1.5rem 1.6rem 1.6rem; box-shadow: 0 4px 18px rgba(0, 52, 63, 0.06); max-width: 46rem; margin-bottom: 2.6rem; }
     .quiz-progreso { display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--tinta-tenue); margin-bottom: 1.1rem; }
@@ -101,6 +103,7 @@
         <button type="button" class="tema-btn" data-tema-btn="oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>Oscuro</button>
         <button type="button" class="tema-btn" data-tema-btn="sistema" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Sistema</button>
       </span>
+      <span class="lang-control" role="group" aria-label="Language / Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="true">ES</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button></span>
       </nav>
     </div>
   </header>
@@ -394,5 +397,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script><!-- End Cloudflare Web Analytics -->
 <script defer src="assets/js/prefetch.js?v=1"></script>
 <script src="assets/js/tema.js?v=1" defer></script>
+<script src="assets/js/idioma.js?v=3" defer></script>
 </body>
 </html>

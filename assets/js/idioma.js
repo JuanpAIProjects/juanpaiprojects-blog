@@ -1,21 +1,46 @@
-/* Fase 1 bilingüe (14 dic 2026): conmutador ES/EN.
-   - La elección vive en localStorage (jp-lang); default = idioma del
-     navegador, con español como base. El snippet de primer byte fija
-     <html data-lang> y lang antes de pintar: sin flash.
-   - El chrome estático se traduce con textos duales (.lg-es/.lg-en)
-     gobernados por CSS: este archivo solo cambia el atributo y el
-     estado del conmutador.
-   - Los bloques vivos que pinta main.js/termometros.js/movimientos.js
-     se traducen con el mapa de frases de abajo sobre el texto ya
-     renderizado (MutationObserver): etiquetas, descripciones y
-     sellos de hora. Los DATOS son los mismos JSON; no se duplica
-     ninguna fuente. Los posts NO se traducen en esta fase.
-   - El héroe (#principal) queda FUERA del caminante de vivos: es
-     el post del día (no se traduce en esta fase) y es el bloque
-     del LCP — esta capa jamás re-escribe un héroe ya pintado
-     (14 dic 2026). */
+/* Fase 1 bilingüe (14 dic 2026) — v2 (corrección de la puerta final,
+   14 dic 2026): traducción REVERSIBLE de todo lo pintado por JS.
+   v1 traducía en un solo sentido y por frases sueltas: la racha
+   («<strong>N días seguidos</strong> publicando · desde el …») quedaba
+   mezclada y al volver a ES el inglés persistía hasta recargar.
+   v2: cada nodo de texto traducido guarda su original en español en
+   un WeakMap; al volver a ES se RESTAURA el original exacto, y al
+   pasar a EN se traduce desde el original. El MutationObserver cubre
+   todo el body (presente y futuro): cualquier nodo que JS pinte en
+   español mientras EN está activo se traduce al pintarse, con su
+   original guardado. El chrome estático sigue con textos duales
+   (.lg-es/.lg-en) por CSS; esos subárboles se saltan aquí. */
 (function () {
   "use strict";
+  var originales = new WeakMap();
+  var MESES = { enero: "January", febrero: "February", marzo: "March", abril: "April", mayo: "May", junio: "June", julio: "July", agosto: "August", septiembre: "September", octubre: "October", noviembre: "November", diciembre: "December" };
+  var REGLAS = [
+    // Sello de fecha de dato (puerta final, 14 dic 2026): «dato del 11 de diciembre» -> «data as of December 11».
+    [/dato del (\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)/g, function (m, d, mes) { return "data as of " + MESES[mes] + " " + d; }],
+    [/desde el (\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/g, function (m, d, mes, y) { return "since " + d + " " + MESES[mes] + " " + y; }],
+    [/(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/g, function (m, d, mes, y) { return d + " " + MESES[mes] + " " + y; }],
+    [/Actualizado a las/g, "Updated at"],
+    [/actualizado a las/g, "updated at"],
+    [/Último cierre/g, "Last close"],
+    [/Ultimo cierre/g, "Last close"],
+    [/Dato cerrado del día/g, "Final figure of the day"],
+    [/Datos de la última sesión cerrada/g, "Data from the last closed session"],
+    [/Ranking por volumen relativo, movimiento del día y volumen total/g, "Ranked by relative volume, move of the day and total volume"],
+    [/Cerrar detalle/g, "Close details"],
+    [/Ver detalle/g, "See details"],
+    [/días seguidos/g, "days in a row"],
+    [/día seguido/g, "day in a row"],
+    [/publicando/g, "publishing"],
+    [/Sesión en Nueva York/g, "New York session"],
+    [/Sesión en curso/g, "Session in progress"],
+    [/Mercado cerrado/g, "Market closed"],
+    [/Mercado abierto/g, "Market open"],
+    [/Sin datos de hoy todavía/g, "No data for today yet"],
+    [/hace un momento/g, "just now"],
+    [/Fuentes:/g, "Sources:"],
+    [/Fuente:/g, "Source:"],
+    [/Detalle/g, "Details"]
+  ];
   function actual() {
     try {
       var v = localStorage.getItem("jp-lang");
@@ -24,56 +49,39 @@
     var nav = (navigator.language || "es").toLowerCase();
     return nav.indexOf("en") === 0 ? "en" : "es";
   }
-  var FRASES = [
-    ["Actualizado a las", "Updated at"],
-    ["actualizado a las", "updated at"],
-    ["Último cierre", "Last close"],
-    ["Ultimo cierre", "Last close"],
-    ["Dato cerrado del día", "Final figure of the day"],
-    ["Datos de la última sesión cerrada", "Data from the last closed session"],
-    ["Ranking por volumen relativo, movimiento del día y volumen total", "Ranked by relative volume, move of the day and total volume"],
-    ["Cerrar detalle", "Close details"],
-    ["Ver detalle", "See details"],
-    ["Detalle", "Details"],
-    ["días seguidos publicando", "days in a row publishing"],
-    ["desde el", "since"],
-    ["de noviembre de", "November"],
-    ["de diciembre de", "December"],
-    ["Sesión en curso", "Session in progress"],
-    ["Mercado cerrado", "Market closed"],
-    ["Mercado abierto", "Market open"],
-    ["Sin datos de hoy todavía", "No data for today yet"],
-    ["hace un momento", "just now"],
-    ["minutos", "minutes"],
-    ["Fuente:", "Source:"],
-    ["Fuentes:", "Sources:"]
-  ];
-  function traducirNodo(node) {
-    if (!node || node.nodeType !== 3) return;
-    var t = node.nodeValue;
-    if (!t || !t.trim()) return;
+  function traducirTexto(t) {
     var out = t;
-    for (var i = 0; i < FRASES.length; i++) {
-      if (out.indexOf(FRASES[i][0]) >= 0) out = out.split(FRASES[i][0]).join(FRASES[i][1]);
-    }
-    if (out !== t) node.nodeValue = out;
+    for (var i = 0; i < REGLAS.length; i++) out = out.replace(REGLAS[i][0], REGLAS[i][1]);
+    return out;
   }
-  function traducirVivos() {
-    if (actual() !== "en") return;
-    var main = document.querySelector("main");
-    if (!main) return;
-    var walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
+  function saltar(node) {
+    var p = node.parentElement;
+    if (!p) return true;
+    return !!p.closest(".lg-es, .lg-en, .lang-control, script, style, noscript");
+  }
+  function recorrer(raiz, fn) {
+    if (!raiz) return;
+    var walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
-        var p = n.parentElement;
-        if (!p) return NodeFilter.FILTER_REJECT;
-        if (p.closest("#principal")) return NodeFilter.FILTER_REJECT;
-        if (p.closest(".lg-es, script, style")) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
+        if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        return saltar(n) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
       }
     });
     var nodos = [];
     while (walker.nextNode()) nodos.push(walker.currentNode);
-    nodos.forEach(traducirNodo);
+    nodos.forEach(fn);
+  }
+  function aIngles() {
+    recorrer(document.body, function (n) {
+      if (!originales.has(n)) originales.set(n, n.nodeValue);
+      var t = traducirTexto(originales.get(n));
+      if (t !== n.nodeValue) n.nodeValue = t;
+    });
+  }
+  function aEspanol() {
+    recorrer(document.body, function (n) {
+      if (originales.has(n) && n.nodeValue !== originales.get(n)) n.nodeValue = originales.get(n);
+    });
   }
   function aplicar(lang) {
     document.documentElement.setAttribute("data-lang", lang);
@@ -81,7 +89,7 @@
     document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === lang));
     });
-    traducirVivos();
+    if (lang === "en") aIngles(); else aEspanol();
   }
   document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -91,16 +99,16 @@
     });
   });
   aplicar(actual());
-  if (window.MutationObserver) {
-    var main = document.querySelector("main");
-    if (main) {
-      var pendiente = false;
-      var obs = new MutationObserver(function () {
-        if (actual() !== "en" || pendiente) return;
-        pendiente = true;
-        setTimeout(function () { pendiente = false; traducirVivos(); }, 120);
-      });
-      obs.observe(main, { childList: true, subtree: true, characterData: true });
-    }
+  if (window.MutationObserver && document.body) {
+    var pendiente = false;
+    var obs = new MutationObserver(function () {
+      if (pendiente) return;
+      pendiente = true;
+      setTimeout(function () {
+        pendiente = false;
+        if (actual() === "en") aIngles();
+      }, 120);
+    });
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
 })();

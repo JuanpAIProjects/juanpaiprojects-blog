@@ -5,7 +5,7 @@
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
   <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
   <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
-  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}</style>
+  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAyuda: el catálogo completo | JUANPAI Projects</title>
   <meta name="description" content="Un solo catálogo: los mismos servicios, paquetes y precios que en Fiverr — limpieza de datos, PDF a Excel, investigación web, transcripciones, corrección, CV…">
@@ -358,6 +358,6 @@
 <script defer src="assets/js/prefetch.js?v=1"></script>
   <script src="assets/js/buscador.js?v=1" defer></script>
 <script src="assets/js/tema.js?v=1" defer></script>
-<script src="assets/js/idioma.js?v=1" defer></script>
+<script src="assets/js/idioma.js?v=3" defer></script>
 </body>
 </html>

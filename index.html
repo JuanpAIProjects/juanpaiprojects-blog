@@ -5,7 +5,7 @@
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
   <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
   <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
-  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}</style>
+  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales.">
@@ -317,11 +317,11 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
    ================================================================ */
 .deck-pila{ position: relative; margin-bottom: 1.15rem; }.deck-carta{ position: absolute; inset: 0; border-radius: calc(var(--radio) + 6px); background: var(--crema-2); border: 1px solid var(--borde); }.deck-carta-1{ transform: translateY(9px) scale(0.982); opacity: 0.75; }.deck-carta-2{ transform: translateY(18px) scale(0.964); opacity: 0.45; }.deck-frente{ position: relative; z-index: 2; transition: border-color 0.3s ease, box-shadow 0.3s ease; }.deck-frente.deck-verde{ border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }.deck-siguiente{ font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }#actualizaciones .principal-vivo{ border-top: none; margin-top: 0; padding-top: 0.3rem; }#del-dia.anota-compacta{ padding-top: 1.3rem; padding-bottom: 1.3rem; }#del-dia.anota-compacta .dd-rejilla{ gap: 0.7rem; margin-top: 0.8rem; }@media (max-width:430px){section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva){min-height:28rem}}
 /* R3 CLS (14 dic): controles de cabecera (copia exacta de estilos.css y buscador.css: antes solo vivian en hojas diferidas y la cabecera nacia ~110px mas alta hasta que llegaban) y reserva del masthead con la racha pintada, por idioma y banda, para que #racha no mueva el heroe. */.tema-control{display:inline-flex;align-items:center;gap:2px;order:4;flex:none;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2);padding:2px}.tema-btn{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:.35rem .6rem;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}.tema-btn svg{width:15px;height:15px;flex:none}.tema-btn[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}.cabecera.compacto .tema-control{order:4}.buscador-lupa{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;margin-left:.35rem;background:none;border:none;border-radius:999px;cursor:pointer;color:var(--tinta,#00343F);vertical-align:middle}.buscador-lupa:hover,.buscador-lupa:focus-visible{background:var(--hover,#F4EDDB);color:var(--verde-oscuro,#144E35);outline:2px solid var(--verde,#1D6A4A);outline-offset:1px}.buscador-lupa svg{width:20px;height:20px;display:block}@media (max-width:620px){.tema-btn{padding:.35rem .45rem;font-size:.72rem}.tema-control{margin-left:auto}}.masthead-tag{min-height:4.75rem}html[data-lang="en"] .masthead-tag{min-height:7.2rem}@media (max-width:920px){.masthead-tag{min-height:6.35rem}html[data-lang="en"] .masthead-tag{min-height:8.8rem}}@media (max-width:620px){.masthead-tag{min-height:7.85rem}html[data-lang="en"] .masthead-tag{min-height:11.75rem}}@media (max-width:430px){.masthead-tag{min-height:9.55rem}html[data-lang="en"] .masthead-tag{min-height:13.25rem}}</style><style>.ed-lista li,.ed-tambien-lista li{gap:0}.ed-hora{flex:none;min-width:3.6rem;margin-right:0.9rem}</style>
-  <link rel="preload" as="style" href="assets/css/estilos.css?v=77" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=77">
+  <link rel="preload" as="style" href="assets/css/estilos.css?v=76" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=76">
   <link rel="stylesheet" href="assets/css/idioma.css?v=1"></noscript>
-  <link rel="preload" as="style" href="assets/css/movimientos.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=3"></noscript>
+  <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/del-dia.css?v=4"></noscript>
   <link rel="preload" as="style" href="assets/css/termometros.css?v=5" onload="this.onload=null;this.rel='stylesheet'">
@@ -1077,8 +1077,8 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 
   <script defer src="assets/js/main.js?v=72"></script>
   <script src="assets/js/novedades.js?v=2" defer></script>
-  <script defer src="assets/js/movimientos.js?v=6"></script>
-  <script defer src="assets/js/termometros.js?v=6"></script>
+  <script defer src="assets/js/movimientos.js?v=5"></script>
+  <script defer src="assets/js/termometros.js?v=5"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
