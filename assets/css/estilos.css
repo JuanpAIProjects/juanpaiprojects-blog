@@ -3254,3 +3254,72 @@ html, body { overflow-x: clip; }
   .deck-frente { min-height: 10.2rem; padding: 1rem 1.05rem 0.95rem; }
   .spot-nombre { font-size: 1.38rem; line-height: 1.15; }
 }
+
+/* ================================================================
+   PASADA 14 DIC 2026 — reparación visual de la portada (captura de
+   Juanpa de las 05:23): filas de Mercados hoy compactas tipo
+   periódico, detalle con chevron en su fila y caja propia al
+   expandirse, ritmo de secciones sin mega huecos, descripción de
+   la cinta, tarjeta «Arma tus 10» y contraste de la tarjeta de
+   instalación en oscuro. Reglas nuevas y ajustes de cascada; lo
+   anterior no se reescribe.
+   ================================================================ */
+
+/* Ritmo de secciones: aire sano y parejo, sin mega huecos */
+.seccion { padding: 2rem 0; }
+.seccion-encabezado { margin-bottom: 1.15rem; }
+section[aria-label="Mercados hoy"] { margin-top: 1.5rem; }
+section[aria-label="Cinta de mercados"] { margin-top: 0.25rem; }
+
+/* Descripción breve de la cinta, integrada a su cabecera */
+.cinta-desc { color: var(--sobre-tinta); font-size: 0.82rem; white-space: nowrap; }
+
+/* Mercados hoy: filas a la altura de su contenido */
+.datos-tabla tbody th, .datos-tabla tbody td { padding-top: 0.42rem; padding-bottom: 0.42rem; line-height: 1.35; }
+.datos-tabla tbody tr:has(+ .dt-det-fila) th, .datos-tabla tbody tr:has(+ .dt-det-fila) td { border-bottom: none; padding-bottom: 0.42rem; }
+
+/* Chevron del detalle, al final de su propio renglón */
+.dt-chev {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.65rem; height: 1.65rem; margin-left: 0.4rem; padding: 0;
+  border: 1px solid var(--borde); border-radius: 999px;
+  background: var(--crema-2); color: var(--verde);
+  font-size: 0.8rem; line-height: 1; cursor: pointer; vertical-align: middle;
+  transition: transform 0.18s ease;
+}
+.dt-chev:hover { border-color: var(--verde); }
+.dt-chev.dt-chev-abierto { transform: rotate(180deg); }
+
+/* El detalle expandido vive en su caja: se lee parte de la fila,
+   nunca texto sobrepuesto sobre lo de abajo */
+.dt-det-fila td { padding: 0 0.35rem 0.5rem 0; border-bottom: 1px solid var(--borde-suave); }
+.dt-det-caja {
+  background: var(--crema-2); border: 1px solid var(--borde-suave);
+  border-left: 4px solid var(--verde); border-radius: 10px;
+  padding: 0.65rem 0.85rem; font-size: 0.86rem; line-height: 1.5;
+  color: var(--tinta-suave); text-align: left;
+}
+
+/* Tarjeta «Arma tus 10» bajo Los 10 */
+.arma-diez {
+  background: var(--crema-2); border: 1px solid var(--borde);
+  border-radius: 14px; padding: 1rem 1.2rem 1.1rem; margin-top: 1.1rem;
+}
+.arma-diez-titulo { font-family: var(--titular); font-size: 1.05rem; font-weight: 800; color: var(--tinta); margin-bottom: 0.35rem; }
+.arma-diez-texto { font-size: 0.92rem; color: var(--tinta-suave); max-width: 62ch; }
+.arma-diez-enlaces { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 0.6rem; }
+
+/* Instalación: la tarjeta es siempre oscura; su texto no hereda el
+   crema que en modo oscuro se voltea a tinta (quedaba invisible) y
+   la ✕ nunca se encime al texto */
+.instala-linea { color: #EFE6D5; padding-right: 2.6rem; }
+.instala-pasos-resumen { color: #EFE6D5; }
+.instala-cerrar:hover { color: #EFE6D5; }
+
+@media (max-width: 620px) {
+  /* La descripción de cada sección, integrada bajo su título */
+  .seccion-encabezado { row-gap: 0.35rem; }
+  .seccion-encabezado .mosaico-nota { flex: 1 1 100%; order: 3; white-space: normal; }
+  .cinta-desc { white-space: normal; }
+  .datos-tabla tbody th, .datos-tabla tbody td { padding-top: 0.38rem; padding-bottom: 0.38rem; }
+}

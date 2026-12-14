@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales.">
-  <meta name="jp-build" content="20261213-16">
+  <meta name="jp-build" content="20261214-1">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -51,7 +51,7 @@
   <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
   <style>
   /* CSS CRITICO DE PORTADA (12 dic 2026, 2a pasada de rendimiento):
-     lo above-the-fold de estilos.css?v=71 en linea (variables y base,
+     lo above-the-fold de estilos.css?v=72 en linea (variables y base,
      cabecera, masthead, mapa Juanp, cinta, historia principal y
      su reserva anti-CLS, en claro y en oscuro) para pintar sin esperar
      la hoja completa, que carga diferida justo despues. Las reglas son
@@ -311,8 +311,8 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
    alinea con el resto del header en móvil, en sus dos alturas.
    ================================================================ */
 .deck-pila{ position: relative; margin-bottom: 1.15rem; }.deck-carta{ position: absolute; inset: 0; border-radius: calc(var(--radio) + 6px); background: var(--crema-2); border: 1px solid var(--borde); }.deck-carta-1{ transform: translateY(9px) scale(0.982); opacity: 0.75; }.deck-carta-2{ transform: translateY(18px) scale(0.964); opacity: 0.45; }.deck-frente{ position: relative; z-index: 2; transition: border-color 0.3s ease, box-shadow 0.3s ease; }.deck-frente.deck-verde{ border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }.deck-siguiente{ font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }#actualizaciones .principal-vivo{ border-top: none; margin-top: 0; padding-top: 0.3rem; }#del-dia.anota-compacta{ padding-top: 1.3rem; padding-bottom: 1.3rem; }#del-dia.anota-compacta .dd-rejilla{ gap: 0.7rem; margin-top: 0.8rem; }</style><style>.ed-lista li,.ed-tambien-lista li{gap:0}.ed-hora{flex:none;min-width:3.6rem;margin-right:0.9rem}</style>
-  <link rel="preload" as="style" href="assets/css/estilos.css?v=71" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=71"></noscript>
+  <link rel="preload" as="style" href="assets/css/estilos.css?v=72" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=72"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
@@ -355,7 +355,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 </style>
   <link rel="preload" as="style" href="assets/css/buscador.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/buscador.css?v=1"></noscript>
-  <link rel="preload" as="script" href="assets/js/main.js?v=68">
+  <link rel="preload" as="script" href="assets/js/main.js?v=69">
 </head>
 <body>
 
@@ -367,10 +367,11 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
       </a>
       <a class="boton boton-solido nav-boton" href="#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-        <a class='nav-inicio' href='/'>JuanpArranca</a>
+        <a class='nav-inicio' href='/'>Inicio</a>
         <span class="nav-menu">
           <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
           <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/archivo"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Archivo</span></span><span class="nav-menu-desc">El río completo de la casa y su archivo, mes a mes.</span></a>
           <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
           <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
           <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
@@ -504,6 +505,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
         <div class="cinta-cab">
           <span class="cinta-sesion" id="cinta-sesion"></span>
           <span class="cinta-sello" id="cinta-sello"></span>
+          <span class="cinta-desc">El pulso de los mercados, de un vistazo</span>
         </div>
         <div class="cinta-items" id="cinta-items"></div>
       </div>
@@ -671,7 +673,11 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
       <div class="mv-rejilla" data-movimientos>
         <p>El ranking del día se arma con cada refresco del blog: volumen relativo contra el promedio de 20 días, movimiento del día y volumen total, con la noticia que lo explica. Si estás leyendo esto sin que la lista cargue, el dato sellado más reciente está en camino: vuelve en unos minutos.</p>
       </div>
-      <p><a class='enlace-leer' href='/watchlist'>Arma tus Mis 10 con los de la casa y 40 símbolos más →</a> · <a class='enlace-leer' href='/accion-cara-o-barata'>¿Está cara o barata una acción? Calcúlalo →</a></p>
+      <div class="arma-diez">
+        <h3 class="arma-diez-titulo">Arma tus 10</h3>
+        <p class="arma-diez-texto">La lista de arriba es la de la casa; la tuya la armas tú: sigue tus propios símbolos y mide cualquier acción con el semáforo de valuación.</p>
+        <p class="arma-diez-enlaces"><a class='enlace-leer' href='/watchlist'>Arma tus Mis 10 con los de la casa y 40 símbolos más →</a><a class='enlace-leer' href='/accion-cara-o-barata'>¿Está cara o barata una acción? Calcúlalo →</a></p>
+      </div>
       <p>El ranking se recalcula en cada refresco, sin favoritos. Cada martes, <strong>JuanpAgrupa</strong> trae «Los que movieron la semana».</p>
     </section>
 
@@ -703,7 +709,13 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
       <div class="dd-rejilla" id="dd-rejilla"></div>
     </section>
 
-    <div class="contenedor"><div class="spot deck" id="spot">
+    <section class="seccion contenedor revelar" aria-label="El Juanpaverse">
+      <div class="seccion-encabezado">
+        <h2>El Juanpaverse</h2>
+        <span class="regla"></span>
+        <span class="mosaico-nota">Todo el universo Juanp, en un mapa: cada tarjeta, una puerta</span>
+      </div>
+      <div class="spot deck" id="spot">
   <div class="deck-pila" id="deck-pila">
     <span class="deck-carta deck-carta-2" aria-hidden="true"></span>
     <span class="deck-carta deck-carta-1" aria-hidden="true"></span>
@@ -717,6 +729,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
   <p class="deck-siguiente" id="deck-siguiente">Sigue: JuanpAnalisis</p>
   <a class="spot-todo" href="/juanpaverse">El Juanpaverse entero <span aria-hidden="true">→</span></a>
 </div>
+    </section>
 
     
 <script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Atina","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, sabías que, efeméride, frase y tip: la nota que abre el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),sig=document.getElementById("deck-siguiente"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null,verde=null;function show(n){i=(n+S.length)%S.length;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];if(sig)sig.textContent="Sigue: Juanp"+S[(i+1)%S.length][0];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");card.classList.add("deck-verde");clearTimeout(verde);verde=setTimeout(function(){card.classList.remove("deck-verde")},950);},180);}function play(){t=setInterval(function(){show(i+1)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var pila=document.getElementById("deck-pila"),x0=null;pila.addEventListener("touchstart",function(e){stop();x0=e.touches[0].clientX;},{passive:true});pila.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>42)show(i+(dx<0?1:-1));play();},{passive:true});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script>
@@ -849,13 +862,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
         <p style="margin: 0 0 1rem; color: var(--tinta, #00343F);">Pide tu Juanpanalisis gratis: el examen de calidad de negocio de la empresa que traes en la mira, calificado de 0 a 100 desde sus reportes oficiales entregados a la SEC. Te llega por correo en 24 a 48 horas.</p>
         <a class='boton boton-solido' href='https://juanpaiprojects.com/juanpanalisis'>Pedir mi Juanpanalisis gratis</a>
       </section>
-          <ul class="modalidades">
-            <li><strong>JuanpAlDía</strong> — el post completo cada mañana: la noticia verificada en IA, negocios y finanzas, con su para llevar del día, el paso a paso listo para aplicar.</li>
-            <li><strong>JuanpAgrupa</strong> — el resumen de la semana, cada lunes: lo importante de los siete días en una sola lectura.</li>
-            <li><strong>JUANPANTICIPA</strong> — el briefing de mercados de las 7:00 am, de lunes a sábado: entre semana, lo que va a pasar hoy antes de que pase; el sábado, la semana que viene completa. Casilla en este formulario.</li>
-            <li><strong>JuanpAlerta</strong> — solo las noticias mayores, siempre verificadas, cuando pasan. Casilla en este formulario.</li>
-            <li><strong>JUANPANALISIS DE LA SEMANA</strong> — cada viernes, el análisis de la semana; llega a quienes ya pidieron su Juanpanalisis. <a href='/juanpanalisis'>Pide el tuyo →</a></li>
-          </ul>
+
           <p style="margin-top: 1rem;">¿Primera vez? <a href="/archivo">Lee la edición de hoy →</a></p>
         </div>
         <!-- Formulario de Brevo (lista "Blog — Suscriptores"); se viste con estilos.css -->
@@ -976,7 +983,6 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href='/'>JuanpArranca</a>
           <a href='/archivo'>JuanpArchivo</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
           <a href='/contacto'>Contacto</a>
@@ -989,6 +995,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
           <a href='/gimnasio'>JuanpAtina</a>
           <a href='/pronosticos'>JuanpAfirma</a>
           <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpapunta'>JuanpApunta</a>
           <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
           <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
@@ -1005,10 +1012,10 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=68"></script>
+  <script defer src="assets/js/main.js?v=69"></script>
   <script src="assets/js/novedades.js?v=2" defer></script>
   <script defer src="assets/js/movimientos.js?v=5"></script>
-  <script defer src="assets/js/termometros.js?v=4"></script>
+  <script defer src="assets/js/termometros.js?v=5"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

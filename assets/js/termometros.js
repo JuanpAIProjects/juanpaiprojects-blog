@@ -16,7 +16,12 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
   fetch("termometros.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
-    if (!d || d.fecha !== hoyMX) return;
+    // Respaldo de apertura (14 dic 2026): antes de que JuanpAnticipa
+    // selle los termómetros de hoy, se pintan los vigentes más
+    // recientes — cada medidor firma su hora y su fecha de dato, así
+    // que nada se disfraza de actual. En cuanto el JSON de hoy
+    // aterriza, manda el de hoy.
+    if (!d || !d.fecha || d.fecha > hoyMX) return;
     var alguno = false;
     if (d.fed && isFinite(d.fed.kalshi) && isFinite(d.fed.polymarket)) {
       document.getElementById("tm-fed-evento").textContent = d.fed.evento || "";

@@ -303,7 +303,7 @@
       }
       // 2) Los hilos en seguimiento de la historia principal
       // (en-desarrollo.json): título, estado y hora reales.
-      if (ed && ed.fecha === hoyMX && Array.isArray(ed.seguimiento)) {
+      if (ed && ed.fecha && ed.fecha <= hoyMX && Array.isArray(ed.seguimiento)) {
         ed.seguimiento.slice(0, 3).forEach(function (h) {
           if (!h || !h.titulo) return;
           tarjetas.push({ hilo: true, titulo: h.titulo, url: h.url || "",
@@ -557,7 +557,10 @@
     if (!sec) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     cargarJSON("del-dia.json").then(function (d) {
-      if (!d || d.fecha !== hoyMX || !d.dato || !d.frase) return;
+      // Respaldo de apertura (14 dic 2026): antes de que La Previa
+      // selle la nota de hoy, se pinta la vigente más reciente; en
+      // cuanto la de hoy aterriza, manda la de hoy.
+      if (!d || !d.fecha || d.fecha > hoyMX || !d.dato || !d.frase) return;
       function tarjeta(tipo, clase, tema, texto, autor) {
         return '<article class="dd-tarjeta ' + clase + '">' +
           '<p class="dd-tipo">' + esc(tipo) + "</p>" +
@@ -665,7 +668,7 @@
         var items = dia.items.filter(function (i) { return i.resuelto || !yaPaso(i, esHoy); });
         if (!items.length) return;
         html += '<p class="cal-dia">' + esc(dia.etiqueta || "") + "</p><ul class=\"pulso-lista\">" +
-          items.map(function (i) {
+          items.map(function (i, idx) {
             if (i.resuelto) {
               return '<li><span class="pulso-val">Ya salió</span>' +
                 '<span class="cal-texto">' + esc(i.texto || "") +
@@ -835,26 +838,33 @@
       var ed = rs[0], uh = rs[1];
       var edHoy = ed && ed.titulo && ed.fecha === hoyMX ? ed : null;
       var uhHoy = uh && uh.titulo && uh.url && uh.fecha === hoyMX ? uh : null;
-      if (!edHoy && !uhHoy) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
+      // RESPALDO DE APERTURA (14 dic 2026): antes de que la producción
+      // del día selle su historia (la ventana de la madrugada), el
+      // héroe pinta la historia vigente más reciente con SU fecha en
+      // la etiqueta — jamás un bloque vacío ni una fecha falsa. En
+      // cuanto el JSON de hoy aterriza, manda el de hoy.
+      var edUsar = edHoy || (ed && ed.titulo && ed.fecha && ed.fecha <= hoyMX ? ed : null);
+      if (!edUsar && !uhHoy) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
+      var fechaSello = edHoy ? hoyMX : (edUsar ? edUsar.fecha : hoyMX);
 
       // Última actualización de En desarrollo (actuaciones y seguimiento).
       var ultH = "";
-      if (edHoy) {
+      if (edUsar) {
         var cand = [];
-        (Array.isArray(edHoy.actualizaciones) ? edHoy.actualizaciones : []).forEach(function (a) { if (a && a.hora) cand.push(a.hora); });
-        var segs = Array.isArray(edHoy.seguimiento) ? edHoy.seguimiento
-          : (Array.isArray(edHoy.tambien) ? edHoy.tambien : []);
+        (Array.isArray(edUsar.actualizaciones) ? edUsar.actualizaciones : []).forEach(function (a) { if (a && a.hora) cand.push(a.hora); });
+        var segs = Array.isArray(edUsar.seguimiento) ? edUsar.seguimiento
+          : (Array.isArray(edUsar.tambien) ? edUsar.tambien : []);
         // El sello del bloque es de SU contenido de hoy: un hilo en
         // seguimiento con fecha de otro día jamás firma la cabecera
         // (pase v2, 9 dic 2026: la cabecera firmó «18:03» — la hora
         // de un seguimiento del 8 dic — sobre un bloque cuya última
         // actualización real era de las 14:03).
-        segs.forEach(function (s) { if (s && s.hora && (!s.fecha || s.fecha === edHoy.fecha)) cand.push(s.hora); });
+        segs.forEach(function (s) { if (s && s.hora && (!s.fecha || s.fecha === edUsar.fecha)) cand.push(s.hora); });
         cand.sort();
         ultH = cand.length ? cand[cand.length - 1] : "";
       }
 
-      var mandaBanda = !!(uhHoy && (!edHoy || (uhHoy.hora || "") > ultH));
+      var mandaBanda = !!uhHoy && (!edHoy || (uhHoy.hora || "") > ultH);
       var sello = document.getElementById("principal-sello");
       var horaEl = document.getElementById("principal-hora");
       var titEl = document.getElementById("principal-titulo");
@@ -862,17 +872,17 @@
       var leerEl = document.getElementById("principal-leer");
       var enlace = document.getElementById("principal-enlace");
 
-      var titular = mandaBanda ? uhHoy.titulo : edHoy.titulo;
-      var url = mandaBanda ? uhHoy.url : (edHoy.url || "");
+      var titular = mandaBanda ? uhHoy.titulo : edUsar.titulo;
+      var url = mandaBanda ? uhHoy.url : (edUsar.url || "");
       var hora = mandaBanda ? (uhHoy.hora || "") : ultH;
       // Etiqueta del héroe (13 dic 2026, decisión de Juanpa):
       // nombra la sección y la fecha del día, literal: «Post del
       // día · domingo 13 de diciembre». La hora vive en
       // Actualizaciones, no en el chip.
       sello.textContent = "Post del día";
-      horaEl.textContent = " · " + fechaDiaLarga(hoyMX);
+      horaEl.textContent = " · " + fechaDiaLarga(fechaSello);
       titEl.textContent = titular;
-      var bajada = edHoy ? (edHoy.resumen || "") : "";
+      var bajada = (edUsar && !mandaBanda) ? (edUsar.resumen || "") : "";
       if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }
       if (url) {
         if (/^https?:\/\//.test(url)) {
@@ -887,15 +897,15 @@
 
       // La línea en vivo: las actualizaciones de En desarrollo y su
       // «En seguimiento», dentro del mismo bloque (sin tarjeta).
-      if (edHoy) {
+      if (edUsar && !mandaBanda) {
         var lista = document.getElementById("principal-lista");
         lista.innerHTML = ""; // el pintor temprano ya pudo pintar: se repinta limpio, sin duplicar
-        var acts = Array.isArray(edHoy.actualizaciones) ? edHoy.actualizaciones.slice(-6).reverse() : [];
+        var acts = Array.isArray(edUsar.actualizaciones) ? edUsar.actualizaciones.slice(-6).reverse() : [];
         acts.forEach(function (a) {
           var li = document.createElement("li");
           var h = document.createElement("span");
           h.className = "ed-hora";
-          h.textContent = (a.fecha && a.fecha !== edHoy.fecha ? fechaCorta(a.fecha) + " · " : "") + (a.hora || "");
+          h.textContent = (a.fecha && a.fecha !== edUsar.fecha ? fechaCorta(a.fecha) + " · " : "") + (a.hora || "");
           var tx = document.createElement("span");
           tx.textContent = a.texto || "";
           li.appendChild(h); li.appendChild(tx);
@@ -907,8 +917,8 @@
         // JSON trae «revision» y la banda lo enseña — «en vivo»
         // es vigilancia con cadencia, no movimiento inventado.
         var revEl = document.getElementById("principal-revision");
-        if (revEl && edHoy.revision && edHoy.revision.hora) {
-          var rh = edHoy.revision.hora;
+        if (revEl && edUsar.revision) {
+          var rh = typeof edUsar.revision === "string" ? edUsar.revision.split(" ")[1] || "" : (edUsar.revision.hora || "");
           revEl.textContent = "Última revisión " + rh +
             (ultH && rh > ultH ? " · sin cambios desde la última actualización (" + ultH + ")" : "");
           revEl.hidden = false;
@@ -1677,7 +1687,7 @@
       lista.innerHTML = '<table class="datos-tabla"><thead><tr>' +
         '<th scope="col">Indicador</th><th scope="col">Valor</th>' +
         '<th scope="col">Variación</th><th scope="col">Hora</th></tr></thead><tbody>' +
-        items.map(function (i) {
+        items.map(function (i, idx) {
         var partes = String(i.valor).split(" · ");
         var val = partes.shift();
         var variacion = "";
@@ -1731,17 +1741,31 @@
           '<th scope="row"><span class="dt-etq">' + esc(nombreCorto) + "</span></th>" +
           '<td class="dt-val">' + esc(val) + "</td>" +
           '<td class="dt-var ' + claseVar + '">' + (variacion ? esc(variacion) : "—") + "</td>" +
-          '<td class="dt-hora">' + (i.hora ? esc(i.hora) : "—") + "</td></tr>";
+          '<td class="dt-hora">' + (i.hora ? esc(i.hora) : "—") +
+          ' <button type="button" class="dt-chev" data-det="dt-det-' + idx + '" aria-expanded="false" aria-label="Detalle de ' + esc(nombreCorto) + '">▾</button>' + "</td></tr>";
         // ANATOMÍA ÚNICA (13 dic 2026, 2ª pasada): TODA fila lleva su
         // fila de Detalle — nunca nota suelta en unas sí y en otras
         // no. El detalle junta la fuente del dato y el contexto; la
         // fuente existe en todo indicador, así que nunca va vacío.
         var detalleTxt = [i.fuente, ctx].filter(function (x) { return !!x; }).join(" · ") || "Dato de la sesión de hoy";
-        fila += '<tr class="dt-ctx-fila"><td colspan="4">' +
-          '<details class="fila-detalle"><summary>Detalle</summary><p>' + esc(detalleTxt) + "</p></details>" +
+        fila += '<tr class="dt-det-fila" id="dt-det-' + idx + '" hidden><td colspan="4">' +
+          '<div class="dt-det-caja">' + esc(detalleTxt) + "</div>" +
           "</td></tr>";
         return fila;
       }).join("") + "</tbody></table>";
+      // El detalle se despliega desde el chevron al final de SU fila
+      // (14 dic 2026): nada de renglón «Detalle» suelto partiendo la
+      // tabla; el texto expandido vive en su caja propia (.dt-det-caja).
+      lista.querySelectorAll(".dt-chev").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var fd = document.getElementById(btn.getAttribute("data-det"));
+          if (!fd) return;
+          var abrir = fd.hidden;
+          fd.hidden = !abrir;
+          btn.setAttribute("aria-expanded", String(abrir));
+          btn.classList.toggle("dt-chev-abierto", abrir);
+        });
+      });
       caja.hidden = false;
       if (!mercadoTimer) {
         mercadoTimer = setInterval(function () {
