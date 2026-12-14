@@ -69,6 +69,9 @@
       </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+</script>
 
   <main class="contenedor">
     <section class="hero" style="padding-bottom: 2.4rem;">
@@ -86,9 +89,11 @@
       </div>
 
       <h2>Qué mide el examen</h2>
-      <p>El análisis se hace con <strong>las métricas y cálculos más rigurosos y completos del análisis financiero moderno</strong>: está construido <strong>en base a las mejores técnicas de Buffett</strong> y a la evidencia académica que ha ganado con los años — mirar primero el negocio y después el precio. Entre lo que examina está la <strong>rentabilidad sobre el capital</strong> — cuánto gana la empresa sobre el dinero de sus dueños —, las <strong>utilidades constantes año tras año</strong> y una <strong>deuda baja</strong>, de la que se pueda salir con pocos años de ganancias. El examen completo es método de la casa y no se publica: aquí recibes el resultado y su lectura, no la receta.</p>
+      <p>El análisis se hace con <strong>las métricas y cálculos más rigurosos y completos del análisis financiero moderno</strong>: está construido <strong>en base a las mejores técnicas de Buffett</strong> y a la evidencia académica que ha ganado con los años — mirar primero el negocio y después el precio. Entre lo que examina está la <strong>rentabilidad sobre el capital</strong> — cuánto gana la empresa sobre el dinero de sus dueños —, las <strong>utilidades constantes año tras año</strong> y una <strong>deuda baja</strong>, de la que se pueda salir con pocos años de ganancias.</p>
+      <p><p>El examen completo es método de la casa y no se publica: aquí recibes el resultado y su lectura, no la receta.</p>
       <p>Todo se calcula <strong>en casa</strong>, desde los reportes oficiales auditados de cada empresa. Sin estimaciones de terceros y sin números de memoria: si el dato no se puede verificar en la fuente, la empresa no se califica.</p>
-      <p>Y esto es lo que el examen <strong>sí</strong> juzga: <strong>los números de la empresa</strong>. Si el mercado la valúa en otra cosa, o hay escándalos o factores que no están en los números, eso es lo que puede mover el <strong>precio</strong> — pero históricamente son los números los que acaban imponiéndose y dando la razón. Ojo con lo que el examen <strong>no</strong> dice: mide la calidad del negocio, no si la acción está barata o cara. Una empresa excelente puede cotizar cara, y eso lo decides tú con el precio en la mano. Y no es una recomendación de inversión: es información educativa para que decidas mejor informado.</p>
+      <p>Y esto es lo que el examen <strong>sí</strong> juzga: <strong>los números de la empresa</strong>. Si el mercado la valúa en otra cosa, o hay escándalos o factores que no están en los números, eso es lo que puede mover el <strong>precio</strong> — pero históricamente son los números los que acaban imponiéndose y dando la razón. Ojo con lo que el examen <strong>no</strong> dice: mide la calidad del negocio, no si la acción está barata o cara. Una empresa excelente puede cotizar cara, y eso lo decides tú con el precio en la mano.</p>
+      <p><p>Y no es una recomendación de inversión: es información educativa para que decidas mejor informado.</p>
 
       <h2>Así se ve: análisis del 13 de diciembre de 2026</h2>
       <div class="jp-ejemplos">
@@ -177,12 +182,12 @@
         <p><button class="boton boton-solido" type="submit">Pedir mi Juanpanalisis gratis</button></p>
       </form>
       <p><p><small>Al pedirlo aceptas lo esencial: es un examen general e impersonal con el mismo método para todos — no es asesoría de inversión ni una recomendación. Desde la tercera petición es de pago, bajo los <a href="#terminos">términos del examen de pago</a>.</small></p>
-      <p>¿Prefieres escribir desde tu propio correo? Escríbenos a <strong>juanpaiprojects@gmail.com</strong> con el asunto «JUANPANALISIS — » seguido de la empresa: llega al mismo buzón y cuenta igual. Solo empresas que cotizan en la bolsa de Estados Unidos: el examen trabaja con los reportes que esas empresas entregan a la SEC.</p>
+      <p>¿Prefieres escribir desde tu propio correo? Escríbenos a <strong>juanpaiprojects@gmail.com</strong> con el asunto «JUANPANALISIS — » seguido de la empresa: llega al mismo buzón y cuenta igual. Solo empresas que cotizan en la bolsa de Estados Unidos: el examen trabaja con los reportes oficiales que esas empresas publican.</p>
       <p>¿La empresa que quieres analizar es <strong>la tuya</strong> y no cotiza en bolsa? También se puede, y en privado: baja a <a href="#personalizado">la opción de empresa personalizada</a> de esta misma página.</p>
 
 
       <h2 id="personalizado">¿Tu empresa no cotiza en bolsa? También la analizamos — en privado</h2>
-      <p>Hay dos puertas en esta casa. La de arriba es para empresas que cotizan en bolsa: el examen corre con los reportes que entregan a la SEC. Esta es la otra: <strong>tu empresa, aunque no cotice</strong>. El mismo examen de calidad — margen, deuda pagable, colchón de caja, retiro sostenible — corrido con <strong>los datos que tú declaras</strong>, porque un negocio que no cotiza no tiene reportes públicos: sus números viven contigo.</p>
+      <p>Hay dos puertas en esta casa. La de arriba es para empresas que cotizan en bolsa: el examen corre con los reportes oficiales que publican. Esta es la otra: <strong>tu empresa, aunque no cotice</strong>. El mismo examen de calidad — margen, deuda pagable, colchón de caja, retiro sostenible — corrido con <strong>los datos que tú declaras</strong>, porque un negocio que no cotiza no tiene reportes públicos: sus números viven contigo.</p>
       <p><strong>Y es privado de verdad.</strong> Tu reporte se te entrega solo a ti, adjunto a tu correo: <strong>nunca se publica, nunca entra al archivo de esta página y nunca se comparte</strong>. Este examen privado se cotiza por alcance: con tus respuestas te decimos precio y fecha antes de correrlo. Por eso no te pedimos el nombre oficial de tu empresa: pídelo con un <strong>alias o nombre corto</strong> — «Taller R», «La fondita de la esquina», lo que quieras — y así lo nombramos en tu reporte. Ni siquiera nosotros necesitamos saber cómo se llama.</p>
       <p><strong>Qué es y qué no es este examen privado:</strong> un diagnóstico educativo de la calidad de tu negocio. <strong>No es una valuación</strong> para vender tu empresa ni para una transacción, <strong>no es una recomendación</strong> de invertir o no invertir en ella, y no sirve para captar inversionistas. Y una cerca de diseño: el quiz pide <strong>solo datos de tu negocio</strong> — jamás tu situación financiera personal, tu cartera ni tus objetivos de inversión, porque el examen diagnostica el negocio, no te asesora a ti.</p>
       <h3>El quiz: los números que necesitamos, uno por uno</h3>
@@ -234,7 +239,8 @@
           <small>Tu sueldo si te lo pagas, más los retiros y los gastos personales que salen del negocio. Sin pena y sin maquillar: este número decide media lectura del examen, y nadie más lo va a ver.</small></p>
         </fieldset>
         <p><button class="boton boton-solido" type="submit">Armar mi pedido privado</button></p>
-        <p><small>Al pulsar, se abre tu correo con el pedido ya armado, dirigido a <strong>juanpaiprojects@gmail.com</strong> y con el asunto «JUANPANALISIS PERSONALIZADO — » seguido de tu alias. Tú lo revisas y tú lo envías: nada sale de esta página sin que pase por tus manos. Tu reporte llega como respuesta a ese correo en 24 a 48 horas, adjunto en PDF y solo para ti. Al pedirlo, tu correo queda en nuestra lista de análisis personalizados — solo para este servicio, con baja en un clic — y tus cifras viajan únicamente en tu correo y en tu reporte: no se publican ni se comparten.</small></p>
+        <p><small>Al pulsar, se abre tu correo con el pedido ya armado, dirigido a <strong>juanpaiprojects@gmail.com</strong> y con el asunto «JUANPANALISIS PERSONALIZADO — » seguido de tu alias. Tú lo revisas y tú lo envías: nada sale de esta página sin que pase por tus manos.</small></p>
+      <p><small>Tu reporte llega como respuesta a ese correo en 24 a 48 horas, adjunto en PDF y solo para ti. Al pedirlo, tu correo queda en nuestra lista de análisis personalizados — solo para este servicio, con baja en un clic — y tus cifras viajan únicamente en tu correo y en tu reporte: no se publican ni se comparten.</small></p>
       <p><small>Este pedido es un diagnóstico educativo de la calidad de tu negocio: no es asesoría de inversión ni financiera personalizada, no es una valuación para una transacción y no crea relación asesor–cliente. Si es de pago, rigen los <a href="#terminos">términos del examen de pago</a>.</small></p>
         <div id="pq-respaldo" hidden>
           <p><strong>¿No se abrió tu correo?</strong> Copia este texto y pégalo en un correo nuevo a <strong>juanpaiprojects@gmail.com</strong>:</p>
@@ -277,7 +283,8 @@
 
       <h2>Los límites, dichos de frente</h2>
       <div class="jp-limites">
-        <p>Para que cada análisis salga bien hecho, el servicio tiene cupo: <strong>máximo 10 evaluaciones al día</strong>, en orden de llegada — si el tuyo no entra hoy, entra mañana sin que hagas nada más — y <strong>una por persona cada semana</strong>. Cada persona tiene hasta <strong>dos cortesías</strong> — y las dos llegan en grande: cada cortesía ES un <strong>reporte completo en PDF</strong>, desde la primera. A la tercera petición ya no hay cortesía: el análisis a pedido es de pago: su precio se cotiza por alcance y se te dice antes de correrlo, y la lista de cortesías se entera primero de cada apertura. Y si una empresa no entrega datos verificables a la SEC, te avisamos con una línea amable en vez de inventar un número.</p>
+        <p>Para que cada análisis salga bien hecho, el servicio tiene cupo: <strong>máximo 10 evaluaciones al día</strong>, en orden de llegada — si el tuyo no entra hoy, entra mañana sin que hagas nada más — y <strong>una por persona cada semana</strong>. Cada persona tiene hasta <strong>dos cortesías</strong> — y las dos llegan en grande: cada cortesía ES un <strong>reporte completo en PDF</strong>, desde la primera.</p>
+      <p><p>A la tercera petición ya no hay cortesía: el análisis a pedido es de pago: su precio se cotiza por alcance y se te dice antes de correrlo, y la lista de cortesías se entera primero de cada apertura. Y si una empresa no entrega datos verificables en su fuente oficial, te avisamos con una línea amable en vez de inventar un número.</p>
       </div>
 
       <section id="terminos" aria-label="Términos del examen de pago">
@@ -291,7 +298,9 @@
       <p><strong>Alcance de la responsabilidad.</strong> El examen se elabora con el cuidado profesional de la casa sobre las fuentes citadas; los datos públicos pueden contener errores ajenos a nosotros y el examen no garantiza resultado de inversión alguno. Nada en el reporte sustituye el juicio de un asesor en inversiones registrado si lo que buscas es asesoría personalizada.</p>
     </section>
     <h2>Descargos</h2>
-      <p>El Juanpanalisis es un <strong>examen general e impersonal</strong> de calidad de negocio: se calcula con el mismo método para cualquier solicitante, desde los reportes públicos que la empresa entrega a la SEC — o, en la ruta privada, desde los datos del negocio que el propio cliente aporta. <strong>No es asesoría de inversión ni asesoría personalizada</strong>: no considera tu situación financiera, tu cartera ni tus objetivos, no crea ninguna relación asesor–cliente y su calificación (0 a 100) <strong>no es una recomendación de comprar, vender o mantener</strong> valor alguno, ni una promesa de rendimiento. El semáforo de valuación, cuando aparece, compara el precio de la empresa contra su propia historia — nunca contra tu conveniencia. Los datos públicos pueden contener errores o quedar desactualizados: cada reporte cita su fuente y su fecha, y si un dato no se puede verificar, la empresa no se califica. Las decisiones de inversión son tuyas; el examen es información educativa para que decidas mejor informado.</p>
+      <p>El Juanpanalisis es un <strong>examen general e impersonal</strong> de calidad de negocio: se calcula con el mismo método para cualquier solicitante, desde los reportes públicos que la empresa entrega a la SEC — o, en la ruta privada, desde los datos del negocio que el propio cliente aporta.</p>
+      <p><strong>No es asesoría de inversión ni asesoría personalizada</strong>: no considera tu situación financiera, tu cartera ni tus objetivos, no crea ninguna relación asesor–cliente y su calificación (0 a 100) <strong>no es una recomendación de comprar, vender o mantener</strong> valor alguno, ni una promesa de rendimiento.</p>
+      <p>El semáforo de valuación, cuando aparece, compara el precio de la empresa contra su propia historia — nunca contra tu conveniencia. Los datos públicos pueden contener errores o quedar desactualizados: cada reporte cita su fuente y su fecha, y si un dato no se puede verificar, la empresa no se califica. Las decisiones de inversión son tuyas; el examen es información educativa para que decidas mejor informado.</p>
       <p>JuanpAI Projects no tiene afiliación con Warren Buffett ni con Berkshire Hathaway; el examen aplica técnicas públicas de análisis con método propio, sobre datos públicos de la SEC.</p>
       <p style="margin-top: 1.4rem;">
         <a class='boton boton-solido' href='/#suscripcion'>Recibir el dato diario</a>
@@ -348,6 +357,6 @@
   <script defer src="assets/js/interactivo.js?v=5"></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
 <script src="assets/js/tema.js?v=1" defer></script>
-<script src="assets/js/idioma.js?v=3" defer></script>
+<script src="assets/js/idioma.js?v=4" defer></script>
 </body>
 </html>
