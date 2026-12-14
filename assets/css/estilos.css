@@ -1135,7 +1135,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .brevo .checkbox,
 .brevo .radio-button {
   border-color: var(--tinta-tenue);
-  background: #FFFDF6;
+  background: var(--crema-2);
 }
 
 .brevo .input_replaced:checked + .radio-button { border-color: var(--verde); }
@@ -1154,7 +1154,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 }
 
 .brevo .entry__field {
-  background: #FFFDF6;
+  background: var(--crema-2);
   border: 2px solid var(--borde);
   border-radius: 999px;
   display: flex;
@@ -3092,7 +3092,7 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 
 /* ===== Acabado del menú Juanpaverse (13 dic 2026) ===== */
 .nav-menu-nombre .nm-ap{color:var(--verde)}
-.nav-menu-panel{animation:navMenuIn .16s ease-out}
+.nav-menu-panel{animation:navMenuIn var(--mov-dur-rapida) var(--mov-ease)}
 @keyframes navMenuIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.nav-menu-panel{animation:none}}
 
@@ -3102,7 +3102,7 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 .spot-nombre{font-size:1.7rem;font-weight:800;letter-spacing:-.01em;line-height:1.1;white-space:nowrap}
 .spot-desc{color:var(--tinta-suave);font-size:.98rem;line-height:1.35;min-height:2.6em}
 .spot-cta{font-weight:700;color:var(--verde);font-size:.92rem}
-#spot-card{transition:opacity .18s ease}
+#spot-card{transition:opacity var(--mov-dur-rapida) var(--mov-ease)}
 #spot-card.spot-fuera{opacity:0}
 .spot-dots{display:flex;gap:.45rem;margin:.35rem 0 .3rem}
 .spot-dot{width:26px;height:5px;border-radius:99px;border:0;background:var(--borde);cursor:pointer;padding:0}
@@ -3111,7 +3111,7 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 .spot-todo:hover{color:var(--verde)}
 @media (max-width:620px){.spot-nombre{font-size:1.45rem}.spot-desc{min-height:2.7em}}
 /* ===== Cascada de la familia en Juanpaverse (13 dic 2026) ===== */
-#mapa-familia .pf-card{animation:pfIn .5s ease-out both;transition:transform .18s ease,box-shadow .18s ease}
+#mapa-familia .pf-card{animation:pfIn var(--mov-dur-entrada) var(--mov-ease-entrada) both;transition:transform var(--mov-dur-rapida) var(--mov-ease),box-shadow var(--mov-dur-rapida) var(--mov-ease)}
 #mapa-familia .pf-card:nth-child(2){animation-delay:.06s}
 #mapa-familia .pf-card:nth-child(3){animation-delay:.12s}
 #mapa-familia .pf-card:nth-child(4){animation-delay:.18s}
@@ -3124,7 +3124,7 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 @media (prefers-reduced-motion: reduce){#mapa-familia .pf-card{animation:none;transition:none}#spot-card{transition:none}}
 
 /* ===== Sistema de movimiento de la casa (13 dic 2026) ===== */
-.mv-tarjeta{animation:pfIn .45s ease-out both}
+.mv-tarjeta{animation:pfIn var(--mov-dur-entrada) var(--mov-ease-entrada) both}
 .mv-tarjeta:nth-child(2){animation-delay:.05s}
 .mv-tarjeta:nth-child(3){animation-delay:.10s}
 .mv-tarjeta:nth-child(4){animation-delay:.15s}
@@ -3141,7 +3141,7 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 .archivo-cerrado .lista-posts{display:none}
 .archivo-mes[data-archivo-toggle]{cursor:pointer}
 .archivo-flecha{color:var(--verde)}
-.nov-panel-sello{display:inline-block;animation:selloPulso .6s ease-out 1}
+.nov-panel-sello{display:inline-block;animation:selloPulso var(--mov-dur-lenta) var(--mov-ease-entrada) 1}
 @keyframes selloPulso{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){.mv-tarjeta{animation:none}.nov-panel-sello{animation:none}}
 
@@ -3256,7 +3256,7 @@ html, body { overflow-x: clip; }
 .deck-carta { position: absolute; inset: 0; border-radius: calc(var(--radio) + 6px); background: var(--crema-2); border: 1px solid var(--borde); }
 .deck-carta-1 { transform: translateY(9px) scale(0.982); opacity: 0.75; }
 .deck-carta-2 { transform: translateY(18px) scale(0.964); opacity: 0.45; }
-.deck-frente { position: relative; z-index: 2; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.deck-frente { position: relative; z-index: 2; transition: border-color var(--mov-dur) var(--mov-ease), box-shadow var(--mov-dur) var(--mov-ease); }
 .deck-frente.deck-verde { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }
 .deck-siguiente { font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }
 #actualizaciones .principal-vivo { border-top: none; margin-top: 0; padding-top: 0.3rem; }
@@ -3315,7 +3315,7 @@ section[aria-label="Cinta de mercados"] { margin-top: 0.25rem; }
   border: 1px solid var(--borde); border-radius: 999px;
   background: var(--crema-2); color: var(--verde);
   font-size: 0.8rem; line-height: 1; cursor: pointer; vertical-align: middle;
-  transition: transform 0.18s ease;
+  transition: transform var(--mov-dur-rapida) var(--mov-ease);
 }
 .dt-chev:hover { border-color: var(--verde); }
 .dt-chev.dt-chev-abierto { transform: rotate(180deg); }
@@ -3482,3 +3482,44 @@ html[data-tema="oscuro"] .post-banda{background:#0B3A45}
    superior del pie. Sin banda muerta. */
 section#suscripcion { padding-bottom: 0; }
 .pie { margin-top: var(--esp-6); border-top: 2px solid var(--dorado); }
+
+/* ================================================================
+   CAPA DE MOVIMIENTO (14 dic 2026) — UN SOLO SISTEMA.
+   Idea tomada de la conversación pública «la UI estática está
+   muerta»; CERO librerías: todo es CSS/JS de la casa. Personalidad
+   Corporate de la skill motion-design de la casa: curva firma
+   MD3 (0.2,0,0,1), duraciones 160/240/450/650 ms, overshoot 0.
+   SOLO se animan transform, opacity y el trazo SVG
+   (stroke-dashoffset): ninguna propiedad de layout, CLS = 0 por
+   construcción y el héroe/LCP jamás se anima.
+   Tokens: --mov-dur-rapida (micro-feedback) · --mov-dur
+   (transiciones de estado) · --mov-dur-entrada (tarjetas)
+   · --mov-dur-lenta (contadores y trazos) · --mov-ease (firma)
+   · --mov-ease-entrada (desacelera al entrar) · --mov-ease-salida.
+   ================================================================ */
+:root{
+  --mov-dur-rapida:160ms; --mov-dur:240ms;
+  --mov-dur-entrada:450ms; --mov-dur-lenta:650ms;
+  --mov-ease:cubic-bezier(0.2,0,0,1);
+  --mov-ease-entrada:cubic-bezier(0.05,0.7,0.1,1);
+  --mov-ease-salida:cubic-bezier(0.3,0,1,1);
+}
+@keyframes movEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* El Detalle de la tabla entra con la curva de la casa (solo
+   opacity/transform; la caja ya ocupa su fila, no empuja layout). */
+.dt-det-caja{animation:movEntra var(--mov-dur) var(--mov-ease-entrada)}
+/* Gráficas SVG que se dibujan: la línea nace con dashoffset = su
+   largo (pathLength=100 en el markup que pinta JS) y se traza al
+   hacerse visible (.mov-visible la pone el JS con
+   IntersectionObserver; sin JS la línea ni siquiera existe,
+   porque la pinta el propio JS: el dato nunca depende del trazo). */
+.mov-trazo{stroke-dasharray:100;stroke-dashoffset:100}
+.mov-trazo.mov-visible{stroke-dashoffset:0;transition:stroke-dashoffset var(--mov-dur-lenta) var(--mov-ease-entrada)}
+/* Reduced motion de ESTA capa (además del bloque global de arriba,
+   que ya apaga animation/transition): el trazo queda completo y
+   los contadores pintan su valor final sin contar (lo hace el JS
+   consultando la misma media query). */
+@media (prefers-reduced-motion: reduce){
+  .mov-trazo{stroke-dashoffset:0 !important;transition:none !important}
+  .dt-det-caja{animation:none !important}
+}

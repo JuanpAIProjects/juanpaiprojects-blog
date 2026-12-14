@@ -31,6 +31,46 @@
     if (!isFinite(dia) || mes < 0 || mes > 11) return String(iso || "");
     return idiomaActual() === "en" ? "data as of " + MESES_EN[mes] + " " + dia : "dato del " + dia + " de " + MESES_ES[mes];
   }
+  // CAPA DE MOVIMIENTO (14 dic 2026): los números de los medidores
+  // cuentan hasta su valor UNA vez, cuando la sección entra en
+  // pantalla. El valor final YA está pintado antes de contar (si el
+  // JS de la animación fallara, el dato se lee igual: contar solo
+  // reescribe el texto durante 650 ms y al final restaura el texto
+  // exacto). Con prefers-reduced-motion no se cuenta: valor final
+  // directo. Curva easeOut cúbica, espejo de --mov-ease-entrada.
+  var quieto = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var porContar = [], seccionVista = false;
+  function contar(el) {
+    if (!el || quieto) return;
+    var txt = el.textContent, m = txt.match(/\d+(?:[.,]\d+)?/);
+    if (!m) return;
+    var destino = parseFloat(m[0].replace(",", "."));
+    if (!isFinite(destino)) return;
+    var dec = (m[0].split(/[.,]/)[1] || "").length;
+    var sep = m[0].indexOf(",") >= 0 ? "," : ".";
+    var pre = txt.slice(0, m.index), post = txt.slice(m.index + m[0].length), t0 = null;
+    function paso(ts) {
+      if (!t0) t0 = ts;
+      var pr = Math.min(1, (ts - t0) / 650), e = 1 - Math.pow(1 - pr, 3);
+      el.textContent = pre + (destino * e).toFixed(dec).replace(".", sep) + post;
+      if (pr < 1) requestAnimationFrame(paso); else el.textContent = txt;
+    }
+    requestAnimationFrame(paso);
+  }
+  function registrarConteo(el) {
+    if (!el) return;
+    if (seccionVista) contar(el); else porContar.push(el);
+  }
+  if ("IntersectionObserver" in window && !quieto) {
+    var obsTm = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) {
+        seccionVista = true;
+        porContar.forEach(contar); porContar = [];
+        obsTm.disconnect();
+      }
+    }, { threshold: 0.2 });
+    obsTm.observe(sec);
+  } else { seccionVista = true; }
   var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
   fetch("termometros.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
     // Respaldo de apertura (14 dic 2026): antes de que JuanpAnticipa
@@ -53,6 +93,7 @@
         (div >= 1 ? '<span class="tm-div">Divergencia de ' + div + ' pts</span>' : '<span class="tm-div">Sin divergencia</span>');
       document.getElementById("tm-fed-fuente").textContent =
         (d.fed.fuente || "Kalshi y Polymarket") + " · leído a las " + (d.fed.hora || d.hora || "");
+      document.querySelectorAll("#tm-fed-lecturas strong").forEach(registrarConteo);
       document.getElementById("tm-fed").hidden = false;
       alguno = true;
     }
@@ -66,6 +107,7 @@
         "VIX <strong>" + vix.toFixed(2) + "</strong> · zona de <strong>" + zona.toLowerCase() + "</strong>";
       document.getElementById("tm-miedo-fuente").textContent =
         (d.miedo.fuente || "") + " · a las " + (d.miedo.hora || d.hora || "");
+      registrarConteo(document.querySelector("#tm-miedo-lectura strong"));
       document.getElementById("tm-miedo").hidden = false;
       alguno = true;
     }
@@ -80,6 +122,7 @@
         (sp < 0 ? "invertida: señal clásica de recesión" : "positiva: sin la señal clásica de recesión");
       document.getElementById("tm-recesion-fuente").textContent =
         (d.recesion.fuente || "") + (d.recesion.fecha_dato ? " · " + fechaDatoHumana(d.recesion.fecha_dato) : "");
+      registrarConteo(document.querySelector("#tm-recesion-lectura strong"));
       document.getElementById("tm-recesion").hidden = false;
       alguno = true;
     }
@@ -98,6 +141,7 @@
         "Spread en <strong>" + sc.toFixed(2).replace(".", ",") + " pp</strong> · <strong>" + zonaCr + "</strong>";
       document.getElementById("tm-credito-fuente").textContent =
         (d.credito.fuente || "") + (d.credito.fecha_dato ? " · " + fechaDatoHumana(d.credito.fecha_dato) : "");
+      registrarConteo(document.querySelector("#tm-credito-lectura strong"));
       document.getElementById("tm-credito").hidden = false;
       alguno = true;
     }
@@ -120,6 +164,7 @@
       document.getElementById("tm-valuacion-fuente").textContent =
         (d.valuacion.fuente || "Shiller PE (CAPE), Robert Shiller (Yale)") +
         " · dato mensual, corte " + (d.valuacion.corte || "");
+      document.querySelectorAll("#tm-valuacion-lectura strong").forEach(registrarConteo);
       document.getElementById("tm-valuacion").hidden = false;
       alguno = true;
     }
@@ -144,6 +189,7 @@
         comps.map(function (c) { return '<span class="tm-chip">' + esc(c.nombre) + " <strong>" + esc(c.valor) + "</strong></span>"; }).join("");
       document.getElementById("tm-animo-fuente").textContent =
         "Índice propio de la casa, calculado en cada barrido desde datos de mercado · leído a las " + (a.hora || "");
+      registrarConteo(document.querySelector("#tm-animo-lectura strong"));
       document.getElementById("tm-animo").hidden = false;
       var sello = document.getElementById("termometros-sello");
       if (sello && !sello.textContent) sello.textContent = "Actualizado a las " + (a.hora || "") + " · cada medidor trae su propia hora y fuente";

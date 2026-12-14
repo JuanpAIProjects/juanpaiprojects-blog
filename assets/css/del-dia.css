@@ -2,10 +2,10 @@
    Tokens de la casa: crema #EFE6D5 · teal #00343F · verde #1D6A4A ·
    coral #D73119. Mobile-first, sin anchos fijos ni overflow. */
 .dd-rejilla { display:grid; grid-template-columns:1fr; gap:.9rem; margin:1.2rem 0; }
-.dd-tarjeta { background:#fffdf8; border:1px solid rgba(0,52,63,.18); border-top:4px solid #00343F; border-radius:12px; padding:1rem 1.05rem; min-width:0; }
-.dd-tarjeta.dd-efemeride { border-top-color:#D73119; }
-.dd-tarjeta.dd-frase { border-top-color:#1D6A4A; }
-.dd-tarjeta.dd-tip { border-top-color:#00343F; }
+.dd-tarjeta { background:var(--crema-2); color:var(--tinta); border:1px solid var(--borde); border-top:4px solid var(--tinta); border-radius:12px; padding:1rem 1.05rem; min-width:0; }
+.dd-tarjeta.dd-efemeride { border-top-color:var(--coral); }
+.dd-tarjeta.dd-frase { border-top-color:var(--verde); }
+.dd-tarjeta.dd-tip { border-top-color:var(--tinta); }
 .dd-tipo { margin:0 0 .3rem; font-family:"Archivo",sans-serif; font-size:.78rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#00343F; }
 .dd-efemeride .dd-tipo { color:#D73119; }
 .dd-tema { margin:0 0 .45rem; font-size:.82rem; opacity:.75; }
@@ -27,12 +27,12 @@
 #dd-busca {
   font: inherit;
   padding: 0.55rem 0.8rem;
-  border: 1.5px solid #00343F;
+  border: 1.5px solid var(--tinta);
   border-radius: 8px;
   width: 100%;
   max-width: 24rem;
-  background: #FBF7EE;
-  color: #00343F;
+  background: var(--crema-2);
+  color: var(--tinta);
   box-sizing: border-box;
   -webkit-appearance: none;
   appearance: none;
@@ -43,9 +43,9 @@
 .herr-chip {
   font: inherit;
   font-weight: 600;
-  border: 1.5px solid #00343F;
+  border: 1.5px solid var(--tinta);
   background: transparent;
-  color: #00343F;
+  color: var(--tinta);
   border-radius: 999px;
   padding: 0.5rem 1.05rem;
   min-height: 2.75rem;
@@ -53,7 +53,7 @@
 }
 .herr-chip:hover { background: rgba(0, 52, 63, 0.08); }
 .herr-chip:focus-visible { outline: 2px solid #00343F; outline-offset: 2px; }
-.herr-chip.activo { background: #00343F; color: #EFE6D5; }
+.herr-chip.activo { background: var(--tinta); color: var(--crema); }
 @media (max-width: 620px) {
   .herr-busca input[type="search"],
   #dd-busca { max-width: 100%; }

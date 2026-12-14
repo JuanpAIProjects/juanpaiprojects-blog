@@ -842,7 +842,21 @@
           }).join(" ");
           document.getElementById("macro-spark-svg").innerHTML =
             '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-            '<polyline points="' + pts + '" fill="none" stroke="#1D6A4A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+            '<polyline points="' + pts + '" fill="none" stroke="#1D6A4A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' +
+            ((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? '' : ' pathLength="100" class="mov-trazo"') + '/></svg>';
+          // CAPA DE MOVIMIENTO (14 dic 2026): la línea del VIX se
+          // traza al hacerse visible; sin IntersectionObserver (o ya
+          // visible) se completa al momento. El dato (la etiqueta con
+          // el último valor) se pinta igual, sin depender del trazo.
+          var lineaVix = document.querySelector("#macro-spark-svg .mov-trazo");
+          if (lineaVix) {
+            if ("IntersectionObserver" in window) {
+              var obsVix = new IntersectionObserver(function (es) {
+                if (es.some(function (e) { return e.isIntersecting; })) { lineaVix.classList.add("mov-visible"); obsVix.disconnect(); }
+              }, { threshold: 0.15 });
+              obsVix.observe(document.getElementById("macro-spark-svg"));
+            } else { lineaVix.classList.add("mov-visible"); }
+          }
           document.getElementById("macro-spark-etq").textContent =
             "VIX · último " + Number(vixUlt.valor) + " (" + fechaDatoCorta(vixUlt.fecha) + ")";
           document.getElementById("macro-spark").hidden = false;

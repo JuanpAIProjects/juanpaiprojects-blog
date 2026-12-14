@@ -7,6 +7,9 @@
   "use strict";
   var caja = document.querySelector("[data-movimientos]");
   if (!caja) return;
+  // CAPA DE MOVIMIENTO (14 dic 2026): con reduced-motion las
+  // sparklines nacen ya trazadas (sin clase de trazo).
+  var quieto = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   var nota = document.querySelector("[data-movimientos-nota]");
 
   function fmtPrecio(n) {
@@ -48,7 +51,8 @@
     return '<svg class="mv-spark" viewBox="0 0 ' + w + " " + h +
       '" width="' + w + '" height="' + h + '" aria-hidden="true">' +
       '<polyline points="' + coords + '" fill="none" stroke="' + color +
-      '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+      '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' +
+      (quieto ? '' : ' pathLength="100" class="mov-trazo"') + '/></svg>';
   }
 
   function tarjeta(m) {
@@ -111,6 +115,26 @@
               : "Última sesión cerrada: " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : ""));
       }
       caja.innerHTML = lista.map(tarjeta).join("");
+      // TRAZO AL ENTRAR EN PANTALLA (14 dic 2026): las sparklines se
+      // dibujan una vez con IntersectionObserver; sin observer (o con
+      // reduced-motion, donde ni siquiera traen la clase) se quedan
+      // completas. La entrada escalonada de las tarjetas (pfIn en
+      // estilos.css, tokens --mov-*) ES la transición del repintado:
+      // la lista se reconstruye desde el JSON una vez por carga, no
+      // hay nodos persistentes entre refrescos y un FLIP no tiene
+      // estado previo que medir — documentado en el canon.
+      var lineas = caja.querySelectorAll(".mov-trazo");
+      if (lineas.length && "IntersectionObserver" in window) {
+        var obsMv = new IntersectionObserver(function (es) {
+          if (es.some(function (e) { return e.isIntersecting; })) {
+            lineas.forEach(function (l) { l.classList.add("mov-visible"); });
+            obsMv.disconnect();
+          }
+        }, { threshold: 0.15 });
+        obsMv.observe(caja);
+      } else {
+        lineas.forEach(function (l) { l.classList.add("mov-visible"); });
+      }
       // COLAPSADO CON DIGNIDAD (puerta final, 14 dic 2026): con solo
       // 3 tarjetas visibles la rejilla reparte el ancho completo
       // (clase mv-colapsada en movimientos.css); al expandir, vuelve

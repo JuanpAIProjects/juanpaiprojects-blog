@@ -30,7 +30,7 @@
 .tm-lecturas { font-size: .92rem; color: var(--tinta, #00343F); margin: 0 0 .4rem;
   display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .tm-chip { border: 1px solid var(--borde, #D8CDB4); border-radius: 999px;
-  padding: .15rem .6rem; font-size: .82rem; background: #FFFDF6; }
+  padding: .15rem .6rem; font-size: .82rem; background: var(--crema-2, #F8F3E6); color: var(--tinta, #00343F); }
 .tm-div { font-size: .82rem; font-weight: 700; color: var(--coral, #D73119); }
 .tm-fuente { font-size: .78rem; color: var(--tinta-tenue, #5A6B6E); margin: 0; }
 .tm-nota { font-size: .82rem; color: var(--tinta-tenue, #5A6B6E); margin-top: .8rem; }
@@ -61,3 +61,11 @@
 
 /* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
 html { scroll-padding-top: 160px; }
+
+/* CAPA DE MOVIMIENTO (14 dic 2026): las tarjetas de medidor entran
+   una sola vez al pintarse (nace oculta con [hidden]; al mostrarse
+   corre la entrada — opacity/transform con la curva de la casa).
+   Los números cuentan hasta su valor por JS (termometros.js). */
+@keyframes tmEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tm-tarjeta{animation:tmEntra var(--mov-dur-entrada,450ms) var(--mov-ease-entrada,cubic-bezier(0.05,0.7,0.1,1))}
+@media (prefers-reduced-motion: reduce){.tm-tarjeta{animation:none}}

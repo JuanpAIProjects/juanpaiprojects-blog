@@ -47,7 +47,32 @@
     [/hace un momento/g, "just now"],
     [/Fuentes:/g, "Sources:"],
     [/Fuente:/g, "Source:"],
-    [/Detalle/g, "Details"]
+    [/Detalle/g, "Details"],
+    // Cadenas pintadas por JS SIN cobertura (tour en vivo 14 dic
+    // 2026): el CTA del héroe y el botón de Los 10 no traían regla
+    // y el modo EN parecía no funcionar — el chrome dual sí volteaba
+    // pero lo pintado por JS se quedaba en español. Toda cadena que
+    // main.js / movimientos.js / el pintor temprano pinten como
+    // texto pelón en Inicio trae su regla aquí (puerta en
+    // qc-godmode: si una cadena canónica pierde su regla, grita).
+    [/Leer el post completo/g, "Read the full post"],
+    [/Ver los 10 completos/g, "See all 10"],
+    [/Ver las últimas (\d+)/g, function (m, n) { return "See the latest " + n; }],
+    [/Ver menos/g, "See less"],
+    [/Última sesión cerrada:/g, "Last closed session:"],
+    [/Última sesión:/g, "Last session:"],
+    [/Datos de la sesión de hoy, en curso/g, "Data from today's session, in progress"],
+    [/Datos de hoy/g, "Today's data"],
+    [/Mercados cerrados · último cierre/g, "Markets closed · last close"],
+    [/sesión nocturna/g, "overnight session"],
+    [/último dato sellado: premercado/g, "last sealed figure: premarket"],
+    [/Dato cerrado · publicado/g, "Final figure · published"],
+    [/Actualizado:/g, "Updated:"],
+    [/Actualizado /g, "Updated "],
+    [/Publicado el /g, "Published on "],
+    [/hace (\d+) días/g, function (m, n) { return n + " days ago"; }],
+    [/hace (\d+) día\b/g, function (m, n) { return n + " day ago"; }],
+    [/\b(lun|mar|mié|jue|vie|sáb|dom) (?=\d)/g, function (m, d) { return ({lun:"Mon",mar:"Tue","mié":"Wed",jue:"Thu",vie:"Fri","sáb":"Sat",dom:"Sun"})[d] + " "; }]
   ];
   function actual() {
     try {
