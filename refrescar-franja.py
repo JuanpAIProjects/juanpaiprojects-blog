@@ -210,6 +210,19 @@ def credito_hy():
     return None
 
 
+
+def normalizar_asks(precios):
+    """Probabilidades justas sin overround (14 dic 2026): cada precio
+    (ask de referencia) dividido entre la suma de todos los del evento.
+    Binario/simple o lista vacia = identidad."""
+    vals = [float(p) for p in precios]
+    s = sum(vals)
+    if not vals or s <= 0:
+        return vals
+    if len(vals) == 1:
+        return vals
+    return [round(v / s * 100, 2) if max(vals) > 1.5 else round(v / s, 4) for v in vals]
+
 def main():
     ahora = datetime.now(MX)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -308,12 +321,18 @@ def main():
         t = json.loads(tpath.read_text(encoding="utf-8"))
         if t.get("fecha") == hoy and t.get("eventos"):
             e = t["eventos"][0]
+            kj, pj = e["kalshi"], e["polymarket"]
+            if e.get("cubetas_kalshi"):
+                kj = normalizar_asks(e["cubetas_kalshi"])[e.get("cubeta_idx", 0)]
+            if e.get("cubetas_polymarket"):
+                pj = normalizar_asks(e["cubetas_polymarket"])[e.get("cubeta_idx", 0)]
             termo["fed"] = {
-                "evento": e["evento"], "kalshi": e["kalshi"],
-                "polymarket": e["polymarket"],
-                "divergencia": abs(e["kalshi"] - e["polymarket"]),
+                "evento": e["evento"], "kalshi": kj,
+                "polymarket": pj,
+                "kalshi_crudo": e["kalshi"], "polymarket_crudo": e["polymarket"],
+                "divergencia": abs(kj - pj),
                 "hora": t.get("hora", hora),
-                "fuente": "Kalshi y Polymarket, leídos por JuanpAnticipa de hoy",
+                "fuente": "Kalshi y Polymarket, leídos por La Previa de hoy",
             }
     if vix_vivo is not None:
         termo["miedo"] = {

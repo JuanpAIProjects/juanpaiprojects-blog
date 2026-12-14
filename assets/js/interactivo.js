@@ -281,4 +281,51 @@
       pintar();
     }).catch(function () { wlTarjetas.innerHTML = "<p class=\"int-estado\">No se pudo cargar el universo de la casa.</p>"; });
   }
+
+  /* ---- FUNDAMENTOS (14 dic 2026): quiz de conocimiento de la pieza.
+     Cada pregunta vive en [data-qc-pregunta]; cada opcion trae
+     data-qc-correcta="1" en la correcta y data-qc-feedback con la
+     explicacion corta. Feedback inmediato y marcador al completar. ---- */
+  document.querySelectorAll("[data-quiz-conocimiento]").forEach(function (bloque) {
+    var preguntas = bloque.querySelectorAll("[data-qc-pregunta]");
+    var hechas = 0, buenas = 0;
+    var marcador = bloque.querySelector("[data-qc-marcador]");
+    preguntas.forEach(function (preg) {
+      var estado = preg.querySelector("[data-qc-estado]");
+      var cerrada = false;
+      preg.querySelectorAll("[data-qc-opcion]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (cerrada) return;
+          cerrada = true; hechas++;
+          var ok = btn.getAttribute("data-qc-correcta") === "1";
+          if (ok) buenas++;
+          preg.querySelectorAll("[data-qc-opcion]").forEach(function (b2) {
+            b2.setAttribute("aria-pressed", b2 === btn ? "true" : "false");
+            if (b2.getAttribute("data-qc-correcta") === "1") b2.classList.add("qc-correcta");
+          });
+          if (estado) estado.textContent = (ok ? "Correcto. " : "No era esa. ") + (btn.getAttribute("data-qc-feedback") || "");
+          if (marcador && hechas === preguntas.length) {
+            marcador.hidden = false;
+            marcador.textContent = "Tu marcador: " + buenas + " de " + preguntas.length + ". " + (buenas === preguntas.length ? "Fundamento dominado: la proxima pieza sube un nivel." : "El fundamento queda explicado arriba en la pieza; relee el laboratorio y vuelve cuando quieras.");
+          }
+        });
+      });
+    });
+  });
+
+  /* ---- FUNDAMENTOS: laboratorio de overround (quita el margen).
+     Tres asks editables; pinta suma cruda y probabilidades justas. ---- */
+  document.querySelectorAll("[data-lab-overround]").forEach(function (bloque) {
+    var btn = bloque.querySelector("[data-lab-calcular]");
+    var salida = bloque.querySelector("[data-lab-salida]");
+    if (!btn || !salida) return;
+    btn.addEventListener("click", function () {
+      var vals = [];
+      bloque.querySelectorAll("[data-lab-ask]").forEach(function (inp) { vals.push(parseFloat(inp.value) || 0); });
+      var suma = vals.reduce(function (a, b) { return a + b; }, 0);
+      if (suma <= 0) { salida.textContent = "Escribe los precios (asks) de cada resultado y vuelve a calcular."; return; }
+      var justas = vals.map(function (v) { return (v / suma * 100).toFixed(1); });
+      salida.innerHTML = "Suma cruda: <strong>" + suma.toFixed(1) + "%</strong> — el excedente sobre 100 es el margen de la casa. Probabilidades justas: <strong>" + justas.join("% · ") + "%</strong>.";
+    });
+  });
 })();

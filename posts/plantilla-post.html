@@ -198,6 +198,39 @@
   <p class="int-estado" data-quiz-estado>Es la primera pregunta, textual, del quiz «¿Qué tan expuesto estás a la IA?».</p>
   <p><a class='boton boton-contorno' href='/quiz'>Continuar el quiz completo</a></p>
 </section>
+      <!-- FUNDAMENTOS (14 dic 2026, canon-generador + canon-blog): si la pieza
+           ancla un fundamento, van estos DOS bloques antes de «Para copiar»:
+           (a) LABORATORIO: el ejemplo jugable del fundamento con los datos de
+           ESTA pieza (este es el de overround; cada fundamento trae el suyo,
+           siempre con datos reales de la corrida, nunca de relleno).
+           (b) QUIZ DE CONOCIMIENTO: 2-3 preguntas del fundamento, feedback
+           inmediato, marcador al completar. Borra los que no apliquen. -->
+
+<section class="int-bloque" data-lab-overround data-fundamento="{{FUNDAMENTO_SLUG}}" aria-label="Laboratorio: quita el margen de la casa">
+  <p class="int-etq">Laboratorio · {{FUNDAMENTO_NOMBRE}}</p>
+  <h3>Quita el margen y mira la probabilidad justa</h3>
+  <p>Los precios de un mercado con varios resultados suman mas de 100%: el excedente es el margen de la casa. Escribe los asks de cada resultado y calcula la probabilidad justa de cada uno.</p>
+  <p>
+    <label>Resultado A <input type="number" step="0.1" min="0" value="{{ASK_A}}" data-lab-ask></label>
+    <label>Resultado B <input type="number" step="0.1" min="0" value="{{ASK_B}}" data-lab-ask></label>
+    <label>Resultado C <input type="number" step="0.1" min="0" value="{{ASK_C}}" data-lab-ask></label>
+  </p>
+  <p><button type="button" class="int-btn" data-lab-calcular>Calcular las justas</button></p>
+  <p class="int-estado" data-lab-salida>Con los asks de esta pieza ya cargados: pulsa calcular.</p>
+</section>
+
+<section class="int-bloque" data-quiz-conocimiento data-fundamento="{{FUNDAMENTO_SLUG}}" aria-label="Quiz de conocimiento: {{FUNDAMENTO_NOMBRE}}">
+  <p class="int-etq">Pon a prueba el fundamento · {{FUNDAMENTO_NOMBRE}}</p>
+  <div data-qc-pregunta>
+    <h3>{{QC_P1}}</h3>
+    <div>
+      <button type="button" class="int-btn" data-qc-opcion data-qc-correcta="1" data-qc-feedback="{{QC_P1_FB_OK}}">{{QC_P1_OK}}</button>
+      <button type="button" class="int-btn" data-qc-opcion data-qc-feedback="{{QC_P1_FB_NO}}">{{QC_P1_NO}}</button>
+    </div>
+    <p class="int-estado" data-qc-estado></p>
+  </div>
+  <p data-qc-marcador hidden></p>
+</section>
       <h2 id="para-copiar"><span class="num">03</span>Para copiar y aplicar</h2>
       <p>{{PROMPT_INTRO}}</p>
       <!-- SISTEMA PARA LLEVAR (canon-blog.md, «SISTEMA PARA LLEVAR — LA CAJA

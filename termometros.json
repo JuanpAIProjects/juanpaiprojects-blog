@@ -1,19 +1,21 @@
 {
  "fecha": "2026-12-14",
- "hora": "06:40",
+ "hora": "16:03",
  "fed": {
   "evento": "Decisión de la Fed, 27 ene 2027: alza de 25 puntos base",
   "kalshi": 76,
   "polymarket": 78,
+  "kalshi_crudo": 76,
+  "polymarket_crudo": 78,
   "divergencia": 2,
   "hora": "06:40",
-  "fuente": "Kalshi y Polymarket, leídos por JuanpAnticipa de hoy"
+  "fuente": "Kalshi y Polymarket, leídos por La Previa de hoy"
  },
  "miedo": {
-  "vix": 26.23,
+  "vix": 24.61,
   "escala_max": 100,
-  "hora": "06:40",
-  "fuente": "FRED (serie VIXCLS), dato del 10 dic, vía la Terminal de la casa",
+  "hora": "16:03",
+  "fuente": "VIX en la sesión, vía Yahoo (Terminal de la casa)",
   "zonas": [
    {
     "hasta": 15,
@@ -35,21 +37,12 @@
  },
  "recesion": {
   "spread_pp": 0.14,
-  "fecha_dato": "2026-12-11",
+  "fecha_dato": "2026-12-14",
   "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
  },
- "valuacion": {
-  "valor": 40.27,
-  "promedio_historico": 17.8,
-  "mediana": 16.61,
-  "corte": "octubre 2026",
-  "corte_iso": "2026-10",
-  "fuente": "Shiller PE (CAPE) de Robert Shiller (Yale), vía testfol.io — republica la serie oficial y nombra el último mes completo",
-  "ruta": "testfol"
- },
  "credito": {
-  "spread_pp": 3.76,
-  "fecha_dato": "2026-12-10",
+  "spread_pp": 3.8,
+  "fecha_dato": "2026-12-11",
   "fuente": "FRED (ICE BofA US High Yield OAS, serie BAMLH0A0HYM2) vía el conector FRED de la casa",
   "zonas": [
    {
@@ -73,5 +66,14 @@
     "etiqueta": "Crisis"
    }
   ]
+ },
+ "valuacion": {
+  "valor": 40.27,
+  "promedio_historico": 17.8,
+  "mediana": 16.61,
+  "corte": "octubre 2026",
+  "corte_iso": "2026-10",
+  "fuente": "Shiller PE (CAPE) de Robert Shiller (Yale), vía testfol.io — republica la serie oficial y nombra el último mes completo",
+  "ruta": "testfol"
  }
 }
