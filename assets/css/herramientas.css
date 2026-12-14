@@ -35,7 +35,7 @@
 .herr-tarjeta[data-categoria="dinero"]{border-top-color:var(--verde)}
 .herr-tarjeta[data-categoria="negocio"]{border-top-color:var(--tinta)}
 .herr-tarjeta[data-categoria="inversion"]{border-top-color:var(--coral)}
-.herr-num{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:1.35rem;color:#00343F;line-height:1}
+.herr-num{font-family:Archivo,Arial,sans-serif;font-weight:800;font-size:1.35rem;color:var(--tinta);line-height:1}
 .herr-tarjeta .int-etq{margin:0}
 .herr-tarjeta h2{font-family:Archivo,Arial,sans-serif;margin:0;font-size:1.12rem;line-height:1.25}
 .herr-tarjeta p{margin:0}

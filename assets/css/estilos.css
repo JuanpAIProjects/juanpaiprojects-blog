@@ -3411,13 +3411,33 @@ html[data-tema="oscuro"] .instala-texto,html[data-tema="oscuro"] .instala-pasos-
   html[data-tema="claro"] .pie-logo{background:transparent}
   html[data-tema="claro"] .brevo #sib-container{background:#fff;border-color:var(--borde)}
 }
-/* --- Interruptor de tema en la cabecera: icono + nombre --- */
-.tema-control{display:inline-flex;align-items:center;gap:2px;order:4;flex:none;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2);padding:2px}
-.tema-btn{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:.35rem .6rem;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+/* --- Ajustes de cabecera DISCRETOS (14 dic 2026, orden de Juanpa:
+   «todo tiene que ser súper discreto y elegante, y más esas cosas
+   como de ajustes o configuraciones»): el tema deja de ser la
+   píldora de tres segmentos (~252px) y pasa a UN botón fino
+   (~100px) — icono + nombre corto del modo actual, al tamaño
+   visual de la lupa y la campana — que abre un menú mínimo con
+   las tres opciones. El modo visible lo maneja CSS desde
+   html[data-tema] (el snippet de primer byte lo fija antes de
+   pintar: sin flash). El menú es position:fixed y tema.js lo
+   ancla al botón al abrir: así ningún overflow de la nav (la
+   compacta desliza en escritorio) puede recortarlo. --- */
+.tema-control{position:relative;display:inline-flex;align-items:center;order:4;flex:none}
+.tema-btn-actual{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.35rem .55rem;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.tema-btn-actual:hover{background:var(--hover);color:var(--verde)}
+.tema-btn-actual svg{width:16px;height:16px;flex:none}
+.tema-ico,.tema-nombre{display:none}
+html[data-tema="claro"] .tema-ico-claro,html[data-tema="claro"] .tema-nombre-claro{display:inline-flex}
+html[data-tema="oscuro"] .tema-ico-oscuro,html[data-tema="oscuro"] .tema-nombre-oscuro{display:inline-flex}
+html[data-tema="sistema"] .tema-ico-sistema,html[data-tema="sistema"] .tema-nombre-sistema{display:inline-flex}
+html:not([data-tema]) .tema-ico-sistema,html:not([data-tema]) .tema-nombre-sistema{display:inline-flex}
+.tema-menu{position:fixed;z-index:210;display:flex;flex-direction:column;gap:2px;min-width:9.5rem;padding:.35rem;background:var(--crema-2);border:1px solid var(--borde);border-radius:12px;box-shadow:var(--sombra)}
+.tema-menu[hidden]{display:none}
+.tema-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem .6rem;border:0;border-radius:8px;background:transparent;color:var(--tinta-suave);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;text-align:left}
 .tema-btn svg{width:15px;height:15px;flex:none}
+.tema-btn:hover{background:var(--hover);color:var(--verde)}
 .tema-btn[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
 .cabecera.compacto .tema-control{order:4}
-@media (max-width:620px){.tema-btn{padding:.35rem .45rem;font-size:.72rem}.tema-control{margin-left:auto}}
 /* --- EN 30 SEGUNDOS (clase única, sin estilos en línea) --- */
 .en30s{background:var(--crema-2);border:2px solid var(--tinta);border-radius:14px;padding:16px 18px;margin:24px 0;color:var(--tinta)}
 .en30s-titulo{color:var(--tinta);font-family:var(--titular);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:.95rem}
@@ -3522,4 +3542,67 @@ section#suscripcion { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce){
   .mov-trazo{stroke-dashoffset:0 !important;transition:none !important}
   .dt-det-caja{animation:none !important}
+}
+
+/* ================================================================
+   CABECERA ≤620: TODO CABE (14 dic 2026 — defecto cazado en RENDER
+   REAL en la Mac de Juanpa, ventana a ~611px CSS: la hilera de la
+   nav sumaba ~714px contra un contenedor de ~576px — Inicio ~52 +
+   Juanpaverse ~148 + ES/EN ~108 (con globo y cajas; hoy ~64 como
+   texto «ES · EN») + lupa ~46 + campana 40 + píldora de tema ~252
+   (hoy un botón de ~100) + huecos ~68 — y el control de tema, último por
+   order:4 y empujado con margin-left:auto dentro de una flex con
+   overflow-x:auto, quedaba en el desborde NO alcanzable por scroll
+   (los márgenes auto en un flex deslizable empujan el ítem fuera
+   del área desplazable) y velado por la máscara de desvanecido:
+   «Sistema» se leía cortado y en compacta solo asomaba «Clar…»).
+   En Inicio se sumaba una segunda causa: idioma.css solo se
+   enlazaba dentro del <noscript> (sin preload, a diferencia de las
+   demás hojas diferidas), así que con JS el conmutador ES/EN
+   nacía sin estilos y se apilaba en dos filas.
+   ARREGLO: a ≤620 la nav ENVUELVE en hileras (nada se desliza,
+   nada lleva máscara), ES/EN va siempre en horizontal y todo
+   control toca ≥44px. Con los controles rediseñados a discretos
+   (botón de tema ~100px y «ES · EN» ~64px) la hilera suma ~520px
+   y cabe en una sola fila a 611px; a 390px envuelve en dos. La compacta baja la
+   nav a su propia hilera igual que la expandida. Escritorio
+   (>620px) no cambia: todo vive dentro de esta media query.
+   ================================================================ */
+@media (max-width: 620px) {
+  .nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    row-gap: 0.45rem;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .nav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .nav-menu-boton { display: inline-flex; align-items: center; min-height: 44px; }
+  /* El botón de tema — ya discreto (~100px) — va en la hilera
+     como un control más, sin margin-left:auto que lo expulse. */
+  .cabecera .tema-control { order: 4; margin-left: 0; }
+  /* ES/EN en horizontal siempre, con toque de 44px. */
+  .cabecera .lang-control { flex-direction: row; flex-wrap: nowrap; }
+  .cabecera .lang-btn { display: inline-flex; align-items: center; min-height: 44px; }
+  .cabecera .buscador-lupa { width: 44px; height: 44px; margin-left: 0; }
+  .nav .nov-campana { width: 44px; height: 44px; }
+  /* Compacta: la interna también envuelve — foco y Suscribirme en
+     la primera hilera; la nav, completa, en su hilera debajo. */
+  .cabecera.compacto .cabecera-interna { flex-wrap: wrap; }
+  .cabecera.compacto .nav {
+    order: 3;
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    overflow-y: visible;
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .cabecera.compacto .nav-boton { order: 2; margin-left: auto; }
+  /* La cabecera crece al envolver: la compensación de anclas sube
+     con ella (a 390px la expandida mide ~238px). */
+  html { scroll-padding-top: 15rem; }
 }
