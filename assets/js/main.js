@@ -588,7 +588,7 @@
   }
 
   // DEL AUTOR EN INICIO (14 dic 2026): bloque discreto que solo
-  // aparece cuando hay un especial de Del autor publicado en los
+  // aparece cuando hay un especial de Ídolos publicado en los
   // ultimos 7 dias (la semana viva). Sin especial de la semana, no
   // se pinta nada y el orden de Inicio no se toca.
   function pintarDelAutorInicio(posts) {

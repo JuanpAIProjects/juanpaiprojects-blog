@@ -4,12 +4,16 @@
   <meta charset="UTF-8">
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
   <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
+  <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
   <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales.">
-  <meta name="jp-build" content="20261214-3">
+  <meta name="jp-build" content="20261214-4">
   <link rel="canonical" href="https://juanpaiprojects.com/">
+  <link rel="alternate" hreflang="es" href="https://juanpaiprojects.com/">
+  <link rel="alternate" hreflang="en" href="https://juanpaiprojects.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
   <meta property="og:title" content="JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales">
@@ -313,7 +317,8 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
    ================================================================ */
 .deck-pila{ position: relative; margin-bottom: 1.15rem; }.deck-carta{ position: absolute; inset: 0; border-radius: calc(var(--radio) + 6px); background: var(--crema-2); border: 1px solid var(--borde); }.deck-carta-1{ transform: translateY(9px) scale(0.982); opacity: 0.75; }.deck-carta-2{ transform: translateY(18px) scale(0.964); opacity: 0.45; }.deck-frente{ position: relative; z-index: 2; transition: border-color 0.3s ease, box-shadow 0.3s ease; }.deck-frente.deck-verde{ border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }.deck-siguiente{ font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }#actualizaciones .principal-vivo{ border-top: none; margin-top: 0; padding-top: 0.3rem; }#del-dia.anota-compacta{ padding-top: 1.3rem; padding-bottom: 1.3rem; }#del-dia.anota-compacta .dd-rejilla{ gap: 0.7rem; margin-top: 0.8rem; }</style><style>.ed-lista li,.ed-tambien-lista li{gap:0}.ed-hora{flex:none;min-width:3.6rem;margin-right:0.9rem}</style>
   <link rel="preload" as="style" href="assets/css/estilos.css?v=73" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=73"></noscript>
+  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=73">
+  <link rel="stylesheet" href="assets/css/idioma.css?v=1"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
@@ -356,7 +361,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 </style>
   <link rel="preload" as="style" href="assets/css/buscador.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/buscador.css?v=1"></noscript>
-  <link rel="preload" as="script" href="assets/js/main.js?v=70">
+  <link rel="preload" as="script" href="assets/js/main.js?v=71">
 
 <style id="temas-delautor-style">
 .temas-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--esp-4,16px);margin-top:var(--esp-4,16px)}
@@ -388,27 +393,29 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
         <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class="boton boton-solido nav-boton" href="#suscripcion">Suscribirme</a>
+      <a class="boton boton-solido nav-boton" href="#suscripcion"><span class="lg-es">Suscribirme</span><span class="lg-en">Subscribe</span></a>
       <nav class="nav" aria-label="Navegación principal">
-        <a class='nav-inicio' href='/'>Inicio</a>
+        <a class='nav-inicio' href='/'><span class="lg-es">Inicio</span><span class="lg-en">Home</span></a>
         <span class="nav-menu">
           <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
           <span class="nav-menu-panel" id="nav-menu-panel" hidden>
-          <a class="nav-menu-item" href="/archivo"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Archivo</span></span><span class="nav-menu-desc">El río completo de la casa y su archivo, mes a mes.</span></a>
-          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
-          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
-          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
-          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
-          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
-          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
-          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
+          <a class="nav-menu-item" href="/archivo"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Archivo</span></span><span class="nav-menu-desc"><span class="lg-es">El río completo de la casa y su archivo, mes a mes.</span><span class="lg-en">The house's full stream and its archive, month by month.</span></span></a>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc"><span class="lg-es">Tu contenido y tu operación, en automático.</span><span class="lg-en">Your content and your operation, on automatic.</span></span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc"><span class="lg-es">El examen de empresas, con datos oficiales.</span><span class="lg-en">The company exam, built on official filings.</span></span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc"><span class="lg-es">La puerta abierta: pide ayuda o un servicio a la medida.</span><span class="lg-en">The open door: ask for help or a custom service.</span></span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc"><span class="lg-es">Calculadoras que vuelven claros tus números.</span><span class="lg-en">Calculators that make your numbers clear.</span></span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc"><span class="lg-es">Retos para jugar el mercado sin arriesgar un peso.</span><span class="lg-en">Challenges to play the market without risking a cent.</span></span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc"><span class="lg-es">Pronósticos firmados que se califican en público.</span><span class="lg-en">Signed forecasts, graded in public.</span></span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc"><span class="lg-es">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span><span class="lg-en">A fact, a did-you-know, an anniversary, a quote and a tip: the note that opens the day.</span></span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc"><span class="lg-es">Los cinco newsletters de la casa, en un solo lugar.</span><span class="lg-en">The house's five newsletters, in one place.</span></span></a>
           </span>
         </span>
        <span class="tema-control" role="group" aria-label="Tema de la página">
-        <button type="button" class="tema-btn" data-tema-btn="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button>
-        <button type="button" class="tema-btn" data-tema-btn="oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>Oscuro</button>
-        <button type="button" class="tema-btn" data-tema-btn="sistema" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Sistema</button>
+        <button type="button" class="tema-btn" data-tema-btn="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="lg-es">Claro</span><span class="lg-en">Light</span></button>
+        <button type="button" class="tema-btn" data-tema-btn="oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg><span class="lg-es">Oscuro</span><span class="lg-en">Dark</span></button>
+        <button type="button" class="tema-btn" data-tema-btn="sistema" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lg-es">Sistema</span><span class="lg-en">System</span></button>
       </span>
+      </span>
+       <span class="lang-control" role="group" aria-label="Language / Idioma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><button type="button" class="lang-btn" data-lang-btn="es" aria-pressed="true">ES</button><button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="false">EN</button></span>
       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
       </nav>
     </div>
@@ -426,7 +433,8 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
          solo la tagline, y a la derecha la racha real de publicación,
          calculada por main.js desde posts.json (jamás escrita a mano). -->
     <div class="contenedor masthead-tag">
-      <p class="mast-tag">Noticias verificadas de IA, negocios y finanzas: qué pasó, por qué importa y qué hacer. <strong>Sin anestesia.</strong></p>
+      <p class="mast-tag"><span class="lg-es">Noticias verificadas de IA, negocios y finanzas: qué pasó, por qué importa y qué hacer. <strong>Sin anestesia.</strong></span><span class="lg-en">Verified AI, business and finance news: what happened, why it matters and what to do. <strong>No sugar-coating.</strong></span></p>
+      <p class="lg-en lang-honestidad">Posts and audio are published in Spanish. <a href="/en/">Money pages in English &rarr;</a></p>
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
     </div>
@@ -538,7 +546,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
         <div class="cinta-cab">
           <span class="cinta-sesion" id="cinta-sesion"></span>
           <span class="cinta-sello" id="cinta-sello"></span>
-          <span class="cinta-desc">El pulso de los mercados, de un vistazo</span>
+          <span class="cinta-desc"><span class="lg-es">El pulso de los mercados, de un vistazo</span><span class="lg-en">The pulse of the markets, at a glance</span></span>
         </div>
         <div class="cinta-items" id="cinta-items"></div>
       </div>
@@ -546,14 +554,14 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 
     <section class="contenedor revelar" aria-label="Mercados hoy">
       <div class="seccion-encabezado">
-        <h2>Mercados hoy</h2>
+        <h2><span class="lg-es">Mercados hoy</span><span class="lg-en">Markets today</span></h2>
         <span class="regla"></span>
-        <span class="mosaico-nota">Las cifras del día y, a un toque, el detalle</span> <span class="vivo-sello" id="mercado-sello"></span>
+        <span class="mosaico-nota"><span class="lg-es">Las cifras del día y, a un toque, el detalle</span><span class="lg-en">The day's figures, with the details one tap away</span></span> <span class="vivo-sello" id="mercado-sello"></span>
       </div>
       <div class="sesion-reloj" id="sesion-reloj">
-        <p class="sesion-reloj-linea"><span class="sesion-reloj-etq">Sesión en Nueva York</span> <strong class="sesion-reloj-nombre" id="sesion-nombre">Calculando…</strong> <span class="sesion-reloj-detalle" id="sesion-detalle"></span></p>
+        <p class="sesion-reloj-linea"><span class="sesion-reloj-etq"><span class="lg-es">Sesión en Nueva York</span><span class="lg-en">New York session</span></span> <strong class="sesion-reloj-nombre" id="sesion-nombre">Calculando…</strong> <span class="sesion-reloj-detalle" id="sesion-detalle"></span></p>
         <p class="sesion-reloj-sub" id="sesion-horas"></p>
-        <p class="sesion-reloj-nota">Precios del último refresco, con retraso: no son tiempo real.</p>
+        <p class="sesion-reloj-nota"><span class="lg-es">Precios del último refresco, con retraso: no son tiempo real.</span><span class="lg-en">Prices from the last refresh, delayed: not real-time.</span></p>
       </div>
       <div class="mercado" id="mercado" hidden>
         <p class="mercado-cabecera" id="mercado-fecha"></p>
@@ -603,7 +611,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
          Termómetro dentro del Tablero. -->
     <section class="seccion contenedor revelar" id="termometros" hidden aria-label="Termómetros del mercado">
       <div class="seccion-encabezado">
-        <h2>Termómetros</h2>
+        <h2><span class="lg-es">Termómetros</span><span class="lg-en">Thermometers</span></h2>
         <span class="regla"></span>
         <span class="mosaico-nota" id="termometros-sello"></span>
       </div>
@@ -699,15 +707,15 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 
     <section class="seccion contenedor revelar" aria-label="Los 10 que mueven el día">
       <div class="seccion-encabezado">
-        <h2>Los 10 que mueven el día</h2>
+        <h2><span class="lg-es">Los 10 que mueven el día</span><span class="lg-en">The 10 moving the day</span></h2>
         <span class="regla"></span>
-        <span class="mosaico-nota" data-movimientos-nota>Ranking por volumen relativo, movimiento del día y volumen total · Datos de la última sesión cerrada</span>
+        <span class="mosaico-nota" data-movimientos-nota><span class="lg-es">Ranking por volumen relativo, movimiento del día y volumen total · Datos de la última sesión cerrada</span><span class="lg-en">Ranked by relative volume, move of the day and total volume · Data from the last closed session</span></span>
       </div>
       <div class="mv-rejilla" data-movimientos>
         <p>El ranking del día se arma con cada refresco del blog: volumen relativo contra el promedio de 20 días, movimiento del día y volumen total, con la noticia que lo explica. Si estás leyendo esto sin que la lista cargue, el dato sellado más reciente está en camino: vuelve en unos minutos.</p>
       </div>
       <div class="arma-diez">
-        <h3 class="arma-diez-titulo">Arma tus 10</h3>
+        <h3 class="arma-diez-titulo"><span class="lg-es">Arma tus 10</span><span class="lg-en">Build your 10</span></h3>
         <p class="arma-diez-texto">La lista de arriba es la de la casa; la tuya la armas tú: sigue tus propios símbolos y mide cualquier acción con el semáforo de valuación.</p>
         <p class="arma-diez-enlaces"><a class='enlace-leer' href='/watchlist'>Arma tus Mis 10 con los de la casa y 40 símbolos más →</a><a class='enlace-leer' href='/accion-cara-o-barata'>¿Está cara o barata una acción? Calcúlalo →</a></p>
       </div>
@@ -716,7 +724,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 
     <section class="seccion contenedor revelar" id="mosaico" hidden>
       <div class="seccion-encabezado">
-        <h2>En seguimiento</h2>
+        <h2><span class="lg-es">En seguimiento</span><span class="lg-en">Tracking</span></h2>
         <span class="regla"></span>
         <span class="mosaico-nota">El escritorio vivo por temas: cada historia con su hora y su estado, alimentado por las mismas fuentes del radar de la casa. Toca «Detalle» en cada tema para ver fuentes y método.</span>
       </div>
@@ -724,15 +732,15 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
       <div class="temas-grid" id="temas-grid" aria-label="Escritorio vivo por temas"></div>
       <aside id="del-autor-inicio" hidden>
         <div class="da-inicio">
-          <p class="seccion-kicker">Del autor · especial de la semana</p>
+          <p class="seccion-kicker"><span class="lg-es">Ídolos · especial de la semana</span><span class="lg-en">Idols · special of the week</span></p>
           <p class="da-inicio-texto" id="del-autor-inicio-texto"></p>
-          <a class="enlace-leer" href="/del-autor">Ver el especial en Del autor →</a>
+          <a class="enlace-leer" href="/del-autor">Ver el especial en Ídolos →</a>
         </div>
       </aside>
     </section>
 
     <section class="contenedor revelar" id="actualizaciones" aria-label="Actualizaciones">
-          <div class="seccion-encabezado"><div><p class="seccion-kicker">Lo que se mueve hoy</p><h2>Actualizaciones</h2><span class="regla"></span><span class="mosaico-nota">El río del día: todo lo que se movió, en orden de hora, con su hora real.</span></div></div>
+          <div class="seccion-encabezado"><div><p class="seccion-kicker"><span class="lg-es">Lo que se mueve hoy</span><span class="lg-en">What's moving today</span></p><h2><span class="lg-es">Actualizaciones</span><span class="lg-en">Updates</span></h2><span class="regla"></span><span class="mosaico-nota"><span class="lg-es">El río del día: todo lo que se movió, en orden de hora, con su hora real.</span><span class="lg-en">The day's stream: everything that moved, in time order, with its real timestamp.</span></span></div></div>
       <div class="principal-vivo" id="principal-vivo" hidden>
           <ul class="ed-lista" id="principal-lista"></ul>
           <p class="ed-revision vivo-sello" id="actualizaciones-sello"></p>
@@ -747,8 +755,8 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
     <section class="seccion contenedor revelar anota-compacta" id="del-dia" hidden>
       <div class="seccion-encabezado">
         <div>
-          <p class="seccion-kicker">Para abrir el día</p>
-          <h2>La nota que abre el día</h2>
+          <p class="seccion-kicker"><span class="lg-es">Para abrir el día</span><span class="lg-en">To open the day</span></p>
+          <h2><span class="lg-es">La nota que abre el día</span><span class="lg-en">The note that opens the day</span></h2>
           <span class="regla"></span>
         </div>
       </div>
@@ -758,9 +766,9 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 
     <section class="seccion contenedor revelar" aria-label="El Juanpaverse">
       <div class="seccion-encabezado">
-        <h2>El Juanpaverse</h2>
+        <h2><span class="lg-es">El Juanpaverse</span><span class="lg-en">The Juanpaverse</span></h2>
         <span class="regla"></span>
-        <span class="mosaico-nota">Todo el universo Juanp, en un mapa: cada tarjeta, una puerta</span>
+        <span class="mosaico-nota"><span class="lg-es">Todo el universo Juanp, en un mapa: cada tarjeta, una puerta</span><span class="lg-en">The whole Juanp universe on one map: every card is a door</span></span>
       </div>
       <div class="spot deck" id="spot">
   <div class="deck-pila" id="deck-pila">
@@ -782,7 +790,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 <script>(function(){var S=[["Automatiza","/juanpautomatiza","Tu contenido y tu operación, en automático."],["Analisis","/juanpanalisis","El examen de empresas, con datos oficiales."],["Ayuda","/juanpayuda","La puerta abierta: pide ayuda o un servicio a la medida."],["Aclara","/herramientas","Calculadoras que vuelven claros tus números."],["Atina","/gimnasio","Retos para jugar el mercado sin arriesgar un peso."],["Afirma","/pronosticos","Pronósticos firmados que se califican en público."],["Anota","/del-dia","Dato, sabías que, efeméride, frase y tip: la nota que abre el día."]];var card=document.getElementById("spot-card"),nom=document.getElementById("spot-nombre"),des=document.getElementById("spot-desc"),sig=document.getElementById("deck-siguiente"),dots=document.querySelectorAll(".spot-dot");if(!card||!nom||!des)return;var i=0,t=null,verde=null;function show(n){i=(n+S.length)%S.length;card.classList.add("spot-fuera");setTimeout(function(){nom.innerHTML="Juanp<span class=\"nm-ap\">"+S[i][0]+"</span>";des.textContent=S[i][2];card.href=S[i][1];if(sig)sig.textContent="Sigue: Juanp"+S[(i+1)%S.length][0];dots.forEach(function(d,j){d.classList.toggle("activo",j===i)});card.classList.remove("spot-fuera");card.classList.add("deck-verde");clearTimeout(verde);verde=setTimeout(function(){card.classList.remove("deck-verde")},950);},180);}function play(){t=setInterval(function(){show(i+1)},3500)}function stop(){if(t)clearInterval(t);t=null}dots.forEach(function(d){d.addEventListener("click",function(e){e.preventDefault();stop();show(parseInt(d.dataset.i,10));play();})});var pila=document.getElementById("deck-pila"),x0=null;pila.addEventListener("touchstart",function(e){stop();x0=e.touches[0].clientX;},{passive:true});pila.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>42)show(i+(dx<0?1:-1));play();},{passive:true});var sp=document.getElementById("spot");sp.addEventListener("pointerenter",stop);sp.addEventListener("pointerleave",play);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)play();})();</script>
 
     <section class="buscador buscador-compacto" data-buscador data-modo="soluciones" data-compacto="1" aria-label="Buscador de soluciones">
-      <h2>¿Qué necesitas solucionar?</h2>
+      <h2><span class="lg-es">¿Qué necesitas solucionar?</span><span class="lg-en">What do you need solved?</span></h2>
       <p class="buscador-sub">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
       <div class="buscador-campo">
         <label class="sr-solo" for="buscador-input-compacto" style="position:absolute;left:-9999px;">¿Qué necesitas solucionar?</label>
@@ -901,13 +909,13 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
     <section class="seccion contenedor revelar" id="suscripcion">
       <div class="suscripcion">
         <div class="suscripcion-texto">
-          <h2>Los newsletters de la casa, en tu correo</h2>
+          <h2><span class="lg-es">Los newsletters de la casa, en tu correo</span><span class="lg-en">The house newsletters, in your inbox</span></h2>
           <p>Cinco modalidades, un solo formulario: eliges el ritmo y las extras, y entras a las listas que marques. Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
       <!-- BLOQUE IMÁN ESTÁNDAR (Brecha 1, 7 dic 2026): promesa canónica verbatim, ruta única de captura -->
       <section class="bloque-iman" aria-label="Pide tu Juanpanalisis gratis">
         <p style="margin: 0 0 .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: var(--verde, #1D6A4A);">JUANPANALISIS &middot; EL IM&Aacute;N DE LA CASA</p>
         <p style="margin: 0 0 1rem; color: var(--tinta, #00343F);">Pide tu Juanpanalisis gratis: el examen de calidad de negocio de la empresa que traes en la mira, calificado de 0 a 100 desde sus reportes oficiales entregados a la SEC. Te llega por correo en 24 a 48 horas.</p>
-        <a class='boton boton-solido' href='https://juanpaiprojects.com/juanpanalisis'>Pedir mi Juanpanalisis gratis</a>
+        <a class='boton boton-solido' href='https://juanpaiprojects.com/juanpanalisis'><span class="lg-es">Pedir mi Juanpanalisis gratis</span><span class="lg-en">Get my free Juanpanalisis</span></a>
       </section>
 
           <p style="margin-top: 1rem;">¿Primera vez? <a href="/archivo">Lee la edición de hoy →</a></p>
@@ -940,7 +948,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
                   <div class="sib-radiobutton-group sib-form-block" data-required="true">
                     <div class="form__entry entry_mcq">
                       <div class="form__label-row">
-                        <label class="entry__label" for="FRECUENCIA" data-required="*">Frecuencia</label>
+                        <label class="entry__label" for="FRECUENCIA" data-required="*"><span class="lg-es">Frecuencia</span><span class="lg-en">Frequency</span></label>
                         <div>
                           <div class="entry__choice">
                             <label>
@@ -990,13 +998,13 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
                   <div class="sib-input sib-form-block">
                     <div class="form__entry entry_block">
                       <div class="form__label-row">
-                        <label class="entry__label" for="EMAIL" data-required="*">Tu correo</label>
+                        <label class="entry__label" for="EMAIL" data-required="*"><span class="lg-es">Tu correo</span><span class="lg-en">Your email</span></label>
                         <div class="entry__field">
                           <input class="input" type="email" id="EMAIL" name="EMAIL" autocomplete="email" value="" placeholder="tunombre@correo.com" data-required="true" required>
                         </div>
                       </div>
                       <label class="entry__error entry__error--primary"></label>
-                      <label class="entry__specification">Sin spam y sin vender tu correo a nadie; date de baja cuando quieras.</label>
+                      <label class="entry__specification"><span class="lg-es">Sin spam y sin vender tu correo a nadie; date de baja cuando quieras.</span><span class="lg-en">No spam, and your email is never sold; unsubscribe anytime.</span></label>
                     </div>
                   </div>
                   <div class="sib-form-block">
@@ -1025,16 +1033,16 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
         <a aria-label='JuanpAI Projects — Inicio' class='pie-logo' href='/'>
           <img src="assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="256" height="256">
         </a>
-        <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
+        <p class="pie-tag"><span class="lg-es">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</span><span class="lg-en">Verified news and AI applied to business and personal projects, plus personal finance and motivation: it is all a system. One fact, one tool and the step-by-step to apply it, every day. No sugar-coating.</span></p>
       </div>
       <div>
-        <p class="pie-titulo">El blog</p>
+        <p class="pie-titulo"><span class="lg-es">El blog</span><span class="lg-en">The blog</span></p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
           <a href='/archivo'>JuanpArchivo</a>
-          <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/contacto'>Contacto</a>
-          <a href='/asi-verificamos'>Así verificamos</a>
-          <a href='/aviso-privacidad'>Aviso de privacidad</a>
+          <a href='/empieza-aqui'><span class="lg-es">Empieza aquí</span><span class="lg-en">Start here</span></a>
+          <a href='/contacto'><span class="lg-es">Contacto</span><span class="lg-en">Contact</span></a>
+          <a href='/asi-verificamos'><span class="lg-es">Así verificamos</span><span class="lg-en">How we verify</span></a>
+          <a href='/aviso-privacidad'><span class="lg-es">Aviso de privacidad</span><span class="lg-en">Privacy notice</span></a>
           <a href='/juanpautomatiza'>JuanpAutomatiza</a>
           <a href='/juanpanalisis'>JuanpAnalisis</a>
           <a href='/juanpayuda'>JuanpAyuda</a>
@@ -1055,11 +1063,11 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
     </div>
     <div class="contenedor pie-base">
       <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
-      <p>Escrito desde proyectos reales, no desde un escritorio de consultoría.</p>
+      <p><span class="lg-es">Escrito desde proyectos reales, no desde un escritorio de consultoría.</span><span class="lg-en">Written from real projects, not from a consulting desk.</span></p>
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=70"></script>
+  <script defer src="assets/js/main.js?v=71"></script>
   <script src="assets/js/novedades.js?v=2" defer></script>
   <script defer src="assets/js/movimientos.js?v=5"></script>
   <script defer src="assets/js/termometros.js?v=5"></script>
@@ -1131,5 +1139,6 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 <script defer src="assets/js/prefetch.js?v=1"></script>
   <script src="assets/js/buscador.js?v=1" defer></script>
 <script src="assets/js/tema.js?v=1" defer></script>
+<script src="assets/js/idioma.js?v=1" defer></script>
 </body>
 </html>
