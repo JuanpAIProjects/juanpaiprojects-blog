@@ -2984,6 +2984,10 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
    CLS: la cinta y la historia principal nacen [hidden] y se
    desocultan cuando su JSON llega; sin reserva, su aparicion
    empujaba TODO lo de abajo (CLS medido 0.033-0.144, inestable).
+   AJUSTE 14 dic 2026: la reserva del heroe sube a 29/27/28rem —
+   la altura pintada tipica del articulo (sello+titular+bajada+
+   leer) medida contra el contenido vigente; con 12/14rem el
+   desocultado empujaba cinta y mercados (CLS 0.264 en PSI).
    La seccion reserva la altura tipica mientras el bloque sigue
    oculto; si el dato no llega, main.js marca la seccion con
    .sin-reserva y la reserva cae a 0 (sin dato, sin hueco: la
@@ -2994,11 +2998,14 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
    ============================================================ */
 section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva) { min-height: 5.4rem; }
 section[aria-label="Cinta de mercados"].sin-reserva { min-height: 0; }
-section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 12rem; }
+section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 29rem; }
 section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 @media (max-width: 620px) {
   section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva) { min-height: 6.4rem; }
-  section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 14rem; }
+  section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 27rem; }
+}
+@media (max-width: 430px) {
+  section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva) { min-height: 28rem; }
 }
 
 /* ============================================================

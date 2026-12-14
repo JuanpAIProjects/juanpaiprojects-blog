@@ -1056,7 +1056,17 @@
     function traer(nombre) {
       return cargarJSON(nombre).catch(function () { return null; });
     }
-    Promise.all([traer("en-desarrollo.json"), traer("ultima-hora.json")]).then(function (rs) {
+    // PINTOR ÚNICO DEL HÉROE (14 dic 2026): si el pintor temprano de
+    // index.html ya pintó el héroe con los datos que el <head> bajó
+    // (window.__jpDatosHeroe), se trabaja sobre esa misma copia y el
+    // héroe NO se repinta: re-escribir el titular lo vuelve a
+    // presentar y el navegador toma esa segunda pintada como el LCP
+    // (regresión medida el 14 dic: LCP 5.9 s con doble pintada).
+    var jpStash = window.__jpDatosHeroe || null;
+    if (window.__jpHeroe && window.__jpHeroe.vacio) return;
+    var promDatos = jpStash ? Promise.resolve([jpStash.ed, jpStash.uh])
+      : Promise.all([traer("en-desarrollo.json"), traer("ultima-hora.json")]);
+    promDatos.then(function (rs) {
       var ed = rs[0], uh = rs[1];
       var edHoy = ed && ed.titulo && ed.fecha === hoyMX ? ed : null;
       var uhHoy = uh && uh.titulo && uh.url && uh.fecha === hoyMX ? uh : null;
@@ -1101,6 +1111,16 @@
       // nombra la sección y la fecha del día, literal: «Post del
       // día · domingo 13 de diciembre». La hora vive en
       // Actualizaciones, no en el chip.
+      // El temprano ya pintó este mismo titular: el héroe queda
+      // intacto y solo se actualiza el sello de Actualizaciones,
+      // que vive fuera del héroe.
+      if (jpStash && window.__jpHeroe && window.__jpHeroe.titulo === titular) {
+        var selloActT = document.getElementById("actualizaciones-sello");
+        if (selloActT && edUsar && ((Array.isArray(edUsar.actualizaciones) && edUsar.actualizaciones.length) || ultH)) {
+          selloActT.textContent = "Última actualización: " + (edUsar.fecha ? fechaRio(edUsar.fecha) : "") + (ultH ? " · " + ultH : "");
+        }
+        return;
+      }
       sello.textContent = "Post del día";
       horaEl.textContent = " · " + fechaDiaLarga(fechaSello);
       titEl.textContent = titular;
