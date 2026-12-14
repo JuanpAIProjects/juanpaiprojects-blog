@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales.">
-  <meta name="jp-build" content="20261214-9">
+  <meta name="jp-build" content="20261214-10">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <link rel="alternate" hreflang="es" href="https://juanpaiprojects.com/">
   <link rel="alternate" hreflang="en" href="https://juanpaiprojects.com/en/">
@@ -458,24 +458,28 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
 
     <!-- HISTORIA PRINCIPAL (rediseño «portada de medio», 4 dic 2026):
          el hecho mayor del día en grande — titular display, bajada y
-         sello con hora — con «En desarrollo» FUSIONADO dentro como su
-         línea de actualizaciones en vivo (formato live-blog), ya no
-         como tarjeta separada. Se pinta desde en-desarrollo.json y
-         ultima-hora.json con la regla de precedencia de la casa: si
-         la banda de última hora trae el hecho más reciente del día,
-         su titular manda como principal y En desarrollo queda como
-         la línea en vivo debajo. Sin hecho de hoy, el bloque no
-         aparece: la portada abre con el río. El texto de respaldo
-         del titular es un rótulo neutro sin hecho («La historia del
-         día»): el titular real solo entra con el dato de hoy, jamás
-         queda un titular de otro día escrito en el HTML (barrido de
-         congelados, 9 dic 2026). -->
+         sello con hora — con «En desarrollo» FUSIONADO como su línea
+         de actualizaciones en vivo (formato live-blog) en la sección
+         Actualizaciones. HORNEADO (14 dic 2026, LCP ronda 3): este
+         <article> nace PINTADO en el HTML con la historia que eligen
+         en-desarrollo.json y ultima-hora.json al momento de publicar
+         el index (blog-recursos/hornear-heroe.py, réplica exacta de
+         la selección del pintor, precedencia de banda incluida), para
+         que el titular —el LCP de la portada— pinte con el primer
+         pintado y no tras la compuerta del script y sus JSON. El
+         pintor temprano queda como refrescador: si los JSON ya
+         traen otra historia, la actualiza en el sitio; si no eligen
+         ninguna, el horneado deja el rótulo neutro oculto, como
+         siempre. La fecha que se lee es la de la historia, jamás un
+         titular de otro día disfrazado de hoy. Puerta: check_lcp_heroe
+         en qc-visible.py reprueba el héroe hidden y el titular
+         horneado que no coincida con los JSON. -->
     <section class="contenedor" aria-label="Historia principal">
-      <article class="principal" id="principal" hidden>
-        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">Hoy</span><span class="principal-hora" id="principal-hora"></span></p>
-        <h1 class="principal-titulo" id="principal-titulo">La historia del día</h1>
-        <p class="principal-bajada" id="principal-bajada" hidden></p>
-        <p class="principal-leer" id="principal-leer" hidden><a class="enlace-leer" id="principal-enlace" href="#"></a></p>
+      <article class="principal" id="principal">
+        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">Post del día</span><span class="principal-hora" id="principal-hora"> · domingo 13 de diciembre</span></p>
+        <h1 class="principal-titulo" id="principal-titulo">66 días no es una promesa, es una mediana: lo que un hábito tarda de verdad en volverse automático</h1>
+        <p class="principal-bajada" id="principal-bajada">La mediana medida por Lally y su equipo de University College London para que un hábito se vuelva automático fue 66 días, no 21 — con un rango de 18 a 254 días y un plan de 66 días listo para copiar.</p>
+        <p class="principal-leer" id="principal-leer"><a class="enlace-leer" id="principal-enlace" href="/posts/2026-12-13-habito-66-dias.html">Leer el post completo →</a></p>
         
       </article>
     </section>
@@ -496,13 +500,14 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
          es el Termómetro. Si el fetch falla o el JSON viene vacío,
          el bloque queda oculto: nunca cifras sin fecha. -->
     <script>
-/* PINTOR TEMPRANO DEL HÉROE (13 dic 2026): la historia del día se
-   pinta en cuanto llegan los JSON precargados, sin esperar a que
-   main.js (131 KB al final del body) baje y ejecute. Pinta lo mismo
-   que pintarPrincipal y deja constancia en window.__jpHeroe:
-   main.js NO repinta el héroe (pintor único, 14 dic 2026) —
-   repintarlo re-presentaba el titular y el navegador tomaba esa
-   segunda pintada como el LCP (5.9 s medidos el 14 dic). */
+/* REFRESCADOR DEL HÉROE (13 dic 2026; ronda 3 el 14 dic 2026): el
+   héroe nace HORNEADO en el HTML (hornear-heroe.py) y este script
+   solo lo refresca si en-desarrollo.json / ultima-hora.json traen
+   otra historia que la horneada; con la misma historia no toca el
+   DOM (cortocircuito yaHorneado), porque reescribir el titular
+   creaba una segunda pintada que el navegador tomaba como LCP.
+   Deja constancia en window.__jpHeroe: main.js NO repinta el héroe
+   (pintor único, 14 dic 2026). */
 (function () {
   var caja = document.getElementById("principal");
   if (!caja) return;
@@ -526,6 +531,15 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
     var ultH="";
     if(edUsar){var cand=[];(Array.isArray(edUsar.actualizaciones)?edUsar.actualizaciones:[]).forEach(function(a){if(a&&a.hora)cand.push(a.hora);});var sg=Array.isArray(edUsar.seguimiento)?edUsar.seguimiento:(Array.isArray(edUsar.tambien)?edUsar.tambien:[]);sg.forEach(function(s){if(s&&s.hora&&(!s.fecha||s.fecha===edUsar.fecha))cand.push(s.hora);});cand.sort();ultH=cand.length?cand[cand.length-1]:"";}
     var banda=!!(uhHoy&&(!edHoy||(uhHoy.hora||"")>ultH));
+    /* RONDA 3 LCP (14 dic 2026): el héroe nace HORNEADO en el
+       HTML (hornear-heroe.py) con esta misma selección; si los
+       JSON eligen la historia ya horneada, este refrescador NO
+       reescribe el titular — la primera pintada ya es la del
+       LCP y no hay segunda pintada que lo mueva. */
+    var titHor=banda?uhHoy.titulo:edUsar.titulo;
+    var horaHor=" · "+larga(edHoy||!edUsar?hoy:edUsar.fecha);
+    var yaHorneado=!caja.hidden&&document.getElementById("principal-titulo").textContent===titHor&&document.getElementById("principal-hora").textContent===horaHor;
+    if(!yaHorneado){
     document.getElementById("principal-sello").textContent="Post del día";
     document.getElementById("principal-hora").textContent=" · "+larga(edHoy||!edUsar?hoy:edUsar.fecha);
     document.getElementById("principal-titulo").textContent=banda?uhHoy.titulo:edUsar.titulo;
@@ -537,6 +551,7 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
       if(/^https?:\/\//.test(url)){en.href=url;en.target="_blank";en.rel="noopener";en.textContent=/twitter\.com|x\.com/.test(url)?"Seguir la historia en X →":"Seguir la historia →";}
       else{en.href="/"+url.replace(/^\//,"");en.textContent="Leer el post completo →";}
       document.getElementById("principal-leer").hidden=false;}
+    }
     if(edUsar&&!banda){
       var lista=document.getElementById("principal-lista");
       lista.innerHTML="";
