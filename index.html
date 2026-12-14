@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales.">
-  <meta name="jp-build" content="20261214-1">
+  <meta name="jp-build" content="20261214-2">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -464,25 +464,30 @@ section[aria-label="Cinta de mercados"]:has(> .cinta[hidden]):not(.sin-reserva){
     var ed=rs[0],uh=rs[1];
     var edHoy=ed&&ed.titulo&&ed.fecha===hoy?ed:null;
     var uhHoy=uh&&uh.titulo&&uh.url&&uh.fecha===hoy?uh:null;
-    if(!edHoy&&!uhHoy){caja.hidden=true;if(caja.parentElement)caja.parentElement.classList.add("sin-reserva");return;}
+    /* Respaldo de apertura (14 dic 2026), idéntico a pintarPrincipal:
+       antes de la producción del día se pinta la historia vigente
+       más reciente con SU fecha; jamás se oculta un héroe pintado. */
+    var edUsar=edHoy||(ed&&ed.titulo&&ed.fecha&&ed.fecha<=hoy?ed:null);
+    if(!edUsar&&!uhHoy){caja.hidden=true;if(caja.parentElement)caja.parentElement.classList.add("sin-reserva");return;}
     var ultH="";
-    if(edHoy){var cand=[];(Array.isArray(edHoy.actualizaciones)?edHoy.actualizaciones:[]).forEach(function(a){if(a&&a.hora)cand.push(a.hora);});var sg=Array.isArray(edHoy.seguimiento)?edHoy.seguimiento:(Array.isArray(edHoy.tambien)?edHoy.tambien:[]);sg.forEach(function(s){if(s&&s.hora&&(!s.fecha||s.fecha===edHoy.fecha))cand.push(s.hora);});cand.sort();ultH=cand.length?cand[cand.length-1]:"";}
+    if(edUsar){var cand=[];(Array.isArray(edUsar.actualizaciones)?edUsar.actualizaciones:[]).forEach(function(a){if(a&&a.hora)cand.push(a.hora);});var sg=Array.isArray(edUsar.seguimiento)?edUsar.seguimiento:(Array.isArray(edUsar.tambien)?edUsar.tambien:[]);sg.forEach(function(s){if(s&&s.hora&&(!s.fecha||s.fecha===edUsar.fecha))cand.push(s.hora);});cand.sort();ultH=cand.length?cand[cand.length-1]:"";}
     var banda=!!(uhHoy&&(!edHoy||(uhHoy.hora||"")>ultH));
     document.getElementById("principal-sello").textContent="Post del día";
-    document.getElementById("principal-hora").textContent=" · "+larga(hoy);
-    document.getElementById("principal-titulo").textContent=banda?uhHoy.titulo:edHoy.titulo;
-    var baj=edHoy?(edHoy.resumen||""):"";
+    document.getElementById("principal-hora").textContent=" · "+larga(edHoy||!edUsar?hoy:edUsar.fecha);
+    document.getElementById("principal-titulo").textContent=banda?uhHoy.titulo:edUsar.titulo;
+    var baj=(edUsar&&!banda)?(edUsar.resumen||""):"";
     var bajEl=document.getElementById("principal-bajada");
     if(baj){bajEl.textContent=baj;bajEl.hidden=false;}
-    var url=banda?uhHoy.url:(edHoy.url||"");
+    var url=banda?uhHoy.url:(edUsar.url||"");
     if(url){var en=document.getElementById("principal-enlace");
       if(/^https?:\/\//.test(url)){en.href=url;en.target="_blank";en.rel="noopener";en.textContent=/twitter\.com|x\.com/.test(url)?"Seguir la historia en X →":"Seguir la historia →";}
       else{en.href="/"+url.replace(/^\//,"");en.textContent="Leer el post completo →";}
       document.getElementById("principal-leer").hidden=false;}
-    if(edHoy){
+    if(edUsar&&!banda){
       var lista=document.getElementById("principal-lista");
-      var acts=(Array.isArray(edHoy.actualizaciones)?edHoy.actualizaciones:[]).slice(-6).reverse();
-      acts.forEach(function(a){var li=document.createElement("li");var h=document.createElement("span");h.className="ed-hora";h.textContent=(a.fecha&&a.fecha!==edHoy.fecha?corta(a.fecha)+" · ":"")+(a.hora||"");var tx=document.createElement("span");tx.textContent=a.texto||"";li.appendChild(h);li.appendChild(tx);lista.appendChild(li);});
+      lista.innerHTML="";
+      var acts=(Array.isArray(edUsar.actualizaciones)?edUsar.actualizaciones:[]).slice(-6).reverse();
+      acts.forEach(function(a){var li=document.createElement("li");var h=document.createElement("span");h.className="ed-hora";h.textContent=(a.fecha&&a.fecha!==edUsar.fecha?corta(a.fecha)+" · ":"")+(a.hora||"");var tx=document.createElement("span");tx.textContent=a.texto||"";li.appendChild(h);li.appendChild(tx);lista.appendChild(li);});
       if(acts.length)document.getElementById("principal-vivo").hidden=false;
     }
     caja.hidden=false;
