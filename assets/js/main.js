@@ -359,7 +359,15 @@
           linea: corta(u.texto, 170),
           cuando: (u.fecha ? fechaRio(u.fecha) : "") + (u.hora ? " · " + u.hora : "") });
       });
-      if (!tarjetas.length) { seccion.hidden = true; return; }
+      var selloSeg = document.getElementById("mosaico-sello");
+      if (selloSeg) {
+        var candSeg = [];
+        Object.keys(segs).forEach(function (k) { var s2 = segs[k]; (Array.isArray(s2 && s2.actualizaciones) ? s2.actualizaciones : []).forEach(function (a) { if (a && a.fecha) candSeg.push(a.fecha + " " + (a.hora || "")); }); if (s2 && s2.cierre && s2.cierre.fecha) candSeg.push(s2.cierre.fecha + " " + (s2.cierre.hora || "")); });
+        if (ed && Array.isArray(ed.seguimiento)) ed.seguimiento.forEach(function (h) { if (h && h.hora) candSeg.push((ed.fecha || "") + " " + h.hora); });
+        candSeg.sort();
+        if (candSeg.length) { var cu = candSeg[candSeg.length - 1].split(" "); selloSeg.textContent = "· Última actualización: " + (cu[0] ? fechaRio(cu[0]) : "") + (cu[1] ? " · " + cu[1] : ""); }
+      }
+      if (!tarjetas.length) { var tg0 = document.getElementById("temas-grid"); if (!tg0 || !tg0.children.length) seccion.hidden = true; return; }
       // COMPACTO SIN HUECOS (10 dic 2026): con 1–2 tarjetas la
       // cuadrícula se compacta a una columna contenida; jamás una
       // tarjeta sola flotando en una fila de tres con hueco al lado.
@@ -385,6 +393,218 @@
       }).join("");
       seccion.hidden = false;
     }).catch(function () { seccion.hidden = true; });
+  }
+
+
+  // ESCRITORIO VIVO POR TEMAS (14 dic 2026, orden de Juanpa; Sistema
+  // Editorial Unico SS10.6): «En seguimiento» se convierte en un
+  // escritorio por temas — IA hoy, Finanzas y mercados, Economia y
+  // Mundo que impacta — con notas vivas con hora real y estado,
+  // alimentadas por las MISMAS fuentes del radar de la casa que ya
+  // producen posts.json, en-desarrollo.json y seguimientos.json
+  // (cero fuentes nuevas). Doble capa (SS11.2): nombre claro +
+  // descripcion de una linea visibles para el novato; fuentes,
+  // ventana y metodo en el Detalle, a un toque, para el experto.
+  // Si un tema no tiene nada vivo hoy, muestra su ultima nota
+  // fechada: jamas vacio ni inventado.
+  var TEMAS_DESK = [
+    { id: "ia", nombre: "IA hoy", desc: "Lo último de la inteligencia artificial: modelos, chips y las empresas que los venden." },
+    { id: "finanzas", nombre: "Finanzas y mercados", desc: "Bolsa, tasas y los precios que mueven tu dinero, con su lectura del día." },
+    { id: "economia", nombre: "Economía", desc: "Inflación, empleo y crecimiento: los datos que explican el rumbo del dinero." },
+    { id: "mundo", nombre: "Mundo que impacta", desc: "Política y hechos globales solo en cuanto pegan en la IA, las finanzas o la economía." }
+  ];
+  function temaDeNota(texto, temaCampo) {
+    var t = (String(temaCampo || "") + " " + String(texto || "")).toLowerCase();
+    if (/bad bunny|benito|messi|\bmarvel\b|avengers/.test(t)) return "";
+    if (/china|congreso|senado|\bg20\b|arancel|bloqueo/.test(t)) return "mundo"; // politica global que impacta a la IA y los mercados
+    if (/reporta|resultados trimestrales/.test(t) && !/anthropic|openai/.test(t)) return "finanzas";
+    if (/inteligencia artificial|\bia\b|chips?|anthropic|openai|gemini|claude|nvidia|agentes|tecnolog/.test(t)) return "ia";
+    if (/mercado|bolsa|acci[oó]n|acciones|fed\b|kalshi|polymarket|term[oó]metro|micron|oracle|invers|nasdaq|s&p|dow\b|ticker/.test(t)) return "finanzas";
+    if (/econom|inflaci[oó]n|\bpib\b|empleo|recesi[oó]n|arancel|tasas de inter/.test(t)) return "economia";
+    if (/mundo|global|g20|china|ee\. ?uu|estados unidos|guerra|elecci|pol[ií]tic|congreso|senado|trump/.test(t)) return "mundo";
+    var tc = String(temaCampo || "");
+    if (/^IA|IA /.test(tc)) return "ia";
+    if (/mercado|finanzas/i.test(tc)) return "finanzas";
+    if (/econom/i.test(tc)) return "economia";
+    if (/ciberseguridad/i.test(tc)) return "ia";
+    if (/negocios/i.test(tc)) return "finanzas";
+    return ""; // sin tema del escritorio (motivacion, herramientas, finanzas personales): no se rellena
+  }
+  function pintarEscritorioTemas(posts) {
+    var grid = document.getElementById("temas-grid");
+    var seccion = document.getElementById("mosaico");
+    if (!grid || !Array.isArray(posts)) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    function traer(nombre) { return cargarJSON(nombre).catch(function () { return null; }); }
+    Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json"), traer("macro.json")]).then(function (rs) {
+      var ed = rs[0], segs = rs[1] || {}, macro = rs[2];
+      var notas = [];
+      // Economia con datos duros de la casa: macro.json (FRED via la
+      // Terminal) — tasa de la Fed, inflacion y desempleo, cada uno
+      // con la fecha real de su dato.
+      if (macro && Array.isArray(macro.items)) {
+        macro.items.forEach(function (it) {
+          if (!it || !/tasa de la fed|inflaci|desempleo/i.test(it.etiqueta || "")) return;
+          notas.push({ tema: "economia", titulo: it.etiqueta + ": " + (it.valor || ""),
+            estado: "Dato de FRED (Fed de St. Louis) vía la Terminal de la casa, con cadencia " + (it.cadencia || "—") + ".",
+            fecha: it.fecha || macro.generado || "", hora: "", url: "" });
+        });
+      }
+      function corta2(texto, n) {
+        texto = String(texto || "").replace(/\s+/g, " ").trim();
+        return texto.length > n ? texto.slice(0, n - 1).trim() + "…" : texto;
+      }
+      // Hilos vivos de la historia principal (en-desarrollo.json)
+      if (ed && Array.isArray(ed.seguimiento)) {
+        ed.seguimiento.forEach(function (h) {
+          if (!h || !h.titulo) return;
+          var tema = temaDeNota(h.titulo + " " + (h.estado || ""), "");
+          if (!tema) return;
+          notas.push({ tema: tema, titulo: h.titulo, estado: corta2(h.estado, 150),
+            fecha: h.fecha || ed.fecha || "", hora: h.hora || "", url: h.url || "" });
+        });
+      }
+      // Actualizaciones asentadas de historias abiertas (seguimientos.json)
+      Object.keys(segs).forEach(function (clave) {
+        var s = segs[clave];
+        if (!s || s.cierre || !Array.isArray(s.actualizaciones) || !s.actualizaciones.length) return;
+        var post = null;
+        posts.forEach(function (p) {
+          if (p && p.url && p.url.replace(/^posts\//, "").replace(/\.html$/, "") === clave) post = p;
+        });
+        if (!post) return;
+        var u = s.actualizaciones[s.actualizaciones.length - 1];
+        var tema = temaDeNota(post.titulo, post.tema);
+        if (!tema) return;
+        notas.push({ tema: tema, titulo: post.titulo, estado: corta2(u.texto, 150),
+          fecha: u.fecha || post.fecha || "", hora: u.hora || "", url: post.url });
+      });
+      // Piezas publicadas (posts.json): la nota es la pieza, su estado su resumen
+      posts.forEach(function (p) {
+        if (!p || !p.url || !p.titulo || p.seccion === "del-autor") return;
+        var tema = temaDeNota(p.titulo, p.tema);
+        if (!tema) return;
+        notas.push({ tema: tema, titulo: p.titulo, estado: corta2(p.resumen, 150),
+          fecha: p.fecha || "", hora: "", url: p.url });
+      });
+      // Dedupe por titulo y orden cronologico descendente
+      var vistos = {}, unicas = [];
+      notas.forEach(function (n) {
+        var k = n.titulo.toLowerCase();
+        if (vistos[k]) return; vistos[k] = true; unicas.push(n);
+      });
+      unicas.sort(function (a, b) {
+        var ka = (a.fecha || "") + " " + (a.hora || ""), kb = (b.fecha || "") + " " + (b.hora || "");
+        return ka < kb ? 1 : (ka > kb ? -1 : 0);
+      });
+      var html = TEMAS_DESK.map(function (tema) {
+        var delTema = unicas.filter(function (n) { return n.tema === tema.id; }).slice(0, 3);
+        if (!delTema.length) return "";
+        var vivasHoy = delTema.some(function (n) { return n.fecha === hoyMX; });
+        var items = delTema.map(function (n) {
+          var cuando = (n.fecha ? fechaRio(n.fecha) : "") + (n.hora ? " · " + n.hora : "");
+          var etiqueta = (n.fecha === hoyMX ? "Hoy" : "Última nota") + (cuando ? " · " + cuando : "");
+          var tituloHtml = n.url
+            ? '<a href="' + esc(base() + n.url) + '">' + esc(n.titulo) + "</a>"
+            : "<a>" + esc(n.titulo) + "</a>";
+          return '<li class="tema-nota"><span class="tema-meta">' + esc(etiqueta) + "</span>" +
+            tituloHtml + (n.estado ? '<p class="tema-estado">' + esc(n.estado) + "</p>" : "") + "</li>";
+        }).join("");
+        var ventana = delTema[delTema.length - 1].fecha
+          ? "Ventana: notas del " + fechaRio(delTema[delTema.length - 1].fecha) + " al " + fechaRio(delTema[0].fecha) + ". "
+          : "";
+        return '<article class="tema-bloque"><h3>' + esc(tema.nombre) + "</h3>" +
+          '<p class="tema-desc">' + esc(tema.desc) + "</p>" +
+          '<ul class="tema-notas">' + items + "</ul>" +
+          '<details class="tema-detalle"><summary>Detalle</summary><p>' + esc(ventana) +
+          "Fuentes: las mismas del radar de la casa que alimentan el generador de las 10:16 y el breaking — tendencias de Google y de X/TikTok, Finnhub, SEC EDGAR y los mercados de predicción Kalshi y Polymarket. " +
+          (vivasHoy ? "Este tema tiene notas vivas de hoy." : "Hoy este tema no se movió: se muestra su última nota fechada, sin rellenar.") +
+          "</p></details></article>";
+      }).join("");
+      if (!html) return;
+      grid.innerHTML = html;
+      var mosaGrid = document.getElementById("mosaico-grid");
+      if (mosaGrid) mosaGrid.hidden = true; // el escritorio por temas ES ahora el contenido de la seccion
+      if (seccion) seccion.hidden = false;
+    }).catch(function () { /* sin datos: queda el mosaico clasico */ });
+  }
+
+  // EL RIO DEL DIA (14 dic 2026): «Actualizaciones» como cronologia
+  // inversa de todo lo que se movio hoy y ayer, con timestamps
+  // reales de en-desarrollo.json y seguimientos.json, y sello
+  // visible de la ultima actualizacion. Sin hora real no se inventa:
+  // la pieza del dia sin hora asentada entra solo con su fecha.
+  function pintarRioDia(posts) {
+    var caja = document.getElementById("rio-dia");
+    var lista = document.getElementById("rio-dia-lista");
+    if (!caja || !lista || !Array.isArray(posts)) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    var fA = partirFecha(hoyMX);
+    var dA = new Date(Date.UTC(fA.anio, fA.mes, fA.dia)); dA.setUTCDate(dA.getUTCDate() - 1);
+    function isoDe(d) {
+      var mm = String(d.getUTCMonth() + 1), dd = String(d.getUTCDate());
+      return d.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
+    }
+    var ayerMX = isoDe(dA);
+    function esDia(f) { return f === hoyMX || f === ayerMX; }
+    function traer(nombre) { return cargarJSON(nombre).catch(function () { return null; }); }
+    Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json")]).then(function (rs) {
+      var ed = rs[0], segs = rs[1] || {};
+      var entradas = [], vistos = {};
+      function agregar(fecha, hora, texto) {
+        if (!fecha || !esDia(fecha) || !texto) return;
+        var k = (texto || "").slice(0, 80).toLowerCase();
+        if (vistos[k]) return; vistos[k] = true;
+        entradas.push({ fecha: fecha, hora: hora || "", texto: texto });
+      }
+      if (ed && Array.isArray(ed.actualizaciones)) {
+        ed.actualizaciones.forEach(function (a) { agregar(a.fecha || ed.fecha, a.hora, a.texto); });
+      }
+      Object.keys(segs).forEach(function (clave) {
+        var s = segs[clave];
+        if (!s || !Array.isArray(s.actualizaciones)) return;
+        s.actualizaciones.forEach(function (u) { agregar(u.fecha, u.hora, u.texto); });
+        if (s.cierre) agregar(s.cierre.fecha, s.cierre.hora, s.cierre.desenlace);
+      });
+      entradas.sort(function (a, b) {
+        var ka = a.fecha + " " + a.hora, kb = b.fecha + " " + b.hora;
+        return ka < kb ? 1 : (ka > kb ? -1 : 0);
+      });
+      entradas = entradas.slice(0, 8);
+      if (!entradas.length) return;
+      lista.innerHTML = entradas.map(function (e) {
+        var h = (e.fecha !== hoyMX ? fechaCorta(e.fecha) + " · " : "") + (e.hora || "");
+        return '<li><span class="ed-hora">' + esc(h) + "</span><span>" + esc(e.texto) + "</span></li>";
+      }).join("");
+      var sello = document.getElementById("rio-dia-sello");
+      if (sello) {
+        var conHora = entradas.filter(function (e) { return e.hora; });
+        sello.textContent = conHora.length
+          ? "Última actualización: " + (conHora[0].fecha === hoyMX ? "hoy" : fechaCorta(conHora[0].fecha)) + " · " + conHora[0].hora
+          : "Actualizado: " + fechaCorta(entradas[0].fecha);
+      }
+      caja.hidden = false;
+    }).catch(function () { /* sin rio: la seccion conserva su bloque del heroe */ });
+  }
+
+  // DEL AUTOR EN INICIO (14 dic 2026): bloque discreto que solo
+  // aparece cuando hay un especial de Del autor publicado en los
+  // ultimos 7 dias (la semana viva). Sin especial de la semana, no
+  // se pinta nada y el orden de Inicio no se toca.
+  function pintarDelAutorInicio(posts) {
+    var caja = document.getElementById("del-autor-inicio");
+    var texto = document.getElementById("del-autor-inicio-texto");
+    if (!caja || !texto || !Array.isArray(posts)) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    var elegido = null;
+    posts.forEach(function (p) {
+      if (!p || p.seccion !== "del-autor" || !p.fecha) return;
+      var dias = Math.round((Date.parse(hoyMX + "T00:00:00Z") - Date.parse(p.fecha + "T00:00:00Z")) / 86400000);
+      if (isFinite(dias) && dias >= 0 && dias <= 7 && (!elegido || p.fecha > elegido.fecha)) elegido = p;
+    });
+    if (!elegido) return;
+    texto.textContent = (elegido.miembro ? elegido.miembro + ": " : "") + elegido.titulo + " — " + fechaLarga(elegido.fecha) + ".";
+    caja.hidden = false;
   }
 
   // ANÁLISIS de la portada: el deep dive / análisis de fondo más
@@ -568,6 +788,8 @@
           '<p class="dd-texto">' + esc(texto) + "</p>" +
           (autor ? '<p class="dd-autor">— ' + esc(autor) + "</p>" : "") + "</article>";
       }
+      var selloDD = document.getElementById("del-dia-sello");
+      if (selloDD) { var fp2 = partirFecha(d.fecha); selloDD.textContent = "Nota del " + fp2.dia + " de " + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][fp2.mes] + " de " + fp2.anio + " · se renueva cada mañana con el dato del día"; }
       document.getElementById("dd-rejilla").innerHTML =
         tarjeta("Dato del día", "", d.dato.tema, d.dato.texto, null) +
         (d.sabias ? tarjeta("Sabías que", "dd-sabias", d.sabias.tema, d.sabias.texto, null) : "") +
@@ -911,6 +1133,10 @@
           li.appendChild(h); li.appendChild(tx);
           lista.appendChild(li);
         });
+        var selloAct = document.getElementById("actualizaciones-sello");
+        if (selloAct && (acts.length || ultH)) {
+          selloAct.textContent = "Última actualización: " + (edUsar.fecha ? fechaRio(edUsar.fecha) : "") + (ultH ? " · " + ultH : "");
+        }
         var seg = []; // El héroe NO lleva seguimiento (13 dic 2026): vive solo en su sección.
         // Última revisión de la banda (canon-breaking §10.7): si
         // el barrido revisó la historia sin encontrar cambios, el
@@ -962,7 +1188,10 @@
       cursor.setUTCDate(cursor.getUTCDate() - 1);
     }
     if (!n) return;
-    el.innerHTML = "<strong>" + n + (n === 1 ? " día seguido" : " días seguidos") + "</strong> publicando, sin faltar uno";
+    var ini = new Date(cursor.getTime()); ini.setUTCDate(ini.getUTCDate() + 1);
+    var MESES_L = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    var desde = ini.getUTCDate() + " de " + MESES_L[ini.getUTCMonth()] + " de " + ini.getUTCFullYear();
+    el.innerHTML = "<strong>" + n + (n === 1 ? " día seguido" : " días seguidos") + "</strong> publicando · desde el " + desde;
     el.hidden = false;
   }
 
@@ -1281,7 +1510,7 @@
           (horaSello ? " · actualizado a las " + horaSello : "");
       } else if (d.mercadosCerrados && d.ultimoCierre) {
         var fc = partirFecha(d.ultimoCierre);
-        sello.textContent = "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes];
+        sello.textContent = "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes] + (horaSello ? " · actualizado a las " + horaSello : "");
       } else {
         sello.textContent = (d.actualizado === hoy ? "Mercados hoy" : "Mercados · " + f.dia + " " + MESES_CORTOS[f.mes]) +
           (d.sesionNocturna ? " · sesión nocturna" : "") + (horaSello ? " · actualizado a las " + horaSello : "");
@@ -1650,7 +1879,8 @@
       } else if (d.mercadosCerrados && d.ultimoCierre) {
         var fc = partirFecha(d.ultimoCierre);
         document.getElementById("mercado-fecha").textContent =
-          "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes];
+          "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes] +
+          (d.hora ? " · actualizado a las " + d.hora : "");
       } else if (d.sesionNocturna) {
         // SESIÓN NOCTURNA 23/5 (7 dic 2026 — §10.10 de
         // canon-breaking.md): la producción selló el archivo con
@@ -1670,6 +1900,8 @@
           (d.actualizado === hoy ? "Datos de hoy" : "Datos del " + f.dia + " " + MESES_CORTOS[f.mes]) +
           (d.hora ? " · actualizado a las " + d.hora : "");
       }
+      var selloM = document.getElementById("mercado-sello");
+      if (selloM) selloM.textContent = "· " + document.getElementById("mercado-fecha").textContent;
       var lista = document.getElementById("mercado-lista");
       // TABLA DE MEDIO (rediseño de portada, 9 dic 2026): Datos de
       // hoy se pinta como tabla financiera — Indicador / Valor /
@@ -1747,9 +1979,23 @@
         // fila de Detalle — nunca nota suelta en unas sí y en otras
         // no. El detalle junta la fuente del dato y el contexto; la
         // fuente existe en todo indicador, así que nunca va vacío.
-        var detalleTxt = [i.fuente, ctx].filter(function (x) { return !!x; }).join(" · ") || "Dato de la sesión de hoy";
+        var QUE_ES = {
+          "S&P 500": "El índice de las 500 empresas grandes de Estados Unidos: el termómetro general de la bolsa.",
+          "Nasdaq": "El índice cargado a tecnología: las empresas de la bolsa Nasdaq, con peso fuerte en IA.",
+          "Dow Jones": "El índice de 30 empresas industriales clásicas de Estados Unidos.",
+          "VIX": "El índice del miedo: mide la volatilidad esperada del S&P 500 en los próximos 30 días; arriba de 30 hay miedo.",
+          "Bono EE. UU. 10 años": "La tasa que paga el gobierno de EE. UU. a 10 años: la referencia que mueve hipotecas, valuaciones y al dólar.",
+          "Bono 10 años": "La tasa que paga el gobierno de EE. UU. a 10 años: la referencia que mueve hipotecas, valuaciones y al dólar.",
+          "Inflación (IPC)": "El aumento de precios al consumidor en EE. UU., medido mes a mes por la oficina de estadísticas (BLS).",
+          "Inflación (IPC) nov.": "El aumento de precios al consumidor en EE. UU. de noviembre, medido por la oficina de estadísticas (BLS)."
+        };
+        var queEs = QUE_ES[i.etiqueta] || (i.protagonista ? "La acción protagonista del día: la que más se movió y más se operó en la sesión." : "Indicador de mercado seguido por la casa en esta tabla.");
+        var detalleTxt = esc(queEs) + "<br><strong>" + esc(i.etiqueta) + ": " + esc(String(i.valor)) + "</strong>" +
+          (i.hora ? " · lectura de las " + esc(i.hora) : "") +
+          (i.fuente ? " · Fuente: " + esc(i.fuente) : "") +
+          (ctx ? "<br>" + esc(ctx) : "");
         fila += '<tr class="dt-det-fila" id="dt-det-' + idx + '" hidden><td colspan="4">' +
-          '<div class="dt-det-caja">' + esc(detalleTxt) + "</div>" +
+          '<div class="dt-det-caja">' + detalleTxt + "</div>" +
           "</td></tr>";
         return fila;
       }).join("") + "</tbody></table>";
@@ -1761,6 +2007,8 @@
           var fd = document.getElementById(btn.getAttribute("data-det"));
           if (!fd) return;
           var abrir = fd.hidden;
+          lista.querySelectorAll(".dt-det-fila").forEach(function (f2) { if (f2 !== fd) f2.hidden = true; });
+          lista.querySelectorAll(".dt-chev").forEach(function (b2) { if (b2 !== btn) { b2.setAttribute("aria-expanded", "false"); b2.classList.remove("dt-chev-abierto"); } });
           fd.hidden = !abrir;
           btn.setAttribute("aria-expanded", String(abrir));
           btn.classList.toggle("dt-chev-abierto", abrir);
@@ -2391,7 +2639,7 @@
           // post del día y el exprés); el análisis, el módulo
           // rotante, los rieles y la racha se pintan de la misma
           // carga de posts.json.
-          pintarRio(posts); pintarMosaico(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
+          pintarRio(posts); pintarMosaico(posts); pintarEscritorioTemas(posts); pintarRioDia(posts); pintarDelAutorInicio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
         }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
