@@ -1,282 +1,283 @@
 {
- "generado": "2026-12-12",
- "hora": "09:31",
- "sesion": "2026-12-11",
- "mercadosCerrados": true,
- "rotulo": "Última sesión: 2026-12-11",
+ "generado": "2026-12-14",
+ "hora": "16:38",
+ "sesion": "2026-12-14",
+ "mercadosCerrados": false,
+ "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-14",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Con mezcla garantizada: al menos 2 ganadoras y 2 perdedoras si las listas las traen.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance y noticias/perfiles de Finnhub, leídos por las rutas de la casa; armado por generar-movimientos.py",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "GME",
-   "nombre": "GameStop Corp.",
-   "precio": 20.8,
-   "variacion_dia_pct": -17.56,
-   "volumen": 35762100,
-   "volumen_promedio_20d": 7198515,
-   "volumen_relativo": 4.97,
+   "simbolo": "IQMX",
+   "nombre": "Iqm Quantum Computers Oyj",
+   "precio": 11.25,
+   "variacion_dia_pct": 20.19,
+   "volumen": 3788817,
+   "volumen_promedio_20d": 560553,
+   "volumen_relativo": 6.76,
    "sparkline": [
-    25.7,
-    25.41,
-    25.33,
-    25.23,
-    20.8
+    8.72,
+    8.76,
+    8.55,
+    9.36,
+    11.25
    ],
-   "score": 81.76,
+   "score": 75.22,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Cae 17.56% en la sesión, con volumen de 5.0× su promedio de 20 días.",
-    "fuente": "Yahoo",
+    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Sube 20.19% en la sesión, con volumen de 6.8× su promedio de 20 días.",
+    "fuente": "ChartMill",
     "url": null
    },
-   "que_hace": "Es GameStop, la cadena de tiendas de videojuegos que se convirtió en la acción meme original: la mueven los inversionistas minoristas organizados en internet."
+   "que_hace": "Iqm Quantum Computers Oyj: empresa del sector de la tecnología que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "SHOP",
-   "nombre": "Shopify Inc.",
-   "precio": 161.28,
-   "variacion_dia_pct": 10.31,
-   "volumen": 87851700,
-   "volumen_promedio_20d": 7681265,
-   "volumen_relativo": 11.44,
+   "simbolo": "PRM",
+   "nombre": "Perimeter Solutions, Inc.",
+   "precio": 31.5,
+   "variacion_dia_pct": 11.5,
+   "volumen": 10628254,
+   "volumen_promedio_20d": 1132884,
+   "volumen_relativo": 9.38,
    "sparkline": [
-    147.02,
-    150.85,
-    154.08,
-    146.2,
-    161.28
+    28.7,
+    29.77,
+    27.0,
+    28.25,
+    31.5
    ],
-   "score": 81.53,
+   "score": 71.11,
    "listas": [
-    "most_actives",
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Shopify Is Up 14% in a Week. Is Meta’s Muse Really That Good?",
-    "fuente": "Yahoo",
+    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Sube 11.50% en la sesión, con volumen de 9.4× su promedio de 20 días.",
+    "fuente": "ChartMill",
     "url": null
    },
-   "que_hace": "Es Shopify, la plataforma con la que millones de negocios montan su tienda en línea, cobran y venden por internet."
+   "que_hace": "Perimeter Solutions, Inc.: empresa del sector de la industria química que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 3,
-   "simbolo": "HBAN",
-   "nombre": "Huntington Bancshares Inc",
-   "precio": 12.64,
-   "variacion_dia_pct": -6.65,
-   "volumen": 117440400,
-   "volumen_promedio_20d": 19640100,
-   "volumen_relativo": 5.98,
+   "simbolo": "ORKA",
+   "nombre": "Oruka Therapeutics, Inc.",
+   "precio": 109.37,
+   "variacion_dia_pct": 16.26,
+   "volumen": 5952163,
+   "volumen_promedio_20d": 1167921,
+   "volumen_relativo": 5.1,
    "sparkline": [
-    14.06,
-    14.03,
-    14.02,
-    13.54,
-    12.64
+    95.58,
+    95.6,
+    94.72,
+    94.07,
+    109.37
    ],
-   "score": 66.65,
+   "score": 66.98,
    "listas": [
-    "most_actives"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sector Update: Financial Stocks Decline Late Afternoon",
-    "fuente": "Yahoo",
+    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Sube 16.26% en la sesión, con volumen de 5.1× su promedio de 20 días.",
+    "fuente": "ChartMill",
     "url": null
    },
-   "que_hace": "Es Huntington Bancshares, un banco regional estadounidense del medio oeste (Ohio y sus estados vecinos)."
+   "que_hace": "Oruka Therapeutics, Inc.: empresa del sector de la biotecnología que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 4,
-   "simbolo": "ULCC",
-   "nombre": "Frontier Group Holdings, Inc.",
-   "precio": 9.17,
-   "variacion_dia_pct": 13.91,
-   "volumen": 8140000,
-   "volumen_promedio_20d": 3630690,
-   "volumen_relativo": 2.24,
+   "simbolo": "USAR",
+   "nombre": "USA Rare Earth, Inc.",
+   "precio": 5.41,
+   "variacion_dia_pct": -15.2,
+   "volumen": 53488753,
+   "volumen_promedio_20d": 18941905,
+   "volumen_relativo": 2.82,
    "sparkline": [
-    8.28,
-    7.75,
-    8.4,
-    8.05,
-    9.17
+    6.375,
+    7.07,
+    6.51,
+    6.38,
+    5.41
    ],
-   "score": 58.68,
+   "score": 64.3,
+   "listas": [
+    "most_actives",
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "USA Rare Earth Sets 2027 Capital Plan At ~$650M; Reaffirms 2027 Operational Targets",
+    "fuente": "Benzinga",
+    "url": null
+   },
+   "que_hace": "USA Rare Earth, Inc.: empresa del sector de la minería y los metales que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "BRVE",
+   "nombre": "Braveheart Bio, Inc.",
+   "precio": 34.26,
+   "variacion_dia_pct": 24.45,
+   "volumen": 1642502,
+   "volumen_promedio_20d": 724753,
+   "volumen_relativo": 2.27,
+   "sparkline": [
+    27.76,
+    28.76,
+    27.99,
+    27.53,
+    34.26
+   ],
+   "score": 62.39,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Fue de las acciones más comentadas y movidas del día. Sube 13.91% en la sesión, con volumen de 2.2× su promedio de 20 días.",
-    "fuente": "Benzinga",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 24.45% con un volumen de 2.27× su promedio de 20 días. El mercado en conjunto va -1.11% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
     "url": null
    },
-   "que_hace": "Es Frontier Airlines, la aerolínea estadounidense de ultra bajo costo: boletos baratos y cobro por todo lo demás."
+   "que_hace": "Braveheart Bio, Inc.: empresa del sector de la industria farmacéutica que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 5,
-   "simbolo": "TEVA",
-   "nombre": "Teva Pharmaceutical Industries Ltd",
-   "precio": 37.24,
-   "variacion_dia_pct": 0.05,
-   "volumen": 73673100,
-   "volumen_promedio_20d": 7396705,
-   "volumen_relativo": 9.96,
+   "rango": 6,
+   "simbolo": "BMY",
+   "nombre": "Bristol-Myers Squibb Company",
+   "precio": 54.87,
+   "variacion_dia_pct": -8.4,
+   "volumen": 47441340,
+   "volumen_promedio_20d": 12123332,
+   "volumen_relativo": 3.91,
    "sparkline": [
-    39.07,
-    39.32,
-    38.43,
-    37.22,
-    37.24
+    62.08,
+    62.35,
+    61.0,
+    59.9,
+    54.87
    ],
-   "score": 58.6,
+   "score": 58.93,
+   "listas": [
+    "most_actives",
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Fue de las acciones más golpeadas y comentadas del día. Cae 8.40% en la sesión, con volumen de 3.9× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": null
+   },
+   "que_hace": "Bristol-Myers Squibb Company: empresa del sector de la industria farmacéutica que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "SKYD",
+   "nombre": "Skydance Corporation",
+   "precio": 7.74,
+   "variacion_dia_pct": 9.63,
+   "volumen": 38296592,
+   "volumen_promedio_20d": 15102900,
+   "volumen_relativo": 2.54,
+   "sparkline": [
+    6.52,
+    6.45,
+    6.93,
+    7.06,
+    7.74
+   ],
+   "score": 53.61,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Fue de las acciones más movidas del día, con titular en su fuente (en inglés) que el mercado siguió de cerca en la sesión. Sube 9.63% en la sesión, con volumen de 2.5× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": null
+   },
+   "que_hace": "Es SkyWater Technology, una fundición de chips estadounidense enfocada en defensa y sectores regulados."
+  },
+  {
+   "rango": 8,
+   "simbolo": "LKFT",
+   "nombre": "Galapagos NV",
+   "precio": 31.98,
+   "variacion_dia_pct": -9.3,
+   "volumen": 1373643,
+   "volumen_promedio_20d": 245658,
+   "volumen_relativo": 5.59,
+   "sparkline": [
+    37.76,
+    37.48,
+    36.05,
+    35.26,
+    31.98
+   ],
+   "score": 53.28,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Lakefront Biotherapeutics NV (LKFT) Discusses Gamgertamig Data in Autoimmune Cytopenias Transcript",
+    "fuente": "SeekingAlpha",
+    "url": null
+   },
+   "que_hace": "Galapagos NV: empresa del sector de la biotecnología que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 9,
+   "simbolo": "STLA",
+   "nombre": "Stellantis NV",
+   "precio": 3.07,
+   "variacion_dia_pct": -8.08,
+   "volumen": 77714312,
+   "volumen_promedio_20d": 48258968,
+   "volumen_relativo": 1.61,
+   "sparkline": [
+    3.24,
+    3.27,
+    3.22,
+    3.34,
+    3.07
+   ],
+   "score": 47.1,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 0.05% en la sesión, con volumen de 10.0× su promedio de 20 días.",
-    "fuente": "Yahoo",
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 8.08% en la sesión, con volumen de 1.6× su promedio de 20 días.",
+    "fuente": "Benzinga",
     "url": null
    },
-   "que_hace": "Es Teva, la farmacéutica israelí que es la mayor fabricante de medicamentos genéricos del mundo."
-  },
-  {
-   "rango": 6,
-   "simbolo": "LIFE",
-   "nombre": "Ethos Technologies Inc",
-   "precio": 38.32,
-   "variacion_dia_pct": 7.91,
-   "volumen": 7858700,
-   "volumen_promedio_20d": 1454175,
-   "volumen_relativo": 5.4,
-   "sparkline": [
-    38.2,
-    37.29,
-    36.24,
-    35.51,
-    38.32
-   ],
-   "score": 58.25,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Ethos Reaches One Million Families Protected",
-    "fuente": "Yahoo",
-    "url": null
-   },
-   "que_hace": "Es Ethos, la aseguradora digital que vende seguros de vida en línea, con contratación en minutos desde el celular."
-  },
-  {
-   "rango": 7,
-   "simbolo": "PR",
-   "nombre": "Permian Resources Corporation",
-   "precio": 19.32,
-   "variacion_dia_pct": -8.35,
-   "volumen": 28916300,
-   "volumen_promedio_20d": 8556350,
-   "volumen_relativo": 3.38,
-   "sparkline": [
-    21.66,
-    21.81,
-    21.87,
-    21.08,
-    19.32
-   ],
-   "score": 57.52,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "ConocoPhillips, Exxon Mobil Among Energy Stocks Favored as Oil Momentum Cools, Morgan Stanley Says",
-    "fuente": "Yahoo",
-    "url": null
-   },
-   "que_hace": "Es Permian Resources, petrolera que extrae crudo y gas de esquisto en la cuenca Pérmica de Texas y Nuevo México."
-  },
-  {
-   "rango": 8,
-   "simbolo": "PFG",
-   "nombre": "Principal Financial Group Inc",
-   "precio": 89.64,
-   "variacion_dia_pct": -8.63,
-   "volumen": 5497800,
-   "volumen_promedio_20d": 1165890,
-   "volumen_relativo": 4.72,
-   "sparkline": [
-    107.19,
-    108.41,
-    107.47,
-    98.11,
-    89.64
-   ],
-   "score": 56.64,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "American Express (AXP) Says 401(k) Cybersecurity Incident Disrupted Employee Account Access",
-    "fuente": "Yahoo",
-    "url": null
-   },
-   "que_hace": "Es Principal Financial Group, aseguradora estadounidense especializada en planes de retiro, pensiones e inversiones."
-  },
-  {
-   "rango": 9,
-   "simbolo": "MMYT",
-   "nombre": "MakeMyTrip Limited",
-   "precio": 60.2,
-   "variacion_dia_pct": 13.18,
-   "volumen": 1798600,
-   "volumen_promedio_20d": 589620,
-   "volumen_relativo": 3.05,
-   "sparkline": [
-    52.35,
-    52.47,
-    53.02,
-    53.19,
-    60.2
-   ],
-   "score": 55.98,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 13.18% con un volumen de 3.05× su promedio de 20 días. El mercado en conjunto va +0.25% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Es MakeMyTrip, la agencia de viajes en línea más grande de la India: vuelos, hoteles y paquetes."
+   "que_hace": "Stellantis NV: empresa del sector de la industria automotriz que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 10,
-   "simbolo": "TRLN",
-   "nombre": "Treeline Biosciences, Inc.",
-   "precio": 31.01,
-   "variacion_dia_pct": 16.93,
-   "volumen": 231600,
-   "volumen_promedio_20d": 84748,
-   "volumen_relativo": 2.73,
+   "simbolo": "HIMS",
+   "nombre": "Hims & Hers Health, Inc.",
+   "precio": 12.05,
+   "variacion_dia_pct": -6.66,
+   "volumen": 22456160,
+   "volumen_promedio_20d": 10576563,
+   "volumen_relativo": 2.12,
    "sparkline": [
-    20.23,
-    21.68,
-    29.6,
-    26.52,
-    31.01
+    14.24,
+    14.2,
+    13.32,
+    12.91,
+    12.05
    ],
-   "score": 54.75,
+   "score": 44.84,
    "listas": [
-    "day_gainers"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 16.93% con un volumen de 2.73× su promedio de 20 días. El mercado en conjunto va +0.25% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
+    "texto": "Hims & Hers: A 1958 Book Foreshadows A Monster 2027",
+    "fuente": "SeekingAlpha",
     "url": null
    },
-   "que_hace": "Es Treeline Biosciences, biotecnológica en etapa clínica que desarrolla tratamientos contra el cáncer."
+   "que_hace": "Hims & Hers Health, Inc.: empresa del sector de el sector salud que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
