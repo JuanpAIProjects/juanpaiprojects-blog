@@ -92,3 +92,13 @@
 
 /* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
 html { scroll-padding-top: 160px; }
+
+/* COLAPSADO CON DIGNIDAD (puerta final, 14 dic 2026, observado a
+   1920px): con Los 10 colapsados solo se ven 3 tarjetas y en la
+   rejilla de 5 columnas quedaban pegadas a la izquierda con una
+   franja crema vacía a la derecha. Colapsada, la rejilla es de 3
+   columnas: las tarjetas se reparten el ancho completo. Al expandir
+   (la clase se retira) vuelve la rejilla normal. */
+@media (min-width: 621px) {
+  .mv-rejilla.mv-colapsada { grid-template-columns: repeat(3, 1fr); }
+}

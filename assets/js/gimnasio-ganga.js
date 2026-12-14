@@ -8,6 +8,15 @@
   "use strict";
   var TICKERS = ["NVDA", "JPM", "GOOGL", "MSFT", "AVGO", "AAPL", "TSLA", "WMT"];
   var SEGUNDOS = 30;
+  // Fecha humana (puerta final, 14 dic 2026): jamás ISO cruda al lector.
+  var MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  function fechaHumana(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length < 3) return String(iso || "");
+    var dia = parseInt(p[2], 10), mes = parseInt(p[1], 10) - 1;
+    if (!isFinite(dia) || mes < 0 || mes > 11) return String(iso || "");
+    return dia + " de " + MESES_ES[mes] + " de " + p[0];
+  }
   var SEGUNDOS_PIT = 10;
   var MODO_PIT = false;
   function segundosRonda() { return MODO_PIT ? SEGUNDOS_PIT : SEGUNDOS; }
@@ -150,9 +159,9 @@
       rondas = construirRondas(d);
       if (!rondas.length) throw new Error("sin rondas");
       var sello = $("gt-sello-fecha");
-      var txt = "Datos de valuación sellados el " + d.generado + (d.hora ? " a las " + d.hora : "") + " (sesión " + (d.sesion || d.generado) + "), desde valuacion.json, el mismo archivo del semáforo.";
+      var txt = "Datos de valuación sellados el " + fechaHumana(d.generado) + (d.hora ? " a las " + d.hora : "") + " (sesión del " + fechaHumana(d.sesion || d.generado) + "), desde valuacion.json, el mismo archivo del semáforo.";
       sello.textContent = txt;
-      sello.setAttribute("data-fecha", d.generado);
+      sello.setAttribute("data-fecha", fechaHumana(d.generado));
       actual = 0; puntos = 0; exactos = 0; respondidas = 0; sesionRegistrada = false;
       $("gt-fin").hidden = true;
       mostrarRonda();

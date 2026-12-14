@@ -111,6 +111,11 @@
               : "Última sesión cerrada: " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : ""));
       }
       caja.innerHTML = lista.map(tarjeta).join("");
+      // COLAPSADO CON DIGNIDAD (puerta final, 14 dic 2026): con solo
+      // 3 tarjetas visibles la rejilla reparte el ancho completo
+      // (clase mv-colapsada en movimientos.css); al expandir, vuelve
+      // la rejilla normal de 10.
+      caja.classList.add("mv-colapsada");
       var tarjetas = caja.querySelectorAll(".mv-tarjeta");
       if (tarjetas.length > 3) {
         for (var k = 3; k < tarjetas.length; k++) tarjetas[k].hidden = true;
@@ -122,6 +127,7 @@
         btn.addEventListener("click", function () {
           var abierto = btn.getAttribute("aria-expanded") === "true";
           for (var k2 = 3; k2 < tarjetas.length; k2++) tarjetas[k2].hidden = abierto;
+          caja.classList.toggle("mv-colapsada", abierto);
           btn.setAttribute("aria-expanded", String(!abierto));
           btn.textContent = abierto ? "Ver los 10 completos" : "Ver menos";
         });

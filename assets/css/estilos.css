@@ -3471,3 +3471,14 @@ html[data-tema="oscuro"] .post-banda{background:#0B3A45}
 .caja-aviso{background:var(--crema-2);border:2px solid var(--verde);border-radius:14px;padding:16px 18px;margin:24px 0;color:var(--tinta)}
 .caja-aviso p{color:var(--tinta)}
 .caja-titulo{color:var(--tinta);font-family:var(--titular);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:.95rem}
+
+/* ================================================================
+   PUERTA FINAL GOD MODE (14 dic 2026): banda crema muerta entre el
+   bloque de newsletters y el pie. La sección #suscripcion sumaba su
+   padding inferior de .seccion (2rem) al margin-top del pie (3rem):
+   80px de fondo crema entre dos bloques oscuros. Cierre al estándar
+   §10.1/§10.2 del Sistema Editorial Único: separación total esp-6
+   (40px) con el divisor de la casa (línea dorada de 2px) como borde
+   superior del pie. Sin banda muerta. */
+section#suscripcion { padding-bottom: 0; }
+.pie { margin-top: var(--esp-6); border-top: 2px solid var(--dorado); }

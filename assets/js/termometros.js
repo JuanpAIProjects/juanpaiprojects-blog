@@ -14,6 +14,23 @@
   if (!sec) return;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  // SELLO HUMANO (puerta final, 14 dic 2026): la fecha de dato de una
+  // serie diaria se pinta «11 de diciembre», jamás la ISO cruda
+  // «2026-12-11». En modo inglés: «data as of December 11».
+  var MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  var MESES_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  function idiomaActual() {
+    try { var v = localStorage.getItem("jp-lang"); if (v === "es" || v === "en") return v; } catch (e) {}
+    var nav = (navigator.language || "es").toLowerCase();
+    return nav.indexOf("en") === 0 ? "en" : "es";
+  }
+  function fechaDatoHumana(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length < 3) return String(iso || "");
+    var dia = parseInt(p[2], 10), mes = parseInt(p[1], 10) - 1;
+    if (!isFinite(dia) || mes < 0 || mes > 11) return String(iso || "");
+    return idiomaActual() === "en" ? "data as of " + MESES_EN[mes] + " " + dia : "dato del " + dia + " de " + MESES_ES[mes];
+  }
   var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
   fetch("termometros.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
     // Respaldo de apertura (14 dic 2026): antes de que JuanpAnticipa
@@ -62,7 +79,7 @@
         "Curva en <strong>" + (sp >= 0 ? "+" : "−") + Math.abs(sp).toFixed(2) + " pp</strong> · " +
         (sp < 0 ? "invertida: señal clásica de recesión" : "positiva: sin la señal clásica de recesión");
       document.getElementById("tm-recesion-fuente").textContent =
-        (d.recesion.fuente || "") + (d.recesion.fecha_dato ? " · dato del " + d.recesion.fecha_dato : "");
+        (d.recesion.fuente || "") + (d.recesion.fecha_dato ? " · " + fechaDatoHumana(d.recesion.fecha_dato) : "");
       document.getElementById("tm-recesion").hidden = false;
       alguno = true;
     }
@@ -80,7 +97,7 @@
       document.getElementById("tm-credito-lectura").innerHTML =
         "Spread en <strong>" + sc.toFixed(2).replace(".", ",") + " pp</strong> · <strong>" + zonaCr + "</strong>";
       document.getElementById("tm-credito-fuente").textContent =
-        (d.credito.fuente || "") + (d.credito.fecha_dato ? " · dato del " + d.credito.fecha_dato : "");
+        (d.credito.fuente || "") + (d.credito.fecha_dato ? " · " + fechaDatoHumana(d.credito.fecha_dato) : "");
       document.getElementById("tm-credito").hidden = false;
       alguno = true;
     }

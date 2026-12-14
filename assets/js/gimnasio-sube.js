@@ -5,6 +5,15 @@
 (function () {
   "use strict";
   function acierto(ronda, eleccion) { return ronda.direccion === eleccion; }
+  // Fecha humana (puerta final, 14 dic 2026): jamás ISO cruda al lector.
+  var MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  function fechaHumana(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length < 3) return String(iso || "");
+    var dia = parseInt(p[2], 10), mes = parseInt(p[1], 10) - 1;
+    if (!isFinite(dia) || mes < 0 || mes > 11) return String(iso || "");
+    return dia + " de " + MESES_ES[mes] + " de " + p[0];
+  }
   function puntosApuesta(apuesta, acerto) { return acerto ? apuesta : -apuesta; }
   function xpRonda(apuesta, acerto) {
     var xp = 2; /* por jugar la ronda */
@@ -137,7 +146,7 @@
     pts.textContent = (delta > 0 ? "+" : "") + delta + " puntos con tu apuesta de " + apuestaActual;
     pts.className = delta > 0 ? "piso-delta piso-positivo piso-pop" : "piso-delta piso-negativo piso-pop";
     $("to-rev-datos").textContent = "Era " + r.empresa + " (" + r.ticker + "). Cerró en $" + r.cierre_inicial +
-      " el " + r.fecha_corte + " y en $" + r.cierre_siguiente + " el " + r.fecha_siguiente +
+      " el " + fechaHumana(r.fecha_corte) + " y en $" + r.cierre_siguiente + " el " + fechaHumana(r.fecha_siguiente) +
       ": " + (r.pct_real > 0 ? "+" : "") + r.pct_real + "% en las 5 " + (r.leyenda ? "semanas" : "sesiones") + " siguientes. Fuente: " + r.fuente + "." + (r.leyenda ? " RONDA LEYENDA: era " + r.evento + ". " + (r.desenlace || "") : "");
     $("to-debrief").innerHTML = "<strong>Para pensar:</strong> " + reflexion(r, eleccion, ok);
     $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de JuanpAtina con esta ronda." : "";
@@ -199,8 +208,8 @@
     fetch(url).then(function (r) { if (!r.ok) throw new Error("sin datos"); return r.json(); }).then(function (d) {
       var sello = $("to-sello");
       if (sello) {
-        if (modo === "reto" && d.fecha) sello.textContent = "Reto diario del " + d.fecha + " · Datos de mercado: rondas de Yahoo Finance verificadas con el helper de la casa.";
-        else if (d.generado) sello.textContent = "Datos de mercado al " + d.generado + ": rondas de Yahoo Finance verificadas con el helper de la casa.";
+        if (modo === "reto" && d.fecha) sello.textContent = "Reto diario del " + fechaHumana(d.fecha) + " · Datos de mercado: rondas de Yahoo Finance verificadas con el helper de la casa.";
+        else if (d.generado) sello.textContent = "Datos de mercado al " + fechaHumana(d.generado) + ": rondas de Yahoo Finance verificadas con el helper de la casa.";
       }
       var todas = d.rondas || (d.reto ? [d.reto] : []);
       if (modo === "duelo" && duelo) {
