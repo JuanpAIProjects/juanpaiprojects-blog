@@ -3166,7 +3166,7 @@ html, body { overflow-x: clip; }
 .datos-tabla { table-layout: fixed; }
 .datos-tabla thead th:nth-child(2) { width: 9rem; }
 .datos-tabla thead th:nth-child(3) { width: 7.5rem; }
-.datos-tabla thead th:nth-child(4) { width: 4.6rem; }
+.datos-tabla thead th:nth-child(4) { width: 4.9rem; }
 .datos-tabla tbody th, .datos-tabla tbody td { overflow-wrap: break-word; }
 .datos-tabla tbody tr:has(+ .dt-ctx-fila) th, .datos-tabla tbody tr:has(+ .dt-ctx-fila) td { border-bottom: none; padding-bottom: 0.2rem; }
 .dt-ctx-fila td { padding: 0 0.5rem 0.65rem 0; border-bottom: 1px solid var(--borde-suave); font-size: 0.82rem; font-weight: 400; color: var(--tinta-suave); line-height: 1.45; text-align: left !important; }
@@ -3179,9 +3179,11 @@ html, body { overflow-x: clip; }
 .pulso-val, .pulso-fecha { flex: none; white-space: nowrap; }
 .recibo-tabla th, .recibo-tabla td { padding: 0.6rem 0.5rem 0.6rem 0; }
 @media (max-width: 620px) {
-  .datos-tabla thead th:nth-child(2) { width: 6.4rem; }
-  .datos-tabla thead th:nth-child(3) { width: 5.6rem; }
-  .datos-tabla thead th:nth-child(4) { width: 3.6rem; }
+  /* Anchos alineados con el bloque vivo de abajo (columna de
+     hora 4.9rem: su contenido — hora + botón ▾ — manda). */
+  .datos-tabla thead th:nth-child(2) { width: 5.7rem; }
+  .datos-tabla thead th:nth-child(3) { width: 5.2rem; }
+  .datos-tabla thead th:nth-child(4) { width: 4.9rem; }
   main table:not(.datos-tabla):not(.recibo-tabla) { max-width: 100%; }
   main table:not(.datos-tabla):not(.recibo-tabla) td, main table:not(.datos-tabla):not(.recibo-tabla) th { overflow-wrap: break-word; }
   iframe, video { max-width: 100%; }
@@ -3207,9 +3209,16 @@ html, body { overflow-x: clip; }
 .ed-hora { flex: none; min-width: 3.6rem; margin-right: 0.9rem; }
 .ed-lista li > span:last-child, .ed-tambien-lista li > span:last-child { min-width: 0; }
 @media (max-width: 620px) {
-  .datos-tabla thead th:nth-child(2) { width: 6rem; }
-  .datos-tabla thead th:nth-child(3) { width: 5.4rem; }
-  .datos-tabla thead th:nth-child(4) { width: 3.4rem; }
+  /* Columna de hora ANCHA (14 dic 2026, noche — cazado en el
+     navegador del iPhone de Juanpa): con 3.4rem la celda sumaba
+     hora (~36px) + margen (6px) + botón de detalle (26px) ≈ 69px
+     contra 54px de columna: el círculo ▾ salía cortado a la mitad
+     en TODAS las filas. La columna 4 nace de su contenido:
+     4.9rem, y el espacio sale de Valor/Variación, que van
+     sobrados. Puerta: check_tabla_datos_620 en qc-visible. */
+  .datos-tabla thead th:nth-child(2) { width: 5.7rem; }
+  .datos-tabla thead th:nth-child(3) { width: 5.2rem; }
+  .datos-tabla thead th:nth-child(4) { width: 4.9rem; }
   .dt-etq { font-size: 0.88rem; }
   .ed-hora { min-width: 3.2rem; margin-right: 0.7rem; }
 }
