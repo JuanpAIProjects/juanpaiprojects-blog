@@ -3423,7 +3423,7 @@ html[data-tema="oscuro"] .instala-texto,html[data-tema="oscuro"] .instala-pasos-
    pintar: sin flash). El menú es position:fixed y tema.js lo
    ancla al botón al abrir: así ningún overflow de la nav (la
    compacta desliza en escritorio) puede recortarlo. --- */
-.tema-control{position:relative;display:inline-flex;align-items:center;order:4;flex:none}
+.tema-control{position:relative;display:inline-flex;align-items:center;order:2;flex:none}
 .tema-btn-actual{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.35rem .55rem;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .tema-btn-actual:hover{background:var(--hover);color:var(--verde)}
 .tema-btn-actual svg{width:16px;height:16px;flex:none}
@@ -3565,9 +3565,16 @@ section#suscripcion { padding-bottom: 0; }
    nada lleva máscara), ES/EN va siempre en horizontal y todo
    control toca ≥44px. Con los controles rediseñados a discretos
    (botón de tema ~100px y «ES · EN» ~64px) la hilera suma ~520px
-   y cabe en una sola fila a 611px; a 390px envuelve en dos. La compacta baja la
-   nav a su propia hilera igual que la expandida. Escritorio
-   (>620px) no cambia: todo vive dentro de esta media query.
+   y cabe en una sola fila a 611px; a 390px envuelve en dos.
+   REVISIÓN DE LA MISMA NOCHE (14 dic, captura real de Juanpa):
+   el tema huérfano en su hilera se leyó como colapso y la
+   compacta envolvente mató el scroll horizontal de su nav.
+   Diseño final: el tema vive en la PRIMERA hilera (junto a
+   Suscribirme, en el DOM tras ese botón), la nav expandida
+   queda con cinco controles que sí caben en una hilera a
+   390px, y la compacta desliza su nav en su propia hilera.
+   Escritorio (>620px): la única diferencia visible es el tema
+   en la primera hilera; todo lo demás vive en esta media query.
    ================================================================ */
 @media (max-width: 620px) {
   .nav {
@@ -3581,31 +3588,44 @@ section#suscripcion { padding-bottom: 0; }
   }
   .nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .nav-menu-boton { display: inline-flex; align-items: center; min-height: 44px; }
-  /* El botón de tema — ya discreto (~100px) — va en la hilera
-     como un control más, sin margin-left:auto que lo expulse. */
-  .cabecera .tema-control { order: 4; margin-left: 0; }
+  /* El botón de tema vive en la PRIMERA hilera, junto a
+     Suscribirme (corrección del 14 dic 2026, noche: en la nav
+     quedaba huérfano en su propia hilera al envolver — «colapsa
+     con Sistema», captura real de Juanpa a 390px — y la nav sin
+     él suma ~340px y cabe en UNA hilera a 390px). El DOM lo trae
+     tras el botón de suscripción; order:2 lo deja en esa hilera
+     a todo ancho. */
+  .cabecera .tema-control { order: 2; margin-left: 0; }
   /* ES/EN en horizontal siempre, con toque de 44px. */
   .cabecera .lang-control { flex-direction: row; flex-wrap: nowrap; }
   .cabecera .lang-btn { display: inline-flex; align-items: center; min-height: 44px; }
   .cabecera .buscador-lupa { width: 44px; height: 44px; margin-left: 0; }
   .nav .nov-campana { width: 44px; height: 44px; }
-  /* Compacta: la interna también envuelve — foco y Suscribirme en
-     la primera hilera; la nav, completa, en su hilera debajo. */
+  /* Compacta ≤620 (corregida 14 dic noche): la interna envuelve
+     UNA vez — foco, tema y Suscribirme en la primera hilera; la
+     nav en su propia hilera DESLIZABLE de verdad (nowrap +
+     overflow-x:auto sin barra visible): el diseño compacto
+     original. La versión anterior la envolvía en hileras como la
+     expandida y el scroll horizontal de la nav no existía —
+     «falla el scroll horizontal», Juanpa a 390px. */
   .cabecera.compacto .cabecera-interna { flex-wrap: wrap; }
+  .cabecera.compacto .tema-control { order: 2; margin-left: auto; }
+  .cabecera.compacto .nav-boton { order: 3; margin-left: 0; }
   .cabecera.compacto .nav {
-    order: 3;
+    order: 4;
     flex: 1 1 100%;
-    flex-wrap: wrap;
-    overflow-x: visible;
-    overflow-y: visible;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
     padding-right: 0;
+    scrollbar-width: none;
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .cabecera.compacto .nav-boton { order: 2; margin-left: auto; }
-  /* La cabecera crece al envolver: la compensación de anclas sube
-     con ella (a 390px la expandida mide ~238px). */
-  html { scroll-padding-top: 15rem; }
+  .cabecera.compacto .nav::-webkit-scrollbar { display: none; }
+  /* Compensación de anclas con la cabecera ya sin hilera huérfana
+     (expandida a 390px ≈ 150px; compacta ≈ 118px). */
+  html { scroll-padding-top: 10rem; }
 }
 
 /* ================================================================
@@ -3663,5 +3683,9 @@ section#suscripcion { padding-bottom: 0; }
   .cabecera .tema-control { flex: 0 1 auto; min-width: 0; max-width: 100%; }
   .cabecera .tema-btn-actual { max-width: 100%; overflow: hidden; }
   .cabecera .tema-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .nav, .cabecera.compacto .nav { flex-wrap: wrap; overflow-x: visible; overflow-y: visible; }
+  /* Solo la expandida envuelve (red de seguridad); la compacta
+     NUNCA: su nav desliza (sección TODO CABE). La primera versión
+     de este bloque envolvía también la compacta y mataba su
+     scroll horizontal — cazado por Juanpa el 14 dic a 390px. */
+  .nav { flex-wrap: wrap; overflow-x: visible; overflow-y: visible; }
 }
