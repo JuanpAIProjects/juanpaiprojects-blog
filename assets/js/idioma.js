@@ -9,7 +9,11 @@
      se traducen con el mapa de frases de abajo sobre el texto ya
      renderizado (MutationObserver): etiquetas, descripciones y
      sellos de hora. Los DATOS son los mismos JSON; no se duplica
-     ninguna fuente. Los posts NO se traducen en esta fase. */
+     ninguna fuente. Los posts NO se traducen en esta fase.
+   - El héroe (#principal) queda FUERA del caminante de vivos: es
+     el post del día (no se traduce en esta fase) y es el bloque
+     del LCP — esta capa jamás re-escribe un héroe ya pintado
+     (14 dic 2026). */
 (function () {
   "use strict";
   function actual() {
@@ -62,6 +66,7 @@
       acceptNode: function (n) {
         var p = n.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
+        if (p.closest("#principal")) return NodeFilter.FILTER_REJECT;
         if (p.closest(".lg-es, script, style")) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }

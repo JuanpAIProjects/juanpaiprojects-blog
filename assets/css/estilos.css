@@ -100,7 +100,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   --transicion: color .18s ease, background-color .18s ease, border-color .18s ease, transform .18s ease, box-shadow .18s ease;
 }
 @media (prefers-reduced-motion: no-preference) {
-  a, button, input, select, textarea, .tarjeta, .herr-tarjeta, .mv-tarjeta, .dd-tarjeta {
+  /* .mv-tarjeta fuera de la transición global (14 dic 2026): sus
+     cambios de color/borde al pintarse y refrescarse disparaban
+     transiciones no compuestas (marca de la auditoría PSI sobre
+     las tarjetas de Los 10); su entrada sigue siendo pfIn, que
+     solo anima opacity/transform. */
+  a, button, input, select, textarea, .tarjeta, .herr-tarjeta, .dd-tarjeta {
     transition: var(--transicion);
   }
 }
