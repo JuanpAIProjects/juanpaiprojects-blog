@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
-  <style>html{background:#EFE6D5}@media (prefers-color-scheme:dark){html{background:#062A33}}</style>
+  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
+  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Los agentes ya compran, y repiten: 80 veces más gasto en dos meses — JuanpAI Projects</title>
   <meta name="description" content="Cómo vender cuando tu cliente ya es una IA: el gasto hecho por agentes va 80 veces arriba de inicios de septiembre, según Stripe, y el 56% de quienes compraron con un agente ya repitió. Esto importa porque tu catálogo ya no solo lo lee una persona: lo compara y lo paga una máquina.">
@@ -26,7 +27,7 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=72">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=73">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -89,7 +90,12 @@
           <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
           </span>
         </span>
-       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
+       <span class="tema-control" role="group" aria-label="Tema de la página">
+        <button type="button" class="tema-btn" data-tema-btn="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button>
+        <button type="button" class="tema-btn" data-tema-btn="oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>Oscuro</button>
+        <button type="button" class="tema-btn" data-tema-btn="sistema" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Sistema</button>
+      </span>
+      <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
       </nav>
     </div>
   </header>
@@ -122,9 +128,9 @@
       </div>
 
       
-      <div style="background:#FBF7EE;border:2px solid #00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
-        <p style="color:#00343F;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:.95rem;">En 30 segundos</p>
-        <ul style="margin:0;padding-left:20px;line-height:1.55;">
+      <div class="en30s">
+        <p class="en30s-titulo">En 30 segundos</p>
+        <ul>
           <li><strong>Qué pasó:</strong> Stripe midió el gasto de su billetera para agentes: va 80 veces arriba de inicios de septiembre (índice 7,982) y se duplicó en el último mes; el 43% fue viajes.</li>
           <li><strong>Por qué importa:</strong> El 56% de quienes compraron con un agente ya repitió y el ticket del agente ($227) supera al humano ($133): el cliente nuevo puede ser una máquina que lee, compara y paga.</li>
           <li><strong>Qué hacer:</strong> Deja tu catálogo legible para una máquina (nombres claros, precios visibles, sin letra escondida) y presenta tu app con Mockreel, gratis: tu demo en un teléfono 3D sin pagar ni subir nada.</li>
@@ -145,16 +151,16 @@
         </ul>
       </details>
 
-      <div id="audio" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
-        <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Escucha este post</p>
-        <p style="color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem;">La versión en audio, narrada · 3 min 47 s</p>
-        <audio controls preload="metadata" style="width:100%;" src="../assets/audio/2026-11-22-agentes-ya-compran.mp3"></audio>
+      <div id="audio" class="post-banda">
+        <p class="post-banda-titulo">Escucha este post</p>
+        <p class="post-banda-sub">La versión en audio, narrada · 3 min 47 s</p>
+        <audio controls preload="metadata" src="../assets/audio/2026-11-22-agentes-ya-compran.mp3"></audio>
       </div>
 
-      <div id="video" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
-        <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Míralo en video</p>
-        <p style="color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem;">El reel del post, en vertical · 53 s</p>
-        <video controls preload="metadata" playsinline poster="../assets/video/2026-11-22-agentes-ya-compran-cover.jpg" src="../assets/video/2026-11-22-agentes-ya-compran.mp4" style="width:100%;border-radius:10px;"></video>
+      <div id="video" class="post-banda">
+        <p class="post-banda-titulo">Míralo en video</p>
+        <p class="post-banda-sub">El reel del post, en vertical · 53 s</p>
+        <video controls preload="metadata" playsinline poster="../assets/video/2026-11-22-agentes-ya-compran-cover.jpg" src="../assets/video/2026-11-22-agentes-ya-compran.mp4"></video>
       </div>
 
       
@@ -207,15 +213,15 @@
       <p class="cita-cierre">El viernes, los agentes pasan su primera gran prueba.</p>
 
       
-      <div style="border-left:4px solid #1D6A4A;padding:4px 0 4px 16px;margin:24px 0;">
-        <p style="font-style:italic;margin:0 0 6px;line-height:1.6;">Lo que me llevo de estas cifras no es el 80 veces: es el 56% que repitió. Una primera compra puede ser curiosidad de gente probando juguete nuevo; la segunda ya es alguien delegando de verdad. Si ese hábito se queda, la pregunta para cualquier negocio deja de ser cómo se ve su página y pasa a ser si una máquina la puede leer.</p>
-        <p style="font-family:Archivo,Arial,sans-serif;font-weight:800;color:#00343F;margin:0;">— Juanpa</p>
+      <div class="nota-juanpa">
+        <p class="nota-juanpa-texto">Lo que me llevo de estas cifras no es el 80 veces: es el 56% que repitió. Una primera compra puede ser curiosidad de gente probando juguete nuevo; la segunda ya es alguien delegando de verdad. Si ese hábito se queda, la pregunta para cualquier negocio deja de ser cómo se ve su página y pasa a ser si una máquina la puede leer.</p>
+        <p class="nota-juanpa-firma">— Juanpa</p>
       </div>
 
       
-      <div id="segmento" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
-        <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Para cerrar con una sonrisa</p>
-        <p style="color:#EFE6D5;opacity:.9;margin:0;font-size:1rem;">El agente de compras de alguien ya tiene historial, tarjeta y opiniones. Nosotros todavía le pedimos permiso a la cartera.</p>
+      <div id="segmento" class="post-banda">
+        <p class="post-banda-titulo">Para cerrar con una sonrisa</p>
+        <p class="post-banda-texto">El agente de compras de alguien ya tiene historial, tarjeta y opiniones. Nosotros todavía le pedimos permiso a la cartera.</p>
       </div>
     </article>
       <nav class="sigue-leyendo" id="sigue-leyendo" aria-label="Sigue leyendo"></nav>
@@ -249,9 +255,9 @@
       </div>
       
       <!-- BLOQUE IMÁN ESTÁNDAR (Brecha 1, 7 dic 2026): promesa canónica verbatim, ruta única de captura -->
-      <section class="bloque-iman" aria-label="Pide tu Juanpanalisis gratis" style="background: var(--crema-2, #F8F3E6); border: 1px solid var(--borde, #D8CBA9); border-left: 5px solid var(--verde, #1D6A4A); border-radius: 16px; padding: 1.3rem 1.4rem; margin: 1.6rem 0;">
-        <p style="margin: 0 0 .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: var(--verde, #1D6A4A);">JUANPANALISIS &middot; EL IM&Aacute;N DE LA CASA</p>
-        <p style="margin: 0 0 1rem; color: var(--tinta, #00343F);">Pide tu Juanpanalisis gratis: el examen de calidad de negocio de la empresa que traes en la mira, calificado de 0 a 100 desde sus reportes oficiales entregados a la SEC. Te llega por correo en 24 a 48 horas.</p>
+      <section class="bloque-iman" aria-label="Pide tu Juanpanalisis gratis">
+        <p class="iman-kicker">EL EXAMEN DE EMPRESAS DE LA CASA</p>
+        <p class="iman-texto">Pide tu examen de empresa gratis: el examen de calidad de negocio de la empresa que traes en la mira, calificado de 0 a 100 desde sus reportes oficiales entregados a la SEC. Te llega por correo en 24 a 48 horas.</p>
         <a class='boton boton-solido' href='https://juanpaiprojects.com/juanpanalisis'>Pedir mi Juanpanalisis gratis</a>
       </section>
       <div class="brevo brevo-en-cta">
@@ -421,5 +427,6 @@
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
   <script src="../assets/js/buscador.js?v=1" defer></script>
+<script src="../assets/js/tema.js?v=1" defer></script>
 </body>
 </html>

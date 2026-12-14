@@ -105,10 +105,10 @@
         nota.textContent = "Ranking por volumen relativo, movimiento del " +
           "día y volumen total · " +
           (d.mercadosCerrados
-            ? "Última sesión: " + fechaLarga(d.sesion)
+            ? "Última sesión: " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : "")
             : esHoy
               ? "Datos de la sesión de hoy, en curso · " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : "")
-              : "Última sesión cerrada: " + fechaLarga(d.sesion));
+              : "Última sesión cerrada: " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : ""));
       }
       caja.innerHTML = lista.map(tarjeta).join("");
       var tarjetas = caja.querySelectorAll(".mv-tarjeta");

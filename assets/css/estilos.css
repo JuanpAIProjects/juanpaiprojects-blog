@@ -1,4 +1,4 @@
-html{background:#EFE6D5}@media (prefers-color-scheme:dark){html{background:#062A33}}
+html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}
 /* ============================================================
    JUANPAI PROJECTS — Blog de IA aplicada
    Sistema de diseño derivado del logotipo de la marca:
@@ -3323,3 +3323,121 @@ section[aria-label="Cinta de mercados"] { margin-top: 0.25rem; }
   .cinta-desc { white-space: normal; }
   .datos-tabla tbody th, .datos-tabla tbody td { padding-top: 0.38rem; padding-bottom: 0.38rem; }
 }
+
+/* ================================================================
+   GOD MODE 14 dic 2026 — TEMA MANUAL + COMPONENTES DE POST
+   (§12.2/§12.3 del Sistema Editorial Único)
+   1) El tema deja de depender solo de prefers-color-scheme:
+      <html data-tema="claro|oscuro|sistema"> lo pone el snippet de
+      primer byte desde localStorage (jp-tema; default sistema).
+      Las variables se voltean por ATRIBUTO; la media query queda
+      como fallback del modo sistema. Las reglas duras (hex) de las
+      bandas invertidas se restablecen para tema explícito abajo.
+   2) Componentes de plantilla SIN estilos en línea: En 30
+      segundos, bandas de audio/video/dato curioso, nota firmada,
+      descargo y quiz viven aquí, con variables, legibles en los
+      TRES estados (claro / oscuro / sistema).
+   ================================================================ */
+html[data-tema="oscuro"]{
+  --crema:#062A33;--crema-2:#0B3A45;--crema-3:#0B4A57;
+  --tinta:#EFE6D5;--tinta-suave:#C9D8CE;--tinta-tenue:#93ACA0;
+  --borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;
+  --verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;
+  --coral:#FFA08A;--dorado:#DFA92E;--cabecera-fondo:rgba(4,32,40,0.97);
+}
+html[data-tema="claro"]{
+  --crema:#EFE6D5;--crema-2:#F8F3E6;--crema-3:#E9DFC6;--hover:#F4EDDB;
+  --tinta:#00343F;--tinta-2:#0B4A57;--tinta-suave:#33555F;--tinta-tenue:#4A6572;
+  --dorado:#7C5A0B;--verde:#1D6A4A;--verde-oscuro:#144E35;--verde-claro:#2E7D5B;
+  --coral:#C02812;--sobre-tinta:#C9D8CE;--sobre-tinta-tenue:#93ACA0;
+  --borde:#D8CBA9;--borde-suave:#E2D7B9;--cabecera-fondo:rgba(239,230,213,0.97);
+}
+/* Bandas invertidas y superficies duras con tema OSCURO explícito
+   (espejo de las reglas de la media query, para sistema claro) */
+html[data-tema="oscuro"] body{background:var(--crema);color:var(--tinta)}
+html[data-tema="oscuro"] .destacado,html[data-tema="oscuro"] .prompt{background:var(--crema-2)}
+html[data-tema="oscuro"] .barra-riel{background:var(--borde)}
+html[data-tema="oscuro"] .suscripcion,html[data-tema="oscuro"] .pie,html[data-tema="oscuro"] .cta-post,html[data-tema="oscuro"] .paper-cta,html[data-tema="oscuro"] .cinta,html[data-tema="oscuro"] .barra-correo,html[data-tema="oscuro"] .previa-tira,html[data-tema="oscuro"] .instala{background:#0B3A45;color:#EFE6D5}
+html[data-tema="oscuro"] .cinta-cifra,html[data-tema="oscuro"] .cta-post .compartir-titulo{color:#EFE6D5}
+html[data-tema="oscuro"] .cta-post .compartir-btn{color:#EFE6D5;border-color:rgba(239,230,213,0.55)}
+html[data-tema="oscuro"] .boton-claro{color:#EFE6D5;border-color:rgba(239,230,213,0.55)}
+html[data-tema="oscuro"] .boton-claro:hover,html[data-tema="oscuro"] .cta-post .compartir-btn:hover{background:#EFE6D5;color:#00343F}
+html[data-tema="oscuro"] .pie-logo{background:#EFE6D5}
+html[data-tema="oscuro"] .boton-solido,html[data-tema="oscuro"] .brevo .sib-form-block__button{color:#052A1E}
+html[data-tema="oscuro"] .ed-badge{background:#0B4A57;color:#EFE6D5}
+html[data-tema="oscuro"] .chip-veredicto{color:#062A33}
+html[data-tema="oscuro"] .nov-globo{color:#052A1E}
+html[data-tema="oscuro"] .instala-texto,html[data-tema="oscuro"] .instala-pasos-titulo,html[data-tema="oscuro"] .instala-linea,html[data-tema="oscuro"] .instala-pasos-resumen{color:#EFE6D5}
+/* Tema CLARO explícito con sistema oscuro: se restablece lo claro */
+@media (prefers-color-scheme: dark){
+  html[data-tema="claro"] body{background:var(--crema);color:var(--tinta)}
+  html[data-tema="claro"] .suscripcion,html[data-tema="claro"] .pie,html[data-tema="claro"] .cta-post,html[data-tema="claro"] .paper-cta,html[data-tema="claro"] .cinta,html[data-tema="claro"] .barra-correo,html[data-tema="claro"] .previa-tira{background:var(--tinta);color:var(--crema)}
+  html[data-tema="claro"] .instala{background:var(--tinta);color:#EFE6D5}
+  html[data-tema="claro"] .cinta-cifra{color:var(--crema)}
+  html[data-tema="claro"] .boton-solido{color:#FFF8EC}
+  html[data-tema="claro"] .ed-badge{background:var(--tinta);color:#FFFFFF}
+  html[data-tema="claro"] .chip-veredicto{color:#fff}
+  html[data-tema="claro"] .nov-globo{color:var(--crema-2)}
+  html[data-tema="claro"] .pie-logo{background:transparent}
+  html[data-tema="claro"] .brevo #sib-container{background:#fff;border-color:var(--borde)}
+}
+/* --- Interruptor de tema en la cabecera: icono + nombre --- */
+.tema-control{display:inline-flex;align-items:center;gap:2px;order:4;flex:none;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2);padding:2px}
+.tema-btn{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:.35rem .6rem;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+.tema-btn svg{width:15px;height:15px;flex:none}
+.tema-btn[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
+.cabecera.compacto .tema-control{order:4}
+@media (max-width:620px){.tema-btn{padding:.35rem .45rem;font-size:.72rem}.tema-control{margin-left:auto}}
+/* --- EN 30 SEGUNDOS (clase única, sin estilos en línea) --- */
+.en30s{background:var(--crema-2);border:2px solid var(--tinta);border-radius:14px;padding:16px 18px;margin:24px 0;color:var(--tinta)}
+.en30s-titulo{color:var(--tinta);font-family:var(--titular);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:.95rem}
+.en30s ul{margin:0;padding-left:20px;line-height:1.55;color:var(--tinta)}
+.en30s li{color:var(--tinta)}
+/* --- Bandas del post: audio / video / dato curioso --- */
+.post-banda{background:var(--tinta);border-radius:14px;padding:16px 18px;margin:24px 0;color:#EFE6D5}
+html[data-tema="oscuro"] .post-banda{background:#0B3A45}
+.post-banda-titulo{color:#EFE6D5;font-family:var(--titular);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem}
+.post-banda-sub{color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem}
+.post-banda-texto{color:#EFE6D5;opacity:.92;margin:0;font-size:1rem}
+.post-banda audio,.post-banda video{width:100%}
+.post-banda video{border-radius:10px}
+/* --- Nota firmada de Juanpa --- */
+.nota-juanpa{border-left:4px solid var(--verde);padding:4px 0 4px 16px;margin:24px 0}
+.nota-juanpa-texto{font-style:italic;margin:0 0 6px;line-height:1.6;color:var(--tinta-suave)}
+.nota-juanpa-firma{font-family:var(--titular);font-weight:800;color:var(--tinta);margin:0}
+/* --- Descargo de inversión (sin estilos en línea) --- */
+.descargo-inversion{font-size:.92rem;color:var(--tinta-suave);border-top:1px solid var(--borde);padding-top:14px;margin:26px 0 4px}
+/* --- QUIZ DE LA CASA (componente único): vive en estilos.css
+   porque los posts NO cargan interactivo.css — esa era la causa
+   de los botones blancos desbordados. Botones a la altura de su
+   contenido, texto que envuelve, >=44px, variables en los 3 temas. --- */
+.int-bloque{background:var(--crema-2);border:1px solid var(--borde);border-left:5px solid var(--tinta);border-radius:14px;padding:1.2rem 1.3rem;margin:1.8rem 0;color:var(--tinta)}
+.int-bloque h2,.int-bloque h3{margin-top:0;color:var(--tinta)}
+.int-etq{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);margin:0 0 .5rem}
+.int-btn{font:inherit;font-weight:600;border:1.5px solid var(--tinta);background:var(--crema-2);color:var(--tinta);border-radius:14px;padding:.7rem 1rem;cursor:pointer;min-height:44px;height:auto;line-height:1.4;white-space:normal;overflow-wrap:anywhere;text-align:left}
+.int-btn[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}
+.int-quiz-op{display:block;width:100%;margin:.65rem 0}
+.int-estado{font-size:.95rem;margin:.7rem 0 0;color:var(--tinta-suave)}
+.int-estado strong{color:var(--verde)}
+@media (max-width:620px){.int-bloque{padding:1rem}}
+/* --- Sello de actualización real de cada bloque vivo --- */
+.vivo-sello{font-size:.82rem;color:var(--tinta-tenue);white-space:normal}
+/* --- Detalle de Mercados hoy: chevron SIN clipar a 390px ---
+   §10.4: disparador >=44px, dentro del contenedor, un solo
+   Detalle abierto por tabla (lo cierra main.js). */
+.dt-chev{width:2.75rem;height:2.75rem;min-width:2.75rem;margin-left:.3rem}
+.datos-tabla td.dt-hora{padding-right:.6rem;text-align:right}
+@media (max-width:620px){
+  .datos-tabla thead th:nth-child(4){width:4.9rem}
+  .datos-tabla thead th:nth-child(2){width:5.2rem}
+  .datos-tabla thead th:nth-child(3){width:4.9rem}
+}
+
+.iman-kicker{margin:0 0 .5rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--verde)}
+.iman-texto{margin:0 0 1rem;color:var(--tinta)}
+/* Caja de aviso genérica de post (predicción, corrección, notas):
+   mismo riesgo que En 30 segundos — fondo fijo sin color — y por
+   eso también es clase con variables, nunca estilo en línea. */
+.caja-aviso{background:var(--crema-2);border:2px solid var(--verde);border-radius:14px;padding:16px 18px;margin:24px 0;color:var(--tinta)}
+.caja-aviso p{color:var(--tinta)}
+.caja-titulo{color:var(--tinta);font-family:var(--titular);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:.95rem}

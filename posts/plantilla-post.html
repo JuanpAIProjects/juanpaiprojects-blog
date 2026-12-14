@@ -14,7 +14,8 @@
 <head>
   <meta charset="UTF-8">
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
-  <style>html{background:#EFE6D5}@media (prefers-color-scheme:dark){html{background:#062A33}}</style>
+  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
+  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{TITULO}} — JuanpAI Projects</title>
   <meta name="description" content="{{DESCRIPCION}}">
@@ -37,7 +38,7 @@
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="preload" as="style" href="https://sibforms.com/forms/end-form/build/sib-styles.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=72">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=73">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -100,7 +101,12 @@
           <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
           </span>
         </span>
-       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
+       <span class="tema-control" role="group" aria-label="Tema de la página">
+        <button type="button" class="tema-btn" data-tema-btn="claro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button>
+        <button type="button" class="tema-btn" data-tema-btn="oscuro" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>Oscuro</button>
+        <button type="button" class="tema-btn" data-tema-btn="sistema" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Sistema</button>
+      </span>
+      <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
       </nav>
     </div>
   </header>
@@ -134,9 +140,9 @@
       </div>
 
       <!-- EN 30 SEGUNDOS: el resumen fijo de cada post (qué pasó / por qué importa / qué hacer). -->
-      <div style="background:#FBF7EE;border:2px solid #00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
-        <p style="color:#00343F;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:.95rem;">En 30 segundos</p>
-        <ul style="margin:0;padding-left:20px;line-height:1.55;">
+      <div class="en30s">
+        <p class="en30s-titulo">En 30 segundos</p>
+        <ul>
           <li><strong>Qué pasó:</strong> {{QUE_PASO}}</li>
           <li><strong>Por qué importa:</strong> {{POR_QUE_IMPORTA}}</li>
           <li><strong>Qué hacer:</strong> {{QUE_HACER}}</li>
@@ -161,17 +167,17 @@
 
       <!-- PATRÓN JUANPANTICIPA (auditoría 9 dic 2026, regla permanente): toda pieza de JUANPANTICIPA cierra con (1) su caja «Para copiar y aplicar» con botón Copiar (la caja única de abajo), (2) el voto jugable de la predicción vigente (bloque data-voto="previa" de assets/js/interactivo.js), (3) la tira de suscripción de JUANPANTICIPA (#previa-form, el formulario simple de Brevo de la lista de JUANPANTICIPA) y (4) el formulario completo de suscripción (sib-form) — el mismo estándar de 2 formularios de los posts de noticia. Una PREVIA sin estos cuatro bloques NO se publica. -->
       <!-- AUDIO: el archivo se nombra con la fecha y el slug del post. Si el post no lleva audio, borra este bloque y su enlace en el índice. -->
-      <div id="audio" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
-        <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Escucha este post</p>
-        <p style="color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem;">La versión en audio, narrada · {{DURACION_AUDIO}}</p>
-        <audio controls preload="metadata" style="width:100%;" src="../assets/audio/{{FECHA_ISO}}-{{SLUG}}.mp3"></audio>
+      <div id="audio" class="post-banda">
+        <p class="post-banda-titulo">Escucha este post</p>
+        <p class="post-banda-sub">La versión en audio, narrada · {{DURACION_AUDIO}}</p>
+        <audio controls preload="metadata" src="../assets/audio/{{FECHA_ISO}}-{{SLUG}}.mp3"></audio>
       </div>
 
       <!-- VIDEO: el reel del post, en vertical. Si el post no lleva video, borra este bloque y su enlace en el índice. -->
-      <div id="video" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
-        <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Míralo en video</p>
-        <p style="color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem;">El reel del post, en vertical · {{DURACION_VIDEO}}</p>
-        <video controls preload="metadata" playsinline poster="../assets/video/{{FECHA_ISO}}-{{SLUG}}-cover.jpg" src="../assets/video/{{FECHA_ISO}}-{{SLUG}}.mp4" style="width:100%;border-radius:10px;"></video>
+      <div id="video" class="post-banda">
+        <p class="post-banda-titulo">Míralo en video</p>
+        <p class="post-banda-sub">El reel del post, en vertical · {{DURACION_VIDEO}}</p>
+        <video controls preload="metadata" playsinline poster="../assets/video/{{FECHA_ISO}}-{{SLUG}}-cover.jpg" src="../assets/video/{{FECHA_ISO}}-{{SLUG}}.mp4"></video>
       </div>
 
       <h2 id="el-dato"><span class="num">01</span>El dato</h2>
@@ -232,15 +238,15 @@
       <p class="cita-cierre">{{FRASE_CIERRE}}</p>
 
       <!-- NOTA DE JUANPA (opcional): su lectura personal del dato, firmada. Si el post no la lleva, borra este bloque. -->
-      <div style="border-left:4px solid #1D6A4A;padding:4px 0 4px 16px;margin:24px 0;">
-        <p style="font-style:italic;margin:0 0 6px;line-height:1.6;">{{NOTA_JUANPA}}</p>
-        <p style="font-family:Archivo,Arial,sans-serif;font-weight:800;color:#00343F;margin:0;">— Juanpa</p>
+      <div class="nota-juanpa">
+        <p class="nota-juanpa-texto">{{NOTA_JUANPA}}</p>
+        <p class="nota-juanpa-firma">— Juanpa</p>
       </div>
 
       <!-- SEGMENTO DEL DÍA (opcional): el dato curioso que acompaña al post en redes. Si el post no lo lleva, borra este bloque. -->
-      <div id="segmento" style="background:#00343F;border-radius:14px;padding:16px 18px;margin:24px 0;">
-        <p style="color:#EFE6D5;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem;">Dato curioso</p>
-        <p style="color:#EFE6D5;opacity:.9;margin:0;font-size:1rem;">{{DATO_CURIOSO}}</p>
+      <div id="segmento" class="post-banda">
+        <p class="post-banda-titulo">Dato curioso</p>
+        <p class="post-banda-texto">{{DATO_CURIOSO}}</p>
       </div>
 
       <!-- ═══ DESCARGO DE INVERSIÓN — ELEMENTO FIJO DE LA PLANTILLA ═══
@@ -248,7 +254,7 @@
            cierra su cuerpo con esta línea, antes de los botones de compartir y del CTA de
            suscripción (regla de la casa: canon del blog, sección «DESCARGO DE INVERSIÓN FIJO
            EN POSTS», 3 dic 2026). Sin esta línea, el post no se publica. -->
-      <p class="descargo-inversion" style="font-size:.92rem;color:#46606a;border-top:1px solid #ddd3bd;padding-top:14px;margin:26px 0 4px;">Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>
+      <p class="descargo-inversion">Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>
     </article>
       <nav class="sigue-leyendo" id="sigue-leyendo" aria-label="Sigue leyendo"></nav>
       
@@ -281,9 +287,9 @@
       </div>
       
       <!-- BLOQUE IMÁN ESTÁNDAR (Brecha 1, 7 dic 2026): promesa canónica verbatim, ruta única de captura -->
-      <section class="bloque-iman" aria-label="Pide tu Juanpanalisis gratis" style="background: var(--crema-2, #F8F3E6); border: 1px solid var(--borde, #D8CBA9); border-left: 5px solid var(--verde, #1D6A4A); border-radius: 16px; padding: 1.3rem 1.4rem; margin: 1.6rem 0;">
-        <p style="margin: 0 0 .5rem; font-size: .78rem; font-weight: 700; letter-spacing: .12em; color: var(--verde, #1D6A4A);">JUANPANALISIS &middot; EL IM&Aacute;N DE LA CASA</p>
-        <p style="margin: 0 0 1rem; color: var(--tinta, #00343F);">Pide tu Juanpanalisis gratis: el examen de calidad de negocio de la empresa que traes en la mira, calificado de 0 a 100 desde sus reportes oficiales entregados a la SEC. Te llega por correo en 24 a 48 horas.</p>
+      <section class="bloque-iman" aria-label="Pide tu Juanpanalisis gratis">
+        <p class="iman-kicker">EL EXAMEN DE EMPRESAS DE LA CASA</p>
+        <p class="iman-texto">Pide tu examen de empresa gratis: el examen de calidad de negocio de la empresa que traes en la mira, calificado de 0 a 100 desde sus reportes oficiales entregados a la SEC. Te llega por correo en 24 a 48 horas.</p>
         <a class='boton boton-solido' href='https://juanpaiprojects.com/juanpanalisis'>Pedir mi Juanpanalisis gratis</a>
       </section>
       <div class="brevo brevo-en-cta">
@@ -450,5 +456,6 @@
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
   <script src="../assets/js/buscador.js?v=1" defer></script>
+<script src="../assets/js/tema.js?v=1" defer></script>
 </body>
 </html>
