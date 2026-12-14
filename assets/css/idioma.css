@@ -1,0 +1,21 @@
+/* Fase 1 bilingüe (14 dic 2026): conmutador ES/EN y textos duales.
+   Sin flash: el snippet de primer byte fija <html data-lang> antes de
+   pintar y el CSS muestra solo la variante del idioma activo.
+   La variante inactiva NUNCA se pinta (display:none desde el CSS). */
+html[data-lang="en"] .lg-es { display: none !important; }
+html:not([data-lang="en"]) .lg-en { display: none !important; }
+
+.lang-control { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--borde); border-radius: 999px; padding: 2px; background: var(--crema-2); flex: none; }
+.lang-control svg { width: 16px; height: 16px; margin: 0 2px 0 6px; color: var(--tinta-suave); flex: none; }
+.lang-btn { font-family: var(--sans); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; border: 0; background: transparent; color: var(--tinta-suave); border-radius: 999px; padding: 0.32rem 0.6rem; min-height: 32px; cursor: pointer; }
+.lang-btn[aria-pressed="true"] { background: var(--tinta); color: var(--crema-2); }
+.lang-btn:hover { color: var(--verde); }
+.lang-btn[aria-pressed="true"]:hover { color: var(--crema-2); }
+
+/* Línea de honestidad EN: discreta, visible, en modo EN y en /en/ */
+.lang-honestidad { font-size: 0.82rem; color: var(--tinta-tenue); margin-top: 0.5rem; }
+.lang-honestidad a { color: var(--verde); font-weight: 600; }
+
+@media (max-width: 620px) {
+  .lang-btn { padding: 0.28rem 0.5rem; font-size: 0.74rem; }
+}
