@@ -83,6 +83,8 @@
     panel.innerHTML =
       '<p class="nov-panel-titulo">JuanpAgrega <span class="nov-panel-sello"></span></p>' +
       '<div class="nov-lista"><p class="nov-vacio">Cargando…</p></div>' +
+      '<div class="nov-push" hidden><p class="nov-push-texto"></p>' +
+      '<button type="button" class="nov-push-btn">Activar avisos</button></div>' +
       '<p class="nov-panel-pie">Se actualiza con cada ola del blog. Lo que ya viste se guarda solo en este dispositivo.</p>';
 
     // Spec de cabecera (13 dic 2026): logo, JuanpArranca, Juanpaverse,
@@ -129,16 +131,108 @@
       guardar(CLAVE_LEIDAS, JSON.stringify(v.slice(-100)));
       pintarGlobo();
     }
+    /* ANCLAJE DEL PANEL (14 dic 2026, defecto A cazado por Juanpa a
+       390px: «la campana se corta hasta arriba»): el panel nació con
+       top FIJO de 72px (64px en móvil) en el CSS, pero la cabecera
+       sticky a 390px mide mucho más que eso (envuelve en dos hileras)
+       y en compacta mide otra cosa: el panel nacía metido bajo la
+       cabecera / cortado por arriba. Ahora se ancla al botón al
+       abrir, con la MISMA mecánica probada del menú de tema
+       (tema.js): rect del botón + 8px, derecho alineado al botón y
+       alto máximo = lo que queda de pantalla. Sin top fijo que
+       pueda volver a mentir. */
+    function posicionar() {
+      var r = btn.getBoundingClientRect();
+      panel.style.top = (r.bottom + 8) + "px";
+      panel.style.right = Math.max(8, window.innerWidth - r.right) + "px";
+      panel.style.left = "auto";
+      panel.style.maxHeight = Math.max(220, window.innerHeight - r.bottom - 24) + "px";
+    }
     function abrir() {
       panel.hidden = false;
+      posicionar();
       btn.setAttribute("aria-expanded", "true");
       pintarLista();
+      pintarEstadoPush();
       setTimeout(marcarLeidas, 600);
     }
     function cerrar() {
       panel.hidden = true;
       btn.setAttribute("aria-expanded", "false");
     }
+    window.addEventListener("resize", function () { if (!panel.hidden) posicionar(); });
+
+    /* ============ Estado de avisos push DENTRO del panel ============
+       (14 dic 2026, defecto B: «no me llegan las notificaciones»).
+       Antes el único lugar para activar/reparar los avisos era la
+       tarjeta de instalación de la portada, lejos de donde el lector
+       busca («¿qué hago desde la web app?»), y si el navegador decía
+       «suscrito» el botón quedaba muerto aunque el servidor hubiera
+       perdido la suscripción (push-avisar borra las muertas: el
+       navegador y el servidor podían divergir para siempre).
+       Ahora el panel de la campana — el lugar natural — dice en
+       cristiano el estado real y lo repara en un toque:
+       · permiso bloqueado → el ÚNICO paso en iOS, escrito tal cual;
+       · suscrito aquí → se re-registra en el servidor en silencio
+         (push-suscribir es idempotente por endpoint: sana la
+         divergencia sin duplicar);
+       · sin suscripción → «Activar avisos» suscribe y registra. */
+    var cajaPush = panel.querySelector(".nov-push");
+    var textoPush = panel.querySelector(".nov-push-texto");
+    var btnPush = panel.querySelector(".nov-push-btn");
+    function pintarEstadoPush() {
+      if (!cajaPush) return;
+      if (!("PushManager" in window) || !("Notification" in window) || !("serviceWorker" in navigator)) {
+        cajaPush.hidden = true;
+        return;
+      }
+      cajaPush.hidden = false;
+      btnPush.hidden = false;
+      btnPush.disabled = false;
+      if (esIOS() && !instalada()) {
+        textoPush.textContent = "En iPhone los avisos llegan solo con el blog instalado: abre el blog desde su ícono en tu pantalla de inicio y actívalos aquí mismo.";
+        btnPush.hidden = true;
+        return;
+      }
+      if (Notification.permission === "denied") {
+        textoPush.textContent = "Los avisos están bloqueados en este dispositivo. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí.";
+        btnPush.textContent = "Ya lo activé — revisar de nuevo";
+        return;
+      }
+      registroSW().then(function (reg) {
+        return reg.pushManager.getSubscription().then(function (sub) {
+          if (sub) {
+            enviarAlServidor(sub).catch(function () { /* el botón queda para reintentar */ });
+            textoPush.textContent = "Avisos activos en este dispositivo: te llega cada post nuevo.";
+            btnPush.textContent = "Reactivar avisos";
+          } else {
+            textoPush.textContent = "Los avisos no están activos en este dispositivo.";
+            btnPush.textContent = "Activar avisos";
+          }
+        });
+      }).catch(function () {
+        textoPush.textContent = "No se pudo revisar el estado de los avisos en este dispositivo.";
+        btnPush.textContent = "Intentarlo de nuevo";
+      });
+    }
+    if (btnPush) btnPush.addEventListener("click", function () {
+      btnPush.disabled = true;
+      btnPush.textContent = "Activando…";
+      registroSW().then(function (reg) { return suscribir(reg); }).then(function () {
+        textoPush.textContent = "Listo: avisos activados en este dispositivo. Te llegará cada post nuevo.";
+        btnPush.textContent = "Reactivar avisos";
+        btnPush.disabled = false;
+      }).catch(function (e) {
+        btnPush.disabled = false;
+        btnPush.textContent = "Activar avisos";
+        if ((e && e.message === "permiso-denegado") || Notification.permission === "denied") {
+          textoPush.textContent = "El permiso quedó bloqueado. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí y toca «Activar avisos».";
+        } else {
+          textoPush.textContent = "No se pudo activar; toca para intentarlo de nuevo.";
+        }
+      });
+    });
+
     btn.addEventListener("click", function (ev) {
       ev.stopPropagation();
       if (panel.hidden) abrir(); else cerrar();
@@ -180,6 +274,37 @@
     var s = "", b = new Uint8Array(buf);
     for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
     return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  /* Flujo ÚNICO de suscripción push (14 dic 2026): lo usan el botón
+     de la tarjeta de instalación y el del panel de la campana.
+     registroSW pide además la actualización del worker en cada
+     visita (reg.update): la web app instalada nunca se queda con
+     un worker viejo. enviarAlServidor es idempotente (la función
+     guarda por hash del endpoint), así que re-registrar una
+     suscripción existente SANA una baja del lado del servidor sin
+     duplicar nada. */
+  function registroSW() {
+    return navigator.serviceWorker.getRegistration("/sw.js").then(function (reg) {
+      if (!reg) return navigator.serviceWorker.register("/sw.js");
+      if (reg.update) reg.update().catch(function () { /* la revisión es cortesía */ });
+      return reg;
+    });
+  }
+  function enviarAlServidor(sub) {
+    return fetch("/.netlify/functions/push-suscribir", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ endpoint: sub.endpoint, keys: { p256dh: aB64(sub.getKey("p256dh")), auth: aB64(sub.getKey("auth")) } }),
+    }).then(function (r) { if (!r.ok) throw new Error("guardado"); });
+  }
+  function suscribir(reg) {
+    return Notification.requestPermission().then(function (permiso) {
+      if (permiso !== "granted") throw new Error("permiso-denegado");
+      return reg.pushManager.getSubscription().then(function (ex) {
+        return ex || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: llaveBytes(LLAVE_PUSH) });
+      });
+    }).then(function (sub) { return enviarAlServidor(sub); });
   }
 
   function pintarTarjeta() {
@@ -227,15 +352,17 @@
       btnAvisos.hidden = true;
       return;
     }
-    navigator.serviceWorker.getRegistration("/sw.js").then(function (reg) {
-      if (!reg) return navigator.serviceWorker.register("/sw.js");
-      return reg;
-    }).then(function (reg) {
+    registroSW().then(function (reg) {
       if (!reg) return;
       reg.pushManager.getSubscription().then(function (sub) {
         if (sub) {
-          btnAvisos.textContent = "Avisos activados en este dispositivo";
-          btnAvisos.disabled = true;
+          /* SANA LA DIVERGENCIA (14 dic 2026): «suscrito» en el
+             navegador ya no apaga el botón — la suscripción se
+             re-registra en el servidor en silencio y el botón queda
+             vivo como «Reactivar», por si el servidor la perdió. */
+          enviarAlServidor(sub).catch(function () { /* el botón queda para reintentar */ });
+          btnAvisos.textContent = "Avisos activados — reactivar";
+          btnAvisos.disabled = false;
         }
       }).catch(function () { /* sin lectura de suscripción, el botón queda ofrecido */ });
       btnAvisos.addEventListener("click", function () {
@@ -244,24 +371,21 @@
           if (pasos) pasos.hidden = false;
           return;
         }
+        if (Notification.permission === "denied") {
+          if (nota) nota.textContent = "Los avisos están bloqueados en este dispositivo. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí y toca el botón de nuevo.";
+          return;
+        }
         btnAvisos.disabled = true;
         btnAvisos.textContent = "Activando…";
-        Notification.requestPermission().then(function (permiso) {
-          if (permiso !== "granted") throw new Error("sin permiso");
-          return reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: llaveBytes(LLAVE_PUSH) });
-        }).then(function (nueva) {
-          return fetch("/.netlify/functions/push-suscribir", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ endpoint: nueva.endpoint, keys: { p256dh: aB64(nueva.getKey("p256dh")), auth: aB64(nueva.getKey("auth")) } }),
-          });
-        }).then(function (r) {
-          if (!r.ok) throw new Error("guardado");
+        suscribir(reg).then(function () {
           btnAvisos.textContent = "Listo: avisos activados";
           if (nota) nota.textContent = "Te llegará un aviso con cada post nuevo. Sin spam: solo publicaciones del blog.";
-        }).catch(function () {
+        }).catch(function (e) {
           btnAvisos.disabled = false;
           btnAvisos.textContent = "No se pudo activar; toca para intentarlo de nuevo";
+          if (nota && e && e.message === "permiso-denegado") {
+            nota.textContent = "El permiso quedó bloqueado. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí.";
+          }
         });
       });
     }).catch(function () { /* sin service worker, la tarjeta sigue explicando la instalación */ });

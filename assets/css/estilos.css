@@ -2983,7 +2983,8 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   .instala { padding: 1.5rem 1.2rem 1.3rem; }
   .instala-titulo { font-size: 1.4rem; }
   .instala-pasos-cols { grid-template-columns: 1fr; }
-  .nov-panel { top: 64px; }
+  /* .nov-panel SIN top aquí (14 dic noche): el top fijo de 64px era
+     el defecto A — el panel se ancla al botón en novedades.js. */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -3605,4 +3606,62 @@ section#suscripcion { padding-bottom: 0; }
   /* La cabecera crece al envolver: la compensación de anclas sube
      con ella (a 390px la expandida mide ~238px). */
   html { scroll-padding-top: 15rem; }
+}
+
+/* ================================================================
+   HILERA DE CABECERA UNIFICADA + PANEL ANCLADO (14 dic 2026, noche —
+   defectos B y C cazados por Juanpa en su iPhone a 390px, web app
+   instalada: «INICIO se ve MÁS ARRIBA que Juanpaverse▾, ES · EN, la
+   lupa y la campana» y «el control de tema sale CORTADO a la
+   derecha: asoma "Si" de Sistema»).
+   CAUSAS, leídas en la fuente:
+   (1) La hilera mezclaba cajas distintas por control: el enlace
+       Inicio conservaba la excepción .nav a.nav-inicio con
+       display:inline-block y padding vertical (regla de mayor
+       especificidad que sobrevivía a la reorganización ≤620), el
+       botón Juanpaverse era un <button> con su propio padding y
+       line-height heredado, el tema un inline-flex de 44px y la
+       lupa/campana botones de 40/44px: cada control traía su
+       propia altura y su propia línea base, y la fila se veía
+       desalineada aunque el flex dijera align-items:center.
+   (2) El tema, último por order:4, es el primero que el desborde
+       se come cuando la suma de la hilera pasa el contenedor: si
+       cualquier capa (caché de la web app incluida) sirve una
+       versión sin el wrap de ≤620, el tema sale cortado y la
+       nav deslizable no lo alcanza.
+   ARREGLO DE RAÍZ: UNA sola caja para TODOS los controles de la
+   hilera, en todo ancho: display:inline-flex, align-items:center,
+   height:44px, line-height:1, padding vertical 0. La excepción
+   inline-block de Inicio queda anulada con su misma especificidad
+   desde este bloque final. Y a ≤620 la hilera envuelve SIEMPRE
+   (expandida y compacta) con overflow visible: lo que no cabe
+   baja entero a la siguiente hilera, jamás se corta a la derecha.
+   El panel de la campana deja el top fijo como respaldo con
+   safe-area (novedades.js lo ancla al botón al abrir, ver A).
+   ================================================================ */
+.nav { align-items: center; }
+.nav > a, .nav-menu-boton {
+  display: inline-flex; align-items: center;
+  height: 44px; line-height: 1; padding-top: 0; padding-bottom: 0;
+}
+.cabecera .tema-btn-actual { height: 44px; line-height: 1; }
+.cabecera .lang-btn { height: 44px; line-height: 1; }
+.cabecera .buscador-lupa { height: 44px; }
+.nav .nov-campana { height: 44px; }
+.nov-panel { top: calc(env(safe-area-inset-top, 0px) + 72px); }
+.nov-push { border-top: 1px solid var(--borde-suave); margin-top: 0.55rem; padding-top: 0.7rem; }
+.nov-push-texto { font-size: 0.86rem; line-height: 1.45; color: var(--tinta-suave); margin-bottom: 0.55rem; }
+.nov-push-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0.5rem 1rem; border-radius: 999px;
+  border: 1.5px solid var(--verde); background: var(--verde);
+  color: var(--crema-2); font: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+}
+.nov-push-btn[disabled] { opacity: 0.6; cursor: default; }
+@media (max-width: 620px) {
+  .nav a.nav-inicio { display: inline-flex; align-items: center; height: 44px; line-height: 1; padding-top: 0; padding-bottom: 0; }
+  .cabecera .tema-control { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+  .cabecera .tema-btn-actual { max-width: 100%; overflow: hidden; }
+  .cabecera .tema-nombre { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav, .cabecera.compacto .nav { flex-wrap: wrap; overflow-x: visible; overflow-y: visible; }
 }
