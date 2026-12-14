@@ -3,8 +3,21 @@
 // desde el aviso de despliegue de Netlify). El estado (URLs ya anunciadas) vive en
 // Netlify Blobs: la primera corrida solo siembra el estado, jamás anuncia el archivo
 // entero. Las suscripciones muertas (404/410) se borran solas, como en PRISMA.
+//
+// ARREGLO ESTRUCTURAL (14 dic 2026, cadena muerta en silencio desde el 13 dic):
+// la versión anterior mandaba los envíos UNO POR UNO y guardaba el estado SOLO al
+// final. Cuando se acumulaban varios posts (3 del 13 dic + La Previa del 14), la
+// tanda pasaba el límite de 10 s de la función, Netlify la mataba a media tanda y
+// el estado nunca se guardaba: cada deploy reintentaba la misma tanda completa,
+// volvía a morir y nadie recibía nada — sin error visible en ninguna superficie.
+// Ahora: (1) los envíos de cada post van EN PARALELO con timeout de 5 s por envío,
+// (2) el estado se guarda DESPUÉS DE CADA POST, así una muerte a media tanda no
+// pierde lo ya anunciado ni re-anuncia lo ya mandado, y (3) cada corrida procesa
+// máximo 5 posts, del más viejo al más nuevo; el resto sale en la siguiente.
 import { getStore } from '@netlify/blobs';
 import webpush from 'web-push';
+
+const MAX_POSTS_POR_CORRIDA = 5;
 
 export default async (req) => {
   const url = new URL(req.url);
@@ -37,32 +50,45 @@ export default async (req) => {
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:juanpaiprojects@gmail.com', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
   const subs = getStore('push-subs');
   const lista = await subs.list();
+  const suscripciones = [];
+  for (const b of lista.blobs) {
+    const sub = await subs.get(b.key, { type: 'json' });
+    if (sub) suscripciones.push({ key: b.key, sub });
+  }
   let enviados = 0;
   let muertos = 0;
   let fallidos = 0;
+  let anunciados = 0;
   // Del más viejo al más nuevo: si hay varios, llegan en orden de publicación.
-  for (const p of [...nuevos].reverse()) {
+  const tanda = [...nuevos].reverse().slice(0, MAX_POSTS_POR_CORRIDA);
+  for (const p of tanda) {
     const carga = JSON.stringify({
       title: 'Nuevo en JuanpAI Projects',
       body: String(p.titulo || 'Hay un post nuevo.').slice(0, 180),
       url: '/' + String(p.url).replace(/^\//, ''),
     });
-    for (const b of lista.blobs) {
-      const sub = await subs.get(b.key, { type: 'json' });
-      if (!sub) continue;
+    const resultados = await Promise.all(suscripciones.map(async ({ key: subKey, sub }) => {
       try {
-        await webpush.sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, carga, { TTL: 86400 });
-        enviados++;
+        await webpush.sendNotification({ endpoint: sub.endpoint, keys: sub.keys }, carga, { TTL: 86400, timeout: 5000 });
+        return 'ok';
       } catch (e) {
         if (e && (e.statusCode === 404 || e.statusCode === 410)) {
-          await subs.delete(b.key);
-          muertos++;
-        } else {
-          fallidos++;
+          await subs.delete(subKey).catch(() => {});
+          return 'muerto';
         }
+        return 'fallido';
       }
+    }));
+    for (const r of resultados) {
+      if (r === 'ok') enviados++;
+      else if (r === 'muerto') muertos++;
+      else fallidos++;
     }
+    // El estado avanza post por post: si la función muere en el siguiente,
+    // este ya quedó anunciado y no se repite ni se pierde.
+    yaAnunciadas.add(p.url);
+    anunciados++;
+    await estado.set('ultimo-post', JSON.stringify(urls.filter((u) => yaAnunciadas.has(u))));
   }
-  await estado.set('ultimo-post', JSON.stringify(urls));
-  return Response.json({ ok: true, nuevos: nuevos.length, suscriptores: lista.blobs.length, enviados, muertos, fallidos });
+  return Response.json({ ok: true, nuevos: nuevos.length, anunciados, pendientes: nuevos.length - anunciados, suscriptores: lista.blobs.length, enviados, muertos, fallidos });
 };

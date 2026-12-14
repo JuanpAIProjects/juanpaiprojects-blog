@@ -5,7 +5,7 @@
    para que el sitio se pueda instalar; la navegación sigue yendo a la red como siempre. */
 
 var CACHE_CONTEO = 'jp-globo-v1';
-var VERSION_SW = 'jp-sw-20261213-3';
+var VERSION_SW = 'jp-sw-20261214-1';
 var CLAVE_CONTEO = 'conteo';
 
 function leerConteo() {
@@ -57,7 +57,7 @@ self.addEventListener('push', function (event) {
       body: body,
       icon: '/assets/img/icon-192.png',
       badge: '/assets/img/icon-192.png',
-      tag: 'jp-post-nuevo',
+      tag: 'jp-' + url.replace(/[^a-z0-9]+/gi, '-').slice(0, 60),
       data: { url: url },
     }).then(function () {
       // Si el mensaje trae el conteo, manda él; si no, cada aviso suma uno.
