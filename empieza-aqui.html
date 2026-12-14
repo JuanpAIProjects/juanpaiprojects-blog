@@ -6,7 +6,7 @@
   <style>html{background:#EFE6D5}@media (prefers-color-scheme:dark){html{background:#062A33}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Empieza aquí — JuanpAI Projects</title>
-  <meta name="description" content="¿Primera vez en JuanpAI Projects? Qué es, los mejores posts para empezar y cómo seguirlo: blog diario, newsletter, Instagram, X, Threads, TikTok, YouTube y Facebook.">
+  <meta name="description" content="¿Primera vez en JuanpAI Projects? Qué es, los mejores posts para empezar y cómo seguirlo: blog diario, newsletter, Instagram, X, Threads, TikTok, YouTube y…">
   <link rel="canonical" href="https://juanpaiprojects.com/empieza-aqui.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -24,9 +24,23 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=58">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=71">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
 </head>
 <body>
 
@@ -38,23 +52,35 @@
       </a>
       <a class="boton boton-solido nav-boton" href="#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a class='nav-inicio' href='/'>Inicio</a>
-<a href='/del-dia'>Contenido</a>
-<a href='/herramientas'>Herramientas</a>
-<a href='/servicios'>Servicios</a>
-<a href='/gimnasio'>El Piso</a>
-<a href='/juanpaverse'>Juanpaverse</a>
-</nav>
+        <a class='nav-inicio' href='/'>JuanpArranca</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
+          </span>
+        </span>
+      </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+</script>
+
 
   <main>
     <section class="hero">
       <div class="contenedor">
       <p class="kicker"><span class="kicker-linea"></span>Empieza aquí</p>
       <h1>¿Primera vez por aquí? <em>Empieza aquí.</em></h1>
-      <p class="lede">JuanpAI Projects es un blog diario de noticias verificadas de IA, finanzas y temas globales, contadas en tres pasos: qué pasó, por qué importa y qué hacer. Los posts de noticia traen una herramienta gratis y su caja «Para copiar y aplicar»: el paso a paso para aplicar, probado en proyectos reales. LA PREVIA, el briefing de cada mañana, trae el termómetro de los mercados de predicción, el recibo de ayer y, desde el 9 de diciembre de 2026, también su caja para copiar y aplicar y su voto jugable. Los posts se leen en minutos; cuando un post trae audio o video, su propio índice lo dice. Sin anestesia.</p>
-      <p class="hero-leer">¿Quieres la versión completa de qué es este medio? <a class='enlace-leer' href='/sobre-mi'>Lee el manifiesto en Sobre mí →</a></p>
+      <p class="lede">JuanpAI Projects es un blog diario de noticias verificadas de IA, finanzas y temas globales, contadas en tres pasos: qué pasó, por qué importa y qué hacer. Los posts de noticia traen una herramienta gratis y su caja «Para copiar y aplicar»: el paso a paso para aplicar, probado en proyectos reales.</p>
+<p class="lede">JUANPANTICIPA, el briefing de cada mañana, trae el termómetro de los mercados de predicción, el recibo de ayer y, desde el 9 de diciembre de 2026, también su caja para copiar y aplicar y su voto jugable. Los posts se leen en minutos; cuando un post trae audio o video, su propio índice lo dice. Sin anestesia.</p>
+      <p class="hero-leer">¿Quieres la versión completa de qué es este medio? <a class='enlace-leer' href='/juanpaverse'>Lee el manifiesto en Sobre mí →</a></p>
       </div>
     </section>
 
@@ -92,7 +118,7 @@
       </div>
       <ul style="line-height:1.8;padding-left:20px;">
         <li><strong>El blog:</strong> un post nuevo cada mañana, completo, con su audio y su video.</li>
-        <li><strong>El newsletter:</strong> el mismo contenido en tu correo, diario o solo el resumen semanal de los lunes — y, si quieres, las noticias de última hora verificadas. El formulario está aquí abajo.</li>
+        <li><strong>El newsletter:</strong> el mismo contenido en tu correo, diario o solo el resumen semanal de los lunes — y, si quieres, los avisos de JuanpAlerta, solo noticias verificadas. El formulario está aquí abajo.</li>
         <li><strong>Instagram:</strong> <a href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">@juanpaiprojects</a> — el reel y el resumen en carrusel de cada post.</li>
         <li><strong>X:</strong> <a href="https://x.com/juanpaiprojects" target="_blank" rel="noopener">@juanpaiprojects</a> — la versión corta, el mismo día.</li>
         <li><strong>Threads:</strong> <a href="https://www.threads.com/@juanpaiprojects" target="_blank" rel="noopener">@juanpaiprojects</a> — la pieza del día, espejo completo: texto y visual.</li>
@@ -117,7 +143,8 @@
       <div class="suscripcion">
         <div class="suscripcion-texto">
           <h2>El dato del día, en tu correo</h2>
-          <p>Al suscribirte recibes cada mañana el dato completo con su <strong>para llevar del día</strong>: el paso a paso para aplicar que traen los posts. El correo cubre lo mismo que el blog — IA, negocios, finanzas personales y motivación — porque todo es un sistema. Recibe el blog en tu correo, sin spam. Elige el ritmo: <strong>diario</strong>, con el post completo cada mañana, o <strong>semanal</strong>, con el resumen de la semana los lunes. Y si quieres, activa también las noticias de <strong>última hora</strong> (breaking news): solo las mayores, siempre verificadas. También puedes sumar <strong>LA PREVIA</strong>, el briefing de mercados de las 7:00 am, de lunes a sábado: entre semana antes de la apertura y el sábado con la semana que viene completa.</p>
+          <p>Al suscribirte recibes cada mañana el dato completo con su <strong>para llevar del día</strong>: el paso a paso para aplicar que traen los posts. El correo cubre lo mismo que el blog — IA, negocios, finanzas personales y motivación — porque todo es un sistema. Recibe el blog en tu correo, sin spam. Elige el ritmo: <strong>diario</strong>, con el post completo cada mañana, o <strong>semanal</strong>, con el resumen de la semana los lunes.</p>
+<p>Y si quieres, activa también los avisos de <strong>JuanpAlerta</strong>: solo las noticias mayores, siempre verificadas. También puedes sumar <strong>JUANPANTICIPA</strong>, el briefing de mercados de las 7:00 am, de lunes a sábado: entre semana antes de la apertura y el sábado con la semana que viene completa.</p>
         </div>
         <!-- Formulario de Brevo (lista "Blog — Suscriptores"); se viste con estilos.css -->
         <div class="brevo">
@@ -152,13 +179,13 @@
                           <div class="entry__choice">
                             <label>
                               <input type="radio" name="FRECUENCIA" class="input_replaced" value="1" required checked>
-                              <span class="radio-button"></span><span>Diario</span>
+                              <span class="radio-button"></span><span>JuanpAlDía</span>
                             </label>
                           </div>
                           <div class="entry__choice">
                             <label>
                               <input type="radio" name="FRECUENCIA" class="input_replaced" value="2" required>
-                              <span class="radio-button"></span><span>Semanal</span>
+                              <span class="radio-button"></span><span>JuanpAgrupa</span>
                             </label>
                           </div>
                         </div>
@@ -169,11 +196,11 @@
                   <div class="sib-optin sib-form-block">
                     <div class="form__entry entry_mcq">
                       <div class="form__label-row">
-                        <label class="entry__label" for="ULTIMAHORA">Última hora</label>
+                        <label class="entry__label" for="ULTIMAHORA">JuanpAlerta</label>
                         <div class="entry__choice">
                           <label>
                             <input type="checkbox" class="input_replaced" value="1" id="ULTIMAHORA" name="ULTIMAHORA">
-                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también las noticias de última hora verificadas</span>
+                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también JuanpAlerta (solo noticias de verdad grandes, verificadas)</span>
                           </label>
                         </div>
                       </div>
@@ -183,11 +210,11 @@
                   <div class="sib-optin sib-form-block">
                     <div class="form__entry entry_mcq">
                       <div class="form__label-row">
-                        <label class="entry__label" for="LAPREVIA">La Previa</label>
+                        <label class="entry__label" for="LAPREVIA">JuanpAnticipa</label>
                         <div class="entry__choice">
                           <label>
                             <input type="checkbox" class="input_replaced" value="1" id="LAPREVIA" name="LAPREVIA">
-                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también LA PREVIA: el briefing de mercados de las 7:00 am, de lunes a sábado</span>
+                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también JUANPANTICIPA: el briefing de mercados de las 7:00 am, de lunes a sábado</span>
                           </label>
                         </div>
                       </div>
@@ -236,26 +263,21 @@
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href='/'>Inicio</a>
-          <a href='/archivo'>Archivo de posts</a>
+          <a href='/'>JuanpArranca</a>
+          <a href='/archivo'>JuanpArchivo</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
-          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
-          <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
-          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/pronosticos'>Pronósticos</a>
-          <a href='/herramientas'>Herramientas y calculadoras</a>
-          <a href='/watchlist'>Mis 10</a>
-          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
-          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
-          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
-          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
-          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
-          <a href='/quiz'>Quiz: tu exposición a la IA</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAtina</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en
@@ -268,8 +290,8 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=62"></script>
-  <script src="assets/js/novedades.js" defer></script>
+  <script src="assets/js/main.js?v=68"></script>
+  <script src="assets/js/novedades.js?v=2" defer></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

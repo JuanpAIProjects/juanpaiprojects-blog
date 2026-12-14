@@ -26,7 +26,7 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=58">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=71">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,6 +47,21 @@
   </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
+  <link rel="stylesheet" href="../assets/css/buscador.css?v=1">
 </head>
 <body>
 
@@ -58,17 +73,29 @@
         <span class="marca-completa"><img src="../assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="../assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
+      <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a class='nav-inicio' href='/'>Inicio</a>
-<a href='/del-dia'>Contenido</a>
-<a href='/herramientas'>Herramientas</a>
-<a href='/servicios'>Servicios</a>
-<a href='/gimnasio'>El Piso</a>
-<a href='/juanpaverse'>Juanpaverse</a>
-</nav>
+        <a class='nav-inicio' href='/'>JuanpArranca</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
+          </span>
+        </span>
+       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
+      </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+</script>
+
 
   <main class="contenedor">
     <article class="articulo">
@@ -132,14 +159,17 @@
       
       <h2 id="el-dato"><span class="num">01</span>El dato</h2>
       <p>Reuters revisó los registros internos de Megaspeed, la empresa de Singapur sancionada por Estados Unidos por el riesgo de que chips avanzados de Nvidia se desviaran ilegalmente a China, y encontró unos $13,300 millones en contratos, transacciones y acuerdos, en 110 registros de 2024 y 2025.</p>
-<p>Entre ellos hay depósitos reembolsables de $2,120 millones y de $1,520 millones de una empresa de Alibaba — el gigante chino de comercio electrónico y nube — en Singapur, por módulos con chips Blackwell de Nvidia, la generación más avanzada de sus procesadores para centros de datos. También hay compras grandes a un proveedor de California con vínculos de propiedad con Inspur, el fabricante chino de servidores que está en la lista negra de Estados Unidos. Reuters no pudo establecer qué operaciones se cumplieron ni quién usó finalmente todo ese cómputo.</p>
-<p>Y hoy, el mismo día en que salió la exclusiva, Jensen Huang — el fundador de Nvidia que renunció el 12 de noviembre y fue restituido 11 días después — declara a puerta cerrada ante los comités de Asuntos Exteriores y del comité selecto sobre China de la Cámara de Representantes. En su declaración preparada, difundida por la agencia AFP, sostiene que no entregó información sensible y que Nvidia cumplió las leyes de control de exportaciones. La semana sigue: mañana declara el abogado general de Nvidia, Tim Teter, y el jueves 3 de diciembre la audiencia de Huang es pública, ante el Comité Bancario del Senado.</p>
+<p>Entre ellos hay depósitos reembolsables de $2,120 millones y de $1,520 millones de una empresa de Alibaba — el gigante chino de comercio electrónico y nube — en Singapur, por módulos con chips Blackwell de Nvidia, la generación más avanzada de sus procesadores para centros de datos.</p>
+<p>También hay compras grandes a un proveedor de California con vínculos de propiedad con Inspur, el fabricante chino de servidores que está en la lista negra de Estados Unidos. Reuters no pudo establecer qué operaciones se cumplieron ni quién usó finalmente todo ese cómputo.</p>
+<p>Y hoy, el mismo día en que salió la exclusiva, Jensen Huang — el fundador de Nvidia que renunció el 12 de noviembre y fue restituido 11 días después — declara a puerta cerrada ante los comités de Asuntos Exteriores y del comité selecto sobre China de la Cámara de Representantes.</p>
+<p>En su declaración preparada, difundida por la agencia AFP, sostiene que no entregó información sensible y que Nvidia cumplió las leyes de control de exportaciones. La semana sigue: mañana declara el abogado general de Nvidia, Tim Teter, y el jueves 3 de diciembre la audiencia de Huang es pública, ante el Comité Bancario del Senado.</p>
 <p><strong>Por qué importa.</strong> No es solo el escándalo: es el mapa del dinero. Los papeles muestran la escala real de la demanda de cómputo que busca rutas alternas cuando hay controles de exportación, y explican por qué el Congreso quiere respuestas esta semana. Es el otro mapa de dinero de la semana, junto al de <a href='/posts/2026-11-27-black-friday-agentes-compran'>la edición del Black Friday</a>, donde los agentes de IA compraron en serio por primera vez. El mercado, por ahora, vota otra conversación: la acción de Nvidia subía +3.78% en la sesión de hoy, a $158.32.</p>
 <p>Si vendes tecnología o dependes de un solo proveedor, esto te pega directo: cuando el intermediario cae bajo sanción, toda la cadena queda bajo la lupa. Fuentes: exclusiva de Reuters sobre los registros internos de Megaspeed (1 de diciembre de 2026) y declaración preparada de Huang difundida por AFP.</p>
 
       
       <h2 id="herramienta"><span class="num">02</span>Herramienta del día</h2>
-      <p>Leer la Fed antes de que la Fed hable: Kalshi y Polymarket, gratis y sin cuenta. Son dos mercados públicos donde la gente apuesta dinero real a qué va a pasar, y sus precios se leen sin pagar, sin cuenta y sin tarjeta. Para la decisión de tasas del 9 de diciembre, hoy Kalshi pone el alza de 25 puntos base en 95% y Polymarket en 95.15%: cuando dos mercados independientes coinciden así, la sorpresa ya no está en la decisión, está en el tono. Letra pequeña honesta: son precios de apuestas, no hechos ni consejo; sirven para medir qué espera el mercado, jamás para decidir una inversión por sí solos.</p>
+      <p>Leer la Fed antes de que la Fed hable: Kalshi y Polymarket, gratis y sin cuenta. Son dos mercados públicos donde la gente apuesta dinero real a qué va a pasar, y sus precios se leen sin pagar, sin cuenta y sin tarjeta.</p>
+<p>Para la decisión de tasas del 9 de diciembre, hoy Kalshi pone el alza de 25 puntos base en 95% y Polymarket en 95.15%: cuando dos mercados independientes coinciden así, la sorpresa ya no está en la decisión, está en el tono. Letra pequeña honesta: son precios de apuestas, no hechos ni consejo; sirven para medir qué espera el mercado, jamás para decidir una inversión por sí solos.</p>
 
       
       <h2 id="para-copiar"><span class="num">03</span>Para copiar y aplicar</h2>
@@ -257,13 +287,13 @@
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="1" required checked>
-                            <span class="radio-button"></span><span>Diario</span>
+                            <span class="radio-button"></span><span>JuanpAlDía</span>
                           </label>
                         </div>
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="2" required>
-                            <span class="radio-button"></span><span>Semanal</span>
+                            <span class="radio-button"></span><span>JuanpAgrupa</span>
                           </label>
                         </div>
                       </div>
@@ -274,11 +304,11 @@
                 <div class="sib-optin sib-form-block">
                   <div class="form__entry entry_mcq">
                     <div class="form__label-row">
-                      <label class="entry__label" for="ULTIMAHORA">Última hora</label>
+                      <label class="entry__label" for="ULTIMAHORA">JuanpAlerta</label>
                       <div class="entry__choice">
                         <label>
                           <input type="checkbox" class="input_replaced" value="1" id="ULTIMAHORA" name="ULTIMAHORA">
-                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también las noticias de última hora verificadas</span>
+                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también JuanpAlerta (solo noticias de verdad grandes, verificadas)</span>
                         </label>
                       </div>
                     </div>
@@ -316,7 +346,7 @@
 
     <nav class="post-nav" aria-label="Navegación del post">
       <a href='/archivo'>← Todos los posts</a>
-      <a href='/'>Inicio</a>
+      <a href='/'>JuanpArranca</a>
     </nav>
   </main>
 
@@ -331,26 +361,21 @@
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href='/'>Inicio</a>
-          <a href='/archivo'>Archivo de posts</a>
+          <a href='/'>JuanpArranca</a>
+          <a href='/archivo'>JuanpArchivo</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
-          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
-          <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
-          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/pronosticos'>Pronósticos</a>
-          <a href='/herramientas'>Herramientas y calculadoras</a>
-          <a href='/watchlist'>Mis 10</a>
-          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
-          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
-          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
-          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
-          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
-          <a href='/quiz'>Quiz: tu exposición a la IA</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAcierta</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en
@@ -363,8 +388,8 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=62"></script>
-  <script src="../assets/js/novedades.js" defer></script>
+  <script src="../assets/js/main.js?v=68"></script>
+  <script src="../assets/js/novedades.js?v=2" defer></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
@@ -388,5 +413,6 @@
   <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
+  <script src="../assets/js/buscador.js?v=1" defer></script>
 </body>
 </html>

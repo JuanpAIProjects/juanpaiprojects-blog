@@ -23,11 +23,9 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=51">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=71">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,6 +46,21 @@
   </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
+  <link rel="stylesheet" href="../assets/css/buscador.css?v=1">
 </head>
 <body>
 
@@ -61,20 +74,27 @@
       </a>
       <a class="boton boton-solido nav-boton" href="../index.html#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-        <a class="nav-inicio" href="../index.html">Inicio</a>
-        <a href="../archivo.html">Archivo</a>
-        <a href="../herramientas.html">Herramientas</a>
-        <a href="../del-dia.html">El Cierre</a>
-        <a href="../gimnasio.html">El Piso</a>
-        <a href="../sobre-mi.html">Sobre mí</a>
-        <a href="../juanpanalisis.html">JUANPANALISIS</a>
-        <a href="../juanpalgoritmo.html">JUANPALGORITMO</a>
-        <a href="../juanpautomatiza.html">JUANPAUTOMATIZA</a>
-        <a href="../juanpayuda.html">JUANPAYUDA</a>
-        <a href="../juanpaverse.html">JUANPAVERSE</a>
+        <a class='nav-inicio' href='/'>JuanpArranca</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
+          </span>
+        </span>
+       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
       </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+</script>
+
 
   <main class="contenedor">
     <article class="articulo">
@@ -105,7 +125,7 @@
         <p style="color:#00343F;font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:.95rem;">En 30 segundos</p>
         <ul style="margin:0;padding-left:20px;line-height:1.55;">
           <li><strong>Qué pasó:</strong> El blog dejó el subdominio prestado y desde hoy vive en <strong>juanpaiprojects.com</strong>, su dominio propio.</li>
-          <li><strong>Por qué importa:</strong> Todo lo publicado — posts, herramientas, El Cierre y Juanpanalisis — queda en una dirección propia y permanente. Los enlaces viejos redirigen solos: nadie pierde nada.</li>
+          <li><strong>Por qué importa:</strong> Todo lo publicado — posts, herramientas, JuanpAnota y Juanpanalisis — queda en una dirección propia y permanente. Los enlaces viejos redirigen solos: nadie pierde nada.</li>
           <li><strong>Qué hacer:</strong> Actualiza tu marcador a juanpaiprojects.com y, si instalaste la web app desde la dirección anterior, reinstálala desde la nueva para que los avisos te lleguen desde la casa nueva.</li>
         </ul>
       </div>
@@ -126,7 +146,7 @@
         </ul>
       </details>
 
-      <!-- PATRÓN LA PREVIA (auditoría 9 dic 2026, regla permanente): toda pieza de LA PREVIA cierra con (1) su caja «Para copiar y aplicar» con botón Copiar (la caja única de abajo), (2) el voto jugable de la predicción vigente (bloque data-voto="previa" de assets/js/interactivo.js), (3) la tira de suscripción de LA PREVIA (#previa-form, el formulario simple de Brevo de la lista de LA PREVIA) y (4) el formulario completo de suscripción (sib-form) — el mismo estándar de 2 formularios de los posts de noticia. Una PREVIA sin estos cuatro bloques NO se publica. -->
+      <!-- PATRÓN JUANPANTICIPA (auditoría 9 dic 2026, regla permanente): toda pieza de JUANPANTICIPA cierra con (1) su caja «Para copiar y aplicar» con botón Copiar (la caja única de abajo), (2) el voto jugable de la predicción vigente (bloque data-voto="previa" de assets/js/interactivo.js), (3) la tira de suscripción de JUANPANTICIPA (#previa-form, el formulario simple de Brevo de la lista de JUANPANTICIPA) y (4) el formulario completo de suscripción (sib-form) — el mismo estándar de 2 formularios de los posts de noticia. Una PREVIA sin estos cuatro bloques NO se publica. -->
       
       
       <h2 id="el-dato"><span class="num">01</span>El dato</h2>
@@ -135,7 +155,7 @@
       <p>¿Y si tienes guardado un enlace viejo? No pasa nada: la dirección anterior redirige sola, post por post, a la misma página en la casa nueva.</p>
 
       <h2 id="herramienta"><span class="num">02</span>La casa nueva</h2>
-      <p>La casa nueva es la misma de siempre, con todo en su lugar: el dato del día en Inicio, las herramientas gratuitas, El Cierre, el archivo completo de posts y los Servicios. Lo único que cambia es la dirección en tu barra: <strong>juanpaiprojects.com</strong>.</p>
+      <p>La casa nueva es la misma de siempre, con todo en su lugar: el dato del día en Inicio, las herramientas gratuitas, JuanpAnota, el archivo completo de posts y los Servicios. Lo único que cambia es la dirección en tu barra: <strong>juanpaiprojects.com</strong>.</p>
       <p>Si instalaste la web app en tu teléfono desde la dirección anterior, esa copia sigue apuntando al origen viejo: bórrala y vuelve a instalarla desde juanpaiprojects.com. Así los avisos de cada publicación te llegan desde la casa nueva, con su icono y su modo oscuro de siempre.</p>
 
       <!-- QUIZ EMBEBIDO (auditoría 9 dic 2026): la primera pregunta jugable del quiz va DENTRO del post, antes del cierre; es este bloque tal cual, con la ruta ../quiz.html. -->
@@ -277,13 +297,13 @@
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="1" required checked>
-                            <span class="radio-button"></span><span>Diario</span>
+                            <span class="radio-button"></span><span>JuanpAlDía</span>
                           </label>
                         </div>
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="2" required>
-                            <span class="radio-button"></span><span>Semanal</span>
+                            <span class="radio-button"></span><span>JuanpAgrupa</span>
                           </label>
                         </div>
                       </div>
@@ -294,11 +314,11 @@
                 <div class="sib-optin sib-form-block">
                   <div class="form__entry entry_mcq">
                     <div class="form__label-row">
-                      <label class="entry__label" for="ULTIMAHORA">Última hora</label>
+                      <label class="entry__label" for="ULTIMAHORA">JuanpAlerta</label>
                       <div class="entry__choice">
                         <label>
                           <input type="checkbox" class="input_replaced" value="1" id="ULTIMAHORA" name="ULTIMAHORA">
-                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también las noticias de última hora verificadas</span>
+                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también JuanpAlerta (solo noticias de verdad grandes, verificadas)</span>
                         </label>
                       </div>
                     </div>
@@ -351,26 +371,21 @@
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href="../index.html">Inicio</a>
-          <a href="../archivo.html">Archivo de posts</a>
-          <a href="../empieza-aqui.html">Empieza aquí</a>
-          <a href="../archivo.html?tema=Finanzas%20personales">Finanzas personales</a>
-          <a href="../archivo.html?tema=Motivaci%C3%B3n">Motivación</a>
-          <a href="../sobre-mi.html">Sobre mí</a>
-          <a href="../contacto.html">Contacto</a>
-          <a href="../mediakit.html">Media kit</a>
-          <a href="../asi-verificamos.html">Así verificamos</a>
-          <a href="../aviso-privacidad.html">Aviso de privacidad</a>
-          <a href="../pronosticos.html">Pronósticos</a>
-          <a href="../herramientas.html">Herramientas y calculadoras</a>
-          <a href="../watchlist.html">Mis 10</a>
-          <a href="../juanpanalisis.html">JUANPANALISIS a pedido</a>
-          <a href="../juanpautomatiza.html">JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href="../juanpayuda.html">JUANPAYUDA: ayuda exacta, cotizada sobre tu caso</a>
-          <a href="../juanpalgoritmo.html">JUANPALGORITMO: el motor de la casa</a>
-          <a href="../juanpaverse.html">JUANPAVERSE: todo el universo en una página</a>
-          <a href="../quiz-corre-solo.html">Quiz: ¿podría marchar solo?</a>
-          <a href="../quiz.html">Quiz: tu exposición a la IA</a>
+          <a href='/'>JuanpArranca</a>
+          <a href='/archivo'>JuanpArchivo</a>
+          <a href='/empieza-aqui'>Empieza aquí</a>
+          <a href='/contacto'>Contacto</a>
+          <a href='/asi-verificamos'>Así verificamos</a>
+          <a href='/aviso-privacidad'>Aviso de privacidad</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAcierta</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
     </div>
@@ -380,8 +395,8 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=59"></script>
-  <script src="../assets/js/novedades.js" defer></script>
+  <script src="../assets/js/main.js?v=68"></script>
+  <script src="../assets/js/novedades.js?v=2" defer></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
@@ -405,5 +420,6 @@
   <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "40091d6c8845470e86cf89aa213bc673"}'></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
+  <script src="../assets/js/buscador.js?v=1" defer></script>
 </body>
 </html>

@@ -29,7 +29,7 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=58">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=71">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,6 +50,21 @@
   </script>
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
+  <link rel="stylesheet" href="../assets/css/buscador.css?v=1">
 </head>
 <body>
 
@@ -61,17 +76,29 @@
         <span class="marca-completa"><img src="../assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="../assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
+      <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a href="/" class='nav-inicio'>Inicio</a>
-<a href='/del-dia'>Contenido</a>
-<a href='/herramientas'>Herramientas</a>
-<a href='/servicios'>Servicios</a>
-<a href='/gimnasio'>El Piso</a>
-<a href='/juanpaverse'>Juanpaverse</a>
-</nav>
+        <a class='nav-inicio' href='/'>JuanpArranca</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
+          </span>
+        </span>
+       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
+      </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+</script>
+
 
   <main class="contenedor">
     <article class="articulo">
@@ -100,9 +127,11 @@
         </ul>
       </div>
       <h2><span class="num">1 ·</span>El dato: el empleo salió en negativo</h2>
-      <p>La Oficina de Estadísticas Laborales (BLS, la agencia federal que mide el empleo en Estados Unidos) publicó hoy el informe de noviembre: <strong>−6,000 plazas</strong>, contra un consenso de economistas de <strong>+85,000 a +90,000</strong>. Es un mes en negativo, no una desaceleración. La tasa de desempleo quedó en <strong>4.0%</strong> y las revisiones de septiembre y octubre restaron otras <strong>78,000 plazas</strong>: el mercado laboral venía más débil de lo creído. Era el último dato duro antes de que la Reserva Federal (la Fed, el banco central de EE. UU.) decida su tasa el 9 de diciembre. <em>Fuente: informe del BLS, publicado hoy a las 7:30 am, hora de México.</em></p>
+      <p>La Oficina de Estadísticas Laborales (BLS, la agencia federal que mide el empleo en Estados Unidos) publicó hoy el informe de noviembre: <strong>−6,000 plazas</strong>, contra un consenso de economistas de <strong>+85,000 a +90,000</strong>. Es un mes en negativo, no una desaceleración. La tasa de desempleo quedó en <strong>4.0%</strong> y las revisiones de septiembre y octubre restaron otras <strong>78,000 plazas</strong>: el mercado laboral venía más débil de lo creído.</p>
+<p>Era el último dato duro antes de que la Reserva Federal (la Fed, el banco central de EE. UU.) decida su tasa el 9 de diciembre. <em>Fuente: informe del BLS, publicado hoy a las 7:30 am, hora de México.</em></p>
       <h2><span class="num">2 ·</span>Nvidia cae 7.6% por un reporte sin confirmar</h2>
-      <p>Nvidia — la empresa que diseña los chips que entrenan a casi toda la inteligencia artificial — cae <strong>7.6%</strong> en la mañana. El detonante es un reporte de Semafor (un medio digital de noticias): la empresa retrasaría su 10-Q, el informe trimestral que toda empresa pública presenta ante la SEC (la comisión que vigila los mercados de valores en EE. UU.). Va rotulado como lo que es: <strong>un reporte sin confirmar</strong> — Nvidia no lo ha confirmado — y el plazo vence hoy a las 17:30 ET. El Nasdaq, el índice de las grandes tecnológicas, cae 2.5% con la misma ola.</p>
+      <p>Nvidia — la empresa que diseña los chips que entrenan a casi toda la inteligencia artificial — cae <strong>7.6%</strong> en la mañana. El detonante es un reporte de Semafor (un medio digital de noticias): la empresa retrasaría su 10-Q, el informe trimestral que toda empresa pública presenta ante la SEC (la comisión que vigila los mercados de valores en EE. UU.).</p>
+<p>Va rotulado como lo que es: <strong>un reporte sin confirmar</strong> — Nvidia no lo ha confirmado — y el plazo vence hoy a las 17:30 ET. El Nasdaq, el índice de las grandes tecnológicas, cae 2.5% con la misma ola.</p>
       <h2><span class="num">3 ·</span>OpenAI, ~20% bajo su meta — según una sola cadena</h2>
       <p>OpenAI — la empresa detrás de ChatGPT — quedó cerca de <strong>20% abajo de su meta interna</strong> de ingresos del trimestre, según el Wall Street Journal (el diario financiero de referencia en EE. UU.). Aquí la atribución manda: es <strong>una sola cadena</strong>, la del diario, sin documento público que la respalde. Se lee como señal, no como hecho cerrado, hasta que haya una segunda fuente o una cifra oficial.</p>
       <aside class="mini-suscripcion">
@@ -114,9 +143,12 @@
         </form>
       </aside>
       <h2><span class="num">4 ·</span>Qué vigilar</h2>
-      <p>Dos fechas cierran esta historia. Hoy: si Nvidia presenta su 10-Q, pide prórroga o deja vencer el plazo de las 17:30 ET. Y el <strong>miércoles 9 de diciembre</strong>, la decisión de la Fed: el termómetro de predicción marca 94% para un alza de 25 puntos base en Kalshi y en Polymarket, según La Previa de hoy. El resumen del momento está en el <a href="https://twitter.com/juanpaiprojects/status/2128884133443108939" target="_blank" rel="noopener">mini-hilo de X de esta mañana</a>.</p>
-      <p><strong>Actualización · 17:39, hora de México:</strong> el desenlace llegó por la fuente primaria. Nvidia no presentó el 10-Q: a las 15:45 presentó ante la SEC el aviso NT 10-Q (la notificación de retraso de la regla 12b-25). La razón declarada en el documento: el Consejo mantiene una investigación independiente sobre Jen-Hsun Huang — su relación con una ex ejecutiva de Megaspeed International y posibles violaciones a los controles de exportación — y la empresa identificó debilidades materiales en su control interno sobre los reportes financieros. El reporte de Semafor queda confirmado. Con la prórroga, el 10-Q vence el 9 de diciembre, el mismo día de la decisión de la Fed. Nvidia cerró el día en −7.8%, el Nasdaq en −2.4% y el S&amp;P 500 en −1.5%.</p>
-      <p><strong>Actualización · 18:08, hora de México:</strong> el documento completo trajo más que el retraso. Nvidia declaró que su alta dirección «no fijó el tono adecuado», que sus conclusiones previas sobre sus controles — y el informe de su auditor, PricewaterhouseCoopers — ya no deben tomarse como confiables, y que reevalúa envíos de productos controlados en Taiwán por cumplimiento de las reglas de exportación. La empresa aclaró que las cifras ya publicadas no contienen errores: lo que falló fue el sistema que las vigila. Tras el cierre, la acción cayó otro 3.2%. El desenlace se publicó como seguimiento en las historias de la cuenta.</p>
+      <p>Dos fechas cierran esta historia. Hoy: si Nvidia presenta su 10-Q, pide prórroga o deja vencer el plazo de las 17:30 ET. Y el <strong>miércoles 9 de diciembre</strong>, la decisión de la Fed: el termómetro de predicción marca 94% para un alza de 25 puntos base en Kalshi y en Polymarket, según JuanpAnticipa de hoy. El resumen del momento está en el <a href="https://twitter.com/juanpaiprojects/status/2128884133443108939" target="_blank" rel="noopener">mini-hilo de X de esta mañana</a>.</p>
+      <p><strong>Actualización · 17:39, hora de México:</strong> el desenlace llegó por la fuente primaria. Nvidia no presentó el 10-Q: a las 15:45 presentó ante la SEC el aviso NT 10-Q (la notificación de retraso de la regla 12b-25).</p>
+<p>La razón declarada en el documento: el Consejo mantiene una investigación independiente sobre Jen-Hsun Huang — su relación con una ex ejecutiva de Megaspeed International y posibles violaciones a los controles de exportación — y la empresa identificó debilidades materiales en su control interno sobre los reportes financieros. El reporte de Semafor queda confirmado.</p>
+<p>Con la prórroga, el 10-Q vence el 9 de diciembre, el mismo día de la decisión de la Fed. Nvidia cerró el día en −7.8%, el Nasdaq en −2.4% y el S&amp;P 500 en −1.5%.</p>
+      <p><strong>Actualización · 18:08, hora de México:</strong> el documento completo trajo más que el retraso. Nvidia declaró que su alta dirección «no fijó el tono adecuado», que sus conclusiones previas sobre sus controles — y el informe de su auditor, PricewaterhouseCoopers — ya no deben tomarse como confiables, y que reevalúa envíos de productos controlados en Taiwán por cumplimiento de las reglas de exportación.</p>
+<p>La empresa aclaró que las cifras ya publicadas no contienen errores: lo que falló fue el sistema que las vigila. Tras el cierre, la acción cayó otro 3.2%. El desenlace se publicó como seguimiento en las historias de la cuenta.</p>
       <p class="descargo-inversion" style="font-size:.92rem;color:#46606a;border-top:1px solid #ddd3bd;padding-top:14px;margin:26px 0 4px;">Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>
       </article>
       <nav class="sigue-leyendo" id="sigue-leyendo" aria-label="Sigue leyendo"></nav>
@@ -195,13 +227,13 @@
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="1" required checked>
-                            <span class="radio-button"></span><span>Diario</span>
+                            <span class="radio-button"></span><span>JuanpAlDía</span>
                           </label>
                         </div>
                         <div class="entry__choice">
                           <label>
                             <input type="radio" name="FRECUENCIA" class="input_replaced" value="2" required>
-                            <span class="radio-button"></span><span>Semanal</span>
+                            <span class="radio-button"></span><span>JuanpAgrupa</span>
                           </label>
                         </div>
                       </div>
@@ -212,11 +244,11 @@
                 <div class="sib-optin sib-form-block">
                   <div class="form__entry entry_mcq">
                     <div class="form__label-row">
-                      <label class="entry__label" for="ULTIMAHORA">Última hora</label>
+                      <label class="entry__label" for="ULTIMAHORA">JuanpAlerta</label>
                       <div class="entry__choice">
                         <label>
                           <input type="checkbox" class="input_replaced" value="1" id="ULTIMAHORA" name="ULTIMAHORA">
-                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también las noticias de última hora verificadas</span>
+                          <span class="checkbox checkbox_tick_positive"></span><span>Quiero también JuanpAlerta (solo noticias de verdad grandes, verificadas)</span>
                         </label>
                       </div>
                     </div>
@@ -254,7 +286,7 @@
 
     <nav class="post-nav" aria-label="Navegación del post">
       <a href='/archivo'>← Todos los posts</a>
-      <a href='/'>Inicio</a>
+      <a href='/'>JuanpArranca</a>
     </nav>
   </main>
 
@@ -269,26 +301,21 @@
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href='/'>Inicio</a>
-          <a href='/archivo'>Archivo de posts</a>
+          <a href='/'>JuanpArranca</a>
+          <a href='/archivo'>JuanpArchivo</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
-          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
-          <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
-          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/pronosticos'>Pronósticos</a>
-          <a href='/herramientas'>Herramientas y calculadoras</a>
-          <a href='/watchlist'>Mis 10</a>
-          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
-          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
-          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
-          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
-          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
-          <a href='/quiz'>Quiz: tu exposición a la IA</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAcierta</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en
@@ -301,8 +328,8 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=62"></script>
-  <script src="../assets/js/novedades.js" defer></script>
+  <script src="../assets/js/main.js?v=68"></script>
+  <script src="../assets/js/novedades.js?v=2" defer></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
@@ -326,6 +353,7 @@
   <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
+  <script src="../assets/js/buscador.js?v=1" defer></script>
 </body>
 </html>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="a03d672c-226f-4029-bf77-1091747f1342" data-app-host="app.netlify.com" data-account-tier="free"></script>

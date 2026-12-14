@@ -6,7 +6,7 @@
   <style>html{background:#EFE6D5}@media (prefers-color-scheme:dark){html{background:#062A33}}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NVDA · NVIDIA — Página viva — JuanpAI Projects</title>
-  <meta name="description" content="La página viva de NVDA (NVIDIA) en JuanpAI Projects: el examen de la casa, sus referencias de precio publicadas y todas las piezas del archivo propio que lo mencionan. Solo datos de la casa.">
+  <meta name="description" content="La página viva de NVDA (NVIDIA) en JuanpAI Projects: el examen de la casa, sus referencias de precio publicadas y todas las piezas del archivo propio que lo…">
   <link rel="canonical" href="https://juanpaiprojects.com/ticker-nvda.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -23,9 +23,23 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=58">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=71">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
 </head>
 <body>
 <header class="cabecera">
@@ -34,17 +48,28 @@
         <span class="marca-completa"><img src="assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
         <span class="marca-foco" aria-hidden="true"><img src="assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
       </a>
-      <a class='boton boton-solido nav-boton' href='/#suscripcion'>Suscribirme</a>
+      <a class="boton boton-solido nav-boton" href="/#suscripcion">Suscribirme</a>
       <nav class="nav" aria-label="Navegación principal">
-<a class='nav-inicio' href='/'>Inicio</a>
-<a href='/del-dia'>Contenido</a>
-<a href='/herramientas'>Herramientas</a>
-<a href='/servicios'>Servicios</a>
-<a href='/gimnasio'>El Piso</a>
-<a href='/juanpaverse'>Juanpaverse</a>
-</nav>
+        <a class='nav-inicio' href='/'>JuanpArranca</a>
+        <span class="nav-menu">
+          <button type="button" class="nav-menu-boton" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel">Juanpaverse <span aria-hidden="true">▾</span></button>
+          <span class="nav-menu-panel" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item" href="/juanpautomatiza"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Automatiza</span></span><span class="nav-menu-desc">Tu contenido y tu operación, en automático.</span></a>
+          <a class="nav-menu-item" href="/juanpanalisis"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Analisis</span></span><span class="nav-menu-desc">El examen de empresas, con datos oficiales.</span></a>
+          <a class="nav-menu-item" href="/juanpayuda"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Ayuda</span></span><span class="nav-menu-desc">La puerta abierta: pide ayuda o un servicio a la medida.</span></a>
+          <a class="nav-menu-item" href="/herramientas"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Aclara</span></span><span class="nav-menu-desc">Calculadoras que vuelven claros tus números.</span></a>
+          <a class="nav-menu-item" href="/gimnasio"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Atina</span></span><span class="nav-menu-desc">Retos para jugar el mercado sin arriesgar un peso.</span></a>
+          <a class="nav-menu-item" href="/pronosticos"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Afirma</span></span><span class="nav-menu-desc">Pronósticos firmados que se califican en público.</span></a>
+          <a class="nav-menu-item" href="/del-dia"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Anota</span></span><span class="nav-menu-desc">Dato, sabías que, efeméride, frase y tip: la nota que abre el día.</span></a><a class="nav-menu-item" href="/juanpapunta"><span class="nav-menu-nombre">Juanp<span class="nm-ap">Apunta</span></span><span class="nav-menu-desc">Los cinco newsletters de la casa, en un solo lugar.</span></a>
+          </span>
+        </span>
+      </nav>
     </div>
   </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+</script>
+
   <main class="contenedor">
     <section class="hero" style="padding-bottom: 2.4rem;">
       <p class="kicker"><span class="kicker-linea"></span>Página viva · Los 10 tickers de la casa</p>
@@ -62,28 +87,29 @@
       <p>100/100 en el examen de calidad de negocio de la casa (2 de diciembre de 2026): pasa las 8 pruebas.</p>
       <h2>Precio: las referencias de la casa</h2>
       <p>Referencias reales publicadas por la casa: cerró en $165.05 el 23 de noviembre de 2026 (+31.48% ese día, seguimiento publicado) y cotizaba en $129.26 el 8 de diciembre de 2026 (−1.2% en la sesión, cobertura en desarrollo). Hoy, 9 de diciembre, vence el plazo de su reporte 10-Q atrasado.</p>
-      <h2>Seguimiento vivo</h2><p>La casa sigue esta historia desde el 17 de noviembre de 2026. Última actualización asentada (2026-11-23): El mismo día en que el consejo restituyó a Huang, el Departamento de Comercio agregó a Megaspeed International — la firma de Singapur que dirigía Alice Huang, la ejecutiva al centro del caso — y a 6 empresas relacionadas a la Entity List: sin licencia estadounidense no pueden comprar chips avanzados de IA. Entre las listadas hay una firma de Alibaba, que negó haber desviado chips restringidos. El Comité Bancario del Senado formalizó además una audiencia pública con Huang como único testigo para el 3 de diciembre.</p>
+      <h2>Seguimiento vivo</h2><p>La casa sigue esta historia desde el 17 de noviembre de 2026. Última actualización asentada (2026-11-23): El mismo día en que el consejo restituyó a Huang, el Departamento de Comercio agregó a Megaspeed International — la firma de Singapur que dirigía Alice Huang, la ejecutiva al centro del caso — y a 6 empresas relacionadas a la Entity List: sin licencia estadounidense no pueden comprar chips avanzados de IA.</p>
+<p>Entre las listadas hay una firma de Alibaba, que negó haber desviado chips restringidos. El Comité Bancario del Senado formalizó además una audiencia pública con Huang como único testigo para el 3 de diciembre.</p>
       <h2>En el archivo propio</h2>
       <p>26 piezas mencionan a NVDA en su texto:</p>
       <ul style="line-height:1.8;padding-left:20px;">
-        <li><a href='/posts/2026-12-09-la-previa'>LA PREVIA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular</a> · 2026-12-09 · 3 menciones en el texto</li>
+        <li><a href='/posts/2026-12-09-la-previa'>JUANPANTICIPA: la Fed decide hoy; Broadcom y Adobe reportan tras el cierre regular</a> · 2026-12-09 · 3 menciones en el texto</li>
         <li><a href='/posts/2026-12-09-fed-fila-2027'>La Fed sube hoy: la noticia es la fila de 2027</a> · 2026-12-09 · 2 menciones en el texto</li>
         <li><a href='/posts/2026-12-09-la-fed-sube-y-avisa-mas-alzas'>La Fed sube la tasa a 4.00–4.25% y avisa: vienen dos alzas más en 2027</a> · 2026-12-09 · 1 menciones en el texto</li>
-        <li><a href='/posts/2026-12-08-la-previa'>LA PREVIA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular</a> · 2026-12-08 · 2 menciones en el texto</li>
+        <li><a href='/posts/2026-12-08-la-previa'>JUANPANTICIPA: la Fed decide mañana; Synopsys reporta hoy tras el cierre regular</a> · 2026-12-08 · 2 menciones en el texto</li>
         <li><a href='/posts/2026-12-08-spacex-rento-gpu-mercado-voto'>SpaceX rentó las GPU: el mercado ya votó</a> · 2026-12-08 · 1 menciones en el texto</li>
-        <li><a href='/posts/2026-12-07-la-previa'>LA PREVIA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular</a> · 2026-12-07 · 3 menciones en el texto</li>
+        <li><a href='/posts/2026-12-07-la-previa'>JUANPANTICIPA: la Fed decide en 2 días y Toll Brothers reporta hoy tras el cierre regular</a> · 2026-12-07 · 3 menciones en el texto</li>
         <li><a href='/posts/2026-12-07-tesla-spacex-rompen-fusion'>Tesla y SpaceX rompen: la fusión más grande de la historia no va</a> · 2026-12-07 · 1 menciones en el texto</li>
         <li><a href='/posts/2026-12-07-bolsa-no-duerme-trading-23-horas'>Tus acciones ya se mueven mientras duermes: hoy arrancó el trading 23/5</a> · 2026-12-07 · 1 menciones en el texto</li>
         <li><a href='/posts/2026-12-06-semana-no-necesita-ganas'>Tu semana no necesita ganas: decidir antes rinde el doble que proponértelo</a> · 2026-12-06 · 4 menciones en el texto</li>
         <li><a href='/posts/2026-12-05-openai-dejo-de-acelerar'>OpenAI dejó de acelerar y el viernes todo el complejo de IA pagó la diferencia</a> · 2026-12-05 · 9 menciones en el texto</li>
         <li><a href='/posts/2026-12-04-empleo-nvidia-openai'>Empleo en −6,000, Nvidia −7.6% y OpenAI bajo su meta: el triple golpe de hoy</a> · 2026-12-04 · 12 menciones en el texto</li>
-        <li><a href='/posts/2026-12-04-la-previa'>LA PREVIA: el empleo de noviembre sale hoy a las 7:30 am y la Fed decide en 5 días</a> · 2026-12-04 · 1 menciones en el texto</li>
-        <li><a href='/posts/2026-12-03-la-previa'>LA PREVIA: Jensen Huang declara hoy en público ante el Senado, 9:00 am</a> · 2026-12-03 · 5 menciones en el texto</li>
+        <li><a href='/posts/2026-12-04-la-previa'>JUANPANTICIPA: el empleo de noviembre sale hoy a las 7:30 am y la Fed decide en 5 días</a> · 2026-12-04 · 1 menciones en el texto</li>
+        <li><a href='/posts/2026-12-03-la-previa'>JUANPANTICIPA: Jensen Huang declara hoy en público ante el Senado, 9:00 am</a> · 2026-12-03 · 5 menciones en el texto</li>
         <li><a href='/posts/2026-12-02-huang-bajo-juramento'>«No había evidencia»: bajo juramento, Huang aceptó que los chips sí llegaron a China</a> · 2026-12-02 · 11 menciones en el texto</li>
         <li><a href='/posts/2026-12-02-empresa-ia-rentable-de-verdad'>Cómo saber si una empresa de IA gana dinero de verdad (y no solo levanta rondas)</a> · 2026-12-02 · 1 menciones en el texto</li>
-        <li><a href='/posts/2026-12-02-la-previa'>LA PREVIA: empleo ADP hoy a las 7:15 am y Salesforce reporta tras el cierre</a> · 2026-12-02 · 3 menciones en el texto</li>
+        <li><a href='/posts/2026-12-02-la-previa'>JUANPANTICIPA: empleo ADP hoy a las 7:15 am y Salesforce reporta tras el cierre</a> · 2026-12-02 · 3 menciones en el texto</li>
         <li><a href='/posts/2026-12-01-megaspeed-13300-millones'>$13,300 millones en papeles: el día en que Huang tuvo que explicarlo en el Congreso</a> · 2026-12-01 · 9 menciones en el texto</li>
-        <li><a href='/posts/2026-12-01-la-previa'>LA PREVIA: ISM y JOLTS hoy a las 9:00 am y Marvell reporta tras el cierre</a> · 2026-12-01 · 3 menciones en el texto</li>
+        <li><a href='/posts/2026-12-01-la-previa'>JUANPANTICIPA: ISM y JOLTS hoy a las 9:00 am y Marvell reporta tras el cierre</a> · 2026-12-01 · 3 menciones en el texto</li>
         <li><a href='/posts/2026-11-29-bloqueo-china-sin-nvidia'>¿Funcionó el bloqueo? China entrenó sin Nvidia y el modelo ya es de todos</a> · 2026-11-29 · 10 menciones en el texto</li>
         <li><a href='/posts/2026-11-24-nvidia-rebote-952-mil-millones'>952,000 millones en un día. Hoy el mercado pregunta si fue euforia</a> · 2026-11-24 · 7 menciones en el texto</li>
         <li><a href='/posts/2026-11-22-agentes-ya-compran'>Los agentes ya compran, y repiten: 80 veces más gasto en dos meses</a> · 2026-11-22 · 1 menciones en el texto</li>
@@ -108,26 +134,21 @@
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href='/'>Inicio</a>
-          <a href='/archivo'>Archivo de posts</a>
+          <a href='/'>JuanpArranca</a>
+          <a href='/archivo'>JuanpArchivo</a>
           <a href='/empieza-aqui'>Empieza aquí</a>
-          <a href='/archivo?tema=Finanzas%20personales'>Finanzas personales</a>
-          <a href='/archivo?tema=Motivaci%C3%B3n'>Motivación</a>
-          <a href='/sobre-mi'>Sobre mí</a>
           <a href='/contacto'>Contacto</a>
-          <a href='/mediakit'>Media kit</a>
           <a href='/asi-verificamos'>Así verificamos</a>
           <a href='/aviso-privacidad'>Aviso de privacidad</a>
-          <a href='/pronosticos'>Pronósticos</a>
-          <a href='/herramientas'>Herramientas y calculadoras</a>
-          <a href='/watchlist'>Mis 10</a>
-          <a href='/juanpanalisis'>JUANPANALISIS a pedido</a>
-          <a href='/juanpautomatiza'>JUANPAUTOMATIZA: sistemas que se publican solos</a>
-          <a href='/juanpayuda'>JUANPAYUDA: la puerta abierta de Servicios</a>
-          <a href='/juanpalgoritmo'>JUANPALGORITMO: el motor de la casa</a>
-          <a href='/juanpaverse'>JUANPAVERSE: todo el universo en una página</a>
-          <a href='/quiz-corre-solo'>Quiz: ¿podría marchar solo?</a>
-          <a href='/quiz'>Quiz: tu exposición a la IA</a>
+          <a href='/juanpautomatiza'>JuanpAutomatiza</a>
+          <a href='/juanpanalisis'>JuanpAnalisis</a>
+          <a href='/juanpayuda'>JuanpAyuda</a>
+          <a href='/herramientas'>JuanpAclara</a>
+          <a href='/gimnasio'>JuanpAtina</a>
+          <a href='/pronosticos'>JuanpAfirma</a>
+          <a href='/del-dia'>JuanpAnota</a>
+          <a href='/juanpalgoritmo'>JuanpAlgoritmo</a>
+          <a href='/juanpaverse'>Juanpaverse</a>
         </nav>
       </div>
       <!-- La botonera de redes salió del pie (3 dic 2026): vive en
@@ -140,8 +161,8 @@
       <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
     </div>
   </footer>
-  <script src="assets/js/main.js?v=62"></script>
-  <script src="assets/js/novedades.js" defer></script>
+  <script src="assets/js/main.js?v=68"></script>
+  <script src="assets/js/novedades.js?v=2" defer></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 </body>
