@@ -85,6 +85,7 @@
     // la página intacto.
     var gesto = null;
     hojeo.addEventListener("pointerdown", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".cinta-items, .mv-carrusel, [data-scroll-propio]")) return;
       if (ev.pointerType === "touch") return; // touch va por eventos touch (abajo)
       if (ev.pointerType === "mouse" && ev.button !== 0) return;
       gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: performance.now(),
@@ -119,6 +120,7 @@
     hojeo.addEventListener("pointercancel", cerrarGesto);
     var tg = null;
     hojeo.addEventListener("touchstart", function (ev) {
+      if (ev.target && ev.target.closest && ev.target.closest(".cinta-items, .mv-carrusel, [data-scroll-propio]")) { tg = null; return; }
       if (ev.touches.length !== 1) { tg = null; return; }
       var tc = ev.touches[0];
       tg = { x0: tc.clientX, y0: tc.clientY, t0: performance.now(), desde: activa, horizontal: false };

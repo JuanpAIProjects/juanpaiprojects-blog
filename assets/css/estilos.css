@@ -4180,3 +4180,6 @@ html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
 
 /* Pitch con casa (15 dic 2026): toda tarjeta que pitchea dice su casa en su color */
 .casa-card-casa{display:block;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.35rem}.casa-a .casa-card-casa{color:var(--casa-a-txt,#00343F)}.casa-e .casa-card-casa{color:var(--casa-e-txt,#6B1F2A)}.casa-i .casa-card-casa{color:var(--casa-i-txt,#0A5E73)}.casa-o .casa-card-casa{color:var(--casa-o-txt,#1D6A4A)}.casa-u .casa-card-casa{color:var(--casa-u-txt,#7C5A0B)}.buscador-vertodo{color:var(--verde);font-weight:800}
+
+/* Fusión mercados (15 dic 2026) */
+.cinta-items{touch-action:pan-x pan-y}.cinta-ver{margin-top:.55rem}.cinta-ver a{font-weight:800;color:var(--casa-e-txt,#6B1F2A);text-decoration:none}.cinta-ver a:hover{text-decoration:underline}
