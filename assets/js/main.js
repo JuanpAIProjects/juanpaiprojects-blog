@@ -85,6 +85,7 @@
     // la página intacto.
     var gesto = null;
     hojeo.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "touch") return; // touch va por eventos touch (abajo)
       if (ev.pointerType === "mouse" && ev.button !== 0) return;
       gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: performance.now(),
                 desde: activa, horizontal: false };
@@ -116,6 +117,41 @@
     }
     hojeo.addEventListener("pointerup", cerrarGesto);
     hojeo.addEventListener("pointercancel", cerrarGesto);
+    var tg = null;
+    hojeo.addEventListener("touchstart", function (ev) {
+      if (ev.touches.length !== 1) { tg = null; return; }
+      var tc = ev.touches[0];
+      tg = { x0: tc.clientX, y0: tc.clientY, t0: performance.now(), desde: activa, horizontal: false };
+    }, { passive: true });
+    hojeo.addEventListener("touchmove", function (ev) {
+      if (!tg) return;
+      var tc = ev.touches[0];
+      var dx = tc.clientX - tg.x0, dy = tc.clientY - tg.y0;
+      if (!tg.horizontal) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        tg.horizontal = true;
+      }
+      ev.preventDefault(); // sin scroll nativo: no hay momentum que regrese ni que aviente
+      var w = hojeo.clientWidth || 1;
+      var destino = tg.desde * w - dx;
+      var min = Math.max(0, (tg.desde - 1) * w), max = Math.min((paginas.length - 1) * w, (tg.desde + 1) * w);
+      hojeo.scrollLeft = Math.max(min, Math.min(max, destino));
+    }, { passive: false });
+    function cerrarTouch(ev) {
+      if (!tg) return;
+      var g = tg; tg = null;
+      if (!g.horizontal) return;
+      var tc = (ev.changedTouches && ev.changedTouches[0]) || null;
+      if (!tc) return;
+      var dx = tc.clientX - g.x0, dt = Math.max(1, performance.now() - g.t0);
+      var w = hojeo.clientWidth || 1;
+      var claro = Math.abs(dx) > w * 0.18 || (Math.abs(dx) > 36 && Math.abs(dx) / dt > 0.45);
+      irA(claro ? g.desde + (dx < 0 ? 1 : -1) : g.desde);
+      hojeo.dataset.recienSwipe = "1";
+      setTimeout(function () { delete hojeo.dataset.recienSwipe; }, 350);
+    }
+    hojeo.addEventListener("touchend", cerrarTouch);
+    hojeo.addEventListener("touchcancel", cerrarTouch);
     hojeo.addEventListener("click", function (ev) {
       if (hojeo.dataset.recienSwipe) { ev.preventDefault(); ev.stopPropagation(); }
     }, true);
