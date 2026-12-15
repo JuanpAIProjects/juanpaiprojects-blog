@@ -127,6 +127,7 @@
     function pintar() {
       zona.innerHTML = "";
       if (!resultados.length) {
+        estado.textContent = "";
         var p = document.createElement("p");
         p.className = "buscador-vacio";
         if (modo === "contenido") {

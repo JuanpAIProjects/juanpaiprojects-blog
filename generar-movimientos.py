@@ -135,7 +135,7 @@ QUE_HACE = {
     "WMT": "Es Walmart, la cadena de tiendas más grande del mundo por ventas.",
     "SPCX": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink).",
     "VKTX": "Biotecnológica que desarrolla tratamientos contra la obesidad y enfermedades metabólicas.",
-    "SKYD": "Es SkyWater Technology, una fundición de chips estadounidense enfocada en defensa y sectores regulados.",
+    "SKYD": "Skydance Corporation: empresa de medios y entretenimiento que cotiza en bolsa en Estados Unidos.",
     "FRHC": "Es Freedom Holding, un bróker y banco de inversión con operaciones en Europa y Asia Central.",
     "UBER": "Es la plataforma de viajes y entregas (Uber Eats) más grande del mundo.",
     "ASML": "Fabrica las máquinas de litografía sin las cuales no se pueden hacer los chips más avanzados.",

@@ -69,6 +69,27 @@
     }
     window.addEventListener("resize", ajustarAlto);
     ajustarAlto();
+    // CONTROLES DEL HOJEO (15 dic 2026, auditoría en vivo): en
+    // escritorio no hay swipe y los puntos no hacían nada — flechas
+    // y puntos navegan con scroll suave a la página pedida.
+    function irA(i) {
+      if (i < 0) i = 0; if (i > paginas.length - 1) i = paginas.length - 1;
+      hojeo.scrollTo({ left: i * hojeo.clientWidth, behavior: "smooth" });
+    }
+    var ant = document.getElementById("hojeo-ant"), sig = document.getElementById("hojeo-sig");
+    if (ant) ant.addEventListener("click", function () { irA(activa - 1); });
+    if (sig) sig.addEventListener("click", function () { irA(activa + 1); });
+    for (var k = 0; k < puntos.length; k++) {
+      (function (idx) {
+        puntos[idx].setAttribute("role", "button");
+        puntos[idx].setAttribute("tabindex", "0");
+        puntos[idx].setAttribute("aria-label", "Ir a la página " + (idx + 1));
+        puntos[idx].addEventListener("click", function () { irA(idx); });
+        puntos[idx].addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); irA(idx); }
+        });
+      })(k);
+    }
     var raf = false;
     hojeo.addEventListener("scroll", function () {
       if (raf) return; raf = true;
@@ -1665,6 +1686,10 @@
       // sello de actualización de la cinta.
       var horaSello = d.hora || "";
       items.forEach(function (i) {
+        // Un ítem de respaldo de OTRA sesión (protagonista de ayer)
+        // trae su hora de ayer: jamás sella el «actualizado» de hoy
+        // (15 dic 2026: la cinta decía 16:38 a las 11:41).
+        if (i.sesion_origen && i.sesion_origen !== d.actualizado) return;
         if (i.hora && i.hora > horaSello) horaSello = i.hora;
         if (i.extendido && i.extendido.hora && i.extendido.hora > horaSello) horaSello = i.extendido.hora;
       });

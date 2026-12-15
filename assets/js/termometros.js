@@ -80,7 +80,7 @@
     // aterriza, manda el de hoy.
     if (!d || !d.fecha || d.fecha > hoyMX) return;
     var alguno = false;
-    if (d.fed && isFinite(d.fed.kalshi) && isFinite(d.fed.polymarket)) {
+    if (d.fed && typeof d.fed.kalshi === "number" && typeof d.fed.polymarket === "number") {
       document.getElementById("tm-fed-evento").textContent = d.fed.evento || "";
       document.getElementById("tm-fed-kalshi").style.left = clamp(Number(d.fed.kalshi), 0, 100) + "%";
       document.getElementById("tm-fed-poly").style.left = clamp(Number(d.fed.polymarket), 0, 100) + "%";

@@ -4164,6 +4164,7 @@ html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
 .hojeo-puntos{display:inline-flex;gap:.45rem}
 .hojeo-punto{width:26px;height:5px;border-radius:99px;background:var(--borde)}
 .hojeo-punto.activo{background:var(--casa-e)}
+.hojeo-punto{cursor:pointer}.hojeo-flecha{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2);color:var(--tinta);font-size:1.25rem;line-height:1;cursor:pointer}.hojeo-flecha:hover{background:var(--hover)}
 /* — Casas: héroe y tarjetas — */
 .casa-hero{padding:2rem 0 1.2rem}
 .casa-hero h1{font-family:var(--titular);font-weight:900;font-size:clamp(2rem,5.4vw,3rem);line-height:1.05;color:var(--casa-txt,var(--tinta))}

@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=90">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=91">
   <link rel="stylesheet" href="../assets/css/idioma.css?v=3">
   <style>
     .abanico { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1.8rem 0 2.6rem; }
@@ -433,7 +433,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/main.js?v=78"></script>
+  <script src="../assets/js/main.js?v=79"></script>
   <script src="../assets/js/novedades.js?v=8" defer></script>
   <script>
     // JUANPUNIVERSO en vivo: cada tarjeta se pinta desde el mismo JSON
@@ -477,44 +477,50 @@
         }
         if (a && datos.url) { a.href = datos.url; if (/^https?:/.test(datos.url)) { a.target = "_blank"; a.rel = "noopener"; } if (datos.cta) a.textContent = datos.cta; }
       }
+      function sinDatos(id) {
+        var card = document.getElementById(id);
+        if (!card) return;
+        var h = card.querySelector("h3");
+        if (h && /Cargando/.test(h.textContent)) h.textContent = "La última, en su perfil";
+      }
       function cargar(url) {
         return fetch(url, { cache: "no-cache" }).then(function (r) {
           if (!r.ok) throw new Error("sin datos");
           return r.json();
         });
       }
-      cargar("ig.json").then(function (d) {
+      cargar("/ig.json").then(function (d) {
         var e = (d.publicaciones || [])[0];
         if (e) pintar("red-ig", { titulo: e.titulo, texto: (e.tipo ? e.tipo + " · " : "") + (e.resumen || ""), fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver la última" });
-      }).catch(function () {});
-      cargar("x.json").then(function (d) {
+      }).catch(function () { sinDatos("red-ig"); });
+      cargar("/x.json").then(function (d) {
         var e = (d.entradas || [])[0];
         if (e) pintar("red-x", { titulo: "El post del día en X", texto: e.texto || "", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el post" });
-      }).catch(function () {});
-      cargar("threads.json").then(function (d) {
+      }).catch(function () { sinDatos("red-x"); });
+      cargar("/threads.json").then(function (d) {
         var e = (d.entradas || [])[0];
         if (e) pintar("red-threads", { titulo: "La pieza del día en Threads", texto: e.texto || "", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver la última" });
-      }).catch(function () {});
-      cargar("tiktok.json").then(function (d) {
+      }).catch(function () { sinDatos("red-threads"); });
+      cargar("/tiktok.json").then(function (d) {
         var e = (d.videos || [])[0];
         if (e) pintar("red-tiktok", { titulo: e.titulo, texto: "El corte en video del día, en TikTok.", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el video" });
-      }).catch(function () {});
-      cargar("youtube.json").then(function (d) {
+      }).catch(function () { sinDatos("red-tiktok"); });
+      cargar("/youtube.json").then(function (d) {
         var e = (d.videos || [])[0];
         if (e) pintar("red-youtube", { titulo: e.titulo, texto: "El video del día, en YouTube.", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el video" });
-      }).catch(function () {});
-      cargar("posts.json").then(function (d) {
+      }).catch(function () { sinDatos("red-youtube"); });
+      cargar("/posts.json").then(function (d) {
         var posts = Array.isArray(d) ? d : [];
         var diario = posts.filter(function (x) { return x.tipo !== "previa"; })[0];
         var previa = posts.filter(function (x) { return x.tipo === "previa"; })[0];
         if (diario) pintar("nl-diario", { titulo: diario.titulo, texto: diario.resumen || "", fecha: diario.fecha, url: diario.url, cta: "Leer la de hoy" });
         if (previa) pintar("nl-previa", { titulo: previa.titulo, texto: previa.resumen || "", fecha: previa.fecha, url: previa.url, cta: "Leer la última" });
-      }).catch(function () {});
+       }).catch(function () { sinDatos("nl-diario"); sinDatos("nl-previa"); });
     })();
   </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script><!-- End Cloudflare Web Analytics -->
 <script defer src="../assets/js/prefetch.js?v=1"></script>
-  <script src="../assets/js/buscador.js?v=1" defer></script>
+  <script src="../assets/js/buscador.js?v=2" defer></script>
 <script src="../assets/js/tema.js?v=6" defer></script>
 <script src="../assets/js/idioma.js?v=7" defer></script>
 </body>
