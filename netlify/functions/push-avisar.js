@@ -14,6 +14,22 @@
 // (2) el estado se guarda DESPUÉS DE CADA POST, así una muerte a media tanda no
 // pierde lo ya anunciado ni re-anuncia lo ya mandado, y (3) cada corrida procesa
 // máximo 5 posts, del más viejo al más nuevo; el resto sale en la siguiente.
+//
+// ARREGLO ESTRUCTURAL 2 (15 dic 2026, la cadena volvió a morir en silencio):
+// el ÚNICO disparador era el webhook deploy_succeeded de Netlify — una sola
+// llamada GET, sin reintento, sin confirmación de entrega y sin registro
+// consultable. Cuando esa única invocación no llegó (14 dic: un post del día
+// quedó sin anunciar y lo descubrió el mini-cierre de las 21:30; 15 dic: La
+// Previa quedó sin anunciar y la descubrió el pulso de las 07:16), el post se
+// quedaba sin anunciar PARA SIEMPRE hasta que un vigía llamaba la función a
+// mano — y esa llamada del vigía lo anunciaba en silencio, tapando la falla.
+// Ahora: (1) la función hermana push-barrido.js corre PROGRAMADA cada 15 min
+// y llama a esta función con la llave: la cadena se auto-repara sola, sin
+// depender del webhook; el webhook queda como vía rápida, no como única vía.
+// (2) Esta función acepta ?modo=chequeo (con la llave): responde cuántos posts
+// hay sin anunciar y CUÁLES, SIN enviar nada y SIN tocar el estado — así el
+// vigía de olas verifica sin reparar en silencio: si hay pendientes, los
+// nombra como FALTA y la cadena programada es la que los manda.
 import { getStore } from '@netlify/blobs';
 import webpush from 'web-push';
 
@@ -36,15 +52,22 @@ export default async (req) => {
 
   // Consistencia fuerte: este estado es la compuerta anti-duplicados; con la consistencia
   // eventual de Blobs, dos llamadas pegadas pueden no verse entre sí y re-anunciar un post.
+  const modoChequeo = url.searchParams.get('modo') === 'chequeo';
   const estado = getStore({ name: 'push-estado', consistency: 'strong' });
   const previo = await estado.get('ultimo-post');
   const urls = posts.filter((p) => p && typeof p.url === 'string').map((p) => p.url);
   if (!previo) {
-    await estado.set('ultimo-post', JSON.stringify(urls));
+    // En modo chequeo NO se siembra: el chequeo es de solo lectura.
+    if (!modoChequeo) await estado.set('ultimo-post', JSON.stringify(urls));
     return Response.json({ ok: true, nuevos: 0, sembrado: true });
   }
   const yaAnunciadas = new Set(JSON.parse(previo));
   const nuevos = posts.filter((p) => p && typeof p.url === 'string' && !yaAnunciadas.has(p.url));
+  if (modoChequeo) {
+    // Solo lectura: nombra los pendientes SIN enviarlos y SIN tocar el estado.
+    console.log('push-avisar chequeo:', JSON.stringify({ nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url) }));
+    return Response.json({ ok: true, chequeo: true, nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url) });
+  }
   if (!nuevos.length) return Response.json({ ok: true, nuevos: 0 });
 
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:juanpaiprojects@gmail.com', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
