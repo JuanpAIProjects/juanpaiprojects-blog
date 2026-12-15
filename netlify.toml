@@ -6,15 +6,27 @@
 [build]
   publish = "."
   command = ""
-  # Ignore-build (7 dic 2026): salta el deploy SOLO si el push no tocó
-  # nada que afecte el sitio publicado. Lógica conservadora:
-  # exit 0 = saltar, exit 1 = construir. Sin CACHED_COMMIT_SHA /
-  # COMMIT_REF, o ante cualquier error del diff, SIEMPRE construye.
-  # El diff cubre TODO el repo (.) excluyendo únicamente lo que no
-  # afecta ninguna página: README.md, las transcripciones QA de
-  # assets/audio/qa/ y los desarrollo-*.json internos de la raíz.
+  # Ignore-build (7 dic 2026; ampliado 15 dic 2026): salta el deploy
+  # SOLO si el push no tocó nada que afecte el sitio publicado.
+  # Lógica conservadora: exit 0 = saltar, exit 1 = construir. Sin
+  # CACHED_COMMIT_SHA / COMMIT_REF, o ante cualquier error del diff,
+  # SIEMPRE construye. El diff cubre TODO el repo (.) excluyendo
+  # únicamente lo que ninguna página lee (verificado contra el árbol
+  # real del repo el 15 dic 2026: ningún HTML/JS/CSS referencia un
+  # .py ni un .md):
+  #   - documentación en Markdown (README.md de la raíz,
+  #     gimnasio/datos/README.md y cualquier .md interno),
+  #   - los scripts de la fábrica en .py (generar-animo, generar-
+  #     demanda, generar-movimientos, generar-tickers, generar-
+  #     universo, refrescar-franja, watchlist-semanal): generan los
+  #     datos, pero su salida (JSON/HTML) SÍ dispara cuando cambia,
+  #   - las transcripciones QA de assets/audio/qa/,
+  #   - los desarrollo-*.json internos y .github/.
+  # TODO lo demás dispara SIEMPRE: HTML/CSS/JS, assets, posts/, en/,
+  # netlify/functions, package.json y TODOS los JSON de datos del
+  # sitio (son archivos del propio deploy: sin deploy quedan viejos).
   # netlify.toml mismo NO está excluido: tocarlo siempre construye.
-  ignore = "bash -c 'if [ -z \"$CACHED_COMMIT_SHA\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$CACHED_COMMIT_SHA\" \"$COMMIT_REF\" -- . \":(exclude)README.md\" \":(exclude)assets/audio/qa\" \":(exclude)desarrollo-*.json\" \":(exclude).github\"; then exit 0; else exit 1; fi'"
+  ignore = "bash -c 'if [ -z \"$CACHED_COMMIT_SHA\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$CACHED_COMMIT_SHA\" \"$COMMIT_REF\" -- . \":(exclude)README.md\" \":(exclude)gimnasio/datos/README.md\" \":(exclude)*.md\" \":(exclude)*.py\" \":(exclude)generar-animo.py\" \":(exclude)generar-demanda.py\" \":(exclude)generar-movimientos.py\" \":(exclude)generar-tickers.py\" \":(exclude)generar-universo.py\" \":(exclude)refrescar-franja.py\" \":(exclude)watchlist-semanal.py\" \":(exclude)assets/audio/qa\" \":(exclude)desarrollo-*.json\" \":(exclude).github\"; then exit 0; else exit 1; fi'"
 
 # Seguridad básica en todas las rutas
 [[headers]]
