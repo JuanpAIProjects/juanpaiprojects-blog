@@ -5,7 +5,7 @@
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-14",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Con mezcla garantizada: al menos 2 ganadoras y 2 perdedoras si las listas las traen.",
- "fuente": "Listas públicas y gráficos diarios de Yahoo Finance y noticias/perfiles de Finnhub, leídos por las rutas de la casa; armado por generar-movimientos.py",
+ "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias y perfiles de Finnhub",
  "movimientos": [
   {
    "rango": 1,

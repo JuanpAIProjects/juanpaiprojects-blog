@@ -224,7 +224,7 @@ def credito_hy():
             "spread_pp": float(obs["value"]),
             "fecha_dato": obs["date"],
             "fuente": "FRED (ICE BofA US High Yield OAS, serie "
-                      "BAMLH0A0HYM2) vía el conector FRED de la casa",
+                      "BAMLH0A0HYM2)",
             "zonas": [
                 {"hasta": 3, "etiqueta": "Muy tranquilo"},
                 {"hasta": 4.5, "etiqueta": "Tranquilo"},
@@ -779,12 +779,12 @@ def main():
                 "kalshi_crudo": e["kalshi"], "polymarket_crudo": e["polymarket"],
                 "divergencia": abs(kj - pj),
                 "hora": t.get("hora", hora),
-                "fuente": "Kalshi y Polymarket, leídos por La Previa de hoy",
+                "fuente": "Kalshi y Polymarket",
             }
     if vix_vivo is not None:
         termo["miedo"] = {
             "vix": round(vix_vivo, 2), "escala_max": 100, "hora": hora,
-            "fuente": "VIX en la sesión, vía Yahoo (Terminal de la casa)",
+            "fuente": "VIX en la sesión, vía Yahoo Finance",
             "zonas": [
                 {"hasta": 15, "etiqueta": "Calma"},
                 {"hasta": 25, "etiqueta": "Tensión"},
@@ -801,7 +801,7 @@ def main():
         m = json.loads(out.stdout)
         c = m["series"]["T10Y2Y"]
         curva = {"spread_pp": c["value"], "fecha_dato": c["date"],
-                 "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"}
+                 "fuente": "FRED (serie T10Y2Y)"}
     except Exception as e:
         print(f"AVISO curva Terminal: {e}", file=sys.stderr)
     if curva is None and (RAIZ / "macro.json").exists():
@@ -810,7 +810,7 @@ def main():
             if i.get("etiqueta", "").startswith("Curva"):
                 v = str(i["valor"]).replace("pp", "").replace("+", "").strip()
                 curva = {"spread_pp": float(v), "fecha_dato": i.get("fecha"),
-                         "fuente": "FRED vía la Terminal de la casa (macro.json de hoy)"}
+                         "fuente": "FRED (Fed de St. Louis)"}
     if curva:
         termo["recesion"] = curva
     # CRÉDITO — spread high-yield de FRED (diario): se lee en esta

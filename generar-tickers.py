@@ -185,8 +185,7 @@ def main():
             sesion = d.get("last_point_session")
             entrada = dict(base)
             entrada["hora_lectura"] = hora_lectura
-            entrada["fuente"] = ("Yahoo vía la Terminal de la casa "
-                                 "(fuentes_extra.py intraday 5m 2d)")
+            entrada["fuente"] = "Yahoo Finance"
             if sesion == "extendida-posterior" and reg_close:
                 var = (round((reg_close / prev_close - 1) * 100, 2)
                        if prev_close else None)
@@ -269,12 +268,9 @@ def main():
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%d"),
         "hora": ahora.strftime("%H:%M"),
-        "fuente": ("Terminal de la casa (fuentes_extra.py intraday 5m 2d + "
-                   "cierres diarios de Yahoo, la ruta del conector "
-                   "custom.yahoo-finance); armado por generar-tickers.py"),
-        "nota": ("Cada ticker trae su propio sello: la hora y el nivel son "
-                 "los de SU última lectura, no la hora global del archivo "
-                 "(§10.16 de canon-breaking.md)."),
+        "fuente": "Yahoo Finance (precios intradía y cierres diarios)",
+        "nota": ("Cada ticker trae su propia hora: es la de su última "
+                 "lectura, no una hora general."),
         "tickers": salida,
     }
     destino.write_text(json.dumps(doc, ensure_ascii=False, indent=1),

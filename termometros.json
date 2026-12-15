@@ -7,13 +7,13 @@
   "polymarket": 78,
   "divergencia": null,
   "hora": "06:40",
-  "fuente": "Polymarket, leído por Antes de la apertura de hoy; Kalshi sin lectura hoy (límite de tasa de su API, HTTP 429)"
+  "fuente": "Polymarket"
  },
  "miedo": {
   "vix": 23.25,
   "escala_max": 100,
   "hora": "06:40",
-  "fuente": "FRED (serie VIXCLS), dato del 11 dic, vía la Terminal de la casa",
+  "fuente": "FRED (serie VIXCLS), dato del 11 dic",
   "zonas": [
    {
     "hasta": 15,
@@ -36,7 +36,7 @@
  "recesion": {
   "spread_pp": 0.14,
   "fecha_dato": "2026-12-14",
-  "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
+  "fuente": "FRED (serie T10Y2Y)"
  },
  "valuacion": {
   "valor": 40.27,
@@ -50,7 +50,7 @@
  "credito": {
   "spread_pp": 3.8,
   "fecha_dato": "2026-12-11",
-  "fuente": "FRED (ICE BofA US High Yield OAS, serie BAMLH0A0HYM2) vía el conector FRED de la casa",
+  "fuente": "FRED (ICE BofA US High Yield OAS, serie BAMLH0A0HYM2)",
   "zonas": [
    {
     "hasta": 3,

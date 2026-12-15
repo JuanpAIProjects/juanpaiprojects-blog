@@ -1,8 +1,8 @@
 {
  "actualizado": "2026-12-14",
  "hora": "16:38",
- "fuente": "Terminal de la casa (fuentes_extra.py intraday 5m 2d + cierres diarios de Yahoo, la ruta del conector custom.yahoo-finance); armado por generar-tickers.py",
- "nota": "Cada ticker trae su propio sello: la hora y el nivel son los de SU última lectura, no la hora global del archivo (§10.16 de canon-breaking.md).",
+ "fuente": "Yahoo Finance (precios intradía y cierres diarios)",
+ "nota": "Cada ticker trae su propia hora: es la de su última lectura, no una hora general.",
  "tickers": [
   {
    "simbolo": "NVDA",
@@ -17,7 +17,7 @@
     "tipo": "propia"
    },
    "hora_lectura": "16:38",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 123.62,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -43,7 +43,7 @@
     "tipo": "propia"
    },
    "hora_lectura": "16:38",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 146.95,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -69,7 +69,7 @@
     "tipo": "propia"
    },
    "hora_lectura": "16:38",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 266.59,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -95,7 +95,7 @@
     "tipo": "propia"
    },
    "hora_lectura": "16:35",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 323.2,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -121,7 +121,7 @@
     "tipo": "propia"
    },
    "hora_lectura": "16:24",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 122.6,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -147,7 +147,7 @@
     "tipo": "tema"
    },
    "hora_lectura": "16:07",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 121.01,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -173,7 +173,7 @@
     "tipo": "propia"
    },
    "hora_lectura": "16:36",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 659.14,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -194,7 +194,7 @@
    "piezas_tema": 0,
    "ultima_pieza": null,
    "hora_lectura": "16:26",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 431.93,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -215,7 +215,7 @@
    "piezas_tema": 0,
    "ultima_pieza": null,
    "hora_lectura": "15:00",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 36.84,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
@@ -241,7 +241,7 @@
     "tipo": "tema"
    },
    "hora_lectura": "16:31",
-   "fuente": "Yahoo vía la Terminal de la casa (fuentes_extra.py intraday 5m 2d)",
+   "fuente": "Yahoo Finance",
    "precio": 105.01,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",

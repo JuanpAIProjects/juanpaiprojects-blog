@@ -655,9 +655,8 @@ def main():
         "rotulo": (f"Última sesión cerrada: {sesion}" if cerrados
                    else f"Datos de la sesión de hoy, en curso · {sesion}"),
         "metodo": METODO,
-        "fuente": ("Listas públicas y gráficos diarios de Yahoo Finance y "
-                   "noticias/perfiles de Finnhub, leídos por las rutas de "
-                   "la casa; armado por generar-movimientos.py"),
+        "fuente": ("Listas públicas y gráficos diarios de Yahoo Finance; "
+                   "noticias y perfiles de Finnhub"),
         "movimientos": entradas,
     }
     (RAIZ / "movimientos.json").write_text(
@@ -708,8 +707,7 @@ def escribir_semana(candidatos, ahora, sesion):
         "metodo": ("Score semanal = 100 × (0.60 × |variación de las últimas "
                    "5 sesiones| normalizada + 0.40 × volumen relativo "
                    "normalizado), sobre los candidatos de las listas del día."),
-        "fuente": ("Gráficos diarios de Yahoo Finance por la ruta de la casa; "
-                   "armado por generar-movimientos.py junto al corte diario"),
+        "fuente": "Gráficos diarios de Yahoo Finance",
         "movimientos_semana": entradas,
     }
     (RAIZ / "movimientos-semana.json").write_text(
@@ -816,9 +814,8 @@ def escribir_valuacion(top, candidatos, ahora, sesion):
                    "son válidos y el crecimiento es positivo). Semáforo: "
                    "P/E < 15 «Barata por P/E», 15–25 «En rango», 25–40 "
                    "«Cara», > 40 «Muy cara»."),
-        "fuente": ("Precios de Yahoo Finance (gráfico diario) y EPS reales "
-                   "de Finnhub, por las rutas de la casa; armado por "
-                   "generar-movimientos.py"),
+        "fuente": ("Precios de Yahoo Finance (gráfico diario) y utilidades "
+                   "por acción reales de Finnhub"),
         "simbolos": salida,
     }
     (RAIZ / "valuacion.json").write_text(

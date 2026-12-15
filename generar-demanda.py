@@ -85,7 +85,7 @@ def main():
         "pedidos_fuera": pedidos_lista,
         "peticiones_prueba": pruebas,
         "sin_elecciones": menos,
-        "nota": "Conteos reales y agregados de la lista «Watchlist» de Brevo y del formulario de peticiones. Sin ningún dato personal.",
+        "nota": "Conteos reales y agregados de la lista de espera y del formulario de peticiones. Sin ningún dato personal.",
     }
     (RAIZ / "demanda.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"demanda.json: {n_listas} lista(s) guardada(s) · ranking {ranking} · pedidos fuera {pedidos_lista} · pruebas internas {pruebas}")

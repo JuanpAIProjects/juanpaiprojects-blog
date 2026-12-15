@@ -131,7 +131,7 @@ def main():
                 tit["razon"] = "El archivo de la casa incluye a este símbolo entre los nombres vigilados de la pieza."
         time.sleep(0.4)
     d["generado"] = datetime.now(timezone.utc).isoformat()
-    d["fuente"] = "Refresco diario de la casa: precios de Yahoo Finance (gráfico público) para los 50 símbolos; semáforo y titulares del archivo propio."
+    d["fuente"] = "Precios de Yahoo Finance para los 50 símbolos; semáforo y titulares del archivo de la casa."
     d["sin_precio"] = sin_precio
     ruta.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"universo.json: {con_precio}/50 con precio · sin precio: {[s['ticker'] for s in sin_precio]}")
