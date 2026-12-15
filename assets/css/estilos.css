@@ -3904,16 +3904,15 @@ html { scroll-padding-top: 5.25rem; }
        chicas manda el foco solo (regla de la casa, 16 nov 2026),
        y apretado en un cuadrito el texto ni se leía y el logo
        quedaba POR DEBAJO de los chips en jerarquía. El foco manda
-       en la fila: 59x48px en escritorio y 54x44px a ≤620px,
-       contra chips de 40/36px. El clic sigue llevando a Inicio
+       en la fila: EXPANDIDO 80x65px en escritorio y 71x58px a
+       ≤620px (compacto 59x48 / 54x44), contra chips de 40/36px. El clic sigue llevando a Inicio
        (el <a class="marca"> no cambia) y el pie conserva el logo
        completo (.pie-logo no se toca).
-   (2) FOCO VIVO: halo dorado que RESPIRA constante — ciclo de
-       3.8s ease-in-out sobre el contenedor (box-shadow +
-       transform, sin tocar el archivo del logo y sin JS): sube
-       a un resplandor suave y vuelve, sin parpadeo ni efecto de
-       foco fundido. En oscuro el halo sube un punto para leerse
-       sobre el teal. Con prefers-reduced-motion, foco quieto.
+   (2) FOCO VIVO — RETIRADO la misma noche (corrección de
+       Juanpa sobre el build -16: «¿no se ve muy molesto eso?»):
+       el ciclo infinito focoRespira se eliminó por completo; el
+       «prende» vive ahora en los rayos y por EVENTO, en el
+       bloque final «CRECE Y COLAPSA + PRENDE EN LOS RAYOS».
    (3) PANELES SIN CORTAR — causa raíz: los tres paneles del
        header (campana, engrane, Juanpaverse) se anclaban por su
        borde DERECHO al borde derecho de su botón; cuando el
@@ -3928,30 +3927,78 @@ html { scroll-padding-top: 5.25rem; }
    ================================================================ */
 .cabecera .marca-completa { display: none; }
 .cabecera .marca-foco {
-  display: block; width: 59px; height: 48px; border-radius: 11px;
-  animation: focoRespira 3.8s ease-in-out infinite;
-}
-@keyframes focoRespira {
-  0%, 100% { box-shadow: 0 0 4px 1px rgba(223, 169, 46, 0.14); transform: scale(1); }
-  50% { box-shadow: 0 0 16px 5px rgba(223, 169, 46, 0.38); transform: scale(1.025); }
-}
-html[data-tema="oscuro"] .cabecera .marca-foco { animation-name: focoRespiraOscuro; }
-@keyframes focoRespiraOscuro {
-  0%, 100% { box-shadow: 0 0 5px 1px rgba(223, 169, 46, 0.22); transform: scale(1); }
-  50% { box-shadow: 0 0 20px 7px rgba(223, 169, 46, 0.5); transform: scale(1.025); }
-}
-@media (prefers-color-scheme: dark) {
-  html[data-tema="sistema"] .cabecera .marca-foco { animation-name: focoRespiraOscuro; }
+  display: block; width: 80px; height: 65px; border-radius: 11px;
 }
 .cabecera.compacto .marca-foco { width: 59px; height: 48px; }
 .nov-panel { width: min(370px, calc(100vw - 16px)); }
 .nav-menu-panel { width: min(360px, calc(100vw - 16px)); }
 .ajustes-panel { max-width: calc(100vw - 16px); }
 @media (max-width: 620px) {
-  .cabecera .marca-foco { width: 54px; height: 44px; }
+  .cabecera .marca-foco { width: 71px; height: 58px; }
   .cabecera.compacto .marca-foco { width: 54px; height: 44px; }
   .nav-menu-panel { left: 8px !important; right: 8px !important; width: auto; }
 }
+
+/* ================================================================
+   LA CABECERA CRECE Y COLAPSA + PRENDE EN LOS RAYOS (14 dic 2026,
+   noche 4b — corrección de Juanpa sobre el build -16):
+   (1) DOS ESTADOS DENTRO DE LA FILA ÚNICA, como le gustaba a
+       Juanpa de la versión anterior: ARRIBA (scroll ≈ 0) la
+       cabecera va EXPANDIDA — más aire (padding 0.85rem) y el
+       foco protagonista grande (80x65 escritorio, 71x58 móvil);
+       al BAJAR se COMPACTA a la talla de la noche 4 (59x48 /
+       54x44, padding 0.4rem). El estado lo manda main.js
+       (activarCabeceraCompacta) con la HISTÉRESIS probada del
+       2 dic 2026: colapsa a los 150px y solo re-expande a los
+       48px o menos — con umbral único la propia altura al
+       colapsar rebotaba en scroll lento. La transición de
+       padding ya vivía en .cabecera-interna (0.25s); aquí se
+       suma la de la talla del foco (0.28s): la altura se ANIMA,
+       no salta, y el scroll-padding-top crece para compensar
+       la cabecera expandida en los saltos por ancla. La fila
+       cabe completa a 390px en AMBOS estados (expandida móvil:
+       foco 71 + menú ≈85 + 3 chips de 36 + Suscribirme ≈78 +
+       huecos ≈15 = ≈357 de 382); bajo ese ancho manda el
+       scroll horizontal ya asentado. Los paneles clampean igual
+       en ambos estados: sus posicionadores leen el rect EN VIVO
+       del botón y la campana se reposiciona también al scroll.
+   (2) EL «PRENDE» VA EN LOS RAYOS, POR EVENTO: nada de loops.
+       El foco del header es una imagen recortada (los rayos no
+       se pueden animar por separado sin redibujar el logo, y un
+       trazo nuevo cambiaría la identidad), así que el encendido
+       es un RESPLANDOR LOCALIZADO solo en la zona de los rayos:
+       un gradiente cálido en la mitad superior del azulejo
+       (.marca-foco::after) que sube a 0.9 y se asienta a 0 en
+       0.6s, UNA sola corrida, cuando tema.js pone la clase
+       .prende en .marca — al cargar la página y cada vez que la
+       cabecera vuelve a expandida (MutationObserver sobre la
+       clase .compacto; el estado sigue siendo de main.js). Con
+       prefers-reduced-motion no hay encendido: tema.js ni
+       siquiera pone la clase y esta hoja apaga la animación.
+   Puerta permanente: check_paneles_viewport (extendida) en
+   qc-visible.py — prohíbe focoRespira, exige las dos tallas,
+   el prende localizado y la histéresis en main.js.
+   ================================================================ */
+html { scroll-padding-top: 7rem; }
+.cabecera-interna { padding: 0.85rem 0; }
+.cabecera .marca-foco { position: relative; transition: width 0.28s ease, height 0.28s ease; }
+.cabecera .marca-foco::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 54%;
+  background: radial-gradient(ellipse 72% 95% at 50% 0%, rgba(255, 196, 64, 0.6), rgba(255, 196, 64, 0) 70%);
+  opacity: 0; pointer-events: none;
+}
+.cabecera .marca.prende .marca-foco::after { animation: prendeRayos 0.6s ease-out 1; }
+@keyframes prendeRayos {
+  0% { opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+@media (max-width: 620px) {
+  html { scroll-padding-top: 5.75rem; }
+  .cabecera .cabecera-interna { padding: 0.5rem 0; }
+  .cabecera.compacto .cabecera-interna { padding: 0.35rem 0; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .cabecera .marca-foco { animation: none; }
+  .cabecera .marca.prende .marca-foco::after { animation: none; }
+  .cabecera .marca-foco { transition: none; }
 }

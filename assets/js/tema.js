@@ -61,6 +61,40 @@
     document.addEventListener("click", function (e) { if (!ctl.contains(e.target)) abrir(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") abrir(false); });
   });
+  /* PRENDE EN LOS RAYOS (14 dic 2026, noche 4b): el foco se
+     enciende por EVENTO — al cargar la página y cada vez que la
+     cabecera vuelve a su estado EXPANDIDO — con el resplandor
+     localizado de 0.6s de estilos.css (.marca.prende pone en
+     marcha prendeRayos sobre la zona de los rayos). Sin loops:
+     la clase se retira al terminar la animación y volver a
+     ponerla la reinicia con un reflow. El estado compacto /
+     expandido lo sigue mandando main.js con su histéresis
+     (colapsa a 150px, re-expande a 48px): aquí solo se OBSERVA
+     la clase .compacto, nunca se escribe. Con movimiento
+     reducido no hay encendido. */
+  var focoMarca = document.querySelector(".cabecera .marca");
+  var reduceMov = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  function prender() {
+    if (!focoMarca || reduceMov) return;
+    focoMarca.classList.remove("prende");
+    void focoMarca.offsetWidth;
+    focoMarca.classList.add("prende");
+  }
+  if (focoMarca) {
+    focoMarca.addEventListener("animationend", function (e) {
+      if (e.animationName === "prendeRayos") focoMarca.classList.remove("prende");
+    });
+    prender();
+    var cabObs = document.querySelector("header.cabecera");
+    if (cabObs && window.MutationObserver) {
+      var eraCompacta = cabObs.classList.contains("compacto");
+      new MutationObserver(function () {
+        var esCompacta = cabObs.classList.contains("compacto");
+        if (eraCompacta && !esCompacta) prender();
+        eraCompacta = esCompacta;
+      }).observe(cabObs, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
   aplicar(actual());
   if (window.matchMedia) {
     var mq = window.matchMedia("(prefers-color-scheme: dark)");
