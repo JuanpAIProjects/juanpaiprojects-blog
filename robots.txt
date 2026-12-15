@@ -2,3 +2,6 @@ User-agent: *
 Allow: /
 
 Sitemap: https://juanpaiprojects.com/sitemap.xml
+
+# Build-ignore verificado el 15 dic 2026: cambios solo en scripts .py
+# o documentación .md del repo no disparan deploy (ver netlify.toml).
