@@ -67,3 +67,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Build-ignore (15 dic 2026): script de fábrica — ninguna página lo lee;
+# un cambio solo en archivos .py no dispara deploy (ver netlify.toml).

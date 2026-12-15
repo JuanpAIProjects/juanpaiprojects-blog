@@ -1,17 +1,17 @@
-# Datos de JUANPATINA (antes «Gimnasio de Mercado»)
+# Datos de EL PISO (antes «Gimnasio de Mercado»)
 
 ## Sistema de nombres vigentes (v2, 11 dic 2026)
 
-Los nombres visibles del área son: **JuanpAtina** (la sección, `gimnasio.html`),
+Los nombres visibles del área son: **El Piso** (la sección, `gimnasio.html`),
 **Sin Jefe** (`sal-de-la-carrera.html`), **Toro u Oso** (`sube-o-baja.html`)
 y **Ganga o Trampa** (`ganga-o-trampa.html`). Las URLs no cambian: romper
 enlaces está prohibido. La sección del archivo diario (`del-dia.html`) se
-llama visiblemente **JuanpAnota** (antes «JuanpAnota»).
+llama visiblemente **El Cierre** (antes «La Sobremesa»).
 
 **PENDIENTE DE CABLEADO EN JOBS (no hecho en la pasada v2):** los jobs que
 generan el contenido diario de `del-dia.html` a diario siguen produciendo
-con el nombre «JuanpAnota» en sus plantillas internas. Las pasadas futuras
-de esos jobs deben usar el nombre visible **JuanpAnota** en todo texto que
+con el nombre «La Sobremesa» en sus plantillas internas. Las pasadas futuras
+de esos jobs deben usar el nombre visible **El Cierre** en todo texto que
 llegue a una superficie pública (blog, newsletter y redes). La URL y el
 archivo `del-dia.html` no cambian.
 
@@ -59,7 +59,7 @@ retador. Sin cuentas, sin servidor: el duelo viaja en el enlace.
 ## Liga global con cuentas — FASE SIGUIENTE (diseño, no viva)
 
 Estado real al 11 dic 2026: **la liga NO está viva** y la portada de
-JuanpAtina lo dice así. Causa concreta, verificada en vivo esa fecha: los
+El Piso lo dice así. Causa concreta, verificada en vivo esa fecha: los
 dos proyectos Supabase de la casa son de producción de otros sistemas
 (PRISMA OPS, conector `custom.supabase`, y Reportes GSR, conectores
 `custom.supabase-gsr` / `custom.supabase-mgmt`) y sus tokens son de solo
@@ -83,3 +83,5 @@ Diseño listo para cuando exista el proyecto propio del blog:
 
 ## Naming (12 dic 2026)
 «Mis 10» (antes Mi watchlist) y «Automatizar: ¿se paga solo?» (antes ROI de automatizar) quedaron renombrados en el repo y cableados en el job del blog diario el 12 dic 2026 (ver la sección Naming de `README.md`).
+
+> Nota (15 dic 2026): documentación interna — ninguna página la lee; un cambio solo en archivos .md no dispara deploy (build-ignore de netlify.toml).
