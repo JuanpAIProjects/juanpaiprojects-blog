@@ -4002,3 +4002,36 @@ html { scroll-padding-top: 7rem; }
   .cabecera .marca.prende .marca-foco::after { animation: none; }
   .cabecera .marca-foco { transition: none; }
 }
+
+/* ================================================================
+   LOGO COMPLETO AL EXPANDIR (15 dic 2026, noche 4d — precisión
+   de Juanpa sobre la 4b: «lo que estaba cool es que cuando se
+   hace grande el logo salga el JuanpAI Projects abajo, osea el
+   logo completo con el nombre, y ya en chico solo el foco»).
+   EXPANDIDA: vuelve el lockup COMPLETO (logo-sm.jpg, foco +
+   nombre) en GRANDE — 92px escritorio, 76px a ≤620 — y el foco
+   solo se esconde. COMPACTA: solo el foco (59x48 / 54x44 de la
+   4b), el completo se esconde. El canje es el mecanismo de
+   siempre (.compacto de main.js, histéresis 150/48); la altura
+   de la cabecera se anima con la transición de padding de
+   .cabecera-interna. El PRENDE corre en AMBAS presentaciones:
+   en el completo, el resplandor cae sobre su mitad superior
+   (donde vive el foco con sus rayos dentro del lockup).
+   ================================================================ */
+.cabecera .marca-completa { display: block; position: relative; }
+.cabecera .marca-completa img { width: 92px; height: 92px; border-radius: 12px; }
+.cabecera .marca-foco { display: none; }
+.cabecera.compacto .marca-completa { display: none; }
+.cabecera.compacto .marca-foco { display: block; }
+.cabecera .marca-completa::after {
+  content: ""; position: absolute; inset: 0; border-radius: 12px;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 90% 55% at 50% 18%, rgba(255, 190, 60, 0.55), rgba(255, 170, 40, 0.18) 55%, transparent 75%);
+}
+.cabecera .marca.prende .marca-completa::after { animation: prendeRayos 0.6s ease-out 1; }
+@media (max-width: 620px) {
+  .cabecera .marca-completa img { width: 76px; height: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabecera .marca.prende .marca-completa::after { animation: none; }
+}
