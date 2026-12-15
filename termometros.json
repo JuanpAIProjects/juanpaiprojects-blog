@@ -1,21 +1,19 @@
 {
- "fecha": "2026-12-14",
- "hora": "16:38",
+ "fecha": "2026-12-15",
+ "hora": "06:40",
  "fed": {
   "evento": "Decisión de la Fed, 27 ene 2027: alza de 25 puntos base",
-  "kalshi": 76,
+  "kalshi": null,
   "polymarket": 78,
-  "kalshi_crudo": 76,
-  "polymarket_crudo": 78,
-  "divergencia": 2,
+  "divergencia": null,
   "hora": "06:40",
-  "fuente": "Kalshi y Polymarket, leídos por La Previa de hoy"
+  "fuente": "Polymarket, leído por JuanpAnticipa de hoy; Kalshi sin lectura hoy (límite de tasa de su API, HTTP 429)"
  },
  "miedo": {
-  "vix": 24.61,
+  "vix": 23.25,
   "escala_max": 100,
-  "hora": "16:38",
-  "fuente": "VIX en la sesión, vía Yahoo (Terminal de la casa)",
+  "hora": "06:40",
+  "fuente": "FRED (serie VIXCLS), dato del 11 dic, vía la Terminal de la casa",
   "zonas": [
    {
     "hasta": 15,
@@ -39,6 +37,15 @@
   "spread_pp": 0.14,
   "fecha_dato": "2026-12-14",
   "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
+ },
+ "valuacion": {
+  "valor": 40.27,
+  "promedio_historico": 17.8,
+  "mediana": 16.61,
+  "corte": "octubre 2026",
+  "corte_iso": "2026-10",
+  "fuente": "Shiller PE (CAPE) de Robert Shiller (Yale), vía testfol.io — republica la serie oficial y nombra el último mes completo",
+  "ruta": "testfol"
  },
  "credito": {
   "spread_pp": 3.8,
@@ -66,14 +73,5 @@
     "etiqueta": "Crisis"
    }
   ]
- },
- "valuacion": {
-  "valor": 40.27,
-  "promedio_historico": 17.8,
-  "mediana": 16.61,
-  "corte": "octubre 2026",
-  "corte_iso": "2026-10",
-  "fuente": "Shiller PE (CAPE) de Robert Shiller (Yale), vía testfol.io — republica la serie oficial y nombra el último mes completo",
-  "ruta": "testfol"
  }
 }
