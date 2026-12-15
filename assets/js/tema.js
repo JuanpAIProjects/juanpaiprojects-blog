@@ -1,12 +1,12 @@
-/* Interruptor de tema (14 dic 2026): Claro / Oscuro / Sistema.
-   Desde el rediseño discreto del mismo día: UN botón que muestra
-   el modo actual y abre un menú mínimo con las tres opciones;
-   los botones con data-tema-btn viven en ese menú.
-   La elección vive en localStorage (jp-tema) y el snippet de
-   primer byte la aplica en <html data-tema> antes de pintar.
-   Default: sistema. Sin flash: este archivo solo pinta el estado
-   activo y escucha los toques; también sigue los cambios del
-   sistema cuando el modo activo es «sistema». */
+/* Interruptor de tema (14 dic 2026) — dentro de la HERRAMIENTA de
+   cabecera desde el rediseño de la noche 2 del mismo día: el header
+   muestra UN solo icono de herramienta (engrane) y al tocarlo se
+   abre .ajustes-panel (anclado al botón, position:fixed, misma
+   mecánica que el panel de la campana) con las banderitas de
+   idioma y los tres iconos de tema (sol/luna/monitor, SIN texto).
+   La elección de tema vive en localStorage (jp-tema) y el snippet
+   de primer byte la aplica en <html data-tema> antes de pintar.
+   Default: sistema. */
 (function () {
   "use strict";
   function actual() {
@@ -25,26 +25,24 @@
       aplicar(t);
     });
   });
-  /* Menú mínimo del botón discreto (14 dic 2026): el botón muestra
-     el modo actual (CSS, desde html[data-tema]) y al tocarlo abre
-     el menú con las tres opciones. El menú es position:fixed y se
-     ancla al botón al abrir — ningún overflow de la nav puede
-     recortarlo. Elegir cierra; clic fuera y Escape también. */
-  document.querySelectorAll(".tema-control").forEach(function (ctl) {
-    var toggle = ctl.querySelector("[data-tema-menu-btn]");
-    var menu = ctl.querySelector(".tema-menu");
-    if (!toggle || !menu) return;
+  /* Panel de la herramienta: se ancla al botón al abrir — ningún
+     overflow de la nav puede recortarlo. Elegir tema o idioma
+     cierra; clic fuera y Escape también. */
+  document.querySelectorAll(".ajustes-control").forEach(function (ctl) {
+    var toggle = ctl.querySelector("[data-ajustes-btn]");
+    var panel = ctl.querySelector(".ajustes-panel");
+    if (!toggle || !panel) return;
     function abrir(v) {
       if (v) {
         var r = toggle.getBoundingClientRect();
-        menu.style.top = (r.bottom + 6) + "px";
-        menu.style.right = Math.max(8, window.innerWidth - r.right) + "px";
+        panel.style.top = (r.bottom + 6) + "px";
+        panel.style.right = Math.max(8, window.innerWidth - r.right) + "px";
       }
-      menu.hidden = !v;
+      panel.hidden = !v;
       toggle.setAttribute("aria-expanded", String(v));
     }
-    toggle.addEventListener("click", function (e) { e.stopPropagation(); abrir(menu.hidden); });
-    menu.querySelectorAll("[data-tema-btn]").forEach(function (b) {
+    toggle.addEventListener("click", function (e) { e.stopPropagation(); abrir(panel.hidden); });
+    panel.querySelectorAll("[data-tema-btn], [data-lang-btn]").forEach(function (b) {
       b.addEventListener("click", function () { abrir(false); });
     });
     document.addEventListener("click", function (e) { if (!ctl.contains(e.target)) abrir(false); });

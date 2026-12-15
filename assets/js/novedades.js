@@ -88,10 +88,10 @@
       '<p class="nov-panel-pie">Se actualiza con cada ola del blog. Lo que ya viste se guarda solo en este dispositivo.</p>';
 
     // Spec de cabecera (13 dic 2026): logo, JuanpArranca, Juanpaverse,
-    // lupa, CAMPANA, Suscribirme — la campana cierra la nav, tras la lupa.
-    var nav = interna.querySelector(".nav");
-    if (nav) nav.appendChild(btn);
-    else interna.appendChild(btn);
+    // La campana vive en la PRIMERA hilera (rediseño 14 dic noche 2):
+    // estilos.css la ordena con order:4 en .cabecera-interna, entre
+    // la lupa (3) y la herramienta (5); Suscribirme queda en order:2.
+    interna.appendChild(btn);
     document.body.appendChild(panel);
 
     var entradas = [];

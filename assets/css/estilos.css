@@ -270,7 +270,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 .cabecera.compacto .nav-boton {
-  order: 3;
+  order: 2;
   margin-left: 0;
   padding: 0.4rem 0.85rem;
   font-size: 0.8rem;
@@ -3619,7 +3619,7 @@ section#suscripcion { padding-bottom: 0; }
      «falla el scroll horizontal», Juanpa a 390px. */
   .cabecera.compacto .cabecera-interna { flex-wrap: wrap; }
   .cabecera.compacto .tema-control { order: 2; margin-left: auto; }
-  .cabecera.compacto .nav-boton { order: 3; margin-left: 0; }
+  .cabecera.compacto .nav-boton { order: 2; margin-left: 0; }
   .cabecera.compacto .nav {
     order: 4;
     flex: 1 1 100%;
@@ -3697,4 +3697,64 @@ section#suscripcion { padding-bottom: 0; }
      de este bloque envolvía también la compacta y mataba su
      scroll horizontal — cazado por Juanpa el 14 dic a 390px. */
   .nav { flex-wrap: wrap; overflow-x: visible; overflow-y: visible; }
+}
+
+/* ================================================================
+   HERRAMIENTA DE CABECERA (14 dic 2026, noche 2 — rediseño pedido
+   por Juanpa con su captura a 390px en oscuro):
+   (1) IDIOMA SIN TEXTO: fuera «ES · EN»; banderitas SVG nativas
+       (México / EE. UU., dibujadas en el código, sin emoji ni
+       imágenes externas) dentro del panel de la herramienta; la
+       activa lleva anillo verde y opacidad plena, la otra va
+       atenuada.
+   (2) TEMA SOLO ICONOS: sol / luna / monitor, sin palabra.
+   (3) TODO DENTRO DE UN ICONO DE HERRAMIENTA: el header muestra
+       UN engrane; su panel (.ajustes-panel) es position:fixed y
+       tema.js lo ANCLA al botón al abrir (misma mecánica que el
+       panel de la campana: ningún overflow lo recorta, y el top
+       fijo en px sigue prohibido por puerta).
+   (4) RED DE SEGURIDAD: la hilera de navegación NUNCA envuelve:
+       si no cabe, desliza horizontal por dentro (overflow-x:auto,
+       barra oculta) en todo ancho y en todo estado; el body jamás
+       gana scroll horizontal (overflow-x:clip reafirmado aquí).
+   SUSCRIBIRME NO SE MUEVE: order:2 y margin-left:auto en TODOS
+   los estados (expandida, compacta, ≤620) — las reglas viejas que
+   le daban order:3 en compacta quedaron corregidas arriba.
+   Hilera resultante: marca(1) · Suscribirme(2) · lupa(3) ·
+   campana(4, la inyecta novedades.js en .cabecera-interna) ·
+   herramienta(5) · nav(6, su propia hilera deslizable).
+   ================================================================ */
+html, body { overflow-x: clip; }
+.cabecera-interna > .nav-boton { order: 2; margin-left: auto; }
+.cabecera.compacto .nav-boton { order: 2; }
+.cabecera-interna > .buscador-lupa { order: 3; margin-left: 0; flex: none; }
+.cabecera-interna > .nov-campana { order: 4; margin-left: 0; flex: none; }
+.ajustes-control { position: relative; display: inline-flex; align-items: center; order: 5; flex: none; }
+.ajustes-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--borde); border-radius: 999px; background: var(--crema-2); color: var(--tinta); cursor: pointer; }
+.ajustes-btn:hover { background: var(--hover); color: var(--verde); }
+.ajustes-btn svg { width: 20px; height: 20px; display: block; }
+.ajustes-panel { position: fixed; z-index: 220; display: flex; align-items: center; gap: 1rem; padding: 0.45rem 0.7rem; background: var(--crema-2); border: 1px solid var(--borde); border-radius: 14px; box-shadow: var(--sombra); }
+.ajustes-panel[hidden] { display: none; }
+.ajustes-panel .lang-control { display: inline-flex; align-items: center; gap: 0.45rem; flex: none; }
+.ajustes-panel .lang-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0.3rem; border: 0; border-radius: 10px; background: transparent; cursor: pointer; text-decoration: none; }
+.ajustes-panel .lang-bandera svg { width: 30px; height: 22px; display: block; border-radius: 4px; box-shadow: 0 0 0 1px var(--borde); }
+.ajustes-panel .lang-btn[aria-pressed="false"] { opacity: 0.45; }
+.ajustes-panel .lang-btn[aria-pressed="true"] { opacity: 1; }
+.ajustes-panel .lang-btn[aria-pressed="true"] svg { box-shadow: 0 0 0 2px var(--verde); }
+.ajustes-panel .lang-btn:hover { opacity: 1; }
+.ajustes-panel .tema-control { display: inline-flex; align-items: center; gap: 0.3rem; flex: none; }
+.ajustes-panel .tema-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--tinta-suave); cursor: pointer; }
+.ajustes-panel .tema-btn svg { width: 18px; height: 18px; flex: none; }
+.ajustes-panel .tema-btn:hover { background: var(--hover); color: var(--verde); }
+.ajustes-panel .tema-btn[aria-pressed="true"] { background: var(--tinta); color: var(--crema); }
+.nav { order: 6; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; -webkit-mask-image: none; mask-image: none; }
+.nav::-webkit-scrollbar { display: none; }
+.cabecera.compacto .nav { order: 6; }
+.cabecera.compacto .ajustes-control { order: 5; }
+@media (max-width: 620px) {
+  .nav { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; }
+  .cabecera .ajustes-control { order: 5; margin-left: 0; }
+  .cabecera.compacto .cabecera-interna { flex-wrap: wrap; }
+  .cabecera.compacto .nav-boton { order: 2; margin-left: auto; }
+  .cabecera.compacto .nav { order: 6; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; }
 }
