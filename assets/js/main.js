@@ -504,9 +504,12 @@
         var items = delTema.map(function (n) {
           var cuando = (n.fecha ? fechaRio(n.fecha) : "") + (n.hora ? " · " + n.hora : "");
           var etiqueta = (n.fecha === hoyMX ? "Hoy" : "Última nota") + (cuando ? " · " + cuando : "");
+          // Sin URL, la nota se pinta como TEXTO (14 dic 2026,
+          // noche): jamás un <a> sin href que parece enlace y no va
+          // a ningún lado (la nota de Micron vivía así).
           var tituloHtml = n.url
             ? '<a href="' + esc(base() + n.url) + '">' + esc(n.titulo) + "</a>"
-            : "<a>" + esc(n.titulo) + "</a>";
+            : '<span class="tema-titulo">' + esc(n.titulo) + "</span>";
           return '<li class="tema-nota"><span class="tema-meta">' + esc(etiqueta) + "</span>" +
             tituloHtml + (n.estado ? '<p class="tema-estado">' + esc(n.estado) + "</p>" : "") + "</li>";
         }).join("");
@@ -529,15 +532,21 @@
     }).catch(function () { /* sin datos: queda el mosaico clasico */ });
   }
 
-  // EL RIO DEL DIA (14 dic 2026): «Actualizaciones» como cronologia
-  // inversa de todo lo que se movio hoy y ayer, con timestamps
-  // reales de en-desarrollo.json y seguimientos.json, y sello
-  // visible de la ultima actualizacion. Sin hora real no se inventa:
-  // la pieza del dia sin hora asentada entra solo con su fecha.
-  function pintarRioDia(posts) {
-    var caja = document.getElementById("rio-dia");
-    var lista = document.getElementById("rio-dia-lista");
-    if (!caja || !lista || !Array.isArray(posts)) return;
+  // ACTUALIZACIONES FUSIONADAS (14 dic 2026, noche — orden nuevo de
+  // Inicio aprobado por Juanpa tras la auditoría editorial): la
+  // sección pinta UNA SOLA lista cronológica inversa con todo lo que
+  // se movió hoy y ayer, fusionando las actualizaciones del héroe
+  // (en-desarrollo.json) con el río (seguimientos.json): las notas
+  // del héroe ya NO se pintan dos veces (antes vivían en el bloque
+  // principal-vivo Y repetidas en el río). Sin duplicados (llave =
+  // texto normalizado) y cada renglón enlaza a su pieza cuando la
+  // fuente trae URL: las del héroe a su post, las de seguimiento al
+  // post de su historia y los cierres a su URL propia. Sin hora real
+  // no se inventa: la entrada sin hora entra solo con su fecha.
+  function pintarActualizaciones(posts) {
+    var caja = document.getElementById("actualizaciones-vivo");
+    var lista = document.getElementById("actualizaciones-lista");
+    if (!caja || !lista) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     var fA = partirFecha(hoyMX);
     var dA = new Date(Date.UTC(fA.anio, fA.mes, fA.dia)); dA.setUTCDate(dA.getUTCDate() - 1);
@@ -548,23 +557,32 @@
     var ayerMX = isoDe(dA);
     function esDia(f) { return f === hoyMX || f === ayerMX; }
     function traer(nombre) { return cargarJSON(nombre).catch(function () { return null; }); }
+    var urlPorSlug = {};
+    if (Array.isArray(posts)) {
+      posts.forEach(function (p) {
+        if (p && p.url) urlPorSlug[String(p.url).replace(/^posts\//, "").replace(/\.html$/, "")] = p.url;
+      });
+    }
     Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json")]).then(function (rs) {
       var ed = rs[0], segs = rs[1] || {};
       var entradas = [], vistos = {};
-      function agregar(fecha, hora, texto) {
+      function agregar(fecha, hora, texto, url) {
         if (!fecha || !esDia(fecha) || !texto) return;
-        var k = (texto || "").slice(0, 80).toLowerCase();
+        var k = String(texto).replace(/\s+/g, " ").trim().slice(0, 90).toLowerCase();
         if (vistos[k]) return; vistos[k] = true;
-        entradas.push({ fecha: fecha, hora: hora || "", texto: texto });
+        entradas.push({ fecha: fecha, hora: hora || "", texto: texto, url: url || "" });
       }
       if (ed && Array.isArray(ed.actualizaciones)) {
-        ed.actualizaciones.forEach(function (a) { agregar(a.fecha || ed.fecha, a.hora, a.texto); });
+        ed.actualizaciones.forEach(function (a) { agregar(a.fecha || ed.fecha, a.hora, a.texto, ed.url || ""); });
       }
       Object.keys(segs).forEach(function (clave) {
         var s = segs[clave];
-        if (!s || !Array.isArray(s.actualizaciones)) return;
-        s.actualizaciones.forEach(function (u) { agregar(u.fecha, u.hora, u.texto); });
-        if (s.cierre) agregar(s.cierre.fecha, s.cierre.hora, s.cierre.desenlace);
+        if (!s) return;
+        var urlPost = urlPorSlug[clave] || ("posts/" + clave + ".html");
+        if (Array.isArray(s.actualizaciones)) {
+          s.actualizaciones.forEach(function (u) { agregar(u.fecha, u.hora, u.texto, urlPost); });
+        }
+        if (s.cierre) agregar(s.cierre.fecha, s.cierre.hora, s.cierre.desenlace, s.cierre.url || urlPost);
       });
       entradas.sort(function (a, b) {
         var ka = a.fecha + " " + a.hora, kb = b.fecha + " " + b.hora;
@@ -574,17 +592,34 @@
       if (!entradas.length) return;
       lista.innerHTML = entradas.map(function (e) {
         var h = (e.fecha !== hoyMX ? fechaCorta(e.fecha) + " · " : "") + (e.hora || "");
-        return '<li><span class="ed-hora">' + esc(h) + "</span><span>" + esc(e.texto) + "</span></li>";
+        var cuerpo = e.url
+          ? '<a class="rio-enlace" href="' + esc(base() + e.url.replace(/^\//, "")) + '">' + esc(e.texto) + "</a>"
+          : "<span>" + esc(e.texto) + "</span>";
+        return '<li><span class="ed-hora">' + esc(h) + "</span>" + cuerpo + "</li>";
       }).join("");
-      var sello = document.getElementById("rio-dia-sello");
+      var sello = document.getElementById("actualizaciones-sello");
       if (sello) {
         var conHora = entradas.filter(function (e) { return e.hora; });
         sello.textContent = conHora.length
           ? "Última actualización: " + (conHora[0].fecha === hoyMX ? "hoy" : fechaCorta(conHora[0].fecha)) + " · " + conHora[0].hora
           : "Actualizado: " + fechaCorta(entradas[0].fecha);
       }
+      // Última revisión sin cambios (canon-breaking §10.7): si el
+      // barrido revisó la historia después de su última actualización
+      // sin encontrar cambios, la sección lo enseña — «en vivo» es
+      // vigilancia con cadencia, no movimiento inventado.
+      var revEl = document.getElementById("actualizaciones-revision");
+      if (revEl && ed && ed.revision && entradas.length) {
+        var rh = typeof ed.revision === "string" ? (ed.revision.split(" ")[1] || "") : (ed.revision.hora || "");
+        var ultH = entradas[0].hora || "";
+        if (rh) {
+          revEl.textContent = "Última revisión " + rh +
+            (ultH && rh > ultH ? " · sin cambios desde la última actualización (" + ultH + ")" : "");
+          revEl.hidden = false;
+        }
+      }
       caja.hidden = false;
-    }).catch(function () { /* sin rio: la seccion conserva su bloque del heroe */ });
+    }).catch(function () { /* sin datos: la sección queda sin lista, jamás inventada */ });
   }
 
   // DEL AUTOR EN INICIO (14 dic 2026): bloque discreto que solo
@@ -1062,6 +1097,35 @@
   // queda como línea en vivo debajo; si no, manda En desarrollo.
   // Solo hechos de HOY (America/Mexico_City): sin hecho de hoy, el
   // bloque no aparece y la portada abre con el río.
+  // BANDA DE ÚLTIMA HORA (14 dic 2026, noche): réplica de
+  // elegir_banda de hornear-heroe.py — el breaking de hoy se anuncia
+  // en una línea bajo el héroe solo si su hora supera la última
+  // actualización DEL HÉROE (sus «actualizaciones» de hoy).
+  function pintarBandaUH(ed, uh, hoyMX) {
+    var bEl = document.getElementById("banda-uh");
+    if (!bEl) return;
+    var ultAct = "";
+    if (ed && ed.fecha === hoyMX && Array.isArray(ed.actualizaciones)) {
+      var cand = [];
+      ed.actualizaciones.forEach(function (a) { if (a && a.hora && (!a.fecha || a.fecha === hoyMX)) cand.push(a.hora); });
+      cand.sort();
+      ultAct = cand.length ? cand[cand.length - 1] : "";
+    }
+    if (uh && uh.titulo && uh.url && uh.fecha === hoyMX && (uh.hora || "") > ultAct) {
+      bEl.href = uh.url;
+      if (/^https?:\/\//.test(uh.url) && !/^https?:\/\/juanpaiprojects\.com\//.test(uh.url)) { bEl.target = "_blank"; bEl.rel = "noopener"; }
+      else { bEl.removeAttribute("target"); bEl.removeAttribute("rel"); }
+      bEl.innerHTML = "";
+      var sB = document.createElement("span"); sB.className = "banda-uh-sello"; sB.textContent = "Última hora" + (uh.hora ? " · " + uh.hora : "");
+      var tB = document.createElement("span"); tB.className = "banda-uh-titulo"; tB.textContent = uh.titulo;
+      var fB = document.createElement("span"); fB.className = "banda-uh-flecha"; fB.setAttribute("aria-hidden", "true"); fB.textContent = "→";
+      bEl.appendChild(sB); bEl.appendChild(tB); bEl.appendChild(fB);
+      bEl.hidden = false;
+    } else {
+      bEl.hidden = true;
+    }
+  }
+
   function pintarPrincipal() {
     var caja = document.getElementById("principal");
     if (!caja) return;
@@ -1126,13 +1190,9 @@
       // día · domingo 13 de diciembre». La hora vive en
       // Actualizaciones, no en el chip.
       // El temprano ya pintó este mismo titular: el héroe queda
-      // intacto y solo se actualiza el sello de Actualizaciones,
-      // que vive fuera del héroe.
+      // intacto y solo se repinta la banda de última hora.
       if (jpStash && window.__jpHeroe && window.__jpHeroe.titulo === titular) {
-        var selloActT = document.getElementById("actualizaciones-sello");
-        if (selloActT && edUsar && ((Array.isArray(edUsar.actualizaciones) && edUsar.actualizaciones.length) || ultH)) {
-          selloActT.textContent = "Última actualización: " + (edUsar.fecha ? fechaRio(edUsar.fecha) : "") + (ultH ? " · " + ultH : "");
-        }
+        pintarBandaUH(edUsar, uhHoy, hoyMX);
         return;
       }
       sello.textContent = "Post del día";
@@ -1151,40 +1211,12 @@
         leerEl.hidden = false;
       }
 
-      // La línea en vivo: las actualizaciones de En desarrollo y su
-      // «En seguimiento», dentro del mismo bloque (sin tarjeta).
-      if (edUsar && !mandaBanda) {
-        var lista = document.getElementById("principal-lista");
-        lista.innerHTML = ""; // el pintor temprano ya pudo pintar: se repinta limpio, sin duplicar
-        var acts = Array.isArray(edUsar.actualizaciones) ? edUsar.actualizaciones.slice(-6).reverse() : [];
-        acts.forEach(function (a) {
-          var li = document.createElement("li");
-          var h = document.createElement("span");
-          h.className = "ed-hora";
-          h.textContent = (a.fecha && a.fecha !== edUsar.fecha ? fechaCorta(a.fecha) + " · " : "") + (a.hora || "");
-          var tx = document.createElement("span");
-          tx.textContent = a.texto || "";
-          li.appendChild(h); li.appendChild(tx);
-          lista.appendChild(li);
-        });
-        var selloAct = document.getElementById("actualizaciones-sello");
-        if (selloAct && (acts.length || ultH)) {
-          selloAct.textContent = "Última actualización: " + (edUsar.fecha ? fechaRio(edUsar.fecha) : "") + (ultH ? " · " + ultH : "");
-        }
-        var seg = []; // El héroe NO lleva seguimiento (13 dic 2026): vive solo en su sección.
-        // Última revisión de la banda (canon-breaking §10.7): si
-        // el barrido revisó la historia sin encontrar cambios, el
-        // JSON trae «revision» y la banda lo enseña — «en vivo»
-        // es vigilancia con cadencia, no movimiento inventado.
-        var revEl = document.getElementById("principal-revision");
-        if (revEl && edUsar.revision) {
-          var rh = typeof edUsar.revision === "string" ? edUsar.revision.split(" ")[1] || "" : (edUsar.revision.hora || "");
-          revEl.textContent = "Última revisión " + rh +
-            (ultH && rh > ultH ? " · sin cambios desde la última actualización (" + ultH + ")" : "");
-          revEl.hidden = false;
-        }
-        if (acts.length || seg.length) document.getElementById("principal-vivo").hidden = false;
-      }
+      // La línea en vivo del héroe YA NO se pinta aquí (14 dic 2026,
+      // noche): las actualizaciones viven fusionadas en su sección
+      // (pintarActualizaciones), una sola lista sin duplicados. Aquí
+      // solo se repinta la banda de última hora como respaldo del
+      // pintor temprano.
+      pintarBandaUH(edUsar, uhHoy, hoyMX);
       caja.hidden = false;
     }).catch(function () { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); });
   }
@@ -2673,7 +2705,7 @@
           // post del día y el exprés); el análisis, el módulo
           // rotante, los rieles y la racha se pintan de la misma
           // carga de posts.json.
-          pintarRio(posts); pintarMosaico(posts); pintarEscritorioTemas(posts); pintarRioDia(posts); pintarDelAutorInicio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
+          pintarRio(posts); pintarMosaico(posts); pintarEscritorioTemas(posts); pintarActualizaciones(posts); pintarDelAutorInicio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
         }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });

@@ -39,8 +39,11 @@ Honestidad de sellos (§10.13/§10.21):
   - `sesion` es la fecha ET de la última barra diaria real (la de SPY si
     responde; si no, la más reciente entre los candidatos).
   - `mercadosCerrados` es true si hoy (ET) no es la sesión de los datos
-    (fin de semana, feriado o lectura atrasada): la portada rotula
-    «última sesión» con su fecha. Jamás se finge un dato en vivo.
+    (fin de semana, feriado o lectura atrasada) O si la sesión de hoy
+    ya cerró a la hora de la corrida (cierre regular 16:00 ET, 13:00
+    en cierres tempranos): la portada rotula «última sesión cerrada»
+    con su fecha y su estampa. Jamás se finge un dato en vivo ni una
+    sesión «en curso» de noche.
   - 429 de Yahoo = ALTO TOTAL: el script aborta con error claro y no
     escribe ningún archivo (la corrida no reintenta por otra ruta).
   - Si Finnhub falla para un símbolo, su «por qué hoy» queda «Sin noticia
@@ -548,6 +551,19 @@ def main():
     ordenados = puntuar(candidatos)
     top = garantizar_mezcla(ordenados)
     cerrados = (sesion != hoy_et)
+    if not cerrados:
+        # CIERRE REAL (14 dic 2026, noche): si la corrida es DESPUÉS
+        # del cierre regular de hoy (16:00 ET; 13:00 en cierres
+        # tempranos NYSE), la sesión de los datos ya cerró aunque su
+        # fecha sea hoy — el rótulo «en curso» quedaba falso toda la
+        # noche. La portada además lo re-decide al leer
+        # (sesionCerradaAhora en movimientos.js) por si nadie
+        # regenera tras el cierre.
+        ahora_et = datetime.now(ET)
+        tempranos = {"2026-11-27", "2026-12-24", "2027-11-26", "2027-12-23"}
+        cierre_h = 13 if hoy_et in tempranos else 16
+        if (ahora_et.hour, ahora_et.minute) >= (cierre_h, 0):
+            cerrados = True
 
     entradas = []
     for i, c in enumerate(top, start=1):
@@ -607,7 +623,7 @@ def main():
         "hora": ahora.strftime("%H:%M"),
         "sesion": sesion,
         "mercadosCerrados": cerrados,
-        "rotulo": (f"Última sesión: {sesion}" if cerrados
+        "rotulo": (f"Última sesión cerrada: {sesion}" if cerrados
                    else f"Datos de la sesión de hoy, en curso · {sesion}"),
         "metodo": METODO,
         "fuente": ("Listas públicas y gráficos diarios de Yahoo Finance y "

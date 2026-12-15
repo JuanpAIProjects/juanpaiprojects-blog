@@ -2090,24 +2090,6 @@ html[data-lang="en"] .masthead-tag { min-height: 7.2rem; }
 
 .principal-leer { margin-top: 0.85rem; }
 
-.principal-vivo {
-  margin-top: 1.25rem;
-  border-top: 1px solid var(--borde);
-  padding-top: 0.85rem;
-  max-width: 52rem;
-}
-
-.vivo-titulo {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--tinta-tenue);
-  margin-bottom: 0.35rem;
-}
-
-.principal-vivo .ed-lista { margin-top: 0.3rem; border-top: none; }
-.principal-vivo .ed-tambien { margin-top: 0.9rem; }
 
 /* Río de noticias */
 .rio-lista { border-top: 2px solid var(--tinta); }
@@ -3269,7 +3251,6 @@ html, body { overflow-x: clip; }
 .deck-frente { position: relative; z-index: 2; transition: border-color var(--mov-dur) var(--mov-ease), box-shadow var(--mov-dur) var(--mov-ease); }
 .deck-frente.deck-verde { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }
 .deck-siguiente { font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }
-#actualizaciones .principal-vivo { border-top: none; margin-top: 0; padding-top: 0.3rem; }
 #del-dia.anota-compacta { padding-top: 1.3rem; padding-bottom: 1.3rem; }
 #del-dia.anota-compacta .dd-rejilla { gap: 0.7rem; margin-top: 0.8rem; }
 @media (max-width: 620px) {
@@ -3872,3 +3853,45 @@ html { scroll-padding-top: 5.25rem; }
   .cabecera.compacto .cabecera-interna { flex-wrap: nowrap; gap: 0.19rem; padding: 0.35rem 0; }
   html { scroll-padding-top: 4.5rem; }
 }
+
+/* ================================================================
+   ORDEN NUEVO DE INICIO (14 dic 2026, noche — auditoría editorial
+   aprobada por Juanpa): banda delgada de última hora bajo el Post
+   del día, Actualizaciones fusionadas en una lista y la nota sin
+   URL de En seguimiento como texto. La banda también vive en el
+   CSS crítico inline de index (nace horneada, sin salto de layout).
+   ================================================================ */
+.banda-uh {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-top: 0.9rem; padding: 0.5rem 0.95rem;
+  background: var(--crema-2); border: 1px solid var(--borde);
+  border-left: 4px solid var(--coral); border-radius: 10px;
+  text-decoration: none; color: var(--tinta);
+  font-size: 0.93rem; line-height: 1.35;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.banda-uh[hidden] { display: none; }
+.banda-uh:hover { border-color: var(--coral); transform: translateY(-1px); }
+.banda-uh-sello {
+  font-weight: 800; font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--coral); white-space: nowrap;
+}
+.banda-uh-titulo {
+  font-weight: 600; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.banda-uh-flecha { margin-left: auto; color: var(--coral); font-weight: 800; flex: none; }
+@media (max-width: 620px) {
+  .banda-uh { gap: 0.6rem; padding: 0.5rem 0.8rem; font-size: 0.88rem; }
+}
+/* Actualizaciones fusionadas: el renglón enlaza a su pieza. */
+#actualizaciones .ed-lista a.rio-enlace {
+  color: inherit; text-decoration: none; min-width: 0;
+}
+#actualizaciones .ed-lista a.rio-enlace:hover {
+  color: var(--verde); text-decoration: underline; text-underline-offset: 3px;
+}
+/* JuanpAnota: enlace a su archivo /del-dia al pie de la sección. */
+.anota-enlace { margin-top: 0.9rem; }
+/* En seguimiento: título de nota sin URL, como texto. */
+.tema-nota .tema-titulo { font-weight: 700; color: var(--tinta); }

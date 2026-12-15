@@ -98,21 +98,54 @@
       "</article>";
   }
 
+  // CIERRE REAL DE SESIÓN (14 dic 2026, noche — corrección de la
+  // auditoría editorial): el rótulo «en curso» quedaba falso de
+  // noche porque movimientos.json no trae marca de cierre cuando el
+  // generador corrió durante la sesión y nadie lo regeneró tras el
+  // cierre. El rótulo se decide AL LEER, con el reloj de Nueva York:
+  // la sesión de los datos está cerrada si el JSON lo selló
+  // (mercadosCerrados), si su fecha ET ya pasó, o si siendo hoy ya
+  // pasó la hora de cierre regular de ese día (16:00 ET; 13:00 en
+  // cierres tempranos NYSE). Sin inventar datos: solo cambia la
+  // palabra, la estampa sigue siendo la del JSON.
+  var FERIADOS_NYSE_MV = {
+    "2026-01-01": 1, "2026-01-19": 1, "2026-02-16": 1, "2026-04-03": 1, "2026-05-25": 1, "2026-06-19": 1, "2026-07-03": 1, "2026-09-07": 1, "2026-11-26": 1, "2026-12-25": 1,
+    "2027-01-01": 1, "2027-01-18": 1, "2027-02-15": 1, "2027-03-26": 1, "2027-05-31": 1, "2027-06-18": 1, "2027-07-05": 1, "2027-09-06": 1, "2027-11-25": 1, "2027-12-24": 1
+  };
+  var TEMPRANOS_NYSE_MV = { "2026-11-27": 1, "2026-12-24": 1, "2027-11-26": 1, "2027-12-23": 1 };
+  function sesionCerradaAhora(d) {
+    if (!d || !d.sesion) return false;
+    if (d.mercadosCerrados) return true;
+    var fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", year: "numeric", month: "2-digit",
+      day: "2-digit", hour: "2-digit", minute: "2-digit",
+      hourCycle: "h23", weekday: "short"
+    });
+    var o = {};
+    fmt.formatToParts(new Date()).forEach(function (x) { o[x.type] = x.value; });
+    var hoyET = o.year + "-" + o.month + "-" + o.day;
+    if (d.sesion < hoyET) return true;
+    if (d.sesion > hoyET) return false;
+    // La sesión de los datos ES hoy (ET): manda la hora de cierre.
+    var dow = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[o.weekday];
+    if (dow === 0 || dow === 6 || FERIADOS_NYSE_MV[hoyET]) return true;
+    var mins = (+o.hour % 24) * 60 + (+o.minute);
+    var cierre = TEMPRANOS_NYSE_MV[hoyET] ? 13 * 60 : 16 * 60;
+    return mins >= cierre;
+  }
+
   fetch("movimientos.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       var lista = (d && Array.isArray(d.movimientos)) ? d.movimientos : [];
       if (!lista.length) return;
       if (nota) {
-        var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-        var esHoy = d.sesion === hoyMX;
+        var cerrada = sesionCerradaAhora(d);
         nota.textContent = "Ranking por volumen relativo, movimiento del " +
           "día y volumen total · " +
-          (d.mercadosCerrados
-            ? "Última sesión: " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : "")
-            : esHoy
-              ? "Datos de la sesión de hoy, en curso · " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : "")
-              : "Última sesión cerrada: " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : ""));
+          (cerrada
+            ? "Última sesión cerrada: " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : "")
+            : "Datos de la sesión de hoy, en curso · " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : ""));
       }
       caja.innerHTML = lista.map(tarjeta).join("");
       // TRAZO AL ENTRAR EN PANTALLA (14 dic 2026): las sparklines se
