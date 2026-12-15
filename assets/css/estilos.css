@@ -3758,3 +3758,117 @@ html, body { overflow-x: clip; }
   .cabecera.compacto .nav-boton { order: 2; margin-left: auto; }
   .cabecera.compacto .nav { order: 6; flex: 1 1 100%; flex-wrap: nowrap; overflow-x: auto; }
 }
+
+/* ================================================================
+   CABECERA EN UNA FILA — CHIPS DE MARCA (14 dic 2026, noche 3 —
+   decisión de Juanpa con su captura del header en oscuro):
+   (1) UNA SOLA FILA en todo ancho y estado, en este orden:
+       marca(1) · JUANPAVERSE▾(2) · lupa(3) · engrane(4) ·
+       campana(5) · Suscribirme(6, AL FINAL, fijo). El enlace de
+       texto «INICIO» desapareció de TODAS las páginas (el logo
+       ya lleva a Inicio) y la <nav> de la cabecera española se
+       retiró: el desplegable .nav-menu es hijo directo de
+       .cabecera-interna. La fila NUNCA envuelve y NINGÚN
+       control desaparece jamás: a 390px cabe estática (regla
+       normal) y en anchos menores donde ya no quepa, la fila
+       SCROLLEA horizontal (overflow-x:auto en .cabecera-interna)
+       y los 6 controles se alcanzan deslizando — corrección
+       expresa de Juanpa, 14 dic 23:11, que sustituye a la idea
+       de «overflow solo como red de seguridad».
+   (2) CHIPS DE COLORES DE MARCA, discreto editorial: tinte suave
+       de fondo (color-mix del acento) + icono en el color pleno
+       + borde fino del mismo acento, marco redondeado de 12px
+       (nada de círculos saturados). Asignación asentada:
+       lupa = MENTA (--verde; en oscuro su valor ya es el menta
+       #63D199 de «Sin anestesia»), engrane = DORADO (--dorado,
+       el de la racha), campana = CORAL (--coral, el de
+       «POST DEL DÍA»), JUANPAVERSE = tinta suave sobre crema,
+       Suscribirme = CREMA (--crema-2) con borde VINO (--coral
+       oscuro de la casa) y texto tinta. Todo con variables que
+       ya voltean por tema: se lee igual en claro y en oscuro.
+   (3) PRESUPUESTO DE ANCHO a 360px (contenedor de cabecera =
+       100% − 0.5rem = 352px): marca 34 + menú ≈97 (0.6rem) +
+       lupa 36 + engrane 36 + campana 36 + Suscribirme ≈90
+       (0.69rem, pastilla compacta sin recortar la palabra) +
+       5 huecos de 3px = ≈344px SIN scroll. A 390px el
+       contenedor es 382px y sobran ~38px. Bajo ~360px manda
+       el scroll horizontal de la regla (1): nada se recorta. Las reglas ≤620 de
+       este bloque son la forma; las viejas de «TODO CABE»/
+       «HERRAMIENTA» quedan superadas por orden de cascada
+       (este es el bloque final).
+   (4) COMPACTA = la misma fila, solo más baja (logo foco 36px);
+       ya no cambia ni el orden ni la composición.
+   ================================================================ */
+html { scroll-padding-top: 5.25rem; }
+.cabecera-interna {
+  flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none; gap: 0.5rem; padding: 0.6rem 0;
+  align-items: center;
+}
+.cabecera-interna::-webkit-scrollbar { display: none; }
+.cabecera-interna > .marca { order: 1; flex: none; }
+.cabecera-interna > .nav-menu { order: 2; flex: none; display: inline-flex; align-items: center; }
+.cabecera-interna > .nav { order: 2; flex: 1 1 auto; min-width: 0; }
+.cabecera .nav-menu-boton {
+  display: inline-flex; align-items: center; height: 40px; line-height: 1;
+  padding: 0 0.65rem; border-radius: 12px; white-space: nowrap;
+  border: 1px solid var(--borde);
+  background: color-mix(in srgb, var(--tinta) 6%, transparent);
+  color: var(--tinta); font-size: 0.8rem; letter-spacing: 0.06em;
+}
+.cabecera .nav-menu-boton:hover { color: var(--verde); border-color: var(--verde); }
+.cabecera-interna > .buscador-lupa {
+  order: 3; flex: none; margin-left: 0;
+  width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--verde) 45%, transparent);
+  background: color-mix(in srgb, var(--verde) 12%, transparent);
+  color: var(--verde);
+}
+.cabecera-interna > .buscador-lupa:hover { background: color-mix(in srgb, var(--verde) 22%, transparent); color: var(--verde); }
+.ajustes-control { order: 4; flex: none; }
+.ajustes-btn {
+  width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--dorado) 50%, transparent);
+  background: color-mix(in srgb, var(--dorado) 13%, transparent);
+  color: var(--dorado);
+}
+.ajustes-btn:hover { background: color-mix(in srgb, var(--dorado) 24%, transparent); color: var(--dorado); }
+.cabecera-interna > .nov-campana {
+  order: 5; flex: none; margin-left: 0;
+  width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--coral) 50%, transparent);
+  background: color-mix(in srgb, var(--coral) 11%, transparent);
+  color: var(--coral);
+}
+.cabecera-interna > .nov-campana:hover { background: color-mix(in srgb, var(--coral) 22%, transparent); color: var(--coral); }
+.cabecera-interna > .nav-boton {
+  order: 6; flex: none; margin-left: auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; min-height: 40px; line-height: 1; white-space: nowrap;
+  padding: 0 0.85rem; border-radius: 999px; font-size: 0.82rem;
+  background: var(--crema-2); border: 1.5px solid var(--coral); color: var(--tinta);
+}
+.cabecera-interna > .nav-boton:hover { background: var(--coral); border-color: var(--coral); color: var(--crema-2); }
+/* Compacta: misma fila, más baja; el logo pasa a su foco. */
+.cabecera.compacto .cabecera-interna { flex-wrap: nowrap; gap: 0.45rem; padding: 0.4rem 0; }
+.cabecera.compacto .marca-completa { display: none; }
+.cabecera.compacto .marca-foco { display: block; width: 40px; height: 33px; }
+.cabecera.compacto .nav-boton { order: 6; margin-left: auto; }
+.cabecera.compacto .nav { order: 2; }
+/* Pie contextual de la campana: discreto, al pie del panel. */
+.nov-pie { border-top: 1px solid var(--borde-suave); margin-top: 0.55rem; padding-top: 0.7rem; }
+.nov-pie[hidden] { display: none; }
+.nov-pie-texto { font-size: 0.86rem; line-height: 1.45; color: var(--tinta-suave); margin-bottom: 0.55rem; }
+.nov-pie-texto:last-child { margin-bottom: 0; }
+@media (max-width: 620px) {
+  .cabecera .cabecera-interna { width: calc(100% - 0.5rem); gap: 0.19rem; padding: 0.5rem 0; flex-wrap: nowrap; }
+  .cabecera .marca-completa img { width: 34px; height: 34px; }
+  .cabecera .marca-foco { width: 34px; height: 28px; }
+  .cabecera .nav-menu-boton { height: 36px; font-size: 0.6rem; letter-spacing: 0.02em; padding: 0 0.38rem; }
+  .cabecera-interna > .buscador-lupa { width: 36px; height: 36px; }
+  .cabecera .ajustes-btn { width: 36px; height: 36px; }
+  .cabecera-interna > .nov-campana { width: 36px; height: 36px; }
+  .cabecera-interna > .nav-boton { height: 36px; min-height: 36px; font-size: 0.69rem; padding: 0 0.5rem; margin-left: auto; }
+  .cabecera.compacto .cabecera-interna { flex-wrap: nowrap; gap: 0.19rem; padding: 0.35rem 0; }
+  html { scroll-padding-top: 4.5rem; }
+}

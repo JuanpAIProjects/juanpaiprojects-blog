@@ -83,14 +83,14 @@
     panel.innerHTML =
       '<p class="nov-panel-titulo">JuanpAgrega <span class="nov-panel-sello"></span></p>' +
       '<div class="nov-lista"><p class="nov-vacio">Cargando…</p></div>' +
-      '<div class="nov-push" hidden><p class="nov-push-texto"></p>' +
-      '<button type="button" class="nov-push-btn">Activar avisos</button></div>' +
-      '<p class="nov-panel-pie">Se actualiza con cada ola del blog. Lo que ya viste se guarda solo en este dispositivo.</p>';
+      '<p class="nov-panel-pie">Se actualiza con cada ola del blog. Lo que ya viste se guarda solo en este dispositivo.</p>' +
+      '<div class="nov-push nov-pie" hidden><p class="nov-push-texto nov-pie-texto"></p>' +
+      '<button type="button" class="nov-push-btn">Activar avisos</button></div>';
 
-    // Spec de cabecera (13 dic 2026): logo, JuanpArranca, Juanpaverse,
-    // La campana vive en la PRIMERA hilera (rediseño 14 dic noche 2):
-    // estilos.css la ordena con order:4 en .cabecera-interna, entre
-    // la lupa (3) y la herramienta (5); Suscribirme queda en order:2.
+    // La campana vive en la ÚNICA hilera de la cabecera (rediseño
+    // 14 dic noche 3): estilos.css la ordena con order:5 en
+    // .cabecera-interna, entre el engrane (4) y Suscribirme (6),
+    // con su chip coral de marca.
     interna.appendChild(btn);
     document.body.appendChild(panel);
 
@@ -183,14 +183,19 @@
     function pintarEstadoPush() {
       if (!cajaPush) return;
       if (!("PushManager" in window) || !("Notification" in window) || !("serviceWorker" in navigator)) {
-        cajaPush.hidden = true;
+        // Sin push posible en este navegador: el pie solo invita a
+        // instalar la web app; instalada, el pie desaparece.
+        if (instalada()) { cajaPush.hidden = true; return; }
+        cajaPush.hidden = false;
+        btnPush.hidden = true;
+        textoPush.textContent = "Agrega el blog a tu pantalla de inicio y lo abres como app, con las novedades a un toque.";
         return;
       }
       cajaPush.hidden = false;
       btnPush.hidden = false;
       btnPush.disabled = false;
       if (esIOS() && !instalada()) {
-        textoPush.textContent = "En iPhone los avisos llegan solo con el blog instalado: abre el blog desde su ícono en tu pantalla de inicio y actívalos aquí mismo.";
+        textoPush.textContent = "Agrega el blog a tu pantalla de inicio (Compartir → «Agregar a inicio»): en iPhone los avisos llegan solo desde la app instalada, y ahí los activas aquí mismo.";
         btnPush.hidden = true;
         return;
       }
@@ -203,10 +208,16 @@
         return reg.pushManager.getSubscription().then(function (sub) {
           if (sub) {
             enviarAlServidor(sub).catch(function () { /* el botón queda para reintentar */ });
-            textoPush.textContent = "Avisos activos en este dispositivo: te llega cada post nuevo.";
-            btnPush.textContent = "Reactivar avisos";
+            if (instalada()) {
+              // TODO ACTIVO (push + app instalada): el pie NO
+              // aparece — cero nag (rediseño 14 dic noche 3).
+              cajaPush.hidden = true;
+              return;
+            }
+            textoPush.textContent = "Tus avisos ya llegan a este dispositivo. Agrega el blog a tu pantalla de inicio y lo abres como app, con todo a un toque.";
+            btnPush.hidden = true;
           } else {
-            textoPush.textContent = "Los avisos no están activos en este dispositivo.";
+            textoPush.textContent = "Activa las notificaciones y te llegan al celular: un aviso con cada post nuevo, sin spam.";
             btnPush.textContent = "Activar avisos";
           }
         });
