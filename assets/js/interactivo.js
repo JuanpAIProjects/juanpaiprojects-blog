@@ -85,7 +85,7 @@
     pintarConstancia();
   });
 
-  /* ---- Votos (P2 JuanpAnticipa / P3 Juanpanalisis): voto + convicción
+  /* ---- Votos (P2 Antes de la apertura / P3 Juanpanalisis): voto + convicción
      ANTES del desenlace; el resultado se publica y solo entonces se
      ofrece el correo. ---- */
   document.querySelectorAll("[data-voto]").forEach(function (bloque) {
@@ -184,7 +184,7 @@
      ningún dato ni análisis se genera por visita. ---- */
   var wlTarjetas = document.getElementById("watchlist-tarjetas");
   if (wlTarjetas) {
-    fetch("universo.json").then(function (r) { return r.json(); }).then(function (d) {
+    fetch("/universo.json").then(function (r) { return r.json(); }).then(function (d) {
       var universo = (d && d.universo) || [];
       var porTicker = {}; universo.forEach(function (u) { porTicker[u.ticker] = u; });
       var sel = leer("jp_watchlist", ["NVDA", "SPCX", "GOOGL"]);
@@ -245,7 +245,7 @@
       /* Ranking de demanda (agregado y anónimo, de demanda.json):
          conteos reales de las listas guardadas con correo. */
       var demCaja = document.getElementById("demanda-ranking");
-      if (demCaja) fetch("demanda.json").then(function (r) { return r.json(); }).then(function (d) {
+      if (demCaja) fetch("/demanda.json").then(function (r) { return r.json(); }).then(function (d) {
         var rank = (d && d.ranking) || [];
         if (!rank.length) {
           demCaja.innerHTML = "<p class=\"int-estado\">Todavía no hay listas guardadas con correo: el ranking nace con la primera. Arma la tuya arriba y guárdala con correo para estrenarlo.</p>";

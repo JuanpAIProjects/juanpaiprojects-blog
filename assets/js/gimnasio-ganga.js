@@ -1,4 +1,4 @@
-/* GANGA O TRAMPA — JuanpAtina.
+/* GANGA O TRAMPA — Juegos y retos.
    Las rondas salen del valuacion.json REAL del semáforo de la casa: si
    una empresa no está en el archivo sellado con P/E válido, no entra.
    El semáforo sella por P/E: <15 ganga · 15–25 en rango · 25–40 cara ·
@@ -135,7 +135,7 @@
     $("gt-rev-datos").textContent = "Era " + r.empresa + " (" + r.ticker + "): precio $" + r.precio +
       ", EPS TTM $" + r.eps_ttm + ", P/E " + r.pe + "×. " + explicacion(r);
     var enlace = $("gt-semaforo");
-    enlace.href = "accion-cara-o-barata.html?s=" + encodeURIComponent(r.ticker);
+    enlace.href = "/analisis/cara-o-barata?s=" + encodeURIComponent(r.ticker);
     enlace.textContent = "Ver a " + r.empresa + " (" + r.ticker + ") en el semáforo de la casa";
     $("gt-siguiente").textContent = actual + 1 < rondas.length ? "Jugar la siguiente ronda" : "Ver mi marcador final";
     pintarMarcador();
@@ -155,7 +155,7 @@
     if (actual + 1 < rondas.length) { actual++; mostrarRonda(); } else terminar();
   }
   function cargar() {
-    fetch("valuacion.json").then(function (r) { if (!r.ok) throw new Error("sin datos"); return r.json(); }).then(function (d) {
+    fetch("/valuacion.json").then(function (r) { if (!r.ok) throw new Error("sin datos"); return r.json(); }).then(function (d) {
       rondas = construirRondas(d);
       if (!rondas.length) throw new Error("sin rondas");
       var sello = $("gt-sello-fecha");

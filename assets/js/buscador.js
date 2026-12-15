@@ -6,11 +6,11 @@
      Ranking POR CONTENIDO: relevancia textual (título > palabras > resumen),
      sin empuje comercial. Busca artículos, secciones, análisis, pronósticos
      y herramientas.
-   Puerta 2 — SOLUCIONES (JuanpAyuda completo, Inicio compacto):
+   Puerta 2 — SOLUCIONES (Cotiza tu proyecto completo, Inicio compacto):
      data-modo="soluciones". Ranking POR SOLUCIÓN: primero el servicio que lo
      resuelve, luego la herramienta gratis, el análisis y el artículo que lo
      explica. Con chips de problemas en lenguaje del visitante.
-   JuanpAyuda lee ?q= al cargar (la puerta compacta de Inicio enlaza ahí). */
+   Cotiza tu proyecto lee ?q= al cargar (la puerta compacta de Inicio enlaza ahí). */
 (function () {
   "use strict";
 
@@ -134,7 +134,7 @@
             "o recorre todo el histórico en <a href=\"/archivo.html\">el archivo</a>.";
         } else {
           p.innerHTML = "Nada en el catálogo calza tal cual con eso — y eso también se resuelve: " +
-            "cuéntalo en <a href=\"/juanpayuda.html#puerta\">JuanpAyuda</a> y recibes cotización sobre tu caso.";
+            "cuéntalo en <a href=\"/opera/cotiza#puerta\">Cotiza tu proyecto</a> y recibes cotización sobre tu caso.";
         }
         zona.appendChild(p);
         if (verMas) verMas.hidden = true;
@@ -145,7 +145,7 @@
       if (verMas) verMas.hidden = resultados.length <= mostrados;
       if (verTodo) {
         verTodo.hidden = false;
-        verTodo.href = "/juanpayuda.html?q=" + encodeURIComponent(input.value.trim());
+        verTodo.href = "/opera/cotiza?q=" + encodeURIComponent(input.value.trim());
       }
       estado.textContent = resultados.length + (resultados.length === 1 ? " resultado" : " resultados");
     }
@@ -179,7 +179,7 @@
       var q = new URLSearchParams(window.location.search).get("q");
       if (q && modo === "soluciones" && !compacto) { input.value = q; ejecutar(); }
     }).catch(function () {
-      estado.textContent = "El buscador no cargó su índice; el catálogo completo está en Servicios y la puerta abierta en JuanpAyuda.";
+      estado.textContent = "El buscador no cargó su índice; el catálogo completo está en Servicios y la puerta abierta en Cotiza tu proyecto.";
     });
 
     return { ejecutar: ejecutar, input: input };

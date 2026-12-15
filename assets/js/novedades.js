@@ -5,7 +5,7 @@
    1) LA CAMPANA: vive en la cabecera de todas las páginas. Lee /novedades.json
       (el archivo estático que las olas de los jobs actualizan) y pinta un
       contador de no leídas; lo leído vive SOLO en este dispositivo
-      (localStorage «jp-novedades-leidas-v1», como el progreso de JuanpAtina).
+      (localStorage «jp-novedades-leidas-v1», como el progreso de Juegos y retos).
       Abrir el panel marca todo como leído en este dispositivo.
    2) LA TARJETA DE INSTALACIÓN (#instala-app, solo en la portada): explica
       cómo poner el blog en la pantalla de inicio y deja activar los avisos
@@ -57,7 +57,7 @@
   }
 
   /* ============ 1) La campana de novedades ============ */
-  var ETIQUETAS = { post: "Post nuevo", cierre: "JuanpAnota", reto: "Reto de JuanpAtina", breaking: "JuanpAlerta" };
+  var ETIQUETAS = { post: "Post nuevo", cierre: "La nota del día", reto: "Reto de Juegos y retos", breaking: "Última hora" };
 
   function pintarCampana() {
     var interna = document.querySelector(".cabecera-interna");
@@ -66,7 +66,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "nov-campana";
-    btn.setAttribute("aria-label", "JuanpAgrega — lo nuevo del blog");
+    btn.setAttribute("aria-label", "Novedades — lo nuevo del blog");
     btn.setAttribute("aria-haspopup", "true");
     btn.setAttribute("aria-expanded", "false");
     btn.innerHTML =
@@ -79,9 +79,9 @@
     panel.className = "nov-panel";
     panel.hidden = true;
     panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "JuanpAgrega — lo nuevo del blog");
+    panel.setAttribute("aria-label", "Novedades — lo nuevo del blog");
     panel.innerHTML =
-      '<p class="nov-panel-titulo">JuanpAgrega <span class="nov-panel-sello"></span></p>' +
+      '<p class="nov-panel-titulo">Novedades <span class="nov-panel-sello"></span></p>' +
       '<div class="nov-lista"><p class="nov-vacio">Cargando…</p></div>' +
       '<p class="nov-panel-pie">Se actualiza con cada ola del blog. Lo que ya viste se guarda solo en este dispositivo.</p>' +
       '<div class="nov-push nov-pie" hidden><p class="nov-push-texto nov-pie-texto"></p>' +
@@ -105,7 +105,7 @@
       var n = noLeidas();
       globo.hidden = n === 0;
       globo.textContent = n > 9 ? "9+" : String(n);
-      btn.setAttribute("aria-label", n > 0 ? "JuanpAgrega: " + n + " sin leer" : "JuanpAgrega — lo nuevo del blog");
+      btn.setAttribute("aria-label", n > 0 ? "Novedades: " + n + " sin leer" : "Novedades — lo nuevo del blog");
     }
     function pintarLista() {
       var lista = panel.querySelector(".nov-lista");

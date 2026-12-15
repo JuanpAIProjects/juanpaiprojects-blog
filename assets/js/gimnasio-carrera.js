@@ -1,6 +1,6 @@
 /* SIN JEFE (antes «Sal de la Carrera») — juego propio de la casa.
    Lógica pura separada del DOM: la partida vive solo en memoria.
-   El progreso de JuanpAtina (XP, racha e insignias) se guarda solo en
+   El progreso de Juegos y retos (XP, racha e insignias) se guarda solo en
    este dispositivo, vía gimnasio-progreso.js; nada sale de aquí. */
 (function () {
   "use strict";
@@ -175,7 +175,7 @@
           window.Piso.sumarXP(xpGanado);
           window.Piso.registrarSesion("jefe", { resultado: p.resultado });
           var nota = $("gym-xp-nota");
-          if (nota) nota.textContent = "Sumaste " + xpGanado + " XP de JuanpAtina con esta partida" + (p.resultado === "ganaste" ? " y ganaste la insignia Sin jefe." : ".");
+          if (nota) nota.textContent = "Sumaste " + xpGanado + " XP de Juegos y retos con esta partida" + (p.resultado === "ganaste" ? " y ganaste la insignia Sin jefe." : ".");
         }
       }
       $("gym-acciones").hidden = true;

@@ -1,4 +1,4 @@
-/* TORO U OSO (antes «¿Sube o baja?») — JuanpAtina.
+/* TORO U OSO (antes «¿Sube o baja?») — Juegos y retos.
    Gráficas reales anonimizadas (rondas.json, Yahoo vía helper de la casa)
    + apuesta con confianza 10/25/50 + calibración + duelos por enlace.
    La lógica pura está separada del DOM para probarla en Node. */
@@ -149,9 +149,9 @@
       " el " + fechaHumana(r.fecha_corte) + " y en $" + r.cierre_siguiente + " el " + fechaHumana(r.fecha_siguiente) +
       ": " + (r.pct_real > 0 ? "+" : "") + r.pct_real + "% en las 5 " + (r.leyenda ? "semanas" : "sesiones") + " siguientes. Fuente: " + r.fuente + "." + (r.leyenda ? " RONDA LEYENDA: era " + r.evento + ". " + (r.desenlace || "") : "");
     $("to-debrief").innerHTML = "<strong>Para pensar:</strong> " + reflexion(r, eleccion, ok);
-    $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de JuanpAtina con esta ronda." : "";
+    $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de Juegos y retos con esta ronda." : "";
     var enlace = $("to-semaforo");
-    enlace.href = "accion-cara-o-barata.html?s=" + encodeURIComponent(r.ticker);
+    enlace.href = "/analisis/cara-o-barata?s=" + encodeURIComponent(r.ticker);
     enlace.textContent = "Ver si " + r.empresa + " (" + r.ticker + ") está cara o barata en el semáforo de la casa";
     $("to-siguiente").textContent = actual + 1 < rondas.length ? "Jugar la siguiente ronda" : "Ver mi marcador y mi calibración";
     pintarMarcador();
@@ -241,7 +241,7 @@
   $("to-oso").addEventListener("click", function () { revelar("bajo"); });
   $("to-siguiente").addEventListener("click", siguiente);
   $("to-duelo-crear").addEventListener("click", crearDuelo);
-  $("to-reintentar").addEventListener("click", function () { cargar("gimnasio/datos/rondas.json", "normal"); });
+  $("to-reintentar").addEventListener("click", function () { cargar("/gimnasio/datos/rondas.json", "normal"); });
   /* GUIÑO OG (13 dic 2026): Konami en escritorio o 7 toques al marcador
      en móvil despiertan UNA ronda retro en cinta de papel (la leyenda de
      la semana, con la estética de las cintas de ticker). Al terminar la
@@ -280,11 +280,11 @@
   try { params = new URLSearchParams(location.search); } catch (e) {}
   if (params && params.get("duelo")) {
     duelo = decodificarDuelo(params.get("duelo"));
-    if (duelo) { cargar("gimnasio/datos/rondas.json", "duelo"); }
-    else cargar("gimnasio/datos/rondas.json", "normal");
+    if (duelo) { cargar("/gimnasio/datos/rondas.json", "duelo"); }
+    else cargar("/gimnasio/datos/rondas.json", "normal");
   } else if (params && params.get("modo") === "reto") {
-    cargar("gimnasio/datos/reto-diario.json", "reto");
+    cargar("/gimnasio/datos/reto-diario.json", "reto");
   } else {
-    cargar("gimnasio/datos/rondas.json", "normal");
+    cargar("/gimnasio/datos/rondas.json", "normal");
   }
 })();

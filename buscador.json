@@ -1,12 +1,12 @@
 {
  "generado": "generar-buscador.py",
- "total": 89,
+ "total": 91,
  "entradas": [
   {
    "tipo": "Servicio",
    "titulo": "App a tu medida en 3 días",
    "resumen": "Tu negocio corre sobre un Excel y un WhatsApp: en 3 días laborables corre sobre tu propia app web, construida para un solo flujo (pedidos, inventario o agenda). Desde $2,900 MXN.",
-   "url": "servicios.html#sku-app",
+   "url": "opera/servicios#sku-app",
    "problemas": [
     "necesito una app",
     "no tengo tiempo"
@@ -18,7 +18,7 @@
    "tipo": "Servicio",
    "titulo": "Shorts sin rostro guiados por datos",
    "resumen": "Videos cortos para TikTok, Reels y Shorts sin salir en cámara: rankings, gráficas animadas y noticias de tu nicho, con voz profesional y subtítulos exactos. Desde $40 USD.",
-   "url": "servicios.html#sku-shorts",
+   "url": "opera/servicios#sku-shorts",
    "problemas": [
     "quiero vender en redes",
     "quiero contenido sin salir en cámara",
@@ -31,7 +31,7 @@
    "tipo": "Servicio",
    "titulo": "Dashboard en Excel o Sheets: tus números en una sola pantalla",
    "resumen": "Tus ventas, costos y operación en una sola pantalla que se actualiza sola: KPIs al frente, gráficas que se leen en tres segundos y filtros por mes, sucursal o línea. Desde $35 USD.",
-   "url": "servicios.html#sku-dashboard",
+   "url": "opera/servicios#sku-dashboard",
    "problemas": [
     "no entiendo mis números",
     "mis datos son un desorden"
@@ -43,7 +43,7 @@
    "tipo": "Servicio",
    "titulo": "Limpieza de datos Excel / CSV",
    "resumen": "Tu hoja desordenada regresa como un solo conjunto de datos limpio y listo para analizar: duplicados fuera, fechas, números y categorías estandarizados, con reporte de cambios. Desde $15 USD.",
-   "url": "servicios.html#sku-limpieza",
+   "url": "opera/servicios#sku-limpieza",
    "problemas": [
     "mis datos son un desorden"
    ],
@@ -54,7 +54,7 @@
    "tipo": "Servicio",
    "titulo": "Web scraping a CSV, Excel o JSON",
    "resumen": "Los datos que están en esas páginas — productos, precios, listados, directorios — entregados en un solo archivo limpio con tu esquema exacto, deduplicado y con campos tipados. Desde $25 USD.",
-   "url": "servicios.html#sku-scraping",
+   "url": "opera/servicios#sku-scraping",
    "problemas": [
     "necesito datos de internet",
     "no tengo tiempo"
@@ -66,7 +66,7 @@
    "tipo": "Servicio",
    "titulo": "Investigación web verificada y listas",
    "resumen": "Nada de horas googleando: una lista terminada y accionable hoy — prospectos, competidores, proveedores, productos y precios — cada registro con su fuente y fecha de verificación. Desde $20 USD.",
-   "url": "servicios.html#sku-investigacion",
+   "url": "opera/servicios#sku-investigacion",
    "problemas": [
     "necesito investigar algo",
     "no tengo tiempo"
@@ -78,7 +78,7 @@
    "tipo": "Servicio",
    "titulo": "PDF escaneado o financiero a Excel",
    "resumen": "Facturas escaneadas, estados de cuenta o listas de precios convertidos a Excel estructurado, cifra por cifra revisada y totales que cuadran contra el documento original. Desde $20 USD.",
-   "url": "servicios.html#sku-pdf",
+   "url": "opera/servicios#sku-pdf",
    "problemas": [
     "mis archivos están en PDF"
    ],
@@ -89,7 +89,7 @@
    "tipo": "Servicio",
    "titulo": "CV que pasa el filtro ATS + carta + LinkedIn",
    "resumen": "La mayoría de los CV los filtra un software antes de que un humano los vea: el tuyo se reconstruye alrededor de la vacante que quieres, con logros con números reales y las palabras clave del puesto. Desde $24 USD.",
-   "url": "servicios.html#sku-cv",
+   "url": "opera/servicios#sku-cv",
    "problemas": [
     "busco trabajo"
    ],
@@ -100,7 +100,7 @@
    "tipo": "Servicio",
    "titulo": "Corrección y edición de textos EN/ES",
    "resumen": "Tu documento regresa pulido — gramática, ortografía, puntuación, claridad y fluidez — con control de cambios y la versión final limpia, en inglés o español. Desde $12 USD.",
-   "url": "servicios.html#sku-correccion",
+   "url": "opera/servicios#sku-correccion",
    "problemas": [
     "quiero que mis textos se vean profesionales"
    ],
@@ -111,7 +111,7 @@
    "tipo": "Servicio",
    "titulo": "Respaldo de ChatGPT organizado",
    "resumen": "La exportación de tu ChatGPT — ese ZIP ilegible de JSON — convertida en archivos legibles por conversación, con título, fecha, índice buscable y reporte honesto de faltantes. Desde $30 USD.",
-   "url": "servicios.html#sku-respaldo",
+   "url": "opera/servicios#sku-respaldo",
    "problemas": [
     "quiero guardar mis conversaciones de IA"
    ],
@@ -122,7 +122,7 @@
    "tipo": "Servicio",
    "titulo": "Corrección de transcripciones EN/ES + SRT exacto",
    "resumen": "La transcripción automática se nota: nombres mal y subtítulos despegados de la voz. La tuya regresa verificada contra el audio, línea por línea, con SRT sincronizado en inglés y español. Desde $20 USD.",
-   "url": "servicios.html#sku-transcripcion",
+   "url": "opera/servicios#sku-transcripcion",
    "problemas": [
     "quiero contenido sin salir en cámara"
    ],
@@ -133,7 +133,7 @@
    "tipo": "Análisis",
    "titulo": "JuanpAnalisis: ¿esta empresa es tan buena como parece?",
    "resumen": "El examen de calidad de negocio de la casa, calculado desde los reportes oficiales que cada empresa entrega a la SEC: qué tan buen negocio es y si su precio está caro, en rango o atractivo contra su propia historia.",
-   "url": "juanpanalisis.html",
+   "url": "analisis",
    "problemas": [
     "quiero invertir mejor",
     "no entiendo mis números"
@@ -144,8 +144,8 @@
   {
    "tipo": "Análisis",
    "titulo": "Pronósticos: lo que viene, con registro público",
-   "resumen": "JuanpAnticipa y el registro de pronósticos de la casa: qué reportan las empresas esta semana, qué espera el mercado y cómo se calificó cada pronóstico, en lenguaje de lector.",
-   "url": "pronosticos.html",
+   "resumen": "Antes de la apertura y el registro de pronósticos de la casa: qué reportan las empresas esta semana, qué espera el mercado y cómo se calificó cada pronóstico, en lenguaje de lector.",
+   "url": "analisis/registro",
    "problemas": [
     "quiero invertir mejor"
    ],
@@ -154,9 +154,9 @@
   },
   {
    "tipo": "Sistema",
-   "titulo": "JuanpAutomatiza: tu contenido, publicándose solo",
+   "titulo": "Tu proyecto en automático: tu contenido, publicándose solo",
    "resumen": "El sistema de contenido de la casa montado para tu negocio o tu proyecto personal: blog, newsletter y redes publicando con ritmo, sin que tengas que estar encima todos los días.",
-   "url": "juanpautomatiza.html",
+   "url": "opera/automatico",
    "problemas": [
     "no tengo tiempo",
     "quiero vender en redes",
@@ -167,9 +167,9 @@
   },
   {
    "tipo": "Servicio",
-   "titulo": "¿No está en el catálogo? Pídelo a la medida en JuanpAyuda",
+   "titulo": "¿No está en el catálogo? Cotiza tu proyecto a la medida",
    "resumen": "La puerta abierta de la casa: si tu problema no es un paquete cerrado, cuéntalo tal cual y recibes cotización sobre tu caso en 24 horas.",
-   "url": "juanpayuda.html#puerta",
+   "url": "opera/cotiza#puerta",
    "problemas": [
     "necesito una app",
     "no tengo tiempo",
@@ -182,7 +182,7 @@
    "tipo": "Sección",
    "titulo": "El archivo: todos los posts",
    "resumen": "Todo el histórico publicado, buscable por texto y filtrable por serie, tema y mes.",
-   "url": "archivo.html",
+   "url": "universo/archivo",
    "problemas": [],
    "palabras": "archivo posts todos historico buscar piezas publicadas",
    "orden": 4
@@ -191,177 +191,165 @@
    "tipo": "Sección",
    "titulo": "La nota del día: dato, sabías que, efeméride, frase y tip",
    "resumen": "La nota que abre el día: un dato, un sabías que, una efeméride, una frase con sustancia y un tip aplicable.",
-   "url": "del-dia.html",
+   "url": "nota-del-dia",
    "problemas": [],
    "palabras": "dia dato sabias efemeride frase tip nota abre diario",
    "orden": 4
   },
   {
    "tipo": "Sección",
-   "titulo": "Juanpaverse: el mapa del universo",
+   "titulo": "JuanpUniverso: todo el mapa en un lugar",
    "resumen": "El mapa completo de los proyectos de la casa y la última publicación de cada canal.",
-   "url": "juanpaverse.html",
+   "url": "universo",
    "problemas": [],
-   "palabras": "juanpaverse mapa universo proyectos canales",
+   "palabras": "universo mapa proyectos canales casas",
    "orden": 4
   },
   {
    "tipo": "Sección",
-   "titulo": "JuanpApunta: los newsletters de la casa",
-   "resumen": "Los cinco correos de la casa en un solo lugar: el diario, el de anticipación, el semanal, el de alertas y el análisis de la semana, cada uno con su archivo de ediciones.",
-   "url": "juanpapunta.html",
+   "titulo": "Todas las ediciones: los newsletters de la casa",
+   "resumen": "Los cinco correos de la casa en un solo lugar: el diario, el de antes de la apertura, el semanal, el de noticias mayores y el análisis de la semana, cada uno con su archivo de ediciones.",
+   "url": "universo/ediciones",
    "problemas": [],
-   "palabras": "apunta newsletters correos suscripcion aldia agrupa anticipa alerta analisis semanal archivo ediciones",
+   "palabras": "newsletters correos suscripcion edicion diaria semanal apertura noticias analisis archivo ediciones",
    "orden": 4
   },
   {
    "tipo": "Sección",
-   "titulo": "Mis 10: tu watchlist de Mercados hoy",
+   "titulo": "Tus 10: tu lista de Mercados hoy",
    "resumen": "Arma tu lista de 10 símbolos de los 50 de la casa y míralos con precio, semáforo y titulares: la versión tuya del ranking de Los 10 que mueven el día.",
-   "url": "watchlist.html",
+   "url": "analisis/tus-10",
    "problemas": [],
-   "palabras": "mis 10 watchlist mercados lista simbolos acciones seguimiento ranking mueven dia",
+   "palabras": "tus 10 watchlist mercados lista simbolos acciones seguimiento ranking mueven dia",
    "orden": 4
   },
   {
    "tipo": "Sección",
    "titulo": "Servicios: el catálogo completo",
    "resumen": "Los 11 servicios del catálogo con sus paquetes y precios: datos, documentos, investigación, contenido, dashboards y tu app en 3 días.",
-   "url": "servicios.html",
+   "url": "opera/servicios",
    "problemas": [],
    "palabras": "servicios catalogo precios paquetes contratar",
    "orden": 4
   },
   {
    "tipo": "Sección",
-   "titulo": "JuanpAtina: retos para jugar el mercado",
+   "titulo": "Juegos y retos: JuanpIngenio",
    "resumen": "Sin Jefe, Toro u Oso y Ganga o Trampa: tres retos cortos con datos reales para practicar decisiones sin arriesgar un peso.",
-   "url": "gimnasio.html",
+   "url": "ingenio",
    "problemas": [],
-   "palabras": "juanpatina retos juegos mercado toro oso ganga trampa jugar practicar",
+   "palabras": "retos juegos mercado toro oso ganga trampa jugar practicar ingenio",
    "orden": 4
   },
   {
    "tipo": "Sección",
-   "titulo": "El Juanpalgoritmo: el sistema detrás del blog",
+   "titulo": "Cómo opera: el sistema detrás del blog",
    "resumen": "La vitrina del motor que investiga, redacta y publica este blog todos los días, con recibos verificables.",
-   "url": "juanpalgoritmo.html",
+   "url": "opera/como-opera",
    "problemas": [],
-   "palabras": "juanpalgoritmo sistema motor blog automatico publica solo",
+   "palabras": "sistema motor blog automatico publica solo opera",
    "orden": 4
   },
   {
    "tipo": "Herramienta",
    "titulo": "Valúa tu empresa como Wall Street",
    "resumen": "Cinco datos y tu sector: un rango de valor por ventas, por EBITDA y por DCF, con la fórmula de cada método.",
-   "url": "valua-tu-empresa.html",
-   "problemas": [
-    "quiero vender mi negocio",
-    "no entiendo mis números"
-   ],
-   "palabras": "valua empresa valor wall street ebitda dcf vender negocio cuanto vale valua tu empresa como wall street",
+   "url": "analisis/valua-tu-empresa",
+   "problemas": [],
+   "palabras": " valua tu empresa como wall street",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "Interés compuesto",
    "resumen": "Proyecta tu saldo con aportes mensuales y separa lo que pusiste tú de lo que puso el interés.",
-   "url": "interes-compuesto.html",
-   "problemas": [
-    "quiero invertir mejor"
-   ],
-   "palabras": "interes compuesto ahorro inversion proyectar saldo aportes rendimiento interes compuesto",
+   "url": "analisis/interes-compuesto",
+   "problemas": [],
+   "palabras": " interes compuesto",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "Pago de tarjeta: sal de la deuda",
    "resumen": "En cuántos meses liquidas tu tarjeta con un pago fijo, y cuánto interés pagas en el camino.",
-   "url": "pago-tarjeta.html",
-   "problemas": [
-    "quiero salir de deudas"
-   ],
-   "palabras": "tarjeta deuda pagar credito meses interes liquidar pago de tarjeta: sal de la deuda",
+   "url": "analisis/pago-tarjeta",
+   "problemas": [],
+   "palabras": " pago de tarjeta: sal de la deuda",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "Costo del desorden operativo",
    "resumen": "Cuánto te cuesta al mes y al año el tiempo que tu operación pierde buscando y re-haciendo.",
-   "url": "costo-desorden.html",
-   "problemas": [
-    "mis datos son un desorden",
-    "no tengo tiempo"
-   ],
-   "palabras": "costo desorden operativo tiempo perder rehacer operacion caos costo del desorden operativo",
+   "url": "analisis/costo-desorden",
+   "problemas": [],
+   "palabras": " costo del desorden operativo",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "Punto de equilibrio",
    "resumen": "Cuántas unidades y cuántas ventas al mes necesitas para dejar de perder.",
-   "url": "punto-equilibrio.html",
-   "problemas": [
-    "no entiendo mis números"
-   ],
-   "palabras": "punto equilibrio ventas perder ganar unidades mes negocio punto de equilibrio",
+   "url": "analisis/punto-equilibrio",
+   "problemas": [],
+   "palabras": " punto de equilibrio",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "Ponle precio bien",
    "resumen": "El precio final que sí te deja tu margen, después de impuestos y comisión.",
-   "url": "ponle-precio.html",
-   "problemas": [
-    "no entiendo mis números",
-    "quiero vender en redes"
-   ],
-   "palabras": "precio margen impuestos comision poner precio producto vender ponle precio bien",
+   "url": "analisis/ponle-precio",
+   "problemas": [],
+   "palabras": " ponle precio bien",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "Costo real de un empleado",
    "resumen": "El costo total empresa de un sueldo en México, con los supuestos a la vista.",
-   "url": "costo-empleado.html",
-   "problemas": [
-    "quiero contratar sin sorpresas"
-   ],
-   "palabras": "costo empleado sueldo mexico empresa contratar nomina total costo real de un empleado",
+   "url": "analisis/costo-empleado",
+   "problemas": [],
+   "palabras": " costo real de un empleado",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "¿Cuántos meses aguantas?",
    "resumen": "Tu runway: cuántos meses cubre tu efectivo con tu gasto neto, en tu casa o en tu negocio.",
-   "url": "cuantos-meses-aguantas.html",
-   "problemas": [
-    "quiero salir de deudas"
-   ],
-   "palabras": "meses aguantas runway efectivo gasto emergencia fondo liquido ¿cuantos meses aguantas?",
+   "url": "analisis/cuantos-meses-aguantas",
+   "problemas": [],
+   "palabras": " ¿cuantos meses aguantas?",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "Automatizar: ¿se paga solo?",
    "resumen": "En cuántos meses se paga sola una automatización, según las horas que hoy se pierden.",
-   "url": "roi-automatizar.html",
-   "problemas": [
-    "no tengo tiempo"
-   ],
-   "palabras": "automatizar roi paga solo horas automatizacion inversion automatizar: ¿se paga solo?",
+   "url": "analisis/roi-automatizar",
+   "problemas": [],
+   "palabras": " automatizar: ¿se paga solo?",
    "orden": 2
   },
   {
    "tipo": "Herramienta",
    "titulo": "¿Está cara o barata esta acción?",
    "resumen": "Precio, P/E, PEG y el semáforo de la casa de un ticker, desde los datos sellados.",
-   "url": "accion-cara-o-barata.html",
-   "problemas": [
-    "quiero invertir mejor"
-   ],
-   "palabras": "accion cara barata ticker precio pe peg semaforo bolsa invertir ¿esta cara o barata esta accion?",
+   "url": "analisis/cara-o-barata",
+   "problemas": [],
+   "palabras": " ¿esta cara o barata esta accion?",
    "orden": 2
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Antes de la apertura: Los precios al productor de noviembre se conocen hoy a las 7:30 de la mañana: el consenso espera 5.8% anual",
+   "resumen": "Los precios al productor de noviembre salen hoy a las 7:30 am con consenso de 5.8% anual; Oracle superó su consenso anoche y Polymarket cotiza 78% a otra alza de la Fed en enero (Kalshi sin lectura hoy por límite de tasa).",
+   "url": "posts/2026-12-15-la-previa.html",
+   "problemas": [],
+   "palabras": "juanpanticipa: precios productor noviembre conocen 7:30 manana: consenso espera 5.8% anual salen anual; oracle supero anoche polymarket cotiza otra alza enero (kalshi lectura limite tasa). economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-15",
+   "tema": "Economía y mercados"
   },
   {
    "tipo": "Artículo",
@@ -376,7 +364,18 @@
   },
   {
    "tipo": "Artículo",
-   "titulo": "JUANPANTICIPA: Oracle reporta hoy tras el cierre regular: el mercado espera $21,742 millones en ingresos (consenso de Finnhub) y Micron cierra la semana el jueves",
+   "titulo": "Oracle vende más de lo esperado y quema $24,400 millones: el reporte que mide el fondeo de la IA",
+   "resumen": "Oracle reportó ingresos de $22,100 millones (+38%), arriba de los $21,742 millones del consenso, con su nube de IA creciendo 146%; su flujo libre fue de −$24,400 millones y sus contratos por entregar bajaron de $664,000 a $638,000 millones.",
+   "url": "posts/2026-12-14-oracle-vence-quema-caja.html",
+   "problemas": [],
+   "palabras": "oracle vende esperado quema $24,400 millones: reporte mide fondeo reporto ingresos $22,100 millones (+38%), arriba $21,742 consenso, nube creciendo 146%; flujo libre −$24,400 contratos entregar bajaron $664,000 $638,000 millones. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-14",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Antes de la apertura: Oracle reporta hoy tras el cierre regular: el mercado espera $21,742 millones en ingresos (consenso de Finnhub) y Micron cierra la semana el jueves",
    "resumen": "Oracle reporta hoy tras el cierre regular con $21,742 millones esperados en ingresos; Micron cierra la semana el jueves y el termómetro de la Fed de enero cotiza 76% en Kalshi y 78% en Polymarket.",
    "url": "posts/2026-12-14-la-previa.html",
    "problemas": [],

@@ -93,7 +93,7 @@ def razon_titular(u, tit):
             break
     if not mejor:
         return None
-    tipo = "Su Juanpanalisis" if ("juanpanalisis" in tit["url"] or "Juanpanalisis" in tit.get("titulo", "")) else "Mencionado en el archivo"
+    tipo = "Su examen de JuanpAnalisis" if ("/analisis" in tit["url"] or "JuanpAnalisis" in tit.get("titulo", "") or "Juanpanalisis" in tit.get("titulo", "")) else "Mencionado en el archivo"
     return {"tipo": tipo, "razon": mejor}
 
 

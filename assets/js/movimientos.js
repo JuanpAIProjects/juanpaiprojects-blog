@@ -112,7 +112,7 @@
       '<button type="button" class="mv-detalle-btn" aria-expanded="false">Por qué hoy ▾</button>' +
       '<div class="mv-detalle" hidden>' + sparkline(m.sparkline, (m.variacion_dia_pct || 0) >= 0, true) + porque +
       '<p class="mv-porque mv-verifica"><a href="asi-verificamos.html">Cómo se arma este ranking y cómo verificamos cada porqué →</a></p>' +
-      '<p class="mv-porque"><a href="accion-cara-o-barata.html?s=' + m.simbolo + '">¿Está cara o barata? Ver el semáforo de la casa →</a></p>' +
+      '<p class="mv-porque"><a href="/analisis/cara-o-barata?s=' + m.simbolo + '">¿Está cara o barata? Ver el semáforo de la casa →</a></p>' +
       "</div>" +
       "</article>";
   }
@@ -179,7 +179,7 @@
         '<p class="mv-cab"><span class="mv-mono" aria-hidden="true">TÚ</span> ' +
         "<strong>¿Quieres tus 10?</strong></p>" +
         '<p class="mv-upsell-txt">Esta lista es la de la casa; la tuya la armas tú: elige los símbolos que sigues y mídelos cada día con este mismo formato y el semáforo de valuación de la casa.</p>' +
-        '<p class="mv-porque"><a href="/watchlist">Armar mis 10 →</a></p>' +
+        '<p class="mv-porque"><a href="/analisis/tus-10">Armar mis 10 →</a></p>' +
         "</article>";
       // TRAZO AL ENTRAR EN PANTALLA (14 dic 2026): las sparklines se
       // dibujan una vez con IntersectionObserver; sin observer (o con

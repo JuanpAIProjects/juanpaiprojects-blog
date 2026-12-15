@@ -54,22 +54,9 @@
   [headers.values]
     Cache-Control = "public, max-age=300"
 
-# Renombre del 2 dic 2026: SUÉLTALO -> JUANPAUTOMATIZA.
-# La ruta vieja redirige para que ningún enlace publicado se rompa.
-[[redirects]]
-  from = "/montajes"
-  to = "/juanpautomatiza.html"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/montajes.html"
-  to = "/juanpautomatiza.html"
-  status = 301
-  force = true
-
-# 12 dic 2026 (correccion): /juanpayuda NO redirige — es pagina viva,
-# la puerta abierta y centro de ayuda dentro de Servicios.
+# ENDGAME (15 dic 2026): las rutas viejas de la Serie murieron SIN
+# redirecciones por decisión expresa de Juanpa — ningún 301 de
+# nombres viejos vive en este archivo.
 
 # Rendimiento (12 dic 2026): CSS/JS versionados (?v=) a 30 dias.
 # netlify.toml manda sobre _headers en esta cuenta (verificado en
@@ -100,14 +87,3 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-[[redirects]]
-  from = "/sobre-mi"
-  to = "/juanpaverse"
-  status = 301
-  force = true
-
-[[redirects]]
-  from = "/sobre-mi.html"
-  to = "/juanpaverse"
-  status = 301
-  force = true

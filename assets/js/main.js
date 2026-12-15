@@ -3,13 +3,13 @@
    Lee posts.json, ig.json, x.json, threads.json, tiktok.json, youtube.json,
    ultima-hora.json, en-desarrollo.json, seguimientos.json y
    pronosticos.json y pinta:
-   la historia principal de la portada con su línea en vivo, el mosaico «JuanpApertura» con la línea de seguimiento de cada historia, la franja de datos de hoy con su sello de actualización real, el río de noticias, la sección
+   la historia principal de la portada con su línea en vivo, el escritorio «Hoy en…» con la línea de seguimiento de cada historia, la franja de datos de hoy con su sello de actualización real, el río de noticias, la sección
    «Seguimiento» dentro de los posts cuya historia siguió, el
    registro público de pronósticos, destacado, recientes,
    archivo por mes, el contador de racha de días seguidos
    publicando del héroe de la portada, las pruebas vivas de la
    vitrina de secciones de la portada (la pieza más reciente del
-   Juanpalgoritmo y lo último de Instagram para JUANPAVERSE) y la línea compacta
+   Cómo opera y lo último de Instagram para JUANPUNIVERSO) y la línea compacta
    «La pieza de hoy también en…» (iconos que enlazan a la última
    pieza de cada red).
    Además: barra de progreso de lectura, barra de suscripción en los
@@ -33,9 +33,42 @@
     "jul", "ago", "sep", "oct", "nov", "dic"
   ];
 
-  // Las páginas de post viven en /posts/; el resto en la raíz.
+  // Las páginas de post viven en /posts/ y las casas en su
+  // subdirectorio: la base se calcula por profundidad de la ruta.
+  // MANCHETA Y HOJEO DEL PERIÓDICO (15 dic 2026, pasada endgame):
+  // la mancheta trae la fecha LOCAL del lector (la horneada es el
+  // respaldo sin JS) y el indicador del hojeo sigue el scroll del
+  // carril — una sola escucha pasiva, sin animar nada por su cuenta.
+  (function () {
+    var f = document.getElementById("mancheta-fecha");
+    var fen = document.getElementById("mancheta-fecha-en");
+    try {
+      var ahora = new Date();
+      if (f) f.textContent = new Intl.DateTimeFormat("es-MX", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(ahora);
+      if (fen) fen.textContent = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(ahora);
+    } catch (e) { /* queda la fecha horneada */ }
+    var hojeo = document.getElementById("hojeo");
+    if (!hojeo) return;
+    var x = document.getElementById("hojeo-x"), xen = document.getElementById("hojeo-x-en");
+    var puntos = hojeo.parentNode ? hojeo.parentNode.querySelectorAll(".hojeo-punto") : [];
+    var raf = false;
+    hojeo.addEventListener("scroll", function () {
+      if (raf) return; raf = true;
+      requestAnimationFrame(function () {
+        raf = false;
+        var w = hojeo.clientWidth || 1;
+        var n = Math.round(hojeo.scrollLeft / w) + 1;
+        if (n < 1) n = 1; if (n > 4) n = 4;
+        if (x) x.textContent = n; if (xen) xen.textContent = n;
+        for (var i = 0; i < puntos.length; i++) puntos[i].classList.toggle("activo", i === n - 1);
+      });
+    }, { passive: true });
+  })();
+
   function base() {
-    return window.location.pathname.indexOf("/posts/") !== -1 ? "../" : "";
+    var seg = window.location.pathname.replace(/^\//, "").replace(/\/$/, "").split("/").filter(Boolean);
+    if (seg.length && /\.html$/.test(seg[seg.length - 1])) seg.pop();
+    return seg.map(function () { return "../"; }).join("");
   }
 
   function esc(texto) {
@@ -142,7 +175,7 @@
   }
 
   // Chip de sección de una pieza del río: la serie manda cuando el
-  // post la trae (JUANPANTICIPA, en dorado); si no, su tema.
+  // post la trae (Antes de la apertura, en dorado); si no, su tema.
   function chipSeccion(post) {
     if (post.serie) return '<span class="tema-chip serie-chip">' + esc(post.serie) + "</span>";
     return '<span class="tema-chip">' + esc(post.tema || "") + "</span>";
@@ -179,7 +212,7 @@
     var el = document.getElementById("rio-lista");
     if (!el || !Array.isArray(posts)) return;
     // EL RÍO ABRE CON LO DE HOY (pase v2, 9 dic 2026 — orden de
-    // Juanpa tras su captura: el río abría con JUANPANTICIPA del 8 dic
+    // Juanpa tras su captura: el río abría con Antes de la apertura del 8 dic
     // y las cuatro piezas del 9 no se veían arriba). La causa: el
     // pintado EXCLUÍA las piezas de hoy (una deduplicación con el
     // mosaico llevada al extremo el 7 dic) y se fiaba del orden del
@@ -226,7 +259,7 @@
     }
   }
 
-  // SALA DE SITUACIÓN — mosaico «JuanpApertura» (4 dic 2026,
+  // SALA DE SITUACIÓN — escritorio «Hoy en…» (4 dic 2026,
   // tercera pasada, orden de Juanpa): tarjetas con imagen cuando
   // el sistema la genera y LÍNEA DE SEGUIMIENTO visible por
   // historia. Fuentes, todas reales y ya servidas por el sitio:
@@ -291,7 +324,7 @@
       }
       var tarjetas = [];
       // 1) La pieza del día, GRANDE: la primera pieza de hoy que
-      // no es el exprés (la principal) ni JuanpAnticipa.
+      // no es el exprés (la principal) ni Antes de la apertura.
       var deHoy = posts.filter(function (p) { return p && p.url && p.titulo && p.fecha === hoyMX && !p.expres; });
       var grande = null;
       deHoy.forEach(function (p) { if (!grande && p.tipo !== "previa") grande = p; });
@@ -315,7 +348,7 @@
             linea: corta(h.estado, 190), cuando: "" });
         });
       }
-      // 3) JuanpAnticipa de hoy: tarjeta tipográfica (no tiene imagen
+      // 3) Antes de la apertura de hoy: tarjeta tipográfica (no tiene imagen
       // en ningún JSON del sistema; no se inventa ninguna).
       deHoy.forEach(function (p) {
         if (p.tipo === "previa" && p !== grande) {
@@ -324,7 +357,7 @@
         }
       });
       // 3b) Las demás piezas de hoy (noticias y tips del día que no
-      // son ni la grande ni JuanpAnticipa): también son historias del
+      // son ni la grande ni Antes de la apertura): también son historias del
       // día y entran como tarjetas normales — la sección no queda
       // con una sola tarjeta y el resto hueco (captura 10 dic).
       deHoy.forEach(function (p) {
@@ -412,15 +445,19 @@
   // Si un tema no tiene nada vivo hoy, muestra su ultima nota
   // fechada: jamas vacio ni inventado.
   var TEMAS_DESK = [
-    { id: "ia", nombre: "IA hoy", desc: "Lo último de la inteligencia artificial: modelos, chips y las empresas que los venden." },
-    { id: "finanzas", nombre: "Finanzas y mercados", desc: "Bolsa, tasas y los precios que mueven tu dinero, con su lectura del día." },
-    { id: "economia", nombre: "Economía", desc: "Inflación, empleo y crecimiento: los datos que explican el rumbo del dinero." },
-    { id: "mundo", nombre: "Mundo que impacta", desc: "Política y hechos globales solo en cuanto pegan en la IA, las finanzas o la economía." }
+    { id: "ia", nombre: "Hoy en IA", desc: "Lo último de la inteligencia artificial: modelos, chips y las empresas que los venden." },
+    { id: "finanzas", nombre: "Hoy en finanzas", desc: "Bolsa, tasas y los precios que mueven tu dinero, con su lectura del día." },
+    { id: "economia", nombre: "Hoy en economía", desc: "Inflación, empleo y crecimiento: los datos que explican el rumbo del dinero." },
+    { id: "politica", nombre: "Hoy en política", desc: "Política solo cuando mueve dinero: decisiones, aranceles y leyes que pegan en mercados y bolsillos." },
+    { id: "mundo", nombre: "Hoy en el mundo", desc: "Hechos globales solo en cuanto pegan en la IA, las finanzas o la economía." },
+    { id: "idolos", nombre: "Hoy en ídolos", desc: "Bad Bunny, Messi y Marvel por sus números: el negocio detrás de los ídolos." }
   ];
   function temaDeNota(texto, temaCampo) {
     var t = (String(temaCampo || "") + " " + String(texto || "")).toLowerCase();
-    if (/bad bunny|benito|messi|\bmarvel\b|avengers/.test(t)) return "";
-    if (/china|congreso|senado|\bg20\b|arancel|bloqueo/.test(t)) return "mundo"; // politica global que impacta a la IA y los mercados
+    if (/bad bunny|benito|messi|\bmarvel\b|avengers/.test(t)) return "idolos";
+    // POLÍTICA (guardarraíl): a su rubro solo con ángulo de dinero/mercados.
+    if (/trump|casa blanca|congreso|senado|arancel|tarifa|sancion|elecci|gobierno/.test(t) && /mercado|bolsa|acci|invers|econom|comercio|d[oó]lar|petr[oó]leo|tasas|arancel|tarifa|empresa|negocio/.test(t)) return "politica";
+    if (/china|congreso|senado|\bg20\b|bloqueo/.test(t)) return "mundo"; // hechos globales que impactan a la IA y los mercados
     if (/reporta|resultados trimestrales/.test(t) && !/anthropic|openai/.test(t)) return "finanzas";
     if (/inteligencia artificial|\bia\b|chips?|anthropic|openai|gemini|claude|nvidia|agentes|tecnolog/.test(t)) return "ia";
     if (/mercado|bolsa|acci[oó]n|acciones|fed\b|kalshi|polymarket|term[oó]metro|micron|oracle|invers|nasdaq|s&p|dow\b|ticker/.test(t)) return "finanzas";
@@ -485,8 +522,8 @@
       });
       // Piezas publicadas (posts.json): la nota es la pieza, su estado su resumen
       posts.forEach(function (p) {
-        if (!p || !p.url || !p.titulo || p.seccion === "del-autor") return;
-        var tema = temaDeNota(p.titulo, p.tema);
+        if (!p || !p.url || !p.titulo) return;
+        var tema = (p.seccion === "del-autor") ? "idolos" : temaDeNota(p.titulo, p.tema);
         if (!tema) return;
         notas.push({ tema: tema, origen: "post", titulo: p.titulo, estado: corta2(p.resumen, 150),
           fecha: p.fecha || "", hora: "", url: p.url });
@@ -827,9 +864,9 @@
   }
 
   // EL PULSO de la portada: tres columnas de datos vivos de la casa.
-  // macro.json — FRED vía la Terminal (lo produce JuanpAnticipa cada
+  // macro.json — FRED vía la Terminal (lo produce Antes de la apertura cada
   // mañana y lo refresca el breaking cuando ya empuja sus JSON);
-  // termometro.json — Kalshi vs Polymarket de JuanpAnticipa, con la
+  // termometro.json — Kalshi vs Polymarket de Antes de la apertura, con la
   // divergencia calculada aquí (10+ puntos se marca: es noticia);
   // calendario.json — la agenda verificada de hoy y lo que viene.
   // Cada columna se oculta si su JSON falla, viene vacío o no es
@@ -944,7 +981,7 @@
     // TERMÓMETRO DE LA FED (11 dic 2026): salió del Tablero — vive
     // como medidor visual en la sección «Termómetros» de la portada
     // (termometros.js + termometros.json, con el VIX y la curva).
-    // termometro.json sigue siendo el dato dueño de JuanpAnticipa.
+    // termometro.json sigue siendo el dato dueño de Antes de la apertura.
 
     // ÁNIMO DEL MERCADO: el panel «Ánimo» del Tablero se retiró
     // el 12 dic 2026 (caza de redundancias, orden de Juanpa): el
@@ -997,7 +1034,7 @@
   }
 
   // LA SÍNTESIS DE LA CASA: la tira se pinta desde sintesis.json,
-  // que produce JuanpAnticipa cada mañana. La síntesis llega YA
+  // que produce Antes de la apertura cada mañana. La síntesis llega YA
   // escrita en voz de la casa desde el JSON; aquí solo se pinta.
   // Las probabilidades del mercado NO se pintan aquí: viven solo
   // en el Termómetro, su dueño único. El recibo muestra la última
@@ -1006,7 +1043,7 @@
   // LA SÍNTESIS DE LA CASA SALIÓ DE LA PORTADA (10 dic 2026, orden
   // de Juanpa): el bloque colapsó — del Tablero se pasa directo al
   // Río de Noticias. Su contenido, cuando vale, vive dentro de la
-  // pieza del día (JuanpAnticipa), no como bloque propio en portada.
+  // pieza del día (Antes de la apertura), no como bloque propio en portada.
   // pintarSintesis y el panel-sintesis se borraron en esta pasada.
 
   // TABLERO DE HOY (7 dic 2026, auditoría aplicada — progressive
@@ -1307,9 +1344,9 @@
     el.hidden = false;
   }
 
-  // Prueba viva de la tarjeta del JUANPALGORITMO en la vitrina de
+  // Prueba viva de la tarjeta del CÓMO OPERA en la vitrina de
   // la portada: su pieza más reciente (la última entrada de
-  // posts.json que no es de la serie JUANPANTICIPA — el destacado y
+  // posts.json que no es de la serie Antes de la apertura — el destacado y
   // los recientes ya pintan posts[0]; aquí se nombra la pieza del
   // blog del día, que es lo que el motor publica). Sin pieza, la
   // línea queda oculta y la tarjeta conserva su texto y su enlace.
@@ -1545,7 +1582,7 @@
       }
       el.textContent = texto + " — ";
       var a = document.createElement("a");
-      a.href = base() + "pronosticos.html";
+      a.href = base() + "/analisis/registro";
       a.textContent = "Ver el registro →";
       el.appendChild(a);
       el.hidden = false;
@@ -1559,7 +1596,7 @@
   // del último refresco real. La cinta NO finge tiempo real: su
   // sello dice «actualizado a las HH:MM» y el cliente re-consulta
   // el JSON cada 12 minutos con la pestaña visible, como la tabla.
-  // GUIÑO OG DE JUANPANTENA (13 dic 2026): SOLO el día del aniversario
+  // GUIÑO OG DE LA CINTA (13 dic 2026): SOLO el día del aniversario
   // de un crash famoso, la cinta abre con el titular de ESE día,
   // rotulado como historia. El resto del año, ni rastro.
   var HISTORIA_CINTA = {
@@ -1855,7 +1892,7 @@
   // La sesión nocturna pertenece a la fecha de operación del día
   // siguiente: la noche que termina el martes ES la sesión del
   // martes. Feriados NYSE completos 2026–2027 (la misma lista de
-  // feriados-nyse-2026.md y del PASO 0 de JuanpAnticipa para 2027);
+  // feriados-nyse-2026.md y del PASO 0 de Antes de la apertura para 2027);
   // cierres tempranos: la regular termina 13:00 ET y la extendida
   // 17:00 ET.
   var FERIADOS_NYSE = {
@@ -2158,7 +2195,7 @@
     }).catch(function () { caja.hidden = true; });
   }
 
-  // Marcador del registro en la tarjeta de JUANPANTICIPA de la
+  // Marcador del registro en la tarjeta de Antes de la apertura de la
   // portada: conteos reales desde pronosticos.json (totales del
   // registro completo, eventos + contenido). Regla de la casa:
   // el % se oculta hasta 20+ calificados de una sección, así que
@@ -2180,7 +2217,7 @@
       if (!items.length || !calificados) return;
       el.innerHTML = "<strong>" + calificados + (calificados === 1 ? " predicción calificada" : " predicciones calificadas") +
         "</strong> · " + aciertos + (aciertos === 1 ? " acierto" : " aciertos") +
-        ' · <a href="' + esc(base() + "pronosticos.html") + '">registro público →</a>';
+        ' · <a href="' + esc(base() + "/analisis/registro") + '">registro público →</a>';
       el.hidden = false;
     }).catch(function () {});
   }
@@ -2204,7 +2241,7 @@
         '<p class="destacado-etiqueta">' + esc(tema) + "</p>" +
         '<p class="destacado-resumen">' + esc(VACIOS_SECCION[tema]) + "</p>" +
         "<p>Todavía no se ha publicado ninguna pieza en esta sección: en cuanto salga la primera, aparece aquí. Mientras tanto, todo lo publicado está en el archivo completo, y el dato diario llega a tu correo cada mañana.</p>" +
-        '<p style="margin-bottom: 0;"><a class="boton boton-solido" href="' + esc(base() + "archivo.html") + '">Ver el archivo completo</a> ' +
+        '<p style="margin-bottom: 0;"><a class="boton boton-solido" href="' + esc(base() + "/universo/archivo") + '">Ver el archivo completo</a> ' +
         '<a class="boton boton-contorno" href="' + esc(base() + "index.html#suscripcion") + '">Suscribirme al dato diario</a></p>' +
         "</div>"
       );
@@ -2214,7 +2251,7 @@
 
   // Archivo buscable (4 dic 2026): buscador por texto y filtro
   // por serie 100% cliente sobre posts.json. La «serie» de cada
-  // post es su campo «serie» cuando lo trae (JUANPANTICIPA); los posts
+  // post es su campo «serie» cuando lo trae (Antes de la apertura); los posts
   // sin serie se agrupan por su «tema», el campo que sí traen
   // todos — no se inventa ningún dato. Los filtros ?tema=/?tipo=
   // de los enlaces del pie siguen aplicando como base.
@@ -2326,7 +2363,7 @@
   // escribe antes y se califica a la vista» + el enlace a
   // pronosticos.html, sin cifras por la decisión de Juanpa del
   // 27 nov 2026 — vive ahora como HTML fijo al pie de la tarjeta
-  // única de JUANPANTICIPA.)
+  // única de Antes de la apertura.)
 
   // Línea compacta «La pieza de hoy también en…» (portada): los
   // iconos ya vienen en el HTML enlazando a cada perfil; aquí solo
@@ -2399,17 +2436,17 @@
     });
   }
 
-  // El checkbox «Quiero también JUANPANTICIPA» del formulario principal
+  // El checkbox «Quiero también Antes de la apertura» del formulario principal
   // (#sib-form): el formulario de Brevo del newsletter NO trae ese
   // campo — su definición solo tiene FRECUENCIA, ULTIMAHORA y EMAIL,
   // así que la casilla era decorativa (probado de punta a punta el
   // 2 dic 2026: el contacto de prueba entró a la lista maestra sin
-  // rastro de la casilla y sin entrar a JuanpAnticipa). Cableado real:
+  // rastro de la casilla y sin entrar a Antes de la apertura). Cableado real:
   // si la casilla va marcada, el mismo correo se envía también al
-  // formulario propio de JuanpAnticipa de la página (#previa-form), la
+  // formulario propio de Antes de la apertura de la página (#previa-form), la
   // ruta probada — quien la marca recibe el correo de confirmación
-  // de JuanpAnticipa y, al confirmarlo, entra a su lista, exactamente
-  // como si se hubiera suscrito en el formulario de JuanpAnticipa.
+  // de Antes de la apertura y, al confirmarlo, entra a su lista, exactamente
+  // como si se hubiera suscrito en el formulario de Antes de la apertura.
   function activarEspejoPrevia() {
     var form = document.getElementById("sib-form");
     if (!form) return;
@@ -2657,7 +2694,7 @@
   // URL con #ancla): el salto nativo del navegador ocurre en cuanto
   // parsea el destino, ANTES de que las secciones dinámicas de la
   // página terminen de pintarse. En la portada, la banda de última
-  // hora, el titular de la tarjeta de JuanpAnticipa, «En desarrollo»,
+  // hora, el titular de la tarjeta de Antes de la apertura, «En desarrollo»,
   // el destacado y los recientes arrancan ocultos o vacíos
   // y CRECEN cuando llega su JSON: el destino se desplaza hacia
   // abajo después del salto y el visitante aterriza pantallas arriba

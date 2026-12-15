@@ -73,7 +73,7 @@
   } else { seccionVista = true; }
   var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
   fetch("termometros.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
-    // Respaldo de apertura (14 dic 2026): antes de que JuanpAnticipa
+    // Respaldo de apertura (14 dic 2026): antes de que Antes de la apertura
     // selle los termómetros de hoy, se pintan los vigentes más
     // recientes — cada medidor firma su hora y su fecha de dato, así
     // que nada se disfraza de actual. En cuanto el JSON de hoy

@@ -248,7 +248,7 @@
     var tk = (entrada ? entrada.value : "").trim().toUpperCase();
     if (!tk) { mostrar("tk-resultado", "<p>Escribe un ticker y pulsa «Ver precio, P/E y semáforo».</p>"); return; }
     mostrar("tk-resultado", "<p>Buscando " + esc(tk) + " en los datos sellados de la casa…</p>");
-    fetch("valuacion.json").then(function (r) {
+    fetch("/valuacion.json").then(function (r) {
       if (!r.ok) throw new Error("sin archivo");
       return r.json();
     }).then(function (d) {
