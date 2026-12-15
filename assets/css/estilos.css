@@ -3871,6 +3871,9 @@ html { scroll-padding-top: 5.25rem; }
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .banda-uh[hidden] { display: none; }
+/* RONDA 2 (15 dic 2026): la sección de la banda obedece hidden igual
+   que el enlace — sin breaking verificada no se pinta ni el marco. */
+#banda-uh-seccion[hidden] { display: none; }
 .banda-uh:hover { border-color: var(--coral); transform: translateY(-1px); }
 .banda-uh-sello {
   font-weight: 800; font-size: 0.72rem; letter-spacing: 0.12em;
@@ -3895,6 +3898,9 @@ html { scroll-padding-top: 5.25rem; }
 .anota-enlace { margin-top: 0.9rem; }
 /* En seguimiento: título de nota sin URL, como texto. */
 .tema-nota .tema-titulo { font-weight: 700; color: var(--tinta); }
+/* Frescura declarada del escritorio (15 dic 2026): el rubro sin hecho
+   de hoy lo dice en una línea discreta, con la fecha de su última nota. */
+.tema-sinnovedad { font-size: 0.85rem; font-weight: 600; color: var(--tinta-tenue); margin: 0.15rem 0 0.5rem; }
 
 /* ================================================================
    FOCO PROTAGONISTA + PANELES DENTRO DEL VIEWPORT (14 dic 2026,

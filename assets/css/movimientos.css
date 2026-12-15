@@ -175,3 +175,13 @@
 
 /* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
 html { scroll-padding-top: 160px; }
+
+/* Adenda B (15 dic 2026): barra de progreso del swipe de Los 10 —
+   riel de 2px en el acento de la sección; el relleno sigue al scroll
+   (scaleX), sin animación propia. */
+.mv-progreso { height: 2px; background: var(--borde-suave, #E2D7B9); border-radius: 2px; margin-top: 0.55rem; overflow: hidden; }
+.mv-progreso[hidden] { display: none; }
+.mv-progreso-relleno { display: block; height: 100%; background: var(--acento, #1D6A4A); transform-origin: left center; transform: scaleX(0); }
+/* La sparkline del detalle al toque: la misma serie de la cara,
+   desplegada grande junto al porqué. */
+.mv-spark-grande { width: 100%; height: auto; display: block; margin-bottom: 0.4rem; }

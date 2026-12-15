@@ -76,7 +76,7 @@ la franja queda como estaba y la corrida lo reporta — jamás cifras
 de memoria.
 """
 import json, re, subprocess, sys, urllib.request
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -438,32 +438,150 @@ def macro_vivo(hoy, cerrados):
     return items, lineas
 
 
-def porque_protagonista(entry):
-    """REGLA DURA DE LA PROTAGONISTA (15 dic 2026, orden de Juanpa:
-    «que nunca se te vuelva a ir»): el porqué de la protagonista es
-    la causa REAL del movimiento — resultados, guía, contrato,
-    decisión regulatoria — verificada en las rutas de la casa
-    (Finnhub company-news vía generar-movimientos.py) y con su
-    fuente. El relleno «subió/bajó X% y no hay noticia del porqué»
-    está PROHIBIDO: si la causa no se verifica, el campo trae
-    exactamente la línea de no-confirmación y la corrida lo declara
-    con AVISO — cero alucinación, cero hueco mudo."""
+FINNHUB_CLI = (Path.home() / "workspace/custom-connectors/"
+               "custom.finnhub/bin/finnhub.py")
+
+
+def caza_ampliada(entry, sesion):
+    """CAZA AMPLIADA del porqué (15 dic 2026, ronda 2 — REGLA DURA
+    «NINGUNA BÚSQUEDA SE RINDE»): antes de declarar un porqué no
+    confirmado se agotan las rutas nombradas de la casa:
+    (1) Finnhub company-news con ventana ±10 días (la causa puede
+    preceder al movimiento: resultados, guía, contrato);
+    (2) releases del propio emisor (endpoint press-releases de
+    Finnhub); (3) filings del emisor ante la SEC (EDGAR: 6-K/8-K
+    dentro de la ventana). Devuelve (causa|None, revision): la
+    revisión es el registro INTERNO de las rutas intentadas — vive
+    en el JSON y en la salida de la corrida, JAMÁS se pinta."""
+    sym = entry.get("simbolo") or ""
+    rutas = []
+    if not sym or not sesion:
+        return None, "caza no aplicable (sin símbolo o sin sesión)"
+    try:
+        f = datetime.strptime(sesion, "%Y-%m-%d").date()
+    except Exception:
+        return None, f"sesión ilegible: {sesion}"
+    d0 = (f - timedelta(days=10)).isoformat()
+    d1 = (f + timedelta(days=1)).isoformat()
+    vispera = (f - timedelta(days=1)).isoformat()
+    et = ZoneInfo("America/New_York")
+    ua = {"User-Agent": "JuanpAI Projects blog research (juanpaiprojects.com)"}
+
+    def fecha_de(noti):
+        dt = noti.get("datetime")
+        try:
+            return datetime.fromtimestamp(int(dt), tz=et).date().isoformat()
+        except Exception:
+            return str(dt or "")[:10]
+
+    # (1) company-news ±10 días
+    try:
+        r = subprocess.run(
+            [sys.executable, str(FINNHUB_CLI), "company-news", sym,
+             "--from", d0, "--to", d1],
+            capture_output=True, text=True, timeout=120)
+        news = json.loads(r.stdout) if r.returncode == 0 and r.stdout else []
+        if not isinstance(news, list):
+            news = []
+        rutas.append(f"company-news {d0}→{d1}: {len(news)} ítems")
+        cands = [n for n in news
+                 if fecha_de(n) in (sesion, vispera)
+                 and (n.get("headline") or "").strip()]
+        if cands:
+            n = cands[0]
+            rutas.append(f"titular del {fecha_de(n)}: "
+                         f"«{(n.get('headline') or '')[:90]}»")
+            return ({"texto": (n.get("headline") or "").strip(),
+                     "fuente": n.get("source"), "url": n.get("url")},
+                    " · ".join(rutas))
+    except Exception as e:
+        rutas.append(f"company-news: error {str(e)[:80]}")
+    # (2) press-releases del emisor
+    try:
+        r = subprocess.run(
+            [sys.executable, str(FINNHUB_CLI), "get",
+             f"/press-releases?symbol={sym}&from={d0}&to={d1}"],
+            capture_output=True, text=True, timeout=120)
+        data = json.loads(r.stdout) if r.returncode == 0 and r.stdout else None
+        items_pr = []
+        if isinstance(data, dict):
+            items_pr = data.get("majorDevelopment") or data.get("data") or []
+        rutas.append(f"press-releases del emisor: {len(items_pr)} ítems")
+        for n in items_pr:
+            fh = str(n.get("datetime") or n.get("date") or "")[:10]
+            titular = n.get("headline") or n.get("title")
+            if fh in (sesion, vispera) and titular:
+                return ({"texto": str(titular).strip(),
+                         "fuente": "Release del emisor",
+                         "url": n.get("url")},
+                        " · ".join(rutas))
+    except Exception as e:
+        rutas.append(f"press-releases: sin datos ({str(e)[:60]})")
+    # (3) filings SEC/EDGAR ±10 días (6-K/8-K del emisor)
+    try:
+        req = urllib.request.Request(
+            "https://www.sec.gov/files/company_tickers.json", headers=ua)
+        tick = json.loads(urllib.request.urlopen(req, timeout=30).read())
+        cik = None
+        for v in tick.values():
+            if (v.get("ticker") or "").upper() == sym.upper():
+                cik = str(v["cik_str"]).zfill(10)
+                break
+        if cik:
+            req2 = urllib.request.Request(
+                f"https://data.sec.gov/submissions/CIK{cik}.json",
+                headers=ua)
+            sub = json.loads(urllib.request.urlopen(req2, timeout=30).read())
+            rec = sub.get("filings", {}).get("recent", {})
+            fechas = rec.get("filingDate", [])
+            formas = rec.get("form", [])
+            en_ventana = [f"{formas[i]} del {fechas[i]}"
+                          for i in range(len(fechas))
+                          if d0 <= fechas[i] <= d1
+                          and formas[i] in ("6-K", "8-K", "6-K/A", "8-K/A")]
+            rutas.append(f"EDGAR: {len(en_ventana)} filings en ventana"
+                         + (f" ({en_ventana[0]})" if en_ventana else ""))
+        else:
+            rutas.append("EDGAR: símbolo sin CIK (emisor sin registro "
+                         "SEC directo)")
+    except Exception as e:
+        rutas.append(f"EDGAR: error {str(e)[:60]}")
+    return None, " · ".join(rutas)
+
+
+def porque_protagonista(entry, sesion=None):
+    """REGLA DURA DE LA PROTAGONISTA (15 dic 2026): el porqué es la
+    causa REAL del movimiento verificada en las rutas de la casa.
+    Si el porqué de generar-movimientos viene genérico, corre la
+    CAZA AMPLIADA (caza_ampliada) ANTES de rendirse. Si aun así no
+    se verifica: FALLA NOMBRADA de la corrida (línea en la salida +
+    registro interno «revision» en el JSON) y el texto público trae
+    SOLO la línea honesta breve — cero memo, cero invención."""
     pq = entry.get("por_que_hoy") or {}
     texto = (pq.get("texto") or "").strip()
     generico = (not pq.get("fuente")
                 or texto.startswith("Sin noticia confirmada")
                 or texto.startswith("Fue de las acciones más"))
-    if generico:
-        print(f"AVISO protagonista {entry.get('simbolo')}: la causa "
-              f"del movimiento NO está confirmada por fuentes "
-              f"verificables en esta corrida — se pinta la línea de "
-              f"no-confirmación, sin inventar el porqué.",
-              file=sys.stderr)
-        return {"texto": "la causa aún no está confirmada por "
-                         "fuentes verificables",
-                "fuente": None, "url": None}
-    return {"texto": texto, "fuente": pq.get("fuente"),
-            "url": pq.get("url")}
+    if not generico:
+        return {"texto": texto, "fuente": pq.get("fuente"),
+                "url": pq.get("url")}
+    causa, revision = caza_ampliada(entry, sesion)
+    if causa:
+        print(f"protagonista {entry.get('simbolo')}: porqué rescatado "
+              f"por la caza ampliada — {revision}", file=sys.stderr)
+        causa["revision"] = ("El porqué de generar-movimientos venía "
+                             "genérico; caza ampliada: " + revision)
+        return causa
+    print(f"FALLA NOMBRADA protagonista {entry.get('simbolo')}: "
+          f"porqué SIN VERIFICAR tras agotar la caza ampliada "
+          f"({revision}) — se pinta solo la línea honesta breve y "
+          f"se reintenta por otra ruta en la próxima corrida.",
+          file=sys.stderr)
+    var = entry.get("variacion_dia_pct") or 0
+    verbo = "Subió" if var >= 0 else "Cayó"
+    return {"texto": f"{verbo} con volumen inusual; la causa aún no "
+                     "está confirmada.",
+            "fuente": None, "url": None, "revision": revision}
 
 
 def linea_actualizaciones(hoy, hora_pub, texto):
@@ -593,21 +711,15 @@ def main():
             except Exception:
                 var = float(prot["variacion_dia_pct"])
                 nivel = f"${float(prot['precio']):,.2f}"
-        verbo = "Cae" if var < 0 else "Sube"
-        if prot_respaldo:
-            motivo = (f"Protagonista de la sesión "
-                      f"{prot_respaldo['sesion_origen']} · {verbo} "
-                      f"{abs(var):.1f}% en esa sesión, con volumen de "
-                      f"{float(prot['volumen_relativo']):.1f}× su "
-                      f"promedio de 20 días — el mayor score de "
-                      f"relevancia de esa sesión "
-                      f"({float(prot['score']):.0f}/100: volumen "
-                      f"relativo, movimiento y volumen total)")
-        else:
-            motivo = (f"Protagonista del día · {verbo} {abs(var):.1f}% en la sesión, "
-                      f"con volumen de {float(prot['volumen_relativo']):.1f}× su promedio "
-                      f"de 20 días — el mayor score de relevancia del día "
-                      f"({float(prot['score']):.0f}/100: volumen relativo, movimiento y volumen total)")
+        # MOTIVO EDITORIAL (15 dic 2026, ronda 2): una línea de
+        # lectura, sin el método del score narrado — el método vive
+        # en «Así verificamos». El respaldo (si lo hay) se declara
+        # en los campos internos, jamás en el texto visible.
+        verbo_pas = "cayó" if var < 0 else "subió"
+        motivo = (f"La que más se movió y más se operó de la "
+                  f"sesión: {verbo_pas} {abs(var):.1f}% con "
+                  f"{float(prot['volumen_relativo']):.1f}× su "
+                  f"volumen normal.")
         item_prot = {
             "etiqueta": sym, "valor": fmt_pct(var), "nivel": nivel,
             "nivel_tipo": "sesion", "hora": hora, "protagonista": True,
@@ -619,7 +731,8 @@ def main():
             "nombre": prot.get("nombre"),
             "que_hace": prot.get("que_hace"),
             "volumen": prot.get("volumen"),
-            "por_que": porque_protagonista(prot),
+            "volumen_relativo": prot.get("volumen_relativo"),
+            "por_que": porque_protagonista(prot, (mov or {}).get("sesion")),
         }
         if prot_respaldo:
             item_prot["respaldo"] = True

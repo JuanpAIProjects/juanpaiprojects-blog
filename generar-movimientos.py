@@ -108,6 +108,7 @@ QUE_HACE = {
     "HOOD": "Es la app de inversión sin comisiones que popularizó el trading desde el celular entre jóvenes.",
     "SOFI": "Es un banco digital y fintech de préstamos, cuentas e inversión desde una sola app.",
     "MSTR": "Empresa de software convertida en la mayor tesorería corporativa de bitcoin del mundo.",
+    "IQMX": "Empresa finlandesa de computación cuántica — diseña y fabrica computadoras cuánticas superconductoras para centros de investigación y gobiernos.",
     "NIO": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado.",
     "XPEV": "Fabricante chino de autos eléctricos con fuerte apuesta en conducción autónoma.",
     "SNDK": "Fabrica memoria flash y discos de estado sólido (SSD) bajo la marca SanDisk.",
@@ -319,13 +320,14 @@ def resumir_titular(titular, simbolo, var, vol_rel):
     if re.search(r"launch|unveil|introduc|announces? (new|its|a) ", tl):
         return con_mov("Un anuncio de producto o de negocio movió la acción en la sesión.")
     if re.search(r"surge|soar|jump|rally|climb|spike", tl):
-        return con_mov("Fue de las acciones más comentadas y movidas del día.")
+        return SIN_NOTICIA
     if re.search(r"fall|drop|slide|plunge|sink|tumble|slump", tl):
-        return con_mov("Fue de las acciones más golpeadas y comentadas del día.")
+        return SIN_NOTICIA
     if es_ingles(t):
-        return con_mov("Fue de las acciones más movidas del día, con "
-                       "titular en su fuente (en inglés) que el mercado "
-                       "siguió de cerca en la sesión.")
+        # ADENDA A (15 dic 2026): un titular que solo dice que la
+        # acción «se movió» NO es un porqué — centinela, y la tarjeta
+        # cae a la lectura honesta de datos (falla nombrada).
+        return SIN_NOTICIA
     if len(t) <= 120:
         return t
     return "Titular del día: " + t[:117].rstrip() + "…"
@@ -383,7 +385,29 @@ def noticia_de(simbolo, sesion):
         if fecha == sesion and it.get("headline"):
             de_hoy.append(it)
     if not de_hoy:
-        return {"texto": SIN_NOTICIA, "fuente": None, "url": None}
+        # CAZA AMPLIADA (15 dic 2026, adenda A — «ninguna búsqueda se
+        # rinde»): segunda pasada con ventana de 10 días hacia atrás;
+        # la causa puede preceder al movimiento (resultados o guía de
+        # días antes que el mercado sigue digiriendo).
+        desde2 = (datetime.strptime(sesion, "%Y-%m-%d") - timedelta(days=10))
+        items2 = finnhub("company-news", simbolo,
+                         "--from", desde2.strftime("%Y-%m-%d"),
+                         "--to", hasta.strftime("%Y-%m-%d"))
+        previos = []
+        for it in items2 or []:
+            ts = it.get("datetime")
+            if not ts:
+                continue
+            fecha = datetime.fromtimestamp(ts, ET).strftime("%Y-%m-%d")
+            if fecha <= sesion and it.get("headline"):
+                previos.append(it)
+        if not previos:
+            return {"texto": SIN_NOTICIA, "fuente": None, "url": None}
+        previos.sort(key=lambda x: x["datetime"], reverse=True)
+        top2 = previos[0]
+        return {"texto": top2["headline"], "fuente": top2.get("source"),
+                "url": top2.get("url"), "_titular": top2["headline"],
+                "_ampliada": True}
     de_hoy.sort(key=lambda x: x["datetime"], reverse=True)
     top = de_hoy[0]
     return {"texto": top["headline"], "fuente": top.get("source"),
@@ -566,6 +590,7 @@ def main():
             cerrados = True
 
     entradas = []
+    sin_porque = []
     for i, c in enumerate(top, start=1):
         sim = c["simbolo"]
         nombre = c.get("nombre_lista") or sim
@@ -589,6 +614,10 @@ def main():
             noticia["texto"] = resumir_titular(
                 noticia.pop("_titular"), sim,
                 c["variacion_dia_pct"], c["volumen_relativo"])
+        if noticia.get("texto") == SIN_NOTICIA:
+            noticia = lectura_datos(c)
+        if not noticia.get("fuente"):
+            sin_porque.append(sim)
         if noticia.get("url") and "finnhub.io" in noticia["url"]:
             # Finnhub devuelve su propia URL de API como «url» del
             # ítem: no es un artículo legible para el visitante (es
@@ -636,6 +665,12 @@ def main():
     print(f"movimientos.json escrito: {len(entradas)} entradas · "
           f"sesión {sesion} · mercadosCerrados={cerrados} · "
           f"#1 = {entradas[0]['simbolo']}")
+    if sin_porque:
+        print(f"FALLA NOMBRADA: porqué sin verificar en "
+              f"{len(sin_porque)} de {len(entradas)} tarjetas "
+              f"({', '.join(sin_porque)}) — se pinta solo la lectura "
+              f"de datos, sin causa inventada; se reintenta por otra "
+              f"ruta en la próxima corrida.")
 
     escribir_valuacion(top, candidatos, ahora, sesion)
     escribir_semana(candidatos, ahora, sesion)

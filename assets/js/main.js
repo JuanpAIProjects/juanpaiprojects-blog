@@ -306,6 +306,10 @@
       if (ed && ed.fecha && ed.fecha <= hoyMX && Array.isArray(ed.seguimiento)) {
         ed.seguimiento.slice(0, 3).forEach(function (h) {
           if (!h || !h.titulo) return;
+          // UN HECHO, UNA CASA (15 dic 2026): si el hilo ES un post
+          // publicado hoy, su casa es su propia tarjeta de post —
+          // no se duplica como hilo.
+          if (deHoy.some(function (p) { return String(p.url || "") === String(h.url || "").replace(/^\//, ""); })) return;
           tarjetas.push({ hilo: true, titulo: h.titulo, url: h.url || "",
             kicker: "En seguimiento" + (h.hora ? " · " + h.hora : ""),
             linea: corta(h.estado, 190), cuando: "" });
@@ -445,8 +449,8 @@
       if (macro && Array.isArray(macro.items)) {
         macro.items.forEach(function (it) {
           if (!it || !/tasa de la fed|inflaci|desempleo/i.test(it.etiqueta || "")) return;
-          notas.push({ tema: "economia", titulo: it.etiqueta + ": " + (it.valor || ""),
-            estado: "Dato de FRED (Fed de St. Louis) vía la Terminal de la casa, con cadencia " + (it.cadencia || "—") + ".",
+          notas.push({ tema: "economia", origen: "dato", titulo: it.etiqueta + ": " + (it.valor || ""),
+            estado: "Dato oficial con cadencia " + (it.cadencia || "—") + ": se lee con su fecha, nunca como novedad del día.",
             fecha: it.fecha || macro.generado || "", hora: "", url: "" });
         });
       }
@@ -460,7 +464,7 @@
           if (!h || !h.titulo) return;
           var tema = temaDeNota(h.titulo + " " + (h.estado || ""), "");
           if (!tema) return;
-          notas.push({ tema: tema, titulo: h.titulo, estado: corta2(h.estado, 150),
+          notas.push({ tema: tema, origen: "hilo", titulo: h.titulo, estado: corta2(h.estado, 150),
             fecha: h.fecha || ed.fecha || "", hora: h.hora || "", url: h.url || "" });
         });
       }
@@ -476,7 +480,7 @@
         var u = s.actualizaciones[s.actualizaciones.length - 1];
         var tema = temaDeNota(post.titulo, post.tema);
         if (!tema) return;
-        notas.push({ tema: tema, titulo: post.titulo, estado: corta2(u.texto, 150),
+        notas.push({ tema: tema, origen: "seg", titulo: post.titulo, estado: corta2(u.texto, 150),
           fecha: u.fecha || post.fecha || "", hora: u.hora || "", url: post.url });
       });
       // Piezas publicadas (posts.json): la nota es la pieza, su estado su resumen
@@ -484,26 +488,52 @@
         if (!p || !p.url || !p.titulo || p.seccion === "del-autor") return;
         var tema = temaDeNota(p.titulo, p.tema);
         if (!tema) return;
-        notas.push({ tema: tema, titulo: p.titulo, estado: corta2(p.resumen, 150),
+        notas.push({ tema: tema, origen: "post", titulo: p.titulo, estado: corta2(p.resumen, 150),
           fecha: p.fecha || "", hora: "", url: p.url });
       });
-      // Dedupe por titulo y orden cronologico descendente
-      var vistos = {}, unicas = [];
+      // UN HECHO, UNA CASA (15 dic 2026): fusión por URL normalizada
+      // (sin «posts/» ni «.html») o por título — el mismo hecho
+      // contado por dos fuentes (el post y el hilo de seguimiento)
+      // se pinta UNA vez: el título manda el del post (su casa) y
+      // el estado, el del avance más reciente.
+      var porClave = {}, ordenClaves = [];
       notas.forEach(function (n) {
-        var k = n.titulo.toLowerCase();
-        if (vistos[k]) return; vistos[k] = true; unicas.push(n);
+        var k = n.url
+          ? "u:" + String(n.url).replace(/^\//, "").replace(/^posts\//, "").replace(/\.html$/, "").toLowerCase()
+          : "t:" + n.titulo.toLowerCase().replace(/\s+/g, " ").trim();
+        if (!porClave[k]) { porClave[k] = n; ordenClaves.push(k); return; }
+        var m = porClave[k];
+        if (n.origen === "post" && m.origen !== "post") { m.titulo = n.titulo; m.origen = "post"; }
+        if (((n.fecha || "") + " " + (n.hora || "")) > ((m.fecha || "") + " " + (m.hora || ""))) {
+          m.estado = n.estado; m.fecha = n.fecha; m.hora = n.hora;
+        }
+        if (!m.url && n.url) m.url = n.url;
       });
+      var unicas = ordenClaves.map(function (k) { return porClave[k]; });
       unicas.sort(function (a, b) {
         var ka = (a.fecha || "") + " " + (a.hora || ""), kb = (b.fecha || "") + " " + (b.hora || "");
         return ka < kb ? 1 : (ka > kb ? -1 : 0);
       });
       var html = TEMAS_DESK.map(function (tema) {
-        var delTema = unicas.filter(function (n) { return n.tema === tema.id; }).slice(0, 3);
+        // FRESCURA DECLARADA (15 dic 2026): un rubro sin hecho de
+        // hoy lo DICE («Sin novedad hoy») y enseña UNA sola nota
+        // vieja con su fecha — nunca fósiles con cara de vivos.
+        // Los datos oficiales (macro) se etiquetan como lo que
+        // son, con su fecha, y no cuentan como novedad.
+        var delTemaAll = unicas.filter(function (n) { return n.tema === tema.id; });
+        var noticiasT = delTemaAll.filter(function (n) { return n.origen !== "dato"; });
+        var datosT = delTemaAll.filter(function (n) { return n.origen === "dato"; });
+        var hayHoy = noticiasT.some(function (n) { return n.fecha === hoyMX; });
+        var delTema = (hayHoy ? noticiasT.slice(0, 3) : noticiasT.slice(0, 1)).concat(datosT.slice(0, 2));
+        delTema.sort(function (a, b) {
+          var ka = (a.fecha || "") + " " + (a.hora || ""), kb = (b.fecha || "") + " " + (b.hora || "");
+          return ka < kb ? 1 : (ka > kb ? -1 : 0);
+        });
         if (!delTema.length) return "";
-        var vivasHoy = delTema.some(function (n) { return n.fecha === hoyMX; });
+        var vivasHoy = hayHoy;
         var items = delTema.map(function (n) {
           var cuando = (n.fecha ? fechaRio(n.fecha) : "") + (n.hora ? " · " + n.hora : "");
-          var etiqueta = (n.fecha === hoyMX ? "Hoy" : "Última nota") + (cuando ? " · " + cuando : "");
+          var etiqueta = (n.origen === "dato" ? "Dato oficial" : (n.fecha === hoyMX ? "Hoy" : "Última nota")) + (cuando ? " · " + cuando : "");
           // Sin URL, la nota se pinta como TEXTO (14 dic 2026,
           // noche): jamás un <a> sin href que parece enlace y no va
           // a ningún lado (la nota de Micron vivía así).
@@ -516,12 +546,15 @@
         var ventana = delTema[delTema.length - 1].fecha
           ? "Ventana: notas del " + fechaRio(delTema[delTema.length - 1].fecha) + " al " + fechaRio(delTema[0].fecha) + ". "
           : "";
+        var sinNovedad = (!hayHoy && noticiasT.length)
+          ? '<p class="tema-sinnovedad">Sin novedad hoy · su última nota es del ' + esc(fechaRio(noticiasT[0].fecha)) + ".</p>"
+          : "";
         return '<article class="tema-bloque"><h3>' + esc(tema.nombre) + "</h3>" +
-          '<p class="tema-desc">' + esc(tema.desc) + "</p>" +
+          '<p class="tema-desc">' + esc(tema.desc) + "</p>" + sinNovedad +
           '<ul class="tema-notas">' + items + "</ul>" +
           '<details class="tema-detalle"><summary>Detalle</summary><p>' + esc(ventana) +
-          "Fuentes: las mismas del radar de la casa que alimentan el generador de las 10:16 y el breaking — tendencias de Google y de X/TikTok, Finnhub, SEC EDGAR y los mercados de predicción Kalshi y Polymarket. " +
-          (vivasHoy ? "Este tema tiene notas vivas de hoy." : "Hoy este tema no se movió: se muestra su última nota fechada, sin rellenar.") +
+          esc(vivasHoy ? "Este tema tiene notas vivas de hoy." : (noticiasT.length ? "Hoy este tema no se movió: se muestra su última nota fechada, sin rellenar." : "Hoy este tema solo trae su dato oficial, con su fecha.")) +
+          ' <a href="' + esc(base() + "asi-verificamos.html") + '">Cómo se verifica cada nota y de dónde sale cada dato →</a>' +
           "</p></details></article>";
       }).join("");
       if (!html) return;
@@ -538,7 +571,14 @@
   // se movió hoy y ayer, fusionando las actualizaciones del héroe
   // (en-desarrollo.json) con el río (seguimientos.json): las notas
   // del héroe ya NO se pintan dos veces (antes vivían en el bloque
-  // principal-vivo Y repetidas en el río). Sin duplicados (llave =
+  // principal-vivo Y repetidas en el río).
+  // ROLES (15 dic 2026, ronda 2 — UN HECHO, UNA CASA): Actualizaciones
+  // = el cable del día: hechos NUEVOS en orden de hora (las
+  // actualizaciones del héroe y los CIERRES de historias abiertas).
+  // En seguimiento = las historias ABIERTAS con su último avance
+  // (mosaico y escritorio por temas). Un avance vive en En
+  // seguimiento; un cierre, en el cable; el post, en su tarjeta.
+  // Sin duplicados (llave =
   // texto normalizado) y cada renglón enlaza a su pieza cuando la
   // fuente trae URL: las del héroe a su post, las de seguimiento al
   // post de su historia y los cierres a su URL propia. Sin hora real
@@ -579,9 +619,10 @@
         var s = segs[clave];
         if (!s) return;
         var urlPost = urlPorSlug[clave] || ("posts/" + clave + ".html");
-        if (Array.isArray(s.actualizaciones)) {
-          s.actualizaciones.forEach(function (u) { agregar(u.fecha, u.hora, u.texto, urlPost); });
-        }
+        // UN HECHO, UNA CASA (15 dic 2026): los AVANCES de las
+        // historias abiertas NO entran al cable — su casa es En
+        // seguimiento. Al cable solo entra el CIERRE, que sí es un
+        // hecho nuevo del día: la historia terminó.
         if (s.cierre) agregar(s.cierre.fecha, s.cierre.hora, s.cierre.desenlace, s.cierre.url || urlPost);
       });
       entradas.sort(function (a, b) {
@@ -1121,8 +1162,13 @@
       var fB = document.createElement("span"); fB.className = "banda-uh-flecha"; fB.setAttribute("aria-hidden", "true"); fB.textContent = "→";
       bEl.appendChild(sB); bEl.appendChild(tB); bEl.appendChild(fB);
       bEl.hidden = false;
+      var bSec = document.getElementById("banda-uh-seccion"); if (bSec) bSec.hidden = false;
     } else {
+      // RONDA 2 (15 dic 2026): sin breaking verificada, la SECCIÓN
+      // entera se oculta — la banda vacía con su marco pintado era
+      // el recuadro rojo de la captura de Juanpa.
       bEl.hidden = true;
+      var bSec2 = document.getElementById("banda-uh-seccion"); if (bSec2) bSec2.hidden = true;
     }
   }
 
@@ -2014,12 +2060,11 @@
         // auditable del renglón destacado viaja en su campo propio
         // («motivo») y se pinta como contexto de UNA línea.
         if (i.motivo) ctx = i.motivo + (ctx ? " · " + ctx : "");
-        // RESPALDO DECLARADO (15 dic 2026): si la fila protagonista
-        // es de respaldo (el ranking fresco no llegó a la franja y
-        // refrescar-franja.py la derivó del nº1 de la sesión de
-        // origen), se pinta IGUAL que la normal pero con su sello
-        // de sesión declarado al frente — jamás disfrazada de hoy.
-        if (i.respaldo) ctx = "Respaldo declarado: nº1 de la sesión " + (i.sesion_origen || "anterior") + " (el ranking fresco del día no llegó a la franja)" + (ctx ? " · " + ctx : "");
+        // El respaldo de la protagonista (si el ranking fresco no
+        // llegó y la fila se derivó del nº1 de la sesión de origen)
+        // vive SOLO en los campos internos del JSON — jamás se
+        // pinta: el lector ve la lectura editorial, no el proceso
+        // (ronda 2, 15 dic 2026; puerta check_sin_memo_inicio).
         if (i.cerrado) {
           // PUERTA §10.14 (9 dic 2026): «del día» solo si el dato se
           // publicó hoy; en cualquier otro caso el rótulo lleva la
@@ -2061,27 +2106,27 @@
           "Inflación (IPC)": "El aumento de precios al consumidor en EE. UU., medido mes a mes por la oficina de estadísticas (BLS).",
           "Inflación (IPC) nov.": "El aumento de precios al consumidor en EE. UU. de noviembre, medido por la oficina de estadísticas (BLS)."
         };
-        var queEs = QUE_ES[i.etiqueta] || (i.protagonista ? (i.respaldo ? "La acción protagonista de su sesión: la que más se movió y más se operó en esa sesión; llegó a la tabla como respaldo declarado del ranking de esa sesión." : "La acción protagonista del día: la que más se movió y más se operó en la sesión.") : "Indicador de mercado seguido por la casa en esta tabla.");
+        var queEs = QUE_ES[i.etiqueta] || (i.protagonista ? "La acción protagonista del día: la que más se movió y más se operó en la sesión." : "Indicador de mercado seguido por la casa en esta tabla.");
         var detalleTxt = esc(queEs) + "<br><strong>" + esc(i.etiqueta) + ": " + esc(String(i.valor)) + "</strong>" +
           (i.hora ? " · lectura de las " + esc(i.hora) : "") +
-          (i.fuente ? " · Fuente: " + esc(i.fuente) : "") +
           (ctx ? "<br>" + esc(ctx) : "");
-        // REGLA DURA DE LA PROTAGONISTA (15 dic 2026): su detalle
-        // SIEMPRE trae (i) el nombre de la empresa y qué hace, bajo
-        // el ticker; (ii) la info del día (precio, variación y
-        // volumen — precio y variación ya van en la fila; aquí el
-        // volumen); y (iii) EL PORQUÉ con su fuente — la causa real
-        // verificada o, si no se pudo verificar, la línea exacta
-        // de no-confirmación que trae el JSON. Sin relleno.
+        // REGLA DURA DE LA PROTAGONISTA, VERSIÓN EDITORIAL (15 dic
+        // 2026, ronda 2): su detalle trae (i) el nombre de la
+        // empresa y qué hace en una línea, bajo el ticker; (ii) el
+        // dato del día (precio y variación ya van en la fila; aquí
+        // el volumen con su relativo); y (iii) EL PORQUÉ en 1–2
+        // líneas con pitch — la lectura verificada o, si no se
+        // pudo verificar, la línea breve de no-confirmación del
+        // JSON. Lo interno (respaldo, revisión, fuentes) vive en
+        // el JSON y NUNCA se pinta: el método y las fuentes viven
+        // centralizados en «Así verificamos» (puerta
+        // check_sin_memo_inicio en qc-visible.py).
         if (i.protagonista) {
           if (i.nombre) detalleTxt += "<br><strong>" + esc(i.nombre) + "</strong>" + (i.que_hace ? " — " + esc(String(i.que_hace).replace(/^[^:]*:\s*/, "")) : "");
           else if (i.que_hace) detalleTxt += "<br>" + esc(i.que_hace);
-          if (i.volumen) detalleTxt += "<br>Volumen de la sesión: " + Number(i.volumen).toLocaleString("en-US") + " acciones.";
+          if (i.volumen) detalleTxt += "<br>Volumen de la sesión: " + Number(i.volumen).toLocaleString("en-US") + " acciones" + (i.volumen_relativo ? " (" + String(Number(i.volumen_relativo).toFixed(1)).replace(".", ",") + "× su promedio de 20 días)" : "") + ".";
           if (i.por_que && i.por_que.texto) {
             detalleTxt += "<br><strong>Por qué:</strong> " + esc(i.por_que.texto);
-            if (i.por_que.url) detalleTxt += ' · <a href="' + esc(i.por_que.url) + '" target="_blank" rel="noopener">Fuente' + (i.por_que.fuente ? ": " + esc(i.por_que.fuente) : "") + " →</a>";
-            else if (i.por_que.fuente) detalleTxt += " · Fuente: " + esc(i.por_que.fuente);
-            if (i.por_que.revision) detalleTxt += "<br>" + esc(i.por_que.revision);
           }
         }
         fila += '<tr class="dt-det-fila" id="dt-det-' + idx + '" hidden><td colspan="4">' +

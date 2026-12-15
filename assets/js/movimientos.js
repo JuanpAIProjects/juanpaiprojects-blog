@@ -41,9 +41,9 @@
       " de " + p[0];
   }
 
-  function sparkline(puntos, sube) {
+  function sparkline(puntos, sube, grande) {
     if (!puntos || puntos.length < 2) return "";
-    var w = 96, h = 28, pad = 2;
+    var w = grande ? 300 : 96, h = grande ? 44 : 28, pad = 2;
     var min = Math.min.apply(null, puntos);
     var max = Math.max.apply(null, puntos);
     var rango = (max - min) || 1;
@@ -57,7 +57,7 @@
     // de secciones, 15 dic 2026): la sección «Los 10» es verde y su
     // gráfica va en verde — fuera el monocromo y fuera el color por
     // signo (el signo ya lo dice la variación en su columna).
-    return '<svg class="mv-spark" viewBox="0 0 ' + w + " " + h +
+    return '<svg class="mv-spark' + (grande ? " mv-spark-grande" : "") + '" viewBox="0 0 ' + w + " " + h +
       '" width="' + w + '" height="' + h + '" aria-hidden="true">' +
       '<polyline points="' + coords + '" fill="none" style="stroke:var(--acento, #1D6A4A)"' +
       ' stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' +
@@ -82,18 +82,16 @@
     // y el score en una línea — el ranking nunca va mudo).
     var porque = "";
     if (m.por_que_hoy && m.por_que_hoy.texto) {
+      // EDITORIAL (15 dic 2026, ronda 2): la tarjeta pinta SOLO la
+      // lectura del porqué. La atribución vive en el JSON (campo
+      // interno) y el método, centralizado en «Así verificamos» —
+      // jamás «Fuente: X» en el cuerpo de la tarjeta (puerta
+      // check_sin_memo_inicio). Con URL de artículo, un «Leer más»
+      // discreto; sin URL, nada.
       porque = '<p class="mv-porque">' + m.por_que_hoy.texto;
       if (m.por_que_hoy.url) {
         porque += ' <a href="' + m.por_que_hoy.url +
-          '" target="_blank" rel="noopener">Fuente' +
-          (m.por_que_hoy.fuente ? ": " + m.por_que_hoy.fuente : "") +
-          " →</a>";
-      } else if (m.por_que_hoy.fuente) {
-        // Sin URL legible (Finnhub devuelve su propia URL de API
-        // como «url»: no es un artículo para el visitante), la
-        // fuente se nombra en texto — jamás un enlace a la API.
-        porque += ' <span class="mv-fuente">Fuente: ' +
-          m.por_que_hoy.fuente + "</span>";
+          '" target="_blank" rel="noopener">Leer más →</a>';
       }
       porque += "</p>";
     }
@@ -112,8 +110,8 @@
       (score !== null ? '<p class="mv-score">Relevancia ' + score + '/100 · score de la casa</p>' : "") +
       '<p class="mv-vol">' + vol + "</p>" +
       '<button type="button" class="mv-detalle-btn" aria-expanded="false">Por qué hoy ▾</button>' +
-      '<div class="mv-detalle" hidden>' + porque +
-      (score !== null ? '<p class="mv-porque">Score ' + score + '/100: 40% volumen relativo contra su promedio de 20 días, 35% movimiento del día y 25% volumen total — el mismo método para todas, sin favoritos.</p>' : "") +
+      '<div class="mv-detalle" hidden>' + sparkline(m.sparkline, (m.variacion_dia_pct || 0) >= 0, true) + porque +
+      '<p class="mv-porque mv-verifica"><a href="asi-verificamos.html">Cómo se arma este ranking y cómo verificamos cada porqué →</a></p>' +
       '<p class="mv-porque"><a href="accion-cara-o-barata.html?s=' + m.simbolo + '">¿Está cara o barata? Ver el semáforo de la casa →</a></p>' +
       "</div>" +
       "</article>";
@@ -243,6 +241,31 @@
         bNext.addEventListener("click", function () { caja.scrollBy({ left: paso(), behavior: quieto ? "auto" : "smooth" }); });
         nav.appendChild(bPrev); nav.appendChild(bNext);
         caja.parentNode.insertBefore(nav, caja.nextSibling);
+      }
+      // BARRA DE PROGRESO DEL SWIPE (15 dic 2026, adenda B): riel
+      // discreto bajo la hilera que se llena con el avance del
+      // scroll — sin animación propia (sigue al dedo o a la rueda),
+      // visible solo si la hilera desborda de verdad; su espacio
+      // (2px + margen) está reservado en el CSS desde la primera
+      // pintada: cero layout shift.
+      if (caja.parentNode) {
+        var prog = document.createElement("div");
+        prog.className = "mv-progreso";
+        var relleno = document.createElement("span");
+        relleno.className = "mv-progreso-relleno";
+        prog.appendChild(relleno);
+        caja.parentNode.insertBefore(prog, caja.nextSibling);
+        var pintarProg = function () {
+          var max = caja.scrollWidth - caja.clientWidth;
+          prog.hidden = max <= 0;
+          if (max > 0) {
+            var p = Math.min(1, (caja.clientWidth + caja.scrollLeft) / caja.scrollWidth);
+            relleno.style.transform = "scaleX(" + p + ")";
+          }
+        };
+        caja.addEventListener("scroll", pintarProg, { passive: true });
+        window.addEventListener("resize", pintarProg);
+        pintarProg();
       }
     })
     .catch(function () { /* sin JSON, queda el texto base del HTML */ });
