@@ -3895,3 +3895,63 @@ html { scroll-padding-top: 5.25rem; }
 .anota-enlace { margin-top: 0.9rem; }
 /* En seguimiento: título de nota sin URL, como texto. */
 .tema-nota .tema-titulo { font-weight: 700; color: var(--tinta); }
+
+/* ================================================================
+   FOCO PROTAGONISTA + PANELES DENTRO DEL VIEWPORT (14 dic 2026,
+   noche 4 — captura de Juanpa en oscuro, panel abierto):
+   (1) LOGO = EL FOCO SOLO, protagonista: fuera el logo completo
+       con texto (.marca-completa) de la cabecera — en superficies
+       chicas manda el foco solo (regla de la casa, 16 nov 2026),
+       y apretado en un cuadrito el texto ni se leía y el logo
+       quedaba POR DEBAJO de los chips en jerarquía. El foco manda
+       en la fila: 59x48px en escritorio y 54x44px a ≤620px,
+       contra chips de 40/36px. El clic sigue llevando a Inicio
+       (el <a class="marca"> no cambia) y el pie conserva el logo
+       completo (.pie-logo no se toca).
+   (2) FOCO VIVO: halo dorado que RESPIRA constante — ciclo de
+       3.8s ease-in-out sobre el contenedor (box-shadow +
+       transform, sin tocar el archivo del logo y sin JS): sube
+       a un resplandor suave y vuelve, sin parpadeo ni efecto de
+       foco fundido. En oscuro el halo sube un punto para leerse
+       sobre el teal. Con prefers-reduced-motion, foco quieto.
+   (3) PANELES SIN CORTAR — causa raíz: los tres paneles del
+       header (campana, engrane, Juanpaverse) se anclaban por su
+       borde DERECHO al borde derecho de su botón; cuando el
+       botón no vive junto al borde de la pantalla (la campana
+       tiene a Suscribirme a su derecha; el engrane, a dos
+       controles más), el panel de ~370px nacía con left NEGATIVO
+       y el texto entraba cortado por la izquierda — la captura
+       de Juanpa. Ahora cada posicionador CLAMPEA dentro del
+       viewport (margen 8px) a 390, 360 y cualquier ancho, y el
+       CSS acota todo panel a calc(100vw - 16px). Puerta
+       permanente: check_paneles_viewport en qc-visible.py.
+   ================================================================ */
+.cabecera .marca-completa { display: none; }
+.cabecera .marca-foco {
+  display: block; width: 59px; height: 48px; border-radius: 11px;
+  animation: focoRespira 3.8s ease-in-out infinite;
+}
+@keyframes focoRespira {
+  0%, 100% { box-shadow: 0 0 4px 1px rgba(223, 169, 46, 0.14); transform: scale(1); }
+  50% { box-shadow: 0 0 16px 5px rgba(223, 169, 46, 0.38); transform: scale(1.025); }
+}
+html[data-tema="oscuro"] .cabecera .marca-foco { animation-name: focoRespiraOscuro; }
+@keyframes focoRespiraOscuro {
+  0%, 100% { box-shadow: 0 0 5px 1px rgba(223, 169, 46, 0.22); transform: scale(1); }
+  50% { box-shadow: 0 0 20px 7px rgba(223, 169, 46, 0.5); transform: scale(1.025); }
+}
+@media (prefers-color-scheme: dark) {
+  html[data-tema="sistema"] .cabecera .marca-foco { animation-name: focoRespiraOscuro; }
+}
+.cabecera.compacto .marca-foco { width: 59px; height: 48px; }
+.nov-panel { width: min(370px, calc(100vw - 16px)); }
+.nav-menu-panel { width: min(360px, calc(100vw - 16px)); }
+.ajustes-panel { max-width: calc(100vw - 16px); }
+@media (max-width: 620px) {
+  .cabecera .marca-foco { width: 54px; height: 44px; }
+  .cabecera.compacto .marca-foco { width: 54px; height: 44px; }
+  .nav-menu-panel { left: 8px !important; right: 8px !important; width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabecera .marca-foco { animation: none; }
+}

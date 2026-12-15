@@ -31,7 +31,7 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
   <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=83">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=84">
   <link rel="stylesheet" href="../assets/css/idioma.css?v=3">
   <script type="application/ld+json">
   {
@@ -100,7 +100,7 @@
     </div>
   </header>
 <script>
-(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();p.style.top=(r.bottom+8)+'px';if(window.innerWidth>620){p.style.right=Math.max(12,window.innerWidth-r.right)+'px';p.style.left='auto';}else{p.style.left='12px';p.style.right='12px';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();var vw=window.innerWidth;p.style.top=(r.bottom+8)+'px';if(vw>620){var w=Math.min(360,vw-16);var l=Math.min(Math.max(8,r.left),Math.max(8,vw-w-8));p.style.left=l+'px';p.style.right='auto';p.style.width=w+'px';}else{p.style.left='8px';p.style.right='8px';p.style.width='auto';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
 </script>
 
 
@@ -314,7 +314,7 @@
   </footer>
 
   <script src="../assets/js/main.js?v=73"></script>
-  <script src="../assets/js/novedades.js?v=5" defer></script>
+  <script src="../assets/js/novedades.js?v=6" defer></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
@@ -339,7 +339,7 @@
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
   <script src="../assets/js/buscador.js?v=1" defer></script>
-<script src="../assets/js/tema.js?v=3" defer></script>
+<script src="../assets/js/tema.js?v=4" defer></script>
 <script src="../assets/js/idioma.js?v=5" defer></script>
 </body>
 </html>

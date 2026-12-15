@@ -33,13 +33,26 @@
     var panel = ctl.querySelector(".ajustes-panel");
     if (!toggle || !panel) return;
     function abrir(v) {
-      if (v) {
-        var r = toggle.getBoundingClientRect();
-        panel.style.top = (r.bottom + 6) + "px";
-        panel.style.right = Math.max(8, window.innerWidth - r.right) + "px";
-      }
       panel.hidden = !v;
       toggle.setAttribute("aria-expanded", String(v));
+      if (v) {
+        /* CLAMP AL VIEWPORT (14 dic 2026, noche 4 — la misma causa
+           raíz del panel de la campana): el engrane vive a dos
+           controles del borde, así que anclar el panel por su
+           borde derecho al botón lo nacía con left negativo y el
+           texto cortado. Se desoculta primero para MEDIR el panel
+           y el right se clampea: el panel entero queda dentro
+           del viewport con margen de 8px a cualquier ancho. */
+        var r = toggle.getBoundingClientRect();
+        var vw = window.innerWidth;
+        var w = panel.offsetWidth;
+        var right = Math.max(8, vw - r.right);
+        var maxRight = Math.max(8, vw - w - 8);
+        if (right > maxRight) right = maxRight;
+        panel.style.top = (r.bottom + 6) + "px";
+        panel.style.right = right + "px";
+        panel.style.left = "auto";
+      }
     }
     toggle.addEventListener("click", function (e) { e.stopPropagation(); abrir(panel.hidden); });
     panel.querySelectorAll("[data-tema-btn], [data-lang-btn]").forEach(function (b) {

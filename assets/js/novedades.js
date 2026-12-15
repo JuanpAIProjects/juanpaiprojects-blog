@@ -142,10 +142,21 @@
        alto máximo = lo que queda de pantalla. Sin top fijo que
        pueda volver a mentir. */
     function posicionar() {
+      /* CLAMP AL VIEWPORT (14 dic 2026, noche 4 — causa raíz del
+         panel cortado en la captura de Juanpa): anclar el borde
+         derecho del panel al borde derecho de la campana dejaba
+         left NEGATIVO, porque la campana no vive junto al borde
+         de la pantalla (Suscribirme va a su derecha) y el panel
+         mide ~370px. Ahora el left se clampea: el panel entero
+         vive dentro del viewport con margen de 8px, a 390, 360
+         y cualquier ancho. */
       var r = btn.getBoundingClientRect();
+      var vw = window.innerWidth;
+      var w = Math.min(370, Math.max(0, vw - 16));
+      var left = Math.min(Math.max(8, r.right - w), Math.max(8, vw - w - 8));
       panel.style.top = (r.bottom + 8) + "px";
-      panel.style.right = Math.max(8, window.innerWidth - r.right) + "px";
-      panel.style.left = "auto";
+      panel.style.left = left + "px";
+      panel.style.right = "auto";
       panel.style.maxHeight = Math.max(220, window.innerHeight - r.bottom - 24) + "px";
     }
     function abrir() {
@@ -161,6 +172,7 @@
       btn.setAttribute("aria-expanded", "false");
     }
     window.addEventListener("resize", function () { if (!panel.hidden) posicionar(); });
+    window.addEventListener("scroll", function () { if (!panel.hidden) posicionar(); }, { passive: true });
 
     /* ============ Estado de avisos push DENTRO del panel ============
        (14 dic 2026, defecto B: «no me llegan las notificaciones»).
