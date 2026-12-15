@@ -2652,49 +2652,6 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
 .var-pos { color: var(--verde); }
 .var-neg { color: var(--coral); }
 
-/* --- Cinta de mercados: BANDA OSCURA (pase v2, 9 dic 2026) ---
-   La audacia de la portada vive aquí: banda del teal profundo de
-   la casa (var(--tinta), el mismo del pie y de las tarjetas de
-   serie) con la SESIÓN calculada en vivo como pastilla (la pinta
-   main.js desde el mismo calculador del Tablero), el sello del
-   último refresco real y cada valor con precio Y variación. En
-   móvil la fila de valores corre en horizontal (scroll-x): se lee
-   como cinta, no como lista. Las variaciones sobre la banda usan
-   los tintes claros del verde y el coral de la casa (las clases
-   .var-pos/.var-neg a secas son para fondo crema). */
-.cinta {
-  background: var(--tinta); color: var(--crema);
-  border-radius: 14px; padding: 0.65rem 0.95rem 0.75rem; margin-top: 0.9rem;
-  font-variant-numeric: tabular-nums;
-}
-.cinta[hidden] { display: none; }
-.cinta-cab {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem;
-  margin-bottom: 0.45rem;
-}
-.cinta-sesion {
-  font-family: var(--titular); font-weight: 800; font-size: 0.74rem;
-  letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap;
-  color: var(--tinta); background: var(--crema);
-  border-radius: 999px; padding: 0.22rem 0.65rem;
-}
-.cinta-sello {
-  font-family: var(--titular); font-weight: 800; font-size: 0.78rem;
-  letter-spacing: 0.07em; text-transform: uppercase; color: var(--sobre-tinta);
-  white-space: nowrap;
-}
-.cinta-items {
-  display: flex; flex-wrap: nowrap; gap: 0.25rem 1.3rem;
-  overflow-x: auto; padding-bottom: 0.15rem;
-  scrollbar-width: thin; scrollbar-color: var(--sobre-tinta-tenue) transparent;
-}
-.cinta-item { white-space: nowrap; font-size: 0.95rem; }
-.cinta-etq { color: var(--sobre-tinta); font-size: 0.88rem; }
-.cinta-cifra { font-weight: 800; color: var(--crema); }
-.cinta-var { font-weight: 700; }
-.cinta .var-pos { color: #7BDCA9; }
-.cinta .var-neg { color: #FF9D8A; }
-
 /* --- Datos de hoy como tabla de medio --- */
 .datos-tabla { width: 100%; max-width: 52rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .datos-tabla thead th {
@@ -3244,13 +3201,6 @@ html, body { overflow-x: clip; }
    propia; Anota va compacto en tarjeta; el botón Suscribirme se
    alinea con el resto del header en móvil, en sus dos alturas.
    ================================================================ */
-.deck-pila { position: relative; margin-bottom: 1.15rem; }
-.deck-carta { position: absolute; inset: 0; border-radius: calc(var(--radio) + 6px); background: var(--crema-2); border: 1px solid var(--borde); }
-.deck-carta-1 { transform: translateY(9px) scale(0.982); opacity: 0.75; }
-.deck-carta-2 { transform: translateY(18px) scale(0.964); opacity: 0.45; }
-.deck-frente { position: relative; z-index: 2; transition: border-color var(--mov-dur) var(--mov-ease), box-shadow var(--mov-dur) var(--mov-ease); }
-.deck-frente.deck-verde { border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }
-.deck-siguiente { font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }
 #del-dia.anota-compacta { padding-top: 1.3rem; padding-bottom: 1.3rem; }
 #del-dia.anota-compacta .dd-rejilla { gap: 0.7rem; margin-top: 0.8rem; }
 @media (max-width: 620px) {
@@ -3265,14 +3215,7 @@ html, body { overflow-x: clip; }
    atrás se asoman alineadas abajo; el CTA cierra la tarjeta sin
    huecos muertos (margin-top:auto) y la altura es pareja al rotar.
    ================================================================ */
-.deck-frente { background: var(--crema-2); border: 1px solid var(--borde); border-radius: calc(var(--radio) + 6px); padding: 1.05rem 1.15rem 1rem; min-height: 9.8rem; }
-.deck-carta { background: var(--crema-3); }
-.deck-carta-1 { transform: translateY(7px) scale(0.985); }
-.deck-carta-2 { transform: translateY(14px) scale(0.97); }
-.deck-frente .spot-desc { min-height: 0; }
-.deck-frente .spot-cta { margin-top: auto; padding-top: 0.55rem; }
 @media (max-width: 620px) {
-  .deck-frente { min-height: 10.2rem; padding: 1rem 1.05rem 0.95rem; }
   .spot-nombre { font-size: 1.38rem; line-height: 1.15; }
 }
 
@@ -4136,15 +4079,11 @@ html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
 .orbita-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid color-mix(in srgb,var(--dorado) 50%,transparent);border-radius:12px;background:color-mix(in srgb,var(--dorado) 11%,transparent);color:var(--dorado);cursor:pointer;order:2;flex:none}
 .orbita-btn:hover{background:var(--hover)}
 .orbita-svg{width:23px;height:23px;display:block;overflow:visible}
-.orbita-svg .orb-anillos ellipse{fill:none;stroke:currentColor;stroke-width:1.6}
 .orbita-svg .orb-centro{fill:currentColor}
 .orbita-svg .orb-punto{fill:var(--dorado)}
-.orbita-btn .orb-anillos{transform-origin:20px 20px}
-.orbita-btn[aria-expanded="true"] .orb-anillos{animation:orb-giro .45s ease-out 1}
 .orbita-btn[aria-expanded="true"] .orb-punto{animation:orb-luz .45s ease-out 1}
 @keyframes orb-giro{from{transform:rotate(0deg)}to{transform:rotate(90deg)}}
 @keyframes orb-luz{0%{opacity:.25}60%{opacity:1}100%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.orbita-btn .orb-anillos,.orbita-btn .orb-punto{animation:none!important}}
 /* — Panel de las casas — */
 .panel-casas .nav-menu-item{border:1px solid color-mix(in srgb,var(--casa-txt) 45%,transparent);background:color-mix(in srgb,var(--casa-txt) 7%,transparent);margin-bottom:.45rem}
 .panel-casas .nav-menu-item:last-child{margin-bottom:0}

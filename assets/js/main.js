@@ -85,7 +85,7 @@
     // la página intacto.
     var gesto = null;
     hojeo.addEventListener("pointerdown", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest(".cinta-items, .mv-carrusel, [data-scroll-propio]")) return;
+      if (ev.target && ev.target.closest && ev.target.closest(".mv-carrusel, [data-scroll-propio]")) return;
       if (ev.pointerType === "touch") return; // touch va por eventos touch (abajo)
       if (ev.pointerType === "mouse" && ev.button !== 0) return;
       gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: performance.now(),
@@ -120,7 +120,7 @@
     hojeo.addEventListener("pointercancel", cerrarGesto);
     var tg = null;
     hojeo.addEventListener("touchstart", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest(".cinta-items, .mv-carrusel, [data-scroll-propio]")) { tg = null; return; }
+      if (ev.target && ev.target.closest && ev.target.closest(".mv-carrusel, [data-scroll-propio]")) { tg = null; return; }
       if (ev.touches.length !== 1) { tg = null; return; }
       var tc = ev.touches[0];
       tg = { x0: tc.clientX, y0: tc.clientY, t0: performance.now(), desde: activa, horizontal: false };
@@ -1726,164 +1726,6 @@
     "09-15": "15 de septiembre de 2008 · Lehman Brothers se declaró en quiebra y el pánico fue global.",
     "03-16": "16 de marzo de 2020 · Lunes de pánico por el COVID: el S&P 500 cayó 12% en una sesión, su peor día desde 1987."
   };
-  function pintarHistoriaCinta() {
-    var cont = document.getElementById("cinta-items");
-    if (!cont) return;
-    var md = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", month: "2-digit", day: "2-digit" }).format(new Date());
-    var txt = HISTORIA_CINTA[md];
-    if (!txt) return;
-    var span = document.createElement("span");
-    span.className = "cinta-item";
-    span.innerHTML = '<span class="cinta-etq">Historia · tal día como hoy</span> <strong class="cinta-cifra"></strong>';
-    span.querySelector("strong").textContent = txt;
-    cont.insertBefore(span, cont.firstChild);
-  }
-  var cintaTimer = null;
-  function pintarCinta() {
-    var caja = document.getElementById("cinta");
-    if (!caja) return;
-    cargarJSON("mercado.json").then(function (d) {
-      var items = (d && Array.isArray(d.items)) ? d.items.filter(function (i) { return i && i.etiqueta && i.valor; }) : [];
-      if (!items.length || !d.actualizado) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
-      var orden = ["S&P 500", "Nasdaq", "Dow Jones", "VIX", "Bono EE. UU. 10 años"];
-      var elegidos = [];
-      orden.forEach(function (etq) {
-        items.forEach(function (i) { if (i.etiqueta === etq) elegidos.push(i); });
-      });
-      items.forEach(function (i) {
-        if ((i.protagonista || /protagonista/i.test(String(i.valor))) && elegidos.indexOf(i) === -1) elegidos.push(i);
-      });
-      if (!elegidos.length) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
-      var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-      var f = partirFecha(d.actualizado);
-      // DOBLE SELLO (captura de Juanpa, 9 dic 19:09 — registro 67,
-      // canon-breaking §10.18): la cabecera firmaba la hora global
-      // de mercado.json (15:00, el cierre) mientras el protagonista
-      // ya pintaba su extendido de las 18:50 — dos sellos que se
-      // contradicen a la vista. La cabecera firma ahora la hora MÁS
-      // NUEVA de todo lo que la cinta muestra (la global, la de cada
-      // ítem y la de cada extendido); la hora del cierre vive como
-      // marca del propio ítem («· cierre 15:00», abajo), nunca como
-      // sello de actualización de la cinta.
-      var horaSello = d.hora || "";
-      items.forEach(function (i) {
-        // Un ítem de respaldo de OTRA sesión (protagonista de ayer)
-        // trae su hora de ayer: jamás sella el «actualizado» de hoy
-        // (15 dic 2026: la cinta decía 16:38 a las 11:41).
-        if (i.sesion_origen && i.sesion_origen !== d.actualizado) return;
-        if (i.hora && i.hora > horaSello) horaSello = i.hora;
-        if (i.extendido && i.extendido.hora && i.extendido.hora > horaSello) horaSello = i.extendido.hora;
-      });
-      var sello = document.getElementById("cinta-sello");
-      if (d.actualizado !== hoy) {
-        // GUARDA DE FRESCURA (10 dic 2026): prohibido que convivan
-        // «sesión regular hoy» en la pastilla y «datos de ayer» en el
-        // sello sin decirlo en grande — si el dato no es de hoy, el
-        // sello manda: es el ÚLTIMO CIERRE, con su fecha.
-        sello.textContent = "Último cierre · " + f.dia + " " + MESES_CORTOS[f.mes] +
-          (horaSello ? " · actualizado a las " + horaSello : "");
-      } else if (d.mercadosCerrados && d.ultimoCierre) {
-        var fc = partirFecha(d.ultimoCierre);
-        sello.textContent = "Mercados cerrados · último cierre · " + fc.dia + " " + MESES_CORTOS[fc.mes] + (horaSello ? " · actualizado a las " + horaSello : "");
-      } else {
-        sello.textContent = (d.actualizado === hoy ? "Mercados hoy" : "Mercados · " + f.dia + " " + MESES_CORTOS[f.mes]) +
-          (d.sesionNocturna ? " · sesión nocturna" : "") + (horaSello ? " · actualizado a las " + horaSello : "");
-      }
-      // SIN CHIP DE ÁNIMO EN LA CINTA (12 dic 2026, decisión de
-      // Juanpa): la cinta lleva SOLO cotizaciones reales (índices,
-      // VIX, bono, dólar, protagonista). El Ánimo es un índice
-      // derivado cuya gracia es la interpretación: su único hogar
-      // es su tarjeta en «Termómetros» (termometros.js). No
-      // reintroducir el chip aquí (casas únicas, canon-blog).
-      document.getElementById("cinta-items").innerHTML = elegidos.map(function (i) {
-        var partes = String(i.valor).split(" · ");
-        var cifra = partes.shift();
-        var variacion = "";
-        partes.forEach(function (p2) {
-          // La misma expresión de la tabla de Datos de hoy (pase v2:
-          // la anterior cerraba con \b y perdía la variación del VIX
-          // — tras «%» no hay frontera de palabra —; la cinta pintaba
-          // «21.11» sin su −3.3%).
-          var m = p2.match(/^([+−-]?\d+(?:[.,]\d+)?\s*(?:%|pp))\s*(.*)$/);
-          if (!variacion && m) variacion = m[1];
-        });
-        if (!variacion && /^[+−-]?\d+([.,]\d+)?\s*(%|pp)/.test(cifra)) variacion = cifra;
-        if (variacion && variacion === cifra) {
-          // El valor entero era la variación (índices, protagonista):
-          // el nivel se rescata de la fuente declarada del ítem
-          // («(7,258.07 contra…» / «$349.02 contra…»), la misma
-          // gramática de rescate de la tabla de Datos de hoy. Sin
-          // rescate posible, la cinta enseña la variación sola:
-          // jamás inventa un precio.
-          if (i.nivel) cifra = String(i.nivel);
-          else { var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/); if (mf) cifra = mf[1]; }
-        }
-        var clase = !variacion ? "" : (/^[-−]/.test(variacion) ? "var-neg" : (/^[+]/.test(variacion) ? "var-pos" : ""));
-        // §10.18: el protagonista pinta ADEMÁS su lectura extendida
-        // cuando existe y es más nueva que su cierre — con su propio
-        // sello; el cierre se conserva, jamás se sustituye.
-        var extHtml = "";
-        if (i.extendido && i.extendido.precio && i.extendido.hora && i.hora && i.extendido.hora > i.hora) {
-          var ev = Number(i.extendido.variacion_pct);
-          var evTxt = isFinite(ev) ? ((ev > 0 ? "+" : (ev < 0 ? "−" : "")) + Math.abs(ev).toFixed(2) + "%") : "";
-          var evClase = ev < 0 ? "var-neg" : (ev > 0 ? "var-pos" : "");
-          extHtml = ' <span class="cinta-ext">· ext. ' + esc(fmtDinero(i.extendido.precio)) +
-            (evTxt ? ' <span class="cinta-var ' + evClase + '">' + esc(evTxt) + "</span>" : "") +
-            " · " + esc(i.extendido.hora) + "</span>";
-        }
-        // La marca del cierre (§10.18): si la fuente declarada del
-        // ítem dice «Cierre de la sesión regular», su renglón lleva
-        // «· cierre HH:MM» con SU hora — el 15:00 se lee como lo que
-        // es (la hora del cierre), no como la actualización de la
-        // cinta. Sin ese dato en la fuente, no se inventa la marca.
-        var cierreHtml = "";
-        if (i.hora && (i.nivel_tipo === "cierre" || /Cierre de la sesión regular/.test(String(i.fuente || "")))) {
-          cierreHtml = ' <span class="cinta-etq">· cierre ' + esc(i.hora) + "</span>";
-        }
-        return '<span class="cinta-item"><span class="cinta-etq">' + esc(i.etiqueta) + "</span> " +
-          '<strong class="cinta-cifra">' + esc(cifra) + "</strong>" +
-          (variacion && variacion !== cifra ? ' <span class="cinta-var ' + clase + '">' + esc(variacion) + "</span>" : "") + cierreHtml + extHtml + "</span>";
-      }).join("");
-      pintarHistoriaCinta();
-      pintarSesionCinta();
-      caja.hidden = false;
-      if (!cintaTimer) {
-        cintaTimer = setInterval(function () {
-          if (document.visibilityState === "visible") pintarCinta();
-        }, 12 * 60 * 1000);
-      }
-    }).catch(function () { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); });
-  }
-
-  // LA SESIÓN, EN LA CINTA (pase v2, 9 dic 2026 — captura de Juanpa:
-  // la cinta sellaba «actualizado a las 15:00» sin decir en qué
-  // sesión estaba el mercado; el dato vivía enterrado en el
-  // Tablero): la pastilla se pinta desde sesionActual(), EL MISMO
-  // calculador del reloj del Tablero — una sola fuente de verdad
-  // para la sesión en toda la portada — con la hora de Nueva York
-  // y la de CDMX, y se refresca cada 30 s como aquel reloj. La
-  // sesión es en vivo; el precio de la cinta no: sigue siendo el
-  // del último refresco sellado de mercado.json, y su sello lo dice.
-  var cintaSesionTimer = null;
-  function pintarSesionCinta() {
-    var el = document.getElementById("cinta-sesion");
-    if (!el) return;
-    var ahora = new Date();
-    var s = sesionActual(ahora);
-    var corto = { "Sesión regular": "Sesión regular", "Sesión extendida": "Extendida", "Sesión nocturna": "Nocturna", "Premercado": "Premercado", "Pausa de liquidación": "Pausa de liquidación" }[s.nombre] || "Cerrado";
-    el.textContent = corto + " · NY " + fmtHoraTZ(ahora, "America/New_York") + " · CDMX " + fmtHoraTZ(ahora, "America/Mexico_City");
-    if (!cintaSesionTimer) cintaSesionTimer = setInterval(pintarSesionCinta, 30000);
-  }
-
-  // TICKERS VIVOS (rediseño de portada, 9 dic 2026 — §10.16 de
-  // canon-breaking.md): las tarjetas de la portada y el bloque vivo
-  // de cada página ticker se pintan desde tickers.json, que la
-  // producción refresca en los mismos cortes que mercado.json. Cada
-  // ticker enseña SU sello (su nivel y su hora de lectura), jamás la
-  // hora global del archivo. Sin dato para un ticker, la tarjeta lo
-  // declara («sin lectura sellada») en vez de enseñar un hueco o una
-  // cifra vieja disfrazada.
-  var tickersTimer = null;
   function fmtPct(v) {
     if (v === null || v === undefined || isNaN(v)) return "";
     return (v > 0 ? "+" : "") + Number(v).toFixed(2).replace("-", "−") + "%";
