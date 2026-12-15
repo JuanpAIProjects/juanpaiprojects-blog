@@ -85,7 +85,7 @@
     pintarConstancia();
   });
 
-  /* ---- Votos (P2 Antes de la apertura / P3 Juanpanalisis): voto + convicción
+  /* ---- Votos (P2 Antes de la apertura / P3 JUANPANALISIS): voto + convicción
      ANTES del desenlace; el resultado se publica y solo entonces se
      ofrece el correo. ---- */
   document.querySelectorAll("[data-voto]").forEach(function (bloque) {

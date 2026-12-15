@@ -1,7 +1,7 @@
 /* TERMÓMETROS (11 dic 2026): medidores visuales de la portada.
    Identidad crema de la casa; zonas de color sobrias, marcadores
    con aguja. Sin librerías. */
-.tm-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 1rem; }
+.tm-rejilla { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 1rem; }
 .tm-tarjeta { border: 1px solid var(--borde, #D8CDB4); border-radius: 14px;
   background: var(--crema-2, #F7F1E3); padding: 1rem 1.1rem 1.1rem; }
 .tm-titulo { font-family: var(--titular, 'Archivo', sans-serif); font-weight: 800;

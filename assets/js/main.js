@@ -51,6 +51,24 @@
     if (!hojeo) return;
     var x = document.getElementById("hojeo-x"), xen = document.getElementById("hojeo-x-en");
     var puntos = hojeo.parentNode ? hojeo.parentNode.querySelectorAll(".hojeo-punto") : [];
+    var paginas = hojeo.querySelectorAll(".hojeo-pagina");
+    // ALTURA NATURAL POR PÁGINA (15 dic 2026, captura de Juanpa): el
+    // carril flex se estandarizaba a la página más larga y las cortas
+    // se veían con el fondo vacío. Ahora el carril mide lo que mide
+    // la página activa y la transición de altura (estilos.css) hace
+    // suave el cambio al hojear; ResizeObserver sigue el contenido
+    // que pinta tarde (mercados/actualizaciones) sin saltos mudos.
+    var activa = 0;
+    function ajustarAlto() {
+      var p = paginas[activa];
+      if (p && p.offsetHeight > 0) hojeo.style.height = p.offsetHeight + "px";
+    }
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { ajustarAlto(); });
+      for (var j = 0; j < paginas.length; j++) ro.observe(paginas[j]);
+    }
+    window.addEventListener("resize", ajustarAlto);
+    ajustarAlto();
     var raf = false;
     hojeo.addEventListener("scroll", function () {
       if (raf) return; raf = true;
@@ -58,7 +76,8 @@
         raf = false;
         var w = hojeo.clientWidth || 1;
         var n = Math.round(hojeo.scrollLeft / w) + 1;
-        if (n < 1) n = 1; if (n > 4) n = 4;
+        if (n < 1) n = 1; if (n > paginas.length) n = paginas.length;
+        if (n - 1 !== activa) { activa = n - 1; ajustarAlto(); }
         if (x) x.textContent = n; if (xen) xen.textContent = n;
         for (var i = 0; i < puntos.length; i++) puntos[i].classList.toggle("activo", i === n - 1);
       });

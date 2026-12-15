@@ -13,7 +13,7 @@ que ya produce los JSON del día). Hace dos cosas, sin IA y sin costo:
 2. RAZÓN de enlace de cada titular: busca en el texto del post la frase
    donde se nombra al ticker o a la empresa y la guarda como
    titular.razon, con titular.tipo («Mencionado en el archivo» o
-   «Su Juanpanalisis»). El semáforo NO se toca.
+   «Su JUANPANALISIS»). El semáforo NO se toca.
 
 Uso: python3 generar-universo.py
 """
@@ -93,7 +93,7 @@ def razon_titular(u, tit):
             break
     if not mejor:
         return None
-    tipo = "Su examen de JuanpAnalisis" if ("/analisis" in tit["url"] or "JuanpAnalisis" in tit.get("titulo", "") or "Juanpanalisis" in tit.get("titulo", "")) else "Mencionado en el archivo"
+    tipo = "Su examen de JUANPANALISIS" if ("/analisis" in tit["url"] or "JUANPANALISIS" in tit.get("titulo", "") or "JUANPANALISIS" in tit.get("titulo", "")) else "Mencionado en el archivo"
     return {"tipo": tipo, "razon": mejor}
 
 

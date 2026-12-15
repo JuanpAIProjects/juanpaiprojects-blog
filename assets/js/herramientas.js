@@ -264,7 +264,7 @@
       }
       if (!item) {
         mostrar("tk-resultado", "<p><strong>Todavía no lo sigue la casa:</strong> " + esc(tk) +
-          " no está en los datos sellados de valuación. <a href=\"juanpanalisis.html\">Pide tu Juanpanalisis gratis</a> y la casa lo examina a fondo.</p>");
+          " no está en los datos sellados de valuación. <a href=\"juanpanalisis.html\">Pide tu JUANPANALISIS gratis</a> y la casa lo examina a fondo.</p>");
         return;
       }
       function campo() {
@@ -290,7 +290,7 @@
         (sem === null ? "" : "<p>Semáforo de la casa: <strong>" + esc(sem) + "</strong></p>") +
         (fechaItem ? "<p>Datos sellados: " + esc(fechaItem) + ". Información educativa: no es asesoría de inversión ni una recomendación de compra o venta.</p>" : ""));
     }).catch(function () {
-      mostrar("tk-resultado", "<p>No se pudieron cargar los datos sellados de valuación en este momento. Inténtalo de nuevo en un momento, o <a href=\"juanpanalisis.html\">pide tu Juanpanalisis gratis</a>.</p>");
+      mostrar("tk-resultado", "<p>No se pudieron cargar los datos sellados de valuación en este momento. Inténtalo de nuevo en un momento, o <a href=\"juanpanalisis.html\">pide tu JUANPANALISIS gratis</a>.</p>");
     });
   });
 

@@ -57,7 +57,7 @@
   }
 
   /* ============ 1) La campana de novedades ============ */
-  var ETIQUETAS = { post: "Post nuevo", cierre: "La nota del día", reto: "Reto de Juegos y retos", breaking: "Última hora" };
+  var ETIQUETAS = { post: "Post nuevo", cierre: "La nota del día", reto: "Reto de JUANPINGENIO", breaking: "Última hora", mercados: "Mercados hoy" };
 
   function pintarCampana() {
     var interna = document.querySelector(".cabecera-interna");
