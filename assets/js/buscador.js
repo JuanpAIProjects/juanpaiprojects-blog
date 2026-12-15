@@ -135,7 +135,7 @@
             "o recorre todo el histórico en <a href=\"/archivo.html\">el archivo</a>.";
         } else {
           p.innerHTML = "Nada en el catálogo calza tal cual con eso — y eso también se resuelve: " +
-            "cuéntalo en <a href=\"/opera/cotiza#puerta\">Cotiza tu proyecto</a> y recibes cotización sobre tu caso.";
+            "cuéntalo en <a href=\"/opera/cotiza#puerta\">JUANPOPERA · Pídelo a tu manera</a> y recibes cotización sobre tu caso.";
         }
         zona.appendChild(p);
         if (verMas) verMas.hidden = true;

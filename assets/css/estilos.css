@@ -4159,12 +4159,12 @@ html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
 @media (prefers-reduced-motion:reduce){.hojeo{transition:none}}
 .hojeo::-webkit-scrollbar{display:none}
 .hojeo-pagina{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
-.hojeo-ind{display:flex;align-items:center;justify-content:center;gap:.9rem;padding:.55rem 0 .2rem}
+.hojeo-ind{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.5rem .6rem;margin:.2rem 0 .45rem;border:1px solid color-mix(in srgb,#6B1F2A 35%,transparent);border-radius:999px;background:color-mix(in srgb,#6B1F2A 7%,var(--crema-2))}.hojeo-guia{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B1F2A}.hojeo-txt{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}@media(max-width:620px){.hojeo-guia{display:none}.hojeo-ind{gap:.55rem}}
 .hojeo-txt{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-tenue)}
 .hojeo-puntos{display:inline-flex;gap:.45rem}
 .hojeo-punto{width:26px;height:5px;border-radius:99px;background:var(--borde)}
 .hojeo-punto.activo{background:var(--casa-e)}
-.hojeo-punto{cursor:pointer}.hojeo-flecha{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2);color:var(--tinta);font-size:1.25rem;line-height:1;cursor:pointer}.hojeo-flecha:hover{background:var(--hover)}
+.hojeo-punto{cursor:pointer}.hojeo-flecha{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid color-mix(in srgb,#6B1F2A 45%,transparent);border-radius:999px;background:var(--crema-2);color:#6B1F2A;font-size:1.25rem;line-height:1;cursor:pointer}.hojeo-flecha:hover{background:var(--hover)}
 /* — Casas: héroe y tarjetas — */
 .casa-hero{padding:2rem 0 1.2rem}
 .casa-hero h1{font-family:var(--titular);font-weight:900;font-size:clamp(2rem,5.4vw,3rem);line-height:1.05;color:var(--casa-txt,var(--tinta))}
@@ -4177,3 +4177,6 @@ html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
 .casa-card-nombre{font-family:var(--titular);font-weight:800;font-size:1.12rem;color:var(--casa-txt)}
 .casa-card-desc{font-size:.9rem;line-height:1.4;color:var(--tinta-suave)}
 .casa-card-cta{margin-top:auto;font-weight:700;font-size:.88rem;color:var(--casa-txt)}
+
+/* Pitch con casa (15 dic 2026): toda tarjeta que pitchea dice su casa en su color */
+.casa-card-casa{display:block;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.35rem}.casa-a .casa-card-casa{color:var(--casa-a-txt,#00343F)}.casa-e .casa-card-casa{color:var(--casa-e-txt,#6B1F2A)}.casa-i .casa-card-casa{color:var(--casa-i-txt,#0A5E73)}.casa-o .casa-card-casa{color:var(--casa-o-txt,#1D6A4A)}.casa-u .casa-card-casa{color:var(--casa-u-txt,#7C5A0B)}.buscador-vertodo{color:var(--verde);font-weight:800}
