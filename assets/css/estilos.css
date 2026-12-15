@@ -3910,9 +3910,10 @@ html { scroll-padding-top: 5.25rem; }
        completo (.pie-logo no se toca).
    (2) FOCO VIVO — RETIRADO la misma noche (corrección de
        Juanpa sobre el build -16: «¿no se ve muy molesto eso?»):
-       el ciclo infinito focoRespira se eliminó por completo; el
-       «prende» vive ahora en los rayos y por EVENTO, en el
-       bloque final «CRECE Y COLAPSA + PRENDE EN LOS RAYOS».
+       el ciclo infinito focoRespira se eliminó por completo.
+       El resplandor por evento en los rayos que lo sustituyó
+       también se retiró, el 15 dic 2026, por orden de Juanpa
+       («se ve chafa»): el logo queda quieto en ambos estados.
    (3) PANELES SIN CORTAR — causa raíz: los tres paneles del
        header (campana, engrane, Juanpaverse) se anclaban por su
        borde DERECHO al borde derecho de su botón; cuando el
@@ -3940,8 +3941,9 @@ html { scroll-padding-top: 5.25rem; }
 }
 
 /* ================================================================
-   LA CABECERA CRECE Y COLAPSA + PRENDE EN LOS RAYOS (14 dic 2026,
-   noche 4b — corrección de Juanpa sobre el build -16):
+   LA CABECERA CRECE Y COLAPSA (14 dic 2026, noche 4b — corrección
+   de Juanpa sobre el build -16; el resplandor de los rayos se
+   retiró el 15 dic 2026 por orden suya: «se ve chafa»):
    (1) DOS ESTADOS DENTRO DE LA FILA ÚNICA, como le gustaba a
        Juanpa de la versión anterior: ARRIBA (scroll ≈ 0) la
        cabecera va EXPANDIDA — más aire (padding 0.85rem) y el
@@ -3962,44 +3964,27 @@ html { scroll-padding-top: 5.25rem; }
        scroll horizontal ya asentado. Los paneles clampean igual
        en ambos estados: sus posicionadores leen el rect EN VIVO
        del botón y la campana se reposiciona también al scroll.
-   (2) EL «PRENDE» VA EN LOS RAYOS, POR EVENTO: nada de loops.
-       El foco del header es una imagen recortada (los rayos no
-       se pueden animar por separado sin redibujar el logo, y un
-       trazo nuevo cambiaría la identidad), así que el encendido
-       es un RESPLANDOR LOCALIZADO solo en la zona de los rayos:
-       un gradiente cálido en la mitad superior del azulejo
-       (.marca-foco::after) que sube a 0.9 y se asienta a 0 en
-       0.6s, UNA sola corrida, cuando tema.js pone la clase
-       .prende en .marca — al cargar la página y cada vez que la
-       cabecera vuelve a expandida (MutationObserver sobre la
-       clase .compacto; el estado sigue siendo de main.js). Con
-       prefers-reduced-motion no hay encendido: tema.js ni
-       siquiera pone la clase y esta hoja apaga la animación.
+   (2) SIN RESPLANDOR EN LOS RAYOS (15 dic 2026, orden de
+       Juanpa): el encendido amarillo de 0.6 s que corría al
+       cargar y al re-expandir se ELIMINÓ por completo — ni el
+       gradiente, ni su animación, ni la clase que lo disparaba
+       en tema.js. El logo queda quieto en ambos estados; la
+       idea de rayitos que prenden/apagan quedó DESCARTADA
+       por su decisión final del mismo día: nada de animación
+       en el logo, punto.
    Puerta permanente: check_paneles_viewport (extendida) en
-   qc-visible.py — prohíbe focoRespira, exige las dos tallas,
-   el prende localizado y la histéresis en main.js.
+   qc-visible.py — prohíbe focoRespira y el resplandor de los
+   rayos, exige las dos tallas y la histéresis en main.js.
    ================================================================ */
 html { scroll-padding-top: 7rem; }
 .cabecera-interna { padding: 0.85rem 0; }
 .cabecera .marca-foco { position: relative; transition: width 0.28s ease, height 0.28s ease; }
-.cabecera .marca-foco::after {
-  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 54%;
-  background: radial-gradient(ellipse 72% 95% at 50% 0%, rgba(255, 196, 64, 0.6), rgba(255, 196, 64, 0) 70%);
-  opacity: 0; pointer-events: none;
-}
-.cabecera .marca.prende .marca-foco::after { animation: prendeRayos 0.6s ease-out 1; }
-@keyframes prendeRayos {
-  0% { opacity: 0; }
-  30% { opacity: 0.9; }
-  100% { opacity: 0; }
-}
 @media (max-width: 620px) {
   html { scroll-padding-top: 5.75rem; }
   .cabecera .cabecera-interna { padding: 0.5rem 0; }
   .cabecera.compacto .cabecera-interna { padding: 0.35rem 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cabecera .marca.prende .marca-foco::after { animation: none; }
   .cabecera .marca-foco { transition: none; }
 }
 
@@ -4014,24 +3999,96 @@ html { scroll-padding-top: 7rem; }
    4b), el completo se esconde. El canje es el mecanismo de
    siempre (.compacto de main.js, histéresis 150/48); la altura
    de la cabecera se anima con la transición de padding de
-   .cabecera-interna. El PRENDE corre en AMBAS presentaciones:
-   en el completo, el resplandor cae sobre su mitad superior
-   (donde vive el foco con sus rayos dentro del lockup).
+   .cabecera-interna. SIN RESPLANDOR (15 dic 2026): ninguna de
+   las dos presentaciones lleva ya el destello amarillo sobre
+   los rayos — se eliminó por orden de Juanpa.
    ================================================================ */
 .cabecera .marca-completa { display: block; position: relative; }
 .cabecera .marca-completa img { width: 92px; height: 92px; border-radius: 12px; }
 .cabecera .marca-foco { display: none; }
 .cabecera.compacto .marca-completa { display: none; }
 .cabecera.compacto .marca-foco { display: block; }
-.cabecera .marca-completa::after {
-  content: ""; position: absolute; inset: 0; border-radius: 12px;
-  pointer-events: none; opacity: 0;
-  background: radial-gradient(ellipse 90% 55% at 50% 18%, rgba(255, 190, 60, 0.55), rgba(255, 170, 40, 0.18) 55%, transparent 75%);
-}
-.cabecera .marca.prende .marca-completa::after { animation: prendeRayos 0.6s ease-out 1; }
 @media (max-width: 620px) {
   .cabecera .marca-completa img { width: 76px; height: 76px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .cabecera .marca.prende .marca-completa::after { animation: none; }
+
+/* ================================================================
+   SISTEMA EDITORIAL DE SECCIONES (15 dic 2026, build 20261215-01
+   — pedido de Juanpa: «definir bien las secciones a grado
+   editorial» en TODO el blog, no solo en Inicio).
+   EL LENGUAJE ES EL DE LOS CHIPS DEL HEADER (ampliación de Juanpa,
+   15 dic): recuadro con borde fino, tinte suave del color y el
+   contenido/icono en el color pleno — como la lupa (menta), el
+   engrane (dorado) y la campana (coral). El marco de cada sección
+   hereda ese lenguaje exacto: borde fino teñido con su acento,
+   fondo apenas teñido (4%), y el color PLENO solo en dosis
+   editoriales: el filete superior, el filete del encabezado
+   (.regla), el kicker y las gráficas/sparklines de la sección.
+   FRENO (la misma orden): «tampoco se vea desfile de colores» —
+   lector tipo Wall Street: serio, fino, culto. Paleta CORTA y
+   fija: teal, verde, menta, dorado, crema, vino; coral SOLO en
+   última hora/destacados. Fondos sobrios; el texto manda.
+   ANATOMÍA FIJA: título claro + subtítulo/kicker + descripción
+   de una línea con su cadencia en el encabezado (la casa ya la
+   trae: .seccion-encabezado + .mosaico-nota) dentro del marco.
+   REVEAL: el de siempre (.revelar de main.js — fade + 16px, una
+   sola vez, solo transform/opacity, apagado con
+   prefers-reduced-motion); el sistema no crea animación nueva.
+   EXCEPCIONES NOMBRADAS: las tarjetas que ya son marco propio
+   con fondo tinta (.suscripcion, .instala) no se re-enmarcan:
+   reciben el acento como filete interior. Los medidores de
+   Termómetros conservan sus colores-zona (son el dato, no
+   adorno); su marco y su encabezado sí toman el acento.
+   ================================================================ */
+:root {
+  --acento-teal: #00343F;
+  --acento-verde: #1D6A4A;
+  --acento-menta: #2F7D5C;
+  --acento-dorado: #7C5A0B;
+  --acento-crema: #C9B98A;
+  --acento-vino: #6B1F2A;
+  --acento-coral: #C02812;
 }
+.acento-teal { --acento: var(--acento-teal); }
+.acento-verde { --acento: var(--acento-verde); }
+.acento-menta { --acento: var(--acento-menta); }
+.acento-dorado { --acento: var(--acento-dorado); }
+.acento-crema { --acento: var(--acento-crema); }
+.acento-vino { --acento: var(--acento-vino); }
+.acento-coral { --acento: var(--acento-coral); }
+.seccion-marco {
+  border: 1px solid color-mix(in srgb, var(--acento, var(--tinta)) 34%, var(--borde));
+  border-top: 3px solid var(--acento, var(--tinta));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--acento, var(--tinta)) 4%, var(--crema-2));
+  padding: 1.5rem 1.35rem;
+  margin-top: 1.6rem;
+  margin-bottom: 1.6rem;
+}
+.seccion-marco .seccion-encabezado .regla { background: var(--acento, var(--tinta)); }
+.seccion-marco .seccion-kicker { color: var(--acento, var(--tinta)); }
+.seccion-acento .suscripcion,
+.seccion-acento .instala { box-shadow: inset 0 3px 0 var(--acento, var(--tinta)), var(--sombra); }
+@media (max-width: 620px) {
+  .seccion-marco { padding: 1.1rem 0.95rem; border-radius: 14px; }
+}
+/* Tema oscuro: los acentos oscuros se aclaran para que el marco
+   se siga leyendo sobre el fondo tinta (mismo criterio que el
+   resto de la hoja: la variable manda, no el hex suelto). */
+html[data-tema="oscuro"] .acento-teal { --acento: #4E93A5; }
+html[data-tema="oscuro"] .acento-verde { --acento: #3FA97C; }
+html[data-tema="oscuro"] .acento-menta { --acento: #5FAE8C; }
+html[data-tema="oscuro"] .acento-dorado { --acento: #C9A227; }
+html[data-tema="oscuro"] .acento-crema { --acento: #8A7B52; }
+html[data-tema="oscuro"] .acento-vino { --acento: #C06B77; }
+html[data-tema="oscuro"] .acento-coral { --acento: #E4573D; }
+@media (prefers-color-scheme: dark) {
+  html[data-tema="sistema"] .acento-teal { --acento: #4E93A5; }
+  html[data-tema="sistema"] .acento-verde { --acento: #3FA97C; }
+  html[data-tema="sistema"] .acento-menta { --acento: #5FAE8C; }
+  html[data-tema="sistema"] .acento-dorado { --acento: #C9A227; }
+  html[data-tema="sistema"] .acento-crema { --acento: #8A7B52; }
+  html[data-tema="sistema"] .acento-vino { --acento: #C06B77; }
+  html[data-tema="sistema"] .acento-coral { --acento: #E4573D; }
+}
+.buscador.seccion-acento { border-top: 3px solid var(--acento, var(--tinta)); }

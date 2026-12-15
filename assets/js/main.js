@@ -877,7 +877,7 @@
           }).join(" ");
           document.getElementById("macro-spark-svg").innerHTML =
             '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" height="' + H + '" preserveAspectRatio="none" aria-hidden="true">' +
-            '<polyline points="' + pts + '" fill="none" stroke="#1D6A4A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' +
+            '<polyline points="' + pts + '" fill="none" style="stroke:var(--acento, #00343F)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' +
             ((window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ? '' : ' pathLength="100" class="mov-trazo"') + '/></svg>';
           // CAPA DE MOVIMIENTO (14 dic 2026): la línea del VIX se
           // traza al hacerse visible; sin IntersectionObserver (o ya
@@ -2014,6 +2014,12 @@
         // auditable del renglón destacado viaja en su campo propio
         // («motivo») y se pinta como contexto de UNA línea.
         if (i.motivo) ctx = i.motivo + (ctx ? " · " + ctx : "");
+        // RESPALDO DECLARADO (15 dic 2026): si la fila protagonista
+        // es de respaldo (el ranking fresco no llegó a la franja y
+        // refrescar-franja.py la derivó del nº1 de la sesión de
+        // origen), se pinta IGUAL que la normal pero con su sello
+        // de sesión declarado al frente — jamás disfrazada de hoy.
+        if (i.respaldo) ctx = "Respaldo declarado: nº1 de la sesión " + (i.sesion_origen || "anterior") + " (el ranking fresco del día no llegó a la franja)" + (ctx ? " · " + ctx : "");
         if (i.cerrado) {
           // PUERTA §10.14 (9 dic 2026): «del día» solo si el dato se
           // publicó hoy; en cualquier otro caso el rótulo lleva la
@@ -2055,11 +2061,29 @@
           "Inflación (IPC)": "El aumento de precios al consumidor en EE. UU., medido mes a mes por la oficina de estadísticas (BLS).",
           "Inflación (IPC) nov.": "El aumento de precios al consumidor en EE. UU. de noviembre, medido por la oficina de estadísticas (BLS)."
         };
-        var queEs = QUE_ES[i.etiqueta] || (i.protagonista ? "La acción protagonista del día: la que más se movió y más se operó en la sesión." : "Indicador de mercado seguido por la casa en esta tabla.");
+        var queEs = QUE_ES[i.etiqueta] || (i.protagonista ? (i.respaldo ? "La acción protagonista de su sesión: la que más se movió y más se operó en esa sesión; llegó a la tabla como respaldo declarado del ranking de esa sesión." : "La acción protagonista del día: la que más se movió y más se operó en la sesión.") : "Indicador de mercado seguido por la casa en esta tabla.");
         var detalleTxt = esc(queEs) + "<br><strong>" + esc(i.etiqueta) + ": " + esc(String(i.valor)) + "</strong>" +
           (i.hora ? " · lectura de las " + esc(i.hora) : "") +
           (i.fuente ? " · Fuente: " + esc(i.fuente) : "") +
           (ctx ? "<br>" + esc(ctx) : "");
+        // REGLA DURA DE LA PROTAGONISTA (15 dic 2026): su detalle
+        // SIEMPRE trae (i) el nombre de la empresa y qué hace, bajo
+        // el ticker; (ii) la info del día (precio, variación y
+        // volumen — precio y variación ya van en la fila; aquí el
+        // volumen); y (iii) EL PORQUÉ con su fuente — la causa real
+        // verificada o, si no se pudo verificar, la línea exacta
+        // de no-confirmación que trae el JSON. Sin relleno.
+        if (i.protagonista) {
+          if (i.nombre) detalleTxt += "<br><strong>" + esc(i.nombre) + "</strong>" + (i.que_hace ? " — " + esc(String(i.que_hace).replace(/^[^:]*:\s*/, "")) : "");
+          else if (i.que_hace) detalleTxt += "<br>" + esc(i.que_hace);
+          if (i.volumen) detalleTxt += "<br>Volumen de la sesión: " + Number(i.volumen).toLocaleString("en-US") + " acciones.";
+          if (i.por_que && i.por_que.texto) {
+            detalleTxt += "<br><strong>Por qué:</strong> " + esc(i.por_que.texto);
+            if (i.por_que.url) detalleTxt += ' · <a href="' + esc(i.por_que.url) + '" target="_blank" rel="noopener">Fuente' + (i.por_que.fuente ? ": " + esc(i.por_que.fuente) : "") + " →</a>";
+            else if (i.por_que.fuente) detalleTxt += " · Fuente: " + esc(i.por_que.fuente);
+            if (i.por_que.revision) detalleTxt += "<br>" + esc(i.por_que.revision);
+          }
+        }
         fila += '<tr class="dt-det-fila" id="dt-det-' + idx + '" hidden><td colspan="4">' +
           '<div class="dt-det-caja">' + detalleTxt + "</div>" +
           "</td></tr>";

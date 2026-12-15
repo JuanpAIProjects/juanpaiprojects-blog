@@ -39,6 +39,27 @@
    "fuente": "En la sesión"
   },
   {
+   "etiqueta": "IQMX",
+   "valor": "+20.2%",
+   "nivel": "$11.25",
+   "nivel_tipo": "sesion",
+   "hora": "16:38",
+   "protagonista": true,
+   "motivo": "Protagonista de la sesión 2026-12-14 · Sube 20.2% en esa sesión, con volumen de 6.8× su promedio de 20 días — el mayor score de relevancia de esa sesión (75/100: volumen relativo, movimiento y volumen total)",
+   "fuente": "Ranking de la sesión 2026-12-14",
+   "respaldo": true,
+   "sesion_origen": "2026-12-14",
+   "nombre": "Iqm Quantum Computers Oyj",
+   "que_hace": "Iqm Quantum Computers Oyj: empresa finlandesa de computación cuántica — diseña y fabrica computadoras cuánticas superconductoras para centros de investigación, centros de datos y gobiernos.",
+   "volumen": 3788817,
+   "por_que": {
+    "texto": "la causa aún no está confirmada por fuentes verificables",
+    "fuente": null,
+    "url": null,
+    "revision": "Revisado el 15 dic en las rutas de la casa: Finnhub company-news del 13–15 dic solo trae la lista de movimientos de ChartMill y un recuento de Yahoo de hechos ya conocidos (liderazgo del consorcio ProQure del 5 dic y la colocación de €82.5 M del 7–10 dic); el último 6-K ante la SEC es el del 11 dic (financiamiento). Sin catalizador nuevo del 14 dic verificable: no se inventa el porqué."
+   }
+  },
+  {
    "etiqueta": "Inflación (IPC) nov.",
    "valor": "3.7% · inflación anual de noviembre",
    "nivel": "−0.1% en el mes",
@@ -46,5 +67,9 @@
    "cerrado": true,
    "fecha_publicacion": "2026-12-10"
   }
- ]
+ ],
+ "protagonista_respaldo": {
+  "motivo": "El refresco de las 16:38 del 14 dic corrió antes de que generar-movimientos sellara el ranking del día (el movimientos.json local seguía siendo el del viernes 11) y la regla vieja retiró la marca en silencio; la fila se deriva del nº1 de movimientos.json de la misma sesión 2026-12-14, declarado aquí.",
+  "sesion_origen": "2026-12-14"
+ }
 }

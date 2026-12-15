@@ -2,7 +2,13 @@
    desde movimientos.json, armado por generar-movimientos.py en los
    mismos cortes que refrescan mercado.json/tickers.json (§10.21).
    Sin librerías. Si el JSON no llega, la sección conserva el texto base
-   honesto que ya trae el HTML: jamás se pinta un dato inventado. */
+   honesto que ya trae el HTML: jamás se pinta un dato inventado.
+   CARRUSEL SWIPEABLE (15 dic 2026, pedido de Juanpa): las 10 tarjetas
+   viven en UNA hilera horizontal con scroll-snap — se alcanzan
+   deslizando, sin botón de «ver todos» ni tarjetas escondidas — y el
+   detalle de cada una (el porqué completo) se abre AL TOQUE en la
+   propia tarjeta (progressive disclosure). En escritorio, la misma
+   hilera con dos controles discretos de avance/retroceso. */
 (function () {
   "use strict";
   var caja = document.querySelector("[data-movimientos]");
@@ -47,11 +53,14 @@
       var y = h - pad - ((v - min) / rango) * (h - pad * 2);
       return x.toFixed(1) + "," + y.toFixed(1);
     }).join(" ");
-    var color = sube ? "var(--verde, #1D6A4A)" : "var(--coral, #D73119)";
+    // La sparkline toma el ACENTO DE SU SECCIÓN (sistema editorial
+    // de secciones, 15 dic 2026): la sección «Los 10» es verde y su
+    // gráfica va en verde — fuera el monocromo y fuera el color por
+    // signo (el signo ya lo dice la variación en su columna).
     return '<svg class="mv-spark" viewBox="0 0 ' + w + " " + h +
       '" width="' + w + '" height="' + h + '" aria-hidden="true">' +
-      '<polyline points="' + coords + '" fill="none" stroke="' + color +
-      '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' +
+      '<polyline points="' + coords + '" fill="none" style="stroke:var(--acento, #1D6A4A)"' +
+      ' stroke-width="2" stroke-linejoin="round" stroke-linecap="round"' +
       (quieto ? '' : ' pathLength="100" class="mov-trazo"') + '/></svg>';
   }
 
@@ -67,6 +76,10 @@
       vol += " · " + Number(m.volumen_relativo).toFixed(1).replace(".", ",") +
         "× su promedio de 20 días";
     }
+    // El porqué COMPLETO vive en el detalle desplegable (toque):
+    // la cara de la tarjeta queda escaneable (rango, monograma,
+    // símbolo, qué hace en una línea, precio, variación, sparkline
+    // y el score en una línea — el ranking nunca va mudo).
     var porque = "";
     if (m.por_que_hoy && m.por_que_hoy.texto) {
       porque = '<p class="mv-porque">' + m.por_que_hoy.texto;
@@ -84,17 +97,25 @@
       }
       porque += "</p>";
     }
+    var score = (m.score !== null && m.score !== undefined && isFinite(Number(m.score)))
+      ? Math.round(Number(m.score)) : null;
+    var mono = String(m.simbolo || "?").replace(/[^A-Za-z0-9]/g, "").slice(0, 2).toUpperCase() || "•";
     return '<article class="mv-tarjeta">' +
       '<p class="mv-cab"><span class="mv-rango">#' + m.rango + "</span> " +
+      '<span class="mv-mono" aria-hidden="true">' + mono + "</span> " +
       "<strong>" + m.simbolo + '</strong> <span class="mv-nombre">' +
       (m.nombre || "") + "</span></p>" +
+      (m.que_hace ? '<p class="mv-quehace" title="' + String(m.que_hace).replace(/"/g, "&quot;") + '">' + m.que_hace + "</p>" : "") +
       '<p class="mv-precio">' + fmtPrecio(m.precio) +
       ' · <span class="mv-var ' + clase + '">' + varTxt + "</span></p>" +
-      '<p class="mv-vol">' + vol + "</p>" +
       sparkline(m.sparkline, (m.variacion_dia_pct || 0) >= 0) +
-      porque +
-      (m.que_hace ? '<p class="mv-quehace">' + m.que_hace + "</p>" : "") +
+      (score !== null ? '<p class="mv-score">Relevancia ' + score + '/100 · score de la casa</p>' : "") +
+      '<p class="mv-vol">' + vol + "</p>" +
+      '<button type="button" class="mv-detalle-btn" aria-expanded="false">Por qué hoy ▾</button>' +
+      '<div class="mv-detalle" hidden>' + porque +
+      (score !== null ? '<p class="mv-porque">Score ' + score + '/100: 40% volumen relativo contra su promedio de 20 días, 35% movimiento del día y 25% volumen total — el mismo método para todas, sin favoritos.</p>' : "") +
       '<p class="mv-porque"><a href="accion-cara-o-barata.html?s=' + m.simbolo + '">¿Está cara o barata? Ver el semáforo de la casa →</a></p>' +
+      "</div>" +
       "</article>";
   }
 
@@ -147,7 +168,21 @@
             ? "Última sesión cerrada: " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : "")
             : "Datos de la sesión de hoy, en curso · " + fechaLarga(d.sesion) + (d.hora ? " · actualizado a las " + d.hora : ""));
       }
-      caja.innerHTML = lista.map(tarjeta).join("");
+      caja.innerHTML = lista.map(tarjeta).join("") +
+        // TARJETA 11 — UPSELL «¿QUIERES TUS 10?» (15 dic 2026,
+        // decisión de Juanpa: va COMO TARJETA 11 del carrusel, no
+        // como bloque aparte — el bloque «Arma tus 10» bajo la
+        // sección se retiró). Misma familia visual, acento dorado
+        // sin estridencia. WYSIWYG: promete SOLO lo que la puerta
+        // real (watchlist.html, «Arma tus Mis 10») entrega hoy:
+        // armar tu propia lista de símbolos y medirla con el
+        // semáforo de la casa. Nada que no exista.
+        '<article class="mv-tarjeta mv-upsell" style="--acento: var(--acento-dorado, #7C5A0B)">' +
+        '<p class="mv-cab"><span class="mv-mono" aria-hidden="true">TÚ</span> ' +
+        "<strong>¿Quieres tus 10?</strong></p>" +
+        '<p class="mv-upsell-txt">Esta lista es la de la casa; la tuya la armas tú: elige los símbolos que sigues y mídelos cada día con este mismo formato y el semáforo de valuación de la casa.</p>' +
+        '<p class="mv-porque"><a href="/watchlist">Armar mis 10 →</a></p>' +
+        "</article>";
       // TRAZO AL ENTRAR EN PANTALLA (14 dic 2026): las sparklines se
       // dibujan una vez con IntersectionObserver; sin observer (o con
       // reduced-motion, donde ni siquiera traen la clase) se quedan
@@ -168,27 +203,46 @@
       } else {
         lineas.forEach(function (l) { l.classList.add("mov-visible"); });
       }
-      // COLAPSADO CON DIGNIDAD (puerta final, 14 dic 2026): con solo
-      // 3 tarjetas visibles la rejilla reparte el ancho completo
-      // (clase mv-colapsada en movimientos.css); al expandir, vuelve
-      // la rejilla normal de 10.
-      caja.classList.add("mv-colapsada");
+      // CARRUSEL SWIPEABLE (15 dic 2026): las 10 tarjetas quedan en
+      // la hilera horizontal (clase mv-carrusel en movimientos.css:
+      // overflow-x + scroll-snap) — ninguna nace escondida y todas
+      // se alcanzan deslizando. El detalle se abre AL TOQUE en la
+      // propia tarjeta (delegación: un solo listener para las 10).
+      caja.classList.add("mv-carrusel");
+      caja.addEventListener("click", function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest(".mv-detalle-btn") : null;
+        if (!btn || !caja.contains(btn)) return;
+        var tarjetaEl = btn.closest(".mv-tarjeta");
+        var det = tarjetaEl ? tarjetaEl.querySelector(".mv-detalle") : null;
+        if (!det) return;
+        var abrir = det.hidden;
+        det.hidden = !abrir;
+        btn.setAttribute("aria-expanded", String(abrir));
+        btn.textContent = abrir ? "Cerrar el detalle ▴" : "Por qué hoy ▾";
+      });
+      // Controles discretos (escritorio; en móvil manda el swipe):
+      // dos flechas sutiles que avanzan/retroceden una tarjeta.
       var tarjetas = caja.querySelectorAll(".mv-tarjeta");
-      if (tarjetas.length > 3) {
-        for (var k = 3; k < tarjetas.length; k++) tarjetas[k].hidden = true;
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "btn-ver-todos";
-        btn.textContent = "Ver los 10 completos";
-        btn.setAttribute("aria-expanded", "false");
-        btn.addEventListener("click", function () {
-          var abierto = btn.getAttribute("aria-expanded") === "true";
-          for (var k2 = 3; k2 < tarjetas.length; k2++) tarjetas[k2].hidden = abierto;
-          caja.classList.toggle("mv-colapsada", abierto);
-          btn.setAttribute("aria-expanded", String(!abierto));
-          btn.textContent = abierto ? "Ver los 10 completos" : "Ver menos";
-        });
-        caja.parentNode.insertBefore(btn, caja.nextSibling);
+      if (tarjetas.length > 1 && caja.parentNode) {
+        var nav = document.createElement("div");
+        nav.className = "mv-nav";
+        nav.setAttribute("aria-hidden", "false");
+        var paso = function () {
+          var t = caja.querySelector(".mv-tarjeta");
+          return t ? t.getBoundingClientRect().width + 14 : 280;
+        };
+        var bPrev = document.createElement("button");
+        bPrev.type = "button"; bPrev.className = "mv-nav-btn";
+        bPrev.setAttribute("aria-label", "Anterior en Los 10");
+        bPrev.textContent = "‹";
+        var bNext = document.createElement("button");
+        bNext.type = "button"; bNext.className = "mv-nav-btn";
+        bNext.setAttribute("aria-label", "Siguiente en Los 10");
+        bNext.textContent = "›";
+        bPrev.addEventListener("click", function () { caja.scrollBy({ left: -paso(), behavior: quieto ? "auto" : "smooth" }); });
+        bNext.addEventListener("click", function () { caja.scrollBy({ left: paso(), behavior: quieto ? "auto" : "smooth" }); });
+        nav.appendChild(bPrev); nav.appendChild(bNext);
+        caja.parentNode.insertBefore(nav, caja.nextSibling);
       }
     })
     .catch(function () { /* sin JSON, queda el texto base del HTML */ });

@@ -12,9 +12,37 @@ PROTAGONISTA VIVO: el protagonista se toma del #1 del ranking del
 día (movimientos.json, score de generar-movimientos.py: volumen
 relativo + movimiento + volumen total) generado HOY; su variación se
 lee en vivo y el motivo se arma con ESA variación y su volumen
-relativo — variación y texto cuentan la misma historia. Si
-movimientos.json no es de hoy, NO hay protagonista nuevo: se retira
-la marca de protagonista (nadie hereda el título por inercia).
+relativo — variación y texto cuentan la misma historia.
+RESPALDO DECLARADO (15 dic 2026, causa raíz del hueco del 14 dic:
+el breaking de las 16:33 corrió este refresco ANTES de que
+generar-movimientos sellara el ranking del día y el movimientos.json
+local seguía siendo el del viernes 11; la regla vieja retiraba la
+marca EN SILENCIO —«NINGUNO» en el stdout que nadie lee— y la fila
+desapareció de la tabla todo el día): si el ranking fresco de hoy
+aún no existe, la fila se DERIVA del #1 del ranking más reciente
+disponible y mercado.json lo declara con el campo
+`protagonista_respaldo` {motivo, sesion_origen} y la fila trae
+`respaldo: true` + `sesion_origen` (main.js la pinta igual, con su
+sello de sesión: nadie hereda el título sin decir de qué sesión es).
+Si ni siquiera hay ranking disponible, mercado.json trae
+`protagonista_motivo` con el motivo nombrado. LA FILA NUNCA
+DESAPARECE EN SILENCIO: o hay protagonista, o hay motivo.
+
+MACRO VIVO (15 dic 2026): cuando un dato macro se publica (IPC,
+IPP, ventas minoristas — BLS/Census, 07:30 — o la decisión de la
+Fed), esta misma pasada lo refleja en su zona con sello de
+publicación: IPC e IPP y ventas viven como ítems `cerrado` de
+mercado.json (la tabla de Mercados hoy) con `fecha_publicacion` =
+hoy y `publicado` = «<fecha> 07:30»; la tasa de la Fed vive en
+macro.json (su casa, vía la Terminal/FRED). La lectura es de FRED
+(series CPIAUCSL, PPIACO, RSAFS, FEDFUNDS) por el conector de la
+casa, idempotente por mes de dato: solo escribe cuando el mes
+nuevo ya apareció en FRED y el ítem vigente aún trae el mes
+anterior. Y el día de la publicación se agrega UNA línea a las
+Actualizaciones de Inicio (en-desarrollo.json de hoy, sin
+duplicar). Si FRED aún no publica el mes, no se inventa nada: la
+corrida lo declara (AVISO macro) y el job generador de las 10:16
+—que corre este script ya con el dato fuera— lo recoge.
 
 TERMÓMETROS: escribe termometros.json con los medidores de la
 portada — Fed (Kalshi/Polymarket desde termometro.json, dueño La
@@ -223,6 +251,243 @@ def normalizar_asks(precios):
         return vals
     return [round(v / s * 100, 2) if max(vals) > 1.5 else round(v / s, 4) for v in vals]
 
+def fred_serie(serie, limit=14):
+    """Observaciones recientes de una serie de FRED vía el conector
+    de la casa (la misma ruta de credito_hy). Devuelve la lista de
+    observaciones [{date, value}] más reciente primero, o None."""
+    try:
+        out = subprocess.run(
+            ["python3", str(Path.home() / "workspace/custom-connectors/"
+                            "custom.fred/bin/fred.py"),
+             "series", serie, "--limit", str(limit)],
+            capture_output=True, text=True, timeout=60)
+        f = json.loads(out.stdout)
+        obs = [o for o in f["observations"]
+               if o.get("value") not in (None, "", ".")]
+        return obs or None
+    except Exception as e:
+        print(f"AVISO FRED {serie}: {e}", file=sys.stderr)
+    return None
+
+
+def _mes_anterior_iso(fecha_iso):
+    """Mes de dato que corresponde a una fecha de publicación: los
+    datos mensuales (IPC/IPP/ventas) se publican el mes SIGUIENTE
+    al que miden (el IPC de noviembre se publicó el 10 de dic)."""
+    y, m = int(fecha_iso[:4]), int(fecha_iso[5:7])
+    m -= 1
+    if m == 0:
+        y, m = y - 1, 12
+    return f"{y}-{m:02d}"
+
+
+def _mes_dato_item(item):
+    """Mes de dato (YYYY-MM) de un ítem cerrado macro: el campo
+    `mes_dato` si ya lo trae; si no, se deriva de su
+    fecha_publicacion (publicado el mes siguiente al medido)."""
+    if item.get("mes_dato"):
+        return item["mes_dato"]
+    if item.get("fecha_publicacion"):
+        return _mes_anterior_iso(item["fecha_publicacion"])
+    return None
+
+
+def _pct(obs, idx, base_idx):
+    """Variación % entre dos observaciones de índice (None si no
+    se puede calcular)."""
+    try:
+        a, b = float(obs[idx]["value"]), float(obs[base_idx]["value"])
+        if b == 0:
+            return None
+        return (a / b - 1) * 100
+    except Exception:
+        return None
+
+
+def macro_vivo(hoy, cerrados):
+    """MACRO VIVO (15 dic 2026): refleja en ESTA pasada los datos
+    macro recién publicados. Devuelve (cerrados_actualizados,
+    lineas_actualizaciones). Idempotente por mes de dato: si el
+    ítem vigente ya trae el mes más reciente de FRED, no toca
+    nada. Toda falla se declara con AVISO y jamás tumba la franja:
+    sin mes nuevo en FRED, no hay ítem nuevo — nada se inventa."""
+    lineas = []
+    items = list(cerrados)
+
+    def buscar(prefijo):
+        for i, it in enumerate(items):
+            if it.get("etiqueta", "").startswith(prefijo):
+                return i, it
+        return None, None
+
+    def fmt_f(v, dec=1):
+        return f"{'+' if v >= 0 else '−'}{abs(v):.{dec}f}%"
+
+    # --- IPC (BLS vía FRED CPIAUCSL, índice mensual) ---
+    obs = fred_serie("CPIAUCSL")
+    if obs:
+        mes_fred = obs[0]["date"][:7]
+        idx, it = buscar("Inflación (IPC)")
+        mes_item = _mes_dato_item(it) if it else None
+        if mes_item is None or mes_fred > mes_item:
+            anual = _pct(obs, 0, 12) if len(obs) > 12 else None
+            mens = _pct(obs, 0, 1) if len(obs) > 1 else None
+            if anual is not None and mens is not None:
+                mes_txt = _MESES_ES[int(mes_fred[5:7])]
+                nuevo = {
+                    "etiqueta": f"Inflación (IPC) {mes_txt[:3]}.",
+                    "valor": f"{anual:.1f}% · inflación anual de {mes_txt}",
+                    "nivel": f"{fmt_f(mens)} en el mes",
+                    "hora": "07:30", "cerrado": True,
+                    "fecha_publicacion": hoy, "publicado": f"{hoy} 07:30",
+                    "mes_dato": mes_fred,
+                }
+                if idx is not None:
+                    items[idx] = nuevo
+                else:
+                    items.append(nuevo)
+                lineas.append(
+                    f"Dato macro del día: la inflación (IPC) de {mes_txt} "
+                    f"en EE. UU. salió en {anual:.1f}% anual "
+                    f"({fmt_f(mens)} en el mes), publicado hoy a las "
+                    f"7:30 por el BLS; ya está en la tabla de Mercados hoy.")
+    # --- IPP (BLS vía FRED PPIACO, índice mensual) ---
+    obs = fred_serie("PPIACO")
+    if obs:
+        mes_fred = obs[0]["date"][:7]
+        idx, it = buscar("Precios al productor (IPP)")
+        mes_item = _mes_dato_item(it) if it else None
+        if mes_item is None or mes_fred > mes_item:
+            anual = _pct(obs, 0, 12) if len(obs) > 12 else None
+            mens = _pct(obs, 0, 1) if len(obs) > 1 else None
+            if anual is not None and mens is not None:
+                mes_txt = _MESES_ES[int(mes_fred[5:7])]
+                nuevo = {
+                    "etiqueta": f"Precios al productor (IPP) {mes_txt[:3]}.",
+                    "valor": f"{fmt_f(anual)} anual · precios al productor de {mes_txt}",
+                    "nivel": f"{fmt_f(mens)} en el mes",
+                    "hora": "07:30", "cerrado": True,
+                    "fecha_publicacion": hoy, "publicado": f"{hoy} 07:30",
+                    "mes_dato": mes_fred,
+                }
+                if idx is not None:
+                    items[idx] = nuevo
+                else:
+                    items.append(nuevo)
+                lineas.append(
+                    f"Dato macro del día: los precios al productor (IPP) "
+                    f"de {mes_txt} en EE. UU. salieron en {fmt_f(anual)} "
+                    f"anual ({fmt_f(mens)} en el mes), publicados hoy a "
+                    f"las 7:30 por el BLS; ya están en la tabla de "
+                    f"Mercados hoy.")
+    # --- Ventas minoristas (Census vía FRED RSAFS, nivel mensual) ---
+    obs = fred_serie("RSAFS")
+    if obs:
+        mes_fred = obs[0]["date"][:7]
+        idx, it = buscar("Ventas minoristas")
+        mes_item = _mes_dato_item(it) if it else None
+        if mes_item is None or mes_fred > mes_item:
+            mens = _pct(obs, 0, 1) if len(obs) > 1 else None
+            if mens is not None:
+                mes_txt = _MESES_ES[int(mes_fred[5:7])]
+                nuevo = {
+                    "etiqueta": f"Ventas minoristas {mes_txt[:3]}.",
+                    "valor": f"{fmt_f(mens)} en el mes · ventas minoristas de {mes_txt}",
+                    "nivel": f"${float(obs[0]['value']):,.0f} M",
+                    "hora": "07:30", "cerrado": True,
+                    "fecha_publicacion": hoy, "publicado": f"{hoy} 07:30",
+                    "mes_dato": mes_fred,
+                }
+                if idx is not None:
+                    items[idx] = nuevo
+                else:
+                    items.append(nuevo)
+                lineas.append(
+                    f"Dato macro del día: las ventas minoristas de "
+                    f"{mes_txt} en EE. UU. se movieron {fmt_f(mens)} en "
+                    f"el mes, publicado hoy a las 7:30 por Census; ya "
+                    f"están en la tabla de Mercados hoy.")
+    # --- Decisión de la Fed: su casa es macro.json (tasa FEDFUNDS
+    # efectiva); si el valor cambió contra el ítem vigente, se
+    # actualiza con su fecha y sale la línea del día. ---
+    obs = fred_serie("FEDFUNDS", limit=3)
+    if obs:
+        mpath = RAIZ / "macro.json"
+        if mpath.exists():
+            try:
+                mj = json.loads(mpath.read_text(encoding="utf-8"))
+                for it in mj.get("items", []):
+                    if it.get("etiqueta") == "Tasa de la Fed":
+                        nuevo_valor = f"{float(obs[0]['value']):.2f}%"
+                        if it.get("valor") != nuevo_valor:
+                            it["valor"] = nuevo_valor
+                            it["fecha"] = obs[0]["date"]
+                            mj["generado"] = hoy
+                            mpath.write_text(json.dumps(
+                                mj, ensure_ascii=False, indent=1),
+                                encoding="utf-8")
+                            lineas.append(
+                                f"Dato macro del día: la tasa de la Fed "
+                                f"quedó en {nuevo_valor} (dato de FRED "
+                                f"con fecha {obs[0]['date']}); ya está "
+                                f"actualizada en el panel Macro de "
+                                f"Mercados hoy.")
+                        break
+            except Exception as e:
+                print(f"AVISO macro Fed: {e}", file=sys.stderr)
+    return items, lineas
+
+
+def porque_protagonista(entry):
+    """REGLA DURA DE LA PROTAGONISTA (15 dic 2026, orden de Juanpa:
+    «que nunca se te vuelva a ir»): el porqué de la protagonista es
+    la causa REAL del movimiento — resultados, guía, contrato,
+    decisión regulatoria — verificada en las rutas de la casa
+    (Finnhub company-news vía generar-movimientos.py) y con su
+    fuente. El relleno «subió/bajó X% y no hay noticia del porqué»
+    está PROHIBIDO: si la causa no se verifica, el campo trae
+    exactamente la línea de no-confirmación y la corrida lo declara
+    con AVISO — cero alucinación, cero hueco mudo."""
+    pq = entry.get("por_que_hoy") or {}
+    texto = (pq.get("texto") or "").strip()
+    generico = (not pq.get("fuente")
+                or texto.startswith("Sin noticia confirmada")
+                or texto.startswith("Fue de las acciones más"))
+    if generico:
+        print(f"AVISO protagonista {entry.get('simbolo')}: la causa "
+              f"del movimiento NO está confirmada por fuentes "
+              f"verificables en esta corrida — se pinta la línea de "
+              f"no-confirmación, sin inventar el porqué.",
+              file=sys.stderr)
+        return {"texto": "la causa aún no está confirmada por "
+                         "fuentes verificables",
+                "fuente": None, "url": None}
+    return {"texto": texto, "fuente": pq.get("fuente"),
+            "url": pq.get("url")}
+
+
+def linea_actualizaciones(hoy, hora_pub, texto):
+    """Agrega UNA línea a las Actualizaciones de Inicio
+    (en-desarrollo.json) el día de la publicación macro. Solo si el
+    archivo es de HOY y la línea no existe ya (idempotente)."""
+    ed_path = RAIZ / "en-desarrollo.json"
+    if not ed_path.exists():
+        return
+    try:
+        ed = json.loads(ed_path.read_text(encoding="utf-8"))
+        if ed.get("fecha") != hoy:
+            return
+        acts = ed.setdefault("actualizaciones", [])
+        if any(a.get("texto") == texto for a in acts):
+            return
+        acts.append({"fecha": hoy, "hora": hora_pub, "texto": texto})
+        ed_path.write_text(json.dumps(ed, ensure_ascii=False, indent=1),
+                           encoding="utf-8")
+        print(f"Actualizaciones: línea macro agregada ({hora_pub})")
+    except Exception as e:
+        print(f"AVISO actualizaciones macro: {e}", file=sys.stderr)
+
+
 def main():
     ahora = datetime.now(MX)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -280,39 +545,108 @@ def main():
             "hora": hora, "fuente": "En la sesión",
         })
 
-    # PROTAGONISTA: #1 del ranking de hoy, ganado por score.
+    # PROTAGONISTA: #1 del ranking de hoy, ganado por score. Sin
+    # ranking fresco de hoy, RESPALDO DECLARADO (15 dic 2026): la
+    # fila se deriva del #1 del ranking más reciente y mercado.json
+    # lo dice con nombre y sesión de origen — nunca desaparece en
+    # silencio como el 14 dic (ver el docstring del módulo).
     prot = None
+    prot_respaldo = None
+    prot_motivo = None
     mov_path = RAIZ / "movimientos.json"
+    mov = None
     if mov_path.exists():
-        mov = json.loads(mov_path.read_text(encoding="utf-8"))
-        if mov.get("sesion") == hoy and mov.get("movimientos"):
-            prot = mov["movimientos"][0]
+        try:
+            mov = json.loads(mov_path.read_text(encoding="utf-8"))
+        except Exception:
+            mov = None
+    if mov and mov.get("movimientos"):
+        prot = mov["movimientos"][0]
+        if mov.get("sesion") != hoy:
+            prot_respaldo = {
+                "motivo": (f"Al correr este refresco ({hora}) aún no "
+                           f"existía el ranking fresco de hoy; la fila "
+                           f"se deriva del nº1 del ranking más "
+                           f"reciente, el de la sesión "
+                           f"{mov.get('sesion')} — declarado, no "
+                           f"disfrazado de hoy."),
+                "sesion_origen": mov.get("sesion"),
+            }
+    else:
+        prot_motivo = (f"Sin protagonista en esta corrida ({hoy} "
+                       f"{hora}): no hay movimientos.json con ranking "
+                       f"disponible del que derivarla — motivo "
+                       f"nombrado, la fila no desaparece en silencio.")
     if prot:
         sym = prot["simbolo"]
-        try:
-            precio, prev = yahoo(sym)
-            var = (precio / prev - 1) * 100
-            nivel = f"${precio:,.2f}"
-        except Exception:
+        if prot_respaldo:
+            # Respaldo: la variación y el precio son LOS DEL RANKING
+            # de origen (no hay lectura viva de otra sesión que
+            # mezclar): variación y texto cuentan la misma historia.
             var = float(prot["variacion_dia_pct"])
             nivel = f"${float(prot['precio']):,.2f}"
+        else:
+            try:
+                precio, prev = yahoo(sym)
+                var = (precio / prev - 1) * 100
+                nivel = f"${precio:,.2f}"
+            except Exception:
+                var = float(prot["variacion_dia_pct"])
+                nivel = f"${float(prot['precio']):,.2f}"
         verbo = "Cae" if var < 0 else "Sube"
-        motivo = (f"Protagonista del día · {verbo} {abs(var):.1f}% en la sesión, "
-                  f"con volumen de {float(prot['volumen_relativo']):.1f}× su promedio "
-                  f"de 20 días — el mayor score de relevancia del día "
-                  f"({float(prot['score']):.0f}/100: volumen relativo, movimiento y volumen total)")
-        items.append({
+        if prot_respaldo:
+            motivo = (f"Protagonista de la sesión "
+                      f"{prot_respaldo['sesion_origen']} · {verbo} "
+                      f"{abs(var):.1f}% en esa sesión, con volumen de "
+                      f"{float(prot['volumen_relativo']):.1f}× su "
+                      f"promedio de 20 días — el mayor score de "
+                      f"relevancia de esa sesión "
+                      f"({float(prot['score']):.0f}/100: volumen "
+                      f"relativo, movimiento y volumen total)")
+        else:
+            motivo = (f"Protagonista del día · {verbo} {abs(var):.1f}% en la sesión, "
+                      f"con volumen de {float(prot['volumen_relativo']):.1f}× su promedio "
+                      f"de 20 días — el mayor score de relevancia del día "
+                      f"({float(prot['score']):.0f}/100: volumen relativo, movimiento y volumen total)")
+        item_prot = {
             "etiqueta": sym, "valor": fmt_pct(var), "nivel": nivel,
             "nivel_tipo": "sesion", "hora": hora, "protagonista": True,
             "motivo": motivo, "fuente": "En la sesión",
-        })
+            # REGLA DURA (15 dic 2026): el detalle de la protagonista
+            # siempre trae quién es la empresa, qué hace, la info
+            # del día y el porqué verificado con fuente (o la línea
+            # de no-confirmación): ver porque_protagonista().
+            "nombre": prot.get("nombre"),
+            "que_hace": prot.get("que_hace"),
+            "volumen": prot.get("volumen"),
+            "por_que": porque_protagonista(prot),
+        }
+        if prot_respaldo:
+            item_prot["respaldo"] = True
+            item_prot["sesion_origen"] = prot_respaldo["sesion_origen"]
+            item_prot["fuente"] = (f"Ranking de la sesión "
+                                    f"{prot_respaldo['sesion_origen']}")
+        items.append(item_prot)
+
+    # MACRO VIVO: los datos macro publicados hoy (IPC/IPP/ventas/
+    # Fed) se reflejan en su zona con sello y dejan su línea en
+    # Actualizaciones el día de la publicación.
+    cerrados, lineas_macro = macro_vivo(hoy, cerrados)
+    for ln in lineas_macro:
+        linea_actualizaciones(hoy, "07:30", ln)
 
     items.extend(cerrados)
     doc = {"actualizado": hoy, "hora": hora, "items": items}
+    if prot_respaldo:
+        doc["protagonista_respaldo"] = prot_respaldo
+    if prot_motivo:
+        doc["protagonista_motivo"] = prot_motivo
     (RAIZ / "mercado.json").write_text(
         json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"mercado.json: {len(items)} ítems · sello {hora} · "
-          f"protagonista {prot['simbolo'] if prot else 'NINGUNO'}")
+          f"protagonista {prot['simbolo'] if prot else 'NINGUNO'}"
+          f"{' (RESPALDO ' + str(prot_respaldo['sesion_origen']) + ')' if prot_respaldo else ''}"
+          f"{' · MOTIVO: ' + prot_motivo if prot_motivo else ''}")
 
     # TERMÓMETROS
     termo = {"fecha": hoy, "hora": hora}

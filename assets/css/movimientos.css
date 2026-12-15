@@ -1,20 +1,44 @@
 /* LOS 10 QUE MUEVEN EL DÍA (10 dic 2026) — tokens de la casa:
    crema #EFE6D5 · teal #00343F · verde #1D6A4A · coral #D73119.
-   Mobile-first: rejilla de 1 columna que crece con el ancho, sin
-   anchos fijos en px para contenedores, sin 100vw, sin overflow. */
+   CARRUSEL SWIPEABLE (15 dic 2026): hilera horizontal con
+   scroll-snap; las 10 tarjetas se alcanzan deslizando. Sin anchos
+   fijos de contenedor, sin 100vw, sin desborde de página: el
+   scroll es INTERNO de la hilera. La sparkline toma --acento de
+   su sección (sistema editorial de secciones). */
 .mv-rejilla {
-  display: grid;
-  grid-template-columns: 1fr;
+  margin: 1.2rem 0 0.4rem;
+}
+.mv-rejilla.mv-carrusel {
+  display: flex;
   gap: 0.9rem;
-  margin: 1.2rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 0.2rem;
+  padding: 0.2rem 0.2rem 0.7rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--acento, #1D6A4A) transparent;
+}
+.mv-rejilla.mv-carrusel::-webkit-scrollbar { height: 6px; }
+.mv-rejilla.mv-carrusel::-webkit-scrollbar-thumb {
+  background: var(--acento, #1D6A4A);
+  border-radius: 3px;
 }
 .mv-tarjeta {
   background: var(--crema-2);
   color: var(--tinta);
   border: 1px solid var(--borde);
+  border-top: 3px solid var(--acento, #1D6A4A);
   border-radius: 12px;
   padding: 0.9rem 1rem;
   min-width: 0;
+}
+.mv-carrusel .mv-tarjeta {
+  flex: 0 0 min(78vw, 17.5rem);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
 }
 .mv-cab {
   margin: 0 0 0.35rem;
@@ -23,8 +47,23 @@
   overflow-wrap: anywhere;
 }
 .mv-rango {
-  color: var(--coral, #D73119);
+  color: var(--acento, #1D6A4A);
   font-weight: 800;
+}
+.mv-mono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9rem;
+  height: 1.9rem;
+  padding: 0 0.3rem;
+  border-radius: 8px;
+  background: var(--acento, #1D6A4A);
+  color: var(--crema-2, #F8F3E6);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
 }
 .mv-nombre {
   font-family: "Inter", sans-serif;
@@ -46,7 +85,14 @@
   font-size: 0.82rem;
   opacity: 0.8;
 }
+.mv-score {
+  margin: 0.3rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--acento, #1D6A4A);
+}
 .mv-spark { display: block; margin: 0.45rem 0 0.2rem; max-width: 100%; }
+.mv-spark polyline { stroke: var(--acento, #1D6A4A); }
 .mv-porque {
   margin: 0.45rem 0 0;
   font-size: 0.9rem;
@@ -54,52 +100,78 @@
 }
 .mv-porque a { color: var(--verde, #1D6A4A); font-weight: 600; }
 .mv-quehace {
-  margin: 0.35rem 0 0;
+  margin: 0 0 0.3rem;
   font-size: 0.85rem;
-  line-height: 1.45;
+  line-height: 1.4;
   opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.mv-detalle-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid var(--acento, #1D6A4A);
+  color: var(--acento, #1D6A4A);
+  border-radius: 999px;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+.mv-detalle { margin-top: 0.4rem; }
+.mv-detalle[hidden] { display: none; }
+/* TARJETA 11 — UPSELL «¿QUIERES TUS 10?» (15 dic 2026): misma
+   familia visual que las 10, acento dorado (su --acento llega en
+   línea desde movimientos.js), fondo apenas teñido: cierra el
+   swipe sin estridencia. */
+.mv-upsell {
+  background: color-mix(in srgb, var(--acento-dorado, #7C5A0B) 7%, var(--crema-2));
+  justify-content: flex-start;
+}
+.mv-upsell-txt {
+  margin: 0 0 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.mv-nav {
+  display: none;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  margin: 0.1rem 0 0.6rem;
+}
+.mv-nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--borde);
+  background: var(--crema-2);
+  color: var(--acento, #1D6A4A);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.mv-nav-btn:hover { background: var(--hover, #F4EDDB); }
 @media (min-width: 621px) {
-  .mv-rejilla { grid-template-columns: repeat(2, 1fr); }
+  .mv-nav { display: flex; }
+  .mv-carrusel .mv-tarjeta { flex-basis: 17.5rem; }
 }
-@media (min-width: 900px) {
-  .mv-rejilla { grid-template-columns: repeat(3, 1fr); }
-}
-@media (min-width: 1200px) {
-  /* 2 filas de 5 en escritorio (10 dic 2026, pedido de Juanpa): el
-     ranking se lee de un vistazo, en orden, sin scroll infinito. */
-  .mv-rejilla { grid-template-columns: repeat(5, 1fr); }
-  .mv-tarjeta { padding: 0.8rem 0.85rem; }
-  .mv-precio { font-size: 1.12rem; }
-  .mv-porque, .mv-quehace { font-size: 0.82rem; }
-}
-/* ≤620px (la regla que lee Juanpa en su iPhone): una columna, tarjetas
-   a todo el ancho del contenedor, texto que nunca se sale: los nombres
-   largos parten con overflow-wrap y la sparkline es fluida. */
+/* ≤620px (la regla que lee Juanpa en su iPhone): la hilera se
+   desliza con el dedo; cada tarjeta ocupa ~78% del ancho para que
+   la siguiente se asome y anuncie el swipe. */
 @media (max-width: 620px) {
-  .mv-rejilla { grid-template-columns: 1fr; gap: 0.75rem; }
   .mv-tarjeta { padding: 0.8rem 0.9rem; }
   .mv-precio { font-size: 1.15rem; }
   .mv-spark { width: 96px; height: 28px; }
 }
 
-/* TEMA OSCURO (12 dic 2026): la tarjeta nació con fondo duro #fffdf8
-   y su texto (var(--tinta)) volteaba a crema = ilegible. En oscuro
-   usa la superficie del sistema y la sparkline toma el verde oscuro. */
+/* TEMA OSCURO (12 dic 2026): la tarjeta usa la superficie del
+   sistema; la sparkline conserva el acento de su sección. */
 @media (prefers-color-scheme: dark){
  .mv-tarjeta{background:var(--crema-2);border-color:var(--borde)}
- .mv-spark polyline,.mv-tarjeta svg polyline{stroke:var(--verde)}
 }
 
 /* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
 html { scroll-padding-top: 160px; }
-
-/* COLAPSADO CON DIGNIDAD (puerta final, 14 dic 2026, observado a
-   1920px): con Los 10 colapsados solo se ven 3 tarjetas y en la
-   rejilla de 5 columnas quedaban pegadas a la izquierda con una
-   franja crema vacía a la derecha. Colapsada, la rejilla es de 3
-   columnas: las tarjetas se reparten el ancho completo. Al expandir
-   (la clase se retira) vuelve la rejilla normal. */
-@media (min-width: 621px) {
-  .mv-rejilla.mv-colapsada { grid-template-columns: repeat(3, 1fr); }
-}

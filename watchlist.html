@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=86">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=87">
   <link rel="stylesheet" href="assets/css/idioma.css?v=3">
   <link rel="stylesheet" href="assets/css/interactivo.css?v=5">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -76,17 +76,17 @@
 </script>
 
   <main class="contenedor">
-    <section class="hero" style="padding-bottom: 2.4rem;">
+    <section class="hero seccion-marco acento-teal" style="padding-bottom: 2.4rem;">
       <p class="kicker"><span class="kicker-linea"></span>Mercados hoy · Mis 10</p>
       <h1>Tu lista, <em>con los datos de la casa.</em></h1>
       <p class="lede">Elige tus 10 de estas 50 — los tickers de la casa, índices, ETFs y las acciones más seguidas — y míralos con precio, semáforo y titulares. Tu lista se guarda en este navegador, sin correo.</p>
     </section>
     <p style="margin:0 0 1.2rem"><a class="enlace-leer" href="/#mercado">← Volver a Mercados hoy</a></p>
-    <section class="int-bloque" aria-label="Mis 10">
+    <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Mis 10">
       <p class="int-etq">Mis 10</p>
       <div id="watchlist-tarjetas"><p class="int-estado">Cargando el universo de la casa…</p></div>
     </section>
-    <section aria-label="Universo curado">
+    <section class="seccion-marco acento-teal revelar" aria-label="Universo curado">
       <h2>El universo curado (50 símbolos)</h2>
       <p>Elige tus 10 de estas 50. Tu lista queda guardada en este navegador y se actualiza sola con cada refresco diario del blog.</p>
       <p><label for="wl-buscador"><strong>Busca dentro de las 50</strong></label><br>
@@ -95,14 +95,14 @@
       <p class="int-estado" id="watchlist-conteo"></p>
     </section>
 
-    <section class="int-bloque" aria-label="Los más elegidos por los lectores">
+    <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Los más elegidos por los lectores">
       <p class="int-etq">Demanda de la casa</p>
       <h2>Los más elegidos por los lectores</h2>
       <p>El ranking agregado y anónimo de las watchlists guardadas con correo: conteos reales, tal cual están — si el volumen es chico, se muestra chico.</p>
       <div id="demanda-ranking"><p class="int-estado">Cargando el ranking de la casa…</p></div>
       <p class="int-estado" id="demanda-personal"></p>
     </section>
-    <section class="int-bloque" aria-label="Guardar con correo">
+    <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Guardar con correo">
       <p class="int-etq">Capa con correo · Guardar y resumen semanal</p>
       <p>La capa abierta ya funciona sin correo, en esta visita. Con correo desbloqueas el registro de tu lista en el servidor de la casa: tu correo entra a la lista <strong>«Watchlist» de Brevo</strong> (la plataforma de correo de la casa) junto a los tickers que elegiste, y recibes <strong>un solo resumen semanal</strong> — los martes — con los movimientos de TU watchlist y sus titulares principales. Baja en un clic en cada correo.</p>
       <p class="int-estado">Estado de la capa: el registro con correo está activo y verificado (9 de diciembre de 2026). Al guardar, tu lista queda registrada con tu correo en el servidor de la casa y en la lista «Watchlist» de Brevo, y puedes recuperarla en cualquier dispositivo con el botón «Recuperar mi lista» de abajo. Tu resumen semanal llega los martes a ese mismo correo.</p>
@@ -120,7 +120,7 @@
       <p><button class="boton boton-contorno" type="button" id="wl-recuperar-btn">Recuperar mi lista en este dispositivo</button></p>
       <p class="int-estado" id="wl-recuperar-estado"></p>
     </section>
-    <section class="int-bloque" aria-label="Pide un ticker fuera del universo">
+    <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Pide un ticker fuera del universo">
       <p class="int-etq">¿Tu ticker no está en las 50?</p>
       <p>Esta no está en el universo (todavía) — el buscador de arriba solo busca dentro de las 50, nunca fuera. Puedes pedirla: tu petición queda registrada como dato de demanda de la casa, y la ruta de hoy para analizarla es <a href='/juanpanalisis'>Juanpanalisis a pedido</a>.</p>
       <form action='/gracias' method='POST' name='watchlist-peticion'>
@@ -133,7 +133,7 @@
         <p><button class="boton boton-contorno" type="submit">Pídela</button> <a class='boton boton-solido' href='/juanpanalisis'>Pedir su Juanpanalisis hoy</a></p>
       </form>
     </section>
-    <section class="int-bloque" aria-label="Las páginas vivas de los tickers de la casa">
+    <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Las páginas vivas de los tickers de la casa">
       <h2>Las páginas vivas de la casa</h2>
       <p>Cada ticker que esta casa sigue tiene su página viva: todo lo que hemos publicado y medido de él, con su examen y su sello de datos. Entra directo:</p>
       <p>
@@ -151,7 +151,7 @@
         <a href='/ticker-idna'>IDNA · ETF genómica iShares</a>
       </p>
     </section>
-    <section class="int-bloque" aria-label="Fuera del universo">
+    <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Fuera del universo">
       <p class="int-etq">¿Tu ticker no está en el universo?</p>
       <p>No inventamos su dato: fuera del universo curado no hay precio ni semáforo aquí. Para ese caso está el canal de siempre: <a href='/juanpanalisis'>pide su Juanpanalisis</a> — el examen de calidad de negocio, gratis por correo en 24 a 48 horas.</p>
     </section>
@@ -195,12 +195,12 @@
       <p>Información educativa: no es asesoría de inversión ni una recomendación de compra o venta. Las probabilidades publicadas son el juicio de la casa, no una garantía.</p>
     </div>
   </footer>
-  <script src="assets/js/main.js?v=73"></script>
+  <script src="assets/js/main.js?v=75"></script>
   <script src="assets/js/novedades.js?v=6" defer></script>
   <script defer src="assets/js/interactivo.js?v=7"></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
-<script src="assets/js/tema.js?v=5" defer></script>
+<script src="assets/js/tema.js?v=6" defer></script>
 <script src="assets/js/idioma.js?v=5" defer></script>
 </body>
 </html>
