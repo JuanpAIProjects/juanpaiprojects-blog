@@ -38,6 +38,7 @@
 .mv-carrusel .mv-tarjeta {
   flex: 0 0 min(78vw, 17.5rem);
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   display: flex;
   flex-direction: column;
 }

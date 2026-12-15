@@ -76,6 +76,49 @@
       if (i < 0) i = 0; if (i > paginas.length - 1) i = paginas.length - 1;
       hojeo.scrollTo({ left: i * hojeo.clientWidth, behavior: "smooth" });
     }
+    // SWIPE UNA POR UNA (15 dic 2026, iPhone de Juanpa): el scroll
+    // nativo con momentum aventaba hasta la última página. El gesto
+    // horizontal lo lleva la casa: sigue el dedo, topado a UNA
+    // página por gesto, y solo cambia si el swipe es claro
+    // (>18% del ancho o flick rápido); si no, regresa a su página.
+    // touch-action:pan-y (estilos.css) deja el scroll vertical de
+    // la página intacto.
+    var gesto = null;
+    hojeo.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: performance.now(),
+                desde: activa, horizontal: false };
+    });
+    hojeo.addEventListener("pointermove", function (ev) {
+      if (!gesto || ev.pointerId !== gesto.id) return;
+      var dx = ev.clientX - gesto.x0, dy = ev.clientY - gesto.y0;
+      if (!gesto.horizontal) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        gesto.horizontal = true;
+        try { hojeo.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      ev.preventDefault();
+      var w = hojeo.clientWidth || 1;
+      var destino = gesto.desde * w - dx;
+      var min = Math.max(0, (gesto.desde - 1) * w), max = Math.min((paginas.length - 1) * w, (gesto.desde + 1) * w);
+      hojeo.scrollLeft = Math.max(min, Math.min(max, destino));
+    });
+    function cerrarGesto(ev) {
+      if (!gesto || ev.pointerId !== gesto.id) return;
+      var g = gesto; gesto = null;
+      if (!g.horizontal) return;
+      var dx = ev.clientX - g.x0, dt = Math.max(1, performance.now() - g.t0);
+      var w = hojeo.clientWidth || 1;
+      var claro = Math.abs(dx) > w * 0.18 || (Math.abs(dx) > 36 && Math.abs(dx) / dt > 0.45);
+      irA(claro ? g.desde + (dx < 0 ? 1 : -1) : g.desde);
+      hojeo.dataset.recienSwipe = "1";
+      setTimeout(function () { delete hojeo.dataset.recienSwipe; }, 350);
+    }
+    hojeo.addEventListener("pointerup", cerrarGesto);
+    hojeo.addEventListener("pointercancel", cerrarGesto);
+    hojeo.addEventListener("click", function (ev) {
+      if (hojeo.dataset.recienSwipe) { ev.preventDefault(); ev.stopPropagation(); }
+    }, true);
     var ant = document.getElementById("hojeo-ant"), sig = document.getElementById("hojeo-sig");
     if (ant) ant.addEventListener("click", function () { irA(activa - 1); });
     if (sig) sig.addEventListener("click", function () { irA(activa + 1); });

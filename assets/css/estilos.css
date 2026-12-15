@@ -4155,7 +4155,7 @@ html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
 .mancheta-linea{margin-top:.3rem;font-size:.86rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-suave)}
 .mancheta-desc{margin-top:.35rem;font-size:.98rem;color:var(--tinta-suave)}
 /* — Hojeo de la portada — */
-.hojeo{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:height .38s ease}
+.hojeo{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;touch-action:pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:height .38s ease}
 @media (prefers-reduced-motion:reduce){.hojeo{transition:none}}
 .hojeo::-webkit-scrollbar{display:none}
 .hojeo-pagina{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
