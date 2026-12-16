@@ -52,6 +52,28 @@
     var x = document.getElementById("hojeo-x"), xen = document.getElementById("hojeo-x-en");
     var puntos = hojeo.parentNode ? hojeo.parentNode.querySelectorAll(".hojeo-punto") : [];
     var paginas = hojeo.querySelectorAll(".hojeo-pagina");
+    // CONTEO DINÁMICO (16 dic 2026, orden de Juanpa): el total
+    // «Página n de N» y los puntos se derivan de las páginas REALES
+    // del carril, jamás de un número fijo horneado en el HTML — el
+    // HTML trae un respaldo y este bloque lo corrige al conteo vivo:
+    // si mañana el periódico gana o pierde una página, el indicador
+    // nace correcto sin tocar el horneado. Puerta: check_hojeo_dinamico
+    // en qc-visible.py.
+    var nTot = document.getElementById("hojeo-n"), nTotEn = document.getElementById("hojeo-n-en");
+    if (nTot) nTot.textContent = paginas.length;
+    if (nTotEn) nTotEn.textContent = paginas.length;
+    var cajaPuntos = hojeo.parentNode ? hojeo.parentNode.querySelector(".hojeo-puntos") : null;
+    if (cajaPuntos) {
+      while (cajaPuntos.children.length < paginas.length) {
+        var sp = document.createElement("span");
+        sp.className = "hojeo-punto";
+        cajaPuntos.appendChild(sp);
+      }
+      while (cajaPuntos.children.length > paginas.length) {
+        cajaPuntos.removeChild(cajaPuntos.lastChild);
+      }
+      puntos = hojeo.parentNode.querySelectorAll(".hojeo-punto");
+    }
     // ALTURA NATURAL POR PÁGINA (15 dic 2026, captura de Juanpa): el
     // carril flex se estandarizaba a la página más larga y las cortas
     // se veían con el fondo vacío. Ahora el carril mide lo que mide
@@ -592,7 +614,64 @@
     if (/negocios/i.test(tc)) return "finanzas";
     return ""; // sin tema del escritorio (motivacion, herramientas, finanzas personales): no se rellena
   }
+  // ESCRITORIO «HOY EN…» — FUENTE ÚNICA temas-hoy.json (16 dic 2026,
+  // orden de Juanpa; registro #94): el escritorio se pinta SOLO de
+  // temas-hoy.json — mínimo 3 piezas del día por tema, verificadas en
+  // fuente viva en la corrida que lo sella, con su fuente enlazada.
+  // Antes el escritorio MINABA posts.json, seguimientos.json,
+  // en-desarrollo.json y macro.json: esas piezas ya viven en el Post
+  // del día, en Actualizaciones y en el Tablero (duplicadas entre
+  // páginas del hojeo) y los temas sin post del día caían a fósiles
+  // con «Sin novedad hoy» de hacía semanas. La puerta
+  // validar-temas-hoy.py REPRUEBA la edición si un tema sale con
+  // menos de 3 piezas o con fecha ≠ hoy: jamás un «no hay nada»
+  // publicado. El minado viejo queda SOLO como respaldo de
+  // emergencia si temas-hoy.json no carga o no es de hoy (la falla
+  // ya reprobó la edición en origen; aquí se evita una sección rota).
   function pintarEscritorioTemas(posts) {
+    var grid = document.getElementById("temas-grid");
+    if (!grid) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    cargarJSON("temas-hoy.json").then(function (th) {
+      if (th && th.fecha === hoyMX && th.temas) { pintarDesdeTemasHoy(th); return; }
+      pintarEscritorioLegado(posts);
+    }).catch(function () { pintarEscritorioLegado(posts); });
+  }
+  function pintarDesdeTemasHoy(th) {
+    var grid = document.getElementById("temas-grid");
+    var seccion = document.getElementById("mosaico");
+    if (!grid) return;
+    var sello = document.getElementById("mosaico-sello");
+    if (sello) {
+      var g = String(th.generado || "");
+      var hora = g.length >= 16 ? g.slice(11, 16) : "";
+      sello.textContent = "· Actualizado hoy" + (hora ? " · " + hora : "");
+    }
+    var html = TEMAS_DESK.map(function (tema) {
+      var piezas = ((th.temas[tema.id] || {}).piezas) || [];
+      if (!piezas.length) return "";
+      var items = piezas.map(function (p) {
+        var tituloHtml = p.url
+          ? '<a href="' + esc(p.url) + '">' + esc(p.titulo) + "</a>"
+          : '<span class="tema-titulo">' + esc(p.titulo) + "</span>";
+        return '<li class="tema-nota"><span class="tema-meta">Hoy · ' + esc(p.fuente || "Fuente viva") + "</span>" +
+          tituloHtml + (p.resumen ? '<p class="tema-estado">' + esc(p.resumen) + "</p>" : "") + "</li>";
+      }).join("");
+      return '<article class="tema-bloque"><h3>' + esc(tema.nombre) + "</h3>" +
+        '<p class="tema-desc">' + esc(tema.desc) + "</p>" +
+        '<ul class="tema-notas">' + items + "</ul>" +
+        '<details class="tema-detalle"><summary>Detalle</summary><p>' +
+        "Piezas verificadas hoy en sus fuentes vivas, enlazadas en cada título. " +
+        '<a href="' + esc(base() + "asi-verificamos.html") + '">Cómo se verifica cada nota y de dónde sale cada dato →</a>' +
+        "</p></details></article>";
+    }).join("");
+    if (!html) { pintarEscritorioLegado(null); return; }
+    grid.innerHTML = html;
+    var mosaGrid = document.getElementById("mosaico-grid");
+    if (mosaGrid) mosaGrid.hidden = true;
+    if (seccion) seccion.hidden = false;
+  }
+  function pintarEscritorioLegado(posts) {
     var grid = document.getElementById("temas-grid");
     var seccion = document.getElementById("mosaico");
     if (!grid || !Array.isArray(posts)) return;
