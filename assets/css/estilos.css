@@ -23,8 +23,8 @@ html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (pref
   --coral: #C02812;          /* solo última hora, noticias y detalles (oscurecido 12 dic 2026: AA como texto sobre crema, 4.8:1; blanco sobre coral 5.9:1) */
   --sobre-tinta: #C9D8CE;    /* texto secundario sobre teal */
   --sobre-tinta-tenue: #93ACA0;
-  --borde: #D8CBA9;
-  --borde-suave: #E2D7B9;
+  --borde: #8F7439;          /* 16 dic 2026 (pasada de contraste CLARO, medición renderizada): #D8CBA9 medía 1.30:1 como borde funcional sobre crema — bajo AA gráfico (3:1). Bronce de la casa, ≥3.4:1 sobre las cremas. */
+  --borde-suave: #92763C;    /* idem: #E2D7B9 medía 1.23–1.29:1 en tarjetas/novedades */
   --cabecera-fondo: rgba(239, 230, 213, 0.97); /* fondo translúcido de la cabecera fija */
   --titular: "Archivo", "Inter", -apple-system, "Segoe UI", sans-serif;
   --sans: "Inter", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -2995,8 +2995,8 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
    calculados contra el fondo real de cada banda: crema literal
    #EFE6D5 = 9.94:1 sobre #0B3A45 y 10.84:1 sobre #00343F;
    #C9D8CE = 9.08:1 sobre teal; #7BDCA9 = 8.10:1 sobre teal. */
-.suscripcion .form-nota, .previa-tira .form-nota { color: #C9D8CE; }
-.suscripcion .form-nota a, .previa-tira .form-nota a { color: #7BDCA9; }
+.suscripcion .form-nota, .previa-tira .form-nota, .cta-post .form-nota { color: #C9D8CE; }
+.suscripcion .form-nota a, .previa-tira .form-nota a, .cta-post .form-nota a { color: #7BDCA9; }
 @media (prefers-color-scheme: dark) {
   .instala-texto, .instala-pasos-titulo { color: #EFE6D5; }
   .modalidades strong, .modalidades a { color: #EFE6D5; }
@@ -3335,7 +3335,7 @@ html[data-tema="claro"]{
   --tinta:#00343F;--tinta-2:#0B4A57;--tinta-suave:#33555F;--tinta-tenue:#4A6572;
   --dorado:#7C5A0B;--verde:#1D6A4A;--verde-oscuro:#144E35;--verde-claro:#2E7D5B;
   --coral:#C02812;--sobre-tinta:#C9D8CE;--sobre-tinta-tenue:#93ACA0;
-  --borde:#D8CBA9;--borde-suave:#E2D7B9;--cabecera-fondo:rgba(239,230,213,0.97);
+  --borde:#8F7439;--borde-suave:#92763C;--cabecera-fondo:rgba(239,230,213,0.97);
   /* Casas en claro explícito: mismos valores que :root, asentados
      aquí para que el volteo de la media query (sistema oscuro)
      nunca se cuele a un claro forzado (15 dic 2026). */
@@ -3343,7 +3343,7 @@ html[data-tema="claro"]{
   --casa-e:#6B1F2A;--casa-e-txt:#6B1F2A;
   --casa-i:#0E7C9B;--casa-i-txt:#0A5E73;
   --casa-o:#1D6A4A;--casa-o-txt:#1D6A4A;
-  --casa-u:#C79A1B;--casa-u-txt:#7C5A0B;
+  --casa-u:#96700E;--casa-u-txt:#7C5A0B;
 }
 /* Bandas invertidas y superficies duras con tema OSCURO explícito
    (espejo de las reglas de la media query, para sistema claro) */
@@ -3409,9 +3409,9 @@ html:not([data-tema-pref]) .tema-ico-sistema,html:not([data-tema-pref]) .tema-no
 /* --- Bandas del post: audio / video / dato curioso --- */
 .post-banda{background:var(--tinta);border-radius:14px;padding:16px 18px;margin:24px 0;color:#EFE6D5}
 html[data-tema="oscuro"] .post-banda{background:#0B3A45}
-.post-banda-titulo{color:#EFE6D5;font-family:var(--titular);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem}
-.post-banda-sub{color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem}
-.post-banda-texto{color:#EFE6D5;opacity:.92;margin:0;font-size:1rem}
+.post-banda .post-banda-titulo{color:#EFE6D5;font-family:var(--titular);font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px;font-size:.95rem}
+.post-banda .post-banda-sub{color:#EFE6D5;opacity:.85;margin:0 0 10px;font-size:.9rem}
+.post-banda .post-banda-texto{color:#EFE6D5;opacity:.92;margin:0;font-size:1rem}
 .post-banda audio,.post-banda video{width:100%}
 .post-banda video{border-radius:10px}
 /* --- Nota firmada de Juanpa --- */
@@ -3446,8 +3446,8 @@ html[data-tema="oscuro"] .post-banda{background:#0B3A45}
   .datos-tabla thead th:nth-child(3){width:4.9rem}
 }
 
-.iman-kicker{margin:0 0 .5rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--verde)}
-.iman-texto{margin:0 0 1rem;color:var(--tinta)}
+.bloque-iman .iman-kicker{margin:0 0 .5rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--verde)}
+.bloque-iman .iman-texto{margin:0 0 1rem;color:var(--tinta)}
 /* Caja de aviso genérica de post (predicción, corrección, notas):
    mismo riesgo que En 30 segundos — fondo fijo sin color — y por
    eso también es clase con variables, nunca estilo en línea. */
@@ -4023,7 +4023,7 @@ html { scroll-padding-top: 7rem; }
   --acento-verde: #1D6A4A;
   --acento-menta: #0A5E73; /* turquesa de JUANPINGENIO (15 dic: el menta #2F7D5C se confundía con el verde de JUANPOPERA) */
   --acento-dorado: #7C5A0B;
-  --acento-crema: #C9B98A;
+  --acento-crema: #7C5A0B; /* 16 dic 2026 (contraste claro): como TEXTO (kicker de .seccion-marco) #C9B98A medía 1.57:1 sobre crema; el valor claro pasa a ser el dorado de texto de JUANPUNIVERSO (5.1:1+). La variante oscura (#C9B98A) vive en sus bloques de tema y no cambia. */
   --acento-vino: #6B1F2A;
   --acento-coral: #C02812;
 }
@@ -4092,7 +4092,7 @@ html[data-tema="oscuro"] .acento-coral { --acento: #FFA08A; }
   --casa-e:#6B1F2A; --casa-e-txt:#6B1F2A;
   --casa-i:#0E7C9B; --casa-i-txt:#0A5E73;
   --casa-o:#1D6A4A; --casa-o-txt:#1D6A4A;
-  --casa-u:#C79A1B; --casa-u-txt:#7C5A0B;
+  --casa-u:#96700E; --casa-u-txt:#7C5A0B;
 }
 .casa-a{--casa:var(--casa-a);--casa-txt:var(--casa-a-txt)}
 .casa-e{--casa:var(--casa-e);--casa-txt:var(--casa-e-txt)}
@@ -4179,6 +4179,11 @@ html[data-tema="oscuro"] .hojeo-punto{background:#6E8B96}
 html[data-tema="oscuro"] .previa-tira form input[type="email"]{color:var(--tinta)}
 html[data-tema="oscuro"] .previa-tira form button{color:#052A1E}
 html[data-tema="oscuro"] .previa-tira form button:hover{color:#052A1E}
+/* 16 dic 2026 (contraste claro): placeholder explícito en claro —
+   el del navegador medía 1.50:1 (#BFCAD8) y 4.16:1 (#757575) sobre
+   crema. #55677A = 5.25:1 sobre crema-2. Los overrides oscuros de
+   abajo (mayor especificidad) no cambian. */
+input::placeholder,textarea::placeholder{color:#55677A}
 html[data-tema="oscuro"] input::placeholder,html[data-tema="oscuro"] textarea::placeholder{color:var(--tinta-tenue)}
 @media (prefers-color-scheme:dark){
   html[data-tema="sistema"] .previa-tira form input[type="email"]{color:var(--tinta)}
