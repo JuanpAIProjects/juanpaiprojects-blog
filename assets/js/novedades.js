@@ -118,7 +118,7 @@
     }
     function iconoCasa(url) {
       var c = casaDeUrl(url);
-      return '<svg class="icono-casa" aria-hidden="true" focusable="false"><use href="#' + ICONOS_CASA[c] + '"></use></svg>';
+      return '<svg class="icono-casa" style="--casa-txt:var(--casa-' + c + '-txt)" aria-hidden="true" focusable="false"><use href="#' + ICONOS_CASA[c] + '"></use></svg>';
     }
     function pintarLista() {
       var lista = panel.querySelector(".nov-lista");
