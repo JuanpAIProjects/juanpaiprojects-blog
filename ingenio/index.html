@@ -46,6 +46,12 @@
 .nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
 .cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
 @media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+@media (max-width:620px){
+/* CARRIL DE JUEGOS (16 dic 2026, expansión anti-muros — registro #95): «Los juegos» es una serie de 4 tarjetas: en el teléfono se recorre en horizontal con el gesto de la casa, no apilada en vertical. Regla local de esta página: gimnasio.css es compartida y no se toca. */
+.piso-rejilla{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.piso-rejilla::-webkit-scrollbar{display:none}
+.piso-rejilla .piso-tarjeta{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always}
+}
 </style>
 </head>
 <body>

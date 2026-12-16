@@ -9,7 +9,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JuanpAI Projects — Noticias e IA aplicada a negocios y proyectos personales</title>
   <meta name="description" content="JuanpAI Projects: noticias verificadas de IA, finanzas y temas globales, e IA aplicada a negocios y proyectos personales.">
-  <meta name="jp-build" content="20261216-04">
+  <meta name="jp-build" content="20261216-05">
   <link rel="canonical" href="https://juanpaiprojects.com/">
   <link rel="alternate" hreflang="es" href="https://juanpaiprojects.com/">
   <link rel="alternate" hreflang="en" href="https://juanpaiprojects.com/en/">
@@ -373,7 +373,18 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 .rio-dia-sello{font-size:.78rem;color:var(--tinta-tenue);margin:0 0 4px}
 .da-inicio{border-top:2px solid var(--dorado);padding-top:var(--esp-4,16px);margin-top:var(--esp-6,40px)}
 .da-inicio-texto{font-size:.95rem;color:var(--tinta-suave);line-height:1.5;margin:4px 0 8px}
-@media (max-width:620px){.temas-grid{grid-template-columns:1fr}}
+@media (max-width:620px){
+/* CARRILES, NO MUROS (16 dic 2026, expansión de alcance de Juanpa — registro #95): en el teléfono el escritorio y la nota de portada son series de tarjetas: se recorren en horizontal con el gesto de la casa (snap, sin barra), como Los 10 y el hojeo — jamás apiladas en un muro vertical de miles de px dentro de su página del hojeo. La regla de la nota va escopada a #del-dia (la portada): /nota-del-dia conserva su rejilla completa. */
+.temas-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.temas-grid::-webkit-scrollbar{display:none}
+.temas-grid .tema-bloque{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always}
+#del-dia .dd-rejilla{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+#del-dia .dd-rejilla::-webkit-scrollbar{display:none}
+#del-dia .dd-tarjeta{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always}
+#termometros .tm-rejilla{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+#termometros .tm-rejilla::-webkit-scrollbar{display:none}
+#termometros .tm-tarjeta{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always}
+}
 </style>
 </head>
 <body>
