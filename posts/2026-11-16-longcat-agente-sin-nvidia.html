@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
-  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
+  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';var e=t;if(t==='sistema'){e=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'oscuro':'claro';}document.documentElement.setAttribute('data-tema',e);document.documentElement.setAttribute('data-tema-pref',t);}catch(err){document.documentElement.setAttribute('data-tema-pref','sistema');document.documentElement.setAttribute('data-tema',(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'oscuro':'claro');}})();</script>
   <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}</style>
   <title>China entrenó su IA más fuerte sin una sola tarjeta de Nvidia — JuanpAI Projects</title>
   <link rel="canonical" href="https://juanpaiprojects.com/posts/2026-11-16-china-ia-sin-nvidia.html">
@@ -30,6 +30,6 @@
 <body>
   <p>Este post vive aquí: <a href="2026-11-16-china-ia-sin-nvidia.html">China entrenó su IA más fuerte sin una sola tarjeta de Nvidia</a></p>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
-<script src="../assets/js/tema.js?v=6" defer></script>
+<script src="../assets/js/tema.js?v=7" defer></script>
 </body>
 </html>

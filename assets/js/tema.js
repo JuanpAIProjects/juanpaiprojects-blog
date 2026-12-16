@@ -6,14 +6,30 @@
    idioma y los tres iconos de tema (sol/luna/monitor, SIN texto).
    La elección de tema vive en localStorage (jp-tema) y el snippet
    de primer byte la aplica en <html data-tema> antes de pintar.
-   Default: sistema. */
+   Default: sistema. Desde el build 20261215-22, data-tema guarda
+   el tema EFECTIVO (sistema resuelto contra el SO) y la
+   preferencia vive en data-tema-pref. */
 (function () {
   "use strict";
   function actual() {
     try { return localStorage.getItem("jp-tema") || "sistema"; } catch (e) { return "sistema"; }
   }
+  function efectivo(t) {
+    if (t !== "sistema") return t;
+    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "oscuro" : "claro";
+  }
   function aplicar(t) {
-    document.documentElement.setAttribute("data-tema", t);
+    /* data-tema = tema EFECTIVO (build 20261215-22): «sistema» se
+       resuelve contra el sistema operativo, para que TODO el
+       volteo por atributo aplique también en modo sistema — antes
+       data-tema="sistema" dejaba fuera los espejos
+       html[data-tema="oscuro"] y el panel de casas, las bandas de
+       los posts y «Sabías que» quedaban con los colores de claro
+       sobre el fondo oscuro (medido en render: 1.09–2.40:1). La
+       preferencia queda en data-tema-pref y manda en los
+       aria-pressed y en el icono del modo visible. */
+    document.documentElement.setAttribute("data-tema", efectivo(t));
+    document.documentElement.setAttribute("data-tema-pref", t);
     document.querySelectorAll("[data-tema-btn]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-tema-btn") === t));
     });

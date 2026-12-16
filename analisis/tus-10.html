@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
-  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
+  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';var e=t;if(t==='sistema'){e=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'oscuro':'claro';}document.documentElement.setAttribute('data-tema',e);document.documentElement.setAttribute('data-tema-pref',t);}catch(err){document.documentElement.setAttribute('data-tema-pref','sistema');document.documentElement.setAttribute('data-tema',(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'oscuro':'claro');}})();</script>
   <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
   <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=98">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=99">
   <link rel="stylesheet" href="../assets/css/idioma.css?v=3">
   <link rel="stylesheet" href="../assets/css/interactivo.css?v=6">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -87,7 +87,7 @@
       <h2>El universo curado (50 símbolos)</h2>
       <p>Elige tus 10 de estas 50. Tu lista queda guardada en este navegador y se actualiza sola con cada refresco diario del blog.</p>
       <p><label for="wl-buscador"><strong>Busca dentro de las 50</strong></label><br>
-      <input type="search" id="wl-buscador" placeholder="Ej.: NVDA, Tesla, oro…" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
+      <input type="search" id="wl-buscador" placeholder="Ej.: NVDA, Tesla, oro…" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"></p>
       <div id="watchlist-universo" class="int-opciones"></div>
       <p class="int-estado" id="watchlist-conteo"></p>
     </section>
@@ -108,12 +108,12 @@
         <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
         <input type="hidden" name="tickers" id="wl-tickers-hidden" value="">
         <label for="wl-email"><strong>Tu correo</strong></label><br>
-        <input type="email" id="wl-email" name="email" required autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;">
+        <input type="email" id="wl-email" name="email" required autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;">
         <p><button class="boton boton-solido" type="submit">Guardar mi watchlist con correo</button></p>
         <p class="int-estado">Al guardar aceptas el <a href='/aviso-privacidad'>aviso de privacidad</a>. Sin spam: un correo semanal como máximo.</p>
       </form>
       <p style="margin-top:1.2rem;"><label for="wl-recuperar-email"><strong>¿Ya guardaste tu lista y estás en otro dispositivo?</strong></label><br>
-      <input type="email" id="wl-recuperar-email" autocomplete="email" placeholder="El correo con el que la guardaste" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
+      <input type="email" id="wl-recuperar-email" autocomplete="email" placeholder="El correo con el que la guardaste" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"></p>
       <p><button class="boton boton-contorno" type="button" id="wl-recuperar-btn">Recuperar mi lista en este dispositivo</button></p>
       <p class="int-estado" id="wl-recuperar-estado"></p>
     </section>
@@ -124,9 +124,9 @@
         <input type="hidden" name="form-name" value="watchlist-peticion">
         <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
         <label for="wl-pide-ticker"><strong>Ticker que pides</strong></label><br>
-        <input type="text" id="wl-pide-ticker" name="ticker" required maxlength="10" placeholder="Ej.: XYZ" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:14rem;text-transform:uppercase;">
+        <input type="text" id="wl-pide-ticker" name="ticker" required maxlength="10" placeholder="Ej.: XYZ" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:14rem;text-transform:uppercase;">
         <label for="wl-pide-email" style="display:block;margin-top:.6rem;"><strong>Tu correo (opcional, si quieres que te avisemos)</strong></label>
-        <input type="email" id="wl-pide-email" name="email" autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;">
+        <input type="email" id="wl-pide-email" name="email" autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;">
         <p><button class="boton boton-contorno" type="submit">Pídela</button> <a class='boton boton-solido' href='/analisis'>Pedir su JUANPANALISIS hoy</a></p>
       </form>
     </section>
@@ -196,7 +196,7 @@
   <script defer src="../assets/js/interactivo.js?v=8"></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
-<script src="../assets/js/tema.js?v=6" defer></script>
+<script src="../assets/js/tema.js?v=7" defer></script>
 <script src="../assets/js/idioma.js?v=7" defer></script>
 </body>
 </html>

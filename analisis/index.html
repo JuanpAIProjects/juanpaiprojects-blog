@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
-  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';document.documentElement.setAttribute('data-tema',t);}catch(e){document.documentElement.setAttribute('data-tema','sistema');}})();</script>
+  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';var e=t;if(t==='sistema'){e=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'oscuro':'claro';}document.documentElement.setAttribute('data-tema',e);document.documentElement.setAttribute('data-tema-pref',t);}catch(err){document.documentElement.setAttribute('data-tema-pref','sistema');document.documentElement.setAttribute('data-tema',(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'oscuro':'claro');}})();</script>
   <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
   <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,7 +27,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=98">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=99">
   <link rel="stylesheet" href="../assets/css/idioma.css?v=3">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
@@ -181,9 +181,9 @@
         <input type="hidden" name="form-name" value="juanpanalisis-pedido">
         <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
         <p><label for="jp-empresa"><strong>Empresa o ticker</strong> (tal cual cotiza en la bolsa de EE. UU.)</label><br>
-        <input type="text" id="jp-empresa" name="empresa" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
+        <input type="text" id="jp-empresa" name="empresa" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"></p>
         <p><label for="jp-correo"><strong>Tu correo</strong> (ahí llega el análisis)</label><br>
-        <input type="email" id="jp-correo" name="email" required autocomplete="email" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"></p>
+        <input type="email" id="jp-correo" name="email" required autocomplete="email" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"></p>
         <p><button class="boton boton-solido" type="submit">Pedir mi examen de JUANPANALISIS gratis</button></p>
       </form>
       <p><p><small>Al pedirlo aceptas lo esencial: es un examen general e impersonal con el mismo método para todos — no es asesoría de inversión ni una recomendación. Desde la tercera petición es de pago, bajo los <a href="#terminos">términos del examen de pago</a>.</small></p>
@@ -198,49 +198,49 @@
       <h3>El quiz: los números que necesitamos, uno por uno</h3>
       <p>Son doce datos. Cada uno trae dónde vive ese número dentro de tu empresa, para que lo encuentres sin contador al lado. Si alguno no lo tienes, escribe «no lo sé» en ese campo: antes de correr el examen te decimos cómo sacarlo.</p>
       <form id="jp-quiz" class="int-bloque" style="margin-top:1rem;">
-        <fieldset style="border:1.5px solid #00343F;border-radius:8px;padding:1rem;margin:0 0 1rem;">
+        <fieldset style="border:1.5px solid var(--tinta);border-radius:8px;padding:1rem;margin:0 0 1rem;">
           <legend style="font-weight:700;padding:0 .4rem;">Paso 1 · Cómo te llamamos (en privado)</legend>
           <p><label for="pq-correo"><strong>Tu correo</strong></label><br>
-          <input type="email" id="pq-correo" required autocomplete="email" style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="email" id="pq-correo" required autocomplete="email" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Ahí te llega el reporte, como respuesta a tu pedido. A ese correo queda ligado tu análisis, y a ningún otro lado.</small></p>
           <p><label for="pq-alias"><strong>Alias de tu empresa</strong> (un nombre corto, NO el oficial)</label><br>
-          <input type="text" id="pq-alias" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-alias" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>El apodo con el que tu reporte va a nombrar a tu empresa. Como el reporte es solo tuyo, el nombre real no hace falta.</small></p>
           <p><label for="pq-giro"><strong>Giro o sector</strong></label><br>
-          <input type="text" id="pq-giro" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-giro" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Qué vendes o qué servicio das: «taller mecánico», «renta de mobiliario para eventos», «tienda de abarrotes».</small></p>
           <p><label for="pq-anios"><strong>Años operando</strong></label><br>
-          <input type="number" id="pq-anios" min="0" step="1" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="number" id="pq-anios" min="0" step="1" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Desde que abriste, aunque al principio fuera otro nombre o en otro local.</small></p>
         </fieldset>
-        <fieldset style="border:1.5px solid #00343F;border-radius:8px;padding:1rem;margin:0 0 1rem;">
+        <fieldset style="border:1.5px solid var(--tinta);border-radius:8px;padding:1rem;margin:0 0 1rem;">
           <legend style="font-weight:700;padding:0 .4rem;">Paso 2 · Lo que vendes y lo que te cuesta</legend>
           <p><label for="pq-ventas"><strong>Ventas de tu último año</strong> (o de un mes típico)</label><br>
-          <input type="text" id="pq-ventas" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-ventas" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Todo lo que entró por ventas, antes de gastos. Vive en tu contabilidad, tus facturas o tus cortes de caja. Si pones un mes, escribe «al mes» junto al número.</small></p>
           <p><label for="pq-costo"><strong>Costo de lo que vendes</strong> (el mismo periodo)</label><br>
-          <input type="text" id="pq-costo" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-costo" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>La mercancía, los materiales o el costo directo de dar tu servicio. Vive en tus compras del periodo: cuánto te costó lo que vendiste.</small></p>
           <p><label for="pq-gastos"><strong>Gastos fijos al mes</strong></label><br>
-          <input type="text" id="pq-gastos" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-gastos" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Renta, sueldos base, luz, internet, seguros: lo que pagas aunque no vendas nada. Vive en los pagos que salen de tu banco cada mes.</small></p>
           <p><label for="pq-utilidad"><strong>Utilidad de tu último año</strong></label><br>
-          <input type="text" id="pq-utilidad" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-utilidad" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Lo que quedó después de pagar todo: costo, gastos e intereses. Vive en tu declaración anual o en el cierre que te hace tu contador; si no la tienes separada, es ventas menos costo menos gastos del año.</small></p>
         </fieldset>
-        <fieldset style="border:1.5px solid #00343F;border-radius:8px;padding:1rem;margin:0 0 1rem;">
+        <fieldset style="border:1.5px solid var(--tinta);border-radius:8px;padding:1rem;margin:0 0 1rem;">
           <legend style="font-weight:700;padding:0 .4rem;">Paso 3 · Deuda, caja y tu retiro</legend>
           <p><label for="pq-deuda"><strong>Deuda total de hoy</strong></label><br>
-          <input type="text" id="pq-deuda" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-deuda" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Todo lo que la empresa debe junto: bancos, tarjetas del negocio, proveedores a crédito, préstamos de familia al negocio. Vive en tus estados de cuenta y tus pagarés.</small></p>
           <p><label for="pq-pago"><strong>Pago mensual de esa deuda</strong></label><br>
-          <input type="text" id="pq-pago" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-pago" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Lo que sale cada mes para ir pagando la deuda, sumando todos los créditos. Si no debes nada, escribe 0 en este campo y en el anterior.</small></p>
           <p><label for="pq-efectivo"><strong>Efectivo en caja y banco, hoy</strong></label><br>
-          <input type="text" id="pq-efectivo" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-efectivo" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Lo que hay disponible hoy: la caja del negocio más los saldos de sus cuentas. Vive en tu corte de caja de hoy y en tu app del banco.</small></p>
           <p><label for="pq-retiro"><strong>Cuánto retiras al mes como dueño</strong></label><br>
-          <input type="text" id="pq-retiro" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:22rem;"><br>
+          <input type="text" id="pq-retiro" required style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"><br>
           <small>Tu sueldo si te lo pagas, más los retiros y los gastos personales que salen del negocio. Sin pena y sin maquillar: este número decide media lectura del examen, y nadie más lo va a ver.</small></p>
         </fieldset>
         <p><button class="boton boton-solido" type="submit">Armar mi pedido privado</button></p>
@@ -249,7 +249,7 @@
       <p><small>Este pedido es un diagnóstico educativo de la calidad de tu negocio: no es asesoría de inversión ni financiera personalizada, no es una valuación para una transacción y no crea relación asesor–cliente. Si es de pago, rigen los <a href="#terminos">términos del examen de pago</a>.</small></p>
         <div id="pq-respaldo" hidden>
           <p><strong>¿No se abrió tu correo?</strong> Copia este texto y pégalo en un correo nuevo a <strong>juanpaiprojects@gmail.com</strong>:</p>
-          <p><textarea id="pq-texto" rows="14" readonly style="font:inherit;padding:.55rem .8rem;border:1.5px solid #00343F;border-radius:8px;width:100%;max-width:34rem;" aria-label="Tu cuestionario para copiar"></textarea></p>
+          <p><textarea id="pq-texto" rows="14" readonly style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:34rem;" aria-label="Tu cuestionario para copiar"></textarea></p>
         </div>
       </form>
       <script>
@@ -360,7 +360,7 @@
 <link rel="stylesheet" href="../assets/css/interactivo.css?v=6">
   <script defer src="../assets/js/interactivo.js?v=8"></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
-<script src="../assets/js/tema.js?v=6" defer></script>
+<script src="../assets/js/tema.js?v=7" defer></script>
 <script src="../assets/js/movimiento.js?v=1" defer></script>
 <script src="../assets/js/idioma.js?v=7" defer></script>
 </body>

@@ -2743,7 +2743,7 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
  :root{
   --crema:#062A33;--crema-2:#0B3A45;--crema-3:#0B4A57;
   --tinta:#EFE6D5;--tinta-suave:#C9D8CE;--tinta-tenue:#93ACA0;
-  --borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;
+  --borde:#7FA3B0;--borde-suave:#7FA3B0;--hover:#0B3A45;
   --verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;
   --coral:#FFA08A;--dorado:#DFA92E;
   --cabecera-fondo:rgba(4,32,40,0.97);
@@ -2775,8 +2775,8 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
  .barra-correo-boton{background:var(--verde);color:#052A1E}
  .pie-logo{background:#EFE6D5}
  .pie :focus-visible,.suscripcion :focus-visible,.cta-post :focus-visible{outline-color:#EFE6D5}
- .brevo .input{color:#00343F}
- .brevo .input::placeholder{color:#4A6572}
+ .brevo .input{color:var(--tinta)}
+ .brevo .input::placeholder{color:var(--tinta-tenue)}
  /* Acentos que en oscuro llevan texto oscuro o fondo propio */
  .boton-solido{color:#052A1E}
  .brevo .sib-form-block__button{color:#052A1E}
@@ -3313,7 +3313,7 @@ section[aria-label="Cinta de mercados"] { margin-top: 0.25rem; }
 html[data-tema="oscuro"]{
   --crema:#062A33;--crema-2:#0B3A45;--crema-3:#0B4A57;
   --tinta:#EFE6D5;--tinta-suave:#C9D8CE;--tinta-tenue:#93ACA0;
-  --borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;
+  --borde:#7FA3B0;--borde-suave:#7FA3B0;--hover:#0B3A45;
   --verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;
   --coral:#FFA08A;--dorado:#DFA92E;--cabecera-fondo:rgba(4,32,40,0.97);
   /* CASAS EN OSCURO (15 dic 2026, causa raíz del contraste): los
@@ -3390,10 +3390,10 @@ html[data-tema="oscuro"] .instala-texto,html[data-tema="oscuro"] .instala-pasos-
 .tema-btn-actual:hover{background:var(--hover);color:var(--verde)}
 .tema-btn-actual svg{width:16px;height:16px;flex:none}
 .tema-ico,.tema-nombre{display:none}
-html[data-tema="claro"] .tema-ico-claro,html[data-tema="claro"] .tema-nombre-claro{display:inline-flex}
-html[data-tema="oscuro"] .tema-ico-oscuro,html[data-tema="oscuro"] .tema-nombre-oscuro{display:inline-flex}
-html[data-tema="sistema"] .tema-ico-sistema,html[data-tema="sistema"] .tema-nombre-sistema{display:inline-flex}
-html:not([data-tema]) .tema-ico-sistema,html:not([data-tema]) .tema-nombre-sistema{display:inline-flex}
+html[data-tema-pref="claro"] .tema-ico-claro,html[data-tema-pref="claro"] .tema-nombre-claro{display:inline-flex}
+html[data-tema-pref="oscuro"] .tema-ico-oscuro,html[data-tema-pref="oscuro"] .tema-nombre-oscuro{display:inline-flex}
+html[data-tema-pref="sistema"] .tema-ico-sistema,html[data-tema-pref="sistema"] .tema-nombre-sistema{display:inline-flex}
+html:not([data-tema-pref]) .tema-ico-sistema,html:not([data-tema-pref]) .tema-nombre-sistema{display:inline-flex}
 .tema-menu{position:fixed;z-index:210;display:flex;flex-direction:column;gap:2px;min-width:9.5rem;padding:.35rem;background:var(--crema-2);border:1px solid var(--borde);border-radius:12px;box-shadow:var(--sombra)}
 .tema-menu[hidden]{display:none}
 .tema-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.45rem .6rem;border:0;border-radius:8px;background:transparent;color:var(--tinta-suave);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;text-align:left}
@@ -4159,3 +4159,30 @@ html[data-tema="oscuro"] .hojeo-punto{background:#6E8B96}
    vivía aquí se retiró — los controles del hojeo ya toman
    --casa-e-txt/--tinta-tenue, que se voltean por token. */
 @media(max-width:900px){.hojeo-guia{display:none}}
+
+/* ================================================================
+   TERCERA PASADA DE CONTRASTE (15 dic 2026, build 20261215-22):
+   medición sobre el DOM RENDERIZADO (no sobre archivos) con los
+   estados abiertos. Causa raíz madre: data-tema guardaba la
+   PREFERENCIA («sistema») y todo el volteo oscuro por atributo
+   html[data-tema="oscuro"] jamás aplicaba en el teléfono de Juanpa
+   (sistema + prefers-color-scheme oscuro); solo aplicaban las
+   reglas @media, de menor especificidad o tapadas por reglas
+   claras posteriores. Desde esta pasada data-tema guarda el tema
+   EFECTIVO (el snippet de primer byte y tema.js resuelven
+   «sistema» contra matchMedia) y la preferencia vive en
+   data-tema-pref: un solo mecanismo de volteo, sin espejos que se
+   desincronicen. Lo de abajo cubre lo que ni con eso volteaba:
+   el formulario de .previa-tira (reglas base con hex duros) y el
+   placeholder general en oscuro. Puerta: check_contraste_oscuro
+   en qc-visible.py + medición renderizada en blog-recursos. */
+html[data-tema="oscuro"] .previa-tira form input[type="email"]{color:var(--tinta)}
+html[data-tema="oscuro"] .previa-tira form button{color:#052A1E}
+html[data-tema="oscuro"] .previa-tira form button:hover{color:#052A1E}
+html[data-tema="oscuro"] input::placeholder,html[data-tema="oscuro"] textarea::placeholder{color:var(--tinta-tenue)}
+@media (prefers-color-scheme:dark){
+  html[data-tema="sistema"] .previa-tira form input[type="email"]{color:var(--tinta)}
+  html[data-tema="sistema"] .previa-tira form button{color:#052A1E}
+  html[data-tema="sistema"] .previa-tira form button:hover{color:#052A1E}
+  html[data-tema="sistema"] input::placeholder,html[data-tema="sistema"] textarea::placeholder{color:var(--tinta-tenue)}
+}
