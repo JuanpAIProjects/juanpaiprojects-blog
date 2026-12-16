@@ -28,6 +28,7 @@
     [/Última sesión:/g, "Last session:"],
     [/(\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/g, function (m, d, mes) { return d + " " + ({ene:"Jan",feb:"Feb",mar:"Mar",abr:"Apr",may:"May",jun:"Jun",jul:"Jul",ago:"Aug",sep:"Sep",oct:"Oct",nov:"Nov",dic:"Dec"})[mes]; }],
     [/Actualizado a las/g, "Updated at"],
+    [/Actualizado hoy/g, "Updated today"],
     [/actualizado a las/g, "updated at"],
     [/Último cierre/g, "Last close"],
     [/Ultimo cierre/g, "Last close"],

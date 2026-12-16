@@ -100,25 +100,33 @@
     }
     // SWIPE UNA POR UNA (15 dic 2026, iPhone de Juanpa): el scroll
     // nativo con momentum aventaba hasta la última página. El gesto
-    // horizontal lo lleva la casa: sigue el dedo, topado a UNA
-    // página por gesto, y solo cambia si el swipe es claro
-    // (>18% del ancho o flick rápido); si no, regresa a su página.
-    // touch-action:pan-y (estilos.css) deja el scroll vertical de
-    // la página intacto.
-    // ARBITRAJE DE GESTOS (16 dic 2026, captura de Juanpa — el
-    // escritorio «Hoy en…» no se podía recorrer: el hojeo le robaba
-    // el gesto al carril): un gesto que nace dentro de un scroller
-    // horizontal INTERNO (el escritorio, los carriles de la nota del
-    // día, Los 10, la tabla de Mercados, cualquier [data-scroll-propio]
-    // o .mv-carrusel — la detección es GENÉRICA por overflow, no una
-    // lista de clases) es DEL CARRIL mientras el carril tenga
-    // recorrido en esa dirección: la casa lo conduce a mano, sin
-    // scroll nativo — sin encadenamiento ni momentum que robe el
-    // gesto ni aviente páginas. Si el carril ya está en su borde en
-    // esa dirección, el gesto es del hojeo. Y el hojeo cambia UNA
-    // página por gesto: al soltar con cambio, bloqueoGesto frena
-    // nuevos cambios de gesto hasta que la transición asienta —
-    // jamás dos páginas de un jalón. Puerta: check_gesto_hojeo.
+    // horizontal SOBRE EL HOJEO lo lleva la casa: sigue el dedo,
+    // topado a UNA página por gesto, y solo cambia si el swipe es
+    // claro (>18% del ancho o flick rápido); si no, regresa a su
+    // página. touch-action:pan-y (estilos.css) deja el scroll
+    // vertical de la página intacto.
+    // ARBITRAJE NATIVO DE GESTOS (16 dic 2026, VIDEO de Juanpa —
+    // la conducción manual quedó PROHIBIDA): la pasada anterior
+    // «conducía» el carril interno escribiendo su scrollLeft desde
+    // JS en cada touchmove, peleando con el scroll nativo de iOS:
+    // las tarjetas se sobreponían con efecto fantasma durante el
+    // gesto. Eso se RETIRÓ por completo. Ahora
+    // el arbitraje lo hace el NAVEGADOR: todo carril interno es un
+    // scroller nativo con touch-action:pan-x pan-y y
+    // overscroll-behavior-x:contain (estilos.css y el espejo inline
+    // de index.html), y cuando el gesto NACE dentro de un scroller
+    // horizontal interno (detección genérica por overflow:
+    // scrollerInterno) el handler del hojeo NO TOCA el evento — ni
+    // preventDefault, ni capture, ni un solo scrollLeft —: el
+    // navegador bloquea la dirección y recorre el carril, y el
+    // encadenamiento hacia el hojeo lo contiene overscroll-behavior.
+    // El hojeo solo arbitra los gestos que nacen FUERA de un
+    // carril, y cambia UNA página por gesto (bloqueoGesto frena
+    // nuevos cambios hasta que la transición asienta). La
+    // verificación de este arbitraje exige toques REALES por CDP
+    // con capturas a mitad de gesto: los TouchEvent sintéticos
+    // despachados a los handlers NO firman gestos (lección del
+    // video de Juanpa). Puerta: check_gesto_hojeo.
     function scrollerInterno(nodo) {
       var e = nodo;
       while (e && e !== hojeo) {
@@ -129,12 +137,6 @@
         e = e.parentNode;
       }
       return null;
-    }
-    function carrilPuede(sc, dx) {
-      if (!sc) return false;
-      if (dx < 0) return sc.scrollLeft < sc.scrollWidth - sc.clientWidth - 2;
-      if (dx > 0) return sc.scrollLeft > 2;
-      return false;
     }
     var bloqueoGesto = 0;
     function marcarSwipe() {
@@ -152,35 +154,36 @@
       irA(destino);
       marcarSwipe();
     }
-    // Conduce el gesto. Devuelve true si el gesto es del carril
-    // interno (el hojeo no mueve nada); al cerrarlo, un arrastre
-    // real del carril también suprime el click fantasma.
-    function conducir(g, dx, dy) {
-      if (!g.horizontal) {
-        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return g.delCarril;
-        g.horizontal = true;
-        if (g.interno && carrilPuede(g.interno, dx)) { g.delCarril = true; g.sc0 = g.interno.scrollLeft; }
-      }
-      if (g.delCarril) {
-        var sc = g.interno, max = sc.scrollWidth - sc.clientWidth;
-        sc.scrollLeft = Math.max(0, Math.min(max, g.sc0 - dx));
-        return true;
-      }
-      return false;
+    // ¿El gesto (del PROPIO hojeo) es horizontal claro? Umbral +
+    // dominancia sobre el vertical. Los gestos que nacen en un
+    // carril interno ni siquiera llegan aquí: son del navegador.
+    function esHorizontal(g, dx, dy) {
+      if (g.horizontal) return true;
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return false;
+      g.horizontal = true;
+      return true;
+    }
+    // Cierre de un gesto que nació en un carril interno: la casa no
+    // movió nada durante el gesto; solo suprime el click fantasma
+    // si el carril SÍ se recorrió (lectura de scrollLeft, jamás
+    // escritura — escribirlo era la conducción prohibida).
+    function cerrarCarril(g) {
+      if (g.interno && Math.abs(g.interno.scrollLeft - g.sc0) > 8) marcarSwipe();
     }
     var gesto = null;
     hojeo.addEventListener("pointerdown", function (ev) {
       if (ev.pointerType === "touch") return; // touch va por eventos touch (abajo)
       if (ev.pointerType === "mouse" && ev.button !== 0) return;
+      var sc = scrollerInterno(ev.target);
       gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: performance.now(),
                 desde: activa, horizontal: false,
-                interno: scrollerInterno(ev.target), delCarril: false, sc0: 0 };
+                interno: sc, delCarril: !!sc, sc0: sc ? sc.scrollLeft : 0 };
     });
     hojeo.addEventListener("pointermove", function (ev) {
       if (!gesto || ev.pointerId !== gesto.id) return;
+      if (gesto.delCarril) return; // arbitraje nativo: el hojeo no toca este evento
       var dx = ev.clientX - gesto.x0, dy = ev.clientY - gesto.y0;
-      if (conducir(gesto, dx, dy)) { ev.preventDefault(); return; }
-      if (!gesto.horizontal) return;
+      if (!esHorizontal(gesto, dx, dy)) return;
       if (!gesto.capturado) { gesto.capturado = true; try { hojeo.setPointerCapture(ev.pointerId); } catch (e) {} }
       ev.preventDefault();
       var w = hojeo.clientWidth || 1;
@@ -191,9 +194,9 @@
     function cerrarGesto(ev) {
       if (!gesto || ev.pointerId !== gesto.id) return;
       var g = gesto; gesto = null;
+      if (g.delCarril) { cerrarCarril(g); return; }
       if (!g.horizontal) return;
       var dx = ev.clientX - g.x0;
-      if (g.delCarril) { if (Math.abs(dx) > 8) marcarSwipe(); return; }
       cerrarConBloqueo(g, dx, Math.max(1, performance.now() - g.t0));
     }
     hojeo.addEventListener("pointerup", cerrarGesto);
@@ -202,16 +205,17 @@
     hojeo.addEventListener("touchstart", function (ev) {
       if (ev.touches.length !== 1) { tg = null; return; }
       var tc = ev.touches[0];
+      var sc = scrollerInterno(ev.target);
       tg = { x0: tc.clientX, y0: tc.clientY, t0: performance.now(), desde: activa, horizontal: false,
-             interno: scrollerInterno(ev.target), delCarril: false, sc0: 0 };
+             interno: sc, delCarril: !!sc, sc0: sc ? sc.scrollLeft : 0 };
     }, { passive: true });
     hojeo.addEventListener("touchmove", function (ev) {
       if (!tg) return;
+      if (tg.delCarril) return; // arbitraje nativo: ni preventDefault ni scrollLeft — el navegador recorre el carril
       var tc = ev.touches[0];
       var dx = tc.clientX - tg.x0, dy = tc.clientY - tg.y0;
-      if (conducir(tg, dx, dy)) { ev.preventDefault(); return; }
-      if (!tg.horizontal) return;
-      ev.preventDefault(); // sin scroll nativo: no hay momentum que regrese ni que aviente
+      if (!esHorizontal(tg, dx, dy)) return;
+      ev.preventDefault(); // gesto del hojeo: sin scroll nativo, no hay momentum que regrese ni que aviente
       var w = hojeo.clientWidth || 1;
       var destino = tg.desde * w - dx;
       var min = Math.max(0, (tg.desde - 1) * w), max = Math.min((paginas.length - 1) * w, (tg.desde + 1) * w);
@@ -220,11 +224,11 @@
     function cerrarTouch(ev) {
       if (!tg) return;
       var g = tg; tg = null;
+      if (g.delCarril) { cerrarCarril(g); return; }
       if (!g.horizontal) return;
       var tc = (ev.changedTouches && ev.changedTouches[0]) || null;
       if (!tc) return;
       var dx = tc.clientX - g.x0;
-      if (g.delCarril) { if (Math.abs(dx) > 8) marcarSwipe(); return; }
       cerrarConBloqueo(g, dx, Math.max(1, performance.now() - g.t0));
     }
     hojeo.addEventListener("touchend", cerrarTouch);
@@ -592,14 +596,14 @@
           linea: corta(u.texto, 170),
           cuando: (u.fecha ? fechaRio(u.fecha) : "") + (u.hora ? " · " + u.hora : "") });
       });
-      var selloSeg = document.getElementById("mosaico-sello");
-      if (selloSeg) {
-        var candSeg = [];
-        Object.keys(segs).forEach(function (k) { var s2 = segs[k]; (Array.isArray(s2 && s2.actualizaciones) ? s2.actualizaciones : []).forEach(function (a) { if (a && a.fecha) candSeg.push(a.fecha + " " + (a.hora || "")); }); if (s2 && s2.cierre && s2.cierre.fecha) candSeg.push(s2.cierre.fecha + " " + (s2.cierre.hora || "")); });
-        if (ed && Array.isArray(ed.seguimiento)) ed.seguimiento.forEach(function (h) { if (h && h.hora) candSeg.push((ed.fecha || "") + " " + h.hora); });
-        candSeg.sort();
-        if (candSeg.length) { var cu = candSeg[candSeg.length - 1].split(" "); selloSeg.textContent = "· Última actualización: " + (cu[0] ? fechaRio(cu[0]) : "") + (cu[1] ? " · " + cu[1] : ""); }
-      }
+      // El sello #mosaico-sello NO se escribe aquí (16 dic 2026,
+      // video de Juanpa): pertenece al escritorio «Hoy en…» y su
+      // ÚNICO pintor es pintarDesdeTemasHoy, desde el «generado»
+      // vigente de temas-hoy.json. Este pintor (En seguimiento) lo
+      // sobrescribía con la última fecha de seguimientos — el
+      // teléfono mostró «15 dic · 10:21» sobre un escritorio de
+      // hoy — según qué promesa resolviera última. Puerta:
+      // check_temas_hoy (e): un solo escritor del sello.
       if (!tarjetas.length) { var tg0 = document.getElementById("temas-grid"); if (!tg0 || !tg0.children.length) seccion.hidden = true; return; }
       // COMPACTO SIN HUECOS (10 dic 2026): con 1–2 tarjetas la
       // cuadrícula se compacta a una columna contenida; jamás una
@@ -696,9 +700,18 @@
     if (!grid) return;
     var sello = document.getElementById("mosaico-sello");
     if (sello) {
+      // SELLO ÚNICO (16 dic 2026): sale SOLO del «generado» vigente
+      // de temas-hoy.json — fecha Y hora de la corrida que lo
+      // selló. Si el generado no es de hoy, el sello dice su fecha
+      // real, jamás un «hoy» prestado (y la edición ya reprobó en
+      // origen por la puerta de temas-hoy). Ningún otro pintor
+      // escribe este sello: check_temas_hoy (e) lo vigila.
+      var hoyRef = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
       var g = String(th.generado || "");
       var hora = g.length >= 16 ? g.slice(11, 16) : "";
-      sello.textContent = "· Actualizado hoy" + (hora ? " · " + hora : "");
+      sello.textContent = (g.slice(0, 10) === hoyRef)
+        ? "· Actualizado hoy" + (hora ? " · " + hora : "")
+        : "· Actualizado: " + fechaRio(g.slice(0, 10)) + (hora ? " · " + hora : "");
     }
     var html = TEMAS_DESK.map(function (tema) {
       var piezas = ((th.temas[tema.id] || {}).piezas) || [];

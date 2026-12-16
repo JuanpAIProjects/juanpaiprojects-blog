@@ -4177,7 +4177,7 @@ html[data-tema="oscuro"] .hojeo-punto{background:#6E8B96}
 .casa-card-casa{display:block;font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.35rem}.casa-a .casa-card-casa{color:var(--casa-a-txt,#00343F)}.casa-e .casa-card-casa{color:var(--casa-e-txt,#6B1F2A)}.casa-i .casa-card-casa{color:var(--casa-i-txt,#0A5E73)}.casa-o .casa-card-casa{color:var(--casa-o-txt,#1D6A4A)}.casa-u .casa-card-casa{color:var(--casa-u-txt,#7C5A0B)}.buscador-vertodo{color:var(--verde);font-weight:800}
 
 /* Fusión mercados (15 dic 2026) */
-.cinta-items{touch-action:pan-x pan-y}.cinta-ver{margin-top:.55rem}.cinta-ver a{font-weight:800;color:var(--casa-e-txt,#6B1F2A);text-decoration:none}.cinta-ver a:hover{text-decoration:underline}
+.cinta-items{touch-action:pan-x pan-y;overscroll-behavior-x:contain}.cinta-ver{margin-top:.55rem}.cinta-ver a{font-weight:800;color:var(--casa-e-txt,#6B1F2A);text-decoration:none}.cinta-ver a:hover{text-decoration:underline}
 
 /* Estandarización y pulido (15 dic 2026, auditoría maníaca) */
 /* 15 dic 2026 (contraste): el override de .hojeo-ind/.hojeo-txt que
@@ -4240,8 +4240,14 @@ html[data-tema="oscuro"] input::placeholder,html[data-tema="oscuro"] textarea::p
    main.js (scrollerInterno) le da el gesto al carril mientras
    tenga recorrido; fuera del hojeo el scroll nativo basta.
    ================================================================ */
+/* ARBITRAJE NATIVO (16 dic 2026, video de Juanpa): todo scroller
+   horizontal interno declara su touch-action y contiene su
+   encadenamiento — el navegador arbitra el gesto y el handler del
+   hojeo ni lo toca. La conducción por JS quedó prohibida
+   (check_gesto_hojeo). */
+[data-scroll-propio] { touch-action: pan-x pan-y; overscroll-behavior-x: contain; }
 @media (max-width: 620px) {
-  .carril-h { display: flex !important; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 0.7rem; padding-bottom: 6px; }
+  .carril-h { display: flex !important; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; overscroll-behavior-x: contain; gap: 0.7rem; padding-bottom: 6px; }
   .carril-h::-webkit-scrollbar { display: none; }
   .carril-h > * { flex: 0 0 86%; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
 }

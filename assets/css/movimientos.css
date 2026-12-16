@@ -18,6 +18,8 @@
   scroll-padding-left: 0.2rem;
   padding: 0.2rem 0.2rem 0.7rem;
   -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior-x: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--acento, #1D6A4A) transparent;
 }
