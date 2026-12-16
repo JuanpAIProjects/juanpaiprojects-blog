@@ -105,22 +105,83 @@
     // (>18% del ancho o flick rápido); si no, regresa a su página.
     // touch-action:pan-y (estilos.css) deja el scroll vertical de
     // la página intacto.
+    // ARBITRAJE DE GESTOS (16 dic 2026, captura de Juanpa — el
+    // escritorio «Hoy en…» no se podía recorrer: el hojeo le robaba
+    // el gesto al carril): un gesto que nace dentro de un scroller
+    // horizontal INTERNO (el escritorio, los carriles de la nota del
+    // día, Los 10, la tabla de Mercados, cualquier [data-scroll-propio]
+    // o .mv-carrusel — la detección es GENÉRICA por overflow, no una
+    // lista de clases) es DEL CARRIL mientras el carril tenga
+    // recorrido en esa dirección: la casa lo conduce a mano, sin
+    // scroll nativo — sin encadenamiento ni momentum que robe el
+    // gesto ni aviente páginas. Si el carril ya está en su borde en
+    // esa dirección, el gesto es del hojeo. Y el hojeo cambia UNA
+    // página por gesto: al soltar con cambio, bloqueoGesto frena
+    // nuevos cambios de gesto hasta que la transición asienta —
+    // jamás dos páginas de un jalón. Puerta: check_gesto_hojeo.
+    function scrollerInterno(nodo) {
+      var e = nodo;
+      while (e && e !== hojeo) {
+        if (e.nodeType === 1 && e.clientWidth !== undefined) {
+          var cs = window.getComputedStyle(e);
+          if ((cs.overflowX === "auto" || cs.overflowX === "scroll") && e.scrollWidth > e.clientWidth + 4) return e;
+        }
+        e = e.parentNode;
+      }
+      return null;
+    }
+    function carrilPuede(sc, dx) {
+      if (!sc) return false;
+      if (dx < 0) return sc.scrollLeft < sc.scrollWidth - sc.clientWidth - 2;
+      if (dx > 0) return sc.scrollLeft > 2;
+      return false;
+    }
+    var bloqueoGesto = 0;
+    function marcarSwipe() {
+      hojeo.dataset.recienSwipe = "1";
+      setTimeout(function () { delete hojeo.dataset.recienSwipe; }, 350);
+    }
+    function cerrarConBloqueo(g, dx, dt) {
+      var w = hojeo.clientWidth || 1;
+      var claro = Math.abs(dx) > w * 0.18 || (Math.abs(dx) > 36 && Math.abs(dx) / dt > 0.45);
+      var destino = claro ? g.desde + (dx < 0 ? 1 : -1) : g.desde;
+      if (destino !== g.desde) {
+        if (performance.now() < bloqueoGesto) destino = g.desde;
+        else bloqueoGesto = performance.now() + 550;
+      }
+      irA(destino);
+      marcarSwipe();
+    }
+    // Conduce el gesto. Devuelve true si el gesto es del carril
+    // interno (el hojeo no mueve nada); al cerrarlo, un arrastre
+    // real del carril también suprime el click fantasma.
+    function conducir(g, dx, dy) {
+      if (!g.horizontal) {
+        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return g.delCarril;
+        g.horizontal = true;
+        if (g.interno && carrilPuede(g.interno, dx)) { g.delCarril = true; g.sc0 = g.interno.scrollLeft; }
+      }
+      if (g.delCarril) {
+        var sc = g.interno, max = sc.scrollWidth - sc.clientWidth;
+        sc.scrollLeft = Math.max(0, Math.min(max, g.sc0 - dx));
+        return true;
+      }
+      return false;
+    }
     var gesto = null;
     hojeo.addEventListener("pointerdown", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest(".mv-carrusel, [data-scroll-propio]")) return;
       if (ev.pointerType === "touch") return; // touch va por eventos touch (abajo)
       if (ev.pointerType === "mouse" && ev.button !== 0) return;
       gesto = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: performance.now(),
-                desde: activa, horizontal: false };
+                desde: activa, horizontal: false,
+                interno: scrollerInterno(ev.target), delCarril: false, sc0: 0 };
     });
     hojeo.addEventListener("pointermove", function (ev) {
       if (!gesto || ev.pointerId !== gesto.id) return;
       var dx = ev.clientX - gesto.x0, dy = ev.clientY - gesto.y0;
-      if (!gesto.horizontal) {
-        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-        gesto.horizontal = true;
-        try { hojeo.setPointerCapture(ev.pointerId); } catch (e) {}
-      }
+      if (conducir(gesto, dx, dy)) { ev.preventDefault(); return; }
+      if (!gesto.horizontal) return;
+      if (!gesto.capturado) { gesto.capturado = true; try { hojeo.setPointerCapture(ev.pointerId); } catch (e) {} }
       ev.preventDefault();
       var w = hojeo.clientWidth || 1;
       var destino = gesto.desde * w - dx;
@@ -131,30 +192,25 @@
       if (!gesto || ev.pointerId !== gesto.id) return;
       var g = gesto; gesto = null;
       if (!g.horizontal) return;
-      var dx = ev.clientX - g.x0, dt = Math.max(1, performance.now() - g.t0);
-      var w = hojeo.clientWidth || 1;
-      var claro = Math.abs(dx) > w * 0.18 || (Math.abs(dx) > 36 && Math.abs(dx) / dt > 0.45);
-      irA(claro ? g.desde + (dx < 0 ? 1 : -1) : g.desde);
-      hojeo.dataset.recienSwipe = "1";
-      setTimeout(function () { delete hojeo.dataset.recienSwipe; }, 350);
+      var dx = ev.clientX - g.x0;
+      if (g.delCarril) { if (Math.abs(dx) > 8) marcarSwipe(); return; }
+      cerrarConBloqueo(g, dx, Math.max(1, performance.now() - g.t0));
     }
     hojeo.addEventListener("pointerup", cerrarGesto);
     hojeo.addEventListener("pointercancel", cerrarGesto);
     var tg = null;
     hojeo.addEventListener("touchstart", function (ev) {
-      if (ev.target && ev.target.closest && ev.target.closest(".mv-carrusel, [data-scroll-propio]")) { tg = null; return; }
       if (ev.touches.length !== 1) { tg = null; return; }
       var tc = ev.touches[0];
-      tg = { x0: tc.clientX, y0: tc.clientY, t0: performance.now(), desde: activa, horizontal: false };
+      tg = { x0: tc.clientX, y0: tc.clientY, t0: performance.now(), desde: activa, horizontal: false,
+             interno: scrollerInterno(ev.target), delCarril: false, sc0: 0 };
     }, { passive: true });
     hojeo.addEventListener("touchmove", function (ev) {
       if (!tg) return;
       var tc = ev.touches[0];
       var dx = tc.clientX - tg.x0, dy = tc.clientY - tg.y0;
-      if (!tg.horizontal) {
-        if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-        tg.horizontal = true;
-      }
+      if (conducir(tg, dx, dy)) { ev.preventDefault(); return; }
+      if (!tg.horizontal) return;
       ev.preventDefault(); // sin scroll nativo: no hay momentum que regrese ni que aviente
       var w = hojeo.clientWidth || 1;
       var destino = tg.desde * w - dx;
@@ -167,12 +223,9 @@
       if (!g.horizontal) return;
       var tc = (ev.changedTouches && ev.changedTouches[0]) || null;
       if (!tc) return;
-      var dx = tc.clientX - g.x0, dt = Math.max(1, performance.now() - g.t0);
-      var w = hojeo.clientWidth || 1;
-      var claro = Math.abs(dx) > w * 0.18 || (Math.abs(dx) > 36 && Math.abs(dx) / dt > 0.45);
-      irA(claro ? g.desde + (dx < 0 ? 1 : -1) : g.desde);
-      hojeo.dataset.recienSwipe = "1";
-      setTimeout(function () { delete hojeo.dataset.recienSwipe; }, 350);
+      var dx = tc.clientX - g.x0;
+      if (g.delCarril) { if (Math.abs(dx) > 8) marcarSwipe(); return; }
+      cerrarConBloqueo(g, dx, Math.max(1, performance.now() - g.t0));
     }
     hojeo.addEventListener("touchend", cerrarTouch);
     hojeo.addEventListener("touchcancel", cerrarTouch);
@@ -2341,7 +2394,7 @@
       var g = grupos[clave];
       return (
         '<div class="archivo-grupo' + (gi > 0 && !buscando ? ' archivo-cerrado' : '') + '"><h2 class="archivo-mes"' + (gi > 0 && !buscando ? ' data-archivo-toggle="1" role="button" tabindex="0"' : '') + '>' + esc(g.titulo) + (gi > 0 && !buscando ? ' <span class="archivo-flecha" aria-hidden="true">▾</span>' : '') + "</h2>" +
-        '<div class="lista-posts">' + g.posts.map(filaPost).join("") + "</div></div>"
+        '<div class="lista-posts carril-h">' + g.posts.map(filaPost).join("") + "</div></div>"
       );
     }).join("");
   }

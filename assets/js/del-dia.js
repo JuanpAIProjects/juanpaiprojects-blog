@@ -49,7 +49,7 @@
       }
       if (!tarjetas.length) return;
       alguno = true;
-      html += '<h2 style="font-family:\'Archivo\',sans-serif;margin:1.6rem 0 .2rem;">' + esc(fechaBonita(d.fecha)) + '</h2><div class="dd-rejilla">' + tarjetas.join("") + "</div>";
+      html += '<div class="dd-dia"><h2 style="font-family:\'Archivo\',sans-serif;margin:0 0 .2rem;">' + esc(fechaBonita(d.fecha)) + '</h2><div class="dd-rejilla">' + tarjetas.join("") + "</div></div>";
     });
     cont.innerHTML = html;
     vacio.hidden = alguno;

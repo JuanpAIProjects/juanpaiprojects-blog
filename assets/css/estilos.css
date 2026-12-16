@@ -4229,3 +4229,19 @@ html[data-tema="oscuro"] input::placeholder,html[data-tema="oscuro"] textarea::p
 .sig-casa-i{color:var(--casa-i-txt)}
 .sig-casa-o{color:var(--casa-o-txt)}
 .sig-casa-u{color:var(--casa-u-txt)}
+
+/* ================================================================
+   CARRILES, NO MUROS — regla global (16 dic 2026, orden de Juanpa,
+   registro #97): toda serie de piezas, tarjetas, listas o filas que
+   en el teléfono se apilaba en un muro vertical interminable vive
+   en carril horizontal hojeable a <=620px (snap, sin barra, el
+   gesto de la casa). En escritorio manda la rejilla original de
+   cada contenedor. Dentro del hojeo, el arbitraje de gestos de
+   main.js (scrollerInterno) le da el gesto al carril mientras
+   tenga recorrido; fuera del hojeo el scroll nativo basta.
+   ================================================================ */
+@media (max-width: 620px) {
+  .carril-h { display: flex !important; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; gap: 0.7rem; padding-bottom: 6px; }
+  .carril-h::-webkit-scrollbar { display: none; }
+  .carril-h > * { flex: 0 0 86%; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
+}
