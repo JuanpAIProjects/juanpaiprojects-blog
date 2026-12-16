@@ -7,13 +7,13 @@
   <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
   <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>La nota del día: dato, efeméride, frase y tip del día — JuanpAI Projects</title>
-  <meta name="description" content="La nota del día: el dato, la efeméride, la frase y el tip de cada día, en un archivo que no repite ninguno. Filtra por tipo o busca una palabra.">
+  <title>La nota del día: dato, efeméride, frase, tip y la palabra del día — JuanpAI Projects</title>
+  <meta name="description" content="La nota del día: el dato, la efeméride, la frase, el tip y la palabra del día de cada día, en un archivo que no repite ninguno. Filtra por tipo o busca una palabra.">
   <link rel="canonical" href="https://juanpaiprojects.com/nota-del-dia">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
   <meta property="og:title" content="La nota del día: dato, efeméride, frase y tip del día — JuanpAI Projects">
-  <meta property="og:description" content="La nota del día: el dato, la efeméride, la frase y el tip de cada día, en un archivo que no repite ninguno.">
+  <meta property="og:description" content="La nota del día: el dato, la efeméride, la frase, el tip y la palabra del día de cada día, en un archivo que no repite ninguno.">
   <meta property="og:url" content="https://juanpaiprojects.com/nota-del-dia">
   <meta property="og:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
   <meta property="og:locale" content="es_MX">
@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="assets/css/estilos.css?v=99">
   <link rel="stylesheet" href="assets/css/idioma.css?v=3">
   <link rel="stylesheet" href="assets/css/interactivo.css?v=6">
-  <link rel="stylesheet" href="assets/css/del-dia.css?v=6">
+  <link rel="stylesheet" href="assets/css/del-dia.css?v=7">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
 
@@ -80,7 +80,7 @@
     <section class="seccion contenedor seccion-marco acento-crema">
       <p class="seccion-kicker">Archivo · La nota del día</p>
       <h1 style="font-family:'Archivo',sans-serif;">La nota del día</h1>
-      <p class="seccion-intro"><strong>La nota del día</strong>: Todos los datos, efemérides, frases y tips que ha publicado la casa, día por día. Ninguno se repite: cuando un tema ya salió, el siguiente es otro. Filtra por tipo o busca una palabra.</p>
+      <p class="seccion-intro"><strong>La nota del día</strong>: Todos los datos, efemérides, frases, tips y palabras que ha publicado la casa, día por día. Ninguno se repite: cuando un tema ya salió, el siguiente es otro. Cada día trae además <strong>la palabra del día</strong> — un término de IA, finanzas o economía explicado en lenguaje humano — y todas quedan guardadas aquí, en el archivo de palabras. Filtra por tipo o busca una palabra.</p>
       <div class="herr-busca">
         <input type="search" id="dd-busca" placeholder="Buscar en el archivo…" aria-label="Buscar en el archivo de La nota del día">
         <div class="herr-chips" role="group" aria-label="Filtrar por tipo">
@@ -89,13 +89,15 @@
           <button type="button" class="herr-chip" data-tipo="efemeride">Efemérides</button>
           <button type="button" class="herr-chip" data-tipo="frase">Frases</button>
           <button type="button" class="herr-chip" data-tipo="tip">Tips</button>
+          <button type="button" class="herr-chip" data-tipo="palabra">Palabras</button>
         </div>
       </div>
       <div id="dd-archivo"></div>
       <p id="dd-vacio" class="seccion-intro" hidden>Sin resultados con ese filtro.</p>
     </section>
   </main>
-  <script src="assets/js/del-dia.js?v=4"></script>
+  <script src="assets/js/palabra-dia.js?v=1"></script>
+  <script src="assets/js/del-dia.js?v=5"></script>
 <footer class="pie">
     <div class="contenedor pie-grid pie-grid--dos">
       <div>

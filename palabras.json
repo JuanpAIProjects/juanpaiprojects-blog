@@ -1,0 +1,519 @@
+{
+ "version": 1,
+ "lanzamiento": "2026-12-16",
+ "regla": "La palabra de una fecha es palabras[días desde 1970-01-01 (UTC) mod N]. Sin repetir en 60 días: N=64 y el índice avanza 1 por día.",
+ "palabras": [
+  {
+   "palabra": "Algoritmo",
+   "categoria": "IA",
+   "definicion": "Una receta paso a paso que una computadora sigue para resolver algo: qué mirar primero, qué hacer después y cuándo parar.",
+   "ejemplo": "El algoritmo de tu red social decide en milisegundos qué video mostrarte entre millones.",
+   "porque": "Casi todo lo que una IA «decide» empieza como un algoritmo: entender la palabra es entender quién escribió la receta.",
+   "sopa": "ALGORITMO"
+  },
+  {
+   "palabra": "Inferencia",
+   "categoria": "IA",
+   "definicion": "Lo que hace un modelo de IA cuando ya entrenó y ahora responde: toma algo nuevo y produce una predicción o un texto en segundos.",
+   "ejemplo": "Cada vez que le preguntas algo a un chatbot, pagas —en tiempo y en cómputo— una inferencia.",
+   "porque": "Las empresas de chips ganan dinero en la inferencia, no solo en el entrenamiento: es el gasto que se repite millones de veces al día.",
+   "sopa": "INFERENCIA"
+  },
+  {
+   "palabra": "Parámetros",
+   "categoria": "IA",
+   "definicion": "Los miles de millones de «perillas» internas que un modelo ajustó al entrenar; entre más parámetros, más matices puede guardar.",
+   "ejemplo": "Un modelo de 70 mil millones de parámetros no es 70 mil millones de datos: es 70 mil millones de ajustes.",
+   "porque": "Cuando un titular presume el tamaño de un modelo, está hablando de parámetros: es la medida rápida de su capacidad… y de su costo.",
+   "sopa": "PARAMETROS"
+  },
+  {
+   "palabra": "Tokenización",
+   "categoria": "Finanzas e IA",
+   "definicion": "Convertir algo real — un inmueble, una obra, un flujo de dinero — en fichas digitales que se pueden dividir, vender y mover en segundos.",
+   "ejemplo": "Un edificio de $10 millones en 10,000 tokens: puedes comprar $1,000 de edificio sin comprar el edificio.",
+   "porque": "Es donde finanzas e IA se cruzan en 2026: bancos y fondos están tokenizando activos reales, y la palabra va a sonar en todos los titulares.",
+   "sopa": "TOKENIZACION"
+  },
+  {
+   "palabra": "Alucinación",
+   "categoria": "IA",
+   "definicion": "Cuando una IA responde algo falso con total seguridad y buen tono: inventa la cita, la fecha o la cifra sin avisar que no sabe.",
+   "ejemplo": "Le pides una referencia legal y te entrega un artículo que no existe, citado perfecto.",
+   "porque": "Es la razón de oro de esta casa: toda cifra de una IA se verifica contra la fuente antes de publicarse o decidirse.",
+   "sopa": "ALUCINACION"
+  },
+  {
+   "palabra": "Sobreajuste",
+   "categoria": "IA",
+   "definicion": "Cuando un modelo memoriza los ejemplos de práctica en vez de aprender la lección: saca 10 en el examen conocido y reprueba con datos nuevos.",
+   "ejemplo": "Un sistema que predice la bolsa con el pasado perfecto suele romperse justo cuando lo usas con dinero real.",
+   "porque": "Aplica igual a personas: quien solo estudia exámenes viejos no aprendió el tema, aprendió el examen.",
+   "sopa": "SOBREAJUSTE"
+  },
+  {
+   "palabra": "Prompt",
+   "categoria": "IA",
+   "definicion": "La instrucción que le das a una IA: no es magia, es un encargo — entre más claro el encargo, mejor la entrega.",
+   "ejemplo": "«Resume esto» es un prompt flojo; «resume esto en 3 viñetas para un director financiero» es un prompt que trabaja.",
+   "porque": "Es la habilidad nueva del trabajo: saber pedirle a la máquina es saber delegar.",
+   "sopa": "PROMPT"
+  },
+  {
+   "palabra": "Contexto",
+   "categoria": "IA",
+   "definicion": "En IA, todo lo que el modelo tiene a la vista al responder: tu pregunta, la conversación previa y los documentos que le diste.",
+   "ejemplo": "Si el chatbot «olvida» lo del principio, se le acabó la ventana de contexto.",
+   "porque": "La calidad de una respuesta depende más del contexto que le das que del modelo que eliges.",
+   "sopa": "CONTEXTO"
+  },
+  {
+   "palabra": "Agente",
+   "categoria": "IA",
+   "definicion": "Una IA que no solo responde: ejecuta pasos por su cuenta — busca, compara, escribe, agenda — hasta entregar un encargo completo.",
+   "ejemplo": "Un agente no contesta «cómo reservar»: entra, compara vuelos y te deja la reserva lista para aprobar.",
+   "porque": "Es el salto de 2026: de chatbots que hablan a agentes que hacen. Esta casa opera con agentes todos los días.",
+   "sopa": "AGENTE"
+  },
+  {
+   "palabra": "Sesgo",
+   "categoria": "IA",
+   "definicion": "La inclinación escondida en los datos: si el pasado fue injusto o incompleto, el modelo aprende esa inclinación y la repite con confianza.",
+   "ejemplo": "Un modelo entrenado con currículums de una época contrata como esa época, aunque nadie se lo pida.",
+   "porque": "Ningún sistema es neutral por defecto: el sesgo se audita o se hereda.",
+   "sopa": "SESGO"
+  },
+  {
+   "palabra": "Neurona",
+   "categoria": "IA",
+   "definicion": "La unidad mínima de una red neuronal: recibe números, los pondera y pasa una señal. Sola no hace nada; en miles de millones, aprende patrones.",
+   "ejemplo": "Una neurona artificial es menos que una calculadora; la magia está en la red completa.",
+   "porque": "Entender la pieza mínima quita el misterio: la IA no piensa como un cerebro, suma como una red.",
+   "sopa": "NEURONA"
+  },
+  {
+   "palabra": "Arbitraje",
+   "categoria": "Finanzas",
+   "definicion": "Ganar con la misma cosa a dos precios: comprar barato donde está barato y vender donde está caro, al mismo tiempo.",
+   "ejemplo": "La misma acción cotiza un instante más barata en una bolsa que en otra: el arbitraje compra ahí y vende acá.",
+   "porque": "Es la fuerza que mantiene los precios parecidos en todos los mercados: si hay diferencia, alguien la cobra.",
+   "sopa": "ARBITRAJE"
+  },
+  {
+   "palabra": "Liquidez",
+   "categoria": "Finanzas",
+   "definicion": "Qué tan rápido puedes convertir algo en dinero sin regalarlo en el precio. El efectivo es liquidez perfecta; un local, no.",
+   "ejemplo": "Una acción con liquidez se vende en segundos; un terreno puede tardar un año y bajar de precio en el intento.",
+   "porque": "En crisis, la liquidez manda: no quiebra quien pierde, quiebra quien no puede pagar el viernes.",
+   "sopa": "LIQUIDEZ"
+  },
+  {
+   "palabra": "Volatilidad",
+   "categoria": "Finanzas",
+   "definicion": "Cuánto se mueve un precio, para arriba y para abajo. No dice dirección: dice nervios.",
+   "ejemplo": "Una acción tranquila se mueve 0.5% al día; una volátil, 6% — y ambas pueden terminar el mes en el mismo precio.",
+   "porque": "El VIX de La nota del día mide exactamente esto: la volatilidad que el mercado espera.",
+   "sopa": "VOLATILIDAD"
+  },
+  {
+   "palabra": "Dividendo",
+   "categoria": "Finanzas",
+   "definicion": "La parte de la ganancia que una empresa reparte en efectivo a sus accionistas, sin que vendan sus acciones.",
+   "ejemplo": "Si tienes 100 acciones y el dividendo es de $2 por acción, te caen $200 por tenerlas.",
+   "porque": "Es la renta de la bolsa: empresas maduras pagan dividendo; las que crecen prefieren reinvertirlo.",
+   "sopa": "DIVIDENDO"
+  },
+  {
+   "palabra": "Rendimiento",
+   "categoria": "Finanzas",
+   "definicion": "Lo que ganas contra lo que pusiste, en porcentaje y con tiempo: sin esas dos patas, un número de ganancia no dice nada.",
+   "ejemplo": "Ganar $1,000 suena bien; si pusiste $10,000 en un año, tu rendimiento fue 10% anual.",
+   "porque": "Toda comparación de inversiones seria se hace en rendimiento anual, nunca en pesos sueltos.",
+   "sopa": "RENDIMIENTO"
+  },
+  {
+   "palabra": "Amortización",
+   "categoria": "Finanzas",
+   "definicion": "Ir pagando una deuda en abonos que cubren interés y capital, hasta que desaparece; también es repartir el costo de algo en el tiempo.",
+   "ejemplo": "En los primeros pagos de una hipoteca casi todo es interés: la amortización al capital crece con los años.",
+   "porque": "Entender tu tabla de amortización es saber cuánto pagas de verdad por pedir prestado.",
+   "sopa": "AMORTIZACION"
+  },
+  {
+   "palabra": "Plusvalía",
+   "categoria": "Finanzas",
+   "definicion": "Lo que vale de más un activo contra lo que te costó, antes de venderlo: ganancia en papel, todavía no en la bolsa.",
+   "ejemplo": "Compraste a $100 y hoy cotiza a $140: tu plusvalía es $40… hasta que vendas.",
+   "porque": "La plusvalía no paga la renta: solo es real cuando se vende. Confundirlas es un error caro.",
+   "sopa": "PLUSVALIA"
+  },
+  {
+   "palabra": "Patrimonio",
+   "categoria": "Finanzas",
+   "definicion": "Todo lo que tienes menos todo lo que debes. El número que de verdad dice si avanzas.",
+   "ejemplo": "Casa de $2 millones con deuda de $1.2 millones: tu patrimonio en esa casa es $800 mil, no $2 millones.",
+   "porque": "La casa lo mide igual en los negocios y en lo personal: el patrimonio es el marcador, el ingreso es solo el juego.",
+   "sopa": "PATRIMONIO"
+  },
+  {
+   "palabra": "Presupuesto",
+   "categoria": "Finanzas",
+   "definicion": "El plan escrito del dinero antes de gastarlo: cuánto entra, cuánto sale y a qué. Lo que no está en el presupuesto, se improvisa.",
+   "ejemplo": "Un presupuesto no es «gastar menos»: es decidir el sábado en qué se va el mes, no el día 28.",
+   "porque": "Es la herramienta menos tecnológica y más poderosa de las finanzas personales.",
+   "sopa": "PRESUPUESTO"
+  },
+  {
+   "palabra": "Cobertura",
+   "categoria": "Finanzas",
+   "definicion": "Un seguro financiero: pagas algo hoy para que, si el precio se mueve en tu contra, otro movimiento te compense.",
+   "ejemplo": "Una aerolínea compra cobertura de combustible: si el petróleo sube, su ganancia ahí paga el gasto extra.",
+   "porque": "Cobertura no es apostar al revés: es dormir tranquilo pagando una prima conocida.",
+   "sopa": "COBERTURA"
+  },
+  {
+   "palabra": "Derivado",
+   "categoria": "Finanzas",
+   "definicion": "Un contrato cuyo valor depende del precio de otra cosa — una acción, el petróleo, una tasa — sin comprar esa cosa directamente.",
+   "ejemplo": "Un futuro de maíz vale lo que valga el maíz, sin que guardes una sola tonelada en tu casa.",
+   "porque": "Los derivados mueven más dinero que las bolsas mismas: son palanca pura, para bien y para mal.",
+   "sopa": "DERIVADO"
+  },
+  {
+   "palabra": "Palanca",
+   "categoria": "Finanzas",
+   "definicion": "El apalancamiento: usar dinero prestado para hacer una posición más grande. Multiplica ganancias y pérdidas por igual.",
+   "ejemplo": "Con $10 tuyos y $90 prestados controlas $100: si sube 10%, duplicaste tu dinero; si baja 10%, lo perdiste todo.",
+   "porque": "Es la palabra detrás de casi todas las quiebras sonadas: la palanca no avisa cuando se voltea.",
+   "sopa": "PALANCA"
+  },
+  {
+   "palabra": "Flujo",
+   "categoria": "Finanzas",
+   "definicion": "El dinero que entra y sale de verdad, con fecha. Una empresa puede «ganar» en papel y quedarse sin flujo para la nómina.",
+   "ejemplo": "Vender $1 millón a crédito no es flujo; cobrarlo el viernes, sí.",
+   "porque": "Regla de la casa: el flujo manda sobre el papel. Lo vendido, lo cobrado y lo devengado son tres cosas distintas.",
+   "sopa": "FLUJO"
+  },
+  {
+   "palabra": "Utilidad",
+   "categoria": "Finanzas",
+   "definicion": "Lo que queda cuando a lo vendido le restas todos los costos y gastos. La última línea, la que cuenta.",
+   "ejemplo": "Vender mucho con utilidad cero es trabajar gratis con mucho movimiento.",
+   "porque": "En los reportes ante la SEC, la utilidad neta es la cifra que los titulares persiguen cada trimestre.",
+   "sopa": "UTILIDAD"
+  },
+  {
+   "palabra": "Inflación",
+   "categoria": "Economía",
+   "definicion": "La subida general de precios que hace que tu dinero compre menos con el tiempo, aunque el número en tu cuenta no cambie.",
+   "ejemplo": "Con inflación de 5%, los $100 de hoy compran en un año lo que hoy compran $95.",
+   "porque": "Es el impuesto que no se vota: por eso la casa sigue el IPP y el IPC en el Periódico.",
+   "sopa": "INFLACION"
+  },
+  {
+   "palabra": "Deflación",
+   "categoria": "Economía",
+   "definicion": "Lo contrario a la inflación: los precios bajan en general. Suena bien y es veneno: si todo bajará mañana, nadie compra hoy.",
+   "ejemplo": "Con deflación, las deudas pesan más cada mes porque pagas con dinero que vale más.",
+   "porque": "Los bancos centrales temen más a la deflación que a una inflación moderada: contra la primera casi no tienen herramientas.",
+   "sopa": "DEFLACION"
+  },
+  {
+   "palabra": "Estanflación",
+   "categoria": "Economía",
+   "definicion": "El peor cóctel: precios subiendo (inflación) con la economía atorada (estancamiento) y empleo débil, todo a la vez.",
+   "ejemplo": "En los años setenta, Estados Unidos tuvo filas para la gasolina y precios disparados con la economía parada.",
+   "porque": "Es la palabra que los mercados pronuncian en voz baja: contra la estanflación, subir tasas frena precios pero hunde empleo.",
+   "sopa": "ESTANFLACION"
+  },
+  {
+   "palabra": "Recesión",
+   "categoria": "Economía",
+   "definicion": "La economía encogiéndose: menos producción, menos empleo, menos ventas. En la práctica, dos trimestres seguidos cayendo es la señal clásica.",
+   "ejemplo": "En recesión no cae todo igual: lo primero que se recorta es lo que se puede posponer.",
+   "porque": "El spread de crédito de los Termómetros suele oler la recesión antes de que se declare.",
+   "sopa": "RECESION"
+  },
+  {
+   "palabra": "Arancel",
+   "categoria": "Economía",
+   "definicion": "Un impuesto a lo que entra de otro país. Lo paga primero el importador… y casi siempre termina en el precio que pagas tú.",
+   "ejemplo": "Un arancel de 25% a un auto de $400 mil no lo absorbe la fábrica extranjera: se reparte entre empresa, vendedor y comprador.",
+   "porque": "Es la palabra que movió los mercados todo 2025 y 2026: cada anuncio de arancel mueve bolsas en minutos.",
+   "sopa": "ARANCEL"
+  },
+  {
+   "palabra": "Déficit",
+   "categoria": "Economía",
+   "definicion": "Cuando sale más de lo que entra — en un gobierno, en una empresa o en una casa — durante un periodo.",
+   "ejemplo": "Un gobierno con déficit se financia con deuda: la diferencia de hoy es el interés de mañana.",
+   "porque": "Déficit no es deuda: el déficit es el hoyo del año; la deuda, la pila de todos los hoyos.",
+   "sopa": "DEFICIT"
+  },
+  {
+   "palabra": "Superávit",
+   "categoria": "Economía",
+   "definicion": "Lo contrario al déficit: entra más de lo que sale en el periodo. El excedente que luego se ahorra, se invierte o se desperdicia.",
+   "ejemplo": "Un mes con superávit personal es un mes donde tu patrimonio creció sin que vendieras nada.",
+   "porque": "La pregunta seria no es tener superávit: es a qué se asigna antes de que se evapore.",
+   "sopa": "SUPERAVIT"
+  },
+  {
+   "palabra": "Monopolio",
+   "categoria": "Economía",
+   "definicion": "Un solo vendedor para todo un mercado: sin competencia, pone el precio y las condiciones.",
+   "ejemplo": "Si en tu ciudad solo una empresa vende gas, no comparas precios: aceptas el suyo.",
+   "porque": "Los gobiernos crean agencias antimonopolio porque el mercado solo no se corrige cuando queda un solo jugador.",
+   "sopa": "MONOPOLIO"
+  },
+  {
+   "palabra": "Demanda",
+   "categoria": "Economía",
+   "definicion": "Cuánto quiere comprar la gente a cada precio. No es deseo suelto: es deseo con dinero y disposición de pagar.",
+   "ejemplo": "Baja el precio de los boletos y la demanda sube: la fila es la demanda haciéndose visible.",
+   "porque": "Toda la economía se resume en su baile con la oferta: el precio es donde se ponen de acuerdo.",
+   "sopa": "DEMANDA"
+  },
+  {
+   "palabra": "Oferta",
+   "categoria": "Economía",
+   "definicion": "Cuánto están dispuestos a vender los productores a cada precio. Si algo escasea, la oferta es corta y el precio lo grita.",
+   "ejemplo": "Una helada recorta la oferta de aguacate y el precio sube aunque la demanda no se mueva.",
+   "porque": "Los cuellos de botella — chips, puertos, energía — son choques de oferta, y mueven la inflación.",
+   "sopa": "OFERTA"
+  },
+  {
+   "palabra": "Consumo",
+   "categoria": "Economía",
+   "definicion": "El gasto de las personas en bienes y servicios: en economías como la de Estados Unidos es cerca de 70% de todo lo que se produce.",
+   "ejemplo": "Si el consumo se enfría, se enfría la economía entera, aunque las fábricas estén bien.",
+   "porque": "Por eso los mercados leen las ventas de Walmart como si fueran un termómetro nacional.",
+   "sopa": "CONSUMO"
+  },
+  {
+   "palabra": "Correlación",
+   "categoria": "Economía",
+   "definicion": "Que dos cosas se muevan juntas. Ojo: juntas no significa que una cause la otra.",
+   "ejemplo": "El precio del petróleo y las aerolíneas suelen moverse al revés: correlación negativa, sin que uno «ordene» al otro.",
+   "porque": "Es la palabra-trampa de los titulares: correlación se vende como causa y casi nunca lo es.",
+   "sopa": "CORRELACION"
+  },
+  {
+   "palabra": "Índice",
+   "categoria": "Economía",
+   "definicion": "Un número-resumen que condensa muchos precios en uno solo para poder seguirlos: el S&P 500 resume a 500 empresas.",
+   "ejemplo": "Cuando «la bolsa subió 1%», en realidad subió un índice: 500 empresas resumidas en una cifra.",
+   "porque": "La portada de este Periódico vive de índices: son el pulso rápido del día.",
+   "sopa": "INDICE"
+  },
+  {
+   "palabra": "Inversión",
+   "categoria": "Economía",
+   "definicion": "Poner dinero hoy en algo que esperas que valga más o produzca más mañana, aceptando el riesgo de que no.",
+   "ejemplo": "Plantar un árbol de aguacate es inversión: gastas hoy, cosechas en años.",
+   "porque": "Invertir no es apostar: hay análisis, plazo y una razón. Lo demás es casino con corbata.",
+   "sopa": "INVERSION"
+  },
+  {
+   "palabra": "Emprender",
+   "categoria": "Negocios",
+   "definicion": "Empezar algo propio aceptando la incertidumbre: sin sueldo seguro, con la recompensa — y el golpe — completos para ti.",
+   "ejemplo": "Emprender no es «ser tu propio jefe»: es ser tu propio jefe, tu contador y tu primero en no cobrar.",
+   "porque": "Es la apuesta de esta casa: sistemas que operan solos para que el tiempo quede libre para emprender.",
+   "sopa": "EMPRENDER"
+  },
+  {
+   "palabra": "Franquicia",
+   "categoria": "Negocios",
+   "definicion": "El derecho a abrir un negocio ya probado, con su marca y su manual, pagando una cuota y regalías por usarlo.",
+   "ejemplo": "Una franquicia de café te vende el letrero, el menú y el método; el local, el personal y el riesgo son tuyos.",
+   "porque": "Es emprender con red: menos invento, menos margen, más probabilidad de no morir el primer año.",
+   "sopa": "FRANQUICIA"
+  },
+  {
+   "palabra": "Inventario",
+   "categoria": "Negocios",
+   "definicion": "Todo lo que un negocio tiene guardado para vender o usar. Dinero dormido en forma de cosas.",
+   "ejemplo": "Una tienda con inventario de más tiene su ganancia acostada en la bodega, sin venderse.",
+   "porque": "El inventario que no rota es efectivo disfrazado de mercancía: por eso se cuenta y se audita.",
+   "sopa": "INVENTARIO"
+  },
+  {
+   "palabra": "Logística",
+   "categoria": "Negocios",
+   "definicion": "El arte de que las cosas lleguen: comprar, mover, guardar y entregar a tiempo y al menor costo.",
+   "ejemplo": "La logística es invisible cuando funciona: solo se nota el día que el camión no llegó.",
+   "porque": "En eventos y en comercio, la logística es el negocio detrás del negocio.",
+   "sopa": "LOGISTICA"
+  },
+  {
+   "palabra": "Hacienda",
+   "categoria": "Economía",
+   "definicion": "En México, la autoridad que cobra los impuestos y gasta el dinero público; por extensión, las finanzas del gobierno.",
+   "ejemplo": "Cuando Hacienda anuncia un paquete económico, está diciendo cuánto cobrará y en qué gastará el país.",
+   "porque": "Sus decisiones de tasas e impuestos mueven desde el tipo de cambio hasta tu recibo de nómina.",
+   "sopa": "HACIENDA"
+  },
+  {
+   "palabra": "Impuesto",
+   "categoria": "Economía",
+   "definicion": "Lo que el gobierno cobra por ley sobre ingresos, consumo o patrimonio para pagar lo público. No es opcional ni negociable en la ventanilla.",
+   "ejemplo": "El IVA es un impuesto al consumo: lo pagas en cada compra aunque no lo veas desglosado.",
+   "porque": "Toda discusión de impuestos es, en el fondo, una discusión de qué tamaño de gobierno queremos pagar.",
+   "sopa": "IMPUESTO"
+  },
+  {
+   "palabra": "Pensión",
+   "categoria": "Finanzas",
+   "definicion": "El ingreso periódico para cuando dejas de trabajar: lo construyes durante décadas o lo cobra otro por ti.",
+   "ejemplo": "Tu pensión no se decide a los 60: se decidió con cada aportación desde los 25.",
+   "porque": "Es la inversión de plazo más largo que harás: por eso el interés compuesto es su mejor aliado.",
+   "sopa": "PENSION"
+  },
+  {
+   "palabra": "Auditoría",
+   "categoria": "Negocios",
+   "definicion": "Revisar con evidencia que los números digan la verdad: cuentas, procesos y controles, papel por papel.",
+   "ejemplo": "Una auditoría no busca culpables: busca que lo que dice el reporte sea lo que pasó.",
+   "porque": "Esta casa audita todo lo que publica: si una cifra no se puede auditar, no sale.",
+   "sopa": "AUDITORIA"
+  },
+  {
+   "palabra": "Nómina",
+   "categoria": "Negocios",
+   "definicion": "La lista y el pago de los sueldos. En casi todo negocio de servicios es el gasto más grande y el menos recortable.",
+   "ejemplo": "La nómina no espera: sale cada semana haya evento o no haya evento.",
+   "porque": "Por eso el flujo se planea alrededor de la nómina, y no al revés.",
+   "sopa": "NOMINA"
+  },
+  {
+   "palabra": "Balance",
+   "categoria": "Finanzas",
+   "definicion": "La foto financiera de un negocio en un día: lo que tiene, lo que debe y lo que es de los dueños. Activos = pasivos + capital.",
+   "ejemplo": "Un balance es una foto; el flujo, la película. Para juzgar un negocio necesitas los dos.",
+   "porque": "Los reportes ante la SEC traen el balance completo: JUANPANALISIS lo lee antes que el titular.",
+   "sopa": "BALANCE"
+  },
+  {
+   "palabra": "Chatbot",
+   "categoria": "IA",
+   "definicion": "Un programa con el que conversas por texto o voz: entiende tu mensaje y responde. Los de hoy corren sobre modelos de lenguaje enormes.",
+   "ejemplo": "El chat de tu banco que «atiende» a las 3 de la mañana es un chatbot con reglas y, cada vez más, con IA.",
+   "porque": "Fue la puerta de entrada de la IA al público en 2022; los agentes son su evolución.",
+   "sopa": "CHATBOT"
+  },
+  {
+   "palabra": "Modelo",
+   "categoria": "IA",
+   "definicion": "En IA, el programa ya entrenado que hace las predicciones o genera el texto: el cerebro empaquetado que responde cuando le hablas.",
+   "ejemplo": "GPT, Muse o Gemini son modelos: lo que cambia entre versiones es cómo entrenaron y qué tan bien responden.",
+   "porque": "Cuando eliges una IA, eliges un modelo: su entrenamiento es su carácter.",
+   "sopa": "MODELO"
+  },
+  {
+   "palabra": "Vector",
+   "categoria": "IA",
+   "definicion": "Una lista de números que representa algo — una palabra, una foto, un cliente — para que la computadora pueda medir qué tan parecido es a otra cosa.",
+   "ejemplo": "Dos textos con vectores cercanos hablan de lo mismo, aunque no compartan ni una palabra.",
+   "porque": "Es el truco detrás de los buscadores con IA: comparan vectores, no palabras sueltas.",
+   "sopa": "VECTOR"
+  },
+  {
+   "palabra": "Automatizar",
+   "categoria": "Negocios",
+   "definicion": "La automatización: que un sistema haga solo el trabajo repetible, con reglas claras, mientras tú haces lo que solo tú puedes hacer.",
+   "ejemplo": "Facturar, recordar pagos y armar el reporte de cada semana: eso se automatiza; decidir, no.",
+   "porque": "Es la filosofía completa de JUANPOPERA: proyectos que operan solos.",
+   "sopa": "AUTOMATIZAR"
+  },
+  {
+   "palabra": "Hipoteca",
+   "categoria": "Finanzas",
+   "definicion": "Un crédito para comprar un inmueble donde el inmueble mismo queda de garantía: si no pagas, el banco se lo queda.",
+   "ejemplo": "Una hipoteca a 20 años puede costar en intereses otra media casa: la tasa manda más que el plazo.",
+   "porque": "Es la deuda más común y la más larga: se firma con calculadora en mano o se paga el doble.",
+   "sopa": "HIPOTECA"
+  },
+  {
+   "palabra": "Divisa",
+   "categoria": "Economía",
+   "definicion": "La moneda de otro país — dólar, euro, yen — y su precio contra la tuya: el tipo de cambio.",
+   "ejemplo": "El peso contra el dólar es la divisa que México mira cada mañana: mueve importaciones, deuda y viajes.",
+   "porque": "Cuando el dólar se mueve 1%, se mueve el precio de medio supermercado importado.",
+   "sopa": "DIVISA"
+  },
+  {
+   "palabra": "Crédito",
+   "categoria": "Finanzas",
+   "definicion": "Dinero o tiempo prestado a cambio de pagarlo después con interés: en el fondo, es confianza con precio.",
+   "ejemplo": "Una tarjeta de crédito es crédito revolvente: te presta cada mes y te cobra si no liquidas.",
+   "porque": "Tu historial de crédito es tu reputación financiera escrita: tarda años en construirse y días en romperse.",
+   "sopa": "CREDITO"
+  },
+  {
+   "palabra": "Riesgo",
+   "categoria": "Finanzas",
+   "definicion": "La posibilidad de que salga distinto a lo esperado — sobre todo, peor. No es el peligro en sí: es no saber cuánto puedes perder.",
+   "ejemplo": "Riesgo no es que baje: es no saber qué harás si baja la mitad.",
+   "porque": "Toda inversión seria empieza nombrando su riesgo; la que no lo nombra, lo esconde.",
+   "sopa": "RIESGO"
+  },
+  {
+   "palabra": "Capital",
+   "categoria": "Finanzas",
+   "definicion": "El dinero puesto a trabajar en un negocio: lo que los dueños arriesgan de su bolsillo.",
+   "ejemplo": "El capital es el combustible: sin él, la mejor idea se queda en servilleta.",
+   "porque": "En el balance, el capital es lo que quedaría si se pagara todo lo que se debe.",
+   "sopa": "CAPITAL"
+  },
+  {
+   "palabra": "Margen",
+   "categoria": "Finanzas",
+   "definicion": "La tajada que queda de cada peso vendido después de costos: margen bruto, operativo, neto — cada uno descuenta más.",
+   "ejemplo": "Vender $100 con margen neto de 10% deja $10: el otro $90 fue costo de existir.",
+   "porque": "Los negocios no quiebran por vender poco: quiebran por margen que no alcanza.",
+   "sopa": "MARGEN"
+  },
+  {
+   "palabra": "Mercado",
+   "categoria": "Economía",
+   "definicion": "El lugar — físico o digital — donde compradores y vendedores se encuentran y los precios nacen de su forcejeo.",
+   "ejemplo": "No hay «el precio justo» guardado en un cajón: el mercado lo descubre cada día, a gritos o a clics.",
+   "porque": "Es la palabra madre de este Periódico: todo lo demás son sus apellidos.",
+   "sopa": "MERCADO"
+  },
+  {
+   "palabra": "Interés",
+   "categoria": "Finanzas",
+   "definicion": "El precio del dinero prestado: lo que pagas por usar dinero ajeno o lo que te pagan por prestar el tuyo, en porcentaje y por tiempo.",
+   "ejemplo": "Un crédito de $10,000 al 12% anual cuesta $1,200 de interés en un año, además del capital.",
+   "porque": "Es la cifra que mueve al mundo: la Fed sube o baja tasas y todo — hipotecas, bolsas, el dólar — se reacomoda.",
+   "sopa": "INTERES"
+  },
+  {
+   "palabra": "Bonos",
+   "categoria": "Finanzas",
+   "definicion": "Papelitos de deuda: le prestas a un gobierno o empresa y te devuelve con intereses en fecha fija. El bono a 10 años es el termómetro favorito del mercado.",
+   "ejemplo": "Cuando el bono a 10 años paga 4.84%, ese número compite contra cada acción del mundo.",
+   "porque": "La portada los sigue a diario: el rendimiento del bono es el precio mundial del dinero.",
+   "sopa": "BONOS"
+  },
+  {
+   "palabra": "Escasez",
+   "categoria": "Economía",
+   "definicion": "Que no alcanza para todos al precio actual: lo escaso se encarece, lo abundante se abarata.",
+   "ejemplo": "Hay escasez de chips y sobran coches parados en las plantas: así de literal mueve precios.",
+   "porque": "Casi todo precio raro — aguacate, boletos, chips — se explica con una escasez en alguna parte de la cadena.",
+   "sopa": "ESCASEZ"
+  },
+  {
+   "palabra": "Eficiencia",
+   "categoria": "Negocios",
+   "definicion": "Lograr lo mismo con menos: menos tiempo, menos dinero, menos pasos. La obsesión silenciosa de todo negocio que dura.",
+   "ejemplo": "Si un reporte toma 4 horas y pasa a tomar 10 minutos, la eficiencia te regaló 3 horas y media de vida.",
+   "porque": "Es la métrica que no sale en titulares y decide qué empresas sobreviven la década.",
+   "sopa": "EFICIENCIA"
+  }
+ ]
+}

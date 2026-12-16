@@ -100,3 +100,36 @@ html[data-tema="oscuro"] .dd-tarjeta.dd-sabias{border-top-color:var(--dorado)}
 html[data-tema="oscuro"] .herr-busca input[type="search"], html[data-tema="oscuro"] #dd-busca{background:var(--crema-2);color:var(--tinta);border-color:var(--tinta)}
 html[data-tema="oscuro"] .herr-chip{color:var(--tinta);border-color:var(--tinta)}
 html[data-tema="oscuro"] .herr-chip.activo{background:var(--tinta);color:var(--crema)}
+
+/* LA PALABRA DEL DÍA (16 dic 2026): tarjeta con el vino de
+   JUANPERIODICO — su casa es La nota del día. En oscuro, la variante
+   clara del vino medida en la pasada de contraste (-20):
+   #E79AAB = 5.63:1 sobre la superficie oscura. */
+.dd-tarjeta.dd-palabra { border-top-color:#6B1F2A; }
+.dd-palabra .dd-tipo { color:#6B1F2A; }
+.dd-palabra-nombre { margin:0 0 .15rem; font-family:"Archivo",sans-serif; font-size:1.35rem; font-weight:800; line-height:1.15; color:var(--tinta); }
+.dd-palabra-extra { margin:.55rem 0 0; font-size:.9rem; line-height:1.5; }
+.dd-palabra-extra strong { color:#6B1F2A; }
+@media (prefers-color-scheme: dark){
+ .dd-tarjeta.dd-palabra{border-top-color:#E79AAB}
+ .dd-palabra .dd-tipo{color:#E79AAB}
+ .dd-palabra-extra strong{color:#E79AAB}
+}
+html[data-tema="oscuro"] .dd-tarjeta.dd-palabra{border-top-color:#E79AAB}
+html[data-tema="oscuro"] .dd-palabra .dd-tipo{color:#E79AAB}
+html[data-tema="oscuro"] .dd-palabra-extra strong{color:#E79AAB}
+
+/* ICONOS DE PIEZA Y DE CATEGORÍA (16 dic 2026): SVG propio de la
+   casa, trazo currentColor, junto al rótulo de cada tarjeta de La
+   nota del día. El enlace de interconexión de la palabra viste el
+   turquesa de JUANPINGENIO — la casa a la que pitchea — con su
+   variante oscura medida (#6FD3E7). */
+.dd-icono { display:inline-flex; margin-right:.35rem; vertical-align:-.22rem; }
+.dd-icono svg { width:17px; height:17px; }
+.dd-palabra-enlace { margin:.65rem 0 0; font-size:.9rem; font-weight:600; line-height:1.45; }
+.dd-palabra-enlace a { color:#0A5E73; text-decoration:none; }
+.dd-palabra-enlace a:hover { text-decoration:underline; text-underline-offset:3px; }
+@media (prefers-color-scheme: dark){
+ .dd-palabra-enlace a{color:#6FD3E7}
+}
+html[data-tema="oscuro"] .dd-palabra-enlace a{color:#6FD3E7}
