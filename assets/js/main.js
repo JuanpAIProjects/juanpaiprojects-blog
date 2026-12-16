@@ -2762,7 +2762,6 @@
     var hayArchivo = document.getElementById("archivo-lista");
     pintarPrincipal();
     pintarRelojSesion();
-    pintarCinta();
     pintarMercado();
     pintarTickers();
     pintarPulso();
