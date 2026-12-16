@@ -3084,7 +3084,7 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
 .mv-tarjeta:nth-child(10){animation-delay:.45s}
 .mv-tarjeta[hidden]{display:none}
 .btn-ver-todos{display:inline-block;margin-top:.9rem;font:inherit;font-weight:700;font-size:.92rem;color:var(--verde);background:none;border:1.5px solid var(--verde);border-radius:99px;padding:.5rem 1.1rem;cursor:pointer}
-.btn-ver-todos:hover{background:var(--verde);color:#fff}
+.btn-ver-todos:hover{background:var(--verde);color:var(--crema)}
 .fila-oculta{display:none}
 .archivo-cerrado .lista-posts{display:none}
 .archivo-mes[data-archivo-toggle]{cursor:pointer}
@@ -4126,12 +4126,15 @@ html[data-tema="oscuro"] .acento-coral { --acento: #FFA08A; }
 @media (prefers-reduced-motion:reduce){.hojeo{transition:none}}
 .hojeo::-webkit-scrollbar{display:none}
 .hojeo-pagina{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
-.hojeo-ind{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.5rem .6rem;margin:.2rem 0 .45rem;border:1px solid color-mix(in srgb,var(--casa-e-txt) 35%,transparent);border-radius:999px;background:color-mix(in srgb,var(--casa-e-txt) 7%,var(--crema-2))}.hojeo-guia{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--casa-e-txt)}.hojeo-txt{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}@media(max-width:620px){.hojeo-guia{display:none}.hojeo-ind{gap:.55rem}}
-.hojeo-txt{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-tenue)}
+.hojeo-ind{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.5rem .6rem;margin:.2rem 0 .45rem;border:1px solid color-mix(in srgb,var(--casa-e-txt) 35%,transparent);border-radius:999px;background:color-mix(in srgb,var(--casa-e-txt) 7%,var(--crema-2))}.hojeo-guia{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--casa-e-txt)}.hojeo-txt{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta)}@media(max-width:620px){.hojeo-guia{display:none}.hojeo-ind{gap:.55rem}}
+.hojeo-txt{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta)}
 .hojeo-puntos{display:inline-flex;gap:.45rem}
 .hojeo-punto{width:26px;height:5px;border-radius:99px;background:var(--borde)}
 .hojeo-punto.activo{background:var(--casa-e)}
-.hojeo-punto{cursor:pointer}.hojeo-flecha{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid color-mix(in srgb,var(--casa-e-txt) 45%,transparent);border-radius:999px;background:var(--crema-2);color:var(--casa-e-txt);font-size:1.25rem;line-height:1;cursor:pointer}.hojeo-flecha:hover{background:var(--hover)}
+.hojeo-punto{cursor:pointer}.hojeo-flecha{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid color-mix(in srgb,var(--casa-e-txt) 65%,transparent);border-radius:999px;background:var(--crema-2);color:var(--casa-e-txt);font-size:1.25rem;line-height:1;cursor:pointer}.hojeo-flecha:hover{background:var(--hover)}.hojeo-flecha[disabled]{opacity:.55;cursor:default}
+/* Oscuro: el punto inactivo del hojeo con --borde media 1.53:1 sobre la superficie; sube a un tono que se distingue (>=3:1) sin competir con el activo. */
+html[data-tema="oscuro"] .hojeo-punto{background:#6E8B96}
+@media (prefers-color-scheme:dark){html[data-tema="sistema"] .hojeo-punto{background:#6E8B96}}
 /* — Casas: héroe y tarjetas — */
 .casa-hero{padding:2rem 0 1.2rem}
 .casa-hero h1{font-family:var(--titular);font-weight:900;font-size:clamp(2rem,5.4vw,3rem);line-height:1.05;color:var(--casa-txt,var(--tinta))}
