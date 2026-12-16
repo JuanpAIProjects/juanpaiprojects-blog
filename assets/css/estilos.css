@@ -2395,6 +2395,15 @@ html[data-lang="en"] .masthead-tag { min-height: 7.2rem; }
   gap: 1.1rem;
 }
 
+/* HIDDEN MANDA (16 dic 2026, registro #95): el atributo hidden debe
+   ganarle al display de la clase — sin esta regla la cuadrícula del
+   héroe se quedaba VISIBLE sobre el escritorio «Hoy en…» aunque el
+   pintor la ocultara (duplicaba piezas del Post del día y del río
+   dentro de la página 3 del hojeo y la inflaba ~1,000 px). */
+.mosaico-grid[hidden] {
+  display: none;
+}
+
 /* JuanpApertura compacta (10 dic 2026): con 1–2 tarjetas la
    cuadrícula se contiene a una columna; sin huecos. */
 .mosaico-grid.mosa-compacto {
