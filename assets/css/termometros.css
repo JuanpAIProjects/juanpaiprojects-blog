@@ -69,3 +69,18 @@ html { scroll-padding-top: 160px; }
 @keyframes tmEntra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .tm-tarjeta{animation:tmEntra var(--mov-dur-entrada,450ms) var(--mov-ease-entrada,cubic-bezier(0.05,0.7,0.1,1))}
 @media (prefers-reduced-motion: reduce){.tm-tarjeta{animation:none}}
+
+/* ESPEJO POR ATRIBUTO (15 dic 2026, contraste): las reglas oscuras de
+   esta hoja vivian solo en @media (prefers-color-scheme: dark); con
+   el tema OSCURO forzado a mano y el sistema en claro nunca
+   aplicaban y los hex claros quedaban sobre el fondo oscuro. El
+   mismo conjunto se aplica ahora por html[data-tema="oscuro"],
+   espejo del bloque de la media query. */
+html[data-tema="oscuro"] .tm-chip{background:var(--crema-3);color:var(--tinta)}
+html[data-tema="oscuro"] .tm-marca-kalshi, html[data-tema="oscuro"] .tm-marca-curva, html[data-tema="oscuro"] .tm-marca-cape, html[data-tema="oscuro"] .tm-marca-credito{background:var(--tinta)}
+html[data-tema="oscuro"] .tm-marca-kalshi::after, html[data-tema="oscuro"] .tm-marca-curva::after, html[data-tema="oscuro"] .tm-marca-cape::after, html[data-tema="oscuro"] .tm-marca-credito::after{background:var(--tinta)}
+html[data-tema="oscuro"] .tm-marca-poly{background:var(--verde)}
+html[data-tema="oscuro"] .tm-marca-poly::after{background:var(--verde)}
+html[data-tema="oscuro"] .tm-marca-vix{background:var(--coral)}
+html[data-tema="oscuro"] .tm-marca-vix::after{background:var(--coral)}
+html[data-tema="oscuro"] .tm-zona{filter:brightness(0.55) saturate(0.85)}

@@ -70,6 +70,8 @@
  .dd-tarjeta.dd-frase{border-top-color:var(--verde)}
  .dd-tipo{color:var(--tinta)}
  .dd-efemeride .dd-tipo{color:var(--coral)}
+ .dd-sabias .dd-tipo{color:var(--dorado)}
+ .dd-tarjeta.dd-sabias{border-top-color:var(--dorado)}
  
  .herr-busca input[type="search"],#dd-busca{background:var(--crema-2);color:var(--tinta);border-color:var(--tinta)}
  .herr-chip{color:var(--tinta);border-color:var(--tinta)}
@@ -81,3 +83,20 @@ html { scroll-padding-top: 160px; }
 
 .dd-tarjeta.dd-sabias { border-top-color:#B98A1C; }
 .dd-sabias .dd-tipo { color:#8a650f; }
+
+/* ESPEJO POR ATRIBUTO (15 dic 2026, contraste): las reglas oscuras de
+   esta hoja vivian solo en @media (prefers-color-scheme: dark); con
+   el tema OSCURO forzado a mano y el sistema en claro nunca
+   aplicaban y los hex claros quedaban sobre el fondo oscuro. El
+   mismo conjunto se aplica ahora por html[data-tema="oscuro"],
+   espejo del bloque de la media query. */
+html[data-tema="oscuro"] .dd-tarjeta{background:var(--crema-2);border-color:var(--borde);border-top-color:var(--tinta)}
+html[data-tema="oscuro"] .dd-tarjeta.dd-efemeride{border-top-color:var(--coral)}
+html[data-tema="oscuro"] .dd-tarjeta.dd-frase{border-top-color:var(--verde)}
+html[data-tema="oscuro"] .dd-tipo{color:var(--tinta)}
+html[data-tema="oscuro"] .dd-efemeride .dd-tipo{color:var(--coral)}
+html[data-tema="oscuro"] .dd-sabias .dd-tipo{color:var(--dorado)}
+html[data-tema="oscuro"] .dd-tarjeta.dd-sabias{border-top-color:var(--dorado)}
+html[data-tema="oscuro"] .herr-busca input[type="search"], html[data-tema="oscuro"] #dd-busca{background:var(--crema-2);color:var(--tinta);border-color:var(--tinta)}
+html[data-tema="oscuro"] .herr-chip{color:var(--tinta);border-color:var(--tinta)}
+html[data-tema="oscuro"] .herr-chip.activo{background:var(--tinta);color:var(--crema)}

@@ -2747,6 +2747,14 @@ a.mosa-tarjeta:hover .mosa-titulo { color: var(--verde-oscuro); }
   --verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;
   --coral:#FFA08A;--dorado:#DFA92E;
   --cabecera-fondo:rgba(4,32,40,0.97);
+  /* Casas: mismo volteo que el bloque html[data-tema="oscuro"]
+     (15 dic 2026); el claro forzado lo restablece su bloque de
+     atributo, de mayor especificidad. */
+  --casa-a:#4E93A5;--casa-a-txt:#8FC7D1;
+  --casa-e:#C06B77;--casa-e-txt:#E79AAB;
+  --casa-i:#4FB3CC;--casa-i-txt:#6FD3E7;
+  --casa-o:#3FA97C;--casa-o-txt:#63D199;
+  --casa-u:#C9A227;--casa-u-txt:#DFA92E;
  }
  body{background:var(--crema);color:var(--tinta)}
  /* Superficies duras (hex que no voltea con las variables) */
@@ -3308,6 +3316,19 @@ html[data-tema="oscuro"]{
   --borde:#33555F;--borde-suave:#33555F;--hover:#0B3A45;
   --verde:#63D199;--verde-oscuro:#4FBF85;--verde-claro:#5CC48D;
   --coral:#FFA08A;--dorado:#DFA92E;--cabecera-fondo:rgba(4,32,40,0.97);
+  /* CASAS EN OSCURO (15 dic 2026, causa raíz del contraste): los
+     tokens --casa-* y --casa-*-txt se voltean AQUÍ, en la raíz del
+     tema, con la variante clara de cada casa — antes solo se
+     volteaba --casa-txt dentro de .casa-x y todo uso directo del
+     token (mancheta, hojeo, tarjetas-pitch) quedaba a 1.1–2.4:1
+     sobre el fondo oscuro. Texto (--casa-*-txt): ≥5.6:1 sobre
+     #0B3A45; gráfico/filete (--casa-*): ≥3.2:1. Puerta de
+     contraste en qc-visible.py. */
+  --casa-a:#4E93A5;--casa-a-txt:#8FC7D1;
+  --casa-e:#C06B77;--casa-e-txt:#E79AAB;
+  --casa-i:#4FB3CC;--casa-i-txt:#6FD3E7;
+  --casa-o:#3FA97C;--casa-o-txt:#63D199;
+  --casa-u:#C9A227;--casa-u-txt:#DFA92E;
 }
 html[data-tema="claro"]{
   --crema:#EFE6D5;--crema-2:#F8F3E6;--crema-3:#E9DFC6;--hover:#F4EDDB;
@@ -3315,6 +3336,14 @@ html[data-tema="claro"]{
   --dorado:#7C5A0B;--verde:#1D6A4A;--verde-oscuro:#144E35;--verde-claro:#2E7D5B;
   --coral:#C02812;--sobre-tinta:#C9D8CE;--sobre-tinta-tenue:#93ACA0;
   --borde:#D8CBA9;--borde-suave:#E2D7B9;--cabecera-fondo:rgba(239,230,213,0.97);
+  /* Casas en claro explícito: mismos valores que :root, asentados
+     aquí para que el volteo de la media query (sistema oscuro)
+     nunca se cuele a un claro forzado (15 dic 2026). */
+  --casa-a:#00343F;--casa-a-txt:#00343F;
+  --casa-e:#6B1F2A;--casa-e-txt:#6B1F2A;
+  --casa-i:#0E7C9B;--casa-i-txt:#0A5E73;
+  --casa-o:#1D6A4A;--casa-o-txt:#1D6A4A;
+  --casa-u:#C79A1B;--casa-u-txt:#7C5A0B;
 }
 /* Bandas invertidas y superficies duras con tema OSCURO explícito
    (espejo de las reglas de la media query, para sistema claro) */
@@ -4024,21 +4053,28 @@ html { scroll-padding-top: 7rem; }
 /* Tema oscuro: los acentos oscuros se aclaran para que el marco
    se siga leyendo sobre el fondo tinta (mismo criterio que el
    resto de la hoja: la variable manda, no el hex suelto). */
-html[data-tema="oscuro"] .acento-teal { --acento: #4E93A5; }
-html[data-tema="oscuro"] .acento-verde { --acento: #3FA97C; }
-html[data-tema="oscuro"] .acento-menta { --acento: #4FB3CC; }
-html[data-tema="oscuro"] .acento-dorado { --acento: #C9A227; }
-html[data-tema="oscuro"] .acento-crema { --acento: #8A7B52; }
-html[data-tema="oscuro"] .acento-vino { --acento: #C06B77; }
-html[data-tema="oscuro"] .acento-coral { --acento: #E4573D; }
+/* 15 dic 2026 (contraste medido): la paleta oscura anterior quedaba
+   bajo AA como TEXTO sobre la superficie (vino 3.29:1, teal 3.54:1,
+   coral 3.36:1, crema 2.95:1 sobre #0B3A45) — el kicker de cada
+   .seccion-marco es texto. Desde hoy el acento oscuro de cada casa
+   ES su variante clara de texto (--casa-*-txt): una sola paleta
+   oscura por casa, ≥5.6:1 sobre #0B3A45 en los siete acentos.
+   Puerta de contraste en qc-visible.py. */
+html[data-tema="oscuro"] .acento-teal { --acento: #8FC7D1; }
+html[data-tema="oscuro"] .acento-verde { --acento: #63D199; }
+html[data-tema="oscuro"] .acento-menta { --acento: #6FD3E7; }
+html[data-tema="oscuro"] .acento-dorado { --acento: #DFA92E; }
+html[data-tema="oscuro"] .acento-crema { --acento: #C9B98A; }
+html[data-tema="oscuro"] .acento-vino { --acento: #E79AAB; }
+html[data-tema="oscuro"] .acento-coral { --acento: #FFA08A; }
 @media (prefers-color-scheme: dark) {
-  html[data-tema="sistema"] .acento-teal { --acento: #4E93A5; }
-  html[data-tema="sistema"] .acento-verde { --acento: #3FA97C; }
-  html[data-tema="sistema"] .acento-menta { --acento: #4FB3CC; }
-  html[data-tema="sistema"] .acento-dorado { --acento: #C9A227; }
-  html[data-tema="sistema"] .acento-crema { --acento: #8A7B52; }
-  html[data-tema="sistema"] .acento-vino { --acento: #C06B77; }
-  html[data-tema="sistema"] .acento-coral { --acento: #E4573D; }
+  html[data-tema="sistema"] .acento-teal { --acento: #8FC7D1; }
+  html[data-tema="sistema"] .acento-verde { --acento: #63D199; }
+  html[data-tema="sistema"] .acento-menta { --acento: #6FD3E7; }
+  html[data-tema="sistema"] .acento-dorado { --acento: #DFA92E; }
+  html[data-tema="sistema"] .acento-crema { --acento: #C9B98A; }
+  html[data-tema="sistema"] .acento-vino { --acento: #E79AAB; }
+  html[data-tema="sistema"] .acento-coral { --acento: #FFA08A; }
 }
 .buscador.seccion-acento { border-top: 3px solid var(--acento, var(--tinta)); }
 
@@ -4063,18 +4099,10 @@ html[data-tema="oscuro"] .acento-coral { --acento: #E4573D; }
 .casa-i{--casa:var(--casa-i);--casa-txt:var(--casa-i-txt)}
 .casa-o{--casa:var(--casa-o);--casa-txt:var(--casa-o-txt)}
 .casa-u{--casa:var(--casa-u);--casa-txt:var(--casa-u-txt)}
-html[data-tema="oscuro"] .casa-a{--casa-txt:#8FC7D1}
-html[data-tema="oscuro"] .casa-e{--casa-txt:#E79AAB}
-html[data-tema="oscuro"] .casa-i{--casa-txt:#6FD3E7}
-html[data-tema="oscuro"] .casa-o{--casa-txt:#63D199}
-html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
-@media (prefers-color-scheme:dark){
-  html[data-tema="sistema"] .casa-a{--casa-txt:#8FC7D1}
-  html[data-tema="sistema"] .casa-e{--casa-txt:#E79AAB}
-  html[data-tema="sistema"] .casa-i{--casa-txt:#6FD3E7}
-  html[data-tema="sistema"] .casa-o{--casa-txt:#63D199}
-  html[data-tema="sistema"] .casa-u{--casa-txt:#DFA92E}
-}
+/* 15 dic 2026: los volteos por clase que vivían aquí se retiraron —
+   el volteo vive UNA sola vez en los tokens --casa-*/--casa-*-txt
+   de la raíz del tema (bloques html[data-tema] y media query), y
+   --casa-txt lo hereda por la regla de arriba en los tres temas. */
 /* — Botón órbita (sustituye al botón de texto del menú) — */
 .orbita-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid color-mix(in srgb,var(--dorado) 50%,transparent);border-radius:12px;background:color-mix(in srgb,var(--dorado) 11%,transparent);color:var(--dorado);cursor:pointer;order:2;flex:none}
 .orbita-btn:hover{background:var(--hover)}
@@ -4098,12 +4126,12 @@ html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
 @media (prefers-reduced-motion:reduce){.hojeo{transition:none}}
 .hojeo::-webkit-scrollbar{display:none}
 .hojeo-pagina{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
-.hojeo-ind{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.5rem .6rem;margin:.2rem 0 .45rem;border:1px solid color-mix(in srgb,#6B1F2A 35%,transparent);border-radius:999px;background:color-mix(in srgb,#6B1F2A 7%,var(--crema-2))}.hojeo-guia{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6B1F2A}.hojeo-txt{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}@media(max-width:620px){.hojeo-guia{display:none}.hojeo-ind{gap:.55rem}}
+.hojeo-ind{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.5rem .6rem;margin:.2rem 0 .45rem;border:1px solid color-mix(in srgb,var(--casa-e-txt) 35%,transparent);border-radius:999px;background:color-mix(in srgb,var(--casa-e-txt) 7%,var(--crema-2))}.hojeo-guia{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--casa-e-txt)}.hojeo-txt{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}@media(max-width:620px){.hojeo-guia{display:none}.hojeo-ind{gap:.55rem}}
 .hojeo-txt{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-tenue)}
 .hojeo-puntos{display:inline-flex;gap:.45rem}
 .hojeo-punto{width:26px;height:5px;border-radius:99px;background:var(--borde)}
 .hojeo-punto.activo{background:var(--casa-e)}
-.hojeo-punto{cursor:pointer}.hojeo-flecha{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid color-mix(in srgb,#6B1F2A 45%,transparent);border-radius:999px;background:var(--crema-2);color:#6B1F2A;font-size:1.25rem;line-height:1;cursor:pointer}.hojeo-flecha:hover{background:var(--hover)}
+.hojeo-punto{cursor:pointer}.hojeo-flecha{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid color-mix(in srgb,var(--casa-e-txt) 45%,transparent);border-radius:999px;background:var(--crema-2);color:var(--casa-e-txt);font-size:1.25rem;line-height:1;cursor:pointer}.hojeo-flecha:hover{background:var(--hover)}
 /* — Casas: héroe y tarjetas — */
 .casa-hero{padding:2rem 0 1.2rem}
 .casa-hero h1{font-family:var(--titular);font-weight:900;font-size:clamp(2rem,5.4vw,3rem);line-height:1.05;color:var(--casa-txt,var(--tinta))}
@@ -4124,6 +4152,7 @@ html[data-tema="oscuro"] .casa-u{--casa-txt:#DFA92E}
 .cinta-items{touch-action:pan-x pan-y}.cinta-ver{margin-top:.55rem}.cinta-ver a{font-weight:800;color:var(--casa-e-txt,#6B1F2A);text-decoration:none}.cinta-ver a:hover{text-decoration:underline}
 
 /* Estandarización y pulido (15 dic 2026, auditoría maníaca) */
-html[data-tema="oscuro"] .hojeo-ind{background:#123B47;border-color:#33555F}
-html[data-tema="oscuro"] .hojeo-txt{color:#C9D8CE}
+/* 15 dic 2026 (contraste): el override de .hojeo-ind/.hojeo-txt que
+   vivía aquí se retiró — los controles del hojeo ya toman
+   --casa-e-txt/--tinta-tenue, que se voltean por token. */
 @media(max-width:900px){.hojeo-guia{display:none}}

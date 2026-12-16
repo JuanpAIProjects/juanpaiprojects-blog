@@ -187,3 +187,11 @@ html { scroll-padding-top: 160px; }
 /* La sparkline del detalle al toque: la misma serie de la cara,
    desplegada grande junto al porqué. */
 .mv-spark-grande { width: 100%; height: auto; display: block; margin-bottom: 0.4rem; }
+
+/* ESPEJO POR ATRIBUTO (15 dic 2026, contraste): las reglas oscuras de
+   esta hoja vivian solo en @media (prefers-color-scheme: dark); con
+   el tema OSCURO forzado a mano y el sistema en claro nunca
+   aplicaban y los hex claros quedaban sobre el fondo oscuro. El
+   mismo conjunto se aplica ahora por html[data-tema="oscuro"],
+   espejo del bloque de la media query. */
+html[data-tema="oscuro"] .mv-tarjeta{background:var(--crema-2);border-color:var(--borde)}
