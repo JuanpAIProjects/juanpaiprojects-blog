@@ -28,6 +28,14 @@
    la de Netlify) nunca tapan el último contenido de ninguna página. */
 main{padding-bottom:3.5rem}
 @media (max-width:620px){.int-bloque{padding:1rem}.int-opciones{gap:.8rem .7rem}.int-btn{padding:.55rem .9rem}main{padding-bottom:5rem}}
+/* Carril del universo curado (cierre 16 dic 2026, registro #98):
+   .int-opciones nació con flex-wrap:wrap (rejilla de píldoras) y esta
+   hoja carga DESPUÉS de estilos.css, así que su wrap le ganaba al
+   nowrap de .carril-h: las 50 opciones de Tus 10 se apilaban en un
+   muro de ~2,936 px y el carril quedaba sin recorrido. Cuando el
+   contenedor ES carril, manda el carril: sin wrap, y las píldoras a
+   su ancho natural (no al 86% de la regla genérica de paneles). */
+@media (max-width:620px){.int-opciones.carril-h{flex-wrap:nowrap}.int-opciones.carril-h>*{flex:0 0 auto}}
 
 /* TEMA OSCURO (12 dic 2026): bloques y botones nacieron con hex duros
    de la paleta clara (#FBF7EE con texto heredado crema, #00343F sobre
