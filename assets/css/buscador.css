@@ -110,3 +110,5 @@
   .buscador { padding: 1.1rem; }
   .buscador h2 { font-size: 1.3rem; }
 }
+.buscador-casa{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--casa-txt)}
+.buscador-casa .icono-casa{width:16px;height:16px}

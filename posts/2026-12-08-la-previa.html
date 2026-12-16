@@ -67,9 +67,57 @@
 .cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
 @media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
 </style>
-  <link rel="stylesheet" href="../assets/css/buscador.css?v=2">
+  <link rel="stylesheet" href="../assets/css/buscador.css?v=3">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ico-periodico" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 3.5h7.5L19.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z"/>
+      <path d="M14.5 3.5v5h5"/>
+      <rect x="8.5" y="7.2" width="4" height="3.2" fill="currentColor" stroke="none"/>
+      <path d="M8.5 13.4h7.5"/>
+      <path d="M8.5 16.2h7.5"/>
+      <path d="M8.5 19h7.5"/>
+    </g>
+  </symbol>
+  <symbol id="ico-analisis" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 15.2v-2.9"/>
+      <path d="M11 15.2V9.9"/>
+      <path d="M14 15.2V7.7"/>
+      <circle cx="11" cy="11" r="6.8"/>
+      <path d="M16 16l4.5 4.5"/>
+    </g>
+  </symbol>
+  <symbol id="ico-ingenio" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 19V7h5.4a2.6 2.6 0 1 1 5.2 0H19v3.4a2.6 2.6 0 1 0 0 5.2V19Z"/>
+    </g>
+  </symbol>
+  <symbol id="ico-opera" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+      <path d="M21 3v5h-5"/>
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+      <path d="M8 16H3v5"/>
+      <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ico-universo" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 12 5.5 6"/>
+      <path d="M12 12l6.5-6.5"/>
+      <path d="M12 12l-6 6"/>
+      <path d="M12 12l6 5.5"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="12" cy="12" r="2.3"/>
+      <circle cx="5.5" cy="6" r="1.35"/>
+      <circle cx="18.5" cy="5.5" r="1.35"/>
+      <circle cx="6" cy="18" r="1.35"/>
+      <circle cx="18" cy="17.5" r="1.35"/>
+    </g>
+  </symbol></svg>
 
   <div class="progreso" id="progreso" aria-hidden="true"></div>
 
@@ -83,11 +131,11 @@
       <span class="nav-menu">
           <button type="button" class="nav-menu-boton orbita-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel" aria-label="Menú — las cinco casas"><svg class="orbita-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg></button>
           <span class="nav-menu-panel panel-casas" id="nav-menu-panel" hidden>
-          <a class="nav-menu-item casa-a" href="/analisis"><span class="nav-menu-nombre">JUANPANALISIS</span><span class="nav-menu-desc"><span class="lg-es">analizar y decidir con datos</span><span class="lg-en">analyze and decide with data</span></span></a>
-          <a class="nav-menu-item casa-e" href="/"><span class="nav-menu-nombre">JUANPERIODICO</span><span class="nav-menu-desc"><span class="lg-es">leer el día</span><span class="lg-en">read the day</span></span></a>
-          <a class="nav-menu-item casa-i" href="/ingenio"><span class="nav-menu-nombre">JUANPINGENIO</span><span class="nav-menu-desc"><span class="lg-es">jugar y entrenar el criterio</span><span class="lg-en">play and train your judgment</span></span></a>
-          <a class="nav-menu-item casa-o" href="/opera"><span class="nav-menu-nombre">JUANPOPERA</span><span class="nav-menu-desc"><span class="lg-es">que tu proyecto opere solo</span><span class="lg-en">make your project run itself</span></span></a>
-          <a class="nav-menu-item casa-u" href="/universo"><span class="nav-menu-nombre">JUANPUNIVERSO</span><span class="nav-menu-desc"><span class="lg-es">todo el mapa en un lugar</span><span class="lg-en">the whole map in one place</span></span></a>
+          <a class="nav-menu-item casa-a" href="/analisis"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-analisis"></use></svg>JUANPANALISIS</span><span class="nav-menu-desc"><span class="lg-es">analizar y decidir con datos</span><span class="lg-en">analyze and decide with data</span></span></a>
+          <a class="nav-menu-item casa-e" href="/"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-periodico"></use></svg>JUANPERIODICO</span><span class="nav-menu-desc"><span class="lg-es">leer el día</span><span class="lg-en">read the day</span></span></a>
+          <a class="nav-menu-item casa-i" href="/ingenio"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-ingenio"></use></svg>JUANPINGENIO</span><span class="nav-menu-desc"><span class="lg-es">jugar y entrenar el criterio</span><span class="lg-en">play and train your judgment</span></span></a>
+          <a class="nav-menu-item casa-o" href="/opera"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-opera"></use></svg>JUANPOPERA</span><span class="nav-menu-desc"><span class="lg-es">que tu proyecto opere solo</span><span class="lg-en">make your project run itself</span></span></a>
+          <a class="nav-menu-item casa-u" href="/universo"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-universo"></use></svg>JUANPUNIVERSO</span><span class="nav-menu-desc"><span class="lg-es">todo el mapa en un lugar</span><span class="lg-en">the whole map in one place</span></span></a>
           </span>
         </span>
       <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
@@ -275,7 +323,7 @@
       <a href='/'>Inicio</a>
     </nav>
     <!-- SIG-PASO -->
-    <p class="sig-paso"><span class="sig-etq">Siguiente paso</span>Ya leíste el dato; ahora entrena el ojo con <a class="sig-casa sig-casa-i" href="/ingenio/sube-o-baja">JUANPINGENIO · Toro u Oso, el reto de hoy</a><span data-sig-reto></span></p>
+    <p class="sig-paso"><span class="sig-etq">Siguiente paso</span>Ya leíste el dato; ahora entrena el ojo con <a class="sig-casa sig-casa-i" href="/ingenio/sube-o-baja"><svg class="icono-casa" aria-hidden="true" focusable="false"><use href="#ico-ingenio"></use></svg>JUANPINGENIO · Toro u Oso, el reto de hoy</a><span data-sig-reto></span></p>
   </main>
 
   <footer class="pie">
@@ -289,11 +337,11 @@
       <div>
         <p class="pie-titulo">El blog</p>
         <nav class="pie-nav" aria-label="Enlaces del pie">
-          <a href='/analisis'>JUANPANALISIS</a>
-          <a href='/'>JUANPERIODICO</a>
-          <a href='/ingenio'>JUANPINGENIO</a>
-          <a href='/opera'>JUANPOPERA</a>
-          <a href='/universo'>JUANPUNIVERSO</a>
+          <a class="casa-a" href='/analisis'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-analisis"></use></svg>JUANPANALISIS</a>
+          <a class="casa-e" href='/'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-periodico"></use></svg>JUANPERIODICO</a>
+          <a class="casa-i" href='/ingenio'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-ingenio"></use></svg>JUANPINGENIO</a>
+          <a class="casa-o" href='/opera'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-opera"></use></svg>JUANPOPERA</a>
+          <a class="casa-u" href='/universo'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-universo"></use></svg>JUANPUNIVERSO</a>
           <a href='/universo/archivo'>El archivo</a>
           <a href='/universo/empieza-aqui'>Empieza aquí</a>
           <a href='/universo/ediciones'>Todas las ediciones</a>
@@ -316,7 +364,7 @@
   </footer>
 
   <script src="../assets/js/main.js?v=78"></script>
-  <script src="../assets/js/novedades.js?v=8" defer></script>
+  <script src="../assets/js/novedades.js?v=9" defer></script>
   
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
@@ -340,7 +388,7 @@
   <script defer src="https://sibforms.com/forms/end-form/build/main.js"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
-  <script src="../assets/js/buscador.js?v=1" defer></script>
+  <script src="../assets/js/buscador.js?v=2" defer></script>
 <script src="../assets/js/tema.js?v=7" defer></script>
 <script src="../assets/js/idioma.js?v=7" defer></script>
 <script src="/assets/js/siguiente-paso.js"></script>

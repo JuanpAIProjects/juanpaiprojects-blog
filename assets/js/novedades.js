@@ -107,6 +107,19 @@
       globo.textContent = n > 9 ? "9+" : String(n);
       btn.setAttribute("aria-label", n > 0 ? "Novedades: " + n + " sin leer" : "Novedades — lo nuevo del blog");
     }
+    var ICONOS_CASA = { a: "ico-analisis", e: "ico-periodico", i: "ico-ingenio", o: "ico-opera", u: "ico-universo" };
+    function casaDeUrl(url) {
+      var u = "/" + String(url || "").replace(/^\//, "");
+      if (u.indexOf("/analisis") === 0) return "a";
+      if (u.indexOf("/ingenio") === 0) return "i";
+      if (u.indexOf("/opera") === 0) return "o";
+      if (u.indexOf("/universo") === 0) return "u";
+      return "e";
+    }
+    function iconoCasa(url) {
+      var c = casaDeUrl(url);
+      return '<svg class="icono-casa" aria-hidden="true" focusable="false"><use href="#' + ICONOS_CASA[c] + '"></use></svg>';
+    }
     function pintarLista() {
       var lista = panel.querySelector(".nov-lista");
       var sello = panel.querySelector(".nov-panel-sello");
@@ -119,7 +132,7 @@
       lista.innerHTML = entradas.map(function (e) {
         var nueva = v.indexOf(e.id) < 0;
         return '<a class="nov-item' + (nueva ? " nov-item-nueva" : "") + '" href="' + esc(BASE + e.url) + '">' +
-          '<span class="nov-tipo nov-tipo-' + esc(e.tipo || "post") + '">' + esc(ETIQUETAS[e.tipo] || "Novedad") + "</span>" +
+          '<span class="nov-tipo nov-tipo-' + esc(e.tipo || "post") + '">' + iconoCasa(e.url) + esc(ETIQUETAS[e.tipo] || "Novedad") + "</span>" +
           '<span class="nov-item-titulo">' + esc(e.titulo) + "</span>" +
           (e.texto ? '<span class="nov-item-texto">' + esc(e.texto) + "</span>" : "") +
           '<span class="nov-item-fecha">' + esc(e.fecha || "") + (e.hora ? " · " + esc(e.hora) : "") + "</span></a>";

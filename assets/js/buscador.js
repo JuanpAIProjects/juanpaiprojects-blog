@@ -93,6 +93,16 @@
     return indicePromesa;
   }
 
+  var ICONOS_CASA_B = { a: "ico-analisis", e: "ico-periodico", i: "ico-ingenio", o: "ico-opera", u: "ico-universo" };
+  var NOMBRES_CASA_B = { a: "JUANPANALISIS", e: "JUANPERIODICO", i: "JUANPINGENIO", o: "JUANPOPERA", u: "JUANPUNIVERSO" };
+  function casaDeUrlB(url) {
+    var u = "/" + String(url || "").replace(/^\//, "");
+    if (u.indexOf("analisis") === 1) return "a";
+    if (u.indexOf("ingenio") === 1) return "i";
+    if (u.indexOf("opera") === 1) return "o";
+    if (u.indexOf("universo") === 1) return "u";
+    return "e";
+  }
   function tarjeta(e) {
     var a = document.createElement("a");
     a.className = "buscador-tarjeta";
@@ -106,7 +116,12 @@
     var r = document.createElement("span");
     r.className = "buscador-resumen";
     r.textContent = e.resumen || "";
-    a.appendChild(tipo); a.appendChild(t); a.appendChild(r);
+    var chip = document.createElement("span");
+    var cb = casaDeUrlB(e.url);
+    chip.className = "buscador-casa";
+    chip.style.setProperty("--casa-txt", "var(--casa-" + cb + "-txt)");
+    chip.innerHTML = '<svg class="icono-casa" aria-hidden="true" focusable="false"><use href="#' + ICONOS_CASA_B[cb] + '"></use></svg>' + NOMBRES_CASA_B[cb];
+    a.appendChild(tipo); a.appendChild(chip); a.appendChild(t); a.appendChild(r);
     return a;
   }
 

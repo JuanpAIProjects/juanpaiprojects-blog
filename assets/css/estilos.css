@@ -4116,6 +4116,22 @@ html[data-tema="oscuro"] .acento-coral { --acento: #FFA08A; }
 .panel-casas .nav-menu-item{border:1px solid color-mix(in srgb,var(--casa-txt) 45%,transparent);background:color-mix(in srgb,var(--casa-txt) 7%,transparent);margin-bottom:.45rem}
 .panel-casas .nav-menu-item:last-child{margin-bottom:0}
 .panel-casas .nav-menu-nombre{color:var(--casa-txt)}
+/* Set de iconos por casa (16 dic 2026): el icono va SIEMPRE junto al nombre
+   de su casa, en el color de texto de esa casa (--casa-txt, que se voltea
+   solo en oscuro). Sprite: assets/img/iconos-casas.svg, inline por página. */
+.icono-casa{width:20px;height:20px;flex:none;color:var(--casa-txt)}
+.nav-menu-item .icono-casa{width:22px;height:22px}
+.nav-menu-nombre{display:inline-flex;align-items:center;gap:.55rem}
+.casa-card-nombre .icono-casa{width:20px;height:20px;vertical-align:-.22em;margin-right:.45rem}
+.casa-hero h1 .icono-casa{width:.78em;height:.78em;vertical-align:-.08em;margin-right:.18em}
+.pie{--casa-a-txt:#8FC7D1;--casa-e-txt:#E79AAB;--casa-i-txt:#6FD3E7;--casa-o-txt:#63D199;--casa-u-txt:#DFA92E}
+.pie-nav a{display:inline-flex;align-items:center;gap:.4rem}
+.pie-nav .icono-casa{width:16px;height:16px}
+.nov-tipo{display:inline-flex;align-items:center;gap:.35rem}
+.nov-tipo .icono-casa{width:16px;height:16px}
+.kicker .icono-casa{width:15px;height:15px;vertical-align:-.16em;margin-right:.35rem}
+.sig-paso .icono-casa{width:16px;height:16px;vertical-align:-.18em;margin-right:.35rem}
+.sig-casa-a{--casa-txt:var(--casa-a-txt)}.sig-casa-e{--casa-txt:var(--casa-e-txt)}.sig-casa-i{--casa-txt:var(--casa-i-txt)}.sig-casa-o{--casa-txt:var(--casa-o-txt)}.sig-casa-u{--casa-txt:var(--casa-u-txt)}
 /* — Mancheta del Periódico — */
 .mancheta{border-top:3px solid var(--tinta);border-bottom:1px solid var(--tinta);padding:.9rem 0 .8rem;margin-top:.6rem;text-align:center}
 .mancheta-nombre{font-family:var(--titular);font-weight:900;font-size:clamp(2.1rem,7vw,3.4rem);line-height:1.02;letter-spacing:-.01em;color:var(--casa-e-txt)}
