@@ -763,6 +763,19 @@ def main():
 
     # TERMÓMETROS
     termo = {"fecha": hoy, "hora": hora}
+    # PRESERVACIÓN DEL BLOQUE FED (15 dic 2026, auditoría de cierre):
+    # el bloque fed solo se reconstruye si termometro.json (de La
+    # Previa) es de hoy; si es de ayer, la versión anterior de este
+    # script BORRABA el medidor de la Fed de termometros.json en
+    # silencio. Se conserva el bloque vigente, como la doctrina de
+    # preservación que La Previa aplica a valuacion/credito.
+    _termo_prev = {}
+    if (RAIZ / "termometros.json").exists():
+        try:
+            _termo_prev = json.loads(
+                (RAIZ / "termometros.json").read_text(encoding="utf-8"))
+        except Exception:
+            _termo_prev = {}
     tpath = RAIZ / "termometro.json"
     if tpath.exists():
         t = json.loads(tpath.read_text(encoding="utf-8"))
@@ -781,6 +794,10 @@ def main():
                 "hora": t.get("hora", hora),
                 "fuente": "Kalshi y Polymarket",
             }
+    if "fed" not in termo and _termo_prev.get("fed"):
+        termo["fed"] = _termo_prev["fed"]
+        print("AVISO fed: termometro.json no es de hoy; se conserva el "
+              "bloque Fed vigente de termometros.json (no se borra).")
     if vix_vivo is not None:
         termo["miedo"] = {
             "vix": round(vix_vivo, 2), "escala_max": 100, "hora": hora,

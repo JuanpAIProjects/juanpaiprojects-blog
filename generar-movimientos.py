@@ -82,6 +82,23 @@ def es_ingles(texto):
     s = " " + (texto or "").lower() + " "
     return sum(1 for w in _INGLES if w in s) >= 2
 
+
+_ES = (" el ", " la ", " los ", " las ", " del ", " una ", " que ",
+       " por ", " para ", " con ", " sus ", " más ", " tras ")
+_EN = (" the ", " of ", " to ", " and ", " in ", " on ", " for ",
+       " with ", " at ", " by ", " from ", " as ", " is ", " new ",
+       " stock ", " shares ", " market ", " hit ", " futures ")
+
+
+def parece_ingles(texto):
+    """True si el titular es inglés por palabras funcionales: más
+    marcadores ingleses que españoles. Complementa a es_ingles, que
+    exige 2 marcadores de su lista corta."""
+    s = " " + (texto or "").lower() + " "
+    en = sum(1 for w in _EN if w in s)
+    es = sum(1 for w in _ES if w in s)
+    return en >= 1 and en > es
+
 METODO = ("Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × "
           "|movimiento del día| normalizado + 0.25 × volumen total en "
           "escala logarítmica normalizado). Volumen relativo = volumen "
@@ -172,44 +189,55 @@ QUE_HACE = {
     "PFG": "Es Principal Financial Group, aseguradora estadounidense especializada en planes de retiro, pensiones e inversiones.",
     "MMYT": "Es MakeMyTrip, la agencia de viajes en línea más grande de la India: vuelos, hoteles y paquetes.",
     "TRLN": "Es Treeline Biosciences, biotecnológica en etapa clínica que desarrolla tratamientos contra el cáncer.",
+    "LKFT": "Es Lakefront Biotherapeutics, biotecnológica belga (antes Galapagos NV, renombrada en mayo de 2026) que desarrolla medicamentos de inmunología y oncología.",
+    "HIMS": "Es Hims & Hers Health, la plataforma de telemedicina que vende tratamientos por suscripción (salud sexual, cabello, peso y salud mental).",
+}
+
+# Nombres corregidos a mano cuando la fuente trae el nombre viejo de
+# una empresa renombrada (verificado contra el emisor y el mercado).
+# LKFT: Galapagos NV se renombró Lakefront Biotherapeutics NV en
+# mayo de 2026 (ticker LKFT en Nasdaq y Euronext); el perfil de
+# Finnhub aún devuelve «Galapagos NV» (leído 15 dic 2026).
+NOMBRE_CORREGIDO = {
+    "LKFT": "Lakefront Biotherapeutics NV",
 }
 
 # Traducción de industrias de Finnhub para la plantilla del «qué hace».
 INDUSTRIAS_ES = {
-    "Machinery": "la maquinaria industrial",
-    "Professional Services": "los servicios profesionales",
-    "Semiconductors": "los semiconductores",
-    "Software": "el software",
-    "Technology": "la tecnología",
-    "Biotechnology": "la biotecnología",
-    "Pharmaceuticals": "la industria farmacéutica",
-    "Banks": "la banca",
-    "Financial Services": "los servicios financieros",
-    "Oil & Gas": "el petróleo y el gas",
-    "Retail": "el comercio minorista",
-    "E-Commerce": "el comercio electrónico",
-    "Automobiles": "la industria automotriz",
-    "Aerospace & Defense": "el sector aeroespacial y de defensa",
-    "Media": "los medios y el entretenimiento",
-    "Entertainment": "el entretenimiento",
-    "Healthcare": "el sector salud",
-    "Health Care": "el sector salud",
-    "Energy": "la energía",
-    "Utilities": "los servicios públicos (electricidad y agua)",
-    "Consumer Goods": "los bienes de consumo",
-    "Food": "la industria alimentaria",
-    "Telecommunication": "las telecomunicaciones",
-    "Real Estate": "los bienes raíces",
-    "Mining": "la minería",
-    "Metals & Mining": "la minería y los metales",
-    "Chemicals": "la industria química",
-    "Transportation": "el transporte",
-    "Airlines": "las aerolíneas",
-    "Insurance": "los seguros",
-    "Internet": "los servicios de internet",
-    "Electronic Components": "los componentes electrónicos",
-    "Computer Hardware": "el hardware de cómputo",
-    "IT Services": "los servicios de tecnología de la información",
+    "Machinery": "maquinaria industrial",
+    "Professional Services": "servicios profesionales",
+    "Semiconductors": "semiconductores",
+    "Software": "software",
+    "Technology": "tecnología",
+    "Biotechnology": "biotecnología",
+    "Pharmaceuticals": "industria farmacéutica",
+    "Banks": "banca",
+    "Financial Services": "servicios financieros",
+    "Oil & Gas": "petróleo y gas",
+    "Retail": "comercio minorista",
+    "E-Commerce": "comercio electrónico",
+    "Automobiles": "industria automotriz",
+    "Aerospace & Defense": "industria aeroespacial y de defensa",
+    "Media": "medios y entretenimiento",
+    "Entertainment": "entretenimiento",
+    "Healthcare": "salud",
+    "Health Care": "salud",
+    "Energy": "energía",
+    "Utilities": "servicios públicos (electricidad y agua)",
+    "Consumer Goods": "bienes de consumo",
+    "Food": "industria alimentaria",
+    "Telecommunication": "telecomunicaciones",
+    "Real Estate": "bienes raíces",
+    "Mining": "minería",
+    "Metals & Mining": "minería y metales",
+    "Chemicals": "industria química",
+    "Transportation": "transporte",
+    "Airlines": "aerolíneas",
+    "Insurance": "seguros",
+    "Internet": "servicios de internet",
+    "Electronic Components": "componentes electrónicos",
+    "Computer Hardware": "hardware de cómputo",
+    "IT Services": "servicios de tecnología de la información",
 }
 
 
@@ -234,18 +262,55 @@ def simbolo_yahoo(simbolo):
 
 
 def chart_1mo(simbolo):
-    """Barras diarias 1mo/1d: [(fecha ET, cierre, volumen), ...]."""
+    """Barras diarias 1mo/1d: (barras, pendientes).
+
+    barras = [(fecha ET, cierre, volumen), ...] solo con cierre real.
+    pendientes = {fecha: volumen} de las barras cuyo cierre Yahoo aún
+    trae en None — la de HOY durante la tarde/noche del mismo día:
+    Yahoo ya publicó su volumen pero el cierre diario tarda en
+    asentarse en la serie (visto el 15 dic 2026: a las 21:00 ET la
+    barra del 15 traía close=None y el generador selló la sesión del
+    14 — la causa raíz de que Los 10 amanecieran un día atrás)."""
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/"
            f"{simbolo_yahoo(simbolo)}?range=1mo&interval=1d")
     d = yahoo_json(url)
     res = d["chart"]["result"][0]
     q = res["indicators"]["quote"][0]
     barras = []
+    pendientes = {}
     for t, c, v in zip(res["timestamp"], q["close"], q["volume"]):
+        fecha = datetime.fromtimestamp(t, ET).strftime("%Y-%m-%d")
         if c is not None:
-            barras.append((datetime.fromtimestamp(t, ET).strftime("%Y-%m-%d"),
-                           round(c, 4), int(v) if v else 0))
-    return barras
+            barras.append((fecha, round(c, 4), int(v) if v else 0))
+        elif v:
+            pendientes[fecha] = int(v)
+    return barras, pendientes
+
+
+def completar_barra_hoy(simbolo, barras, pendientes):
+    """Si la última barra asentada es anterior a hoy (ET) y Yahoo ya
+    trae la barra de hoy pendiente, la barra de hoy se completa con
+    la cotización de Finnhub (la ruta de la casa para el precio de
+    hoy; Yahoo manda en cierres asentados). Se valida que el cierre
+    previo de Finnhub (pc) sea el último cierre asentado de Yahoo:
+    si no cuadra, no se inventa la barra y la sesión queda en la
+    última asentada (falla visible en la corrida, no silenciosa)."""
+    hoy_et = datetime.now(ET).strftime("%Y-%m-%d")
+    if not barras or barras[-1][0] >= hoy_et or hoy_et not in pendientes:
+        return barras
+    try:
+        q = finnhub("quote", simbolo)
+    except Exception as exc:
+        print(f"  quote Finnhub falló {simbolo}: {str(exc)[:120]}")
+        return barras
+    c, pc = q.get("c"), q.get("pc")
+    if not c or not pc:
+        return barras
+    if abs(pc - barras[-1][1]) > max(0.02, 0.001 * barras[-1][1]):
+        print(f"  barra de hoy NO completada {simbolo}: pc Finnhub {pc} "
+              f"!= último cierre Yahoo {barras[-1][1]}")
+        return barras
+    return barras + [(hoy_et, round(float(c), 4), pendientes[hoy_et])]
 
 
 def finnhub(*args, timeout=60):
@@ -323,10 +388,16 @@ def resumir_titular(titular, simbolo, var, vol_rel):
         return SIN_NOTICIA
     if re.search(r"fall|drop|slide|plunge|sink|tumble|slump", tl):
         return SIN_NOTICIA
-    if es_ingles(t):
+    if es_ingles(t) or parece_ingles(t):
         # ADENDA A (15 dic 2026): un titular que solo dice que la
         # acción «se movió» NO es un porqué — centinela, y la tarjeta
         # cae a la lectura honesta de datos (falla nombrada).
+        # AMPLIACIÓN (15 dic 2026, auditoría de cierre): el conteo de
+        # palabras funcionales caza también titulares en inglés sin
+        # los marcadores clásicos (p. ej. el de un futuro del Dow o
+        # una nota inmobiliaria ajena a la empresa que Finnhub pegó
+        # como «noticia» de otro símbolo): jamás se pinta inglés crudo
+        # ni un titular que no habla de la empresa.
         return SIN_NOTICIA
     if len(t) <= 120:
         return t
@@ -458,7 +529,8 @@ def construir_candidatos():
     fallos = []
     for sim, c in candidatos.items():
         try:
-            barras = chart_1mo(sim)
+            barras, pendientes = chart_1mo(sim)
+            barras = completar_barra_hoy(sim, barras, pendientes)
         except AltoTotal:
             raise
         except Exception as exc:
@@ -489,7 +561,8 @@ def construir_candidatos():
     sesion = None
     var_mercado = None
     try:
-        barras_spy = chart_1mo("SPY")
+        barras_spy, pend_spy = chart_1mo("SPY")
+        barras_spy = completar_barra_hoy("SPY", barras_spy, pend_spy)
         if barras_spy:
             sesion = barras_spy[-1][0]
             if len(barras_spy) >= 2 and barras_spy[-2][1]:
@@ -600,6 +673,8 @@ def main():
             if perfil and perfil.get("name"):
                 nombre = perfil["name"]
             industria = (perfil or {}).get("finnhubIndustry")
+            if sim in NOMBRE_CORREGIDO:
+                nombre = NOMBRE_CORREGIDO[sim]
         except Exception as exc:
             print(f"  profile falló {sim}: {str(exc)[:120]}")
         que_hace = que_hace_de(sim, nombre, industria, cache)
@@ -615,6 +690,14 @@ def main():
                 noticia.pop("_titular"), sim,
                 c["variacion_dia_pct"], c["volumen_relativo"])
         if noticia.get("texto") == SIN_NOTICIA:
+            noticia = lectura_datos(c)
+        # PUERTA DE PORQUÉ (15 dic 2026, auditoría de cierre): un
+        # «porqué» que solo repite el dato («Sube 11.50% en la sesión,
+        # con volumen de 9.4×…») NO es un porqué. Si el texto final es
+        # exactamente esa repetición, la tarjeta cae a la lectura
+        # honesta de datos — jamás sale la repetición disfrazada.
+        if re.fullmatch(r"(Sube|Cae) [\d.,]+% en la sesión(, con volumen de [\d.,]+× su promedio de 20 días)?\.",
+                        (noticia.get("texto") or "").strip()):
             noticia = lectura_datos(c)
         if not noticia.get("fuente"):
             sin_porque.append(sim)
@@ -739,7 +822,8 @@ def escribir_valuacion(top, candidatos, ahora, sesion):
         precio = precios.get(sim)
         if precio is None:
             try:
-                barras = chart_1mo(sim)
+                barras, _pend = chart_1mo(sim)
+                barras = completar_barra_hoy(sim, barras, _pend)
                 precio = barras[-1][1] if barras else None
             except AltoTotal:
                 raise

@@ -1,283 +1,282 @@
 {
- "generado": "2026-12-14",
- "hora": "16:38",
- "sesion": "2026-12-14",
+ "generado": "2026-12-15",
+ "hora": "20:05",
+ "sesion": "2026-12-15",
  "mercadosCerrados": true,
- "rotulo": "Última sesión cerrada: 2026-12-14",
+ "rotulo": "Última sesión cerrada: 2026-12-15",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Con mezcla garantizada: al menos 2 ganadoras y 2 perdedoras si las listas las traen.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias y perfiles de Finnhub",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "IQMX",
-   "nombre": "Iqm Quantum Computers Oyj",
-   "precio": 11.25,
-   "variacion_dia_pct": 20.19,
-   "volumen": 3788817,
-   "volumen_promedio_20d": 560553,
-   "volumen_relativo": 6.76,
+   "simbolo": "RLAY",
+   "nombre": "Relay Therapeutics, Inc.",
+   "precio": 22.81,
+   "variacion_dia_pct": 16.5,
+   "volumen": 13254044,
+   "volumen_promedio_20d": 3108415,
+   "volumen_relativo": 4.26,
    "sparkline": [
-    8.72,
-    8.76,
-    8.55,
-    9.36,
-    11.25
+    19.23,
+    18.9,
+    19.3,
+    19.58,
+    22.81
    ],
-   "score": 75.22,
+   "score": 79.5,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia nueva ese día: extendió la recuperación que traía desde la colocación de €82.5 millones cerrada la semana anterior y su papel al frente del consorcio cuántico ProQure del gobierno británico. Sube 20.19% en la sesión, con volumen de 6.8× su promedio de 20 días.",
-    "fuente": "AInvest / GetNextPick, 15 dic 2026",
-    "url": "https://www.ainvest.com/news/from-6-point-14-to-11-point-25-iqms-14-million-win-that-is-not-revenue-2612/"
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 16.50% en la sesión, con volumen de 4.3× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": null
    },
-   "que_hace": "Iqm Quantum Computers Oyj: empresa finlandesa de computación cuántica — diseña y fabrica computadoras cuánticas superconductoras para centros de investigación y gobiernos."
+   "que_hace": "Relay Therapeutics, Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "PRM",
-   "nombre": "Perimeter Solutions, Inc.",
-   "precio": 31.5,
-   "variacion_dia_pct": 11.5,
-   "volumen": 10628254,
-   "volumen_promedio_20d": 1132884,
-   "volumen_relativo": 9.38,
+   "simbolo": "GRAL",
+   "nombre": "Grail Inc",
+   "precio": 87.0,
+   "variacion_dia_pct": -11.19,
+   "volumen": 3350237,
+   "volumen_promedio_20d": 567805,
+   "volumen_relativo": 5.9,
    "sparkline": [
-    28.7,
-    29.77,
-    27.0,
-    28.25,
-    31.5
+    110.54,
+    100.54,
+    100.48,
+    97.96,
+    87.0
    ],
-   "score": 71.11,
+   "score": 70.6,
    "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sube 11.50% en la sesión, con volumen de 9.4× su promedio de 20 días.",
-    "fuente": "ChartMill",
-    "url": null
-   },
-   "que_hace": "Perimeter Solutions, Inc.: empresa del sector de la industria química que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 3,
-   "simbolo": "ORKA",
-   "nombre": "Oruka Therapeutics, Inc.",
-   "precio": 109.37,
-   "variacion_dia_pct": 16.26,
-   "volumen": 5952163,
-   "volumen_promedio_20d": 1167921,
-   "volumen_relativo": 5.1,
-   "sparkline": [
-    95.58,
-    95.6,
-    94.72,
-    94.07,
-    109.37
-   ],
-   "score": 66.98,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sube 16.26% en la sesión, con volumen de 5.1× su promedio de 20 días.",
-    "fuente": "ChartMill",
-    "url": null
-   },
-   "que_hace": "Oruka Therapeutics, Inc.: empresa del sector de la biotecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 4,
-   "simbolo": "USAR",
-   "nombre": "USA Rare Earth, Inc.",
-   "precio": 5.41,
-   "variacion_dia_pct": -15.2,
-   "volumen": 53488753,
-   "volumen_promedio_20d": 18941905,
-   "volumen_relativo": 2.82,
-   "sparkline": [
-    6.375,
-    7.07,
-    6.51,
-    6.38,
-    5.41
-   ],
-   "score": 64.3,
-   "listas": [
-    "most_actives",
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "USA Rare Earth Sets 2027 Capital Plan At ~$650M; Reaffirms 2027 Operational Targets",
-    "fuente": "Benzinga",
-    "url": null
-   },
-   "que_hace": "USA Rare Earth, Inc.: empresa del sector de la minería y los metales que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
-   "simbolo": "BRVE",
-   "nombre": "Braveheart Bio, Inc.",
-   "precio": 34.26,
-   "variacion_dia_pct": 24.45,
-   "volumen": 1642502,
-   "volumen_promedio_20d": 724753,
-   "volumen_relativo": 2.27,
-   "sparkline": [
-    27.76,
-    28.76,
-    27.99,
-    27.53,
-    34.26
-   ],
-   "score": 62.39,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 24.45% con un volumen de 2.27× su promedio de 20 días. El mercado en conjunto va -1.11% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 11.19% con un volumen de 5.9× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Braveheart Bio, Inc.: empresa del sector de la industria farmacéutica que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Grail Inc: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
-   "simbolo": "BMY",
-   "nombre": "Bristol-Myers Squibb Company",
-   "precio": 54.87,
-   "variacion_dia_pct": -8.4,
-   "volumen": 47441340,
-   "volumen_promedio_20d": 12123332,
-   "volumen_relativo": 3.91,
+   "rango": 3,
+   "simbolo": "ORCL",
+   "nombre": "Oracle Corporation",
+   "precio": 108.32,
+   "variacion_dia_pct": 9.86,
+   "volumen": 97704234,
+   "volumen_promedio_20d": 32881345,
+   "volumen_relativo": 2.97,
    "sparkline": [
-    62.08,
-    62.35,
-    61.0,
-    59.9,
-    54.87
+    99.35,
+    96.76,
+    97.18,
+    98.6,
+    108.32
    ],
-   "score": 58.93,
+   "score": 68.55,
    "listas": [
     "most_actives",
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 9.86% con un volumen de 2.97× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Vende bases de datos y la nube Oracle Cloud; crece rentando infraestructura para IA."
+  },
+  {
+   "rango": 4,
+   "simbolo": "SLS",
+   "nombre": "Sellas Life Sciences Group Inc",
+   "precio": 11.38,
+   "variacion_dia_pct": -19.63,
+   "volumen": 21091646,
+   "volumen_promedio_20d": 18192005,
+   "volumen_relativo": 1.16,
+   "sparkline": [
+    17.62,
+    16.77,
+    16.56,
+    14.16,
+    11.38
+   ],
+   "score": 66.7,
+   "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Cae 8.40% en la sesión, con volumen de 3.9× su promedio de 20 días.",
-    "fuente": "Yahoo",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 19.63% con un volumen de 1.16× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
     "url": null
    },
-   "que_hace": "Bristol-Myers Squibb Company: empresa del sector de la industria farmacéutica que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Sellas Life Sciences Group Inc: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 7,
-   "simbolo": "SKYD",
-   "nombre": "Skydance Corporation",
-   "precio": 7.74,
-   "variacion_dia_pct": 9.63,
-   "volumen": 38296592,
-   "volumen_promedio_20d": 15102900,
-   "volumen_relativo": 2.54,
+   "rango": 5,
+   "simbolo": "MANE",
+   "nombre": "Veradermics, Incorporated",
+   "precio": 147.17,
+   "variacion_dia_pct": 14.31,
+   "volumen": 1336320,
+   "volumen_promedio_20d": 466290,
+   "volumen_relativo": 2.87,
    "sparkline": [
-    6.52,
-    6.45,
-    6.93,
-    7.06,
-    7.74
+    129.7,
+    123.78,
+    127.3,
+    128.75,
+    147.17
    ],
-   "score": 53.61,
+   "score": 62.22,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sube 9.63% en la sesión, con volumen de 2.5× su promedio de 20 días.",
-    "fuente": "Yahoo",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 14.31% con un volumen de 2.87× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
     "url": null
    },
-   "que_hace": "Skydance Corporation: empresa de medios y entretenimiento que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Veradermics, Incorporated: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 8,
-   "simbolo": "LKFT",
-   "nombre": "Galapagos NV",
-   "precio": 31.98,
-   "variacion_dia_pct": -9.3,
-   "volumen": 1373643,
-   "volumen_promedio_20d": 245658,
-   "volumen_relativo": 5.59,
+   "rango": 6,
+   "simbolo": "PFE",
+   "nombre": "Pfizer Inc.",
+   "precio": 26.59,
+   "variacion_dia_pct": -4.9,
+   "volumen": 99470187,
+   "volumen_promedio_20d": 31006270,
+   "volumen_relativo": 3.21,
    "sparkline": [
-    37.76,
-    37.48,
-    36.05,
-    35.26,
-    31.98
+    28.37,
+    28.05,
+    27.82,
+    27.96,
+    26.59
    ],
-   "score": 53.28,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Lakefront Biotherapeutics NV (LKFT) Discusses Gamgertamig Data in Autoimmune Cytopenias Transcript",
-    "fuente": "SeekingAlpha",
-    "url": null
-   },
-   "que_hace": "Galapagos NV: empresa del sector de la biotecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 9,
-   "simbolo": "STLA",
-   "nombre": "Stellantis NV",
-   "precio": 3.07,
-   "variacion_dia_pct": -8.08,
-   "volumen": 77714312,
-   "volumen_promedio_20d": 48258968,
-   "volumen_relativo": 1.61,
-   "sparkline": [
-    3.24,
-    3.27,
-    3.22,
-    3.34,
-    3.07
-   ],
-   "score": 47.1,
+   "score": 60.95,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 8.08% en la sesión, con volumen de 1.6× su promedio de 20 días.",
-    "fuente": "Benzinga",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 4.90% con un volumen de 3.21× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
     "url": null
    },
-   "que_hace": "Stellantis NV: empresa del sector de la industria automotriz que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Pfizer Inc.: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 10,
-   "simbolo": "HIMS",
-   "nombre": "Hims & Hers Health, Inc.",
-   "precio": 12.05,
-   "variacion_dia_pct": -6.66,
-   "volumen": 22456160,
-   "volumen_promedio_20d": 10576563,
-   "volumen_relativo": 2.12,
+   "rango": 7,
+   "simbolo": "ACI",
+   "nombre": "Albertsons Companies, Inc.",
+   "precio": 10.58,
+   "variacion_dia_pct": -11.24,
+   "volumen": 14434743,
+   "volumen_promedio_20d": 6303165,
+   "volumen_relativo": 2.29,
    "sparkline": [
-    14.24,
-    14.2,
-    13.32,
-    12.91,
-    12.05
+    12.46,
+    12.04,
+    11.84,
+    11.92,
+    10.58
    ],
-   "score": 44.84,
+   "score": 60.91,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Hims & Hers: A 1958 Book Foreshadows A Monster 2027",
-    "fuente": "SeekingAlpha",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 11.24% con un volumen de 2.29× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
     "url": null
    },
-   "que_hace": "Hims & Hers Health, Inc.: empresa del sector de el sector salud que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Albertsons Companies, Inc.: empresa del sector de comercio minorista que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "NET",
+   "nombre": "Cloudflare, Inc.",
+   "precio": 343.54,
+   "variacion_dia_pct": 10.27,
+   "volumen": 12162777,
+   "volumen_promedio_20d": 5490185,
+   "volumen_relativo": 2.22,
+   "sparkline": [
+    349.6,
+    330.87,
+    309.43,
+    311.54,
+    343.54
+   ],
+   "score": 58.16,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 10.27% con un volumen de 2.22× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Cloudflare, Inc.: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 9,
+   "simbolo": "WRBY",
+   "nombre": "Warby Parker Inc.",
+   "precio": 19.92,
+   "variacion_dia_pct": -10.83,
+   "volumen": 7347473,
+   "volumen_promedio_20d": 3720705,
+   "volumen_relativo": 1.97,
+   "sparkline": [
+    24.5,
+    21.81,
+    23.24,
+    22.34,
+    19.92
+   ],
+   "score": 55.72,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 10.83% con un volumen de 1.97× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Warby Parker Inc.: empresa del sector de comercio minorista que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 10,
+   "simbolo": "VIRT",
+   "nombre": "Virtu Financial Inc",
+   "precio": 49.65,
+   "variacion_dia_pct": -10.56,
+   "volumen": 3081236,
+   "volumen_promedio_20d": 1343950,
+   "volumen_relativo": 2.29,
+   "sparkline": [
+    62.59,
+    59.11,
+    58.97,
+    55.51,
+    49.65
+   ],
+   "score": 54.76,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 10.56% con un volumen de 2.29× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Virtu Financial Inc: empresa del sector de servicios financieros que cotiza en bolsa en Estados Unidos."
   }
  ]
 }

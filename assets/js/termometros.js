@@ -103,8 +103,17 @@
       document.getElementById("tm-miedo-marca").style.left = clamp(vix, 0, 100) + "%";
       document.getElementById("tm-miedo-medidor").setAttribute("aria-label",
         "Índice del miedo (VIX) en " + vix + ", zona de " + zona);
+      // FECHA DEL DATO JUNTO A LA CIFRA (15 dic 2026, auditoría de
+      // cierre): el VIX de Termómetros es de FRED y llega rezagado
+      // por diseño; sin la fecha en la propia tarjeta, la portada
+      // enseñaba dos VIX distintos el mismo día (este y el del
+      // cierre en Mercados hoy) y un lector frío no podía saber
+      // cuál era de cuándo. La fecha se extrae de la fuente sellada.
+      var fechaDatoVix = "";
+      var mFecha = /dato del ([^,·]+)/.exec(d.miedo.fuente || "");
+      if (mFecha) { fechaDatoVix = " · dato del " + mFecha[1].trim(); }
       document.getElementById("tm-miedo-lectura").innerHTML =
-        "VIX <strong>" + vix.toFixed(2) + "</strong> · zona de <strong>" + zona.toLowerCase() + "</strong>";
+        "VIX <strong>" + vix.toFixed(2) + "</strong> · zona de <strong>" + zona.toLowerCase() + "</strong>" + fechaDatoVix;
       document.getElementById("tm-miedo-fuente").textContent =
         (d.miedo.fuente || "") + " · a las " + (d.miedo.hora || d.hora || "");
       registrarConteo(document.querySelector("#tm-miedo-lectura strong"));

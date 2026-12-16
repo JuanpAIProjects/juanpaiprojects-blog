@@ -1,63 +1,60 @@
 {
  "actualizado": "2026-12-15",
- "hora": "16:35",
+ "hora": "20:09",
  "items": [
   {
    "etiqueta": "S&P 500",
-   "valor": "-1.3%",
+   "valor": "−1.3%",
    "nivel": "6,893.46",
    "nivel_tipo": "sesion",
-   "hora": "16:35",
-   "fuente": "Cierre del día"
+   "hora": "20:09",
+   "fuente": "En la sesión"
   },
   {
    "etiqueta": "Nasdaq",
-   "valor": "-0.9%",
+   "valor": "−0.9%",
    "nivel": "23,106.43",
    "nivel_tipo": "sesion",
-   "hora": "16:35",
-   "fuente": "Cierre del día"
+   "hora": "20:09",
+   "fuente": "En la sesión"
   },
   {
    "etiqueta": "Dow Jones",
-   "valor": "-1.6%",
+   "valor": "−1.6%",
    "nivel": "47,713.51",
    "nivel_tipo": "sesion",
-   "hora": "16:35",
-   "fuente": "Cierre del día"
+   "hora": "20:09",
+   "fuente": "En la sesión"
   },
   {
    "etiqueta": "VIX",
    "valor": "25.40 · +3.2% contra el cierre anterior (24.61)",
-   "hora": "16:35",
-   "fuente": "Cierre del día"
+   "hora": "20:09",
+   "fuente": "En la sesión"
   },
   {
    "etiqueta": "Bono EE. UU. 10 años",
    "valor": "4.84% · −0.02 pp contra el cierre anterior",
-   "hora": "16:35",
-   "fuente": "Cierre del día"
+   "hora": "20:09",
+   "fuente": "En la sesión"
   },
   {
-   "etiqueta": "IQMX",
-   "valor": "+20.2%",
-   "nivel": "$11.25",
+   "etiqueta": "RLAY",
+   "valor": "+16.5%",
+   "nivel": "$22.81",
    "nivel_tipo": "sesion",
-   "hora": "16:38",
+   "hora": "20:09",
    "protagonista": true,
-   "motivo": "La que más se movió y más se operó de la sesión: subió 20.2% con 6.8× su volumen normal.",
-   "fuente": "Ranking de la sesión 2026-12-14",
-   "respaldo": true,
-   "sesion_origen": "2026-12-14",
-   "nombre": "Iqm Quantum Computers Oyj",
-   "que_hace": "Iqm Quantum Computers Oyj: empresa finlandesa de computación cuántica — diseña y fabrica computadoras cuánticas superconductoras para centros de investigación y gobiernos.",
-   "volumen": 3788817,
-   "volumen_relativo": 6.76,
+   "motivo": "La que más se movió y más se operó de la sesión: subió 16.5% con 4.3× su volumen normal.",
+   "fuente": "En la sesión",
+   "nombre": "Relay Therapeutics, Inc.",
+   "que_hace": "Relay Therapeutics, Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos.",
+   "volumen": 13254044,
+   "volumen_relativo": 4.26,
    "por_que": {
-    "texto": "Sin noticia nueva ese día: el salto extendió la recuperación que traía desde la colocación de €82.5 millones cerrada la semana anterior y su papel al frente del consorcio cuántico ProQure del gobierno británico — con el financiamiento resuelto, el volumen se disparó a 6.8 veces el normal.",
-    "fuente": "AInvest y GetNextPick (15 dic 2026), sobre los releases y el 6-K de la propia empresa",
-    "url": "https://www.ainvest.com/news/from-6-point-14-to-11-point-25-iqms-14-million-win-that-is-not-revenue-2612/",
-    "revision": "Caza ampliada 15 dic (ronda 2): Finnhub company-news 4–16 dic — el 14 solo trae la lista de movimientos de ChartMill (15:30) y el recuento de Yahoo de esa mañana (08:09) sobre ProQure y la colocación; SEC EDGAR 6-K ±10 días: el último es el del 11 dic (cierre de la colocación); releases del emisor (iqm.tech): el siguiente es el del 15 dic (detalle de ProQure, antes de la apertura) — nada publicado el 14; press-releases de Finnhub: sin datos; sector/mercado: el S&P 500 cayó −1.2% esa sesión y AInvest lo lee como movimiento propio, no arrastre sectorial. Conclusión: sin catalizador nuevo el 14; el porqué público es la lectura verificada de los dos antecedentes."
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 16.50% en la sesión, con volumen de 4.3× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": null
    }
   },
   {
@@ -67,10 +64,26 @@
    "hora": "07:30",
    "cerrado": true,
    "fecha_publicacion": "2026-12-10"
+  },
+  {
+   "etiqueta": "Precios al productor (IPP) nov.",
+   "valor": "+11.1% anual · precios al productor de noviembre",
+   "nivel": "−1.5% en el mes",
+   "hora": "07:30",
+   "cerrado": true,
+   "fecha_publicacion": "2026-12-15",
+   "publicado": "2026-12-15 07:30",
+   "mes_dato": "2026-11"
+  },
+  {
+   "etiqueta": "Ventas minoristas oct.",
+   "valor": "+0.2% en el mes · ventas minoristas de octubre",
+   "nivel": "$748,220 M",
+   "hora": "07:30",
+   "cerrado": true,
+   "fecha_publicacion": "2026-12-15",
+   "publicado": "2026-12-15 07:30",
+   "mes_dato": "2026-10"
   }
- ],
- "protagonista_respaldo": {
-  "motivo": "El refresco de las 16:38 del 14 dic corrió antes de que generar-movimientos sellara el ranking del día (el movimientos.json local seguía siendo el del viernes 11) y la regla vieja retiró la marca en silencio; la fila se deriva del nº1 de movimientos.json de la misma sesión 2026-12-14, declarado aquí.",
-  "sesion_origen": "2026-12-14"
- }
+ ]
 }
