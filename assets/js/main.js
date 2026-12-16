@@ -654,15 +654,16 @@
         var tituloHtml = p.url
           ? '<a href="' + esc(p.url) + '">' + esc(p.titulo) + "</a>"
           : '<span class="tema-titulo">' + esc(p.titulo) + "</span>";
-        return '<li class="tema-nota"><span class="tema-meta">Hoy · ' + esc(p.fuente || "Fuente viva") + "</span>" +
+        return '<li class="tema-nota"><span class="tema-meta"><span class="lg-es">Hoy · ' + esc(p.fuente || "Fuente viva") + '</span><span class="lg-en">Today · ' + esc(p.fuente || "Live source") + "</span></span>" +
           tituloHtml + (p.resumen ? '<p class="tema-estado">' + esc(p.resumen) + "</p>" : "") + "</li>";
       }).join("");
-      return '<article class="tema-bloque"><h3>' + esc(tema.nombre) + "</h3>" +
-        '<p class="tema-desc">' + esc(tema.desc) + "</p>" +
+      return '<article class="tema-bloque"><h3><span class="lg-es">' + esc(tema.nombre) + '</span><span class="lg-en">' + esc(tema.nombreEn || tema.nombre) + "</span></h3>" +
+        '<p class="tema-desc">' + tema.desc + "</p>" +
         '<ul class="tema-notas">' + items + "</ul>" +
-        '<details class="tema-detalle"><summary>Detalle</summary><p>' +
-        "Piezas verificadas hoy en sus fuentes vivas, enlazadas en cada título. " +
-        '<a href="' + esc(base() + "asi-verificamos.html") + '">Cómo se verifica cada nota y de dónde sale cada dato →</a>' +
+        '<details class="tema-detalle"><summary><span class="lg-es">Detalle</span><span class="lg-en">Details</span></summary><p>' +
+        '<span class="lg-es">Piezas verificadas hoy en sus fuentes vivas, enlazadas en cada título. </span>' +
+        '<span class="lg-en">Stories verified today in their live sources, linked from each headline. </span>' +
+        '<a href="' + esc(base() + "asi-verificamos.html") + '"><span class="lg-es">Cómo se verifica cada nota y de dónde sale cada dato →</span><span class="lg-en">How every story is checked and where each figure comes from →</span></a>' +
         "</p></details></article>";
     }).join("");
     if (!html) { pintarEscritorioLegado(null); return; }
