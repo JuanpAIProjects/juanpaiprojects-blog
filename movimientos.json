@@ -1,282 +1,284 @@
 {
- "generado": "2026-12-15",
- "hora": "20:05",
- "sesion": "2026-12-15",
- "mercadosCerrados": true,
- "rotulo": "Última sesión cerrada: 2026-12-15",
+ "generado": "2026-12-16",
+ "hora": "08:40",
+ "sesion": "2026-12-16",
+ "mercadosCerrados": false,
+ "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-16",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Con mezcla garantizada: al menos 2 ganadoras y 2 perdedoras si las listas las traen.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias y perfiles de Finnhub",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "RLAY",
-   "nombre": "Relay Therapeutics, Inc.",
-   "precio": 22.81,
-   "variacion_dia_pct": 16.5,
-   "volumen": 13254044,
-   "volumen_promedio_20d": 3108415,
-   "volumen_relativo": 4.26,
+   "simbolo": "XENE",
+   "nombre": "Xenon Pharmaceuticals Inc.",
+   "precio": 53.845,
+   "variacion_dia_pct": 27.2,
+   "volumen": 2287042,
+   "volumen_promedio_20d": 1345925,
+   "volumen_relativo": 1.7,
    "sparkline": [
-    19.23,
-    18.9,
-    19.3,
-    19.58,
-    22.81
+    40.38,
+    41.32,
+    41.5,
+    42.33,
+    53.845
    ],
-   "score": 79.5,
+   "score": 89.75,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 16.50% en la sesión, con volumen de 4.3× su promedio de 20 días.",
-    "fuente": "Yahoo",
-    "url": null
-   },
-   "que_hace": "Relay Therapeutics, Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 2,
-   "simbolo": "GRAL",
-   "nombre": "Grail Inc",
-   "precio": 87.0,
-   "variacion_dia_pct": -11.19,
-   "volumen": 3350237,
-   "volumen_promedio_20d": 567805,
-   "volumen_relativo": 5.9,
-   "sparkline": [
-    110.54,
-    100.54,
-    100.48,
-    97.96,
-    87.0
-   ],
-   "score": 70.6,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 11.19% con un volumen de 5.9× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 27.20% con un volumen de 1.7× su promedio de 20 días. El mercado en conjunto va +0.44% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Grail Inc: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Xenon Pharmaceuticals Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
-   "simbolo": "ORCL",
-   "nombre": "Oracle Corporation",
-   "precio": 108.32,
-   "variacion_dia_pct": 9.86,
-   "volumen": 97704234,
-   "volumen_promedio_20d": 32881345,
-   "volumen_relativo": 2.97,
+   "rango": 2,
+   "simbolo": "EXK",
+   "nombre": "Endeavour Silver Corp",
+   "precio": 7.46,
+   "variacion_dia_pct": 11.34,
+   "volumen": 8550219,
+   "volumen_promedio_20d": 8175015,
+   "volumen_relativo": 1.05,
    "sparkline": [
-    99.35,
-    96.76,
-    97.18,
-    98.6,
-    108.32
+    6.86,
+    6.84,
+    6.63,
+    6.7,
+    7.46
    ],
-   "score": 68.55,
+   "score": 69.31,
    "listas": [
     "most_actives",
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 9.86% con un volumen de 2.97× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 11.34% con un volumen de 1.05× su promedio de 20 días. El mercado en conjunto va +0.44% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Vende bases de datos y la nube Oracle Cloud; crece rentando infraestructura para IA."
+   "que_hace": "Endeavour Silver Corp: empresa del sector de minería y metales que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 4,
-   "simbolo": "SLS",
-   "nombre": "Sellas Life Sciences Group Inc",
-   "precio": 11.38,
-   "variacion_dia_pct": -19.63,
-   "volumen": 21091646,
-   "volumen_promedio_20d": 18192005,
-   "volumen_relativo": 1.16,
+   "rango": 3,
+   "simbolo": "ALKS",
+   "nombre": "Alkermes Plc",
+   "precio": 63.86,
+   "variacion_dia_pct": 19.61,
+   "volumen": 1116062,
+   "volumen_promedio_20d": 1786600,
+   "volumen_relativo": 0.62,
    "sparkline": [
-    17.62,
-    16.77,
-    16.56,
-    14.16,
-    11.38
+    50.6,
+    53.45,
+    53.34,
+    53.39,
+    63.86
    ],
-   "score": 66.7,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 19.63% con un volumen de 1.16× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Sellas Life Sciences Group Inc: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
-   "simbolo": "MANE",
-   "nombre": "Veradermics, Incorporated",
-   "precio": 147.17,
-   "variacion_dia_pct": 14.31,
-   "volumen": 1336320,
-   "volumen_promedio_20d": 466290,
-   "volumen_relativo": 2.87,
-   "sparkline": [
-    129.7,
-    123.78,
-    127.3,
-    128.75,
-    147.17
-   ],
-   "score": 62.22,
+   "score": 68.12,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 14.31% con un volumen de 2.87× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Tracking Baker Brothers Portfolio - Q3 2026 Update",
+    "fuente": "SeekingAlpha",
+    "url": null
+   },
+   "que_hace": "Alkermes Plc: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 4,
+   "simbolo": "AG",
+   "nombre": "First Majestic Silver Corp",
+   "precio": 10.125,
+   "variacion_dia_pct": -13.98,
+   "volumen": 7293504,
+   "volumen_promedio_20d": 14580690,
+   "volumen_relativo": 0.5,
+   "sparkline": [
+    12.07,
+    12.18,
+    11.75,
+    11.77,
+    10.125
+   ],
+   "score": 65.52,
+   "listas": [
+    "most_actives",
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 13.98% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "fuente": "Benzinga",
+    "url": null
+   },
+   "que_hace": "First Majestic Silver Corp: empresa del sector de minería y metales que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "FRVO",
+   "nombre": "Fervo Energy Co",
+   "precio": 16.16,
+   "variacion_dia_pct": 19.7,
+   "volumen": 2273583,
+   "volumen_promedio_20d": 7360345,
+   "volumen_relativo": 0.31,
+   "sparkline": [
+    11.82,
+    12.07,
+    12.89,
+    13.5,
+    16.16
+   ],
+   "score": 64.55,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 19.70% con un volumen de 0.31× su promedio de 20 días. El mercado en conjunto va +0.44% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Veradermics, Incorporated: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Fervo Energy Co: empresa del sector de servicios públicos (electricidad y agua) que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 6,
-   "simbolo": "PFE",
-   "nombre": "Pfizer Inc.",
-   "precio": 26.59,
-   "variacion_dia_pct": -4.9,
-   "volumen": 99470187,
-   "volumen_promedio_20d": 31006270,
-   "volumen_relativo": 3.21,
+   "simbolo": "JBL",
+   "nombre": "Jabil Inc.",
+   "precio": 273.495,
+   "variacion_dia_pct": 15.13,
+   "volumen": 937253,
+   "volumen_promedio_20d": 1171800,
+   "volumen_relativo": 0.8,
    "sparkline": [
-    28.37,
-    28.05,
-    27.82,
-    27.96,
-    26.59
+    231.06,
+    233.01,
+    233.47,
+    237.56,
+    273.495
    ],
-   "score": 60.95,
+   "score": 63.91,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 15.13% con un volumen de 0.8× su promedio de 20 días. El mercado en conjunto va +0.44% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Jabil Inc.: empresa del sector de electrical equipment que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "PRAX",
+   "nombre": "Praxis Precision Medicines, Inc.",
+   "precio": 359.41,
+   "variacion_dia_pct": -7.52,
+   "volumen": 673916,
+   "volumen_promedio_20d": 637900,
+   "volumen_relativo": 1.06,
+   "sparkline": [
+    368.11,
+    385.18,
+    363.1,
+    388.65,
+    359.41
+   ],
+   "score": 55.27,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 7.52% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "fuente": "Benzinga",
+    "url": null
+   },
+   "que_hace": "Praxis Precision Medicines, Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "STLA",
+   "nombre": "Stellantis NV",
+   "precio": 2.7879,
+   "variacion_dia_pct": -7.69,
+   "volumen": 14533223,
+   "volumen_promedio_20d": 50855525,
+   "volumen_relativo": 0.29,
+   "sparkline": [
+    3.22,
+    3.34,
+    3.07,
+    3.02,
+    2.7879
+   ],
+   "score": 54.83,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 4.90% con un volumen de 3.21× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
+    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 7.69% en la sesión, con volumen de 0.3× su promedio de 20 días.",
+    "fuente": "SeekingAlpha",
     "url": null
    },
-   "que_hace": "Pfizer Inc.: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Stellantis NV: empresa del sector de industria automotriz que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 7,
-   "simbolo": "ACI",
-   "nombre": "Albertsons Companies, Inc.",
-   "precio": 10.58,
-   "variacion_dia_pct": -11.24,
-   "volumen": 14434743,
-   "volumen_promedio_20d": 6303165,
-   "volumen_relativo": 2.29,
+   "rango": 9,
+   "simbolo": "WOR",
+   "nombre": "Worthington Enterprises, Inc.",
+   "precio": 61.825,
+   "variacion_dia_pct": 13.86,
+   "volumen": 128181,
+   "volumen_promedio_20d": 229020,
+   "volumen_relativo": 0.56,
    "sparkline": [
-    12.46,
-    12.04,
-    11.84,
-    11.92,
-    10.58
+    56.28,
+    56.2,
+    55.22,
+    54.3,
+    61.825
    ],
-   "score": 60.91,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 11.24% con un volumen de 2.29× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Albertsons Companies, Inc.: empresa del sector de comercio minorista que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 8,
-   "simbolo": "NET",
-   "nombre": "Cloudflare, Inc.",
-   "precio": 343.54,
-   "variacion_dia_pct": 10.27,
-   "volumen": 12162777,
-   "volumen_promedio_20d": 5490185,
-   "volumen_relativo": 2.22,
-   "sparkline": [
-    349.6,
-    330.87,
-    309.43,
-    311.54,
-    343.54
-   ],
-   "score": 58.16,
+   "score": 51.9,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 10.27% con un volumen de 2.22× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 13.86% con un volumen de 0.56× su promedio de 20 días. El mercado en conjunto va +0.44% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Cloudflare, Inc.: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 9,
-   "simbolo": "WRBY",
-   "nombre": "Warby Parker Inc.",
-   "precio": 19.92,
-   "variacion_dia_pct": -10.83,
-   "volumen": 7347473,
-   "volumen_promedio_20d": 3720705,
-   "volumen_relativo": 1.97,
-   "sparkline": [
-    24.5,
-    21.81,
-    23.24,
-    22.34,
-    19.92
-   ],
-   "score": 55.72,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 10.83% con un volumen de 1.97× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Warby Parker Inc.: empresa del sector de comercio minorista que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Worthington Enterprises, Inc.: empresa del sector de maquinaria industrial que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 10,
-   "simbolo": "VIRT",
-   "nombre": "Virtu Financial Inc",
-   "precio": 49.65,
-   "variacion_dia_pct": -10.56,
-   "volumen": 3081236,
-   "volumen_promedio_20d": 1343950,
-   "volumen_relativo": 2.29,
+   "simbolo": "SNDK",
+   "nombre": "SanDisk Corporation",
+   "precio": 89.012,
+   "variacion_dia_pct": 8.22,
+   "volumen": 17873148,
+   "volumen_promedio_20d": 117000230,
+   "volumen_relativo": 0.15,
    "sparkline": [
-    62.59,
-    59.11,
-    58.97,
-    55.51,
-    49.65
+    85.43,
+    85.59,
+    86.2,
+    82.25,
+    89.012
    ],
-   "score": 54.76,
+   "score": 50.33,
    "listas": [
-    "day_losers"
+    "most_actives",
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 10.56% con un volumen de 2.29× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 8.22% con un volumen de 0.15× su promedio de 20 días. El mercado en conjunto va +0.44% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Virtu Financial Inc: empresa del sector de servicios financieros que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Fabrica memoria flash y discos de estado sólido (SSD) bajo la marca SanDisk."
   }
  ]
 }
