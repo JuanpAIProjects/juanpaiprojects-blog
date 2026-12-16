@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=99">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=100">
   <link rel="stylesheet" href="../assets/css/idioma.css?v=3">
   <link rel="manifest" href="/manifest.webmanifest">
   <meta name="theme-color" content="#00343F">
@@ -110,6 +110,8 @@
     <div id="archivo-lista" style="padding-bottom: 2.6rem;">
       <p class="lista-vacia">Cargando el archivo…</p>
     </div>
+      <!-- SIG-PASO -->
+    <p class="sig-paso"><span class="sig-etq">Siguiente paso</span>El archivo guarda lo publicado; lo nuevo ya salió. La pieza más reciente de la casa: <a class="sig-casa sig-casa-e" data-sig-post href="/">JUANPERIODICO · <span data-sig-post-titulo>el post de hoy</span></a></p>
   </main>
 
   <footer class="pie">
@@ -156,5 +158,6 @@
 <script>(function(){document.addEventListener("click",function(e){var h=e.target.closest("[data-archivo-toggle]");if(!h)return;h.parentElement.classList.toggle("archivo-cerrado");});document.addEventListener("keydown",function(e){if(e.key!=="Enter")return;var h=e.target.closest?e.target.closest("[data-archivo-toggle]"):null;if(h)h.parentElement.classList.toggle("archivo-cerrado");});})();</script>  <script src="../assets/js/buscador.js?v=1" defer></script>
 <script src="../assets/js/tema.js?v=7" defer></script>
 <script src="../assets/js/idioma.js?v=7" defer></script>
+<script src="/assets/js/siguiente-paso.js"></script>
 </body>
 </html>

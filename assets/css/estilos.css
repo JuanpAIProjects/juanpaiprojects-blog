@@ -4186,3 +4186,16 @@ html[data-tema="oscuro"] input::placeholder,html[data-tema="oscuro"] textarea::p
   html[data-tema="sistema"] .previa-tira form button:hover{color:#052A1E}
   html[data-tema="sistema"] input::placeholder,html[data-tema="sistema"] textarea::placeholder{color:var(--tinta-tenue)}
 }
+
+/* SIGUIENTE PASO — interconexión entre casas (16 dic 2026): una línea discreta
+   al cierre de la sección que nombra la pieza concreta de destino y pitchea
+   con su casa (color = token -txt de la casa destino; voltea solo en oscuro). */
+.sig-paso{max-width:46rem;margin:2.2rem 0 0;padding-top:1rem;border-top:1px solid var(--borde-suave);font-size:.95rem;line-height:1.55;color:var(--tinta-tenue)}
+.sig-paso .sig-etq{display:block;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta-tenue);margin-bottom:.35rem}
+.sig-paso a.sig-casa{font-weight:800;text-decoration:none;border-bottom:2px solid currentColor;white-space:nowrap}
+.sig-paso a.sig-casa:hover{text-decoration:none;opacity:.82}
+.sig-casa-a{color:var(--casa-a-txt)}
+.sig-casa-e{color:var(--casa-e-txt)}
+.sig-casa-i{color:var(--casa-i-txt)}
+.sig-casa-o{color:var(--casa-o-txt)}
+.sig-casa-u{color:var(--casa-u-txt)}
