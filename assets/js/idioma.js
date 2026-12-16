@@ -32,7 +32,6 @@
     [/Último cierre/g, "Last close"],
     [/Ultimo cierre/g, "Last close"],
     [/Dato cerrado del día/g, "Final figure of the day"],
-    [/Datos de la última sesión cerrada/g, "Data from the last closed session"],
     [/Ranking por volumen relativo, movimiento del día y volumen total/g, "Ranked by relative volume, move of the day and total volume"],
     [/Cerrar detalle/g, "Close details"],
     [/Ver detalle/g, "See details"],

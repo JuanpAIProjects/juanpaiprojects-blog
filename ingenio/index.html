@@ -133,7 +133,7 @@
       <article class="piso-tarjeta">
         <p class="piso-etq">Juego 3 · Valuación contra el reloj</p>
         <h3>Ganga o Trampa</h3>
-        <p>Precio, EPS y P/E de una empresa real del semáforo de la casa, y 30 segundos para sellarla: ganga, en rango, cara o trampa. La respuesta sale del semáforo sellado de valuacion.json; si una empresa no está en ese archivo, no entra al juego.</p>
+        <p>Precio, EPS y P/E de una empresa real, valuada por la casa, y 30 segundos para sellarla: ganga, en rango, cara o trampa. La respuesta sale de la valuación sellada de la casa: si una empresa no está en esa lista, no entra al juego.</p>
         <p><a class='boton boton-solido' href='/ingenio/ganga-o-trampa'>Jugar contra el reloj</a></p>
       </article>
     </section>
@@ -148,7 +148,7 @@
         <div><strong>11:50 · El newsletter</strong><br>La pieza del día, por correo.</div>
         <div><strong>12:16 · Las redes</strong><br>La pieza del día publicada en las redes de la casa.</div>
       </div>
-      <p class="piso-sello" id="piso-sello-valuacion">Ganga o Trampa juega con el valuacion.json sellado del semáforo; su fecha aparece en la página del juego.</p>
+      <p class="piso-sello" id="piso-sello-valuacion">Ganga o Trampa juega con la valuación sellada de la casa; su fecha aparece en la página del juego.</p>
       <p><strong>Y lo tuyo no espera ninguna ola:</strong> lo que ganas o guardas jugando se guarda al momento en tu dispositivo.</p>
     </section>
     <section id="previa-form" class="previa-tira" style="margin:1.6rem 0;" aria-label="Antes de la apertura en tu correo">
@@ -225,7 +225,7 @@
     }).catch(function () {});
     fetch("valuacion.json").then(function (r) { return r.json(); }).then(function (d) {
       var el = document.getElementById("piso-sello-valuacion");
-      if (el && d.generado) el.textContent = "Ganga o Trampa juega con la valuación sellada el " + d.generado + (d.hora ? " a las " + d.hora : "") + " (valuacion.json, el mismo archivo del semáforo).";
+      if (el && d.generado) el.textContent = "Ganga o Trampa juega con la valuación sellada de la casa, sellada el " + d.generado + (d.hora ? " a las " + d.hora : "") + ".";
     }).catch(function () {});
   </script>
 <script src="../assets/js/tema.js?v=7" defer></script>
