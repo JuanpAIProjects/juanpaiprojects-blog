@@ -72,7 +72,18 @@
     obsTm.observe(sec);
   } else { seccionVista = true; }
   var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-  fetch("termometros.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (d) {
+  // DATOS VIVOS SIN BUILD (17 dic 2026): fuente primaria el repo
+  // público (raw, rama main); respaldo, la copia local del sitio.
+  var RAWV_T = "https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/";
+  function leerVivo(nombre) {
+    return fetch(RAWV_T + nombre, { cache: "no-cache" }).then(function (r) {
+      if (!r.ok) throw new Error(nombre);
+      return r.json();
+    }).catch(function () {
+      return fetch(nombre, { cache: "no-cache" }).then(function (r) { return r.json(); });
+    });
+  }
+  leerVivo("termometros.json").then(function (d) {
     // Respaldo de apertura (14 dic 2026): antes de que Antes de la apertura
     // selle los termómetros de hoy, se pintan los vigentes más
     // recientes — cada medidor firma su hora y su fecha de dato, así
@@ -186,7 +197,7 @@
     // el panel «Ánimo» del Tablero: su casa única es Termómetros,
     // junto al VIX, donde el contexto lo hace fuerte. Solo si el
     // cálculo es de HOY, como todo medidor de esta sección.
-    fetch("animo.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (a) {
+    leerVivo("animo.json").then(function (a) {
       if (!a || a.actualizado !== hoyMX || !isFinite(Number(a.valor))) return;
       var v = clamp(Number(a.valor), 0, 100);
       document.getElementById("tm-animo-marca").style.left = v + "%";

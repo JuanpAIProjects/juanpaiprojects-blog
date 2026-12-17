@@ -153,7 +153,11 @@
     return mins >= cierre;
   }
 
-  fetch("movimientos.json", { cache: "no-cache" })
+  // DATOS VIVOS SIN BUILD (17 dic 2026): fuente primaria el repo
+  // público (raw, rama main); respaldo, la copia local del sitio.
+  fetch("https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/movimientos.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error("raw"); return r; })
+    .catch(function () { return fetch("movimientos.json", { cache: "no-cache" }); })
     .then(function (r) { return r.json(); })
     .then(function (d) {
       var lista = (d && Array.isArray(d.movimientos)) ? d.movimientos : [];

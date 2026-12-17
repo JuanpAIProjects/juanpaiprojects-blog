@@ -5,7 +5,7 @@
    para que el sitio se pueda instalar; la navegación sigue yendo a la red como siempre. */
 
 var CACHE_CONTEO = 'jp-globo-v1';
-var VERSION_SW = 'jp-sw-20261216-12';
+var VERSION_SW = 'jp-sw-20261217-01';
 var CLAVE_CONTEO = 'conteo';
 
 function leerConteo() {

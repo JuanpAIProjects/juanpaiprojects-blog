@@ -51,10 +51,21 @@
      max-age=300 en netlify.toml) y el preload se consume. */
   window.__jpEarly = {};
   (function () {
-    ["en-desarrollo.json", "ultima-hora.json", "mercado.json"].forEach(function (n) {
-      window.__jpEarly[n] = fetch(n).then(function (r) {
+    // DATOS VIVOS (17 dic 2026): la franja se lee primero del repo
+    // público (raw, rama main) — así los espejos de datos refrescan
+    // sin pagar build de Netlify; si la lectura externa falla, manda
+    // la copia local del propio sitio. Sin modo de caché forzado:
+    // manda la política HTTP de cada fuente, como siempre.
+    var RAWV = "https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/";
+    function leer(n, url) {
+      return fetch(url).then(function (r) {
         if (!r.ok) throw new Error(n);
         return r.json();
+      });
+    }
+    ["en-desarrollo.json", "ultima-hora.json", "mercado.json"].forEach(function (n) {
+      window.__jpEarly[n] = leer(n, RAWV + n).catch(function () {
+        return leer(n, n);
       }).catch(function () { return null; });
     });
   })();
@@ -566,7 +577,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   function larga(iso){var f=pf(iso);return DIAS[new Date(Date.UTC(f.anio,f.mes,f.dia)).getUTCDay()]+" "+f.dia+" de "+MESES[f.mes];}
   function corta(iso){var f=pf(iso);return f.dia+" "+MESES_C[f.mes]+" "+f.anio;}
   var hoy = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City"}).format(new Date());
-  function traer(n){var p=window.__jpEarly&&window.__jpEarly[n];if(p)return p;return fetch(n).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}
+  function traer(n){var p=window.__jpEarly&&window.__jpEarly[n];if(p)return p;var RAWV="https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/";return fetch(RAWV+n).then(function(r){return r.ok?r.json():null;}).then(function(d){return d||fetch(n).then(function(r){return r.ok?r.json():null;});}).catch(function(){return fetch(n).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});});}
   Promise.all([traer("en-desarrollo.json"),traer("ultima-hora.json")]).then(function(rs){
     var ed=rs[0],uh=rs[1];
     var edHoy=ed&&ed.titulo&&ed.fecha===hoy?ed:null;
@@ -1155,11 +1166,11 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=88"></script>
+  <script defer src="assets/js/main.js?v=89"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script src="assets/js/novedades.js?v=10" defer></script>
-  <script defer src="assets/js/movimientos.js?v=10"></script>
-  <script defer src="assets/js/termometros.js?v=8"></script>
+  <script defer src="assets/js/movimientos.js?v=11"></script>
+  <script defer src="assets/js/termometros.js?v=9"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

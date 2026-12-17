@@ -29,10 +29,21 @@
   #   - las transcripciones QA de assets/audio/qa/,
   #   - los desarrollo-*.json internos y .github/.
   # TODO lo demás dispara SIEMPRE: HTML/CSS/JS, assets, posts/, en/,
-  # netlify/functions, package.json y TODOS los JSON de datos del
-  # sitio (son archivos del propio deploy: sin deploy quedan viejos).
+  # netlify/functions, package.json y los JSON de contenido (posts,
+  # novedades, calendario, termometro, del-dia, seguimientos,
+  # pronosticos, temas-hoy: viajan con el post o la pieza del día).
   # netlify.toml mismo NO está excluido: tocarlo siempre construye.
-  ignore = "bash -c 'BASE=\"${CACHED_COMMIT_REF:-$CACHED_COMMIT_SHA}\"; if [ -z \"$BASE\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$BASE\" \"$COMMIT_REF\" -- . \":(exclude)README.md\" \":(exclude)gimnasio/datos/README.md\" \":(exclude)*.md\" \":(exclude)*.py\" \":(exclude)generar-animo.py\" \":(exclude)generar-demanda.py\" \":(exclude)generar-movimientos.py\" \":(exclude)generar-tickers.py\" \":(exclude)generar-universo.py\" \":(exclude)refrescar-franja.py\" \":(exclude)watchlist-semanal.py\" \":(exclude)assets/audio/qa\" \":(exclude)desarrollo-*.json\" \":(exclude).github\"; then exit 0; else exit 1; fi'"
+  # DATOS VIVOS SIN BUILD (17 dic 2026): los JSON de la franja y los
+  # espejos frecuentes (mercado, termometros, macro, en-desarrollo,
+  # ultima-hora, movimientos, tickers, animo, ig, x, threads, tiktok,
+  # youtube) se EXCLUYEN del disparador: el navegador los lee desde
+  # el repo público (raw.githubusercontent.com, rama main) como
+  # fuente primaria, con la copia local del deploy como respaldo si
+  # la lectura externa falla — un push solo de datos ya no paga
+  # build y la frescura visible es la misma o mejor. Por eso la
+  # exclusión SOLO cubre JSON que algún pintor lee vía raw: un JSON
+  # excluido sin pintor raw quedaría viejo en el sitio.
+  ignore = "bash -c 'BASE=\"${CACHED_COMMIT_REF:-$CACHED_COMMIT_SHA}\"; if [ -z \"$BASE\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$BASE\" \"$COMMIT_REF\" -- . \":(exclude)README.md\" \":(exclude)gimnasio/datos/README.md\" \":(exclude)*.md\" \":(exclude)*.py\" \":(exclude)generar-animo.py\" \":(exclude)generar-demanda.py\" \":(exclude)generar-movimientos.py\" \":(exclude)generar-tickers.py\" \":(exclude)generar-universo.py\" \":(exclude)refrescar-franja.py\" \":(exclude)watchlist-semanal.py\" \":(exclude)assets/audio/qa\" \":(exclude)desarrollo-*.json\" \":(exclude).github\" \":(exclude)mercado.json\" \":(exclude)termometros.json\" \":(exclude)macro.json\" \":(exclude)en-desarrollo.json\" \":(exclude)ultima-hora.json\" \":(exclude)movimientos.json\" \":(exclude)tickers.json\" \":(exclude)animo.json\" \":(exclude)ig.json\" \":(exclude)x.json\" \":(exclude)threads.json\" \":(exclude)tiktok.json\" \":(exclude)youtube.json\"; then exit 0; else exit 1; fi'"
 
 # Seguridad básica en todas las rutas
 [[headers]]
@@ -41,7 +52,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://sibforms.com https://*.sibforms.com; style-src 'self' 'unsafe-inline' https://sibforms.com https://*.sibforms.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://*.sibforms.com https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://*.sibforms.com; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://*.sibforms.com; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://sibforms.com https://*.sibforms.com; style-src 'self' 'unsafe-inline' https://sibforms.com https://*.sibforms.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://raw.githubusercontent.com https://*.sibforms.com https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://*.sibforms.com; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://*.sibforms.com; object-src 'none'"
 
 # Assets con caché larga (CSS/JS/imágenes cambian poco)
 [[headers]]

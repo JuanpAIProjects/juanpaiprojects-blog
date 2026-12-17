@@ -350,6 +350,14 @@
     return f.dia + " " + MESES_CORTOS[f.mes] + " " + f.anio;
   }
 
+  // Fuente primaria de los datos vivos (17 dic 2026): el repo
+  // público del blog en GitHub, rama main, servido en crudo.
+  var RAW_VIVOS = "https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/";
+  var VIVOS = { "mercado.json": 1, "termometros.json": 1, "macro.json": 1,
+    "en-desarrollo.json": 1, "ultima-hora.json": 1, "movimientos.json": 1,
+    "tickers.json": 1, "animo.json": 1, "ig.json": 1, "x.json": 1,
+    "threads.json": 1, "tiktok.json": 1, "youtube.json": 1 };
+
   function cargarJSON(nombre) {
     // RENDIMIENTO (12 dic 2026): en la portada, los JSON de la
     // historia principal, la cinta y el rio arrancan a descargarse
@@ -362,6 +370,28 @@
     if (temprano) {
       delete window.__jpEarly[nombre];
       return temprano;
+    }
+    // DATOS VIVOS SIN BUILD (17 dic 2026): los JSON de la franja y
+    // los espejos frecuentes se leen primero del repo público
+    // (raw.githubusercontent.com, rama main): un push solo de datos
+    // refresca el sitio SIN disparar build de Netlify (esos JSON
+    // están excluidos del disparador en netlify.toml). Si la lectura
+    // externa falla, manda la copia local del deploy — la página
+    // nunca se queda sin datos, y los pintores siguen ocultando lo
+    // que no es de hoy, así que nada viejo se disfraza de actual.
+    // Los JSON de contenido (posts, novedades, calendario, del-dia,
+    // seguimientos, pronosticos, temas-hoy…) NO van en la lista:
+    // viajan con el post o la pieza del día y se leen local.
+    if (VIVOS[nombre]) {
+      return fetch(RAW_VIVOS + nombre, { cache: "no-cache" }).then(function (r) {
+        if (!r.ok) throw new Error("raw " + nombre);
+        return r.json();
+      }).catch(function () {
+        return fetch(base() + nombre, { cache: "no-cache" }).then(function (r) {
+          if (!r.ok) throw new Error("No se pudo cargar " + nombre);
+          return r.json();
+        });
+      });
     }
     return fetch(base() + nombre, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("No se pudo cargar " + nombre);
