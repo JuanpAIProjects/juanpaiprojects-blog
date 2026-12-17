@@ -1,0 +1,361 @@
+#!/usr/bin/env python3
+"""Refresco vivo de mercados para juanpaiprojects.com (17 dic 2026).
+
+Corre SOLO dentro de GitHub Actions del repo público
+JuanpAIProjects/juanpaiprojects-blog. Sin llaves, sin secretos
+(solo el GITHUB_TOKEN automático lo usa el workflow, no este
+script), sin llamadas a Netlify ni a Supabase, sin dependencias:
+Python stdlib puro contra la API pública de gráficos de Yahoo
+Finance (la ruta de terminal de la casa, custom.yahoo-finance).
+
+Actualiza SOLO tres JSON vivos ya excluidos del disparador de
+builds de Netlify (verificado en netlify.toml vigente: mercado,
+tickers y termometros están en la lista de exclusión y el navegador
+los lee desde raw.githubusercontent.com con respaldo local):
+
+  - mercado.json      índices S&P 500 / Nasdaq / Dow Jones, VIX y
+                      bono EE. UU. 10 años. Los ítems `cerrado`
+                      (datos macro ya publicados) y la fila del
+                      protagonista se conservan EXACTOS: su
+                      porqué es editorial de la casa y no se
+                      mezcla con una lectura intradía.
+  - tickers.json      los 10 tickers residentes (NVDA, SPCX,
+                      GOOGL, TSM, WMT, QTUM, META, APP, URNM,
+                      CIBR). Se conservan nombre, página y piezas
+                      enlazadas; solo se refrescan precio,
+                      variación, cierre anterior, hora y nivel de
+                      sesión. Si un ticker falla, conserva su
+                      entrada anterior con su sello anterior.
+  - termometros.json  solo el medidor `miedo` (VIX en vivo);
+                      fed / recesion / valuacion / credito se
+                      conservan exactos (son de FRED, Kalshi,
+                      Polymarket y Shiller: no son intradía).
+
+USD/MXN, oro, petróleo y bitcoin NO se agregan: ninguna superficie
+del blog los pinta hoy y este refresco no inventa campos ni
+superficies nuevas.
+
+Sesiones (hora de Nueva York): regular 09:30–16:00, premercado
+04:00–09:30, extendida 16:00–20:00, nocturna 20:00–04:00. Antes de
+la apertura, un índice no se disfraza de «en la sesión»: se pinta
+como cierre del día anterior, con su variación de ese cierre —
+verificado en la prueba local del 17 dic 2026, donde la primera
+versión de este script rotuló como sesión un cierre de ayer.
+
+Formato: se respeta el esquema exacto vigente (mismos campos,
+mismo orden, indent=1, ensure_ascii=False, signo menos tipográfico
+− U+2212 como en refrescar-franja.py de la casa). Si Yahoo no
+responde lo suficiente (<3 índices), no se escribe nada y la
+corrida sale con error. Un 429 de Yahoo detiene esa fuente en la
+corrida (alto declarado en la salida).
+"""
+import json
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parents[2]
+MX = ZoneInfo("America/Mexico_City")
+ET = ZoneInfo("America/New_York")
+UA = {"User-Agent": "Mozilla/5.0 (casa juanpaiprojects)"}
+
+TICKERS = ["NVDA", "SPCX", "GOOGL", "TSM", "WMT",
+           "QTUM", "META", "APP", "URNM", "CIBR"]
+
+
+class Alto429(Exception):
+    pass
+
+
+def _get(sym, rango, intervalo, prepost):
+    url = (f"https://query1.finance.yahoo.com/v8/finance/chart/"
+           f"{urllib.parse.quote(sym)}?range={rango}&interval={intervalo}"
+           f"&includePrePost={'true' if prepost else 'false'}")
+    req = urllib.request.Request(url, headers=UA)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)["chart"]["result"][0]
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise Alto429(f"429 de Yahoo en {sym}")
+        raise
+
+
+def puntos(sym, prepost):
+    """Puntos (datetime ET, precio) de 5 días, 5m, sin huecos."""
+    res = _get(sym, "5d", "5m", prepost)
+    closes = (res.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
+    out = []
+    for t, c in zip(res.get("timestamp") or [], closes):
+        if c is not None:
+            out.append((datetime.fromtimestamp(t, ET), float(c)))
+    if not out:
+        raise ValueError(f"sin puntos para {sym}")
+    return out
+
+
+def cierres_diarios(sym):
+    """Barras diarias oficiales [(fecha ET, cierre)] ascendentes:
+    el cierre regular manda sobre el último punto de 5m (verificado
+    el 17 dic 2026: NVDA 5m 16:00 = 123.06 contra cierre diario
+    oficial 123.28)."""
+    res = _get(sym, "5d", "1d", False)
+    closes = (res.get("indicators", {}).get("quote") or [{}])[0].get("close") or []
+    out = []
+    for t, c in zip(res.get("timestamp") or [], closes):
+        if c is not None:
+            out.append((datetime.fromtimestamp(t, ET).strftime("%Y-%m-%d"),
+                        round(float(c), 4)))
+    return out
+
+
+def es_regular(dt):
+    m = dt.hour * 60 + dt.minute
+    return 570 <= m < 960  # 09:30–16:00 ET
+
+
+def ultimo_regular_por_fecha(pts):
+    """{fecha ET: último precio regular de ese día}, ordenado."""
+    reg = {}
+    for dt, p in pts:
+        if es_regular(dt) or (dt.hour == 16 and dt.minute == 0):
+            reg[dt.strftime("%Y-%m-%d")] = p
+    return reg
+
+
+def fmt_pct(v):
+    return f"{'+' if v >= 0 else '−'}{abs(v):.1f}%"
+
+
+def hora_mx(dt):
+    return dt.astimezone(MX).strftime("%H:%M")
+
+
+def dato_indice(sym):
+    """Precio del índice: en sesión regular, el último punto
+    intradía contra el cierre diario oficial anterior; fuera de
+    sesión, el último cierre diario oficial contra el anterior."""
+    hoy_et = datetime.now(ET).strftime("%Y-%m-%d")
+    ahora_et = datetime.now(ET)
+    en_sesion = (ahora_et.weekday() < 5
+                 and 570 <= ahora_et.hour * 60 + ahora_et.minute < 960)
+    barras = cierres_diarios(sym)
+    if len(barras) < 2:
+        raise ValueError(f"sin barras diarias suficientes para {sym}")
+    if en_sesion:
+        pts = [p for p in puntos(sym, False)
+               if p[0].strftime("%Y-%m-%d") == hoy_et and es_regular(p[0])]
+        if pts:
+            precio = pts[-1][1]
+            previas = [b for b in barras if b[0] < hoy_et]
+            previo = previas[-1][1] if previas else barras[-2][1]
+            return {"precio": precio, "previo": previo,
+                    "var": (precio / previo - 1) * 100,
+                    "en_sesion": True, "hora_item": hora_mx(pts[-1][0]),
+                    "fecha": hoy_et}
+    precio, previo = barras[-1][1], barras[-2][1]
+    return {"precio": precio, "previo": previo,
+            "var": (precio / previo - 1) * 100,
+            "en_sesion": False, "hora_item": "15:00",
+            "fecha": barras[-1][0]}
+
+
+def refrescar_ticker(viejo):
+    sym = viejo["simbolo"]
+    pts = puntos(sym, True)
+    barras = cierres_diarios(sym)
+    if not barras:
+        raise ValueError(f"sin barras diarias para {sym}")
+    diario = dict(barras)
+    last_dt, last_price = pts[-1]
+    hora_lectura = hora_mx(last_dt)
+    hoy_et = datetime.now(ET).strftime("%Y-%m-%d")
+    fecha_last = last_dt.strftime("%Y-%m-%d")
+    m = last_dt.hour * 60 + last_dt.minute
+
+    def cierre_antes(fecha):
+        previas = [b for b in barras if b[0] < fecha]
+        return previas[-1][1] if previas else None
+
+    entrada = dict(viejo)
+    entrada["hora_lectura"] = hora_lectura
+    entrada["fuente"] = "Yahoo Finance"
+
+    if fecha_last == hoy_et and es_regular(last_dt):
+        prev_close = cierre_antes(fecha_last)
+        var = round((last_price / prev_close - 1) * 100, 2) if prev_close else None
+        entrada.update({"precio": round(last_price, 4),
+                        "precio_nivel": "En la sesión", "hora": hora_lectura,
+                        "variacion_dia_pct": var,
+                        "cierre_anterior": prev_close, "extendido": None})
+    elif fecha_last == hoy_et and m >= 960 and fecha_last in diario:
+        reg_close = diario[fecha_last]
+        prev_close = cierre_antes(fecha_last)
+        var = round((reg_close / prev_close - 1) * 100, 2) if prev_close else None
+        entrada.update({"precio": round(float(reg_close), 4),
+                        "precio_nivel": "Cierre de la sesión regular",
+                        "hora": "15:00", "variacion_dia_pct": var,
+                        "cierre_anterior": prev_close,
+                        "extendido": {"precio": round(last_price, 4),
+                                      "variacion_pct": round((last_price / reg_close - 1) * 100, 3),
+                                      "hora": hora_lectura,
+                                      "nivel": "Sesión extendida"}})
+    elif fecha_last == hoy_et and m < 570:
+        base = cierre_antes(fecha_last)
+        if not base:
+            raise ValueError(f"sin cierre previo para {sym}")
+        nivel = "Sesión nocturna" if last_dt.hour < 4 else "Premercado"
+        entrada.update({"precio": round(last_price, 4),
+                        "precio_nivel": nivel, "hora": hora_lectura,
+                        "variacion_dia_pct": round((last_price / base - 1) * 100, 3),
+                        "cierre_anterior": base, "extendido": None})
+    else:
+        precio = barras[-1][1]
+        prev_close = barras[-2][1] if len(barras) > 1 else None
+        var = round((precio / prev_close - 1) * 100, 2) if prev_close else None
+        entrada.update({"precio": round(float(precio), 4),
+                        "precio_nivel": "Cierre de la sesión regular",
+                        "hora": "15:00", "variacion_dia_pct": var,
+                        "cierre_anterior": prev_close, "extendido": None})
+    return entrada
+
+
+def main():
+    ahora = datetime.now(MX)
+    hoy = ahora.strftime("%Y-%m-%d")
+    hora = ahora.strftime("%H:%M")
+
+    datos = {}
+    for sym in ("^GSPC", "^IXIC", "^DJI", "^VIX", "^TNX"):
+        try:
+            datos[sym] = dato_indice(sym)
+        except Alto429 as e:
+            print(f"ALTO 429: {e}; se detiene Yahoo en esta corrida.",
+                  file=sys.stderr)
+            break
+        except Exception as e:
+            print(f"AVISO {sym}: {e}", file=sys.stderr)
+    if len(datos) < 3:
+        print("ERROR: Yahoo no respondió lo suficiente; no se escribe nada.",
+              file=sys.stderr)
+        return 1
+
+    # --- mercado.json ---
+    mpath = RAIZ / "mercado.json"
+    viejo_m = json.loads(mpath.read_text(encoding="utf-8"))
+    items_viejos = viejo_m.get("items", [])
+    cerrados = [i for i in items_viejos if i.get("cerrado")]
+    protagonista = next((i for i in items_viejos if i.get("protagonista")), None)
+
+    items = []
+
+    def indice(etiqueta, sym):
+        if sym not in datos:
+            return
+        d = datos[sym]
+        if d["en_sesion"]:
+            items.append({"etiqueta": etiqueta, "valor": fmt_pct(d["var"]),
+                          "nivel": f"{d['precio']:,.2f}",
+                          "nivel_tipo": "sesion", "hora": hora,
+                          "fuente": "En la sesión"})
+        else:
+            items.append({"etiqueta": etiqueta, "valor": fmt_pct(d["var"]),
+                          "nivel": f"{d['precio']:,.2f}",
+                          "nivel_tipo": "cierre", "hora": d["hora_item"],
+                          "fuente": "Cierre del día"})
+
+    indice("S&P 500", "^GSPC")
+    indice("Nasdaq", "^IXIC")
+    indice("Dow Jones", "^DJI")
+
+    vix_vivo = None
+    if "^VIX" in datos:
+        d = datos["^VIX"]
+        vix_vivo = d["precio"]
+        items.append({"etiqueta": "VIX",
+                      "valor": f"{d['precio']:.2f} · {fmt_pct(d['var'])} contra el cierre anterior ({d['previo']:.2f})",
+                      "hora": hora if d["en_sesion"] else d["hora_item"],
+                      "fuente": "En la sesión" if d["en_sesion"] else "Cierre del día"})
+    if "^TNX" in datos:
+        d = datos["^TNX"]
+        dpp = d["precio"] - d["previo"]
+        items.append({"etiqueta": "Bono EE. UU. 10 años",
+                      "valor": f"{d['precio']:.2f}% · {'+' if dpp >= 0 else '−'}{abs(dpp):.2f} pp contra el cierre anterior",
+                      "hora": hora if d["en_sesion"] else d["hora_item"],
+                      "fuente": "En la sesión" if d["en_sesion"] else "Cierre del día"})
+    if protagonista is not None:
+        items.append(protagonista)
+    items.extend(cerrados)
+
+    doc_m = {"actualizado": hoy, "hora": hora, "items": items}
+    for k in ("protagonista_respaldo", "protagonista_motivo"):
+        if k in viejo_m:
+            doc_m[k] = viejo_m[k]
+    mpath.write_text(json.dumps(doc_m, ensure_ascii=False, indent=1),
+                     encoding="utf-8")
+    print(f"mercado.json: {len(items)} ítems · sello {hora}")
+
+    # --- tickers.json ---
+    tpath = RAIZ / "tickers.json"
+    viejo_t = json.loads(tpath.read_text(encoding="utf-8"))
+    previos = {t["simbolo"]: t for t in viejo_t.get("tickers", [])}
+    salida, fallos = [], []
+    alto = False
+    for sym in TICKERS:
+        base = previos.get(sym)
+        if base is None:
+            fallos.append(sym)
+            continue
+        if alto:
+            salida.append(base)
+            fallos.append(sym)
+            continue
+        try:
+            salida.append(refrescar_ticker(base))
+            print(f"OK {sym}")
+        except Alto429 as e:
+            print(f"ALTO 429: {e}", file=sys.stderr)
+            alto = True
+            salida.append(base)
+            fallos.append(sym)
+        except Exception as e:
+            print(f"CONSERVADO {sym} (falló la lectura: {e})")
+            salida.append(base)
+            fallos.append(sym)
+    doc_t = dict(viejo_t)
+    doc_t["actualizado"] = hoy
+    doc_t["hora"] = hora
+    doc_t["tickers"] = salida
+    tpath.write_text(json.dumps(doc_t, ensure_ascii=False, indent=1),
+                     encoding="utf-8")
+    print(f"tickers.json: {len(salida)} tickers · fallos {fallos or 'ninguno'}")
+
+    # --- termometros.json: solo el VIX del medidor miedo ---
+    if vix_vivo is not None:
+        ppath = RAIZ / "termometros.json"
+        termo = json.loads(ppath.read_text(encoding="utf-8"))
+        miedo_viejo = termo.get("miedo") or {}
+        termo["fecha"] = hoy
+        termo["hora"] = hora
+        miedo = dict(miedo_viejo)
+        miedo["vix"] = round(float(vix_vivo), 2)
+        miedo["escala_max"] = miedo_viejo.get("escala_max", 100)
+        miedo["hora"] = hora
+        miedo["fuente"] = ("VIX en la sesión, vía Yahoo Finance"
+                           if datos["^VIX"]["en_sesion"]
+                           else "VIX, cierre del día, vía Yahoo Finance")
+        if "zonas" in miedo_viejo:
+            miedo["zonas"] = miedo_viejo["zonas"]
+        termo["miedo"] = miedo
+        ppath.write_text(json.dumps(termo, ensure_ascii=False, indent=1),
+                         encoding="utf-8")
+        print(f"termometros.json: miedo.vix {miedo['vix']} · sello {hora}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

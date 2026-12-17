@@ -1,0 +1,53 @@
+name: Mercados vivos
+
+# Refresco vivo de mercados de juanpaiprojects.com (17 dic 2026).
+# Repo PÚBLICO: los minutos de Actions son ilimitados aquí.
+# Este workflow SOLO toca mercado.json, tickers.json y
+# termometros.json — las tres rutas ya excluidas del disparador
+# de builds de Netlify en netlify.toml (el navegador las lee desde
+# raw.githubusercontent.com): un commit de este workflow NO paga
+# ni un minuto de Netlify. No llama Netlify, no llama Supabase,
+# no escribe en ningún otro repo y no usa ningún secreto: solo el
+# GITHUB_TOKEN automático de este repo, con permiso contents:write.
+
+on:
+  schedule:
+    # Cada 10 min, lun–vie, 09:00–23:59 UTC: cubre premercado
+    # (04:00 ET), sesión regular (09:30–16:00 ET) y extendida
+    # (hasta 20:00 ET) en hora de Nueva York / Ciudad de México.
+    - cron: "*/10 9-23 * * 1-5"
+    # Cola de la extendida: 00:00–01:59 UTC mar–sáb = tarde del
+    # lun–vie en Nueva York.
+    - cron: "*/10 0-1 * * 2-6"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mercados-vivos
+  cancel-in-progress: false
+
+jobs:
+  refrescar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refrescar JSON de mercados (Yahoo público, sin llave)
+        run: python3 .github/scripts/refrescar-mercados.py
+
+      - name: Commit solo si el contenido cambió
+        run: |
+          if git diff --quiet -- mercado.json tickers.json termometros.json; then
+            echo "Sin cambios reales: la corrida termina sin commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mercado.json tickers.json termometros.json
+          git commit -m "mercados vivos $(date -u +%Y-%m-%dT%H:%MZ): refresco Actions (sin build)"
+          # Carrera con un push de la casa: un solo reintento con
+          # pull --rebase dentro de la misma corrida.
+          git push || (git pull --rebase origin main && git push)
