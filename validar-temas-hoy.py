@@ -17,10 +17,46 @@ import json
 import os
 import sys
 from datetime import datetime
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 TEMAS = ("ia", "finanzas", "economia", "politica", "mundo", "idolos")
 MINIMO = 3
+
+# LISTA BLANCA DE FUENTES (16 dic 2026, auditoría de frescura — registro
+# de no-recurrencia nuevo): «Hoy en…» solo enlaza fuentes primarias o
+# medios serios AUDITADOS. Una fuente nueva entra a esta lista solo tras
+# auditoría (existe, es lo que dice ser, trazable a la fuente primaria) y
+# asiento en el canon del generador (PASO 2-quater). Fuera de la lista =
+# la edición REPRUEBA. Expulsadas el 16 dic 2026: kimkj.com (digest nicho
+# que agrega a terceros), reviblog.net (blog personal), api.u2need.com /
+# «Oravio News» (agregador oscuro), htx.co.ug (espejo de contenido de un
+# exchange cripto, con cifras falsas), nexa.plus (contenido generado con
+# premisas inventadas), growclub.io (newsletter chico que republica un
+# filing sin ser la fuente).
+DOMINIOS_PERMITIDOS = {
+    "reuters.com", "apnews.com", "bloomberg.com", "ft.com", "wsj.com",
+    "cnbc.com", "techcrunch.com", "theverge.com", "wired.com",
+    "techrepublic.com", "fool.com", "fxstreet.com", "fxstreet.es",
+    "investing.com", "marketwatch.com", "barrons.com",
+    "eluniversal.com.mx", "elfinanciero.com.mx", "eleconomista.com.mx",
+    "heraldodemexico.com.mx", "milenio.com", "expansion.mx", "forbes.com.mx",
+    "elfinanciero.com", "cnn.com", "cnnespanol.cnn.com", "bbc.com",
+    "dw.com", "efe.com", "swissinfo.ch", "infobae.com", "biobiochile.cl",
+    "lafm.com.co", "pasionfutbol.com", "espn.com", "espn.com.mx",
+    "thehindubusinessline.com", "techi.com", "calcu.mx",
+    "sec.gov", "banxico.org.mx", "inegi.org.mx", "gob.mx", "gov.uk",
+    "anthropic.com", "openai.com", "blog.google", "microsoft.com",
+    "nvidia.com", "apple.com", "meta.com", "aboutamazon.com",
+}
+
+
+def dominio_ok(url):
+    try:
+        host = (urlparse(url).hostname or "").lower()
+    except Exception:
+        return False
+    return any(host == d or host.endswith("." + d) for d in DOMINIOS_PERMITIDOS)
 
 
 def main():
@@ -53,6 +89,8 @@ def main():
             u = str(p.get("url") or "")
             if u and not u.startswith("http"):
                 fallas.append(f"tema «{t}» pieza {i}: url no es http ({u[:60]})")
+            elif u and not dominio_ok(u):
+                fallas.append(f"tema «{t}» pieza {i}: fuente fuera de la LISTA BLANCA ({u[:80]}) — agregadores y blogs personales no alimentan «Hoy en…»; auditar la fuente y asentarla en el canon antes de enlazarla")
     if fallas:
         print(f"FALLA TEMAS-HOY — la edición {exigida} NO se publica así:")
         for f in fallas:

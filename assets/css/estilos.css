@@ -4181,7 +4181,7 @@ html[data-tema="oscuro"] .hojeo-punto{background:#6E8B96}
 .casa-linea{margin-top:.35rem;font-size:1.05rem;font-weight:700;color:var(--casa-txt,var(--tinta))}
 .casa-desc{margin-top:.5rem;max-width:44rem;color:var(--tinta-suave)}
 .casa-disclaimer{margin-top:1rem;font-size:.9rem;color:var(--tinta-suave);border-left:3px solid var(--casa,var(--borde));padding-left:.8rem;max-width:44rem}
-.casas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.9rem;margin-top:1.1rem;align-items:start}
+.casas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.9rem;margin-top:1.1rem}
 .casa-card{display:flex;flex-direction:column;gap:.25rem;border:1px solid color-mix(in srgb,var(--casa-txt) 40%,transparent);border-top:3px solid var(--casa);background:color-mix(in srgb,var(--casa-txt) 5%,transparent);border-radius:14px;padding:.95rem 1rem;text-decoration:none;color:inherit}
 .casa-card:hover{background:color-mix(in srgb,var(--casa-txt) 10%,transparent)}
 .casa-card-nombre{font-family:var(--titular);font-weight:800;font-size:1.12rem;color:var(--casa-txt)}

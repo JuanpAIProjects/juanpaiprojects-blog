@@ -16,7 +16,9 @@
 .piso-tarjeta {
   border: 1px solid var(--borde); border-radius: var(--radio);
   background: var(--hover); padding: 1.3rem 1.4rem;
+  display: flex; flex-direction: column;
 }
+.piso-tarjeta > p:last-child { margin-top: auto; padding-top: .8rem; }
 .piso-tarjeta h3 { margin: .3rem 0 .5rem; }
 .piso-etq { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--verde); margin: 0; }
 .piso-panel {
