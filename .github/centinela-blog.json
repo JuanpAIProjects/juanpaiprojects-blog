@@ -1,18 +1,17 @@
 {
- "actualizado": "2026-12-17T15:04:01Z",
- "hora_mx": "2026-12-17 09:04",
+ "actualizado": "2026-12-17T22:12:30Z",
+ "hora_mx": "2026-12-17 16:12",
  "resumen": {
   "criticos": [],
   "avisos": [
    "ultima-hora.json con sello de hace 3 días",
    "movimientos.json con sello de hace 2 días",
-   "animo.json con sello de hace 3 días",
-   "Enlaces externos muertos: 2 de 40 revisados"
+   "animo.json con sello de hace 3 días"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 37,
+   "total": 38,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -20,7 +19,7 @@
    "tickers.json": "sello 2026-12-17 (0 d)",
    "termometros.json": "sello 2026-12-17 (0 d)",
    "macro.json": "sello 2026-12-17 (0 d)",
-   "en-desarrollo.json": "sello 2026-12-16 (1 d)",
+   "en-desarrollo.json": "sello 2026-12-17 (0 d)",
    "ultima-hora.json": "sello 2026-12-14 (3 d)",
    "movimientos.json": "sello 2026-12-15 (2 d)",
    "animo.json": "sello 2026-12-14 (3 d)",
@@ -40,7 +39,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 126,
+   "urls": 127,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -59,12 +58,11 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
-   "muertos": [
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404",
-    "https://juanpaiprojects.com/herramientas.html → 404"
-   ],
-   "alto_por_429": []
+   "revisados": 3,
+   "muertos": [],
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   }
  }
 }
