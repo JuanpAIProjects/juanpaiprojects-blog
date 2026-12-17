@@ -1,0 +1,70 @@
+{
+ "actualizado": "2026-12-17T15:04:01Z",
+ "hora_mx": "2026-12-17 09:04",
+ "resumen": {
+  "criticos": [],
+  "avisos": [
+   "ultima-hora.json con sello de hace 3 días",
+   "movimientos.json con sello de hace 2 días",
+   "animo.json con sello de hace 3 días",
+   "Enlaces externos muertos: 2 de 40 revisados"
+  ]
+ },
+ "chequeos": {
+  "json_validos": {
+   "total": 37,
+   "invalidos": []
+  },
+  "frescura_vivos": {
+   "mercado.json": "sello 2026-12-17 (0 d)",
+   "tickers.json": "sello 2026-12-17 (0 d)",
+   "termometros.json": "sello 2026-12-17 (0 d)",
+   "macro.json": "sello 2026-12-17 (0 d)",
+   "en-desarrollo.json": "sello 2026-12-16 (1 d)",
+   "ultima-hora.json": "sello 2026-12-14 (3 d)",
+   "movimientos.json": "sello 2026-12-15 (2 d)",
+   "animo.json": "sello 2026-12-14 (3 d)",
+   "ig.json": "sin sello legible",
+   "x.json": "sin sello legible",
+   "threads.json": "sin sello legible",
+   "tiktok.json": "sin sello legible",
+   "youtube.json": "sin sello legible",
+   "reto.json": "sello 2026-12-17 (0 d)"
+  },
+  "rutas_internas": {
+   "muertas": [],
+   "total_muertas": 0
+  },
+  "imagenes_locales": {
+   "muertas": [],
+   "total_muertas": 0
+  },
+  "sitemap": {
+   "urls": 126,
+   "sin_archivo": []
+  },
+  "fugas_internas": [],
+  "casas_mayusculas": {
+   "ausentes_en_portada": []
+  },
+  "contraste_css": {
+   "pares_bajo_4_5": [],
+   "total": 0
+  },
+  "sitio_vivo": {
+   "http": 200,
+   "csp": true,
+   "hsts": true,
+   "frame": true,
+   "referrer": true
+  },
+  "enlaces_externos": {
+   "revisados": 40,
+   "muertos": [
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404",
+    "https://juanpaiprojects.com/herramientas.html → 404"
+   ],
+   "alto_por_429": []
+  }
+ }
+}
