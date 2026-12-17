@@ -4150,6 +4150,21 @@ html[data-tema="oscuro"] .acento-coral { --acento: #FFA08A; }
 .hojeo{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;touch-action:pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:height .38s ease}
 @media (prefers-reduced-motion:reduce){.hojeo{transition:none}}
 .hojeo::-webkit-scrollbar{display:none}
+/* CAPÍTULOS HOJEABLES (16 dic 2026, filosofía anti-muros: SERIE =
+   horizontal, LECTURA = vertical; un ensayo de más de ~10 pantallas
+   de prosa continua se parte en sub-páginas por capítulos con el
+   gesto del periódico). Scroller NATIVO con snap: el arbitraje del
+   gesto es del navegador (touch-action + overscroll), como en los
+   carriles — ningún JS conduce este scroll. */
+.capitulos{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;transition:height .38s ease}
+@media (prefers-reduced-motion:reduce){.capitulos{transition:none}}
+.capitulos::-webkit-scrollbar{display:none}
+.capitulo-pag{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.capitulo-pag > h2:first-child{margin-top:0}
+.cap-ind{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.5rem .6rem;margin:0 0 .45rem;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2)}
+.cap-txt{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta)}
+.cap-flecha{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:none;border:1px solid var(--borde);border-radius:999px;background:var(--crema-2);color:var(--tinta);font-size:1.25rem;line-height:1;cursor:pointer}
+.cap-flecha:hover{background:var(--hover)}
 .hojeo-pagina{flex:0 0 100%;min-width:100%;scroll-snap-align:start;scroll-snap-stop:always}
 .hojeo-ind{display:flex;align-items:center;justify-content:center;gap:.7rem;padding:.5rem .6rem;margin:.2rem 0 .45rem;border:1px solid color-mix(in srgb,var(--casa-e-txt) 35%,transparent);border-radius:999px;background:color-mix(in srgb,var(--casa-e-txt) 7%,var(--crema-2))}.hojeo-guia{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--casa-e-txt)}.hojeo-txt{font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tinta)}@media(max-width:620px){.hojeo-guia{display:none}.hojeo-ind{gap:.55rem}}
 .hojeo-txt{font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta)}

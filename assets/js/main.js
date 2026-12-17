@@ -265,6 +265,54 @@
     }, { passive: true });
   })();
 
+  // CAPÍTULOS HOJEABLES (16 dic 2026, filosofía anti-muros: un
+  // ensayo de más de ~10 pantallas de prosa continua se parte en
+  // sub-páginas por capítulos con el gesto del periódico). El
+  // contenedor .capitulos es un scroller NATIVO con snap (el
+  // arbitraje es del navegador, como en los carriles: este bloque
+  // NO toca el gesto — solo sigue el scroll para el contador, la
+  // altura natural del capítulo activo y las flechas).
+  (function () {
+    document.querySelectorAll("[data-capitulos]").forEach(function (carril) {
+      var pags = carril.querySelectorAll(".capitulo-pag");
+      if (!pags.length) return;
+      var barra = carril.parentNode ? carril.parentNode.querySelector(".cap-ind") : null;
+      var x = barra ? barra.querySelector(".cap-x") : null;
+      var activa = 0;
+      function ajustarAlto() {
+        var p = pags[activa];
+        if (p && p.offsetHeight > 0) carril.style.height = p.offsetHeight + "px";
+      }
+      if (window.ResizeObserver) {
+        var ro = new ResizeObserver(function () { ajustarAlto(); });
+        for (var j = 0; j < pags.length; j++) ro.observe(pags[j]);
+      }
+      window.addEventListener("resize", ajustarAlto);
+      ajustarAlto();
+      function irA(i) {
+        if (i < 0) i = 0; if (i > pags.length - 1) i = pags.length - 1;
+        carril.scrollTo({ left: i * carril.clientWidth, behavior: "smooth" });
+      }
+      if (barra) {
+        var ant = barra.querySelector(".cap-ant"), sig = barra.querySelector(".cap-sig");
+        if (ant) ant.addEventListener("click", function () { irA(activa - 1); });
+        if (sig) sig.addEventListener("click", function () { irA(activa + 1); });
+      }
+      var raf = false;
+      carril.addEventListener("scroll", function () {
+        if (raf) return; raf = true;
+        requestAnimationFrame(function () {
+          raf = false;
+          var w = carril.clientWidth || 1;
+          var n = Math.round(carril.scrollLeft / w);
+          if (n < 0) n = 0; if (n > pags.length - 1) n = pags.length - 1;
+          if (n !== activa) { activa = n; ajustarAlto(); }
+          if (x) x.textContent = activa + 1;
+        });
+      }, { passive: true });
+    });
+  })();
+
   function base() {
     var seg = window.location.pathname.replace(/^\//, "").replace(/\/$/, "").split("/").filter(Boolean);
     if (seg.length && /\.html$/.test(seg[seg.length - 1])) seg.pop();
@@ -1265,17 +1313,36 @@
       // SOLO FUTURO (10 dic 2026, orden de Juanpa): un evento de hoy
       // cuya hora ya pasó (con 45 min de gracia) NO se pinta en «Lo
       // que viene»: ya salió y su resolución vive en el Tablero y en
-      // las piezas del día. Los items sin hora de reloj («Tras el
-      // cierre regular») se quedan hasta que termina el día.
+      // las piezas del día.
+      // VIGENCIA AL PINTAR (16 dic 2026, captura de Juanpa a las
+      // 21:12: «Lo que viene» anunciaba a Nike «tras el cierre» con
+      // el cierre ya pasado): el filtro también resuelve las horas
+      // de TEXTO a su hora real de México — «Tras el cierre
+      // regular» = 15:00 (el cierre de Nueva York de las 16:00 ET)
+      // y «Antes de la apertura» = 8:30 (la apertura de las 9:30
+      // ET) — y las horas sueltas («7:30») se leen en 24 h. Un
+      // evento vencido solo se pinta si trae su resolución
+      // («resuelto»); si no, no sale. Puerta: check_lo_que_viene.
       var ahoraMX = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
       var ahoraMin = (parseInt(ahoraMX.split(":")[0], 10) % 24) * 60 + parseInt(ahoraMX.split(":")[1], 10);
+      function minutosDe(i) {
+        var h = String(i.hora || "");
+        var m = h.match(/(\d{1,2}):(\d{2})/);
+        if (m) {
+          var hh = parseInt(m[1], 10), mm = parseInt(m[2], 10);
+          if (/pm/i.test(h) && hh < 12) hh += 12;
+          if (/am/i.test(h) && hh === 12) hh = 0;
+          return hh * 60 + mm;
+        }
+        if (/tras el cierre|al cierre|despu\u00e9s del cierre/i.test(h)) return 15 * 60;
+        if (/antes de la apertura|a la apertura|en la apertura/i.test(h)) return 8 * 60 + 30;
+        return null;
+      }
       function yaPaso(i, esHoy) {
-        if (!esHoy || !i.hora) return false;
-        var m = String(i.hora).match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);
-        if (!m) return false;
-        var h = parseInt(m[1], 10) % 12;
-        if (/pm/i.test(m[3])) h += 12;
-        return h * 60 + parseInt(m[2], 10) < ahoraMin - 45;
+        if (!esHoy) return false;
+        var t = minutosDe(i);
+        if (t === null) return false;
+        return t < ahoraMin - 45;
       }
       d.dias.forEach(function (dia) {
         if (!dia || !Array.isArray(dia.items) || !dia.items.length) return;
