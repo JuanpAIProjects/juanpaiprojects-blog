@@ -1,0 +1,43 @@
+name: Revisión de fuentes del radar
+
+# Revisión específica de fuentes (17 dic 2026): salud + dato
+# nuevo de las fuentes del radar en sus carriles (30/60 min),
+# asentado en .github/fuentes-salud.json — ruta excluida del
+# disparador de builds de Netlify (probado: commit solo-.github
+# → build cancelado, 0 min). Repo público: Actions ilimitado.
+# Sin llaves, sin secretos (solo el GITHUB_TOKEN del repo), sin
+# Netlify, sin Supabase, sin escribir en ningún otro repo.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fuentes-revision
+  cancel-in-progress: false
+
+jobs:
+  revisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sondar fuentes en su carril
+        run: python3 .github/scripts/revisar-fuentes.py
+
+      - name: Commit solo si el tablero cambió
+        run: |
+          if git diff --quiet -- .github/fuentes-salud.json; then
+            echo "Tablero sin cambios: sin commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/fuentes-salud.json
+          git commit -m "fuentes: revisión del radar $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
+          git push || (git pull --rebase origin main && git push)
