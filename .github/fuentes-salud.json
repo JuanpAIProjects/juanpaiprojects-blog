@@ -1,0 +1,161 @@
+{
+ "actualizado": "2026-12-17T14:32:26Z",
+ "hora_mx": "2026-12-17 08:32",
+ "regla_degradacion": "Dos fallos seguidos: carril 30 baja a 60 y carril 60 queda degradada y nombrada en el tablero.",
+ "fuentes": [
+  {
+   "fuente": "Yahoo Finance (sello de mercados)",
+   "carril": "VIVO 5–10 min",
+   "ultima_revision": "2026-12-17T14:32:26Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-17T14:32:26Z",
+   "ultimo_error": null,
+   "muestra": "mercado.json sellado 2026-12-17 08:22 (hora MX)",
+   "fallos_seguidos": 0
+  },
+  {
+   "fuente": "Google News RSS",
+   "carril": "REVISIÓN 30 min",
+   "ultima_revision": "2026-12-17T14:32:26Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-17T14:32:26Z",
+   "ultimo_error": null,
+   "muestra": "47 ítems; primero: Gráfico de rentabilidades estacionales de NVDA Dec 2026 228.000 call (NVDA261218C00228000) - Yahoo",
+   "fallos_seguidos": 0
+  },
+  {
+   "fuente": "Google Trends RSS MX",
+   "carril": "REVISIÓN 30 min",
+   "ultima_revision": "2026-12-17T14:32:26Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-17T14:32:26Z",
+   "ultimo_error": null,
+   "muestra": "10 ítems; primero: al riyadh - al ittihad",
+   "fallos_seguidos": 0
+  },
+  {
+   "fuente": "Google Trends RSS US",
+   "carril": "REVISIÓN 30 min",
+   "ultima_revision": "2026-12-17T14:32:26Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-17T14:32:26Z",
+   "ultimo_error": null,
+   "muestra": "10 ítems; primero: stratospheric warming forecast january 2027",
+   "fallos_seguidos": 0
+  },
+  {
+   "fuente": "Hacker News Algolia",
+   "carril": "REVISIÓN 30 min",
+   "ultima_revision": "2026-12-17T14:32:26Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-17T14:32:26Z",
+   "ultimo_error": null,
+   "muestra": "20 en portada; top: The end of Anna's Archive (3562 pts)",
+   "fallos_seguidos": 0
+  },
+  {
+   "fuente": "Kalshi",
+   "carril": "REVISIÓN 30 min",
+   "ultima_revision": "2026-12-17T14:32:26Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-17T14:32:26Z",
+   "ultimo_error": null,
+   "muestra": "3 eventos de muestra; primero: KXELONMARS-99",
+   "fallos_seguidos": 0
+  },
+  {
+   "fuente": "Polymarket Gamma",
+   "carril": "REVISIÓN 30 min",
+   "ultima_revision": "2026-12-17T14:32:26Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-17T14:32:26Z",
+   "ultimo_error": null,
+   "muestra": "3 eventos de muestra; primero: nba-will-the-mavericks-beat-the-grizzlies-by-more-than-5pt5-points-in-their-dece",
+   "fallos_seguidos": 0
+  },
+  {
+   "fuente": "SEC EDGAR",
+   "carril": "REVISIÓN 30 min",
+   "ultima_revision": "2026-12-17T14:32:26Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-17T14:32:26Z",
+   "ultimo_error": null,
+   "muestra": "NVIDIA CORP; último filing: 4 del 2026-12-16",
+   "fallos_seguidos": 0
+  },
+  {
+   "fuente": "Finnhub",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Llave de la casa: jamás entra al repo público; su límite conocido manda en las corridas de la casa."
+  },
+  {
+   "fuente": "FRED",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Conector con llave de la casa; su CSV público (fredgraph) dio timeout dos veces en el censo del 17 dic 2026."
+  },
+  {
+   "fuente": "Stooq",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Censo 17 dic 2026: su CSV devolvió la página de desafío anti-bot y su cotización ligera 404; es dato de cierre, no vivo."
+  },
+  {
+   "fuente": "Rod Navarro",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Titular por Instagram con sesión de la casa y audio por RSS + transcripción local: no corre en un runner público."
+  },
+  {
+   "fuente": "Parallel",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Conector anónimo de la casa (MCP), no una ruta del repo público."
+  },
+  {
+   "fuente": "Bloomberg Línea (correo)",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Llega por correo a la casa; la ruta web de Bloomberg Línea sí entra en carril 60."
+  },
+  {
+   "fuente": "TikTok Creative Center (directo)",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "La superficie directa pide sesión; sus agregadores (Endless) sí entran en carril 60."
+  },
+  {
+   "fuente": "Google Search Console",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Cuenta de servicio lectora de la casa; cadencia semanal en el estudio de los lunes."
+  },
+  {
+   "fuente": "YouTube Research",
+   "carril": "SOLO CAPTURA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Panel de Studio con sesión de Juanpa; sin API pública."
+  },
+  {
+   "fuente": "TikTok Search Insights",
+   "carril": "SOLO CAPTURA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Panel con sesión; la superficie pública no trae la brecha (verificado 30 nov 2026)."
+  },
+  {
+   "fuente": "Cartas de Buffett",
+   "carril": "SOLO EN CORRIDA",
+   "ultimo_estado": "EN SU CARRIL",
+   "nota": "Banco estático de conceptos: se consulta a demanda, no se sondea."
+  }
+ ]
+}
