@@ -1,0 +1,43 @@
+/* EL RETO (17 dic 2026): bloque de juego diario al cierre de la
+   página de La nota del día (P7 del hojeo de JUANPERIODICO).
+   Pinta SOLO con los tokens de la casa (vino vía --acento dentro de
+   .seccion-marco.acento-vino) para heredar claro/oscuro/sistema sin
+   valores propios. Contraste medido por fórmula WCAG antes de
+   publicar (puerta de contraste algorítmico de la casa):
+   claro  — tinta #00343F sobre crema-2 #F8F3E6 = 12.13:1;
+            acento vino #6B1F2A sobre crema-2 = 10.22:1;
+            crema-2 sobre vino #6B1F2A (opción elegida) = 10.22:1;
+            tinta sobre crema #EFE6D5 (botón) = 10.84:1;
+            tinta-suave #33555F sobre crema-2 = 7.27:1.
+   oscuro — tinta #EFE6D5 sobre crema-2 #0B3A45 = 9.94:1;
+            acento #E79AAB sobre crema-2 = 5.63:1;
+            fondo oscuro #062A33 sobre acento #E79AAB (elegida) = 6.93:1;
+            tinta-suave #C9D8CE sobre crema-2 = 8.32:1.
+   Peor par: 5.63:1 — sobre la vara AA de 4.5:1 en ambos temas. */
+.reto[hidden] { display: none; }
+.reto { margin-top: 1.15rem; }
+.reto-cuerpo { margin-top: 0.85rem; display: grid; gap: 1rem; }
+.reto-bloque { border: 1px solid var(--borde-suave); border-radius: 12px; padding: 0.95rem 1rem; background: var(--crema-2); }
+.reto-etq { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--acento, var(--tinta)); margin: 0 0 0.45rem; }
+.reto-pregunta { font-size: 1.06rem; line-height: 1.45; color: var(--tinta); margin: 0 0 0.8rem; }
+.reto-opciones { display: grid; gap: 0.55rem; }
+.reto-opcion { appearance: none; width: 100%; min-height: 52px; text-align: left; font: inherit; font-size: 1rem; color: var(--tinta); background: var(--crema); border: 1.5px solid var(--borde); border-radius: 10px; padding: 0.7rem 0.9rem; cursor: pointer; transition: var(--transicion); }
+.reto-opcion:hover, .reto-opcion:focus-visible { background: var(--hover); border-color: var(--acento, var(--borde)); }
+.reto-opcion:focus-visible { outline: 2px solid var(--acento, var(--tinta)); outline-offset: 2px; }
+.reto-opcion.elegida { background: var(--acento, var(--tinta)); border-color: var(--acento, var(--tinta)); color: var(--crema-2); font-weight: 700; }
+html[data-tema="oscuro"] .reto-opcion.elegida { color: #062A33; }
+@media (prefers-color-scheme: dark) {
+  html[data-tema="sistema"] .reto-opcion.elegida { color: #062A33; }
+}
+.reto-opcion[disabled] { cursor: default; opacity: 1; }
+.reto-nota { font-size: 0.92rem; color: var(--tinta-suave); margin: 0.7rem 0 0; line-height: 1.45; }
+.reto-resultado { font-size: 1rem; line-height: 1.5; color: var(--tinta); margin: 0; }
+.reto-resultado strong { color: var(--acento, var(--tinta)); }
+.reto-explica { font-size: 0.95rem; line-height: 1.5; color: var(--tinta-suave); margin: 0.45rem 0 0; }
+.reto-marcador { font-size: 0.9rem; font-weight: 700; color: var(--acento, var(--tinta)); margin: 0.9rem 0 0; }
+.reto-marcador[hidden] { display: none; }
+@media (max-width: 620px) {
+  .reto-bloque { padding: 0.85rem 0.8rem; }
+  .reto-pregunta { font-size: 1.02rem; }
+  .reto-opcion { min-height: 54px; }
+}
