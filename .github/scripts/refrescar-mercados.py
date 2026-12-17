@@ -224,6 +224,49 @@ def refrescar_ticker(viejo):
     return entrada
 
 
+PENDIENTES = []
+
+
+def guardar(path, doc):
+    """Escritura diferida: nada toca disco hasta que TODO el
+    refresco pasó la validación de esquema y cordura. Si algo
+    falla antes, la corrida sale roja y no hay commit posible."""
+    PENDIENTES.append((path, doc))
+
+
+def validar_y_escribir(hora):
+    if not hora:
+        raise ValueError("validación: falta la hora del refresco")
+    for path, doc in PENDIENTES:
+        texto = json.dumps(doc, ensure_ascii=False, indent=1)
+        json.loads(texto)  # esquema: JSON re-parseable
+        if path.name == "mercado.json":
+            if doc.get("actualizado") is None or not doc.get("hora"):
+                raise ValueError("validación mercado: falta sello")
+            for it in doc["items"]:
+                if it.get("cerrado") or it.get("protagonista"):
+                    continue
+                nivel = (it.get("nivel") or "").replace(",", "")
+                if nivel and float(nivel) <= 0:
+                    raise ValueError(f"validación mercado: nivel <= 0 en {it.get('etiqueta')}")
+        if path.name == "tickers.json":
+            if len(doc.get("tickers", [])) != 10:
+                raise ValueError("validación tickers: no son 10")
+            for t in doc["tickers"]:
+                if t.get("precio") is not None and float(t["precio"]) <= 0:
+                    raise ValueError(f"validación tickers: precio <= 0 en {t.get('simbolo')}")
+                if not t.get("simbolo") or not t.get("hora"):
+                    raise ValueError("validación tickers: falta símbolo u hora")
+        if path.name == "termometros.json":
+            vix = (doc.get("miedo") or {}).get("vix")
+            if vix is not None and not (0 < float(vix) < 200):
+                raise ValueError(f"validación termometros: VIX fuera de cordura: {vix}")
+    for path, doc in PENDIENTES:
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1),
+                        encoding="utf-8")
+    print(f"validación OK: {len(PENDIENTES)} JSON escritos")
+
+
 def main():
     ahora = datetime.now(MX)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -295,8 +338,7 @@ def main():
     for k in ("protagonista_respaldo", "protagonista_motivo"):
         if k in viejo_m:
             doc_m[k] = viejo_m[k]
-    mpath.write_text(json.dumps(doc_m, ensure_ascii=False, indent=1),
-                     encoding="utf-8")
+    guardar(mpath, doc_m)
     print(f"mercado.json: {len(items)} ítems · sello {hora}")
 
     # --- tickers.json ---
@@ -330,8 +372,7 @@ def main():
     doc_t["actualizado"] = hoy
     doc_t["hora"] = hora
     doc_t["tickers"] = salida
-    tpath.write_text(json.dumps(doc_t, ensure_ascii=False, indent=1),
-                     encoding="utf-8")
+    guardar(tpath, doc_t)
     print(f"tickers.json: {len(salida)} tickers · fallos {fallos or 'ninguno'}")
 
     # --- termometros.json: solo el VIX del medidor miedo ---
@@ -351,9 +392,9 @@ def main():
         if "zonas" in miedo_viejo:
             miedo["zonas"] = miedo_viejo["zonas"]
         termo["miedo"] = miedo
-        ppath.write_text(json.dumps(termo, ensure_ascii=False, indent=1),
-                         encoding="utf-8")
+        guardar(ppath, termo)
         print(f"termometros.json: miedo.vix {miedo['vix']} · sello {hora}")
+    validar_y_escribir(hora)
     return 0
 
 
