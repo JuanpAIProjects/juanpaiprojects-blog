@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Centinela del blog (17 dic 2026).
+
+Corre en GitHub Actions del repo público, cada 6 horas. SOLO
+LECTURA sobre el blog y UNA auto-corrección mecánica y
+reversible: la higiene de los propios tableros en .github/
+(las entradas de fuentes que ya no están en el censo se caen
+solas). Ninguna superficie editorial se reescribe: lo que el
+centinela encuentra mal lo ASIENTA en .github/centinela-blog.json
+y, si es crítico, cierra la corrida en ROJO — nunca en silencio.
+
+Por qué no hay purga automática de vencidos (decisión asentada
+en el censo del 17 dic 2026): los JSON vivos excluidos de builds
+no guardan ítems con expiración mecánica sin pérdida editorial
+(en-desarrollo.json es bitácora de una historia; pronosticos.json
+es el historial de aciertos; calendario.json no trae fecha por
+ítem) y los pintores del sitio ya ocultan lo que no es de hoy.
+Purgar ahí sería editar contenido, no mantener tuberías.
+
+Chequeos: (1) todo JSON que el navegador lee parsea; (2) frescura
+de los JSON vivos por su sello; (3) rutas internas e imágenes
+locales referenciadas existen; (4) sitemap.xml válido y contra
+el árbol de páginas; (5) fugas internas en superficies públicas
+(netlify.app, etiquetas [JP]/[GSR]); (6) las 5 casas en
+mayúsculas en la portada; (7) contraste WCAG mecánico de los
+pares color/fondo declarados en el mismo bloque CSS; (8) sitio
+vivo: disponibilidad y encabezados de seguridad públicos;
+(9) enlaces externos referenciados (muestra acotada).
+
+Sin llaves, sin Netlify, sin Supabase, sin escribir fuera del
+repo. Un 429 detiene esa sonda en la pasada.
+"""
+import json
+import re
+import sys
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parents[2]
+SALIDA = RAIZ / ".github" / "centinela-blog.json"
+MX = ZoneInfo("America/Mexico_City")
+UA = {"User-Agent": "Mozilla/5.0 (juanpaiprojects centinela; github-actions)"}
+SITIO = "https://juanpaiprojects.com"
+
+VIVOS = ["mercado.json", "tickers.json", "termometros.json", "macro.json",
+         "en-desarrollo.json", "ultima-hora.json", "movimientos.json",
+         "animo.json", "ig.json", "x.json", "threads.json", "tiktok.json",
+         "youtube.json", "reto.json"]
+CASAS = ["JUANPERIODICO", "JUANPANALISIS", "JUANPINGENIO",
+         "JUANPOPERA", "JUANPUNIVERSO"]
+
+
+def sello_de(doc):
+    if not isinstance(doc, dict):
+        return None
+    for clave in ("actualizado", "fecha", "generado"):
+        v = doc.get(clave)
+        if isinstance(v, str) and re.match(r"\d{4}-\d{2}-\d{2}", v):
+            return v[:10]
+    return None
+
+
+def luminancia(rgb):
+    def f(c):
+        c = c / 255.0
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = rgb
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def parse_color(txt):
+    txt = txt.strip().lower()
+    m = re.match(r"#([0-9a-f]{3}|[0-9a-f]{6})$", txt)
+    if m:
+        h = m.group(1)
+        if len(h) == 3:
+            h = "".join(c * 2 for c in h)
+        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    m = re.match(r"rgb\((\d+),\s*(\d+),\s*(\d+)\)$", txt)
+    if m:
+        return tuple(int(x) for x in m.groups())
+    return None
+
+
+def main():
+    ahora = datetime.now(timezone.utc)
+    hoy_mx = ahora.astimezone(MX).strftime("%Y-%m-%d")
+    criticos, avisos, chequeos = [], [], {}
+
+    htmls = sorted(p for p in RAIZ.rglob("*.html")
+                   if ".git" not in p.parts)
+    rutas = set()
+    for p in RAIZ.rglob("*"):
+        if ".git" in p.parts or p.is_dir():
+            continue
+        rutas.add(p.relative_to(RAIZ).as_posix())
+
+    # (1) JSON válidos
+    jsons = [p for p in RAIZ.rglob("*.json") if ".git" not in p.parts]
+    malos = []
+    for p in jsons:
+        try:
+            json.loads(p.read_text(encoding="utf-8"))
+        except Exception as e:
+            malos.append(f"{p.relative_to(RAIZ)}: {str(e)[:60]}")
+    chequeos["json_validos"] = {"total": len(jsons), "invalidos": malos}
+    if malos:
+        criticos.append(f"JSON inválidos: {malos}")
+
+    # (2) Frescura de vivos
+    frescura = {}
+    for nombre in VIVOS:
+        p = RAIZ / nombre
+        if not p.exists():
+            frescura[nombre] = "NO EXISTE"
+            criticos.append(f"JSON vivo ausente: {nombre}")
+            continue
+        try:
+            sello = sello_de(json.loads(p.read_text(encoding="utf-8")))
+        except Exception:
+            sello = None
+        if sello is None:
+            frescura[nombre] = "sin sello legible"
+            continue
+        dias = (datetime.strptime(hoy_mx, "%Y-%m-%d")
+                - datetime.strptime(sello, "%Y-%m-%d")).days
+        frescura[nombre] = f"sello {sello} ({dias} d)"
+        if dias >= 2:
+            avisos.append(f"{nombre} con sello de hace {dias} días")
+    chequeos["frescura_vivos"] = frescura
+
+    # (3) Rutas internas e imágenes locales
+    ref_re = re.compile(r'(?:href|src)\s*=\s*"([^"#]+)"')
+    muertas, img_muertas, externos = [], [], set()
+    for p in htmls:
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        for ref in ref_re.findall(txt):
+            if ref.startswith(("http://", "https://")):
+                externos.add(ref)
+                continue
+            if ref.startswith(("mailto:", "tel:", "data:", "javascript:")):
+                continue
+            limpio = ref.split("?")[0].split("#")[0]
+            if not limpio:
+                continue
+            # Fuera: expresiones JS de plantillas (comillas, +, {{ }}),
+            # rutas de la propia plataforma (/.netlify/…, que existen
+            # en el servidor aunque no vivan en el repo) y marcadores.
+            if (any(c in limpio for c in " '\"+{}")
+                    or limpio.startswith("/.netlify/")):
+                continue
+            if limpio.startswith("/"):
+                rel = limpio[1:]
+            else:
+                rel = (p.parent.relative_to(RAIZ) / limpio).as_posix()
+            partes = []
+            for seg in rel.split("/"):
+                if seg == "..":
+                    if partes:
+                        partes.pop()
+                elif seg not in ("", "."):
+                    partes.append(seg)
+            rel = "/".join(partes)
+            candidatos = [rel, rel + ".html", rel + "/index.html",
+                          rel.rstrip("/") + "/index.html"]
+            if rel == "":
+                candidatos = ["index.html"]
+            if not any(c in rutas for c in candidatos):
+                destino = img_muertas if re.search(
+                    r"\.(png|jpe?g|svg|webp|gif|ico)$", rel) else muertas
+                destino.append(f"{p.relative_to(RAIZ)} → {ref}")
+    chequeos["rutas_internas"] = {"muertas": muertas[:25],
+                                  "total_muertas": len(muertas)}
+    chequeos["imagenes_locales"] = {"muertas": img_muertas[:25],
+                                    "total_muertas": len(img_muertas)}
+    if muertas:
+        criticos.append(f"Rutas internas muertas: {len(muertas)}")
+    if img_muertas:
+        avisos.append(f"Imágenes locales muertas: {len(img_muertas)}")
+
+    # (4) Sitemap
+    sm = RAIZ / "sitemap.xml"
+    if sm.exists():
+        try:
+            root = ET.fromstring(sm.read_text(encoding="utf-8"))
+            ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+            locs = [e.text for e in root.findall(".//s:loc", ns)]
+            faltan = []
+            for loc in locs:
+                rel = loc.replace(SITIO, "").strip("/")
+                cand = [rel, rel + ".html", rel + "/index.html",
+                          "index.html" if rel == "" else rel]
+                if not any(c in rutas for c in cand):
+                    faltan.append(loc)
+            chequeos["sitemap"] = {"urls": len(locs),
+                                   "sin_archivo": faltan[:15]}
+            if faltan:
+                avisos.append(f"Sitemap con {len(faltan)} URL sin archivo")
+        except Exception as e:
+            chequeos["sitemap"] = {"error": str(e)[:80]}
+            criticos.append("sitemap.xml no parsea")
+    else:
+        chequeos["sitemap"] = {"error": "no existe"}
+        avisos.append("Sin sitemap.xml")
+
+    # (5) Fugas internas
+    fugas = []
+    for p in list(htmls) + [RAIZ / n for n in VIVOS if (RAIZ / n).exists()]:
+        txt = p.read_text(encoding="utf-8", errors="ignore")
+        # La fuga es el host interno DEL BLOG; prismaops.netlify.app
+        # es el sitio público de PRISMA OPS, un enlace legítimo.
+        for patron in ("juanpaiprojects.netlify.app", "[JP]", "[GSR]"):
+            if patron in txt:
+                fugas.append(f"{p.relative_to(RAIZ)}: «{patron}»")
+    chequeos["fugas_internas"] = fugas[:15]
+    if fugas:
+        criticos.append(f"Fugas internas en público: {fugas[:3]}")
+
+    # (6) Casas en mayúsculas
+    idx = (RAIZ / "index.html").read_text(encoding="utf-8", errors="ignore")
+    ausentes = [c for c in CASAS if c not in idx]
+    chequeos["casas_mayusculas"] = {"ausentes_en_portada": ausentes}
+    if ausentes:
+        avisos.append(f"Casas ausentes en portada: {ausentes}")
+
+    # (7) Contraste WCAG mecánico (pares en el mismo bloque)
+    bajos = []
+    for css in RAIZ.rglob("assets/css/*.css"):
+        txt = css.read_text(encoding="utf-8", errors="ignore")
+        for bloque in re.findall(r"\{([^}]*)\}", txt):
+            mc = re.search(r"(?<![\w-])color\s*:\s*([^;]+);", bloque)
+            mb = re.search(r"background(?:-color)?\s*:\s*([^;]+);", bloque)
+            if not mc or not mb:
+                continue
+            c1, c2 = parse_color(mc.group(1)), parse_color(mb.group(1))
+            if not c1 or not c2:
+                continue
+            l1, l2 = luminancia(c1), luminancia(c2)
+            ratio = (max(l1, l2) + 0.05) / (min(l1, l2) + 0.05)
+            if ratio < 4.5:
+                bajos.append(f"{css.name}: {mc.group(1).strip()} sobre "
+                             f"{mb.group(1).strip()} = {ratio:.2f}:1")
+    chequeos["contraste_css"] = {"pares_bajo_4_5": bajos[:10],
+                                 "total": len(bajos)}
+    if bajos:
+        avisos.append(f"Contraste CSS: {len(bajos)} pares bajo 4.5:1 "
+                      "(solo pares declarados en el mismo bloque)")
+
+    # (8) Sitio vivo y encabezados
+    vivo = {}
+    try:
+        req = urllib.request.Request(SITIO + "/", headers=UA)
+        with urllib.request.urlopen(req, timeout=25) as r:
+            r.read(2000)
+            h = {k.lower(): v for k, v in r.headers.items()}
+            vivo = {"http": r.status,
+                    "csp": "content-security-policy" in h,
+                    "hsts": "strict-transport-security" in h,
+                    "frame": ("x-frame-options" in h or
+                              "frame-ancestors" in h.get(
+                                  "content-security-policy", "")),
+                    "referrer": "referrer-policy" in h}
+    except Exception as e:
+        vivo = {"error": str(e)[:90]}
+        criticos.append(f"Sitio vivo no respondió: {vivo['error']}")
+    chequeos["sitio_vivo"] = vivo
+
+    # (9) Enlaces externos (muestra acotada)
+    ext_muertos, ext_429, revisados = [], [], 0
+    for url in sorted(externos)[:40]:
+        revisados += 1
+        try:
+            req = urllib.request.Request(url, headers=UA, method="GET")
+            with urllib.request.urlopen(req, timeout=10) as r:
+                if r.status >= 400:
+                    ext_muertos.append(f"{url} → {r.status}")
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                ext_429.append(url)
+                break
+            ext_muertos.append(f"{url} → {e.code}")
+        except Exception as e:
+            ext_muertos.append(f"{url} → {str(e)[:40]}")
+    chequeos["enlaces_externos"] = {"revisados": revisados,
+                                    "muertos": ext_muertos[:15],
+                                    "alto_por_429": ext_429}
+    if ext_muertos:
+        avisos.append(f"Enlaces externos muertos: {len(ext_muertos)} "
+                      f"de {revisados} revisados")
+
+    doc = {
+        "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "hora_mx": ahora.astimezone(MX).strftime("%Y-%m-%d %H:%M"),
+        "resumen": {"criticos": criticos, "avisos": avisos},
+        "chequeos": chequeos,
+    }
+    SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1),
+                      encoding="utf-8")
+    print(f"Centinela: {len(criticos)} críticos, {len(avisos)} avisos")
+    for c in criticos:
+        print("CRITICO:", c)
+    for a in avisos:
+        print("AVISO:", a)
+    return 1 if criticos else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

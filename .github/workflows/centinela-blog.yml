@@ -1,0 +1,54 @@
+name: Centinela del blog
+
+# Centinela de solo lectura (17 dic 2026): validez de JSON,
+# frescura de vivos, rutas internas, imágenes, sitemap, fugas
+# internas, casas en mayúsculas, contraste CSS mecánico, sitio
+# vivo y enlaces externos. Asienta su tablero en
+# .github/centinela-blog.json (ruta excluida del disparador de
+# builds de Netlify — probado: commit solo-.github → build
+# cancelado, 0 min) y cierra en ROJO si hay críticos: falla
+# visible, nunca silencio. Sin llaves ni secretos (solo el
+# GITHUB_TOKEN del repo), sin Netlify, sin Supabase.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: centinela-blog
+  cancel-in-progress: false
+
+jobs:
+  centinela:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Correr el centinela
+        id: centinela
+        continue-on-error: true
+        run: python3 .github/scripts/centinela-blog.py
+
+      - name: Commit del tablero (siempre)
+        if: always()
+        run: |
+          git add .github/centinela-blog.json
+          if git diff --cached --quiet; then
+            echo "Tablero sin cambios: sin commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "centinela: tablero $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
+          git push || (git pull --rebase origin main && git push)
+
+      - name: Falla visible si hubo críticos
+        if: steps.centinela.outcome == 'failure'
+        run: |
+          echo "::error::El centinela encontró críticos — ver .github/centinela-blog.json"
+          exit 1
