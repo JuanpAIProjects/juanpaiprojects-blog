@@ -2142,17 +2142,17 @@
     var finRegular = temprano ? 780 : 960;
     var finExtendida = temprano ? 1020 : 1200;
     if (mins < 240) {
-      if (hoyBolsa) return { nombre: "Sesión nocturna", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 4, 0) };
+      if (hoyBolsa) return { nombre: "Sesión nocturna", siguiente: "Premercado", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 4, 0) };
     } else if (mins < 570) {
-      if (hoyBolsa) return { nombre: "Premercado", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 9, 30) };
+      if (hoyBolsa) return { nombre: "Premercado", siguiente: "Sesión regular", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 9, 30) };
     } else if (mins < finRegular) {
-      if (hoyBolsa) return { nombre: "Sesión regular", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, finRegular / 60, finRegular % 60) };
+      if (hoyBolsa) return { nombre: "Sesión regular", siguiente: "Sesión extendida", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, finRegular / 60, finRegular % 60) };
     } else if (mins < finExtendida) {
-      if (hoyBolsa) return { nombre: "Sesión extendida", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, finExtendida / 60, finExtendida % 60) };
+      if (hoyBolsa) return { nombre: "Sesión extendida", siguiente: temprano ? "Sesión nocturna" : "Pausa de liquidación", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, finExtendida / 60, finExtendida % 60) };
     } else if (mins >= 1200 && mins < 1260) {
-      if (hoyBolsa && esDiaDeBolsa(man.clave, man.dow)) return { nombre: "Pausa de liquidación", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 21, 0) };
+      if (hoyBolsa && esDiaDeBolsa(man.clave, man.dow)) return { nombre: "Pausa de liquidación", siguiente: "Sesión nocturna", fin: instanteParedET(ahora, pt.anio, pt.mes, pt.dia, 21, 0) };
     } else if (mins >= 1260) {
-      if (esDiaDeBolsa(man.clave, man.dow)) return { nombre: "Sesión nocturna", fin: instanteParedET(ahora, man.y, man.m, man.d, 4, 0) };
+      if (esDiaDeBolsa(man.clave, man.dow)) return { nombre: "Sesión nocturna", siguiente: "Premercado", fin: instanteParedET(ahora, man.y, man.m, man.d, 4, 0) };
     }
     // Cerrado (fin de semana, feriado o hueco tras cierre temprano):
     // el «siguiente cambio» es la próxima apertura, buscada día a día.
