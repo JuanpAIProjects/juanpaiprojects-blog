@@ -1,14 +1,11 @@
 {
- "actualizado": "2026-12-18T14:15:14Z",
- "hora_mx": "2026-12-18 08:15",
+ "actualizado": "2026-12-18T14:29:07Z",
+ "hora_mx": "2026-12-18 08:29",
  "resumen": {
   "criticos": [],
   "avisos": [
    "en-desarrollo.json en su límite de cadencia (1 d)",
-   "ultima-hora.json en su límite de cadencia (1 d)",
-   "movimientos.json en su límite de cadencia (1 d)",
-   "animo.json en su límite de cadencia (1 d)",
-   "reto.json en su límite de cadencia (1 d)"
+   "ultima-hora.json en su límite de cadencia (1 d)"
   ]
  },
  "chequeos": {
@@ -23,14 +20,14 @@
    "macro.json": "sello 2026-12-18 (0 d)",
    "en-desarrollo.json": "sello 2026-12-17 (1 d)",
    "ultima-hora.json": "sello 2026-12-17 (1 d)",
-   "movimientos.json": "sello 2026-12-17 (1 d)",
-   "animo.json": "sello 2026-12-17 (1 d)",
+   "movimientos.json": "sello 2026-12-18 (0 d)",
+   "animo.json": "sello 2026-12-18 (0 d)",
    "ig.json": "sin sello legible",
    "x.json": "sin sello legible",
    "threads.json": "sin sello legible",
    "tiktok.json": "sin sello legible",
    "youtube.json": "sin sello legible",
-   "reto.json": "sello 2026-12-17 (1 d)",
+   "reto.json": "sello 2026-12-18 (0 d)",
    "temas-hoy.json": "sello 2026-12-18 (0 d)"
   },
   "rutas_internas": {
@@ -83,6 +80,9 @@
    "dias": 1
   },
   "casas_color": {
+   "malas": []
+  },
+  "movimientos_puerta": {
    "malas": []
   }
  }
