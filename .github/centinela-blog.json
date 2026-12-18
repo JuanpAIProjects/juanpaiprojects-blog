@@ -1,16 +1,19 @@
 {
- "actualizado": "2026-12-18T14:29:07Z",
- "hora_mx": "2026-12-18 08:29",
+ "actualizado": "2026-12-18T22:06:51Z",
+ "hora_mx": "2026-12-18 16:06",
  "resumen": {
-  "criticos": [],
+  "criticos": [
+   "Páginas sin el color de su casa: ['posts/2026-12-16-applovin-ofrece-comprar-criteo.html', 'posts/2026-12-16-la-previa.html', 'posts/2026-12-17-la-previa.html', 'posts/2026-12-17-micron-resultado-record.html', 'posts/2026-12-18-la-previa.html', 'posts/2026-12-18-micron-batio-todo-cae.html']",
+   "MI RADAR: check-radar.py reprobó —  - zacatecas: bajo el mínimo (hoy 2, semana 5, mes 5) y el productor NO lo nombró en fallos_minimos"
+  ],
   "avisos": [
-   "en-desarrollo.json en su límite de cadencia (1 d)",
-   "ultima-hora.json en su límite de cadencia (1 d)"
+   "ultima-hora.json en su límite de cadencia (1 d)",
+   "termometros.json con sello mixto: fed a las 14:56 vs archivo 06:40"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 38,
+   "total": 155,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -18,7 +21,7 @@
    "tickers.json": "sello 2026-12-18 (0 d)",
    "termometros.json": "sello 2026-12-18 (0 d)",
    "macro.json": "sello 2026-12-18 (0 d)",
-   "en-desarrollo.json": "sello 2026-12-17 (1 d)",
+   "en-desarrollo.json": "sello 2026-12-18 (0 d)",
    "ultima-hora.json": "sello 2026-12-17 (1 d)",
    "movimientos.json": "sello 2026-12-18 (0 d)",
    "animo.json": "sello 2026-12-18 (0 d)",
@@ -28,7 +31,8 @@
    "tiktok.json": "sin sello legible",
    "youtube.json": "sin sello legible",
    "reto.json": "sello 2026-12-18 (0 d)",
-   "temas-hoy.json": "sello 2026-12-18 (0 d)"
+   "temas-hoy.json": "sello 2026-12-18 (0 d)",
+   "previa-hoy.json": "sello 2026-12-18 (0 d)"
   },
   "rutas_internas": {
    "muertas": [],
@@ -39,7 +43,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 128,
+   "urls": 130,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -68,22 +72,45 @@
    "ia": 5,
    "finanzas": 5,
    "economia": 5,
-   "politica": 5,
+   "politica": 3,
    "mundo": 5,
-   "idolos": 5
+   "idolos": 3
   },
   "termometros_sello": {
-   "mixtos": []
+   "mixtos": [
+    "fed a las 14:56 vs archivo 06:40"
+   ]
   },
   "seguimientos_actividad": {
    "ultima": "2026-12-17",
    "dias": 1
   },
   "casas_color": {
-   "malas": []
+   "malas": [
+    "posts/2026-12-16-applovin-ofrece-comprar-criteo.html",
+    "posts/2026-12-16-la-previa.html",
+    "posts/2026-12-17-la-previa.html",
+    "posts/2026-12-17-micron-resultado-record.html",
+    "posts/2026-12-18-la-previa.html",
+    "posts/2026-12-18-micron-batio-todo-cae.html"
+   ]
   },
   "movimientos_puerta": {
    "malas": []
+  },
+  "heroe_suma7": {
+   "ed_hoy": true,
+   "previa_hoy": true,
+   "uh_hoy": false,
+   "hora_mx": 16
+  },
+  "sellos_vivos_7c": {
+   "usos_selloVivo": 5,
+   "vencidos": []
+  },
+  "mi_radar": {
+   "codigo": 1,
+   "salida": "FALLA RADAR — 19 hallazgos:\n - baja-california: bajo el mínimo (hoy 1, semana 5, mes 5) y el productor NO lo nombró en fallos_minimos\n - baja-california-sur: bajo el mínimo (hoy 0, semana 5, mes 5) y el productor NO lo nombró en fallos_minimos\n - campeche: bajo el mínimo (hoy 2, semana 5, mes 5) y e"
   }
  }
 }
