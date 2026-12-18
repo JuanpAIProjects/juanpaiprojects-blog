@@ -239,6 +239,42 @@
       });
   }
 
+  // Formulario «Mi Radar por correo»: manda los lugares ELEGIDOS
+  // por el lector (los de su aparato) junto con su correo. La
+  // captura la hace Netlify Forms; el envío diario personalizado
+  // lo hace el script de la casa leyendo esas altas.
+  function correoForm() {
+    var form = document.querySelector("[data-radar-correo-form]");
+    if (!form) return;
+    var estado = form.querySelector("[data-radar-correo-estado]");
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var en = document.documentElement.getAttribute("data-lang") === "en";
+      var ids = guardados();
+      if (!ids.length) {
+        estado.textContent = en ? "First pick your places above, then send the form."
+                                : "Primero elige tus lugares arriba y luego envía el formulario.";
+        return;
+      }
+      ["lugar1", "lugar2", "lugar3"].forEach(function (n, i) {
+        form.elements[n].value = ids[i] || "";
+      });
+      var datos = new URLSearchParams(new FormData(form)).toString();
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: datos })
+        .then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          estado.textContent = en ? "Done! Your first radar arrives tomorrow morning."
+                                  : "¡Listo! Tu primer radar llega mañana en la mañana.";
+          form.reset();
+        })
+        .catch(function () {
+          estado.textContent = en ? "It could not be sent. Try again in a moment."
+                                  : "No se pudo enviar. Inténtalo de nuevo en un momento.";
+        });
+    });
+  }
+  correoForm();
+
   document.querySelectorAll("[data-radar]").forEach(arrancar);
   // Al cambiar el idioma, el radar se repinta: ventanas nativas EN
   // en las escalas grandes y titulo_en (con puerta) en las locales.

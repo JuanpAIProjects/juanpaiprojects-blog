@@ -46,3 +46,15 @@ html[data-tema="oscuro"] .radar-tab.activa{color:#2A1216}
   .radar-rejilla::-webkit-scrollbar{display:none}
   .radar-tarjeta{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always}
 }
+
+/* Bloque «Mi Radar por correo» (18 dic 2026): opt-in del correo
+   personalizado; el formulario lo captura Netlify Forms y el envío
+   diario lo hace el script de la casa, sin cuentas nuevas. */
+.radar-correo{margin-top:1.1rem;background:var(--crema-2);border:1px solid var(--borde);border-top:3px solid var(--acento);border-radius:14px;padding:1rem 1.1rem}
+.radar-correo-tit{font-family:var(--titular);font-size:1.25rem;margin:0 0 .4rem;color:var(--tinta)}
+.radar-correo-txt{font-size:.92rem;line-height:1.45;color:var(--tinta);margin:0 0 .8rem}
+.radar-correo form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
+.radar-correo-campo{display:flex;flex-direction:column;gap:.3rem;font-size:.8rem;font-weight:700;color:var(--tinta-suave);flex:1 1 240px}
+.radar-correo-campo input{font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:10px;background:var(--crema);color:var(--tinta);min-height:44px}
+.radar-correo-btn{background:var(--acento);color:var(--crema);border:1px solid var(--acento);border-radius:999px;padding:.6rem 1.1rem;font-size:.92rem;font-weight:800;cursor:pointer;min-height:44px}
+.radar-correo-estado{flex-basis:100%;font-size:.85rem;font-weight:700;color:var(--acento);margin:.2rem 0 0;min-height:1.1em}

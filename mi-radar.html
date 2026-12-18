@@ -20,7 +20,7 @@
 <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=107"></noscript>
 <link rel="preload" as="style" href="assets/css/idioma.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="assets/css/idioma.css?v=3"></noscript>
-<link rel="stylesheet" href="assets/css/radar.css?v=2">
+<link rel="stylesheet" href="assets/css/radar.css?v=3">
 </head>
 <body>
 <header class="cabecera">
@@ -59,6 +59,22 @@
       <div data-radar-rejilla class="radar-rejilla"><p class="radar-vacio">Cargando tu radar…</p></div>
       <div data-radar-selector class="radar-selector"></div>
       <p class="radar-pie"><span class="lg-es">¿Y el resto del día? </span><span class="lg-en">And the rest of the day? </span><a href="/#mosaico"><span class="lg-es">Hoy en… del periódico</span><span class="lg-en">The paper's Today in…</span></a></p>
+      <div class="radar-correo">
+        <h2 class="radar-correo-tit"><span class="lg-es">¿Te lo mando por correo?</span><span class="lg-en">Shall I email it to you?</span></h2>
+        <p class="radar-correo-txt"><span class="lg-es">Tu radar de hoy, cada mañana, con los titulares de <strong>tus</strong> lugares. Gratis, y te das de baja con un clic cuando quieras. Usa los lugares que tengas elegidos arriba; si cambias tu elección, vuelve a enviar este formulario para actualizarla.</span><span class="lg-en">Your radar today, every morning, with the headlines from <strong>your</strong> places. Free, and you can unsubscribe in one click anytime. It uses the places you picked above; if you change your pick, send this form again to update it.</span></p>
+        <form name="mi-radar-correo" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-radar-correo-form>
+          <input type="hidden" name="form-name" value="mi-radar-correo">
+          <input type="hidden" name="lugar1" value="">
+          <input type="hidden" name="lugar2" value="">
+          <input type="hidden" name="lugar3" value="">
+          <p hidden><label>No llenar: <input name="bot-field"></label></p>
+          <label class="radar-correo-campo"><span class="lg-es">Tu correo</span><span class="lg-en">Your email</span>
+            <input type="email" name="email" required autocomplete="email" placeholder="nombre@correo.com">
+          </label>
+          <button type="submit" class="radar-correo-btn"><span class="lg-es">Quiero mi radar por correo</span><span class="lg-en">Email me my radar</span></button>
+          <p class="radar-correo-estado" data-radar-correo-estado role="status"></p>
+        </form>
+      </div>
     </div>
   </section>
 </main>
@@ -102,7 +118,7 @@
   </footer>
 <script defer src="assets/js/tema.js?v=7"></script>
 <script defer src="assets/js/idioma.js?v=9"></script>
-<script defer src="assets/js/radar.js?v=2"></script>
+<script defer src="assets/js/radar.js?v=3"></script>
 <script defer src="assets/js/novedades.js?v=10"></script>
 </body>
 </html>
