@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-17",
- "hora": "19:49",
+ "hora": "20:03",
  "items": [
   {
    "etiqueta": "S&P 500",
@@ -40,13 +40,13 @@
   },
   {
    "etiqueta": "RLAY",
-   "valor": "+16.5%",
-   "nivel": "$22.81",
+   "valor": "+4.0%",
+   "nivel": "$24.50",
    "nivel_tipo": "sesion",
-   "hora": "20:09",
+   "hora": "20:03",
    "protagonista": true,
    "motivo": "La que más se movió y más se operó de la sesión: subió 16.5% con 4.3× su volumen normal.",
-   "fuente": "En la sesión",
+   "fuente": "Sesión nocturna",
    "nombre": "Relay Therapeutics, Inc.",
    "que_hace": "Relay Therapeutics, Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos.",
    "volumen": 13254044,
@@ -55,7 +55,8 @@
     "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 16.50% en la sesión, con volumen de 4.3× su promedio de 20 días.",
     "fuente": "Yahoo",
     "url": null
-   }
+   },
+   "nocturno": true
   },
   {
    "etiqueta": "Inflación (IPC) nov.",
@@ -85,5 +86,6 @@
    "publicado": "2026-12-15 07:30",
    "mes_dato": "2026-10"
   }
- ]
+ ],
+ "sesionNocturna": true
 }
