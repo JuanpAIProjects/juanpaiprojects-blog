@@ -1,11 +1,15 @@
 {
- "actualizado": "2026-12-18T05:31:57Z",
- "hora_mx": "2026-12-17 23:31",
+ "actualizado": "2026-12-18T12:56:31Z",
+ "hora_mx": "2026-12-18 06:56",
  "resumen": {
   "criticos": [],
   "avisos": [
-   "Enlaces externos muertos: 2 de 40 revisados",
-   "termometros.json con sello mixto: fed a las 06:40 vs archivo 21:07"
+   "en-desarrollo.json en su límite de cadencia (1 d)",
+   "ultima-hora.json en su límite de cadencia (1 d)",
+   "movimientos.json en su límite de cadencia (1 d)",
+   "animo.json en su límite de cadencia (1 d)",
+   "reto.json en su límite de cadencia (1 d)",
+   "Enlaces externos muertos: 2 de 40 revisados"
   ]
  },
  "chequeos": {
@@ -14,21 +18,21 @@
    "invalidos": []
   },
   "frescura_vivos": {
-   "mercado.json": "sello 2026-12-17 (0 d)",
-   "tickers.json": "sello 2026-12-17 (0 d)",
-   "termometros.json": "sello 2026-12-17 (0 d)",
-   "macro.json": "sello 2026-12-17 (0 d)",
-   "en-desarrollo.json": "sello 2026-12-17 (0 d)",
-   "ultima-hora.json": "sello 2026-12-17 (0 d)",
-   "movimientos.json": "sello 2026-12-17 (0 d)",
-   "animo.json": "sello 2026-12-17 (0 d)",
+   "mercado.json": "sello 2026-12-18 (0 d)",
+   "tickers.json": "sello 2026-12-17 (1 d)",
+   "termometros.json": "sello 2026-12-18 (0 d)",
+   "macro.json": "sello 2026-12-18 (0 d)",
+   "en-desarrollo.json": "sello 2026-12-17 (1 d)",
+   "ultima-hora.json": "sello 2026-12-17 (1 d)",
+   "movimientos.json": "sello 2026-12-17 (1 d)",
+   "animo.json": "sello 2026-12-17 (1 d)",
    "ig.json": "sin sello legible",
    "x.json": "sin sello legible",
    "threads.json": "sin sello legible",
    "tiktok.json": "sin sello legible",
    "youtube.json": "sin sello legible",
-   "reto.json": "sello 2026-12-17 (0 d)",
-   "temas-hoy.json": "sello 2026-12-17 (0 d)"
+   "reto.json": "sello 2026-12-17 (1 d)",
+   "temas-hoy.json": "sello 2026-12-18 (0 d)"
   },
   "rutas_internas": {
    "muertas": [],
@@ -39,7 +43,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 127,
+   "urls": 128,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -74,13 +78,11 @@
    "idolos": 5
   },
   "termometros_sello": {
-   "mixtos": [
-    "fed a las 06:40 vs archivo 21:07"
-   ]
+   "mixtos": []
   },
   "seguimientos_actividad": {
    "ultima": "2026-12-17",
-   "dias": 0
+   "dias": 1
   }
  }
 }
