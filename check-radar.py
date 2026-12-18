@@ -93,6 +93,33 @@ def main():
                 if any(misma_historia(p["titulo"], q["titulo"]) for q in vistas):
                     fallas.append(f"{l['id']}: historia duplicada entre ventanas: «{p['titulo'][:60]}»")
                 vistas.append(p)
+    # PUERTA DE MÍNIMOS (regla de Juanpa, 18 dic): semana y mes
+    # con 3 piezas en TODOS los lugares; hoy con 3 en países,
+    # zonas, continentes, mundo y estados. El lugar bajo el
+    # mínimo es válido SOLO si el productor lo nombró en
+    # radar-salud.json (fallos_minimos): un mínimo roto en
+    # silencio es falla de esta puerta.
+    salud_ruta = RAIZ / ".github" / "radar-salud.json"
+    nombrados = set()
+    if salud_ruta.exists():
+        try:
+            salud = json.loads(salud_ruta.read_text(encoding="utf-8"))
+            nombrados = {f["id"] for f in salud.get("fallos_minimos") or []}
+        except Exception:
+            fallas.append("radar-salud.json ilegible")
+    GRANDES = {"pais", "zona", "continente", "mundo", "estado"}
+    for l in lugares:
+        try:
+            d = json.loads((RAIZ / "radar" / "datos" / f"{l['id']}.json").read_text(encoding="utf-8"))
+        except Exception:
+            continue  # ya asentado arriba como archivo faltante
+        v = d["ventanas"]
+        bajo = (len(v.get("semana") or []) < 3 or len(v.get("mes") or []) < 3
+                or (l["tipo"] in GRANDES and len(v.get("hoy") or []) < 3))
+        if bajo and l["id"] not in nombrados:
+            fallas.append(f"{l['id']}: bajo el mínimo (hoy {len(v.get('hoy') or [])}, "
+                          f"semana {len(v.get('semana') or [])}, mes {len(v.get('mes') or [])}) "
+                          "y el productor NO lo nombró en fallos_minimos")
     if fallas:
         print(f"FALLA RADAR — {len(fallas)} hallazgos:")
         for f in fallas:
