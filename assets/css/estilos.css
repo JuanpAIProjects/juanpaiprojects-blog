@@ -3137,8 +3137,8 @@ html, body { overflow-x: clip; }
 @media (max-width: 620px) {
   /* Anchos alineados con el bloque vivo de abajo (columna de
      hora 4.9rem: su contenido — hora + botón ▾ — manda). */
-  .datos-tabla thead th:nth-child(2) { width: 5.7rem; }
-  .datos-tabla thead th:nth-child(3) { width: 5.2rem; }
+  .datos-tabla thead th:nth-child(2) { width: 6.6rem; }
+  .datos-tabla thead th:nth-child(3) { width: 5.6rem; }
   .datos-tabla thead th:nth-child(4) { width: 4.9rem; }
   main table:not(.datos-tabla):not(.recibo-tabla) { max-width: 100%; }
   main table:not(.datos-tabla):not(.recibo-tabla) td, main table:not(.datos-tabla):not(.recibo-tabla) th { overflow-wrap: break-word; }
@@ -3172,8 +3172,8 @@ html, body { overflow-x: clip; }
      en TODAS las filas. La columna 4 nace de su contenido:
      4.9rem, y el espacio sale de Valor/Variación, que van
      sobrados. Puerta: check_tabla_datos_620 en qc-visible. */
-  .datos-tabla thead th:nth-child(2) { width: 5.7rem; }
-  .datos-tabla thead th:nth-child(3) { width: 5.2rem; }
+  .datos-tabla thead th:nth-child(2) { width: 6.6rem; }
+  .datos-tabla thead th:nth-child(3) { width: 5.6rem; }
   .datos-tabla thead th:nth-child(4) { width: 4.9rem; }
   .dt-etq { font-size: 0.88rem; }
   .ed-hora { min-width: 3.2rem; margin-right: 0.7rem; }

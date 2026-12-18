@@ -158,10 +158,16 @@ def dato_indice(sym):
                     "en_sesion": True, "hora_item": hora_mx(pts[-1][0]),
                     "fecha": hoy_et}
     precio, previo = barras[-1][1], barras[-2][1]
+    fecha_cierre = barras[-1][0]
+    hoy_et = datetime.now(ET).strftime("%Y-%m-%d")
+    # La fila de cierre dice SU fecha (auditoría 18 dic 2026): un
+    # «15:00» pelón bajo un encabezado «Datos de hoy» se leía como
+    # las 15:00 de hoy, una hora que ni había llegado.
+    hora_item = "15:00" if fecha_cierre == hoy_et else f"cierre {fecha_cierre[8:10]}/{fecha_cierre[5:7]} · 15:00"
     return {"precio": precio, "previo": previo,
             "var": (precio / previo - 1) * 100,
-            "en_sesion": False, "hora_item": "15:00",
-            "fecha": barras[-1][0]}
+            "en_sesion": False, "hora_item": hora_item,
+            "fecha": fecha_cierre}
 
 
 def refrescar_ticker(viejo):
@@ -217,9 +223,11 @@ def refrescar_ticker(viejo):
         precio = barras[-1][1]
         prev_close = barras[-2][1] if len(barras) > 1 else None
         var = round((precio / prev_close - 1) * 100, 2) if prev_close else None
+        fc = barras[-1][0]
         entrada.update({"precio": round(float(precio), 4),
                         "precio_nivel": "Cierre de la sesión regular",
-                        "hora": "15:00", "variacion_dia_pct": var,
+                        "hora": "15:00" if fc == hoy_et else f"cierre {fc[8:10]}/{fc[5:7]} · 15:00",
+                        "variacion_dia_pct": var,
                         "cierre_anterior": prev_close, "extendido": None})
     return entrada
 
@@ -375,25 +383,11 @@ def main():
     guardar(tpath, doc_t)
     print(f"tickers.json: {len(salida)} tickers · fallos {fallos or 'ninguno'}")
 
-    # --- termometros.json: solo el VIX del medidor miedo ---
-    if vix_vivo is not None:
-        ppath = RAIZ / "termometros.json"
-        termo = json.loads(ppath.read_text(encoding="utf-8"))
-        miedo_viejo = termo.get("miedo") or {}
-        termo["fecha"] = hoy
-        termo["hora"] = hora
-        miedo = dict(miedo_viejo)
-        miedo["vix"] = round(float(vix_vivo), 2)
-        miedo["escala_max"] = miedo_viejo.get("escala_max", 100)
-        miedo["hora"] = hora
-        miedo["fuente"] = ("VIX en la sesión, vía Yahoo Finance"
-                           if datos["^VIX"]["en_sesion"]
-                           else "VIX, cierre del día, vía Yahoo Finance")
-        if "zonas" in miedo_viejo:
-            miedo["zonas"] = miedo_viejo["zonas"]
-        termo["miedo"] = miedo
-        guardar(ppath, termo)
-        print(f"termometros.json: miedo.vix {miedo['vix']} · sello {hora}")
+    # termometros.json NO se escribe aquí (auditoría 18 dic 2026):
+    # su dueño único es Antes de la apertura (FRED, con fecha de
+    # dato declarada). Este workflow pisaba el VIX de FRED con el de
+    # Yahoo y borraba su declaración de fuente: de ahí salían dos
+    # VIX distintos en la misma portada. Dueño único, sin pelea.
     validar_y_escribir(hora)
     return 0
 

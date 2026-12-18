@@ -139,7 +139,8 @@
         "Curva 10 menos 2 años en " + sp + " puntos porcentuales");
       document.getElementById("tm-recesion-lectura").innerHTML =
         "Curva en <strong>" + (sp >= 0 ? "+" : "−") + Math.abs(sp).toFixed(2) + " pp</strong> · " +
-        (sp < 0 ? "invertida: señal clásica de recesión" : "positiva: sin la señal clásica de recesión");
+        (sp < 0 ? "invertida: señal clásica de recesión" : "positiva: sin la señal clásica de recesión") +
+        (d.recesion.fecha_dato ? " · " + fechaDatoHumana(d.recesion.fecha_dato) : "");
       document.getElementById("tm-recesion-fuente").textContent =
         (d.recesion.fuente || "") + (d.recesion.fecha_dato ? " · " + fechaDatoHumana(d.recesion.fecha_dato) : "");
       registrarConteo(document.querySelector("#tm-recesion-lectura strong"));
@@ -158,7 +159,8 @@
       document.getElementById("tm-credito-medidor").setAttribute("aria-label",
         "Spread high-yield en " + sc + " puntos porcentuales: " + zonaCr);
       document.getElementById("tm-credito-lectura").innerHTML =
-        "Spread en <strong>" + sc.toFixed(2).replace(".", ",") + " pp</strong> · <strong>" + zonaCr + "</strong>";
+        "Spread en <strong>" + sc.toFixed(2).replace(".", ",") + " pp</strong> · <strong>" + zonaCr + "</strong>" +
+        (d.credito.fecha_dato ? " · " + fechaDatoHumana(d.credito.fecha_dato) : "");
       document.getElementById("tm-credito-fuente").textContent =
         (d.credito.fuente || "") + (d.credito.fecha_dato ? " · " + fechaDatoHumana(d.credito.fecha_dato) : "");
       registrarConteo(document.querySelector("#tm-credito-lectura strong"));
@@ -180,7 +182,7 @@
       document.getElementById("tm-valuacion-lectura").innerHTML =
         "CAPE en <strong>" + cape.toFixed(1).replace(".", ",") + "</strong> · <strong>" +
         (cape / prom).toFixed(1).replace(".", ",") + "×</strong> su promedio histórico (" +
-        String(prom).replace(".", ",") + ") · " + zonaV;
+        String(prom).replace(".", ",") + ") · " + zonaV + " · corte " + (d.valuacion.corte || "");
       document.getElementById("tm-valuacion-fuente").textContent =
         (d.valuacion.fuente || "Shiller PE (CAPE), Robert Shiller (Yale)") +
         " · dato mensual, corte " + (d.valuacion.corte || "");
