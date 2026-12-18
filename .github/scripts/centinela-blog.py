@@ -49,7 +49,7 @@ SITIO = "https://juanpaiprojects.com"
 CADENCIAS = {"mercado.json": 3, "tickers.json": 3, "termometros.json": 3,
              "macro.json": 1, "en-desarrollo.json": 1, "ultima-hora.json": 1,
              "movimientos.json": 1, "animo.json": 1, "reto.json": 1,
-             "temas-hoy.json": 0, "previa-hoy.json": 1, "ig.json": 2, "x.json": 2,
+             "temas-hoy.json": 0, "previa-hoy.json": 1, "termometro.json": 1, "ig.json": 2, "x.json": 2,
              "threads.json": 2, "tiktok.json": 2, "youtube.json": 2}
 
 VIVOS = ["mercado.json", "tickers.json", "termometros.json", "macro.json",
@@ -503,6 +503,33 @@ def main():
             criticos.append("MI RADAR: check-radar.py reprobó — " + _buf12.getvalue().strip().splitlines()[-1][:160])
     except Exception as e:
         criticos.append(f"MI RADAR: el chequeo no corrió: {str(e)[:80]}")
+
+
+    # (12) KALSHI/POLYMARKET VIVOS (SUMA 8, 18 dic 2026): el dato
+    # de predicción servido (termometro.json, corte único del
+    # Termómetro) se refresca cada ~10 min por Actions, 24/7.
+    # Tolerancia declarada de la tubería: GitHub salta slots de
+    # su */10 bajo carga (verificado el 18 dic: huecos de 90+ min
+    # sin corrida). Aviso si el sello pasa de 30 min en ventana
+    # de mercados; CRÍTICO si pasa de 60 min en ventana o de 3 h
+    # en cualquier hora: la muerte real que caza esta puerta es
+    # el corte congelado por horas (el de las 06:40 duró el día).
+    try:
+        _tm = json.loads((RAIZ / "termometro.json").read_text(encoding="utf-8"))
+        _sello12 = datetime.strptime(f"{_tm.get('fecha')} {_tm.get('hora')}",
+                                     "%Y-%m-%d %H:%M").replace(tzinfo=MX)
+        _edad = (ahora.astimezone(MX) - _sello12).total_seconds() / 60
+        _utc = ahora.astimezone(timezone.utc)
+        _en_vent = (_utc.weekday() < 5 and _utc.hour >= 9) or \
+                   (_utc.weekday() in (1, 2, 3, 4, 5) and _utc.hour < 2)
+        if _en_vent and _edad > 30:
+            avisos.append(f"Termómetro Kalshi/Polymarket con {_edad:.0f} min: la tubería de 10 min va rezagada (SUMA 8)")
+        if (_en_vent and _edad > 60) or _edad > 180:
+            criticos.append(f"Termómetro Kalshi/Polymarket vencido: sello {_tm.get('fecha')} {_tm.get('hora')} ({int(_edad)} min) — la tubería de 10 min no está corriendo (SUMA 8)")
+        chequeos["termometro_vivo_8"] = {"sello": f"{_tm.get('fecha')} {_tm.get('hora')}",
+                                         "edad_min": round(_edad), "en_ventana": _en_vent}
+    except Exception as e:
+        avisos.append(f"Chequeo del Termómetro vivo (SUMA 8) no corrió: {str(e)[:80]}")
 
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
