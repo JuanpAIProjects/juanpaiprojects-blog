@@ -62,8 +62,8 @@ html[data-tema="oscuro"] .radar-tab.activa{color:#2A1216}
 /* Franja de casa JUANPERIODICO (18 dic 2026): la página del radar
    vive DENTRO del periódico; la franja lo dice y da salida a las
    demás secciones. Vino de la casa sobre crema, par ya medido. */
-.radar-casa{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;background:var(--acento);color:var(--crema);padding:.5rem max(1rem,calc((100% - 1180px)/2));font-size:.85rem}
+.radar-casa{display:flex;flex-wrap:wrap;gap:.4rem .9rem;align-items:center;background:#6B1F2A;color:#F5EFE0;padding:.5rem max(1rem,calc((100% - 1180px)/2));font-size:.85rem}
 .radar-casa-nombre{font-weight:800;letter-spacing:.08em;margin-right:.4rem}
-.radar-casa a{color:var(--crema);text-decoration:none;font-weight:600;opacity:.92}
+.radar-casa a{color:#F5EFE0;text-decoration:none;font-weight:600;opacity:.92}
 .radar-casa a:hover{text-decoration:underline;opacity:1}
 .radar-casa-activo{font-weight:800;text-decoration:underline;text-underline-offset:3px}
