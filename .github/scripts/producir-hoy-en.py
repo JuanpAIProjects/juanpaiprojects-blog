@@ -32,6 +32,26 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = RAIZ / "temas-hoy.json"
+
+# LISTA BLANCA (regla de la casa, 16 dic 2026): se importa de
+# validar-temas-hoy.py en la raíz del repo — fuente única de verdad.
+# Solo entran piezas cuyo medio (dominio de la <source> del RSS) está
+# en DOMINIOS_PERMITIDOS; lo demás se descarta con conteo en el recibo.
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("validar_temas_hoy", RAIZ / "validar-temas-hoy.py")
+_mod = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_mod)
+DOMINIOS_PERMITIDOS = _mod.DOMINIOS_PERMITIDOS
+
+def dominio_de(url):
+    from urllib.parse import urlparse
+    try:
+        return (urlparse(url).hostname or "").lower().removeprefix("www.")
+    except Exception:
+        return ""
+
+def dominio_ok(url):
+    host = dominio_de(url)
+    return any(host == d or host.endswith("." + d) for d in DOMINIOS_PERMITIDOS)
 MX = ZoneInfo("America/Mexico_City")
 UA = {"User-Agent": "Mozilla/5.0 (juanpaiprojects hoy-en; github-actions)"}
 
@@ -103,6 +123,9 @@ def piezas_de(xml_bytes, hoy_mx):
         fecha_txt = (it.findtext("pubDate") or "").strip()
         fuente_el = it.find("source")
         medio = (fuente_el.text or "").strip() if fuente_el is not None else ""
+        dominio = dominio_de(fuente_el.get("url") or "") if fuente_el is not None else ""
+        if not dominio_ok(dominio):
+            continue  # fuera de la lista blanca auditada: no entra
         if not titulo or not enlace or not fecha_txt:
             continue
         try:
@@ -120,6 +143,7 @@ def piezas_de(xml_bytes, hoy_mx):
         out.append({
             "titulo": titulo,
             "medio": medio or "Google News",
+            "dominio": dominio,
             "hora": dt_mx.strftime("%H:%M"),
             "fecha": hoy_mx,
             "url": enlace,
@@ -146,15 +170,16 @@ def main():
             intento["items_hoy"] += len(piezas)
             for p in piezas:
                 vistas.setdefault(clave(p["titulo"]), p)
-            if len(vistas) >= 5:
-                break  # ya hay de sobra; no se quema la fuente
+            if len(vistas) >= 12:
+                break  # colchón suficiente tras el filtro de lista blanca
         pool = sorted(vistas.values(), key=lambda p: p["hora"], reverse=True)
         claves = FILTROS.get(tema, [])
         pertinentes = [p for p in pool
                        if any(c in (" " + p["titulo"].lower() + " ") for c in claves)]
         elegidas = (pertinentes if len(pertinentes) >= 3 else pool)[:5]
         temas[tema] = {"piezas": [{"titulo": p["titulo"], "url": p["url"],
-                                   "fuente": p["medio"], "hora": p["hora"],
+                                   "fuente": p["medio"], "dominio": p.get("dominio", ""),
+                                   "hora": p["hora"],
                                    "fecha": p["fecha"]} for p in elegidas]}
         if len(elegidas) < 3:
             fallos.append({"tema": tema, "piezas_hoy": len(elegidas), "intento": intento})
