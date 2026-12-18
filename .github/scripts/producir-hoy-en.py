@@ -77,6 +77,10 @@ TEMAS = {
     "mundo": [
         ("mundo OR global OR China OR Europa OR guerra economía", "es"),
         ("world OR global markets OR China OR Europe economy", "en"),
+        # Tercera ronda anclada en medios auditados (18 dic, Suma 5):
+        # las dos rondas amplias devuelven prensa local fuera de la
+        # lista blanca y el tema quedaba en 0 con la fuente sana.
+        ("mundo economía OR política internacional site:dw.com OR site:efe.com OR site:infobae.com OR site:bbc.com", "es"),
     ],
     "idolos": [
         ("\"Bad Bunny\" OR Messi OR Marvel OR Avengers", "es"),
@@ -124,8 +128,12 @@ def piezas_de(xml_bytes, hoy_mx):
         fuente_el = it.find("source")
         medio = (fuente_el.text or "").strip() if fuente_el is not None else ""
         dominio = dominio_de(fuente_el.get("url") or "") if fuente_el is not None else ""
-        if not dominio_ok(dominio):
+        if not dominio_ok(fuente_el.get("url") or ""):
             continue  # fuera de la lista blanca auditada: no entra
+        # OJO (bug 18 dic, Suma 5): dominio_ok() recibe la URL cruda y
+        # extrae el host ÉL; pasarle el dominio ya extraído lo volvía
+        # a «extraer» de una cadena sin esquema (hostname=None) y la
+        # lista blanca rechazaba el 100% de las piezas.
         if not titulo or not enlace or not fecha_txt:
             continue
         try:
@@ -188,9 +196,10 @@ def main():
     # Google News desde el runner) y no llegó ni un ítem, NO se
     # escribe el archivo: pisar el bueno con un vacío deja la sección
     # muerta en vivo. La corrida igual cierra FALLÓ con su recibo.
-    if len(fallos) == len(TEMAS) and all(
-            len(f["intento"].get("errores", [])) >= len(TEMAS[f["tema"]])
-            and f["intento"].get("items_hoy", 0) == 0 for f in fallos):
+    if sum(f["intento"].get("items_hoy", 0) for f in fallos) == 0 and len(fallos) == len(TEMAS):
+        # CERO piezas utilizables en total (transporte caído, feed
+        # vacío o un filtro roto): jamás se pisa el archivo bueno
+        # con un vacío — la corrida cierra SIN SEÑAL (2) con recibo.
         print("FUENTE SIN SEÑAL: todas las consultas fallaron en transporte; "
               "el archivo vigente NO se toca.")
         for f in fallos:

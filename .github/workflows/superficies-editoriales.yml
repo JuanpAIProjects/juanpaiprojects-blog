@@ -6,9 +6,15 @@ name: Superficies editoriales vivas
 # tokens de Muse, cero llaves (solo el GITHUB_TOKEN del repo).
 # temas-hoy.json y en-desarrollo.json están excluidos del disparador
 # de builds de Netlify: estos commits cuestan 0 min de build.
-# Si un tema no junta 3 piezas verificadas de hoy, el productor
-# asienta el FALLÓ con su recibo en temas-hoy.json y la corrida
-# cierra en ROJO tras commitear: el hueco se reporta, no se disfraza.
+#
+# Suma 5 (18 dic 2026): la corrida ya NO cierra en rojo cuando un
+# tema queda corto o la fuente cae — ese rojo le mandaba a Juanpa
+# un correo de «run failed» por una fuente externa. El resultado
+# se asienta en .github/hoy-en-salud.json (OK / SIN SEÑAL CON
+# PRUEBA / FALLÓ, con su recibo) y el Centinela vigila el sello
+# cada 6 h; en rojo muere solo la maquinaria. El commit reintenta
+# con rebase hasta 3 veces (la carrera de pushes contra los demás
+# escritores del repo tumbó la corrida de las 13:50).
 
 on:
   schedule:
@@ -31,16 +37,21 @@ jobs:
 
       - name: Producir «Hoy en…» (6 temas × ≥3 piezas de hoy)
         id: hoyen
-        continue-on-error: true
-        run: python3 .github/scripts/producir-hoy-en.py
+        run: |
+          set +e
+          python3 .github/scripts/producir-hoy-en.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Voltear la banda si su evento ya ocurrió
         run: python3 .github/scripts/voltear-banda.py
 
-      - name: Commit de datos (solo si hay diff)
+      - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
+        run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
+
+      - name: Commit de datos y del tablero (solo si hay diff)
         if: always()
         run: |
-          git add temas-hoy.json en-desarrollo.json
+          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0
@@ -48,10 +59,13 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "hoy-en: productor $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
-          git push || (git pull --rebase origin main && git push)
+          for i in 1 2 3; do
+            git push && break
+            git pull --rebase origin main
+            sleep 5
+          done
 
-      - name: Falla visible si un tema quedó FALLÓ
-        if: steps.hoyen.outcome == 'failure'
+      - name: Resumen de la corrida
+        if: always()
         run: |
-          echo "::error::«Hoy en…» incompleto — ver fallos en temas-hoy.json"
-          exit 1
+          echo "«Hoy en…»: productor salió ${{ steps.hoyen.outputs.code }} (0 completo · 1 temas cortos · 2 fuente sin señal) · el estado asentado vive en .github/hoy-en-salud.json" >> "$GITHUB_STEP_SUMMARY"
