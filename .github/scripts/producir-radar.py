@@ -64,11 +64,22 @@ def rss_url(consulta, idioma="es"):
 
 
 def leer_rss(url):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=25) as r:
-        if r.status == 429:
-            raise RuntimeError("429 de Google News RSS (alto de la fuente)")
-        return r.read()
+    # Un reintento con espera ante 429 (lección 18 dic: la corrida de
+    # las 14:31, tras cinco corridas en una hora, recibió 34 errores
+    # de Google News y degradó la superficie; el límite es por
+    # ráfaga, no permanente: esperar y reintentar una vez lo absorbe).
+    for intento in range(2):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=25) as r:
+                if r.status == 429:
+                    raise RuntimeError("429 de Google News RSS (alto de la fuente)")
+                return r.read()
+        except Exception as e:
+            if "429" in str(e) and intento == 0:
+                time.sleep(20)
+                continue
+            raise
 
 
 def misma_historia(a, b):
@@ -114,7 +125,7 @@ def piezas_de(xml_bytes, permitidos):
 
 
 GRANDES = {"pais", "zona", "continente", "mundo"}
-MT_TOPE = 40  # traducciones NUEVAS por corrida (el resto sale de caché)
+MT_TOPE = 80  # traducciones NUEVAS por corrida (el resto sale de caché)
 _mt = {"restantes": MT_TOPE, "ok": 0, "puerta": 0, "errores": 0, "cache": 0}
 
 
@@ -296,8 +307,28 @@ def main():
         print("FUENTE SIN SEÑAL: ninguna consulta respondió; archivos vigentes intactos.")
         return 2
     DIR_DATOS.mkdir(parents=True, exist_ok=True)
+    # Archivos vivos anteriores, para la regla «el archivo bueno no
+    # se pisa» del bucle de escritura.
+    previos = {}
+    for l in lugares:
+        ruta_prev = DIR_DATOS / f"{l['id']}.json"
+        if ruta_prev.exists():
+            try:
+                previos[l["id"]] = json.loads(ruta_prev.read_text(encoding="utf-8"))
+            except Exception:
+                pass
     indice = {"generado": generado, "fecha": hoy, "lugares": []}
     for lugar, ventanas, intento, ventanas_en in resultados:
+        # EL ARCHIVO BUENO NO SE PISA (corrección 18 dic): si la
+        # consulta de este lugar falló en esta corrida y no trajo
+        # nada, se conservan las ventanas del archivo vivo anterior
+        # en vez de publicar el vacío; la salud cuenta el error.
+        previo = previos.get(lugar["id"])
+        if (intento.get("errores") and not any(ventanas.values())
+                and not ventanas_en and previo
+                and any((previo.get("ventanas") or {}).values())):
+            ventanas = previo["ventanas"]
+            ventanas_en = previo.get("ventanas_en")
         doc = {"lugar": {"id": lugar["id"], "nombre": lugar["nombre"],
                          "nombre_en": lugar.get("nombre_en") or lugar["nombre"],
                          "tipo": lugar["tipo"], "estado": lugar["estado"]},
