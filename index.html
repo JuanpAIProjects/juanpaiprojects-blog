@@ -30,6 +30,7 @@
   <script>document.documentElement.className += " con-js";</script>
   <link rel="preload" as="fetch" href="en-desarrollo.json" crossorigin="anonymous">
   <link rel="preload" as="fetch" href="ultima-hora.json" crossorigin="anonymous">
+  <link rel="preload" as="fetch" href="previa-hoy.json" crossorigin="anonymous">
   <script>
   /* RENDIMIENTO (12 dic 2026): la portada pinta su historia principal,
      su cinta y su rio desde estos JSON; su descarga arranca AQUI, en
@@ -63,7 +64,7 @@
         return r.json();
       });
     }
-    ["en-desarrollo.json", "ultima-hora.json", "mercado.json"].forEach(function (n) {
+    ["en-desarrollo.json", "ultima-hora.json", "mercado.json", "previa-hoy.json"].forEach(function (n) {
       window.__jpEarly[n] = leer(n, RAWV + n).catch(function () {
         return leer(n, n);
       }).catch(function () { return null; });
@@ -521,10 +522,10 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     <div class="hojeo-ind"><button type="button" class="hojeo-flecha" id="hojeo-ant" aria-label="Página anterior">‹</button><span class="hojeo-guia"><span class="lg-es">Hojea el periódico · desliza o toca</span><span class="lg-en">Flip the paper · swipe or tap</span></span><span class="hojeo-txt"><span class="lg-es">Página <b id="hojeo-x">1</b> de <b id="hojeo-n">7</b></span><span class="lg-en">Page <b id="hojeo-x-en">1</b> of <b id="hojeo-n-en">7</b></span></span><span class="hojeo-puntos"><span class="hojeo-punto activo"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span></span><button type="button" class="hojeo-flecha" id="hojeo-sig" aria-label="Página siguiente">›</button></div>
     <div class="hojeo" id="hojeo"><div class="hojeo-pagina"><section class="contenedor seccion-marco acento-vino" aria-label="Historia principal">
       <article class="principal" id="principal">
-        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">Post del día</span><span class="principal-hora" id="principal-hora"> · jueves 17 de diciembre</span></p>
-        <h1 class="principal-titulo" id="principal-titulo">Micron reporta esta noche: la memoria de la IA pasa su examen</h1>
-        <p class="principal-bajada" id="principal-bajada">Micron reporta hoy tras el cierre regular (15:00, hora de México): el consenso espera US$39.39 por acción e ingresos de US$63,849 millones. La guía de esta noche es el examen físico de la IA: mandan la guía del próximo trimestre, los precios de la HBM y los planes de compra de los centros de datos.</p>
-        <p class="principal-leer" id="principal-leer"><a class="enlace-leer" id="principal-enlace" href="/posts/2026-12-17-micron-reporta-esta-noche.html">Leer el post completo →</a></p>
+        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">La Previa de hoy</span><span class="principal-hora" id="principal-hora"> · viernes 18 de diciembre</span></p>
+        <h1 class="principal-titulo" id="principal-titulo">Antes de la apertura: Carnival reporta hoy antes de la apertura con $6,460 millones esperados en ingresos</h1>
+        <p class="principal-bajada" id="principal-bajada">Carnival reporta hoy antes de la apertura con $6,460 millones esperados en ingresos (consenso de Finnhub); Darden — la dueña de Olive Garden —: utilidad 3.2% bajo el consenso, pero ventas sobre lo esperado y guía al alza; Micron superó su consenso anoche.</p>
+        <p class="principal-leer" id="principal-leer"><a class="enlace-leer" id="principal-enlace" href="/posts/2026-12-18-la-previa.html">Leer el post completo →</a></p>
         
       </article>
     </section>
@@ -580,34 +581,39 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   function corta(iso){var f=pf(iso);return f.dia+" "+MESES_C[f.mes]+" "+f.anio;}
   var hoy = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City"}).format(new Date());
   function traer(n){var p=window.__jpEarly&&window.__jpEarly[n];if(p)return p;var RAWV="https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/";return fetch(RAWV+n).then(function(r){return r.ok?r.json():null;}).then(function(d){return d||fetch(n).then(function(r){return r.ok?r.json():null;});}).catch(function(){return fetch(n).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});});}
-  Promise.all([traer("en-desarrollo.json"),traer("ultima-hora.json")]).then(function(rs){
-    var ed=rs[0],uh=rs[1];
+  Promise.all([traer("en-desarrollo.json"),traer("ultima-hora.json"),traer("previa-hoy.json")]).then(function(rs){
+    var ed=rs[0],uh=rs[1],pv=rs[2];
     var edHoy=ed&&ed.titulo&&ed.fecha===hoy?ed:null;
     var uhHoy=uh&&uh.titulo&&uh.url&&uh.fecha===hoy?uh:null;
+    var pvHoy=pv&&pv.titulo&&pv.url&&pv.fecha===hoy?pv:null;
     /* Respaldo de apertura (14 dic 2026), idéntico a pintarPrincipal:
        antes de la producción del día se pinta la historia vigente
        más reciente con SU fecha; jamás se oculta un héroe pintado. */
     var edUsar=edHoy||(ed&&ed.titulo&&ed.fecha&&ed.fecha<=hoy?ed:null);
-    if(!edUsar&&!uhHoy){var bV=document.getElementById("banda-uh");if(bV)bV.hidden=true;var bS0=document.getElementById("banda-uh-seccion");if(bS0)bS0.hidden=true;window.__jpHeroe={vacio:true};window.__jpDatosHeroe={ed:null,uh:null};caja.hidden=true;if(caja.parentElement)caja.parentElement.classList.add("sin-reserva");return;}
+    if(!edUsar&&!uhHoy&&!pvHoy){var bV=document.getElementById("banda-uh");if(bV)bV.hidden=true;var bS0=document.getElementById("banda-uh-seccion");if(bS0)bS0.hidden=true;window.__jpHeroe={vacio:true};window.__jpDatosHeroe={ed:null,uh:null};caja.hidden=true;if(caja.parentElement)caja.parentElement.classList.add("sin-reserva");return;}
     var ultH="";
     if(edUsar){var cand=[];(Array.isArray(edUsar.actualizaciones)?edUsar.actualizaciones:[]).forEach(function(a){if(a&&a.hora)cand.push(a.hora);});var sg=Array.isArray(edUsar.seguimiento)?edUsar.seguimiento:(Array.isArray(edUsar.tambien)?edUsar.tambien:[]);sg.forEach(function(s){if(s&&s.hora&&(!s.fecha||s.fecha===edUsar.fecha))cand.push(s.hora);});cand.sort();ultH=cand.length?cand[cand.length-1]:"";}
-    var banda=!!(uhHoy&&(!edHoy||(uhHoy.hora||"")>ultH));
+    if(!edHoy&&pvHoy)ultH=pvHoy.hora||"";
+    var banda=!!(uhHoy&&(!(edHoy||pvHoy)||(uhHoy.hora||"")>ultH));
     /* RONDA 3 LCP (14 dic 2026): el héroe nace HORNEADO en el
        HTML (hornear-heroe.py) con esta misma selección; si los
        JSON eligen la historia ya horneada, este refrescador NO
        reescribe el titular — la primera pintada ya es la del
        LCP y no hay segunda pintada que lo mueva. */
-    var titHor=banda?uhHoy.titulo:edUsar.titulo;
-    var horaHor=" · "+larga(edHoy||!edUsar?hoy:edUsar.fecha);
+    var heroeTit=banda?uhHoy.titulo:(edHoy?edUsar.titulo:(pvHoy?pvHoy.titulo:edUsar.titulo));
+    var heroeFecha=(banda||edHoy||pvHoy||!edUsar)?hoy:edUsar.fecha;
+    var heroeSello=(banda||edHoy)?"Post del día":(pvHoy?"La Previa de hoy":"Lo más reciente");
+    var titHor=heroeTit;
+    var horaHor=" · "+larga(heroeFecha);
     var yaHorneado=!caja.hidden&&document.getElementById("principal-titulo").textContent===titHor&&document.getElementById("principal-hora").textContent===horaHor;
     if(!yaHorneado){
-    document.getElementById("principal-sello").textContent="Post del día";
-    document.getElementById("principal-hora").textContent=" · "+larga(edHoy||!edUsar?hoy:edUsar.fecha);
-    document.getElementById("principal-titulo").textContent=banda?uhHoy.titulo:edUsar.titulo;
-    var baj=(edUsar&&!banda)?(edUsar.resumen||""):"";
+    document.getElementById("principal-sello").textContent=heroeSello;
+    document.getElementById("principal-hora").textContent=" · "+larga(heroeFecha);
+    document.getElementById("principal-titulo").textContent=heroeTit;
+    var baj=banda?"":(edHoy?(edUsar.resumen||""):(pvHoy?(pvHoy.resumen||""):(edUsar.resumen||"")));
     var bajEl=document.getElementById("principal-bajada");
     if(baj){bajEl.textContent=baj;bajEl.hidden=false;}
-    var url=banda?uhHoy.url:(edUsar.url||"");
+    var url=banda?uhHoy.url:(edHoy?(edUsar.url||""):(pvHoy?(pvHoy.url||""):(edUsar.url||"")));
     if(url){var en=document.getElementById("principal-enlace");
       if(/^https?:\/\//.test(url)){en.href=url;en.target="_blank";en.rel="noopener";en.textContent=/twitter\.com|x\.com/.test(url)?"Seguir la historia en X →":"Seguir la historia →";}
       else{en.href="/"+url.replace(/^\//,"");en.textContent="Leer el post completo →";}
@@ -637,7 +643,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
       } else { bEl.hidden=true; var bS2=document.getElementById("banda-uh-seccion");if(bS2)bS2.hidden=true; }
     })();
     caja.hidden=false;
-    window.__jpDatosHeroe={ed:edUsar,uh:uhHoy};
+    window.__jpDatosHeroe={ed:edUsar,uh:uhHoy,pv:pvHoy};
     window.__jpHeroe={titulo:banda?uhHoy.titulo:edUsar.titulo};
   }).catch(function(){/* main.js pinta al llegar, como siempre */});
 })();
@@ -1180,7 +1186,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=92"></script>
+  <script defer src="assets/js/main.js?v=93"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
   <script src="assets/js/novedades.js?v=10" defer></script>

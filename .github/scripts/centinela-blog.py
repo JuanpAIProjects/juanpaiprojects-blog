@@ -49,14 +49,14 @@ SITIO = "https://juanpaiprojects.com"
 CADENCIAS = {"mercado.json": 3, "tickers.json": 3, "termometros.json": 3,
              "macro.json": 1, "en-desarrollo.json": 1, "ultima-hora.json": 1,
              "movimientos.json": 1, "animo.json": 1, "reto.json": 1,
-             "temas-hoy.json": 0, "ig.json": 2, "x.json": 2,
+             "temas-hoy.json": 0, "previa-hoy.json": 1, "ig.json": 2, "x.json": 2,
              "threads.json": 2, "tiktok.json": 2, "youtube.json": 2}
 
 VIVOS = ["mercado.json", "tickers.json", "termometros.json", "macro.json",
          "en-desarrollo.json", "ultima-hora.json", "movimientos.json",
          "animo.json", "ig.json", "x.json", "threads.json", "tiktok.json",
          "youtube.json", "reto.json",
-         "temas-hoy.json"]
+         "temas-hoy.json", "previa-hoy.json"]
 CASAS = ["JUANPERIODICO", "JUANPANALISIS", "JUANPINGENIO",
          "JUANPOPERA", "JUANPUNIVERSO"]
 
@@ -416,6 +416,31 @@ def main():
         chequeos["movimientos_puerta"] = {"malas": malas}
     except Exception as e:
         avisos.append(f"Puerta movedoras no corrió: {str(e)[:80]}")
+
+
+    # (10) HÉROE SIN AYER DISFRAZADO (SUMA 7, 18 dic 2026): tras las
+    # 07:00 MX, el héroe de la portada no puede mostrar una historia
+    # de otro día rotulada «Post del día»: a esa hora La Previa del
+    # día ya salió (06:37) y debió relevarlo con su identidad, o el
+    # Post del día de hoy ya aterrizó. Réplica de la selección del
+    # pintor (hornear-heroe.py elegir_historia).
+    try:
+        _ed = json.loads((RAIZ / "en-desarrollo.json").read_text(encoding="utf-8"))
+        _uh = json.loads((RAIZ / "ultima-hora.json").read_text(encoding="utf-8"))
+        _pvp = RAIZ / "previa-hoy.json"
+        _pv = json.loads(_pvp.read_text(encoding="utf-8")) if _pvp.exists() else {}
+        _ed_hoy = _ed.get("fecha") == hoy_mx
+        _pv_hoy = _pv.get("fecha") == hoy_mx and bool(_pv.get("titulo"))
+        _uh_hoy = _uh.get("fecha") == hoy_mx and bool(_uh.get("titulo"))
+        _hora_mx = ahora.astimezone(MX).hour
+        if _hora_mx >= 7 and not _ed_hoy and not _pv_hoy and not _uh_hoy:
+            criticos.append("Héroe de portada: tras las 07:00 la historia vigente no es de hoy y no hay La Previa de hoy en previa-hoy.json — la portada mostraría ayer como «del día» (SUMA 7)")
+        elif _hora_mx >= 7 and not _ed_hoy and not _pv_hoy and _uh_hoy:
+            avisos.append("Héroe: lo sostiene la banda de última hora de hoy; La Previa de hoy no dejó previa-hoy.json (SUMA 7)")
+        chequeos["heroe_suma7"] = {"ed_hoy": _ed_hoy, "previa_hoy": _pv_hoy,
+                                   "uh_hoy": _uh_hoy, "hora_mx": _hora_mx}
+    except Exception as e:
+        avisos.append(f"Chequeo del héroe (SUMA 7) no corrió: {str(e)[:80]}")
 
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),

@@ -1590,20 +1590,21 @@
     // (regresión medida el 14 dic: LCP 5.9 s con doble pintada).
     var jpStash = window.__jpDatosHeroe || null;
     if (window.__jpHeroe && window.__jpHeroe.vacio) return;
-    var promDatos = jpStash ? Promise.resolve([jpStash.ed, jpStash.uh])
-      : Promise.all([traer("en-desarrollo.json"), traer("ultima-hora.json")]);
+    var promDatos = jpStash ? Promise.resolve([jpStash.ed, jpStash.uh, jpStash.pv])
+      : Promise.all([traer("en-desarrollo.json"), traer("ultima-hora.json"), traer("previa-hoy.json")]);
     promDatos.then(function (rs) {
-      var ed = rs[0], uh = rs[1];
+      var ed = rs[0], uh = rs[1], pv = rs[2];
       var edHoy = ed && ed.titulo && ed.fecha === hoyMX ? ed : null;
       var uhHoy = uh && uh.titulo && uh.url && uh.fecha === hoyMX ? uh : null;
+      var pvHoy = pv && pv.titulo && pv.url && pv.fecha === hoyMX ? pv : null;
       // RESPALDO DE APERTURA (14 dic 2026): antes de que la producción
       // del día selle su historia (la ventana de la madrugada), el
       // héroe pinta la historia vigente más reciente con SU fecha en
       // la etiqueta — jamás un bloque vacío ni una fecha falsa. En
       // cuanto el JSON de hoy aterriza, manda el de hoy.
       var edUsar = edHoy || (ed && ed.titulo && ed.fecha && ed.fecha <= hoyMX ? ed : null);
-      if (!edUsar && !uhHoy) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
-      var fechaSello = edHoy ? hoyMX : (edUsar ? edUsar.fecha : hoyMX);
+      if (!edUsar && !uhHoy && !pvHoy) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
+      var fechaSello = (edHoy || pvHoy) ? hoyMX : (edUsar ? edUsar.fecha : hoyMX);
 
       // Última actualización de En desarrollo (actuaciones y seguimiento).
       var ultH = "";
@@ -1622,7 +1623,8 @@
         ultH = cand.length ? cand[cand.length - 1] : "";
       }
 
-      var mandaBanda = !!uhHoy && (!edHoy || (uhHoy.hora || "") > ultH);
+      if (!edHoy && pvHoy) ultH = pvHoy.hora || "";
+      var mandaBanda = !!uhHoy && (!(edHoy || pvHoy) || (uhHoy.hora || "") > ultH);
       var sello = document.getElementById("principal-sello");
       var horaEl = document.getElementById("principal-hora");
       var titEl = document.getElementById("principal-titulo");
@@ -1630,8 +1632,8 @@
       var leerEl = document.getElementById("principal-leer");
       var enlace = document.getElementById("principal-enlace");
 
-      var titular = mandaBanda ? uhHoy.titulo : edUsar.titulo;
-      var url = mandaBanda ? uhHoy.url : (edUsar.url || "");
+      var titular = mandaBanda ? uhHoy.titulo : (edHoy ? edUsar.titulo : (pvHoy ? pvHoy.titulo : edUsar.titulo));
+      var url = mandaBanda ? uhHoy.url : (edHoy ? (edUsar.url || "") : (pvHoy ? (pvHoy.url || "") : (edUsar.url || "")));
       var hora = mandaBanda ? (uhHoy.hora || "") : ultH;
       // Etiqueta del héroe (13 dic 2026, decisión de Juanpa):
       // nombra la sección y la fecha del día, literal: «Post del
@@ -1643,10 +1645,10 @@
         pintarBandaUH(edUsar, uhHoy, hoyMX);
         return;
       }
-      sello.textContent = "Post del día";
+      sello.textContent = (mandaBanda || edHoy) ? "Post del día" : (pvHoy ? "La Previa de hoy" : "Lo más reciente");
       horaEl.textContent = " · " + fechaDiaLarga(fechaSello);
       titEl.textContent = titular;
-      var bajada = (edUsar && !mandaBanda) ? (edUsar.resumen || "") : "";
+      var bajada = mandaBanda ? "" : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || "")));
       if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }
       if (url) {
         if (/^https?:\/\//.test(url)) {
