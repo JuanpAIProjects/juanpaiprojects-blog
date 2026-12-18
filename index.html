@@ -580,6 +580,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   function larga(iso){var f=pf(iso);return DIAS[new Date(Date.UTC(f.anio,f.mes,f.dia)).getUTCDay()]+" "+f.dia+" de "+MESES[f.mes];}
   function corta(iso){var f=pf(iso);return f.dia+" "+MESES_C[f.mes]+" "+f.anio;}
   var hoy = new Intl.DateTimeFormat("en-CA",{timeZone:"America/Mexico_City"}).format(new Date());
+  var horaMX = new Intl.DateTimeFormat("en-GB",{timeZone:"America/Mexico_City",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date());
   function traer(n){var p=window.__jpEarly&&window.__jpEarly[n];if(p)return p;var RAWV="https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/";return fetch(RAWV+n).then(function(r){return r.ok?r.json():null;}).then(function(d){return d||fetch(n).then(function(r){return r.ok?r.json():null;});}).catch(function(){return fetch(n).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});});}
   Promise.all([traer("en-desarrollo.json"),traer("ultima-hora.json"),traer("previa-hoy.json")]).then(function(rs){
     var ed=rs[0],uh=rs[1],pv=rs[2];
@@ -590,7 +591,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
        antes de la producción del día se pinta la historia vigente
        más reciente con SU fecha; jamás se oculta un héroe pintado. */
     var edUsar=edHoy||(ed&&ed.titulo&&ed.fecha&&ed.fecha<=hoy?ed:null);
-    if(!edUsar&&!uhHoy&&!pvHoy){var bV=document.getElementById("banda-uh");if(bV)bV.hidden=true;var bS0=document.getElementById("banda-uh-seccion");if(bS0)bS0.hidden=true;window.__jpHeroe={vacio:true};window.__jpDatosHeroe={ed:null,uh:null};caja.hidden=true;if(caja.parentElement)caja.parentElement.classList.add("sin-reserva");return;}
+    if(!edUsar&&!uhHoy&&!pvHoy&&horaMX>="07:00"){var bV=document.getElementById("banda-uh");if(bV)bV.hidden=true;var bS0=document.getElementById("banda-uh-seccion");if(bS0)bS0.hidden=true;window.__jpHeroe={vacio:true};window.__jpDatosHeroe={ed:null,uh:null};caja.hidden=true;if(caja.parentElement)caja.parentElement.classList.add("sin-reserva");return;}
     var ultH="";
     if(edUsar){var cand=[];(Array.isArray(edUsar.actualizaciones)?edUsar.actualizaciones:[]).forEach(function(a){if(a&&a.hora)cand.push(a.hora);});var sg=Array.isArray(edUsar.seguimiento)?edUsar.seguimiento:(Array.isArray(edUsar.tambien)?edUsar.tambien:[]);sg.forEach(function(s){if(s&&s.hora&&(!s.fecha||s.fecha===edUsar.fecha))cand.push(s.hora);});cand.sort();ultH=cand.length?cand[cand.length-1]:"";}
     if(!edHoy&&pvHoy)ultH=pvHoy.hora||"";
@@ -600,9 +601,10 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
        JSON eligen la historia ya horneada, este refrescador NO
        reescribe el titular — la primera pintada ya es la del
        LCP y no hay segunda pintada que lo mueva. */
-    var heroeTit=banda?uhHoy.titulo:(edHoy?edUsar.titulo:(pvHoy?pvHoy.titulo:edUsar.titulo));
-    var heroeFecha=(banda||edHoy||pvHoy||!edUsar)?hoy:edUsar.fecha;
-    var heroeSello=(banda||edHoy)?"Post del día":(pvHoy?"La Previa de hoy":"Lo más reciente");
+    var anuncio=!banda&&!edHoy&&!pvHoy&&horaMX<"07:00";
+    var heroeTit=anuncio?"La Previa de hoy sale a más tardar a las 7:00":(banda?uhHoy.titulo:(edHoy?edUsar.titulo:(pvHoy?pvHoy.titulo:edUsar.titulo)));
+    var heroeFecha=(banda||edHoy||pvHoy||anuncio||!edUsar)?hoy:edUsar.fecha;
+    var heroeSello=(banda||edHoy)?"Post del día":(pvHoy?"La Previa de hoy":(anuncio?"El día de hoy":"Lo más reciente"));
     var titHor=heroeTit;
     var horaHor=" · "+larga(heroeFecha);
     var yaHorneado=!caja.hidden&&document.getElementById("principal-titulo").textContent===titHor&&document.getElementById("principal-hora").textContent===horaHor;
@@ -610,14 +612,14 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     document.getElementById("principal-sello").textContent=heroeSello;
     document.getElementById("principal-hora").textContent=" · "+larga(heroeFecha);
     document.getElementById("principal-titulo").textContent=heroeTit;
-    var baj=banda?"":(edHoy?(edUsar.resumen||""):(pvHoy?(pvHoy.resumen||""):(edUsar.resumen||"")));
+    var baj=banda?"":(anuncio?"La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. El cable de Actualizaciones corre todo el día.":(edHoy?(edUsar.resumen||""):(pvHoy?(pvHoy.resumen||""):(edUsar.resumen||""))));
     var bajEl=document.getElementById("principal-bajada");
     if(baj){bajEl.textContent=baj;bajEl.hidden=false;}
-    var url=banda?uhHoy.url:(edHoy?(edUsar.url||""):(pvHoy?(pvHoy.url||""):(edUsar.url||"")));
+    var url=anuncio?"":(banda?uhHoy.url:(edHoy?(edUsar.url||""):(pvHoy?(pvHoy.url||""):(edUsar.url||""))));
     if(url){var en=document.getElementById("principal-enlace");
       if(/^https?:\/\//.test(url)){en.href=url;en.target="_blank";en.rel="noopener";en.textContent=/twitter\.com|x\.com/.test(url)?"Seguir la historia en X →":"Seguir la historia →";}
       else{en.href="/"+url.replace(/^\//,"");en.textContent="Leer el post completo →";}
-      document.getElementById("principal-leer").hidden=false;}
+      document.getElementById("principal-leer").hidden=false;}else{document.getElementById("principal-leer").hidden=true;}
     }
     /* BANDA DE ÚLTIMA HORA (14 dic 2026, noche): réplica de
        elegir_banda de hornear-heroe.py — se pinta solo si el
@@ -1186,7 +1188,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=93"></script>
+  <script defer src="assets/js/main.js?v=94"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
   <script src="assets/js/novedades.js?v=10" defer></script>

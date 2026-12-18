@@ -433,6 +433,11 @@ def main():
         _pv_hoy = _pv.get("fecha") == hoy_mx and bool(_pv.get("titulo"))
         _uh_hoy = _uh.get("fecha") == hoy_mx and bool(_uh.get("titulo"))
         _hora_mx = ahora.astimezone(MX).hour
+        if _hora_mx < 7 and not _ed_hoy and not _pv_hoy and not _uh_hoy:
+            _idx_txt = (RAIZ / "index.html").read_text(encoding="utf-8")
+            if "a más tardar a las 7:00" not in _idx_txt:
+                criticos.append("Héroe de madrugada (SUMA 7B): el pintor no trae el anuncio del día y aún no hay nada de hoy — un lector de madrugada vería ayer como pieza del día")
+            chequeos["heroe_madrugada_7b"] = {"anuncio_en_pintor": "a más tardar a las 7:00" in _idx_txt}
         if _hora_mx >= 7 and not _ed_hoy and not _pv_hoy and not _uh_hoy:
             criticos.append("Héroe de portada: tras las 07:00 la historia vigente no es de hoy y no hay La Previa de hoy en previa-hoy.json — la portada mostraría ayer como «del día» (SUMA 7)")
         elif _hora_mx >= 7 and not _ed_hoy and not _pv_hoy and _uh_hoy:

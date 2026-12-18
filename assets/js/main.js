@@ -556,6 +556,7 @@
     var grid = document.getElementById("mosaico-grid");
     if (!seccion || !grid || !Array.isArray(posts)) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    var horaMX = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
     var fAyer = partirFecha(hoyMX);
     var dAyer = new Date(Date.UTC(fAyer.anio, fAyer.mes, fAyer.dia));
     dAyer.setUTCDate(dAyer.getUTCDate() - 1);
@@ -1597,14 +1598,15 @@
       var edHoy = ed && ed.titulo && ed.fecha === hoyMX ? ed : null;
       var uhHoy = uh && uh.titulo && uh.url && uh.fecha === hoyMX ? uh : null;
       var pvHoy = pv && pv.titulo && pv.url && pv.fecha === hoyMX ? pv : null;
+      var anuncio = !pvHoy && !edHoy && !uhHoy && horaMX < "07:00";
       // RESPALDO DE APERTURA (14 dic 2026): antes de que la producción
       // del día selle su historia (la ventana de la madrugada), el
       // héroe pinta la historia vigente más reciente con SU fecha en
       // la etiqueta — jamás un bloque vacío ni una fecha falsa. En
       // cuanto el JSON de hoy aterriza, manda el de hoy.
       var edUsar = edHoy || (ed && ed.titulo && ed.fecha && ed.fecha <= hoyMX ? ed : null);
-      if (!edUsar && !uhHoy && !pvHoy) { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
-      var fechaSello = (edHoy || pvHoy) ? hoyMX : (edUsar ? edUsar.fecha : hoyMX);
+      if (!edUsar && !uhHoy && !pvHoy && horaMX >= "07:00") { caja.hidden = true; caja.parentElement.classList.add("sin-reserva"); return; }
+      var fechaSello = (edHoy || pvHoy || anuncio) ? hoyMX : (edUsar ? edUsar.fecha : hoyMX);
 
       // Última actualización de En desarrollo (actuaciones y seguimiento).
       var ultH = "";
@@ -1632,8 +1634,8 @@
       var leerEl = document.getElementById("principal-leer");
       var enlace = document.getElementById("principal-enlace");
 
-      var titular = mandaBanda ? uhHoy.titulo : (edHoy ? edUsar.titulo : (pvHoy ? pvHoy.titulo : edUsar.titulo));
-      var url = mandaBanda ? uhHoy.url : (edHoy ? (edUsar.url || "") : (pvHoy ? (pvHoy.url || "") : (edUsar.url || "")));
+      var titular = mandaBanda ? uhHoy.titulo : (anuncio ? "La Previa de hoy sale a más tardar a las 7:00" : (edHoy ? edUsar.titulo : (pvHoy ? pvHoy.titulo : edUsar.titulo)));
+      var url = anuncio ? "" : (mandaBanda ? uhHoy.url : (edHoy ? (edUsar.url || "") : (pvHoy ? (pvHoy.url || "") : (edUsar.url || ""))));
       var hora = mandaBanda ? (uhHoy.hora || "") : ultH;
       // Etiqueta del héroe (13 dic 2026, decisión de Juanpa):
       // nombra la sección y la fecha del día, literal: «Post del
@@ -1645,10 +1647,10 @@
         pintarBandaUH(edUsar, uhHoy, hoyMX);
         return;
       }
-      sello.textContent = (mandaBanda || edHoy) ? "Post del día" : (pvHoy ? "La Previa de hoy" : "Lo más reciente");
+      sello.textContent = (mandaBanda || edHoy) ? "Post del día" : (pvHoy ? "La Previa de hoy" : (anuncio ? "El día de hoy" : "Lo más reciente"));
       horaEl.textContent = " · " + fechaDiaLarga(fechaSello);
       titEl.textContent = titular;
-      var bajada = mandaBanda ? "" : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || "")));
+      var bajada = mandaBanda ? "" : (anuncio ? "La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. El cable de Actualizaciones corre todo el día." : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || ""))));
       if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }
       if (url) {
         if (/^https?:\/\//.test(url)) {
@@ -1659,7 +1661,7 @@
           enlace.textContent = "Leer el post completo →";
         }
         leerEl.hidden = false;
-      }
+      } else { leerEl.hidden = true; }
 
       // La línea en vivo del héroe YA NO se pinta aquí (14 dic 2026,
       // noche): las actualizaciones viven fusionadas en su sección
