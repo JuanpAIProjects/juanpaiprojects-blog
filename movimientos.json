@@ -1,44 +1,17 @@
 {
  "generado": "2026-12-18",
- "hora": "08:21",
+ "hora": "08:26",
  "sesion": "2026-12-17",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-17",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 45 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 62 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "ARM",
-   "nombre": "ARM Holdings PLC",
-   "precio": 192.6,
-   "variacion_dia_pct": 12.77,
-   "volumen": 12737600,
-   "volumen_promedio_20d": 5793070,
-   "volumen_relativo": 2.2,
-   "sparkline": [
-    156.95,
-    151.9,
-    156.44,
-    170.79,
-    192.6
-   ],
-   "score": 55.04,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Reportó resultados por encima de lo que esperaba el mercado. Sube 12.77% en la sesión, con volumen de 2.2× su promedio de 20 días.",
-    "fuente": "scanx.trade",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOVl9FZ0lhWWFvdk5KN2JJR2Y3NTliWFFEN2p2bHlhU1pqNU9oT2hyRzRxaEdMVzJWanlKMWhZdWNKN1hyZGZLdGJwNF83UUM3NXdtR1hoSzdnM25OczhSRmszR3ozN19NU0JsVDF1T0hFLTh4aElIQThWU3JTaklrUVBkVlNrcTlTUm9kdE1WNGotaGVmZVU4S1BWb0pmbXNxSElzYWhXYlQwNm9wd3YyYm1FVFdtQQ?oc=5"
-   },
-   "que_hace": "Diseña la arquitectura de chips que usan casi todos los teléfonos del mundo y la licencia a los fabricantes."
-  },
-  {
-   "rango": 2,
    "simbolo": "GLXY",
-   "nombre": "Galaxy Digital Inc",
+   "nombre": "Galaxy Digital",
    "precio": 10.48,
    "variacion_dia_pct": 16.19,
    "volumen": 14719800,
@@ -60,12 +33,12 @@
     "fuente": "Yahoo Finance",
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdDRwa3AxWWZBN0NMVEt0YV8zV09fUkdCQTA5OVFhM1NwUUxtR29YVUJQMzFIWndId0lXYnBLMjNDWlFiNk94bFNrOGIza1lKeElROHVtU2xFVVF6WFF2WWVuY2h5Zkd4R2txUmo4cUdkMXBnVFVLM3pIQVZ6WHlaZG9xdHVYTGhDbE1NbDhjeUhEaE1PMzZfNDJPMU8?oc=5"
    },
-   "que_hace": "Galaxy Digital Inc: empresa del sector de servicios financieros que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Galaxy Digital: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
+   "rango": 2,
    "simbolo": "BMNR",
-   "nombre": "BitMine Immersion Technologies, Inc.",
+   "nombre": "Bitmine Immersion Technologies, Inc.",
    "precio": 12.51,
    "variacion_dia_pct": 17.35,
    "volumen": 44533100,
@@ -87,10 +60,10 @@
     "fuente": "FXLeaders",
     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSVBRRkZBaWpEWk5fY1IydS04V2ltSjdHRlpqMlFEQUxCSHZ3TnFoQjVIalgzTWp2VmZHU2lCU1hOOGFvdk5XQ0VRV3Z2aWRBeTdqaURiVDdOSHAwRFctc0d4LWg1TVpoQzR0eDBEb3pSWlV0ZzF2R0RpWi0wT2E3MWNOMWh3MmFPekktU0kzNlVMQ1RKZkd4b2R1QVNodnpLU2NTRkRhTmdyN2VOVFFWN2RqSEM1Q1F4NlVfZE9Scw?oc=5"
    },
-   "que_hace": "BitMine Immersion Technologies, Inc.: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Bitmine Immersion Technologies, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 4,
+   "rango": 3,
    "simbolo": "MU",
    "nombre": "Micron Technology, Inc.",
    "precio": 859.81,
@@ -117,9 +90,9 @@
    "que_hace": "Fabrica chips de memoria (DRAM y NAND) que usan centros de datos, computadoras y teléfonos."
   },
   {
-   "rango": 5,
+   "rango": 4,
    "simbolo": "ACN",
-   "nombre": "Accenture PLC",
+   "nombre": "Accenture plc",
    "precio": 213.98,
    "variacion_dia_pct": -3.13,
    "volumen": 11688300,
@@ -141,12 +114,12 @@
     "fuente": "Briefs Finance",
     "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObUo5a3FCVTJkTTE5LWtTOWQ2dWxKTE9aVnhqOGg0MUpQcmNsVWY5V2w3cmlOc3BwN1Vob3NSMzNrUDNBM3N5dURoVVVwWm1oNFQwMzRxTjhyOXM5S2x1dzZMTXVuTGRlSWRkWW1OQmJ2amlRXzQ2TWVIZll4R0FlVFZza0lZS3h4THlsem5OVWk?oc=5"
    },
-   "que_hace": "Accenture PLC: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Accenture plc: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
+   "rango": 5,
    "simbolo": "PENG",
-   "nombre": "Penguin Solutions Inc",
+   "nombre": "Penguin Solutions, Inc.",
    "precio": 43.29,
    "variacion_dia_pct": 14.07,
    "volumen": 2325700,
@@ -168,12 +141,12 @@
     "fuente": "International Business Times Australia",
     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcGM0N3dkNUViZ21LdjJhM21WRll1YlhyblVKSnI2dlIwVFJBeXVta212SDJyZ2FCOEJ0VHAyYzVuMWdBOXRIQ2cwZ2dhQWRCbk8tOUx3UUdwX21tZE11U1Q5NEhyLUZKRXViaWwtQlVGM0RhREVrQVFqTkNwUkdkOUFCenZmam1Wc00yTGNjLU9Yd3Nl?oc=5"
    },
-   "que_hace": "Penguin Solutions Inc: empresa del sector de semiconductores que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Penguin Solutions, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 7,
+   "rango": 6,
    "simbolo": "SNDK",
-   "nombre": "SanDisk Corporation",
+   "nombre": "Sandisk Corporation",
    "precio": 96.55,
    "variacion_dia_pct": 4.93,
    "volumen": 109312300,
@@ -198,7 +171,7 @@
    "que_hace": "Fabrica memoria flash y discos de estado sólido (SSD) bajo la marca SanDisk."
   },
   {
-   "rango": 8,
+   "rango": 7,
    "simbolo": "NU",
    "nombre": "Nu Holdings Ltd.",
    "precio": 12.64,
@@ -222,12 +195,12 @@
     "fuente": "TradingView",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObk9mdmZrRFpoT0RzWVkwZG9CSGV4OVV0ZTA0dWVYTEkyZFpsQTFISU9saGx1Ynl4TGdWZjRBMVlXUFRSUEZlbWVoUnd3Q3pOX01kbWNKdnh5c0lqSDM2ZjdhcmhCTkpWVzZvMTVmbzQ2U0RoRm1xN2k2SlRKUFBYcjE1X3N1QkR3LWszRnZZTFR0a1oySFBEVk10OUVaSGV4cmNqOWZsY04wTzdkZUFEZ2lNZjU?oc=5"
    },
-   "que_hace": "Nu Holdings Ltd.: empresa del sector de banking que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Nu Holdings Ltd.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 9,
+   "rango": 8,
    "simbolo": "ANT",
-   "nombre": "Anthropic, PBC",
+   "nombre": "Anthropic, PBC Class A Common Stock",
    "precio": 137.5,
    "variacion_dia_pct": 4.64,
    "volumen": 135060400,
@@ -249,34 +222,61 @@
     "fuente": "Nasdaq",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZ1BZWDhmOXMyN0tsYklSaXRvdXFfTzBXZEdrT0M4bkFIeFhxOFBlMHZqVEhlenp0ckFJUUZwN3lhbkY1dldoM0xfa0Q1VWNTcG9IX1pSSDZWNmRYZmxOcFFVb0FUWEVQV2JyOXRjY2lBTGF1bTJ3YmFSMUJwWUJqNF9GVzE1a0JybGtPcVpQZ3pUVlJZSjlUVkFaX1E5cHVwYkRWNUxpQktfNjVPdVp4QUZGVjFuaFdr?oc=5"
    },
-   "que_hace": "Anthropic, PBC: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Anthropic, PBC Class A Common Stock: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 10,
-   "simbolo": "TKO",
-   "nombre": "TKO Group Holdings Inc",
-   "precio": 210.54,
-   "variacion_dia_pct": -4.86,
-   "volumen": 1489500,
-   "volumen_promedio_20d": 1163100,
-   "volumen_relativo": 1.28,
+   "rango": 9,
+   "simbolo": "ORKA",
+   "nombre": "Oruka Therapeutics, Inc.",
+   "precio": 116.51,
+   "variacion_dia_pct": -4.3,
+   "volumen": 1654000,
+   "volumen_promedio_20d": 1720450,
+   "volumen_relativo": 0.96,
    "sparkline": [
-    214.55,
-    218.98,
-    220.9,
-    221.29,
-    210.54
+    94.07,
+    109.37,
+    105.29,
+    121.75,
+    116.51
    ],
-   "score": 26.11,
+   "score": 20.59,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 4.86% en la sesión, con volumen de 1.3× su promedio de 20 días.",
-    "fuente": "Quiver Quantitative",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMzVhOVlFMFhRTE8yV3I3ZUNxV3RkSmsyQkp1SkR2R01QZjNna250bXp5eEFHSTY3TUhZWmgtazh6ZC1KM1RXU0dKLUxxb3RfUEh0UW1qMlVjU25qVHNCTG9xTGlCd1VockRWVkd6S1M0Vl9Ud2tfdFdBMy1SVkx3bGpyZ0lwNi1MRXo0Y1JBVWhaRkhkeDhzT2VCR1hYWUNsZkV2dQ?oc=5"
+    "texto": "Allogene Therapeutics Survey Signals Broader CAR T Access, but Trial Results Remain Pending - Yahoo Finance",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPT0VHYUJoUFBfUFZpYldjUC11X0w4aGF5Y055cldCeS1PcmlYQ3czR0hObF9lcUd0dVZYSk5DUExmVm1vRm9lcENzcUNRNFZrMHFWbUZjY2hSdnc4RW5jcHE2SFkzRGd6bnhUbzdHaGNTQk05cUROZnh6V0ZtdFd0ajhsRXA3LXZfVS1CaE9zRjVWaU9Sd05XRl9NdTF6dnU1TDVuZzVEblc?oc=5"
    },
-   "que_hace": "TKO Group Holdings Inc: empresa del sector de medios y entretenimiento que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Oruka Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 10,
+   "simbolo": "LKNCY",
+   "nombre": "Luckin Coffee Inc.",
+   "precio": 35.5,
+   "variacion_dia_pct": -4.13,
+   "volumen": 1265100,
+   "volumen_promedio_20d": 1642600,
+   "volumen_relativo": 0.77,
+   "sparkline": [
+    37.5,
+    36.78,
+    36.07,
+    37.03,
+    35.5
+   ],
+   "score": 15.53,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Are Consumer Staples Stocks Lagging Luckin Coffee (LKNCY) This Year? - Nasdaq",
+    "fuente": "Nasdaq",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOHY5eXBDekhjMHBNd294T1A5Qkt6Sktwd0htWVpwR3JsZGNRWG1nMEEtaUYtT1NCSU5GMi1JUWppemVXeWdPTXA2blRtLXlHTV9lSVBjSVBUay1rcjlRdG5aUXR2TkYtc1d2MEpoSWg2YjZBbmJDb3Vwd3dFaEtDU0JRTDZ2SU45RkFTTFJQaU9Cby1nc1Fr?oc=5"
+   },
+   "que_hace": "Luckin Coffee Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
