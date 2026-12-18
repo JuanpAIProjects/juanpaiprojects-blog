@@ -68,6 +68,27 @@
       : fecha.slice(8, 10) + "/" + fecha.slice(5, 7);
     return t.actualizado + " " + etiqueta + " · " + hora;
   }
+  var TIPOS = {
+    es: { estado: "Estado", ciudad: "Ciudad", pais: "País", zona: "Zona", continente: "Continente", mundo: "Mundo" },
+    en: { estado: "State", ciudad: "City", pais: "Country", zona: "Region", continente: "Continent", mundo: "World" }
+  };
+  function etiquetaTipo(l) {
+    var t = (document.documentElement.getAttribute("data-lang") === "en") ? TIPOS.en : TIPOS.es;
+    if (l.tipo === "ciudad") return l.estado;
+    return t[l.tipo] || l.estado || "";
+  }
+  function ventanasPara(datos, ventana) {
+    var en = document.documentElement.getAttribute("data-lang") === "en";
+    var base = (datos && datos.ventanas) || {};
+    if (!en) return base[ventana] || [];
+    var nativas = (datos && datos.ventanas_en) || {};
+    if (nativas[ventana] && nativas[ventana].length) return nativas[ventana];
+    return (base[ventana] || []).map(function (pz) {
+      if (!pz.titulo_en) return pz;
+      var copia = {}; for (var k in pz) copia[k] = pz[k];
+      copia.titulo = pz.titulo_en; return copia;
+    });
+  }
   function guardados() {
     try {
       var v = JSON.parse(localStorage.getItem(CLAVE) || "[]");
@@ -90,7 +111,7 @@
     return '<ul class="radar-lista">' + piezas.map(piezaHTML).join("") + "</ul>";
   }
   function tarjetaHTML(lugar, datos, t, ventanaInicial) {
-    var v = (datos && datos.ventanas) || { hoy: [], semana: [], mes: [] };
+    var v = { hoy: ventanasPara(datos, "hoy"), semana: ventanasPara(datos, "semana"), mes: ventanasPara(datos, "mes") };
     var nombres = { hoy: t.hoy, semana: t.semana, mes: t.mes };
     var vacios = { hoy: t.sinHoy, semana: t.sinSemana, mes: t.sinMes };
     var tabs = ["hoy", "semana", "mes"].map(function (k) {
@@ -106,7 +127,7 @@
     }).join("");
     return '<article class="radar-tarjeta" data-lugar="' + esc(lugar.id) + '">' +
       '<header class="radar-tarjeta-cab"><h3>' + esc(lugar.nombre) + "</h3>" +
-      '<span class="radar-tipo">' + esc(lugar.tipo === "estado" ? "Estado" : lugar.estado) + "</span></header>" +
+      '<span class="radar-tipo">' + esc(etiquetaTipo(lugar)) + "</span></header>" +
       '<div class="radar-tabs" role="tablist">' + tabs + "</div>" + paneles + "</article>";
   }
 
@@ -117,7 +138,7 @@
     });
     var esEjemplo = mios.length === 0;
     var ids = esEjemplo
-      ? catalogo.lugares.slice().sort(function (a, b) { return b.poblacion - a.poblacion; }).slice(0, MAX).map(function (l) { return l.id; })
+      ? catalogo.lugares.slice().sort(function (a, b) { return (b.poblacion || -1) - (a.poblacion || -1); }).slice(0, MAX).map(function (l) { return l.id; })
       : mios;
     var lugares = ids.map(function (id) {
       return catalogo.lugares.filter(function (l) { return l.id === id; })[0];
@@ -168,12 +189,12 @@
       var q = (input.value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       if (q.length < 2) { res.innerHTML = ""; return; }
       var hallados = catalogo.lugares.filter(function (l) {
-        var n = (l.nombre + " " + l.estado).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        var n = (l.nombre + " " + (l.nombre_en || "") + " " + l.estado).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         return n.indexOf(q) >= 0 && mios.indexOf(l.id) < 0;
       }).slice(0, 8);
       res.innerHTML = hallados.map(function (l) {
         return '<button type="button" class="radar-opcion" data-agregar="' + esc(l.id) + '">' +
-          esc(l.nombre) + ' <span>' + esc(l.tipo === "estado" ? "Estado" : l.estado) + "</span></button>";
+          esc(l.nombre) + ' <span>· ' + esc(etiquetaTipo(l)) + "</span></button>";
       }).join("") || '<p class="radar-vacio">Sin resultados.</p>';
       res.querySelectorAll("[data-agregar]").forEach(function (b) {
         b.addEventListener("click", function () {
@@ -203,7 +224,7 @@
         var catalogo = res[0], indice = res[1];
         var mios = guardados();
         var ids = mios.length ? mios
-          : catalogo.lugares.slice().sort(function (a, b) { return b.poblacion - a.poblacion; }).slice(0, MAX).map(function (l) { return l.id; });
+          : catalogo.lugares.slice().sort(function (a, b) { return (b.poblacion || -1) - (a.poblacion || -1); }).slice(0, MAX).map(function (l) { return l.id; });
         return Promise.all(ids.map(function (id) {
           return traer("radar/datos/" + id + ".json").catch(function () { return null; });
         })).then(function (datos) {
@@ -219,4 +240,14 @@
   }
 
   document.querySelectorAll("[data-radar]").forEach(arrancar);
+  // Al cambiar el idioma, el radar se repinta: ventanas nativas EN
+  // en las escalas grandes y titulo_en (con puerta) en las locales.
+  var ultimoLang = document.documentElement.getAttribute("data-lang");
+  new MutationObserver(function () {
+    var l = document.documentElement.getAttribute("data-lang");
+    if (l !== ultimoLang) {
+      ultimoLang = l;
+      document.querySelectorAll("[data-radar]").forEach(arrancar);
+    }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
 })();

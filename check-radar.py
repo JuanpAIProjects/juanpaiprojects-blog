@@ -37,9 +37,11 @@ def main():
     if len(ids) != len(set(ids)):
         fallas.append("catálogo con ids duplicados")
     for l in lugares:
-        for campo in ("id", "nombre", "tipo", "estado", "consulta"):
+        for campo in ("id", "nombre", "nombre_en", "tipo", "estado", "consulta"):
             if not str(l.get(campo) or "").strip():
                 fallas.append(f"lugar {l.get('id')}: falta «{campo}» en el catálogo")
+        if l.get("tipo") not in ("ciudad", "estado", "pais", "zona", "continente", "mundo"):
+            fallas.append(f"lugar {l.get('id')}: tipo inválido «{l.get('tipo')}»")
     ind_ruta = RAIZ / "radar" / "indice.json"
     if not ind_ruta.exists():
         fallas.append("no existe radar/indice.json — el productor no ha corrido")
@@ -65,12 +67,21 @@ def main():
             fallas.append(f"{l['id']}: corrio != true — «sin novedades» sin corrida no es válido")
         if not (doc.get("intento") or {}).get("consulta"):
             fallas.append(f"{l['id']}: sin recibo de intento (consulta)")
+        for ventana, piezas in (doc.get("ventanas_en") or {}).items():
+            for pz in piezas:
+                for campo in ("titulo", "url", "fuente", "fecha"):
+                    if not str(pz.get(campo) or "").strip():
+                        fallas.append(f"{l['id']}/en/{ventana}: pieza sin «{campo}»")
         vistas = []
         for ventana, piezas in (doc.get("ventanas") or {}).items():
             for p in piezas:
                 for campo in ("titulo", "url", "fuente", "fecha"):
                     if not str(p.get(campo) or "").strip():
                         fallas.append(f"{l['id']}/{ventana}: pieza sin «{campo}»")
+                if p.get("titulo_en"):
+                    import re as _re
+                    if _re.findall(r"\d[\d.,]*%?", p["titulo"]) != _re.findall(r"\d[\d.,]*%?", p["titulo_en"]):
+                        fallas.append(f"{l['id']}/{ventana}: titulo_en altera las cifras de «{p['titulo'][:50]}»")
                 if any(misma_historia(p["titulo"], q["titulo"]) for q in vistas):
                     fallas.append(f"{l['id']}: historia duplicada entre ventanas: «{p['titulo'][:60]}»")
                 vistas.append(p)

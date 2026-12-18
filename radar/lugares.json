@@ -1,7 +1,7 @@
 {
- "version": 1,
+ "version": 2,
  "actualizado": "2026-12-18",
- "nota": "Catálogo de datos de MI RADAR: sumar un lugar = sumar una entrada aquí. Ningún lugar vive en código. fuentes_locales se suma a la lista blanca nacional (validar-temas-hoy.py) solo para ese lugar.",
+ "nota": "Catálogo de datos de MI RADAR: sumar un lugar = sumar una entrada aquí. Tipos: ciudad, estado, pais, zona, continente, mundo. fuentes_locales se suma a la lista blanca nacional solo para ese lugar; consulta_en alimenta las ventanas nativas en inglés de las escalas grandes; hispano=true marca los países cuyos titulares nacen en español (traducción por script con puerta).",
  "max_por_lector": 3,
  "lugares": [
   {
@@ -11,7 +11,8 @@
    "estado": "Aguascalientes",
    "poblacion": 1425607,
    "consulta": "\"Aguascalientes\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Aguascalientes"
   },
   {
    "id": "baja-california",
@@ -20,7 +21,8 @@
    "estado": "Baja California",
    "poblacion": 3769020,
    "consulta": "\"Baja California\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Baja California"
   },
   {
    "id": "baja-california-sur",
@@ -29,7 +31,8 @@
    "estado": "Baja California Sur",
    "poblacion": 798447,
    "consulta": "\"Baja California Sur\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Baja California Sur"
   },
   {
    "id": "campeche",
@@ -38,7 +41,8 @@
    "estado": "Campeche",
    "poblacion": 928363,
    "consulta": "\"Campeche\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Campeche"
   },
   {
    "id": "chiapas",
@@ -47,7 +51,8 @@
    "estado": "Chiapas",
    "poblacion": 5543828,
    "consulta": "\"Chiapas\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Chiapas"
   },
   {
    "id": "chihuahua",
@@ -56,7 +61,8 @@
    "estado": "Chihuahua",
    "poblacion": 3741868,
    "consulta": "\"Chihuahua\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Chihuahua"
   },
   {
    "id": "ciudad-de-mexico",
@@ -65,7 +71,8 @@
    "estado": "Ciudad de México",
    "poblacion": 9209944,
    "consulta": "\"Ciudad de México\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Mexico City"
   },
   {
    "id": "coahuila",
@@ -74,7 +81,8 @@
    "estado": "Coahuila",
    "poblacion": 3146771,
    "consulta": "\"Coahuila\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Coahuila"
   },
   {
    "id": "colima",
@@ -83,7 +91,8 @@
    "estado": "Colima",
    "poblacion": 731391,
    "consulta": "\"Colima\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Colima"
   },
   {
    "id": "durango",
@@ -92,7 +101,8 @@
    "estado": "Durango",
    "poblacion": 1832650,
    "consulta": "\"Durango\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Durango"
   },
   {
    "id": "guanajuato",
@@ -101,7 +111,8 @@
    "estado": "Guanajuato",
    "poblacion": 6166934,
    "consulta": "\"Guanajuato\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Guanajuato"
   },
   {
    "id": "guerrero",
@@ -110,7 +121,8 @@
    "estado": "Guerrero",
    "poblacion": 3540685,
    "consulta": "\"Guerrero\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Guerrero"
   },
   {
    "id": "hidalgo",
@@ -119,7 +131,8 @@
    "estado": "Hidalgo",
    "poblacion": 3082841,
    "consulta": "\"Hidalgo\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Hidalgo"
   },
   {
    "id": "jalisco",
@@ -128,7 +141,8 @@
    "estado": "Jalisco",
    "poblacion": 8348151,
    "consulta": "\"Jalisco\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Jalisco"
   },
   {
    "id": "estado-de-mexico",
@@ -137,7 +151,8 @@
    "estado": "Estado de México",
    "poblacion": 16992418,
    "consulta": "\"Estado de México\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "State of Mexico"
   },
   {
    "id": "michoacan",
@@ -146,7 +161,8 @@
    "estado": "Michoacán",
    "poblacion": 4748846,
    "consulta": "\"Michoacán\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Michoacan"
   },
   {
    "id": "morelos",
@@ -155,7 +171,8 @@
    "estado": "Morelos",
    "poblacion": 1971520,
    "consulta": "\"Morelos\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Morelos"
   },
   {
    "id": "nayarit",
@@ -164,7 +181,8 @@
    "estado": "Nayarit",
    "poblacion": 1235456,
    "consulta": "\"Nayarit\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Nayarit"
   },
   {
    "id": "nuevo-leon",
@@ -173,7 +191,8 @@
    "estado": "Nuevo León",
    "poblacion": 5784442,
    "consulta": "\"Nuevo León\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Nuevo Leon"
   },
   {
    "id": "oaxaca",
@@ -182,7 +201,8 @@
    "estado": "Oaxaca",
    "poblacion": 4132148,
    "consulta": "\"Oaxaca\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Oaxaca"
   },
   {
    "id": "puebla-estado",
@@ -191,7 +211,8 @@
    "estado": "Puebla (estado)",
    "poblacion": 6583278,
    "consulta": "\"Puebla (estado)\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Puebla (state)"
   },
   {
    "id": "queretaro-estado",
@@ -200,7 +221,8 @@
    "estado": "Querétaro (estado)",
    "poblacion": 2368467,
    "consulta": "\"Querétaro (estado)\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Queretaro (state)"
   },
   {
    "id": "quintana-roo",
@@ -209,7 +231,8 @@
    "estado": "Quintana Roo",
    "poblacion": 1857985,
    "consulta": "\"Quintana Roo\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Quintana Roo"
   },
   {
    "id": "san-luis-potosi-estado",
@@ -218,7 +241,8 @@
    "estado": "San Luis Potosí (estado)",
    "poblacion": 2822255,
    "consulta": "\"San Luis Potosí (estado)\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "San Luis Potosi (state)"
   },
   {
    "id": "sinaloa",
@@ -227,7 +251,8 @@
    "estado": "Sinaloa",
    "poblacion": 3026943,
    "consulta": "\"Sinaloa\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Sinaloa"
   },
   {
    "id": "sonora",
@@ -236,7 +261,8 @@
    "estado": "Sonora",
    "poblacion": 2944840,
    "consulta": "\"Sonora\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Sonora"
   },
   {
    "id": "tabasco",
@@ -245,7 +271,8 @@
    "estado": "Tabasco",
    "poblacion": 2402905,
    "consulta": "\"Tabasco\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Tabasco"
   },
   {
    "id": "tamaulipas",
@@ -254,7 +281,8 @@
    "estado": "Tamaulipas",
    "poblacion": 3527735,
    "consulta": "\"Tamaulipas\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Tamaulipas"
   },
   {
    "id": "tlaxcala",
@@ -263,7 +291,8 @@
    "estado": "Tlaxcala",
    "poblacion": 1342977,
    "consulta": "\"Tlaxcala\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Tlaxcala"
   },
   {
    "id": "veracruz",
@@ -272,7 +301,8 @@
    "estado": "Veracruz",
    "poblacion": 8062579,
    "consulta": "\"Veracruz\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Veracruz"
   },
   {
    "id": "yucatan",
@@ -281,7 +311,8 @@
    "estado": "Yucatán",
    "poblacion": 2320898,
    "consulta": "\"Yucatán\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Yucatan"
   },
   {
    "id": "zacatecas",
@@ -290,7 +321,8 @@
    "estado": "Zacatecas",
    "poblacion": 1622138,
    "consulta": "\"Zacatecas\" México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Zacatecas"
   },
   {
    "id": "puebla",
@@ -305,7 +337,8 @@
     "municipiospuebla.mx",
     "pueblaonline.com.mx",
     "retodiario.com.mx"
-   ]
+   ],
+   "nombre_en": "Puebla"
   },
   {
    "id": "san-pedro-cholula",
@@ -317,7 +350,8 @@
    "fuentes_locales": [
     "elpopular.mx",
     "municipiospuebla.mx"
-   ]
+   ],
+   "nombre_en": "San Pedro Cholula"
   },
   {
    "id": "guadalajara",
@@ -330,7 +364,8 @@
     "informador.mx",
     "mural.com.mx",
     "udgtv.com"
-   ]
+   ],
+   "nombre_en": "Guadalajara"
   },
   {
    "id": "zapopan",
@@ -342,7 +377,8 @@
    "fuentes_locales": [
     "informador.mx",
     "mural.com.mx"
-   ]
+   ],
+   "nombre_en": "Zapopan"
   },
   {
    "id": "monterrey",
@@ -356,7 +392,8 @@
     "milenio.com",
     "info7.mx",
     "abcnoticias.mx"
-   ]
+   ],
+   "nombre_en": "Monterrey"
   },
   {
    "id": "tijuana",
@@ -369,7 +406,8 @@
     "zetatijuana.com",
     "elimparcial.com",
     "frontera.info"
-   ]
+   ],
+   "nombre_en": "Tijuana"
   },
   {
    "id": "juarez",
@@ -381,7 +419,8 @@
    "fuentes_locales": [
     "diario.mx",
     "elnorte.mx"
-   ]
+   ],
+   "nombre_en": "Ciudad Juarez"
   },
   {
    "id": "leon",
@@ -393,7 +432,8 @@
    "fuentes_locales": [
     "am.com.mx",
     "heraldoleon.mx"
-   ]
+   ],
+   "nombre_en": "Leon"
   },
   {
    "id": "queretaro",
@@ -405,7 +445,8 @@
    "fuentes_locales": [
     "amqueretaro.com",
     "diariodequeretaro.com.mx"
-   ]
+   ],
+   "nombre_en": "Queretaro"
   },
   {
    "id": "merida",
@@ -418,7 +459,8 @@
     "yucatan.com.mx",
     "poresto.net",
     "sipse.com"
-   ]
+   ],
+   "nombre_en": "Merida"
   },
   {
    "id": "cancun",
@@ -432,7 +474,8 @@
     "poresto.net",
     "sipse.com",
     "lucesdelsiglo.com"
-   ]
+   ],
+   "nombre_en": "Cancun"
   },
   {
    "id": "toluca",
@@ -443,7 +486,8 @@
    "consulta": "\"Toluca\" Estado de México",
    "fuentes_locales": [
     "elsoldetoluca.com.mx"
-   ]
+   ],
+   "nombre_en": "Toluca"
   },
   {
    "id": "chihuahua-ciudad",
@@ -455,7 +499,8 @@
    "fuentes_locales": [
     "eldiariodechihuahua.mx",
     "elheraldodechihuahua.com.mx"
-   ]
+   ],
+   "nombre_en": "Chihuahua (city)"
   },
   {
    "id": "morelia",
@@ -467,7 +512,8 @@
    "fuentes_locales": [
     "mimorelia.com",
     "cambiodemichoacan.com.mx"
-   ]
+   ],
+   "nombre_en": "Morelia"
   },
   {
    "id": "hermosillo",
@@ -479,7 +525,8 @@
    "fuentes_locales": [
     "elimparcial.com",
     "elsoldehermosillo.com.mx"
-   ]
+   ],
+   "nombre_en": "Hermosillo"
   },
   {
    "id": "culiacan",
@@ -491,7 +538,8 @@
    "fuentes_locales": [
     "eldebate.com.mx",
     "noroeste.com.mx"
-   ]
+   ],
+   "nombre_en": "Culiacan"
   },
   {
    "id": "aguascalientes-ciudad",
@@ -503,7 +551,8 @@
    "fuentes_locales": [
     "hidrocalidodigital.com",
     "heraldo.mx"
-   ]
+   ],
+   "nombre_en": "Aguascalientes (city)"
   },
   {
    "id": "mexicali",
@@ -515,7 +564,8 @@
    "fuentes_locales": [
     "lacronica.com",
     "elimparcial.com"
-   ]
+   ],
+   "nombre_en": "Mexicali"
   },
   {
    "id": "veracruz-puerto",
@@ -527,7 +577,8 @@
    "fuentes_locales": [
     "imagendeveracruz.mx",
     "diariodexalapa.com.mx"
-   ]
+   ],
+   "nombre_en": "Veracruz (port)"
   },
   {
    "id": "xalapa",
@@ -538,7 +589,8 @@
    "consulta": "\"Xalapa\" Veracruz",
    "fuentes_locales": [
     "diariodexalapa.com.mx"
-   ]
+   ],
+   "nombre_en": "Xalapa"
   },
   {
    "id": "tuxtla-gutierrez",
@@ -549,7 +601,8 @@
    "consulta": "\"Tuxtla Gutiérrez\" Chiapas",
    "fuentes_locales": [
     "diariodechiapas.com"
-   ]
+   ],
+   "nombre_en": "Tuxtla Gutierrez"
   },
   {
    "id": "villahermosa",
@@ -560,7 +613,8 @@
    "consulta": "\"Villahermosa\" Tabasco",
    "fuentes_locales": [
     "tabascohoy.com"
-   ]
+   ],
+   "nombre_en": "Villahermosa"
   },
   {
    "id": "durango-ciudad",
@@ -571,7 +625,8 @@
    "consulta": "\"Durango (ciudad)\" Durango",
    "fuentes_locales": [
     "elsiglodedurango.com.mx"
-   ]
+   ],
+   "nombre_en": "Durango (city)"
   },
   {
    "id": "tepic",
@@ -580,7 +635,8 @@
    "estado": "Nayarit",
    "poblacion": 371541,
    "consulta": "\"Tepic\" Nayarit",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Tepic"
   },
   {
    "id": "cuernavaca",
@@ -592,7 +648,8 @@
    "fuentes_locales": [
     "elsoldecuernavaca.com.mx",
     "diariodemorelos.com"
-   ]
+   ],
+   "nombre_en": "Cuernavaca"
   },
   {
    "id": "pachuca",
@@ -604,7 +661,8 @@
    "fuentes_locales": [
     "criteriohidalgo.com",
     "elsoldehidalgo.com.mx"
-   ]
+   ],
+   "nombre_en": "Pachuca"
   },
   {
    "id": "tlaxcala-ciudad",
@@ -615,7 +673,8 @@
    "consulta": "\"Tlaxcala (ciudad)\" Tlaxcala",
    "fuentes_locales": [
     "elsoldetlaxcala.com.mx"
-   ]
+   ],
+   "nombre_en": "Tlaxcala (city)"
   },
   {
    "id": "colima-ciudad",
@@ -626,7 +685,8 @@
    "consulta": "\"Colima (ciudad)\" Colima",
    "fuentes_locales": [
     "diariodecolima.com"
-   ]
+   ],
+   "nombre_en": "Colima (city)"
   },
   {
    "id": "la-paz",
@@ -637,7 +697,8 @@
    "consulta": "\"La Paz\" Baja California Sur",
    "fuentes_locales": [
     "elsudcaliforniano.mx"
-   ]
+   ],
+   "nombre_en": "La Paz"
   },
   {
    "id": "los-cabos",
@@ -648,7 +709,8 @@
    "consulta": "\"Los Cabos\" Baja California Sur",
    "fuentes_locales": [
     "elsudcaliforniano.mx"
-   ]
+   ],
+   "nombre_en": "Los Cabos"
   },
   {
    "id": "campeche-ciudad",
@@ -659,7 +721,8 @@
    "consulta": "\"Campeche (ciudad)\" Campeche",
    "fuentes_locales": [
     "tribunacampeche.com"
-   ]
+   ],
+   "nombre_en": "Campeche (city)"
   },
   {
    "id": "chetumal",
@@ -670,7 +733,8 @@
    "consulta": "\"Chetumal\" Quintana Roo",
    "fuentes_locales": [
     "poresto.net"
-   ]
+   ],
+   "nombre_en": "Chetumal"
   },
   {
    "id": "saltillo",
@@ -682,7 +746,8 @@
    "fuentes_locales": [
     "vanguardia.com.mx",
     "elsiglodetorreon.com.mx"
-   ]
+   ],
+   "nombre_en": "Saltillo"
   },
   {
    "id": "torreon",
@@ -694,7 +759,8 @@
    "fuentes_locales": [
     "elsiglodetorreon.com.mx",
     "vanguardia.com.mx"
-   ]
+   ],
+   "nombre_en": "Torreon"
   },
   {
    "id": "reynosa",
@@ -705,7 +771,8 @@
    "consulta": "\"Reynosa\" Tamaulipas",
    "fuentes_locales": [
     "elmañana.com"
-   ]
+   ],
+   "nombre_en": "Reynosa"
   },
   {
    "id": "tampico",
@@ -716,7 +783,8 @@
    "consulta": "\"Tampico\" Tamaulipas",
    "fuentes_locales": [
     "milenio.com"
-   ]
+   ],
+   "nombre_en": "Tampico"
   },
   {
    "id": "acapulco",
@@ -727,7 +795,8 @@
    "consulta": "\"Acapulco\" Guerrero",
    "fuentes_locales": [
     "elsoldeacapulco.com.mx"
-   ]
+   ],
+   "nombre_en": "Acapulco"
   },
   {
    "id": "oaxaca-ciudad",
@@ -739,7 +808,8 @@
    "fuentes_locales": [
     "imparcialoaxaca.mx",
     "nvinoticias.com"
-   ]
+   ],
+   "nombre_en": "Oaxaca de Juarez"
   },
   {
    "id": "san-luis-potosi",
@@ -751,7 +821,8 @@
    "fuentes_locales": [
     "pulsoslp.com.mx",
     "elsoldesanluis.com.mx"
-   ]
+   ],
+   "nombre_en": "San Luis Potosi (city)"
   },
   {
    "id": "mazatlan",
@@ -763,7 +834,8 @@
    "fuentes_locales": [
     "noroeste.com.mx",
     "eldebate.com.mx"
-   ]
+   ],
+   "nombre_en": "Mazatlan"
   },
   {
    "id": "playa-del-carmen",
@@ -775,7 +847,8 @@
    "fuentes_locales": [
     "poresto.net",
     "sipse.com"
-   ]
+   ],
+   "nombre_en": "Playa del Carmen"
   },
   {
    "id": "ecatepec",
@@ -784,7 +857,8 @@
    "estado": "Estado de México",
    "poblacion": 1645352,
    "consulta": "\"Ecatepec\" Estado de México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Ecatepec"
   },
   {
    "id": "naucalpan",
@@ -793,7 +867,8 @@
    "estado": "Estado de México",
    "poblacion": 834434,
    "consulta": "\"Naucalpan\" Estado de México",
-   "fuentes_locales": []
+   "fuentes_locales": [],
+   "nombre_en": "Naucalpan"
   },
   {
    "id": "atlixco",
@@ -805,7 +880,8 @@
    "fuentes_locales": [
     "elpopular.mx",
     "municipiospuebla.mx"
-   ]
+   ],
+   "nombre_en": "Atlixco"
   },
   {
    "id": "tehuacan",
@@ -816,6 +892,1128 @@
    "consulta": "\"Tehuacán\" Puebla",
    "fuentes_locales": [
     "elpopular.mx"
+   ],
+   "nombre_en": "Tehuacan"
+  },
+  {
+   "id": "mexico",
+   "nombre": "México",
+   "nombre_en": "Mexico",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"México\" gobierno OR economía OR política",
+   "consulta_en": "Mexico news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "animalpolitico.com",
+    "apnews.com",
+    "aristeguinoticias.com",
+    "axios.com",
+    "cbsnews.com",
+    "efe.com",
+    "eleconomista.com.mx",
+    "elfinanciero.com.mx",
+    "eluniversal.com.mx",
+    "expansion.mx",
+    "foxnews.com",
+    "jornada.com.mx",
+    "latimes.com",
+    "milenio.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "proceso.com.mx",
+    "reforma.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 130000000,
+   "hispano": true
+  },
+  {
+   "id": "estados-unidos",
+   "nombre": "Estados Unidos",
+   "nombre_en": "United States",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Estados Unidos\" noticias",
+   "consulta_en": "\"United States\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "apnews.com",
+    "axios.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "cnbc.com",
+    "cnn.com",
+    "foxnews.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "npr.org",
+    "nytimes.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com",
+    "washingtonpost.com",
+    "wsj.com"
+   ],
+   "poblacion": 335000000
+  },
+  {
+   "id": "espana",
+   "nombre": "España",
+   "nombre_en": "Spain",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"España\" noticias",
+   "consulta_en": "Spain news",
+   "fuentes_locales": [
+    "abc.es",
+    "abcnews.go.com",
+    "axios.com",
+    "cbsnews.com",
+    "efe.com",
+    "elmundo.es",
+    "elpais.com",
+    "foxnews.com",
+    "latimes.com",
+    "lavanguardia.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "rtve.es",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 48000000,
+   "hispano": true
+  },
+  {
+   "id": "argentina",
+   "nombre": "Argentina",
+   "nombre_en": "Argentina",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Argentina\" noticias",
+   "consulta_en": "Argentina news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "ambito.com",
+    "axios.com",
+    "cbsnews.com",
+    "clarin.com",
+    "efe.com",
+    "foxnews.com",
+    "infobae.com",
+    "lanacion.com.ar",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "perfil.com",
+    "politico.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 46000000,
+   "hispano": true
+  },
+  {
+   "id": "colombia",
+   "nombre": "Colombia",
+   "nombre_en": "Colombia",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Colombia\" noticias",
+   "consulta_en": "Colombia news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "axios.com",
+    "cbsnews.com",
+    "efe.com",
+    "elespectador.com",
+    "eltiempo.com",
+    "foxnews.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "portafolio.co",
+    "semana.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 52000000,
+   "hispano": true
+  },
+  {
+   "id": "chile",
+   "nombre": "Chile",
+   "nombre_en": "Chile",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Chile\" noticias",
+   "consulta_en": "Chile news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "axios.com",
+    "biobiochile.cl",
+    "cbsnews.com",
+    "cooperativa.cl",
+    "efe.com",
+    "emol.com",
+    "foxnews.com",
+    "latercera.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 19500000,
+   "hispano": true
+  },
+  {
+   "id": "peru",
+   "nombre": "Perú",
+   "nombre_en": "Peru",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Perú\" noticias",
+   "consulta_en": "Peru news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "andina.pe",
+    "axios.com",
+    "cbsnews.com",
+    "efe.com",
+    "elcomercio.pe",
+    "foxnews.com",
+    "gestion.pe",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "rpp.pe",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 34000000,
+   "hispano": true
+  },
+  {
+   "id": "venezuela",
+   "nombre": "Venezuela",
+   "nombre_en": "Venezuela",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Venezuela\" noticias",
+   "consulta_en": "Venezuela news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "axios.com",
+    "cbsnews.com",
+    "efe.com",
+    "efectococuyo.com",
+    "elnacional.com",
+    "foxnews.com",
+    "infobae.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "talcualdigital.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 28500000,
+   "hispano": true
+  },
+  {
+   "id": "brasil",
+   "nombre": "Brasil",
+   "nombre_en": "Brazil",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Brasil\" noticias",
+   "consulta_en": "Brazil news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "agenciabrasil.ebc.com.br",
+    "axios.com",
+    "cbsnews.com",
+    "estadao.com.br",
+    "folha.uol.com.br",
+    "foxnews.com",
+    "globo.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com",
+    "valor.globo.com"
+   ],
+   "poblacion": 216000000
+  },
+  {
+   "id": "canada",
+   "nombre": "Canadá",
+   "nombre_en": "Canada",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Canadá\" noticias",
+   "consulta_en": "Canada news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "apnews.com",
+    "axios.com",
+    "cbc.ca",
+    "cbsnews.com",
+    "ctvnews.ca",
+    "foxnews.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theglobeandmail.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 40000000
+  },
+  {
+   "id": "reino-unido",
+   "nombre": "Reino Unido",
+   "nombre_en": "United Kingdom",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Reino Unido\" noticias",
+   "consulta_en": "\"United Kingdom\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "axios.com",
+    "bbc.com",
+    "cbsnews.com",
+    "foxnews.com",
+    "ft.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "sky.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 67000000
+  },
+  {
+   "id": "francia",
+   "nombre": "Francia",
+   "nombre_en": "France",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Francia\" noticias",
+   "consulta_en": "France news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "afp.com",
+    "axios.com",
+    "cbsnews.com",
+    "foxnews.com",
+    "france24.com",
+    "latimes.com",
+    "lefigaro.fr",
+    "lemonde.fr",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "rfi.fr",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 68000000
+  },
+  {
+   "id": "alemania",
+   "nombre": "Alemania",
+   "nombre_en": "Germany",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Alemania\" noticias",
+   "consulta_en": "Germany news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "axios.com",
+    "cbsnews.com",
+    "dw.com",
+    "faz.net",
+    "foxnews.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "spiegel.de",
+    "sueddeutsche.de",
+    "tagesschau.de",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 84000000
+  },
+  {
+   "id": "italia",
+   "nombre": "Italia",
+   "nombre_en": "Italy",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Italia\" noticias",
+   "consulta_en": "Italy news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "adnkronos.com",
+    "agi.it",
+    "ansa.it",
+    "axios.com",
+    "cbsnews.com",
+    "corriere.it",
+    "foxnews.com",
+    "ilmessaggero.it",
+    "ilsole24ore.com",
+    "lastampa.it",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "repubblica.it",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 59000000
+  },
+  {
+   "id": "china",
+   "nombre": "China",
+   "nombre_en": "China",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"China\" noticias",
+   "consulta_en": "China news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "chinadaily.com.cn",
+    "foxnews.com",
+    "globaltimes.cn",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "scmp.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com",
+    "xinhuanet.com"
+   ],
+   "poblacion": 1412000000
+  },
+  {
+   "id": "japon",
+   "nombre": "Japón",
+   "nombre_en": "Japan",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Japón\" noticias",
+   "consulta_en": "Japan news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "axios.com",
+    "cbsnews.com",
+    "foxnews.com",
+    "japantimes.co.jp",
+    "kyodonews.net",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "nhk.or.jp",
+    "nikkei.com",
+    "politico.com",
+    "reuters.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 125000000
+  },
+  {
+   "id": "india",
+   "nombre": "India",
+   "nombre_en": "India",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"India\" noticias",
+   "consulta_en": "India news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "axios.com",
+    "cbsnews.com",
+    "foxnews.com",
+    "indianexpress.com",
+    "latimes.com",
+    "nbcnews.com",
+    "ndtv.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "thehill.com",
+    "thehindu.com",
+    "time.com",
+    "timesofindia.indiatimes.com",
+    "usatoday.com"
+   ],
+   "poblacion": 1429000000
+  },
+  {
+   "id": "corea-del-sur",
+   "nombre": "Corea del Sur",
+   "nombre_en": "South Korea",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Corea del Sur\" noticias",
+   "consulta_en": "\"South Korea\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "axios.com",
+    "cbsnews.com",
+    "en.yna.co.kr",
+    "foxnews.com",
+    "koreaherald.com",
+    "koreatimes.co.kr",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 51700000
+  },
+  {
+   "id": "australia",
+   "nombre": "Australia",
+   "nombre_en": "Australia",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Australia\" noticias",
+   "consulta_en": "Australia news",
+   "fuentes_locales": [
+    "abc.net.au",
+    "abcnews.go.com",
+    "axios.com",
+    "cbsnews.com",
+    "foxnews.com",
+    "latimes.com",
+    "nbcnews.com",
+    "news.com.au",
+    "newsweek.com",
+    "politico.com",
+    "smh.com.au",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 26000000
+  },
+  {
+   "id": "israel",
+   "nombre": "Israel",
+   "nombre_en": "Israel",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Israel\" noticias",
+   "consulta_en": "Israel news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "apnews.com",
+    "axios.com",
+    "cbsnews.com",
+    "foxnews.com",
+    "haaretz.com",
+    "jpost.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "thehill.com",
+    "time.com",
+    "timesofisrael.com",
+    "usatoday.com"
+   ],
+   "poblacion": 9700000
+  },
+  {
+   "id": "ucrania",
+   "nombre": "Ucrania",
+   "nombre_en": "Ukraine",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Ucrania\" noticias",
+   "consulta_en": "Ukraine news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "cbsnews.com",
+    "foxnews.com",
+    "kyivindependent.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "pravda.com.ua",
+    "reuters.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 38000000
+  },
+  {
+   "id": "rusia",
+   "nombre": "Rusia",
+   "nombre_en": "Russia",
+   "tipo": "pais",
+   "estado": "País",
+   "consulta": "\"Rusia\" noticias",
+   "consulta_en": "Russia news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "cbsnews.com",
+    "foxnews.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "thehill.com",
+    "themoscowtimes.com",
+    "time.com",
+    "usatoday.com"
+   ],
+   "poblacion": 144000000
+  },
+  {
+   "id": "america-latina",
+   "nombre": "América Latina",
+   "nombre_en": "Latin America",
+   "tipo": "zona",
+   "estado": "Zona",
+   "consulta": "\"América Latina\" noticias",
+   "consulta_en": "\"Latin America\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "clarin.com",
+    "cnn.com",
+    "cnnespanol.cnn.com",
+    "dw.com",
+    "efe.com",
+    "elcomercio.pe",
+    "elpais.com",
+    "eltiempo.com",
+    "eluniversal.com.mx",
+    "emol.com",
+    "foxnews.com",
+    "france24.com",
+    "infobae.com",
+    "lanacion.com.ar",
+    "latimes.com",
+    "milenio.com",
+    "nacion.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "america-del-norte",
+   "nombre": "América del Norte",
+   "nombre_en": "North America",
+   "tipo": "zona",
+   "estado": "Zona",
+   "consulta": "\"América del Norte\" noticias",
+   "consulta_en": "\"North America\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "foxnews.com",
+    "france24.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "centroamerica",
+   "nombre": "Centroamérica",
+   "nombre_en": "Central America",
+   "tipo": "zona",
+   "estado": "Zona",
+   "consulta": "\"Centroamérica\" noticias",
+   "consulta_en": "\"Central America\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "cnn.com",
+    "cnnespanol.cnn.com",
+    "dw.com",
+    "efe.com",
+    "elheraldo.hn",
+    "elpais.com",
+    "elsalvador.com",
+    "eluniversal.com.mx",
+    "foxnews.com",
+    "france24.com",
+    "infobae.com",
+    "laprensa.hn",
+    "latimes.com",
+    "milenio.com",
+    "nacion.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "prensa.com",
+    "prensalibre.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "sudamerica",
+   "nombre": "Sudamérica",
+   "nombre_en": "South America",
+   "tipo": "zona",
+   "estado": "Zona",
+   "consulta": "\"Sudamérica\" noticias",
+   "consulta_en": "\"South America\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "clarin.com",
+    "cnn.com",
+    "cnnespanol.cnn.com",
+    "dw.com",
+    "efe.com",
+    "elcomercio.pe",
+    "elpais.com",
+    "eltiempo.com",
+    "eluniversal.com.mx",
+    "emol.com",
+    "foxnews.com",
+    "france24.com",
+    "globo.com",
+    "infobae.com",
+    "lanacion.com.ar",
+    "latercera.com",
+    "latimes.com",
+    "milenio.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "caribe",
+   "nombre": "Caribe",
+   "nombre_en": "Caribbean",
+   "tipo": "zona",
+   "estado": "Zona",
+   "consulta": "\"Caribe\" noticias",
+   "consulta_en": "Caribbean news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "cnn.com",
+    "cnnespanol.cnn.com",
+    "diariolibre.com",
+    "dw.com",
+    "efe.com",
+    "elcaribe.com.do",
+    "elpais.com",
+    "eluniversal.com.mx",
+    "foxnews.com",
+    "france24.com",
+    "granma.cu",
+    "infobae.com",
+    "latimes.com",
+    "listindiario.com",
+    "milenio.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "medio-oriente",
+   "nombre": "Medio Oriente",
+   "nombre_en": "Middle East",
+   "tipo": "zona",
+   "estado": "Zona",
+   "consulta": "\"Medio Oriente\" OR \"Oriente Medio\" política OR petróleo OR conflicto",
+   "consulta_en": "\"Middle East\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "arabnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "foxnews.com",
+    "france24.com",
+    "jpost.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "timesofisrael.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "asia-pacifico",
+   "nombre": "Asia-Pacífico",
+   "nombre_en": "Asia-Pacific",
+   "tipo": "zona",
+   "estado": "Zona",
+   "consulta": "\"Asia-Pacífico\" noticias",
+   "consulta_en": "\"Asia-Pacific\" news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "foxnews.com",
+    "france24.com",
+    "japantimes.co.jp",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "scmp.com",
+    "straitstimes.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "america",
+   "nombre": "América",
+   "nombre_en": "The Americas",
+   "tipo": "continente",
+   "estado": "Continente",
+   "consulta": "\"América\" continente noticias",
+   "consulta_en": "Americas news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "cnn.com",
+    "cnnespanol.cnn.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "eluniversal.com.mx",
+    "foxnews.com",
+    "france24.com",
+    "infobae.com",
+    "latimes.com",
+    "milenio.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "europa",
+   "nombre": "Europa",
+   "nombre_en": "Europe",
+   "tipo": "continente",
+   "estado": "Continente",
+   "consulta": "\"Europa\" noticias",
+   "consulta_en": "Europe news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "euronews.com",
+    "foxnews.com",
+    "france24.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "politico.eu",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "asia",
+   "nombre": "Asia",
+   "nombre_en": "Asia",
+   "tipo": "continente",
+   "estado": "Continente",
+   "consulta": "\"Asia\" noticias",
+   "consulta_en": "Asia news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "foxnews.com",
+    "france24.com",
+    "japantimes.co.jp",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "scmp.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "africa",
+   "nombre": "África",
+   "nombre_en": "Africa",
+   "tipo": "continente",
+   "estado": "Continente",
+   "consulta": "\"África\" noticias",
+   "consulta_en": "Africa news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "africanews.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "foxnews.com",
+    "france24.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "oceania",
+   "nombre": "Oceanía",
+   "nombre_en": "Oceania",
+   "tipo": "continente",
+   "estado": "Continente",
+   "consulta": "\"Oceanía\" noticias",
+   "consulta_en": "Oceania news",
+   "fuentes_locales": [
+    "abc.net.au",
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "foxnews.com",
+    "france24.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "nzherald.co.nz",
+    "politico.com",
+    "reuters.com",
+    "rnz.co.nz",
+    "stuff.co.nz",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
+   ]
+  },
+  {
+   "id": "mundo",
+   "nombre": "Mundo",
+   "nombre_en": "World",
+   "tipo": "mundo",
+   "estado": "Mundo",
+   "consulta": "noticias internacionales",
+   "consulta_en": "world news",
+   "fuentes_locales": [
+    "abcnews.go.com",
+    "aljazeera.com",
+    "apnews.com",
+    "axios.com",
+    "bbc.com",
+    "bloomberg.com",
+    "cbsnews.com",
+    "dw.com",
+    "efe.com",
+    "elpais.com",
+    "euronews.com",
+    "foxnews.com",
+    "france24.com",
+    "latimes.com",
+    "nbcnews.com",
+    "newsweek.com",
+    "politico.com",
+    "reuters.com",
+    "theguardian.com",
+    "thehill.com",
+    "time.com",
+    "usatoday.com"
    ]
   }
  ]

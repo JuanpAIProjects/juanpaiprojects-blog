@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Productor de MI RADAR (18 dic 2026) — cero tokens, cero llaves.
+"""Productor de MI RADAR (18 dic 2026; SUMA escalas + inglés, 18 dic 14:02) — cero tokens, cero llaves.
 
 Corre en GitHub Actions del repo público cada 2 horas. Recorre el
 CATÁLOGO DE DATOS radar/lugares.json (ningún lugar vive en código:
@@ -56,8 +56,10 @@ def dominio_de(url):
         return ""
 
 
-def rss_url(consulta):
+def rss_url(consulta, idioma="es"):
     q = urllib.parse.quote(consulta + " when:30d")
+    if idioma == "en":
+        return f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
     return f"https://news.google.com/rss/search?q={q}&hl=es-419&gl=MX&ceid=MX:es-419"
 
 
@@ -111,6 +113,62 @@ def piezas_de(xml_bytes, permitidos):
     return out
 
 
+GRANDES = {"pais", "zona", "continente", "mundo"}
+MT_TOPE = 40  # traducciones NUEVAS por corrida (el resto sale de caché)
+_mt = {"restantes": MT_TOPE, "ok": 0, "puerta": 0, "errores": 0, "cache": 0}
+
+
+def _cifras(t):
+    return re.findall(r"\d[\d.,]*%?", t)
+
+
+def _propios(t):
+    return set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}\b", t)) | set(re.findall(r"\b[A-Z][a-z]{2,}\b", t))
+
+
+def _mt_una(titulo):
+    """Traducción por script gratuito sin llave (GTX → MyMemory).
+    Devuelve el texto o None; NUNCA lanza: el endpoint inestable
+    deja el titular original (recibo en el tablero de salud)."""
+    q = urllib.parse.quote(titulo)
+    try:
+        req = urllib.request.Request(
+            f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=en&dt=t&q={q}",
+            headers={"User-Agent": "Mozilla/5.0 (mi-radar mt)"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            d = json.loads(r.read())
+            return "".join(x[0] for x in d[0] if x and x[0]).strip()
+    except Exception:
+        pass
+    try:
+        req = urllib.request.Request(
+            f"https://api.mymemory.translated.net/get?q={q}&langpair=es|en",
+            headers={"User-Agent": "Mozilla/5.0 (mi-radar mt)"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            d = json.loads(r.read())
+            t = (d.get("responseData") or {}).get("translatedText") or ""
+            return t.strip() or None
+    except Exception:
+        return None
+
+
+def traducir_pieza(pieza):
+    """Puerta mecánica: si la traducción altera cualquier cifra o
+    nombre propio del original, se descarta y manda el original."""
+    if _mt["restantes"] <= 0:
+        return
+    _mt["restantes"] -= 1
+    t = _mt_una(pieza["titulo"])
+    if not t or t.lower() == pieza["titulo"].lower():
+        _mt["errores"] += 1
+        return
+    if _cifras(pieza["titulo"]) != _cifras(t) or not _propios(pieza["titulo"]).issubset(_propios(t) | set(re.findall(r"\b[A-Z][a-z]+\b", t))):
+        _mt["puerta"] += 1
+        return
+    pieza["titulo_en"] = t
+    _mt["ok"] += 1
+
+
 def producir_lugar(lugar, hoy, d_semana, d_mes):
     permitidos = set(DOMINIOS_NACIONALES) | set(lugar.get("fuentes_locales") or [])
     url = rss_url(lugar["consulta"])
@@ -119,27 +177,61 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
         piezas = piezas_de(leer_rss(url), permitidos)
     except Exception as e:
         intento["errores"].append(str(e)[:120])
-        return lugar, {"hoy": [], "semana": [], "mes": []}, intento
+        return lugar, {"hoy": [], "semana": [], "mes": []}, intento, None
     intento["items_leidos"] = len(piezas)
+    def clasificar(pool):
+        ventanas = {"hoy": [], "semana": [], "mes": []}
+        elegidas = []
+        for p in pool:
+            if any(misma_historia(p["titulo"], q["titulo"]) for q in elegidas):
+                continue
+            if p["fecha"] == hoy:
+                destino = "hoy"
+            elif p["fecha"] >= d_semana:
+                destino = "semana"
+            elif p["fecha"] >= d_mes:
+                destino = "mes"
+            else:
+                continue
+            if len(ventanas[destino]) >= TOPE:
+                continue
+            ventanas[destino].append(p)
+            elegidas.append(p)
+        return ventanas
     piezas.sort(key=lambda p: (p["fecha"], p["hora"]), reverse=True)
-    ventanas = {"hoy": [], "semana": [], "mes": []}
-    elegidas = []
-    for p in piezas:
-        if any(misma_historia(p["titulo"], q["titulo"]) for q in elegidas):
-            continue
-        if p["fecha"] == hoy:
-            destino = "hoy"
-        elif p["fecha"] >= d_semana:
-            destino = "semana"
-        elif p["fecha"] >= d_mes:
-            destino = "mes"
-        else:
-            continue
-        if len(ventanas[destino]) >= TOPE:
-            continue
-        ventanas[destino].append(p)
-        elegidas.append(p)
-    return lugar, ventanas, intento
+    ventanas = clasificar(piezas)
+    ventanas_en = None
+    if lugar["tipo"] in GRANDES and lugar.get("consulta_en"):
+        # (a) Inglés NATIVO: la edición EN de las mismas fuentes
+        # (Reuters/AP/BBC/DW publican en inglés), sin traducir nada.
+        try:
+            pool_en = piezas_de(leer_rss(rss_url(lugar["consulta_en"], "en")), permitidos)
+            pool_en.sort(key=lambda p: (p["fecha"], p["hora"]), reverse=True)
+            ventanas_en = clasificar(pool_en)
+            intento["items_en"] = len(pool_en)
+        except Exception as e:
+            intento["errores"].append("EN: " + str(e)[:80])
+    if lugar["tipo"] in ("estado", "ciudad") or lugar.get("hispano"):
+        # (b) Titular nacido en español: traducción por script con
+        # puerta de cifras/nombres, cacheada por URL entre corridas.
+        previo = {}
+        ruta_prev = DIR_DATOS / f"{lugar['id']}.json"
+        if ruta_prev.exists():
+            try:
+                for v in (json.loads(ruta_prev.read_text(encoding="utf-8")).get("ventanas") or {}).values():
+                    for q in v:
+                        if q.get("titulo_en"):
+                            previo[q["url"]] = q["titulo_en"]
+            except Exception:
+                pass
+        for destino in ("hoy", "semana"):
+            for pieza in ventanas[destino]:
+                if pieza["url"] in previo:
+                    pieza["titulo_en"] = previo[pieza["url"]]
+                    _mt["cache"] += 1
+                else:
+                    traducir_pieza(pieza)
+    return lugar, ventanas, intento, ventanas_en
 
 
 def main():
@@ -151,6 +243,7 @@ def main():
     lugares = catalogo["lugares"]
     with ThreadPoolExecutor(max_workers=8) as ex:
         resultados = list(ex.map(lambda l: producir_lugar(l, hoy, d_semana, d_mes), lugares))
+    # compat: resultados de 4-tuplas (lugar, ventanas, intento, ventanas_en)
     total_items = sum(r[2]["items_leidos"] for r in resultados)
     total_errores = sum(len(r[2]["errores"]) for r in resultados)
     generado = ahora.strftime("%Y-%m-%d %H:%M") + " CST"
@@ -164,11 +257,14 @@ def main():
         return 2
     DIR_DATOS.mkdir(parents=True, exist_ok=True)
     indice = {"generado": generado, "fecha": hoy, "lugares": []}
-    for lugar, ventanas, intento in resultados:
+    for lugar, ventanas, intento, ventanas_en in resultados:
         doc = {"lugar": {"id": lugar["id"], "nombre": lugar["nombre"],
+                         "nombre_en": lugar.get("nombre_en") or lugar["nombre"],
                          "tipo": lugar["tipo"], "estado": lugar["estado"]},
                "generado": generado, "corrio": True,
                "ventanas": ventanas, "intento": intento}
+        if ventanas_en is not None:
+            doc["ventanas_en"] = ventanas_en
         (DIR_DATOS / f"{lugar['id']}.json").write_text(
             json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
         indice["lugares"].append({"id": lugar["id"],
@@ -177,10 +273,15 @@ def main():
                                   "mes": len(ventanas["mes"])})
     INDICE.write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
     con_hoy = sum(1 for i in indice["lugares"] if i["hoy"] > 0)
+    con_en = sum(1 for _, _, _, ve in resultados if ve and any(ve[k] for k in ve))
     SALUD.write_text(json.dumps({
         "actualizado": generado, "estado": "OK",
         "lugares": len(lugares), "con_hoy": con_hoy,
         "items_leidos": total_items, "consultas_con_error": total_errores,
+        "con_ventanas_en": con_en,
+        "mt": {"ok": _mt["ok"], "puerta_descartes": _mt["puerta"],
+               "errores": _mt["errores"], "desde_cache": _mt["cache"],
+               "tope_por_corrida": MT_TOPE},
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"MI RADAR: {len(lugares)} lugares · {con_hoy} con piezas de hoy · "
           f"{total_items} ítems verificados en 30 días · {total_errores} consultas con error")
