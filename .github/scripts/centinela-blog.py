@@ -447,6 +447,44 @@ def main():
     except Exception as e:
         avisos.append(f"Chequeo del héroe (SUMA 7) no corrió: {str(e)[:80]}")
 
+
+    # (11) SELLOS VIVOS (SUMA 7C, 18 dic 2026): cada sección viva
+    # (Actualizaciones, Hoy en…, Mercados hoy) muestra su sello de
+    # frescura en el formato único de selloVivo() y su dato no puede
+    # ser de otro día tras las 07:00 (Mercados: solo días de bolsa,
+    # lun–vie). Sección sin sello cableado o con sello vencido =
+    # CRÍTICO: el lector no puede saber si lee algo fresco.
+    try:
+        _mj = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8")
+        _faltan = [e for e in ("actualizaciones-sello", "mosaico-sello",
+                               "mercado-sello") if f'id="{e}"' not in idx]
+        _usos = _mj.count("selloVivo(")
+        if _faltan:
+            criticos.append(f"Secciones vivas sin elemento de sello en index: {_faltan} (SUMA 7C)")
+        if _usos < 4:
+            criticos.append(f"selloVivo() con solo {_usos} apariciones en main.js: falta cablearlo en los tres pintores (SUMA 7C)")
+        _th = json.loads((RAIZ / "temas-hoy.json").read_text(encoding="utf-8"))
+        _mk = json.loads((RAIZ / "mercado.json").read_text(encoding="utf-8"))
+        _hora11 = ahora.astimezone(MX).hour
+        _vencidos = []
+        if _hora11 >= 7:
+            if str(_th.get("generado", ""))[:10] != hoy_mx:
+                _vencidos.append("Hoy en… (temas-hoy no es de hoy)")
+            if ahora.astimezone(MX).weekday() < 5 and str(_mk.get("actualizado", ""))[:10] != hoy_mx and _hora11 >= 9:
+                _vencidos.append("Mercados hoy (mercado.json no es de hoy en día de bolsa)")
+            _ult = ""
+            for _a in (_ed.get("actualizaciones") or []):
+                if isinstance(_a, dict) and _a.get("hora"):
+                    _ult = max(_ult, _a["hora"])
+            if _ed.get("fecha") != hoy_mx and not _ult:
+                _vencidos.append("Actualizaciones (sin río de hoy)")
+        if _vencidos:
+            criticos.append(f"Sellos vivos vencidos: {_vencidos} (SUMA 7C)")
+        chequeos["sellos_vivos_7c"] = {"usos_selloVivo": _usos,
+                                       "vencidos": _vencidos}
+    except Exception as e:
+        avisos.append(f"Chequeo de sellos vivos (SUMA 7C) no corrió: {str(e)[:80]}")
+
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "hora_mx": ahora.astimezone(MX).strftime("%Y-%m-%d %H:%M"),

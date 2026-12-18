@@ -461,6 +461,17 @@
   }
 
   // «4 dic» desde «2026-12-04», sin año: la columna de fecha del río.
+  // SELLO VIVO ÚNICO (SUMA 7C, 18 dic 2026): TODAS las secciones
+  // vivas firman su frescura con el MISMO formato — «Actualizado
+  // hoy · HH:MM» o «Actualizado el D mmm · HH:MM» — para que el
+  // lector sepa de un vistazo que lee algo fresco, y de cuándo.
+  function selloVivo(fechaISO, hora) {
+    if (!fechaISO) return "";
+    var hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    var base = (fechaISO === hoy) ? "Actualizado hoy" : "Actualizado el " + fechaRio(fechaISO);
+    return base + (hora ? " · " + hora : "");
+  }
+
   function fechaRio(iso) {
     var f = partirFecha(iso);
     return f.dia + " " + MESES_CORTOS[f.mes];
@@ -788,9 +799,7 @@
       var hoyRef = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
       var g = String(th.generado || "");
       var hora = g.length >= 16 ? g.slice(11, 16) : "";
-      sello.textContent = (g.slice(0, 10) === hoyRef)
-        ? "· Actualizado hoy" + (hora ? " · " + hora : "")
-        : "· Actualizado: " + fechaRio(g.slice(0, 10)) + (hora ? " · " + hora : "");
+      sello.textContent = selloVivo(g.slice(0, 10), hora);
     }
     var html = TEMAS_DESK.map(function (tema) {
       var piezas = ((th.temas[tema.id] || {}).piezas) || [];
@@ -1025,8 +1034,8 @@
       if (sello) {
         var conHora = entradas.filter(function (e) { return e.hora; });
         sello.textContent = conHora.length
-          ? "Última actualización: " + (conHora[0].fecha === hoyMX ? "hoy" : fechaCorta(conHora[0].fecha)) + " · " + conHora[0].hora
-          : "Actualizado: " + fechaCorta(entradas[0].fecha);
+          ? selloVivo(conHora[0].fecha, conHora[0].hora)
+          : selloVivo(entradas[0].fecha, "");
       }
       // Última revisión sin cambios (canon-breaking §10.7): si el
       // barrido revisó la historia después de su última actualización
@@ -1650,7 +1659,7 @@
       sello.textContent = (mandaBanda || edHoy) ? "Post del día" : (pvHoy ? "La Previa de hoy" : (anuncio ? "El día de hoy" : "Lo más reciente"));
       horaEl.textContent = " · " + fechaDiaLarga(fechaSello);
       titEl.textContent = titular;
-      var bajada = mandaBanda ? "" : (anuncio ? "La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. El cable de Actualizaciones corre todo el día." : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || ""))));
+      var bajada = mandaBanda ? "" : (anuncio ? "La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Actualizaciones, Hoy en… y Mercados se actualizan a todas horas y cada sección trae su fecha y hora." : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || ""))));
       if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }
       if (url) {
         if (/^https?:\/\//.test(url)) {
@@ -2265,7 +2274,7 @@
           (d.hora ? " · actualizado a las " + d.hora : "");
       }
       var selloM = document.getElementById("mercado-sello");
-      if (selloM) selloM.textContent = "· " + document.getElementById("mercado-fecha").textContent;
+      if (selloM) selloM.textContent = selloVivo(d.actualizado, d.hora);
       var lista = document.getElementById("mercado-lista");
       // TABLA DE MEDIO (rediseño de portada, 9 dic 2026): Datos de
       // hoy se pinta como tabla financiera — Indicador / Valor /
