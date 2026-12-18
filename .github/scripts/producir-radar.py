@@ -162,7 +162,20 @@ def traducir_pieza(pieza):
     if not t or t.lower() == pieza["titulo"].lower():
         _mt["errores"] += 1
         return
-    if _cifras(pieza["titulo"]) != _cifras(t) or not _propios(pieza["titulo"]).issubset(_propios(t) | set(re.findall(r"\b[A-Z][a-z]+\b", t))):
+    # Puerta v2 (corrección del estreno, 18 dic): la v1 exigía los
+    # nombres propios IDÉNTICOS y descartó 31 de 40 traducciones
+    # buenas («Gobierno de México» → «Government of Mexico» es
+    # correcto y reprobaba). La corrupción real vive en las cifras
+    # y en los acrónimos: esos dos van exactos o se descarta; los
+    # nombres comunes traducidos son la traducción misma.
+    if _cifras(pieza["titulo"]) != _cifras(t):
+        _mt["puerta"] += 1
+        return
+    acronimos = set(re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", pieza["titulo"]))
+    if any(a.lower() not in t.lower() for a in acronimos):
+        _mt["puerta"] += 1
+        return
+    if len(t) > 1.6 * len(pieza["titulo"]):
         _mt["puerta"] += 1
         return
     pieza["titulo_en"] = t

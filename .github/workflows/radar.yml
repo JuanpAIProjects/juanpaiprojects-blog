@@ -56,11 +56,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "radar: productor $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
-          for i in 1 2 3 4 5; do
-            git push && break
-            git pull --rebase origin main
-            sleep 5
+          # Bucle duro (corrección 18 dic: la primera corrida con la
+          # ronda EN perdió su commit tras 5 rebases — la casa empuja
+          # cada ~10 min y 5 intentos no alcanzan): 12 intentos con
+          # jitter, ~10 min de persistencia interna, y rojo explícito
+          # si ninguno empuja (nada se marca hecho sin empujar).
+          ok=0
+          for i in $(seq 1 12); do
+            if git push; then ok=1; break; fi
+            git fetch origin main
+            git rebase origin/main || git rebase --abort
+            sleep $((RANDOM % 8 + 4))
           done
+          if [ "$ok" != "1" ]; then
+            echo "::error::MI RADAR: el commit no se pudo empujar tras 12 intentos"
+            exit 1
+          fi
 
       - name: Resumen de la corrida
         if: always()

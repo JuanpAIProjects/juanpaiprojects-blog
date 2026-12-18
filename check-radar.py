@@ -82,6 +82,9 @@ def main():
                     import re as _re
                     if _re.findall(r"\d[\d.,]*%?", p["titulo"]) != _re.findall(r"\d[\d.,]*%?", p["titulo_en"]):
                         fallas.append(f"{l['id']}/{ventana}: titulo_en altera las cifras de «{p['titulo'][:50]}»")
+                    _acr = set(_re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", p["titulo"]))
+                    if any(a.lower() not in p["titulo_en"].lower() for a in _acr):
+                        fallas.append(f"{l['id']}/{ventana}: titulo_en pierde un acrónimo de «{p['titulo'][:50]}»")
                 if any(misma_historia(p["titulo"], q["titulo"]) for q in vistas):
                     fallas.append(f"{l['id']}: historia duplicada entre ventanas: «{p['titulo'][:60]}»")
                 vistas.append(p)
