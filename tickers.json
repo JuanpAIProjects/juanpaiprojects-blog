@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-17",
- "hora": "19:49",
+ "hora": "21:07",
  "fuente": "Yahoo Finance (precios intradía y cierres diarios)",
  "nota": "Cada ticker trae su propia hora: es la de su última lectura, no una hora general.",
  "tickers": [
@@ -18,12 +18,17 @@
    },
    "hora_lectura": "18:59",
    "fuente": "Yahoo Finance",
-   "precio": 123.28,
+   "precio": 137.77,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
-   "variacion_dia_pct": 3.41,
-   "cierre_anterior": 119.22,
-   "extendido": null
+   "variacion_dia_pct": 11.75,
+   "cierre_anterior": 123.28,
+   "extendido": {
+    "precio": 135.04,
+    "variacion_pct": -1.982,
+    "hora": "18:59",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "SPCX",
@@ -60,12 +65,17 @@
    },
    "hora_lectura": "18:59",
    "fuente": "Yahoo Finance",
-   "precio": 266.0,
+   "precio": 279.92,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
-   "variacion_dia_pct": 1.31,
-   "cierre_anterior": 262.57,
-   "extendido": null
+   "variacion_dia_pct": 5.23,
+   "cierre_anterior": 266.0,
+   "extendido": {
+    "precio": 277.37,
+    "variacion_pct": -0.911,
+    "hora": "18:59",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "TSM",
@@ -81,12 +91,17 @@
    },
    "hora_lectura": "18:59",
    "fuente": "Yahoo Finance",
-   "precio": 333.4,
+   "precio": 357.07,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
-   "variacion_dia_pct": 5.04,
-   "cierre_anterior": 317.41,
-   "extendido": null
+   "variacion_dia_pct": 7.1,
+   "cierre_anterior": 333.4,
+   "extendido": {
+    "precio": 352.005,
+    "variacion_pct": -1.418,
+    "hora": "18:59",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "WMT",
@@ -102,12 +117,17 @@
    },
    "hora_lectura": "18:54",
    "fuente": "Yahoo Finance",
-   "precio": 119.43,
+   "precio": 120.12,
    "precio_nivel": "Cierre de la sesión regular",
    "hora": "15:00",
-   "variacion_dia_pct": -0.77,
-   "cierre_anterior": 120.36,
-   "extendido": null
+   "variacion_dia_pct": 0.58,
+   "cierre_anterior": 119.43,
+   "extendido": {
+    "precio": 121.04,
+    "variacion_pct": 0.766,
+    "hora": "18:54",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "QTUM",
