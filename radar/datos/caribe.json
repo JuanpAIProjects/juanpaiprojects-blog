@@ -6,7 +6,7 @@
   "tipo": "zona",
   "estado": "Zona"
  },
- "generado": "2026-12-18 14:19 CST",
+ "generado": "2026-12-18 14:23 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -66,86 +66,135 @@
  },
  "intento": {
   "consulta": "https://news.google.com/rss/search?q=%22Caribe%22%20noticias%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 10,
+  "items_leidos": 9,
   "errores": [],
-  "items_en": 18
+  "ronda_en_sitios": 8,
+  "items_en": 118
  },
  "ventanas_en": {
   "hoy": [
    {
-    "titulo": "US military strike on boat in the Caribbean kills three people",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVUxxQkJocGhEc3FjV0Zra29EMFJad0N2Y3JaOFlaV2hnaG1yWnd1MVR1WXdQX1RrRFByRHJibU9jeTFiU3VlTnRRRmJHV3h3MGY5SjFWZG1iZ1FRQmJjQlR1X0tRMFAxZGpabGRjZ2xwRlNwTU1nYTZNRFlsdFV4cXAtWDN1LW5CQmNMVHNqN0RVT1o1OVlzRFA4dEJNZ3NSc3M3c3Z3MNIBrAFBVV95cUxPUUR1SE9PYnRwVTJIQkV1ZV9NeGM1U3h1NGNaN0UzclFqZFp0VmRvRnhoOTZYNXY0WWxFQ08taVhaQWdNRDlxalpIaEp1YjNTMTRnVVZWVmU2S29lSm1ZMDM3Wkx0ODBoUldtUnU0dk9mR2dOdFJ5NTRsNEFaTUFXOE02Q0hjNC1DeXJoMTg4clJfRmhlQVh2bVZ2X1BHeWVtYjRWWGRBQTIxd2dZ?oc=5",
-    "fuente": "Al Jazeera",
-    "dominio": "aljazeera.com",
+    "titulo": "Epstein files bill becomes law after Congress overrides Trump veto",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fakcwTXlrakNfaG1PTlFDemw0QURoVVh2QzZjZ2kwc2pPelFaT25ta1dGNXRvazliWUh2aGE5amk1V1NScW9ZU0EwVWFhdU8zZjFCNEY3dWh0ckE?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "01:36"
+    "hora": "10:43"
+   },
+   {
+    "titulo": "How one AI tool is fuelling the 'chaos phase of cyber-security'",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SNFhmRmpLZFVEZEZ4YWJCQk5TVFJiUmU1dDRNSnNFMDJQWTNvZzUtWTQ1cWtRS0NNZGw5cWktVEZfQWJWVjlCMHROSGVvalE2MDM4M21GZWhaZWM?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-18",
+    "hora": "10:25"
+   },
+   {
+    "titulo": "At least 15 migrants dead as dinghy hits rocks off Italian island",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5yeklSaXQweTA5djk0NnQtbnV4bW9NOERKOEZMcHZkaF9Pa0c0ZjlveGJ4SGZtczZQWDV0WGxJcUJ6V3Y1U0p1d0tQbGxWeHpFOU95SFByUkhCLTg?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-18",
+    "hora": "10:24"
+   },
+   {
+    "titulo": "Letter bomb at Royal Mail sorting office 'was intended for police station'",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE54b2tUZzlxZVdDS1lyeFR2Q1JqNVUzczBNNDJ1MzNTeVMzRzVUWXB0bkFaWXo2N3hZSy14Z3BfNEhNTkctSk5YamlfclVmOExfbF9uUV9kV1VLTXc?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-18",
+    "hora": "09:37"
+   },
+   {
+    "titulo": "Meta loses legal challenge against Ofcom's Online Safety Act fines",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4yNEszREUzVEJIc3ZoY1ZQeXQ0RVFfa19heWJWZjNZNVNFRFBST3lwbDVqYmtwRDFWUlJDRkFNSl9iZUd1TElGTnJ1dEtkNEw0OUNxWWVnelBfMjA?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-18",
+    "hora": "09:20"
    }
   ],
   "semana": [
    {
-    "titulo": "3 killed in latest U.S. strike on alleged drug boat in Caribbean, Pentagon says",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5ORXlaU18zSFloSmtSUlJUdXZfRk5feGpxOHNHTHVMS2c0UkkyMC1UTjU0VHNOOVR5dm95eFEzZVI4c1VuM2RvdUlHZ0xuZVRRRnNCQW9OY21FbXBuNm11cXBqVTZOQWJGUkh0SmVaT1BJT0NYSHc?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
+    "titulo": "US military says it killed three 'narco-terrorists' in Caribbean boat strike, fourth in three weeks",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOdW4xS2UwTTJib1BjNENueUdCLVdySl9HYWxRX1FuYkRTcTU2UzVtMVhScm1Ici1wREszcVhUZmJGMEFnV2RpdzZDM21WM0VpMWxPdmd1RGs2eldjdFVnYkExTE1pVjRiLXFmT1ZUdjZlWmxuQVFWOUdCRHhLVDAybVJxY0NjTkhMc2I2cNIBjAFBVV95cUxQb2ttYmdMU0NRVW1ONUdVUkFjd2ZlSmlxNmR3aWJEeUgzcldtRG9DS1psV0N3YXE2NkNCZ0RZNkFPRkpJWXZCOVhaMkVtbmtPUGltcHhEbHR1dExTbm5VYkFEYlVFMkx4VTNvV1AwaU1KanYwLW5ILXZQY01XQlk5MkVfemFqUkZhT01NZQ?oc=5",
+    "fuente": "DW.com",
+    "dominio": "dw.com",
     "fecha": "2026-12-17",
-    "hora": "22:38"
+    "hora": "22:42"
    },
    {
-    "titulo": "‘Demonic activity is alive and well’: the exorcists of the Caribbean",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaHgxRlVHNW5ZazAyOTlsbHdCWUhzdDk0ZzVmSVc5QVVsTUVXSjNIMjhvcWs2UlVpMEVZTU9yR2pMek9WbGpkcTc2SlcwYTVPQVF5V1ltRTVGYVkwVkhjazRZSllIZTVvZGhHc0pMS3h3eDRmcXBvOEF6d0lHWG1EREpJSVpibDNwR2R2YzloNktLdjNqZUN2UnVrYUljVjY2N0d2WVp1bks0QQ?oc=5",
-    "fuente": "The Guardian",
-    "dominio": "theguardian.com",
+    "titulo": "Crypto thefts soar past $9bn to new high, researchers say",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jRzdMX0oxTkg5MDNWSk85VE9DMktuVzNYM1FEOUxWNUNSXzJseXJjQVJNNEt3TFlzSUZMSjNQSFI0bGFVWW9hREtZU1JOZy1DS25FOFU5WlpjSWM?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2026-12-17",
-    "hora": "14:51"
+    "hora": "20:13"
    },
    {
-    "titulo": "Americans warned of sexual assaults, armed robbery at popular Caribbean hot spot",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbHdMcEt2MlVMOGFjM04yQ1daOG5USVZZNGF0QmZLUnZ4QnRacHBFRkpBZ3NyMTh3TURVc0ZSZzJwdFNRMWxCcXJMdXFHRW5DbmNhdXV0NzdVaVdiTTJzUi1CUHB1WmJ5dWdNMG04X1pIckdORVVLS0hWbGwtbDJmLWdNNzFfbVVLYVZpbVhhQXppanRfRTQyc1hhMlk3X2QwckJmLXAxd9IBrAFBVV95cUxQQ1cwb2h2WDVUamNKMVA3MHU2UXRCM05mbVcwVUNBWDY2MG04VzZuSGc0c2ZVLXAxVndfNndScERycXh6RnA4MmdSdkF4dHJrZ0ZRT2lZNmotTXhRUkpSNjZ5Y0FBeC0zVTJ5LWJleTZFWTB0VjRrcUlxTDY5Ymc3YXFxY0JPMGEtVUhMZlBTYmNDVmhtVDZqRjBRNF9VRThTcF9LczdJd296c3Z4?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
-    "fecha": "2026-12-14",
-    "hora": "15:21"
+    "titulo": "Board of Peace and Cairo sign deal to train new Gaza police force in Egypt",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE94Tk9EZkRsMzEwMDJSdUsySHZXT3dmM0dXVi1DU0x3RU85YjVXcm1jcU9wNmlaVU1ESzl4NFdwcmtYVFFMcUVQYXZmVTRUT2hOUUxXY1RMa0N6RlU?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-17",
+    "hora": "20:02"
+   },
+   {
+    "titulo": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nTVpKRUJybjFvbXZGQS1hbWlQRTZuYVVTajFyMDluajd2OGRQc1pRcUxnalViZ3Bkck0xMWVERWUybE5kS011b2hXY2dMMFNQZzdtN2ttN1dDaVU?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-17",
+    "hora": "17:22"
+   },
+   {
+    "titulo": "'Child predator' jailed for sexual communication with girl on Instagram",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA4cUZfWkMyRW5jM3haOHJPZ0gtYkxPZUFnSEJwd0VBenh4RndfeFhxY29rQTlNZkYxcUlwNi1oVnBjNFJGZmRUbWVEMW5BRnBEZlN4bDVkdDZFdDQ?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-17",
+    "hora": "15:10"
    }
   ],
   "mes": [
    {
-    "titulo": "Wife of firefighter who went overboard on Caribbean cruise says she wants details about his final hours",
-    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE10ckVkV05aY2tlRmdDbDF6V01CUTd6Y01GNFpkVU9YU0dTRW9QTERiMUFGWnVvaE1tOTVlZjhRLXpXWDZ2UEJBanZxa0dNNWlncGJYcFZoVGU5TnFZbTJzUG1WazI2MHcwc2hWMzVtRHpGc3BPV3QwaGFzMm9Gdw?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
-    "fecha": "2026-12-04",
+    "titulo": "Cyclone lashes Maldives after triggering floods in Sri Lanka",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE51Zk9ILV9vcGlGYjhFZlk0MTdkcnhhWjkyc1JKNFd6TEhGUGZZdldCMVFRbk5Va2hKRU9tRlZLTlo1dHgxMllLOXRvUGtSNEM0RHpNUGZ0WVpzSnM?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-11",
+    "hora": "11:03"
+   },
+   {
+    "titulo": "Retail giant Woolworths and Australia Post hit by suspected cyber-attacks",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zSXFfbFFtU3lOeGcyREduanVMcGtBaHM5TW5GRnlMaHdxU2oyNlBybU1Ba2Z2UTBmcWFIOGdWem5QaDBxYnUtaDZkNXpZa0hUaXJNRThmdlg0b2M?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-08",
     "hora": "02:00"
    },
    {
-    "titulo": "A Small Caribbean Nation Went All in on Trump. Now Comes the Fallout.",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZUwwcERUbXpEdnNjZFJMa29uUzRTbzdqWFJVLTJBeV9iTEhRMWlMb0ZQNENCek8tQklBa3FKQnM4SjNMa1oxbWNYOVN3SnZOMktZdEVhS1pkaGI3eEpzYlYzbHdCRHJ0dG9vR0R0VTZZc3NvalF2ak0yX1BkbU1MNFZVc1ZfbEYwQmc5TXdxWTZZUnVuQVVZbw?oc=5",
-    "fuente": "Politico",
-    "dominio": "politico.com",
-    "fecha": "2026-12-04",
+    "titulo": "MH370: Search for missing Malaysia Airlines jet resumes as families cling to hope for answers",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFB3N2lGU2xfUEZkRDl1dW02c2JGN1Q0dTcxYms1UHU3RG9LMFJTemZyYmNVOHJRN0xlUVFneGFxN1V4blZiOHhZcVE0LWJXZkNVRHl3TUFEYTAwSmM?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-07",
     "hora": "02:00"
    },
    {
-    "titulo": "Georgia firefighter goes overboard from cruise ship balcony on family trip, leaving wife seeking answers",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNlRXdHVKWnRTR2VFTHRFWHpVaGF6ZThlQ1RiNjVmbVM5Tk56RzRtdnFqb2NXM0ZCdHlUcng2MmJUOXNOdktFaVJtOHBqR2UtU1d0eURWNEQ2WnV6cDE1NHhVSUttNFlDNkptNjQxdFBNeGV3MHFFWk9TRjQtRzgwc3YwdjQ0dGh1NlNMTWpfdjBKZ3lnY2E4a0FsZWQzblJlSHVvTUxNRjdiZXhLR0Z1bkgyTnpwWUdDQWptOWNscw?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
-    "fecha": "2026-12-03",
+    "titulo": "Chicago Med star Marlyne Barrett dies aged 48",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCQzdrWEdBZk9ZLVo5R2ZxOG43RTNsb1JDemdnUDRPNmJ2dkJVSkM3SGFiaXNtZmpkWldtc3BmVVNESllITURmYXRnVkcybTVIdU1PZy1lc1Z6cE0?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-06",
     "hora": "02:00"
    },
    {
-    "titulo": "A Jamaican swear word has sparked a media storm. Why do Caribbean expletives carry such stigma?",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPUV83YlgwWnZscWhYR0EwRjI1V0hLUEttclBfdkhtTjFPVWVUY3YyNnEyNHpWeWZ3SGxDT1AzVEt4WGRLeFczTHhKaFFpblA4SWw4X3lSd1FLWDQzeGJwX1NQVkxoNEtzZi1uN1g0bVBTbkU5Z2k3VU5tckVEU2NsY3JVdGVBVUN6aXZvclpvOGdwQ0FrWGFIVjNLX2dhc1VoUkJqdXFxbmhEVF9Ua0MwaA?oc=5",
-    "fuente": "The Guardian",
-    "dominio": "theguardian.com",
-    "fecha": "2026-12-02",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "Tiny Caribbean island turns to Bitcoin tycoon to save its economy",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPc2RSVmhKcWpUWkFBTXJXekRYenBpTktfSzczak5OMG5rQ09rdGRUdkFIMWNtQWx1bmJ2cFpHZmNOZGdaTTVtX01MT1dqcVhGR01ZVXZ0NEtIZXJqaV9pbjFWMWlhcEJkSDVpYUQ3c2J6Zm1Lek5KNHJyaUt6WDVyRzVmaDhuODdwRDRMbW5OaUNCUklTVVo2UDZlcmZONFU?oc=5",
-    "fuente": "NBC News",
-    "dominio": "nbcnews.com",
-    "fecha": "2026-11-30",
+    "titulo": "Kevin Godley: 10cc star and music video pioneer dies aged 81",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5nSVBmM0xDamdEZ3E3Z1dQTG5sZ3M5Yy1haGFCS0ZicGpJOFpLQjBpWXVGZ0p3WTd1Z3FldmFkQzhFaHo2TnZYcm1EQXo2QWF6eE9NNmF6Y2JNd1k?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-06",
     "hora": "02:00"
    }
   ]

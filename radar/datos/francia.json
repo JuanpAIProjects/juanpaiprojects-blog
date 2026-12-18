@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 14:19 CST",
+ "generado": "2026-12-18 14:23 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -76,7 +76,8 @@
   "consulta": "https://news.google.com/rss/search?q=%22Francia%22%20noticias%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
   "items_leidos": 11,
   "errores": [],
-  "items_en": 26
+  "ronda_en_sitios": 6,
+  "items_en": 128
  },
  "ventanas_en": {
   "hoy": [
@@ -87,32 +88,80 @@
     "dominio": "france24.com",
     "fecha": "2026-12-18",
     "hora": "09:42"
+   },
+   {
+    "titulo": "Paris luxury hotels offer discounts as unrest deters tourists",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZ2FNSXJRX3VvZm90NEphZTlQaGFsZEZsQWlxQzN4ODdESkNfV1R5cVFnSUNjUHhDcG5FOWVWWU02TTZBMVJxSGpVZVFFZjlqWm1wcjB4WVVkY0lTc25oWHI5WVZ2UWk4dGNqWlRLazFPcFFtQjFXd2lHUVFQU2FPOVhSSDJtdGtybkRVaHVta205bnljdTY2WGRzelhaN09iempDUmVaLUFMS09ZanFpbTIxNkFrS3hMU3NB?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-18",
+    "hora": "06:51"
+   },
+   {
+    "titulo": "EU Nations Find Themselves Deadlocked on Future of Car Industry",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOYmU0Z1V5TEtPMTVMSjdDRDNSdk1Gc3M1MlJKWUJJZXZsOXM4OEtaeF9Ed2p1Nm1IMHh2MGtQbkYxSTV2Q1VYSHB0bzlfbWlYQWRlcXZVY2dNOE9RZmVkODAtNXVxRjVMb0ZoOTJsOTlZZUJaUWFkclE0NkR2NFljdElvMThRNndOVVUtMnI2OWVwRE9rclR3di1FZURNdm9laGdjSlNRV2RQWV9wY2dnT080MkI?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-18",
+    "hora": "05:49"
+   },
+   {
+    "titulo": "Denmark to produce French missiles, will buy more Franco-Italian air defence",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPQW1oVmkzazFtbWgxTWlKdGRRTW9iZHFFdmFoSjR6SG1CTjUzZXlaMVgzT0lGSlc5X2xLRVJHSTVBX1RmOERFdEdtU2FmbzY3bkVHbEhiLW5WN01hT0FWNG5KTVlTWERqTWUxUXNtWEdzR2FpeVlIQUN5cE9iTHlPTkdQUXI4cEVkTm9hS0daaDFFOU5PYkYzTHpOTVl2NWVRRWM1SHIzYkxKYmcxMF9Hd0JJWWc4RlNtb3kyZC1XU0JqdjdENEFZMXBWYmhSdy1T?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-18",
+    "hora": "05:12"
+   },
+   {
+    "titulo": "French economic recovery on hold as central bank downgrades outlook",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQXltTW0xYjUxMHVuYXlfUGUwd292TW5UbjR5c19Hc3hsTWRpcXFvMjNjQi1EWTVIdVRkd1pCODUwamE0dF9KWHRSallUbl9fUHd1eWZtWExZbmM3SVozZ085cVo2c054b2ZHVHhEekVGN2tfV1ZnbWtydm1hS0RPTGJrNGh4RXdMVTFPQ0FmdFE2TmxkRG9sNkRPdW9TRXFoWUhvWkx2bFh3ckd2VVRnZzR3?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-18",
+    "hora": "03:57"
    }
   ],
   "semana": [
    {
-    "titulo": "France's National Rally criticised over plan to attend tribute to Auschwitz survivor",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8walhXd1N1Y3ZfaV9MM1ZxT2RYZzNGb0tka0JKenFLVVIzZ0ZSNC1xdEY2OUdsMjg0OUhFSDhDTi1lUzlCTDdTaWhTTDZ5RW9IZU1HSkVBQ2ZmS1E?oc=5",
+    "titulo": "COMMENTARY: Europe's power neighbours may face costly falling out in 2027",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVFpGd2FZMzYwYkhXSFhGZDRESVByVG5NaU1aWmFCMmlmMjM1alRMMURkZ29rRWtvX2lKWjRTZUlOMkEtVEx6RDZLYzlFZmdCb1M3VnJBbEMzdjBOaGdwR3g5UVV4ME0zWVVneGtpYVFjajRLVk0xcDVqNFp0Mk9ZRDk3Z1YxSWZ4RE5YdGRFYW5OQzc1M0hpQWxrcGZhVFBNNGx0OGl3STRuUy1XUUhYV2Z3OTBVVXJyLUNpbS1Db2hxVy1l?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-17",
+    "hora": "22:26"
+   },
+   {
+    "titulo": "Tragedy of a social media moderator in Spain and her family's fight for justice",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBjeVVKd180Z3JGX3dxMVI1Y3F6TTN2ODFSZ2NXaVRPMHpPdFEwWHF0d29PcWtMQXoyaUxIRWYtR3lsNU04dVIzd3l0LVEyU0tTZTFvQ2FkSVFIWmc?oc=5",
     "fuente": "BBC",
     "dominio": "bbc.com",
-    "fecha": "2026-12-16",
-    "hora": "08:21"
+    "fecha": "2026-12-17",
+    "hora": "18:34"
    },
    {
-    "titulo": "Legal hurdles on Le Pen’s path to the French presidency",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNYm1qam5Tc2s2eC1lcU1ic3RIX0djWWp4QmtFY2JHTm9EdC1iTUZ4NXI5RTNVbTIwbWMzNy1NcGdScXhNZExYUlBPWXdMVlFUNmlkRU1GY0VrYW54TmNpaXBuU1VQNEhwMm5QX1BJc1p5bjVqLUplaTM1RzBiaVdrdU5Pamg0VHZjNFVFYTBqTnRjbDRzMXc?oc=5",
-    "fuente": "AP News",
-    "dominio": "apnews.com",
-    "fecha": "2026-12-16",
-    "hora": "05:56"
+    "titulo": "French investment manager Ardian hit by 'major' cybersecurity incident​",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTHNPaXlrbWYyT0JRcnlydXJwNEFCWG1CSThHVGViZGdoSFhQWHJCYmNFZ0w1OHFnbmRCU3JkUzA5WTE2dExnenI1LUQ4cTVxMlBiZVNVNEl0Ulp0Y0dnT19ZUTJyQU9mZVN6NzI2ckF1UkRqSnVIdXJGQnlHTU1SeHJmazdtU3NYV09SS1BEci1aNFlGc0YwN015R080UWpvMlBfNlVwSWNRcXVEcHJmNnN1WmdKZw?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-17",
+    "hora": "17:41"
    },
    {
-    "titulo": "A technical incident disrupts FRANCE 24's broadcasts and digital platforms",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOeTNqZEZyYVk2ekZxWG9uQTlsLUdLd2ZNUlhEemNZdzFGNlFkLVE0NXlvMWRfeVg5Z1lQYW5RTXRuS0RJak52WGlvRnpHZmozUDBGN2JpTkhzdEpqb1FQN0dWN1pRckI0ZVhrR3ZMVnJwTWwtLTYxSGRZOGc2LXRIRFhtdGtSRkZIcXUwWTNVeVYwUVF0ZVptTXdnSTJabUhxTGJEWGNlZ2Y5T2x1VU1oUHU2UGFCbTFNMmJULVBR?oc=5",
-    "fuente": "France 24",
-    "dominio": "france24.com",
-    "fecha": "2026-12-15",
-    "hora": "01:02"
+    "titulo": "Billionaire Patrick Drahi to lose control of Optimum Communications in bankruptcy",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNWVBCdFRCZ0xLbTl3ajMzaGxkcG5lbjFrZFAwYldjblp6QXppb0E2WkFEODlGMzRnZ3I2S0lLTWpiSkNrSXhlZ216QTNmalA3blZvMmNUblB5LVVFMzIyMW1oVEE2LU1ORy1FZ1N1bGtiUWJtRHhlRVF6TGc0M0hBZ2tnMkpfZ29qZkRPMW5qTUFqT3k4OWdSd012YmpKU25z?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-17",
+    "hora": "14:53"
+   },
+   {
+    "titulo": "French carrier CMA CGM, Los Angeles port to invest $1 billion to expand container terminal",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQV1QxYnUwd3VVWmtCdTVHUlFZZDhCTlhWUTlGSXdJRURWWXE2dkVIdXM0LTdWWmsxT1E3eldJNlRpa1BOVjZjX3U5MGJQakE5ZDZER0IzaDhtZE9WZTJZNlVtUVdUcnpRVkV5cGsxWi1sQXpWd0k5RngxUVkxYUdmMkg4YUVFaEhVanNrT0gxaVNuSWQtUTFWclFXdmFmNVl6YnhRMlFhTkE2NW5reElmTmdCYzRKSWk3MUE?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-17",
+    "hora": "14:49"
    }
   ],
   "mes": [
@@ -125,6 +174,14 @@
     "hora": "18:16"
    },
    {
+    "titulo": "Napoleon sword sells for €3.16m but must remain permanently in France",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ORW9QVGh3WTE0c1U2ZVp0MTlZZ0cyLVRIT3BFeHB3RUc1YlpqQjZKX1dOM25GeHBiWlV5MzdqaGN4VU5JdmVzZUk4aThBS2pRR1FEZUVvRTNTQ1U?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-11",
+    "hora": "11:48"
+   },
+   {
     "titulo": "Putin declines to give timeline to end Ukraine war at annual end-of-year news conference",
     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaW1wQXpjcWd4ekQtSHEza0drSlNLcVM4djZkR2RsMlQydFVVVG9mUjhiQlJ6QkpkbGpvVVV0bDk5XzFHWHBWVEpETmF3RzhEeWp5QmZBZWVDaWpvSWlPUFEteHNpVzNrYkk2TjVBMzI2UjFBSTZjdjlnVjhZdi04LVhyU3pqUkJNcDZtd2ZaNFgxMGdCSHFEQkNrUVFOakVuTVUyQ3RvSlRXVEZiQXNVcDdBLXZHdXFhR045MmRiNWtZOTgwbzA0WVVxdnE?oc=5",
     "fuente": "France 24",
@@ -133,27 +190,19 @@
     "hora": "10:11"
    },
    {
-    "titulo": "Russia ready to work with next French president to 'restore' partnership, Putin says",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPeklLeHJEYWpDTUM1MTVZTEhpTnlMcFlweXRfSGRXTUl1cGhoUHFYT3ZqSVBRRUczZWtObk9aRm9Oa1Vkd2JBWGVMdzR2Q1NuS1diQm5vbUpxVkVuVnNlWnFVdHpvT3B6RGszYmhVSUhHRWZOSS1kYXoyMDlEVk5zVGJVUVZGM1JDSXR6SGFNSW81MjJUSUR6Z19jVE13RjZVMVVSWDhOQVM3cjN1VjJRdU1iQnBZUUk?oc=5",
+    "titulo": "France's Le Pen says won't speak English if president",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPYnNJcS1VTlRtX295ckVpeEVHSEttNEZ6c2tHTFZpd3VHMDdqblRFdm1HWFFRWXZ2clJTUjJncFo3NHVSVVZqamxBdFFLcHh4NDR2Ymx5SHg4UnBFdmdQTGdickhrT0s2ZjRjWDFOMHl2cU9HV2JJVnlCOXROV1F3WmQ1Vk53OXNyNG1LWEVvSVZnYWVSYTdNUHBTQnFQUUNjMXc?oc=5",
     "fuente": "France 24",
     "dominio": "france24.com",
     "fecha": "2026-12-10",
-    "hora": "00:35"
+    "hora": "07:39"
    },
    {
-    "titulo": "France's presidential vote may mark an end to its political center and a turning point for Europe",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWE5CYnJEb3RJNVZaMW14dVBlRGY5MldBRTRnSmVad1dxUTRieWZaNFhpbzF5bnNfbVN6S2kxNHQ1RlVoOHpGYmZlU0ZPVHNYY205WnpYdDN6R0ExWkxiRHpwMFZVYnpvdG5FNzBYVVRfbTB5VG9NOXdBeFltZHF4Q09fY2VzNmdLcElBNl9YeEs2eElpWkszcDRseFJqTThwcFlJUjNn?oc=5",
-    "fuente": "AP News",
-    "dominio": "apnews.com",
-    "fecha": "2026-12-08",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "British student dies after gas canister explosion in France",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1NVDNrRTdZRWp2YUs3X1ZvNDJuRkktNjVNSlRiZ0hBXzlFR0otbkQ3cmNBNHkxZm9DYkNUUFIybXpCaEpnZEhCc3JHMTd3RUJiT09Wb0dLNzdaUzQ?oc=5",
+    "titulo": "Man jailed for sailing migrants to UK harbour",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jQld0Y0dwTmx1cy1oUERGS251aENXblAyZ1F4SG1NbTNFaHBIekZhcm1rMWt5QW0yaG9mUkJhN2tsUlZnVWIxdU16R0NHQ2lIcmJlVS0yWnlKMkk?oc=5",
     "fuente": "BBC",
     "dominio": "bbc.com",
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-10",
     "hora": "02:00"
    }
   ]

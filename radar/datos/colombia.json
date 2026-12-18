@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 14:19 CST",
+ "generado": "2026-12-18 14:23 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -90,9 +90,10 @@
  },
  "intento": {
   "consulta": "https://news.google.com/rss/search?q=%22Colombia%22%20noticias%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 23,
+  "items_leidos": 24,
   "errores": [],
-  "items_en": 20
+  "ronda_en_sitios": 6,
+  "items_en": 120
  },
  "ventanas_en": {
   "hoy": [
@@ -103,51 +104,99 @@
     "dominio": "bloomberg.com",
     "fecha": "2026-12-18",
     "hora": "12:38"
+   },
+   {
+    "titulo": "Atlanta Fed Candidate Drops Out, Bank May Lose 2027 Vote",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSzhJX0c5T3BJVzRmUGszLUprMjZmWS1vaE5FY2Y2VFlXUTUycUVEZkZNOTNBVzBHUHBOMWFJNzVrbUtIR1RVOXpyaTVZVHV3Um5rNV9taFFLdjYyTEJRcGJpNUFLdHluQWg3bGVmc1p0QnBxcnd0OEZMM29hblN3ODdpRjQ4TzU5OVJpWmtMV29LSjZLNDZiS0JMWkpxT2RsX3VIOWY3d1hGZ0ZXckxnRw?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-18",
+    "hora": "09:46"
+   },
+   {
+    "titulo": "Who is Luigi Mangione, the man who admitted to shooting a healthcare CEO?",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBSS3BxWV9XaEpQc01TXzdidjNLbmhFcEZkNTFrc1Nydjk1NW5uYW5JTU1NSlFqaVdWMlRFRUxSb0NEQTU4eG9GQ3FGUG14NVpYRktVSlh3bDBlZw?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-18",
+    "hora": "09:03"
+   },
+   {
+    "titulo": "Sweden’s Saab Gets Order to Boost Brazil’s Gripen Fighter Fleet",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTzRKU1o3cXRDUTNSbkd5YThZSWhKWHNDTkRTV3p6MkJSbnFNaXJGckhhQ1F2d0JtQkxYSUpqS0VsdzJPNmF2a0NVU2xPLXlPdE1rSlpKUmJXdzBGdXZpeW1QcDBNNEEzSVcxeVZmQ0VFTFRXWHBkY2RuZ0tBRUVOQWJRNFc3ek8tN2MtMldYYkhBMVh5RzJLRHYwS2JXR3I0dEhFbkI4SWhzQkM2djlwcHJhNFc?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-18",
+    "hora": "07:31"
+   },
+   {
+    "titulo": "Local officials seek to halt vote on Trump's Washington construction projects",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNb2pBSGxWNG56Y1JaMmdHcjlOMWxCNElKTkRJdmtpV1Nhb1RkR21RNnlhU2ZFQ3JjcHlNcVdlQnlRZThNQkZJanZKd29VYnFLcVM1V21MdE9CRnIxQVA3LWpUR19XZ0VHWG15eW1fRS1neEtHMVhqM1Q1SnRoSlc3Q1Z4VXZpNU1hU0JQQ0VJVVRYVnUya0N2bTQyUXczTjhDUVFBaGpNR3RYY0cteXhhNEI2WGJmQ0FXN0RuVlhQNmU?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-18",
+    "hora": "04:29"
    }
   ],
   "semana": [
    {
-    "titulo": "US, Colombia tie up trade deal easing tariffs on key exports",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPMmlCXzl4NjBUdWtvdWkzMUtKU0ppV29sanFzeE9LRzRwVlRyWWp1WEFDRTFGX1VESnBNOTBQVHRVREJIbnZPZ3VGQi1lRzdOOHR0OHd1VEZoNU1NcGdIeGt2SjllS0phd2ZDYkNTT0pwVDNzSXJmZ0hDR0NGeWNlQUtfbmpleHpRRHhvRG4tYThHZzRQTTBCN0RmRXRMTl9ma2VKNlNreXYzbWVwREhJdXNHQjhYQ3ZMNWZkN1ViWQ?oc=5",
-    "fuente": "Reuters",
-    "dominio": "reuters.com",
-    "fecha": "2026-12-16",
-    "hora": "17:48"
-   },
-   {
-    "titulo": "Colombia eyes extraditing four suspects to US over alleged plot to assassinate president",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNR3VLT0otdndKZlR3aFVHZDB3Tl80QmVrbXVkeDVoeVdIRWZuRVdEcUp1a0JZWHlmYnJNdXdZVVdYX2o0Snpzd0gtcmJqTlhsanltY204ZUQ0bEVHWkV5bVRqR2RxeGJHcmR0b1V1ODItZ3NSTlBWOXFQVzV5WDFxTC1TWjVEU05aOUlJMUQ1Q1pBVnR2bW1YWnpzWGc2Uzg5VnpweUpiUXNSaXPSAbABQVVfeXFMT0k4Z09vMWl0X053dzA1U1NWUUh3NWxJVmN3bTI1RmlyOV9feXNrQUlKT1hORmFJRmFhdXltbERTVEFGNGJNcEFRWGVMeWU5cWhpS1BvbklmcDRLdjBzbDFsbG05RzNHRUJBVU9ZRnpyRThuczhRNG9uVUJ0a3RMWjNwQ1FhNDg0dUoydkx1ZXJfaWx0bTZ3NUtOa3JwUWo4NU9zdmFiZEh2MXk4RzI0dEI?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
-    "fecha": "2026-12-15",
-    "hora": "20:47"
-   },
-   {
-    "titulo": "Colombia expels Cuban, Nicaraguan diplomats on deadline as Trump warns of ‘failed nation’",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTXUtc1pqWEt1NnNpQWJOTkJzd3JYVGg5TlR6MEN6aWxzRnp6MkYxLS1SSUhzNTJ4LWZFMjZDLVdteVo0ZlA5Mml2UG56cjhxTzRQQmxRbzJQS09IRTlvSlhSVlpIdlVINFppZm5JZS1iXzNHQ1pxdW1xRGRlTXVuUFJoWldFYWlpSXl3QlAwaDJnZlZZVWtiMGIxVEpoQzRmNkZFa042Y0tTOFXSAbABQVVfeXFMTnZLeXR4eEpOb0c3czNSNGFyWE52RXdIMGJoZzgzYlhldlhyYTNSN2p6N3J6RXlWSVhDMC1wNDZVcVJaUWVOb1hYeDdtb1hVUDY4YU5PZlA1V1Bab0hZU0VZQ2hweVlxNTFyTmxfNS1nOFN6dzI5c2N3YzdZams0TW9EQWhXY2ZLbXR0aHFvVk1iSHZJT1VvY3Q5eUw4ZDNiWkxIa0s0S3lBTllSaGJQRTc?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
-    "fecha": "2026-12-15",
-    "hora": "18:11"
-   },
-   {
-    "titulo": "Drone attack in southwestern Colombia injures at least 60",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNVTY2aFM3VW5meWcteXJPMXRRbWZJSXRxYVRMVjVTQlpreFdkQ2hOT2tBMVRvUzJIS1VvM3BXSkwzd3dwQXhEY1h1aGNrbzdwTE93M0JoOXUzZmlIaUJlLXZ3UWh1T3FyUi0tdVJXeDdnMlNFVHdFYkNnMXJzQkd4cTRjNjNuSlh5Tkw1dmR3dkRjenpqaEtZM1pFS0FqWEh6Z2poaFkzNjJtdGI2bWpZZW9ybGtNNUk?oc=5",
+    "titulo": "CDC director announces some laid-off employees are returning to agency",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPTEJ4R3hMdEt2eGhhSmF3QkI5OVhFUVo3X1YxcUlITWp4V1pqVFc3RHNjazB1Y3B3UjNLbm1ZQUZQaEFWWk13U05mMEl0ajhMNUREajVfdmdJZVlzWVZTNHZzQ0cxU3JwUjZZQTgtMXU3Vl9fei1FYWFRelAxNTQ1YXNaaDN3alh1?oc=5",
     "fuente": "AP News",
     "dominio": "apnews.com",
-    "fecha": "2026-12-15",
-    "hora": "14:45"
+    "fecha": "2026-12-17",
+    "hora": "18:12"
    },
    {
-    "titulo": "Colombia cuts spending amid widening deficit, severs ties with Cuba and Nicaragua",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPY2hoQVdNLVF1UVBGRURJdEFkZUJDZS1YSDdhMm14c0FNSmVtUDdEUloxMEtWTGdsQTRnZ3Bvb3daNUtVRHpEZ3M3OVFTSkt4N1Jpdld0dkdPcVluUnJoVEd0eGpIMmYzSEFOTW4zZGpuZGVvSHhVeWpuekRzZ205MzVHZW1faU1PVnBQVTJPT0pTelRncHJSNUlkamhJU0pFQ21DV3RKeGx1MTNVX24ybHFRc2NYckdnREVkUEQxcw?oc=5",
+    "titulo": "Nike misses sales estimates as record China slump clouds Hill's turnaround",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQaWJ2cms3SUc0REhHNlZsX0Q1OEswTGtXOURJa3M0dUI3YUFpYXcxMjhuUHUxSjRRVXBIdHpvTVpSbUw1dkFFWlB4c1plYzJhY0UwWkJkQ196bFN2RVl3ZjFIYVF4NXpEWTVkMkRaWV9rd0I0ZEtub3AyV1c0bjgxeVdONjR5U3VSX0pTLVhhSjRKSW5yR3VETThLRklYM3lNZ1R0Zlgzd3BjOTNWTFhHSHV5NXY2UzVmUjAwMU5jSnhKZENoZFUtRG1VVkk?oc=5",
     "fuente": "Reuters",
     "dominio": "reuters.com",
-    "fecha": "2026-12-14",
-    "hora": "20:07"
+    "fecha": "2026-12-17",
+    "hora": "17:44"
+   },
+   {
+    "titulo": "DOJ Bid to Unmask Anonymous Critics Allowed by Judge for Now",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPOWtoX2NkYVJJQ1A0NXJfaTRiUmtQR3M5X3M0UVdvdmJnVzlsZHA5VE9JNkw1djlvNkNKTmxMQUIyYm1KREpVanVsM2lFTElpN3NobnlPOXBKVmRVM1h5X1BWRnh3QmloaVJXRHpKQ3pQTzE1Ti03cDZlLXBSVi0xMWE0U05rbEoyeVg4VWFMeDJaUndiN0VKdUt6MFNDMUxxMmp6MkZEM2l0YWx2S0FhZQ?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-17",
+    "hora": "16:45"
+   },
+   {
+    "titulo": "Epstein Victims Sue DOJ After Congress Overrides Trump Veto",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSEZ4dVB1QmJNblVvelNaczZ5TVF6RzIwbjhFeXBlWFRBUVdlS2FoTnJfRlpVRW5NODBGTUZ4eW9KbGRURnc4Ym9LZEM0bUdZaFBoN2JiVWhuSFhpRWdyN3pTdS16cGtfWExITkZvWW1nSmE0RTdJdmpVNTVUMldiZE80TWgyZjhYUktMLUJ4a3U4dVgzcE5yQkVtTW02SkFwalhOOHFFeG5uQkgxZE5V?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-17",
+    "hora": "16:08"
+   },
+   {
+    "titulo": "Argentine court eases house arrest restrictions on ex-President Kirchner",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPZ0hvQUFQbzY3emJCUHB1a0Y2aDZJYm9yTzdMenhrRTZZVTB0Z3hUTHFtdzRtU3VKUDZvR21DeEpmbV9DeUJRd3hXR1habi01WlZybThIalRubWJ4dEFRQkE4dW9WeDJTamVyS2RpMG9STldvLXBWTVJJZmx0QXptWTZfTE1ndFFRaDFvelNpclRDc3JlQWVRUDg5OHdQdlh4VmFTOGwyaVhGSm1QNnF1ZU1pdGM1MnBGbHpZOQ?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-17",
+    "hora": "14:26"
    }
   ],
   "mes": [
+   {
+    "titulo": "World Cup draw: Who awaits England and Republic of Ireland in Brazil?",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE16cnFlQ2hhTXhfZEVkNmNMdWxiQTg0MzZvUC03bVVkamsxcWlQaUtvZGV0X2lYWkZ1UjFseXFZX3pFSGlZckhiazRQbTlWWlBJ?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-11",
+    "hora": "16:16"
+   },
+   {
+    "titulo": "School bus deaths of two boys in Canada fuel calls to bring back winter clock change",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNcFVoUTluQ0NvVExTUkp1Y3NtZzBZckFucEJxcmZYb3p3M2VVQ0xUM0VxUHgzekNIZlFDUXdNb0lYbkt4Y2VaUkMyQ1lMaDg5NXV6RW8td0djbzcwZEFXVEtidC1PemRLQmRkTXdXdl9SaWc5Z2lkNV9SS2UzSmJteUlCemdHck9mT0dCU3h5X2RQWWhCQ180SndPZndZSno4MTdHMXl1MFEtY2sxNEh1WTJBWHcyTzQtMkhvcGk3TlpaTjdz?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-11",
+    "hora": "15:59"
+   },
    {
     "titulo": "Motorcycle bomb wounds at least 12 people in southern Colombia as violence escalates",
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOcWRrekN2Wm1FR0xBUXdGX0xET3doMkprd1Q4dmZqVzMtbEpOVEhIWTRORDdXeTNic3NJSkx2TGFZeXBPLWkxenhaTktMQWdaQ1B4OU1jaDM5S1NCVGc4YURNS2ZBZ3BQQkRTa2Mxa0dHRDUzR2tUazBDM2VHU1J5cjlpYkduZThGRGgzWERUVnlxN2JrR0ZUUA?oc=5",
@@ -157,36 +206,20 @@
     "hora": "14:28"
    },
    {
-    "titulo": "Colombia president says he was target in attack which killed one person",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWkMxNXpKaEdQVy1HVS0tV0VCWTVyUHJ3ODNjTFNiUTliOXpOT1lGSjhVUHNqZ2tBaUFsU2V1TF9Zc2RESTJJMklwenFfbXVyVXc5Z0tMQ0Nla3NGRlZlQUFTQjdibzJKS2tkRkVSbUtodWM5T3k0UGZTMHJNNC1DeC1WN1RfZWwtMzB2Z3lfZUl1WURrMENoQmloMlF2WXdwSGFmLXVRN0NUNnJSdDRmSnc3OVhjRVdhRzdr?oc=5",
+    "titulo": "Vail Resorts Battles a Hedge Fund and Disgruntled Skiing Fans",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZkZCeVZtVUlCZHd1aXM4Q28xSkNDWGVQM3kydTluSGJZU1RtMUN5U2JFWUNUazEtSDVfZ1Z4NFRFMnZsVFZJN1lFRUNYSmQ1SDhkMnJXVzRoOXlPVkduVFQycVoyVmVGYnlCMFAzNklmM09ZUGwzSlkzX21QNloxRm54QmFwdDRyLVB1TFMzU1BkeXhlT1VUVzZwSEdfQkE0SlRHdXhXSEgzbG1tYy1kSzh2WVV1UQ?oc=5",
+    "fuente": "Bloomberg.com",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-11",
+    "hora": "12:08"
+   },
+   {
+    "titulo": "Brazil leading opposition to US energy, trade proposals at G20",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMnV0RW9JTXRuSUVGYmZxbW11ZjI3QXpXc2dUME8waGV2Q0JsbW9KYzJXYUh5RldSZU16SmJtTzdtbm9pTHdhQlBPQlR5ZDJfZlBJWkQ2cEdKRFhGYWRZWlZyY3RfSVFGQzZlc2c1ak13eTNrSGhYLUJSdW5GVnJaaHdJQWRYLTlSRjRYck5leHpiRmp1c1N5QlBiTFRpVTVET3ctSElGQlh2dw?oc=5",
     "fuente": "Reuters",
     "dominio": "reuters.com",
-    "fecha": "2026-12-09",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "Colombia races to counter a surge in drone bomb attacks by armed groups",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPcjFmR294SmlrcnBLcW5tMEdsX1VMdHJDVlpPbW0wclFMdUpDc09qSUxkMUxQdUtwMElzU1JOTGFGQWdzdVlkWXFDZzd3OWhUb21HazA3c0xyMGFuaG4yd096Qk9SUi1tY1l1VHhsYW8zcHZ3dy1QZVdxXzFVWlVLM2VsaXZJUXl0c2dtVXlhb2ZRbXo5bXc?oc=5",
-    "fuente": "AP News",
-    "dominio": "apnews.com",
-    "fecha": "2026-12-07",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "Colombia’s Peace Deal Is Under Strain. Why Is Violence Rising?",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOaGdpRlB1RkZMaEVKS1BkWnQ2bUUyX05WUGhsbVlXcEJNOFliaGt5NGRFb2dNaXF4a0lpYzlVWmZxazA0Z01yN0ZVZUxYcFhZRWw0Nm5XQTN4TlRScEVLa1FEUktjNE5wa0E3Y01HelFsNnhxXzZlRmtZQlpsVGxfNDFxTEk3bF80Y0FGWVRKdnlSY0lkb1pHY0xfdk5GVk5ZcURYbm12M0kzSjJPTGNmaV84amE3dFd0N1ZxYjRpMEJmUQ?oc=5",
-    "fuente": "NBC News",
-    "dominio": "nbcnews.com",
-    "fecha": "2026-12-07",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "Deadly attacks and kidnapping risks prompt US warning for historic region",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVUJvWUl5ZWNOWW4tVnRUc1FPZklzMjNjRTdaeG9obHdOYW1HdnFWWEdBdFVzbG1WMWFjU3Z5cmhleW1hdFhua0xfNGNWUnkyNHo0SmFGcTBXaUxFaFpFTl8yVGdMdWxVTXBvSklEZVp4TGRaSUZHZWdKajJIYWo5d1R6YWxEMG55ampiOWwwQlNzWHlnZ3JzU09EdFrSAaIBQVVfeXFMTmVqeElfUThkb21ndXQ5bmlsTldOVEtiTFdKTk5LUG1aQlhVRUlDNkRzM0hkTk00dnViMHl6cHBhRW8yQ0YtVDU0NFNaVkJBTHlVMF9UQklQVTFGZHBIdm9zTEtHWDhvcnlhdlRlYWV3VTJ5RXVkZmtTMXA5TFBtZC1qWlhHM3l1QmQ0TVppLV9US3Z5enpxRmFxTkpwM3VyVEFn?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
-    "fecha": "2026-12-02",
-    "hora": "02:00"
+    "fecha": "2026-12-11",
+    "hora": "07:10"
    }
   ]
  }

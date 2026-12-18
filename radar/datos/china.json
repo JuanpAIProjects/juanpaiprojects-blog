@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 14:19 CST",
+ "generado": "2026-12-18 14:23 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -97,52 +97,94 @@
  },
  "intento": {
   "consulta": "https://news.google.com/rss/search?q=%22China%22%20noticias%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 29,
+  "items_leidos": 30,
   "errores": [],
-  "items_en": 48
+  "ronda_en_sitios": 6,
+  "items_en": 148
  },
  "ventanas_en": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "US State Department disputes China’s account of Trump’s Taiwan remarks at dinner with Xi",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNZ0JkU2RMc0JMSEdRR2w5NXlETE9zeXNfNWw1QVZfVk0tdF94UnhtSFJxbFlHak1vU3FuX2Nkb3VGWlExNm9NcEJNQzU3WVBRUWl0MF9xWV9SS3k0TndhT2xYWjZQOWF1OWlJSkxjclg5Z29PNmNydXAwaXVYNUYzRmlJa0JUODZOSFB1WmlQeVZCOFhDYjZOYUxoRHJ0aWRo?oc=5",
+    "fuente": "AP News",
+    "dominio": "apnews.com",
+    "fecha": "2026-12-18",
+    "hora": "11:17"
+   },
+   {
+    "titulo": "Nike faces uphill battle in China to regain appeal in shifting sportswear market",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOSzZqWF9UU1JwUUM1R05hYWowTERJX2Q3WjFyS2pUdmkzMHB3aS1NRnViUXMxRFo5MnZXMmlRVUdyY0ZDVEFOdFpOSmx2cGEwUkc0Sl9KUVFOSm5fTlljQ1U1bTh4a1VMZEc5SzBzeFFQcy0zM2JKYlhPMklfUnVKOGlEWldVcFgtQmNlTlVVN29YWUY1ajdiVUt1ZXphSWV2clFhaHM0Qi10cVUyZFBNd0FKYVlvY25XeFhJT2QwV0o5bjlaVm4xaXFjZmU?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-18",
+    "hora": "10:38"
+   },
+   {
+    "titulo": "EU Floats Japan, Korea Car-Parts Access If They Align on China",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZElZcE1laVNsdjBNaFpuY3d1ZUxYYy10d2FKY1ZPc3p0OGMzU2ppbmE1c0FXNFNnSlJrQnBoM05hSGdjcmFTTzVsLWZfYjR4NEIxRXNZa2hBQl9vbVZleEhMbmhpS20wLTctalMwZjNIM3JTWm9xdGZyMzFJdVp1eXFKeVZiYVRYcWl0d202Mlp6Wmxwdm9HMG91UG51bWZ6ZEtIWWh3S0ZlTjVGUzlRdDV3?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-18",
+    "hora": "10:28"
+   },
+   {
+    "titulo": "China's Geely takes over two Volvo Cars factories, expanding European production",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQYUVGdVl6WkREWklUejJjRVNSWFBEY3IzS2tqczBtWHZCQmVnRndxaUNjMjZ4VHl5NVFheVZ6Q3EyU1FlV2dYbnlkQklQd3pyUFl5Y2w3b0E2ZzRLcm9PMTJ2Z2Ytd1VzNGdSZmpPd1ZtNnNyRDJNQ2dCdDdqc0RiU0FvdUFTazFvLTdOMzNtNkQ?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-18",
+    "hora": "09:56"
+   },
+   {
+    "titulo": "AI’s turbulent 2026: Rogue agents, an intensifying US-China tech race and Nvidia’s scandal",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOalJnWG52a3ZxM3NtdFp4ejNESUFKMUE4eDdUREN5UnNOU3pKSlJDbnZnbzhYNURYZ3FiX2FxRmMzc3JUTGsyeS0yQlpzRm5IMFBmemVuQTdMems0NDY2bzlUc2lfR2RDZ0planpXa2UtQlN5RnZiV09ULXlhYkpYOW5VZHFMRFpMeVBQU3lpZGprdWdxbGQyNVNKWUo5Zw?oc=5",
+    "fuente": "AP News",
+    "dominio": "apnews.com",
+    "fecha": "2026-12-18",
+    "hora": "09:51"
+   }
+  ],
   "semana": [
    {
-    "titulo": "Congress passes bill to ban Chinese vehicles in U.S., heads to Trump",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZHBZbHJjbE94R1dhNHJKaE9aY2hNUXloME9wU0RVNENsRTdVSjVaQUhSZVFTWWY3cHYtR0FwNEhjZHVvMUpkWEMzeVNpUk81dldCeDB0VVpGR0RKWXJDZHpVeER2ZGgyUHRDd29xS2h0d0xoeWdJOHU1eUdtc3IzMjVkVV91c0dNZlhjSlhn?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
+    "titulo": "China-Bound Tankers With Venezuelan Oil Pivot to Southeast Asia",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPYjdtUFVCMDVfYTlwMDBSazdndjloazVrUTRHMGRYblFra0pLRGhoMUUxX3E5dXBtLWNUeXU5X2I1LUZNWnpjeFF5ODJoZG11Q2RiRFJyUlpzbmY0ekFzWW5qTnpyZnpNZFZLa1JhTC04TFpGdDBYem9IR0VZUTlrMUZPU1hvSUM5a25ZcDdMQWRta1RBR19wbEVGUHdhdjlqbm1acW5id3B1UlctRnRjZGhTaGx1ak4xdXd5eg?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
     "fecha": "2026-12-17",
-    "hora": "12:42"
+    "hora": "23:58"
    },
    {
-    "titulo": "U.S. and China working to extend trade truce, Beijing says",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMTUxcWlHQ0NaR09IQXo2RGRXc3lQbVJQM0lwVE13c1JIdXROZ2QtTC1qS182cGtnTEZHSjIyQzVGb3hqUGlWRG5YR2x6ZXhfRmdfVjdVd3lVemREajloclB6eTdVNGdJZzJKWUpvWkJnalVjZU1pUkYzNVdobmhFMmQ0YmdfbWN3c1MtTXozTC1SQWFUazlRb2s3bw?oc=5",
-    "fuente": "NBC News",
-    "dominio": "nbcnews.com",
+    "titulo": "India Plans Drone Manufacturing Hub to Reduce China Reliance",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMWRyeVEzdnRZcTMyOTk3NFBpNDQzZGFqMFhjdlFpRWdxWGU4bTZBM1VfaUIyT1ZrejB1bDlYWEgzV3otbUI0U1ctZnIweHlnTFh0UktuN3VBMXkwUGhJRTd3enhXeG1YMXB3VFI5djZhTWJEanplVVQ2U2Z2eXYxSDhLZGhaWlhNdUZJbzlEVFRMLVJObnpaRmpnd0pFaG1ZR0RFeHRITE1VakdmVGxRWQ?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
     "fecha": "2026-12-17",
-    "hora": "04:21"
+    "hora": "23:55"
    },
    {
-    "titulo": "State Dept. cable revealed \"systemic, industrial-scale diversion\" of Nvidia chips to China",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMFpxYU01cUVfTTNQRTJYR2RzS19JNVFnbWNXREc5MUh1bkV1VS1lMUJWeXlsTE12eHdqSkFMZ3hpc2RLLVlwby1YYXAzRURIMDZIMEdIdXphWTd4X1RwQWZpY2wtNGVab2k0d1FocTBXZV9KemFDZzY1dTMydmNkZzRJcUNfdHpZVFV2VzBzTG95SjFncjZpZ1d3?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
-    "fecha": "2026-12-16",
-    "hora": "16:05"
+    "titulo": "China National Team Changes Stock-Buying Strategy, Citic Says",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWExKcFVIaWxNUVFKN3BHVG83YXhPS2k0Vm1ZcXNobjNTejFBam1XaUR1UmRDTHNIVGdZMTcyX1pnQTh3RlU0NHZFdGNoYmFZaldwSW4tc2dmeVgwZl9Bb1MtckJnRUNTRmJGSG11ajVsTXBJTmQ2ZFcxb1dFY2pIU09zWjBZQXFSZ1JnQUpJTzFRVTJIcVB3Rjljb252Tkhaa2RYUTROTVc3MXhzVHFGNA?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-17",
+    "hora": "22:23"
    },
    {
-    "titulo": "China says Trump pledged chips, slammed Taiwan during Xi dinner",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQOG1lU0JPcDczWm5BS3cyNWxzaXpZemMtWE8tbGR4Wk1jVkFNcGdNT2pKakZhNnYxdno3MC1XT1pUcHUyYmQ5c0xXYTVEX3ZNdm1pTi1XeGk5ZlhvUy1KU1RxSm43VDlrbnoyVVdRdExqdVYxbUIwQjBCeFRvM0hySjlDS1JseVY0OUxVeTA4UGE1U2ZWYkRKeQ?oc=5",
-    "fuente": "Politico",
-    "dominio": "politico.com",
-    "fecha": "2026-12-16",
-    "hora": "10:42"
+    "titulo": "China Lithium Futures Jump as Falling Stockpiles Improve Outlook",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPcV93R19oTVJEc2IzbXNoLTVkUkRIdFJqQTFrQURsQm1NcGpZdEw4UU8wcjMzX1FBTmhYU0VTOTdxTnlWWXFESmNpOW95bjFEbG1vdVJMSzlxLTZ2X2xsV3pwaHNMYVVETU5WdC1fR0F4d3NHRTVnTy0ybm1rQmpTZWl5QkJnZC1JOHJDNklwYl9fSkRFcDRlc19wX2VPTUFoc1kwaExteUJXWFpfMTlpVEhJSW9GUQ?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-17",
+    "hora": "22:01"
    },
    {
-    "titulo": "Senate panel seeks 7 years' worth of intel on potential U.S. tech diversion to China",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQUzJqTjVlWEVaQmplTW1SQmRtWDExSm4zMlNtRC1WQkxHR1FBTW50SERLdzJFRll2SlVnRHFkR0lwTFJMNGo4d3ZjeThlcjRIbW0tem9GUkl0SWhJSVRNTE1UbE9jUW9oT1lMT2xuX3BqWXZwUWNYck85TlNrbjhQZg?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
-    "fecha": "2026-12-16",
-    "hora": "05:00"
+    "titulo": "China Fines Kuaishou $62 Million for Food Safety Violations",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTTFJMXV5T3VKY1g1RWdtWTdOWWp6RG1BMWFScEdibHl3OVlyc2pSVkdleFJRMlhoQjRuUDZEbXZyNkp4NUlYUGw1SmZKeU5VQkt6YVBXbGdudWd6WFl4bmlOR0lPVkE2eDBxOWpPandCQUdxU0I2RUhjSXdIUm93cVdNY3RQbWZzWjNGaVA3S05xUERtanVocTM5RGtJcnlUbjg5SlhVZm02aVBWazRac3N5MGNzdw?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-17",
+    "hora": "21:41"
    }
   ],
   "mes": [
@@ -163,27 +205,27 @@
     "hora": "02:00"
    },
    {
+    "titulo": "Youth unemployment: Can $34,000 buy you a decent job in China? This family thought so",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0wZjRTbUQxOF8wbWdXOGZoVmxPYWFMRFh3NGVmcEJKSkt2WlN2T3h6b0o1ZDJVU0V0ZDJic2RsS25mV3FIY2p1M0JIY2VjblZWYWVRMjl5aTBFOUE?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-09",
+    "hora": "02:00"
+   },
+   {
+    "titulo": "China unveils new submarine hunting capabilities as it seeks to protect aircraft carriers",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSkdBaVNjbGNHWEg3N3BLTmlrdTFYNUxEbC0xUFEzbUNHY2VfbFoyN2wtWENjSGhlT0JCNjRiOUdYVElha1hrTGVxQjloMTJoRU12NnkyUEFYSElSUndWX2Ftd1dJSEhFcDhoNFhjRjFYd3hKdzA1Nk9uUkxSNGRuS05sQ3VabmZ3VWNhRGU5R0pLMTRsMEhXR0VKUjhoZmlaS0FJRGswZjVfWTNsdHVvckt1N293TVIzYjk0VV9JSQ?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-08",
+    "hora": "02:00"
+   },
+   {
     "titulo": "Inside Nvidia's \"secret agreement\" with Beijing, hidden from the U.S. until last week",
     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE91d2ZMZ0tPNGNtR0tXZ3NkNldjZ2tNaWhLNWZqa014YjFjYjllRU9mRFJKZGlhaGhBak5QbExlSzJTM085TUxITHhWS0tMWXd6QzJOa3YtUTF2akdyd3FfdTctT2xVa2NxUVpVNWZMLWhUSURlRlh4bGFGNkk?oc=5",
     "fuente": "CBS News",
     "dominio": "cbsnews.com",
     "fecha": "2026-12-07",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "A Chinese immigrant chef dies after an NYC subway attack, 12-year-old among charged",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNemhwcEZDYzE1R0xCT1RWN2s4c3VCbkVDeEw2NjVpSjNVaEI0YXoyVnBydDd5bjhqekstTjJ5ZXppUVp2S0JOelRkQ25OWWtoYWxvZUlqc2Y1a1BkWVpYR0hiS1I2ckluSlFOVy1NaU5PMnhLM1FSQm8yRGI0T3ZJVDRfaS1QelBGVmlDNGVmaVRrb1NGWFVkc1ppVHQ?oc=5",
-    "fuente": "AP News",
-    "dominio": "apnews.com",
-    "fecha": "2026-12-05",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "China's military equipment spending surges past Pentagon's, new report says",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Yelk2TWxXUEJwWkdRVXVpZzY1YW1KbXozZExITU4yZ0pVaGpnbE5EVk9nVDJreU9SSGJVcGo5R2VRTm5rRHE5LXZvbENya09WRmpqa0NSdGVydUJxQ3k4dWhWY05zeFcwUkVlRw?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
-    "fecha": "2026-12-04",
     "hora": "02:00"
    }
   ]
