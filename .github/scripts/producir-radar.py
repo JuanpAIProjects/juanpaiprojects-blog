@@ -204,8 +204,22 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
     if lugar["tipo"] in GRANDES and lugar.get("consulta_en"):
         # (a) Inglés NATIVO: la edición EN de las mismas fuentes
         # (Reuters/AP/BBC/DW publican en inglés), sin traducir nada.
+        # Segunda ronda anclada en medios (lección del estreno: la
+        # búsqueda EN abierta devuelve ~100 ítems pero solo ~9% pasa
+        # la lista blanca — prensa regional de EE. UU. — y la ventana
+        # de hoy quedaba vacía; la ronda site: garantiza densidad de
+        # fuentes auditadas, como la tercera ronda de «Hoy en…»).
         try:
             pool_en = piezas_de(leer_rss(rss_url(lugar["consulta_en"], "en")), permitidos)
+            hoy_en = sum(1 for p in pool_en if p["fecha"] == hoy)
+            if hoy_en < 3:
+                sitios = [d for d in ("reuters.com", "apnews.com", "bbc.com", "bloomberg.com",
+                                      "theguardian.com", "dw.com", "efe.com", "elpais.com")
+                          if d in permitidos]
+                if sitios:
+                    q2 = lugar["consulta_en"] + " (" + " OR ".join("site:" + d for d in sitios[:8]) + ")"
+                    pool_en += piezas_de(leer_rss(rss_url(q2, "en")), permitidos)
+                    intento["ronda_en_sitios"] = len(sitios)
             pool_en.sort(key=lambda p: (p["fecha"], p["hora"]), reverse=True)
             ventanas_en = clasificar(pool_en)
             intento["items_en"] = len(pool_en)
