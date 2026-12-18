@@ -556,7 +556,6 @@
     var grid = document.getElementById("mosaico-grid");
     if (!seccion || !grid || !Array.isArray(posts)) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
-    var horaMX = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
     var fAyer = partirFecha(hoyMX);
     var dAyer = new Date(Date.UTC(fAyer.anio, fAyer.mes, fAyer.dia));
     dAyer.setUTCDate(dAyer.getUTCDate() - 1);
@@ -1580,6 +1579,7 @@
     if (!caja) return;
     if (!document.getElementById("principal-titulo")) return; // solo la portada tiene historia principal
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    var horaMX = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
     function traer(nombre) {
       return cargarJSON(nombre).catch(function () { return null; });
     }
