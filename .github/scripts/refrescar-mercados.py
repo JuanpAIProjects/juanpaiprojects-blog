@@ -26,10 +26,21 @@ los lee desde raw.githubusercontent.com con respaldo local):
                       variación, cierre anterior, hora y nivel de
                       sesión. Si un ticker falla, conserva su
                       entrada anterior con su sello anterior.
-  - termometros.json  solo el medidor `miedo` (VIX en vivo);
-                      fed / recesion / valuacion / credito se
-                      conservan exactos (son de FRED, Kalshi,
-                      Polymarket y Shiller: no son intradía).
+  - termometros.json  el medidor `fed` (SUMA 8, 18 dic 2026):
+                      Kalshi y Polymarket se leen de sus APIs
+                      públicas cada corrida (sin llave) y se
+                      escribe la probabilidad JUSTA (ask ÷ suma de
+                      asks del evento, regla de la casa del 14 dic)
+                      junto a la cruda. miedo / recesion /
+                      valuacion / credito se conservan exactos:
+                      son de FRED y Shiller, con fecha de dato
+                      declarada, y su dueño sigue siendo Antes de
+                      la apertura — dueño único por medidor, sin
+                      pelea (auditoría 18 dic 2026).
+  - termometro.json   el archivo dueño del Termómetro se
+                      sincroniza con el mismo corte en la misma
+                      pasada (corte único: ningún otro refresco
+                      puede devolver un corte viejo encima).
 
 USD/MXN, oro, petróleo y bitcoin NO se agregan: ninguna superficie
 del blog los pinta hoy y este refresco no inventa campos ni
@@ -50,6 +61,7 @@ corrida sale con error. Un 429 de Yahoo detiene esa fuente en la
 corrida (alto declarado en la salida).
 """
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -69,6 +81,131 @@ TICKERS = ["NVDA", "SPCX", "GOOGL", "TSM", "WMT",
 
 class Alto429(Exception):
     pass
+
+
+MESES_EN = ["January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November",
+            "December"]
+MESES_ES = {"ene": 1, "feb": 2, "mar": 3, "abr": 4, "may": 5,
+            "jun": 6, "jul": 7, "ago": 8, "sep": 9, "oct": 10,
+            "nov": 11, "dic": 12}
+
+
+def _get_json(url):
+    req = urllib.request.Request(url, headers=UA)
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise Alto429(f"429 en {url.split('/')[2]}")
+        raise
+
+
+def fed_en_vivo(fed_actual):
+    """(kalshi_justa, poly_justa, kalshi_cruda, poly_cruda) del
+    resultado que nombra el evento vigente del medidor, leídos de
+    las APIs públicas de Kalshi y Polymarket (sin llave). El
+    evento se descubre desde la fecha del propio medidor: si la
+    casa cambia de evento (otra reunión), el refresco lo sigue
+    solo. Cualquier falla conserva el corte anterior: jamás se
+    fabrica un número ni se avanza el sello sin lectura."""
+    evento = fed_actual.get("evento") or ""
+    m = re.search(r"(\d{1,2})\s+(\w{3})\s+(\d{4})", evento)
+    if not m:
+        raise ValueError(f"fed: sin fecha parseable en «{evento}»")
+    mes = MESES_ES[m.group(2).lower()]
+    anio = int(m.group(3))
+    yy = str(anio)[2:]
+    mmm = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG",
+           "SEP", "OCT", "NOV", "DEC"][mes - 1]
+    baja = evento.lower()
+    if "alza de 25" in baja:
+        k_sub, p_title = "Hike 25bps", "25 bps increase"
+    elif "alza de 50" in baja or "alza de más de 25" in baja:
+        k_sub, p_title = "Hike >25bps", "50+ bps increase"
+    elif "recorte de 25" in baja or "baja de 25" in baja:
+        k_sub, p_title = "Cut 25bps", "25 bps decrease"
+    elif "sin cambio" in baja or "mantiene" in baja:
+        k_sub, p_title = "Fed maintains rate", "No change"
+    else:
+        raise ValueError(f"fed: resultado no reconocido en «{evento}»")
+    mk = _get_json("https://api.elections.kalshi.com/trade-api/v2/"
+                   f"markets?event_ticker=KXFEDDECISION-{yy}{mmm}&limit=30")
+    asks_k = {}
+    for mkd in mk.get("markets", []):
+        if mkd.get("yes_ask_dollars") is not None:
+            asks_k[mkd.get("yes_sub_title") or ""] = float(mkd["yes_ask_dollars"])
+    if k_sub not in asks_k or sum(asks_k.values()) <= 0:
+        raise ValueError("fed: Kalshi sin el mercado del evento vigente")
+    justa_k = asks_k[k_sub] / sum(asks_k.values()) * 100
+    cruda_k = asks_k[k_sub] * 100
+    bus = _get_json("https://gamma-api.polymarket.com/public-search"
+                    f"?q=Fed%20decision%20in%20{MESES_EN[mes - 1]}&limit_per_type=10")
+    slug = None
+    for e in bus.get("events") or []:
+        fin = str(e.get("endDate") or "")
+        if fin[:4] == str(anio) and fin[5:7] == f"{mes:02d}":
+            slug = e.get("slug"); break
+    if not slug:
+        raise ValueError("fed: Polymarket sin el evento del mes vigente")
+    ev = _get_json(f"https://gamma-api.polymarket.com/events?slug={slug}")[0]
+    asks_p = {}
+    for mkd in ev.get("markets", []):
+        if isinstance(mkd.get("bestAsk"), (int, float)):
+            asks_p[mkd.get("groupItemTitle") or ""] = float(mkd["bestAsk"])
+    if p_title not in asks_p or sum(asks_p.values()) <= 0:
+        raise ValueError("fed: Polymarket sin el mercado del evento vigente")
+    justa_p = asks_p[p_title] / sum(asks_p.values()) * 100
+    cruda_p = asks_p[p_title] * 100
+    return (round(justa_k), round(justa_p), round(cruda_k), round(cruda_p))
+
+
+def refrescar_fed(hora):
+    """Actualiza SOLO el medidor fed de termometros.json y su
+    dueño termometro.json, con el mismo corte (SUMA 8)."""
+    tpath = RAIZ / "termometros.json"
+    viejo = json.loads(tpath.read_text(encoding="utf-8"))
+    fed_viejo = viejo.get("fed") or {}
+    try:
+        k, p, kc, pc = fed_en_vivo(fed_viejo)
+    except Alto429 as e:
+        print(f"ALTO 429 en el Termómetro: {e}; se conserva el corte.")
+        return
+    except Exception as e:
+        print(f"AVISO fed: {e}; se conserva el corte anterior.")
+        return
+    fed = dict(fed_viejo)
+    fed.update({"kalshi": k, "polymarket": p, "kalshi_crudo": kc,
+                "polymarket_crudo": pc, "divergencia": abs(k - p),
+                "hora": hora,
+                "fuente": "Kalshi y Polymarket, lectura automática cada 10 minutos"})
+    if fed != fed_viejo:
+        doc = dict(viejo); doc["fed"] = fed
+        guardar(tpath, doc)
+        print(f"termometros.json: fed Kalshi {k} · Polymarket {p} ({hora})")
+    spath = RAIZ / "termometro.json"
+    if spath.exists():
+        sdoc = json.loads(spath.read_text(encoding="utf-8"))
+        sdoc["fecha"] = datetime.now(MX).strftime("%Y-%m-%d")
+        sdoc["hora"] = hora
+        sdoc["fuente"] = "Kalshi y Polymarket, lectura automática cada 10 minutos"
+        if sdoc.get("eventos"):
+            sdoc["eventos"][0]["kalshi"] = k
+            sdoc["eventos"][0]["polymarket"] = p
+        guardar(spath, sdoc)
+
+
+def en_ventana_mercados(ahora_utc):
+    """Las ventanas que el cron del workflow cubría hasta la
+    SUMA 8 (lun–vie 09:00–23:59 UTC + mar–sáb 00:00–01:59 UTC):
+    fuera de ellas solo corre el Termómetro, que cotiza 24/7."""
+    wd = ahora_utc.weekday(); mins = ahora_utc.hour * 60 + ahora_utc.minute
+    if wd < 5 and mins >= 540:
+        return True
+    if wd in (1, 2, 3, 4, 5) and mins < 120:
+        return True
+    return False
 
 
 def _get(sym, rango, intervalo, prepost):
@@ -287,6 +424,12 @@ def main():
     ahora = datetime.now(MX)
     hoy = ahora.strftime("%Y-%m-%d")
     hora = ahora.strftime("%H:%M")
+    if not en_ventana_mercados(datetime.now(ZoneInfo("UTC"))):
+        # Fuera de la ventana de mercados solo vive el Termómetro
+        # (los mercados de predicción cotizan 24/7; SUMA 8).
+        refrescar_fed(hora)
+        validar_y_escribir(hora)
+        return 0
 
     datos = {}
     for sym in ("^GSPC", "^IXIC", "^DJI", "^VIX", "^TNX"):
@@ -391,11 +534,14 @@ def main():
     guardar(tpath, doc_t)
     print(f"tickers.json: {len(salida)} tickers · fallos {fallos or 'ninguno'}")
 
-    # termometros.json NO se escribe aquí (auditoría 18 dic 2026):
-    # su dueño único es Antes de la apertura (FRED, con fecha de
-    # dato declarada). Este workflow pisaba el VIX de FRED con el de
-    # Yahoo y borraba su declaración de fuente: de ahí salían dos
-    # VIX distintos en la misma portada. Dueño único, sin pelea.
+    # termometros.json: de este archivo SOLO se escribe el
+    # medidor fed (SUMA 8). Los demás medidores son de Antes de la
+    # apertura (FRED/Shiller, con fecha de dato declarada): este
+    # workflow pisaba el VIX de FRED con el de Yahoo y borraba su
+    # declaración de fuente — de ahí salían dos VIX distintos en
+    # la misma portada (auditoría 18 dic 2026). Dueño único por
+    # medidor, sin pelea.
+    refrescar_fed(hora)
     validar_y_escribir(hora)
     return 0
 
