@@ -504,6 +504,39 @@ def main():
     except Exception as e:
         criticos.append(f"MI RADAR: el chequeo no corrió: {str(e)[:80]}")
 
+    # (13) CABLEADO DE CASA (18 dic 2026, orden de Juanpa tras el
+    # menú muerto de Mi Radar: «que no pase con ningún otro link»):
+    # toda página que RENDERIZA un control de la cabecera debe
+    # traer el script que lo prende — menú de casas → el inline
+    # jpNavV2 tras la cabecera; lupa → buscador.js; ajustes →
+    # tema.js. Se lee el markup SIN los bloques <style> (los
+    # stubs comparten el CSS del menú sin renderizarlo) y se
+    # eximen los stubs de redirección (meta refresh: no
+    # renderizan nada) y los archivos de verificación de Google.
+    # Una página nueva que nazca huérfana cae aquí el mismo día.
+    try:
+        huerfanas = []
+        for p in htmls:
+            rel = p.relative_to(RAIZ).as_posix()
+            if rel.startswith("google"):
+                continue
+            txt = p.read_text(encoding="utf-8", errors="replace")
+            if 'http-equiv="refresh"' in txt:
+                continue
+            markup = re.sub(r"<style[^>]*>.*?</style>", "", txt, flags=re.S)
+            if "nav-menu-boton" in markup and "jpNavV2" not in txt:
+                huerfanas.append(f"{rel}: menú de casas sin su script inline")
+            if "buscador-lupa" in markup and "buscador.js" not in txt:
+                huerfanas.append(f"{rel}: lupa de buscar sin buscador.js")
+            if "data-ajustes-btn" in markup and "tema.js" not in txt:
+                huerfanas.append(f"{rel}: botón de ajustes sin tema.js")
+        chequeos["cableado_casa"] = {"huerfanas": huerfanas[:15],
+                                     "paginas": len(htmls)}
+        if huerfanas:
+            criticos.append(f"CABLEADO DE CASA: {len(huerfanas)} páginas con controles muertos: {huerfanas[:5]}")
+    except Exception as e:
+        criticos.append(f"CABLEADO DE CASA: el chequeo no corrió: {str(e)[:80]}")
+
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "hora_mx": ahora.astimezone(MX).strftime("%Y-%m-%d %H:%M"),
