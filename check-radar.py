@@ -83,7 +83,12 @@ def main():
                     if _re.findall(r"\d[\d.,]*%?", p["titulo"]) != _re.findall(r"\d[\d.,]*%?", p["titulo_en"]):
                         fallas.append(f"{l['id']}/{ventana}: titulo_en altera las cifras de «{p['titulo'][:50]}»")
                     _acr = set(_re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", p["titulo"]))
-                    if any(a.lower() not in p["titulo_en"].lower() for a in _acr):
+                    _mapa = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
+                             "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",), "BCE": ("ECB",)}
+                    def _pasa(a, txt):
+                        tl = txt.lower()
+                        return a.lower() in tl or any(f.lower() in tl for f in _mapa.get(a, ()))
+                    if any(not _pasa(a, p["titulo_en"]) for a in _acr):
                         fallas.append(f"{l['id']}/{ventana}: titulo_en pierde un acrónimo de «{p['titulo'][:50]}»")
                 if any(misma_historia(p["titulo"], q["titulo"]) for q in vistas):
                     fallas.append(f"{l['id']}: historia duplicada entre ventanas: «{p['titulo'][:60]}»")

@@ -172,7 +172,7 @@ def traducir_pieza(pieza):
         _mt["puerta"] += 1
         return
     acronimos = set(re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", pieza["titulo"]))
-    if any(a.lower() not in t.lower() for a in acronimos):
+    if any(not _acronimo_pasa(a, t) for a in acronimos):
         _mt["puerta"] += 1
         return
     if len(t) > 1.6 * len(pieza["titulo"]):
