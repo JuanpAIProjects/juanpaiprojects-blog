@@ -75,15 +75,17 @@ jobs:
 
       - name: Producir «Hoy en…» (respaldo)
         id: hoyen
-        continue-on-error: true
-        run: python3 .github/scripts/producir-hoy-en.py
+        run: |
+          set +e
+          python3 .github/scripts/producir-hoy-en.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
 
       - name: Voltear la banda si su evento ya ocurrió
         run: python3 .github/scripts/voltear-banda.py
 
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
         id: recibo
-        run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outcome == 'success' && '0' || '2' }}
+        run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
       - name: Commit de datos y del tablero (solo si hay diff)
         if: always()
@@ -105,4 +107,4 @@ jobs:
       - name: Resumen de la corrida
         if: always()
         run: |
-          echo "Respaldo de «Hoy en…»: productor=${{ steps.hoyen.outcome }} · el estado asentado vive en .github/hoy-en-salud.json (el Centinela vigila el sello cada 6 h)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Respaldo de «Hoy en…»: productor salió ${{ steps.hoyen.outputs.code }} (0 completo · 1 temas cortos · 2 fuente sin señal) · el estado asentado vive en .github/hoy-en-salud.json (el Centinela vigila el sello cada 6 h)" >> "$GITHUB_STEP_SUMMARY"
