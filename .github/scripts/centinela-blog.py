@@ -362,6 +362,42 @@ def main():
         except Exception:
             pass
 
+
+    # PUERTA CASAS Y DESBORDE (18 dic 2026, Suma 4 de la auditoría):
+    # cada página de casa pinta el acento de SU casa en su marco (o
+    # en su artículo, los posts) y el enlace de «Siguiente paso»
+    # jamás vuelve a nowrap — ese nowrap cortó un título en el
+    # borde a 390 px y Juanpa lo cazó en su iPhone.
+    try:
+        esperadas = {}
+        for patron, ac in (("analisis/", "acento-teal"), ("ingenio/", "acento-menta"),
+                           ("opera/", "acento-verde"), ("universo/", "acento-dorado")):
+            for f in RAIZ.rglob("*.html"):
+                rel = f.relative_to(RAIZ).as_posix()
+                if rel.startswith(patron):
+                    esperadas[rel] = ac
+        esperadas["nota-del-dia.html"] = "acento-vino"
+        malas = []
+        for f in sorted(RAIZ.rglob("*.html")):
+            rel = f.relative_to(RAIZ).as_posix()
+            txt = f.read_text(encoding="utf-8", errors="replace")
+            if rel in esperadas:
+                m = re.search(r'class="[^"]*seccion-marco[^"]*"', txt)
+                if not m or esperadas[rel] not in m.group(0):
+                    malas.append(rel)
+            if rel.startswith("posts/") and "longcat" not in rel:
+                if 'class="articulo acento-vino"' not in txt:
+                    malas.append(rel)
+        if malas:
+            criticos.append(f"Páginas sin el color de su casa: {malas[:6]}")
+        chequeos["casas_color"] = {"malas": malas}
+        css_t = (RAIZ / "assets/css/estilos.css").read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"\.sig-paso a\.sig-casa\{([^}]*)\}", css_t)
+        if m and "nowrap" in m.group(1):
+            criticos.append("Desborde: .sig-paso a.sig-casa volvió a nowrap")
+    except Exception as e:
+        avisos.append(f"Puerta casas/desborde no corrió: {str(e)[:80]}")
+
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "hora_mx": ahora.astimezone(MX).strftime("%Y-%m-%d %H:%M"),
