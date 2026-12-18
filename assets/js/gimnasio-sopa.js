@@ -37,6 +37,90 @@
   var palabras = [], celdas = [], encontradas = 0, inicio = null, ancla = null,
       seleccion = [], t0 = null, esDelDia = true;
 
+  /* PERSISTENCIA + XP (18 dic 2026): la sopa del dia guarda sus
+     palabras encontradas en el dispositivo (clave por fecha) y suma
+     XP de Juegos y retos via el motor compartido (window.Piso):
+     +5 XP por palabra y +10 XP al completarla, UNA sola vez por
+     palabra — el registro guardado trae la marca xp por palabra y
+     restaurar NUNCA vuelve a cobrar. Antes la sopa no sumaba nada
+     y recargar la pagina borraba el avance. */
+  var XP_PALABRA = 5, XP_COMPLETA = 10;
+  var claveSopa = null, xpCobradas = {};
+  function guardarSopa() {
+    if (!esDelDia || !claveSopa) return;
+    try {
+      var hechas = [];
+      palabras.forEach(function (p) { if (p.hecha) hechas.push(p.datos.sopa); });
+      localStorage.setItem(claveSopa, JSON.stringify({
+        hechas: hechas,
+        xp: xpCobradas,
+        seg: t0 ? Math.round((Date.now() - t0) / 1000) : 0
+      }));
+    } catch (e) {}
+  }
+  function leerSopa() {
+    try {
+      var crudo = claveSopa && localStorage.getItem(claveSopa);
+      return crudo ? JSON.parse(crudo) : null;
+    } catch (e) { return null; }
+  }
+  function cobrarXP(p) {
+    /* Una sola vez por palabra: si ya se cobro (marca en el estado
+       guardado) no se repite; si el motor XP no esta disponible aun,
+       la marca queda pendiente y se cobra al restaurar. */
+    if (xpCobradas[p.datos.sopa]) return 0;
+    if (!window.Piso) return 0;
+    var total = XP_PALABRA + (encontradas === palabras.length ? XP_COMPLETA : 0);
+    window.Piso.sumarXP(total);
+    xpCobradas[p.datos.sopa] = 1;
+    return total;
+  }
+  function buscarLinea(grid, palabra) {
+    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++)
+      for (var d = 0; d < DIRS.length; d++) {
+        var dr = DIRS[d][0], dc = DIRS[d][1], ok = true, inv = true;
+        for (var i = 0; i < palabra.length; i++) {
+          var rr = r + dr * i, cc = c + dc * i;
+          if (rr < 0 || rr >= N || cc < 0 || cc >= N) { ok = inv = false; break; }
+          if (grid[rr][cc] !== palabra[i]) ok = false;
+          if (grid[rr][cc] !== palabra[palabra.length - 1 - i]) inv = false;
+        }
+        if (ok || inv) {
+          var out = [];
+          for (var j = 0; j < palabra.length; j++) out.push({ r: r + dr * j, c: c + dc * j });
+          return out;
+        }
+      }
+    return null;
+  }
+  function restaurarSopa(grid) {
+    var guardado = leerSopa();
+    if (!guardado || !Array.isArray(guardado.hechas)) return;
+    xpCobradas = guardado.xp || {};
+    guardado.hechas.forEach(function (sopaTxt) {
+      for (var i = 0; i < palabras.length; i++) {
+        var p = palabras[i];
+        if (p.hecha || p.datos.sopa !== sopaTxt) continue;
+        var lineaPal = buscarLinea(grid, sopaTxt);
+        if (!lineaPal) continue;
+        p.hecha = true; encontradas++;
+        lineaPal.forEach(function (q) { celdas[q.r][q.c].classList.add("ok"); });
+        var li = listaEl.querySelector('[data-i="' + i + '"]');
+        if (li) li.classList.add("hecha");
+      }
+    });
+    if (encontradas) {
+      marcadorEl.textContent = "Encontradas: " + encontradas + " de " + palabras.length;
+      if (guardado.seg) t0 = Date.now() - guardado.seg * 1000;
+      /* Cobro pendiente: palabras encontradas en una visita donde el
+         motor XP no cargo — se cobra una sola vez, aqui. */
+      palabras.forEach(function (p) { if (p.hecha) cobrarXP(p); });
+      guardarSopa();
+      if (encontradas === palabras.length) cerrar();
+      else avisoEl.textContent = "Tu avance de hoy sigue guardado: llevas " + encontradas + " de " + palabras.length + ".";
+    }
+  }
+
   function elegirPalabras(lista, hoy) {
     var n = lista.length, i0 = ((diasDesdeEpoca(hoy) % n) + n) % n;
     var pasos = [0, 11, 23, 37, 43, 53], elegidas = [], vistos = {};
@@ -101,6 +185,7 @@
       return '<li data-i="' + i + '">' + ic + esc(p.datos.palabra) + "</li>";
     }).join("");
     marcadorEl.textContent = "Encontradas: 0 de " + palabras.length;
+    if (esDelDia) restaurarSopa(grid);
     avisoEl.textContent = esDelDia
       ? "La palabra del día va primero en la lista. Toca su primera letra y arrastra."
       : "Sopa de práctica: seis palabras del glosario. Toca la primera letra y arrastra.";
@@ -145,7 +230,10 @@
         var li = listaEl.querySelector('[data-i="' + i + '"]');
         if (li) li.classList.add("hecha");
         marcadorEl.textContent = "Encontradas: " + encontradas + " de " + palabras.length;
-        avisoEl.textContent = "¡Palabra! " + p.datos.palabra + ": " + p.datos.definicion;
+        var xpNueva = esDelDia ? cobrarXP(p) : 0;
+        if (esDelDia) guardarSopa();
+        avisoEl.textContent = "¡Palabra! " + p.datos.palabra + ": " + p.datos.definicion +
+          (xpNueva ? " (+" + xpNueva + " XP de Juegos y retos)" : "");
         if (encontradas === palabras.length) cerrar();
         return true;
       }
@@ -214,6 +302,7 @@
   if (!window.JPPalabra) { avisoEl.textContent = "La sopa no cargó. Recarga la página."; return; }
   window.JPPalabra.cargar("../").then(function (lista) {
     var hoy = window.JPPalabra.hoyMX();
+    claveSopa = "jp-sopa-v1-" + hoy;
     var elegidas = elegirPalabras(lista, hoy);
     fechaEl.textContent = "Sopa del día · " + fechaLarga(hoy) + " · la palabra del día: " + elegidas[0].palabra;
     armar(diasDesdeEpoca(hoy) + 17, elegidas, true);

@@ -1,1 +1,79 @@
-{"actualizado":"2026-12-17T08:45:00-06:00","ayer":null,"fecha":"2026-12-17","hoy":{"opciones":[{"en":"At the close of year 7","es":"Al cierre del año 7"},{"en":"At the close of year 8","es":"Al cierre del año 8"},{"en":"At the close of year 10","es":"Al cierre del año 10"}],"pregunta_en":"You invest $10,000 at 10% annual compound interest and never touch a cent. At the close of which year does your balance first pass $20,000?","pregunta_es":"Inviertes $10,000 a un interés compuesto del 10% anual y no tocas un solo peso. ¿Al cierre de qué año tu saldo supera por primera vez los $20,000?","tema_en":"Compound interest","tema_es":"Interés compuesto"},"lanzamiento":"2026-12-17","prediccion":{"cierre":"2026-12-22T15:00:00-06:00","dato":"2026-12-23T07:30:00-06:00","detalle_en":"The PCE price index — the inflation gauge the Federal Reserve watches — comes out Wednesday, December 23 at 7:30 a. m. Mexico City time. In October it printed 3.8% year over year. Where does November land?","detalle_es":"El índice de precios PCE — el termómetro de inflación que sigue la Reserva Federal — se publica el miércoles 23 de diciembre a las 7:30 a. m., hora de México. En octubre marcó 3.8% anual. ¿Dónde cae el dato de noviembre?","estado":"abierta","fuente_en":"BEA (U.S. Bureau of Economic Analysis) — Personal Income and Outlays, November 2026","fuente_es":"BEA (Buró de Análisis Económico de EE. UU.) — Ingreso y gasto personal, noviembre de 2026","id":"pce-nov-2026","opciones":[{"en":"Below 3.7% year over year","es":"Menos de 3.7% anual","id":"baja"},{"en":"Between 3.7% and 3.9% year over year","es":"Entre 3.7% y 3.9% anual","id":"igual"},{"en":"Above 3.9% year over year","es":"Más de 3.9% anual","id":"sube"}],"resultado":null,"titulo_en":"This week's prediction: November PCE inflation","titulo_es":"La predicción de la semana: la inflación PCE de noviembre"}}
+{
+ "actualizado": "2026-12-18T08:11:00-06:00",
+ "ayer": {
+  "fecha": "2026-12-17",
+  "pregunta_es": "Inviertes $10,000 a un interés compuesto del 10% anual y no tocas un solo peso. ¿Al cierre de qué año tu saldo supera por primera vez los $20,000?",
+  "pregunta_en": "You invest $10,000 at 10% annual compound interest and never touch a cent. At the close of which year does your balance first pass $20,000?",
+  "tema_es": "Interés compuesto",
+  "tema_en": "Compound interest",
+  "opciones": [
+   {
+    "en": "At the close of year 7",
+    "es": "Al cierre del año 7"
+   },
+   {
+    "en": "At the close of year 8",
+    "es": "Al cierre del año 8"
+   },
+   {
+    "en": "At the close of year 10",
+    "es": "Al cierre del año 10"
+   }
+  ],
+  "correcta": 1,
+  "explicacion_es": "Al 10% anual: año 7 = $19,487 y año 8 = $21,436. El saldo cruza los $20,000 al cierre del año 8: duplicar al 10% toma poco más de 7 años (la regla del 72 dice 7.2).",
+  "explicacion_en": "At 10% a year: year 7 = $19,487 and year 8 = $21,436. The balance first passes $20,000 at the close of year 8: doubling at 10% takes just over 7 years (the rule of 72 says 7.2)."
+ },
+ "fecha": "2026-12-18",
+ "hoy": {
+  "pregunta_es": "Una acción vale $200. En un año sube 50% y al año siguiente baja 50%. Sin meter ni sacar un peso, ¿cuánto vale al final de los dos años?",
+  "pregunta_en": "A stock is worth $200. In one year it rises 50%, and the next year it falls 50%. Without adding or taking out a cent, what is it worth at the end of the two years?",
+  "tema_es": "Subir y bajar no se cancelan",
+  "tema_en": "Gains and losses do not cancel out",
+  "opciones": [
+   {
+    "es": "$200 — queda igual",
+    "en": "$200 — it ends flat"
+   },
+   {
+    "es": "$150 — pierde 25%",
+    "en": "$150 — it loses 25%"
+   },
+   {
+    "es": "$250 — gana 25%",
+    "en": "$250 — it gains 25%"
+   }
+  ]
+ },
+ "lanzamiento": "2026-12-17",
+ "prediccion": {
+  "cierre": "2026-12-22T15:00:00-06:00",
+  "dato": "2026-12-23T07:30:00-06:00",
+  "detalle_en": "The PCE price index — the inflation gauge the Federal Reserve watches — comes out Wednesday, December 23 at 7:30 a. m. Mexico City time. In October it printed 3.8% year over year. Where does November land?",
+  "detalle_es": "El índice de precios PCE — el termómetro de inflación que sigue la Reserva Federal — se publica el miércoles 23 de diciembre a las 7:30 a. m., hora de México. En octubre marcó 3.8% anual. ¿Dónde cae el dato de noviembre?",
+  "estado": "abierta",
+  "fuente_en": "BEA (U.S. Bureau of Economic Analysis) — Personal Income and Outlays, November 2026",
+  "fuente_es": "BEA (Buró de Análisis Económico de EE. UU.) — Ingreso y gasto personal, noviembre de 2026",
+  "id": "pce-nov-2026",
+  "opciones": [
+   {
+    "en": "Below 3.7% year over year",
+    "es": "Menos de 3.7% anual",
+    "id": "baja"
+   },
+   {
+    "en": "Between 3.7% and 3.9% year over year",
+    "es": "Entre 3.7% y 3.9% anual",
+    "id": "igual"
+   },
+   {
+    "en": "Above 3.9% year over year",
+    "es": "Más de 3.9% anual",
+    "id": "sube"
+   }
+  ],
+  "resultado": null,
+  "titulo_en": "This week's prediction: November PCE inflation",
+  "titulo_es": "La predicción de la semana: la inflación PCE de noviembre"
+ }
+}

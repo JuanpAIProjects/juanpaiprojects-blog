@@ -183,9 +183,9 @@
       <article class="piso-tarjeta">
         <p class="piso-etq">Juego 2 · Lectura de gráficas</p>
         <h3>Toro u Oso</h3>
-        <p>8 rondas con gráficas reales anonimizadas de empresas que la casa sigue. Eliges lado y apuestas 10, 25 o 50 puntos según tu seguridad; al cerrar la sesión, tu calibración te dice si tu confianza acierta lo que promete. También puedes retar a alguien con un enlace de duelo.</p>
+        <p>9 rondas con gráficas reales anonimizadas: ocho de empresas que la casa sigue y una leyenda de la bolsa. Eliges lado y apuestas 10, 25 o 50 puntos según tu seguridad; al cerrar la sesión, tu calibración te dice si tu confianza acierta lo que promete. También puedes retar a alguien con un enlace de duelo.</p>
         <p class="piso-sello">Hay una ronda escondida en cinta de papel, como se imprimía el mercado antes: el teclado la despierta (↑↑↓↓←→←→ B A) y en el teléfono la despiertan siete toques al marcador.</p>
-        <p><a class='boton boton-solido' href='/ingenio/sube-o-baja'>Apostar en las 8 rondas</a></p>
+        <p><a class='boton boton-solido' href='/ingenio/sube-o-baja'>Apostar en las 9 rondas</a></p>
       </article>
       <article class="piso-tarjeta">
         <p class="piso-etq">Juego 3 · Valuación contra el reloj</p>
@@ -384,12 +384,10 @@
   
 <script defer src="../assets/js/prefetch.js?v=1"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
-<script src="../assets/js/tema.js?v=7" defer></script>
+<script src="../assets/js/tema.js?v=8" defer></script>
 <script src="../assets/js/idioma.js?v=7" defer></script>
 <script src="../assets/js/buscador.js?v=3" defer></script>
-</body>
-</html>
-  <script defer src="../assets/js/gimnasio-progreso.js?v=2"></script>
+<script defer src="../assets/js/gimnasio-progreso.js?v=2"></script>
   <script>
     fetch("gimnasio/datos/reto-diario.json").then(function (r) { return r.json(); }).then(function (d) {
       var el = document.getElementById("piso-sello-reto");
@@ -400,7 +398,6 @@
       if (el && d.generado) el.textContent = "Ganga o Trampa juega con la valuación sellada de la casa, sellada el " + d.generado + (d.hora ? " a las " + d.hora : "") + ".";
     }).catch(function () {});
   </script>
-<script src="../assets/js/tema.js?v=7" defer></script>
 <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
     window.LOCALE = 'es';

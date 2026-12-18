@@ -1,5 +1,8 @@
 /* SIN JEFE (antes «Sal de la Carrera») — juego propio de la casa.
-   Lógica pura separada del DOM: la partida vive solo en memoria.
+   Lógica pura separada del DOM. La partida en curso se guarda en el
+   dispositivo tras cada jugada y se restaura al volver (18 dic 2026:
+   antes recargar la pagina reiniciaba a Mes 1 con $1,000 aunque la
+   pagina promete que lo guardado se guarda en el acto).
    El progreso de Juegos y retos (XP, racha e insignias) se guarda solo en
    este dispositivo, vía gimnasio-progreso.js; nada sale de aquí. */
 (function () {
@@ -124,8 +127,60 @@
   var p = null, nivelActual = "normal";
   function $(id) { return document.getElementById(id); }
   function dinero(n) { return "$" + Math.round(n).toLocaleString("es-MX"); }
+  /* ===== Persistencia local de la partida (18 dic 2026) =====
+     Se guardan los campos serializables; activos, ofertas y gustito
+     viajan por nombre y se rehidratan contra los catalogos. La funcion
+     aleatoria no se serializa: al restaurar nace una nueva sembrada
+     por nivel y mes — las ofertas del mes en curso quedan EXACTAS
+     (van guardadas) y las de meses futuros se generan al cerrar el
+     mes, como en una partida nueva. «Empezar de nuevo», «Jugar otra»
+     y cambiar de nivel borran el guardado y arrancan partida nueva. */
+  var CLAVE_PARTIDA = "jp-sin-jefe-v1";
+  function guardarPartida() {
+    if (!p) return;
+    try {
+      localStorage.setItem(CLAVE_PARTIDA, JSON.stringify({
+        nivel: p.nivel, mes: p.mes, efectivo: p.efectivo, sueldo: p.sueldo,
+        gastos: p.gastos, pasivo: p.pasivo, deuda: p.deuda,
+        activos: p.activos.map(function (a) { return a.nombre; }),
+        ofertas: p.ofertas.map(function (a) { return a.nombre; }),
+        gustito: p.gustito ? p.gustito.nombre : null,
+        gustitoResuelto: p.gustitoResuelto, terminada: p.terminada,
+        resultado: p.resultado, registro: p.registro,
+        xpRegistrado: !!p.xpRegistrado
+      }));
+    } catch (e) {}
+  }
+  function buscarPorNombre(lista, nombre) {
+    for (var i = 0; i < lista.length; i++) if (lista[i].nombre === nombre) return lista[i];
+    return null;
+  }
+  function restaurarPartida() {
+    try {
+      var crudo = localStorage.getItem(CLAVE_PARTIDA);
+      if (!crudo) return null;
+      var s = JSON.parse(crudo);
+      if (!s || !NIVELES[s.nivel] || typeof s.mes !== "number" || typeof s.efectivo !== "number") return null;
+      var cfg = NIVELES[s.nivel];
+      var q = {
+        nivel: s.nivel, cfg: cfg, mes: s.mes, efectivo: s.efectivo,
+        sueldo: s.sueldo, gastos: s.gastos, pasivo: s.pasivo, deuda: s.deuda,
+        activos: (s.activos || []).map(function (n) { return buscarPorNombre(ACTIVOS, n); }).filter(Boolean),
+        terminada: !!s.terminada, resultado: s.resultado || "",
+        alea: rng(cfg.semilla + s.mes * 131 + 17),
+        ofertas: (s.ofertas || []).map(function (n) { return buscarPorNombre(ACTIVOS, n); }).filter(Boolean),
+        gustito: s.gustito ? buscarPorNombre(GUSTITOS, s.gustito) : null,
+        gustitoResuelto: !!s.gustitoResuelto,
+        registro: Array.isArray(s.registro) ? s.registro : [],
+        xpRegistrado: !!s.xpRegistrado
+      };
+      if (!q.terminada && !q.gustito && !q.ofertas.length) return null;
+      return q;
+    } catch (e) { return null; }
+  }
   function pintar() {
     if (!p) return;
+    guardarPartida();
     $("gym-mes").textContent = Math.min(p.mes, p.cfg.mesesMax) + " de " + p.cfg.mesesMax;
     $("gym-efectivo").textContent = dinero(p.efectivo);
     $("gym-efectivo").className = p.efectivo < 0 ? "piso-negativo" : "";
@@ -170,6 +225,7 @@
       $("gym-debrief").innerHTML = "<strong>Para pensar:</strong> " + debrief(p);
       if (!p.xpRegistrado) {
         p.xpRegistrado = true;
+        guardarPartida(); /* la marca anti-doble-cobro queda guardada en el acto */
         if (window.Piso) {
           var xpGanado = p.resultado === "ganaste" ? 50 : 15;
           window.Piso.sumarXP(xpGanado);
@@ -181,7 +237,10 @@
       $("gym-acciones").hidden = true;
     } else { fin.hidden = true; $("gym-acciones").hidden = false; }
   }
-  function nueva() { p = crearPartida(nivelActual); pintar(); }
+  function nueva() {
+    try { localStorage.removeItem(CLAVE_PARTIDA); } catch (e) {}
+    p = crearPartida(nivelActual); pintar();
+  }
   document.querySelectorAll("[data-nivel]").forEach(function (b) {
     b.addEventListener("click", function () {
       nivelActual = b.getAttribute("data-nivel");
@@ -193,5 +252,16 @@
   $("gym-pagar-tarjeta").addEventListener("click", function () { pagarTarjeta(p); pintar(); });
   $("gym-reiniciar").addEventListener("click", nueva);
   $("gym-otra").addEventListener("click", nueva);
-  nueva();
+  /* Al entrar: si hay partida guardada, se restaura tal cual (mes,
+     efectivo, activos, ofertas y bitacora); si no, partida nueva. */
+  var guardadaSJ = restaurarPartida();
+  if (guardadaSJ) {
+    nivelActual = guardadaSJ.nivel;
+    document.querySelectorAll("[data-nivel]").forEach(function (x) {
+      x.setAttribute("aria-pressed", String(x.getAttribute("data-nivel") === nivelActual));
+    });
+    p = guardadaSJ; pintar();
+  } else {
+    nueva();
+  }
 })();

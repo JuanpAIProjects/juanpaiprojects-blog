@@ -11,6 +11,14 @@
    preferencia vive en data-tema-pref. */
 (function () {
   "use strict";
+  /* GUARDA ANTI-DOBLE-EJECUCION (18 dic 2026): varias paginas del
+     gimnasio traian tema.js DOS veces (un bloque de scripts repetido
+     tras el primer </html>), y el handler del engrane se enlazaba
+     dos veces: un clic abria el panel y el segundo handler lo cerraba
+     en el mismo clic — el engrane «no abria nunca». Con esta guarda
+     la segunda ejecucion no hace nada, haya o no duplicado. */
+  if (window.__jpTemaListo) return;
+  window.__jpTemaListo = 1;
   function actual() {
     try { return localStorage.getItem("jp-tema") || "sistema"; } catch (e) { return "sistema"; }
   }

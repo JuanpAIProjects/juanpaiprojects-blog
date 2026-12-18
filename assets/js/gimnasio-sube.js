@@ -82,6 +82,38 @@
   function $(id) { return document.getElementById(id); }
   var rondas = [], actual = 0, aciertos = 0, respondidas = 0, puntos = 0;
   var apuestaActual = 25, apuestasSesion = [], esReto = false, duelo = null, sesionRegistrada = false;
+  /* PERSISTENCIA DE SESION (18 dic 2026): la sesion en curso se guarda
+     en el dispositivo tras cada ronda (clave por modo + sello del
+     archivo de datos + firma de las rondas) y se restaura al volver:
+     antes recargar la pagina reiniciaba la sesion a 0/0 aunque el XP
+     global si se guardaba. Restaurar NUNCA vuelve a cobrar XP ni a
+     registrar la apuesta: revelar(..., true) solo repinta. El duelo
+     por enlace no se persiste (su estado vive en el propio enlace).
+     «Empezar de nuevo» (to-reintentar) borra el guardado. */
+  var CLAVE_SESION = "jp-toro-v1";
+  var claveSesionActual = null;
+  function guardarSesion(fase, eleccion) {
+    if (!claveSesionActual) return;
+    try {
+      localStorage.setItem(CLAVE_SESION, JSON.stringify({
+        clave: claveSesionActual, actual: actual, aciertos: aciertos,
+        respondidas: respondidas, puntos: puntos,
+        apuestasSesion: apuestasSesion, apuestaActual: apuestaActual,
+        sesionRegistrada: sesionRegistrada, fase: fase,
+        eleccion: eleccion || null
+      }));
+    } catch (e) {}
+  }
+  function leerSesion() {
+    try {
+      var crudo = localStorage.getItem(CLAVE_SESION);
+      var s = crudo ? JSON.parse(crudo) : null;
+      return (s && s.clave === claveSesionActual) ? s : null;
+    } catch (e) { return null; }
+  }
+  function borrarSesion() {
+    try { localStorage.removeItem(CLAVE_SESION); } catch (e) {}
+  }
   function dibujar(serie, siguiente) {
     var cv = $("to-grafica"); if (!cv || !cv.getContext) return;
     var ctx = cv.getContext("2d");
@@ -124,16 +156,18 @@
     pintarMarcador();
     dibujar(r.serie, null);
   }
-  function revelar(eleccion) {
+  function revelar(eleccion, restaurando) {
     var r = rondas[actual];
     var ok = acierto(r, eleccion);
     var delta = puntosApuesta(apuestaActual, ok);
-    puntos += delta; respondidas++; if (ok) aciertos++;
-    apuestasSesion.push({ apuesta: apuestaActual, acierto: ok });
     var xp = 0;
-    if (window.Piso) {
-      window.Piso.aplicarApuesta(apuestaActual, ok);
-      xp = window.Piso.sumarXP(xpRonda(apuestaActual, ok));
+    if (!restaurando) {
+      puntos += delta; respondidas++; if (ok) aciertos++;
+      apuestasSesion.push({ apuesta: apuestaActual, acierto: ok });
+      if (window.Piso) {
+        window.Piso.aplicarApuesta(apuestaActual, ok);
+        xp = window.Piso.sumarXP(xpRonda(apuestaActual, ok));
+      }
     }
     dibujar(r.serie, r.serie_siguiente);
     $("to-eleccion").hidden = true;
@@ -149,12 +183,15 @@
       " el " + fechaHumana(r.fecha_corte) + " y en $" + r.cierre_siguiente + " el " + fechaHumana(r.fecha_siguiente) +
       ": " + (r.pct_real > 0 ? "+" : "") + r.pct_real + "% en las 5 " + (r.leyenda ? "semanas" : "sesiones") + " siguientes. Fuente: " + r.fuente + "." + (r.leyenda ? " RONDA LEYENDA: era " + r.evento + ". " + (r.desenlace || "") : "");
     $("to-debrief").innerHTML = "<strong>Para pensar:</strong> " + reflexion(r, eleccion, ok);
-    $("to-xp-nota").textContent = window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de Juegos y retos con esta ronda." : "";
+    $("to-xp-nota").textContent = restaurando
+      ? "Sesion restaurada: esta ronda ya sumo su XP cuando la jugaste."
+      : (window.Piso ? "Sumaste " + xpRonda(apuestaActual, ok) + " XP de Juegos y retos con esta ronda." : "");
     var enlace = $("to-semaforo");
     enlace.href = "/analisis/cara-o-barata?s=" + encodeURIComponent(r.ticker);
     enlace.textContent = "Ver si " + r.empresa + " (" + r.ticker + ") está cara o barata en el semáforo de la casa";
     $("to-siguiente").textContent = actual + 1 < rondas.length ? "Jugar la siguiente ronda" : "Ver mi marcador y mi calibración";
     pintarMarcador();
+    if (!restaurando) guardarSesion("revelada", eleccion);
   }
   function pintarCalibracion(contenedor, lista, titulo) {
     if (!window.Piso) { contenedor.innerHTML = ""; return; }
@@ -170,6 +207,7 @@
     contenedor.innerHTML = html;
   }
   function terminar() {
+    guardarSesion("fin", null);
     $("to-revelado").hidden = true; $("to-eleccion").hidden = true;
     var fin = $("to-fin"); fin.hidden = false;
     $("to-fin-txt").textContent = "Marcador final: " + aciertos + " aciertos de " + rondas.length + " rondas y " +
@@ -191,7 +229,7 @@
     }
   }
   function siguiente() {
-    if (actual + 1 < rondas.length) { actual++; mostrarRonda(); } else terminar();
+    if (actual + 1 < rondas.length) { actual++; guardarSesion("jugando", null); mostrarRonda(); } else terminar();
   }
   function crearDuelo() {
     var datos = {
@@ -228,6 +266,28 @@
       }
       actual = 0; aciertos = 0; respondidas = 0; puntos = 0; apuestasSesion = []; sesionRegistrada = false;
       $("to-fin").hidden = true;
+      /* Restaurar la sesion guardada de ESTE modo y ESTE archivo de
+         datos, si la firma de rondas coincide; si no, sesion nueva. */
+      claveSesionActual = (modo === "duelo" || !rondas.length) ? null
+        : modo + "|" + (d.fecha || d.generado || "") + "|" +
+          rondas.map(function (x) { return x.ticker + "@" + x.fecha_corte; }).join(",");
+      var guardada = leerSesion();
+      if (guardada) {
+        actual = Math.min(guardada.actual || 0, rondas.length - 1);
+        aciertos = guardada.aciertos || 0;
+        respondidas = guardada.respondidas || 0;
+        puntos = guardada.puntos || 0;
+        apuestasSesion = Array.isArray(guardada.apuestasSesion) ? guardada.apuestasSesion : [];
+        apuestaActual = guardada.apuestaActual || 25;
+        sesionRegistrada = !!guardada.sesionRegistrada;
+        document.querySelectorAll("[data-apuesta]").forEach(function (x) {
+          x.setAttribute("aria-pressed", String(+x.getAttribute("data-apuesta") === apuestaActual));
+        });
+        if (guardada.fase === "fin") { mostrarRonda(); terminar(); return; }
+        mostrarRonda();
+        if (guardada.fase === "revelada" && guardada.eleccion) revelar(guardada.eleccion, true);
+        return;
+      }
       mostrarRonda();
     }).catch(function () { $("to-error").hidden = false; });
   }
@@ -241,7 +301,7 @@
   $("to-oso").addEventListener("click", function () { revelar("bajo"); });
   $("to-siguiente").addEventListener("click", siguiente);
   $("to-duelo-crear").addEventListener("click", crearDuelo);
-  $("to-reintentar").addEventListener("click", function () { cargar("/gimnasio/datos/rondas.json", "normal"); });
+  $("to-reintentar").addEventListener("click", function () { borrarSesion(); cargar("/gimnasio/datos/rondas.json", "normal"); });
   /* GUIÑO OG (13 dic 2026): Konami en escritorio o 7 toques al marcador
      en móvil despiertan UNA ronda retro en cinta de papel (la leyenda de
      la semana, con la estética de las cintas de ticker). Al terminar la
