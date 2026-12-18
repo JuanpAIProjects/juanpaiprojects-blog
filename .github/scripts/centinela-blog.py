@@ -398,6 +398,25 @@ def main():
     except Exception as e:
         avisos.append(f"Puerta casas/desborde no corrió: {str(e)[:80]}")
 
+
+    # PUERTA MOVEDORAS (18 dic 2026, Suma 3): toda entrada de
+    # movimientos.json trae porqué verificado — fuente y enlace, y
+    # jamás la plantilla «sin noticia confirmada» ni un titular sin
+    # resumir en la voz de la casa.
+    try:
+        mv = json.loads((RAIZ / "movimientos.json").read_text(encoding="utf-8"))
+        malas = []
+        for m in mv.get("movimientos", []):
+            pq = m.get("por_que_hoy") or {}
+            if (not pq.get("fuente") or not pq.get("url")
+                    or "Sin noticia confirmada" in (pq.get("texto") or "")):
+                malas.append(m.get("simbolo"))
+        if malas:
+            criticos.append(f"Movedoras sin porqué verificado: {malas[:6]}")
+        chequeos["movimientos_puerta"] = {"malas": malas}
+    except Exception as e:
+        avisos.append(f"Puerta movedoras no corrió: {str(e)[:80]}")
+
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "hora_mx": ahora.astimezone(MX).strftime("%Y-%m-%d %H:%M"),

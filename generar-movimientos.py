@@ -24,6 +24,9 @@ Fuentes (solo las de la casa, cero fuentes nuevas):
       * company-news: el «por qué hoy» de cada uno de los 10 elegidos.
       * profile: nombre e industria (base del «qué hace» cacheable).
       * earnings: EPS reales por trimestre para valuacion.json.
+  - Google News RSS (sin llave — la misma ruta auditada de «Hoy en…»):
+    el «por qué» cuando Finnhub no está (en el runner público la llave
+    no vive por diseño) o no trae titular válido del día.
 
 SCORE (transparente, el mismo texto viaja en el campo `metodo` del JSON):
   score = 100 × (0.40 × rel_n + 0.35 × mov_n + 0.25 × vol_n), donde
@@ -46,8 +49,12 @@ Honestidad de sellos (§10.13/§10.21):
     sesión «en curso» de noche.
   - 429 de Yahoo = ALTO TOTAL: el script aborta con error claro y no
     escribe ningún archivo (la corrida no reintenta por otra ruta).
-  - Si Finnhub falla para un símbolo, su «por qué hoy» queda «Sin noticia
-    confirmada hoy en las fuentes de la casa» — jamás se inventa una.
+  - PUERTA DE NOTICIA VERIFICADA (18 dic 2026): una empresa solo entra
+    a la tabla con noticia verificada — titular que LA NOMBRA (guardia
+    anti-titular-cruzado, caso NVDA/Arqit), fuente y enlace legible.
+    Sin porqué verificado no hay entrada; la plantilla «sin noticia
+    confirmada» ya no vive en esta tabla. Si ninguna candidata pasa,
+    no se escribe el archivo y la corrida cierra FALLÓ con recibo.
 """
 import json
 import math
@@ -55,8 +62,9 @@ import re
 import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -104,9 +112,11 @@ METODO = ("Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × "
           "escala logarítmica normalizado). Volumen relativo = volumen "
           "de hoy ÷ promedio de las 20 sesiones previas. Normalización "
           "0–1 entre los candidatos de las listas públicas de Yahoo "
-          "(más activos, ganadoras y perdedoras del día). Con mezcla "
-          "garantizada: al menos 2 ganadoras y 2 perdedoras si las "
-          "listas las traen.")
+          "(más activos, ganadoras y perdedoras del día). Y PUERTA DE "
+          "NOTICIA (18 dic 2026): la empresa solo entra si trae "
+          "noticia verificada del día — titular que la nombra, con "
+          "fuente y enlace; sin porqué verificado, no entra, y la "
+          "tabla puede traer menos de 10.")
 
 # «Qué hace» curado de la casa para símbolos comunes (1 línea, español).
 QUE_HACE = {
@@ -440,76 +450,167 @@ def que_hace_de(simbolo, nombre, industria, cache):
     return texto
 
 
-def noticia_de(simbolo, sesion):
-    """«Por qué hoy» desde Finnhub company-news (la noticia de HOY, ET)."""
+_GENERICA = {"inc", "corp", "corporation", "company", "group",
+             "holdings", "holding", "the", "and", "class", "ltd",
+             "plc", "sa", "nv", "ag", "co", "new", "stock"}
+
+
+def _tokens_empresa(simbolo, nombre):
+    toks = set()
+    if simbolo:
+        toks.add(simbolo.lower())
+    for p in re.split(r"[^A-Za-zÀ-ÿ0-9]+", (nombre or "").lower()):
+        if len(p) >= 4 and p not in _GENERICA:
+            toks.add(p)
+    return toks
+
+
+def _nombra_empresa(titular, simbolo, nombre):
+    """GUARDIA ANTI-TITULAR-CRUZADO (18 dic 2026, caso NVDA/Arqit): un
+    titular solo es de ESTA empresa si la nombra a ella o a su símbolo.
+    Finnhub a veces pega como company-news el titular de otra."""
+    t = (titular or "").lower()
+    return any(re.search(r"(?<![a-z0-9])" + re.escape(tok) + r"(?![a-z0-9])", t)
+               for tok in _tokens_empresa(simbolo, nombre))
+
+
+def _elegir(items, simbolo, nombre):
+    for it in items:
+        if _nombra_empresa(it.get("headline"), simbolo, nombre):
+            return it
+    return None
+
+
+_CAUSALES = ("surge", "soar", "jump", "rally", "climb", "spike", "gain",
+             "rose", "rise", "fall", "drop", "plunge", "sink", "tumble",
+             "slide", "slid", "beat", "tops", "miss", "guidance",
+             "outlook", "upgrade", "downgrade", "price target", "fda",
+             "acquir", "merger", "lawsuit", "probe", "buyback",
+             "dividend", "split", "launch", "unveil", "earnings",
+             "revenue", "profit", "record", "approval", "trial",
+             "data", "update", "opportunity", "deal", "contract",
+             "wins", "lands", "signs", "expands", "partnership")
+
+
+def _es_causal(titulo):
+    tl = (titulo or "").lower()
+    return any(m in tl for m in _CAUSALES)
+
+
+def noticia_rss(simbolo, nombre, sesion):
+    """Ruta SIN LLAVE: Google News RSS (la ruta auditada de «Hoy en…»).
+    Es la ruta del runner público, donde la llave de Finnhub no vive
+    por diseño. Ventana de la sesión: desde el cierre anterior
+    (16:00 ET del día previo — la noticia tras el cierre ES la
+    noticia de esta sesión) hasta el fin de la sesión. Gana el
+    titular causal más reciente que nombre a la empresa; la fecha
+    previa al día de la sesión viaja declarada en la fuente."""
+    import xml.etree.ElementTree as ETXML
+    toks = [x for x in _tokens_empresa(simbolo, nombre)
+            if x != simbolo.lower()]
+    consultas = [f'"{simbolo}" stock'] + ([f'"{toks[0]}" stock'] if toks else [])
+    ini = (datetime.strptime(sesion, "%Y-%m-%d") - timedelta(days=1)).replace(
+        hour=16, minute=0, tzinfo=ET)
+    fin = datetime.strptime(sesion, "%Y-%m-%d").replace(
+        hour=23, minute=59, tzinfo=ET)
+    vistos, items = set(), []
+    for q in consultas:
+        url = ("https://news.google.com/rss/search?q=" +
+               urllib.parse.quote(q) + "&hl=en-US&gl=US&ceid=US:en")
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=25) as r:
+                raiz = ETXML.fromstring(r.read())
+        except Exception as exc:
+            print(f"  rss falló {simbolo}: {str(exc)[:100]}")
+            continue
+        for item in raiz.iter("item"):
+            titulo = (item.findtext("title") or "").strip()
+            enlace = (item.findtext("link") or "").strip()
+            if not titulo or not enlace or titulo in vistos:
+                continue
+            vistos.add(titulo)
+            fuente_el = item.find("source")
+            fuente = ((fuente_el.text or "").strip() if fuente_el is not None
+                      else "Google News")
+            try:
+                f = datetime.strptime((item.findtext("pubDate") or "")[:25].strip(),
+                                      "%a, %d %b %Y %H:%M:%S")
+                f = f.replace(tzinfo=timezone.utc).astimezone(ET)
+            except Exception:
+                continue
+            if not (ini <= f <= fin):
+                continue
+            if not _nombra_empresa(titulo, simbolo, nombre):
+                continue
+            items.append((f, titulo, fuente, enlace))
+    if not items:
+        return None
+    causales = [x for x in items if _es_causal(x[1])]
+    pool = causales or items
+    pool.sort(key=lambda x: x[0], reverse=True)
+    f, titulo, fuente, enlace = pool[0]
+    if f.strftime("%Y-%m-%d") != sesion:
+        fuente = f"{fuente} · {f.strftime('%d/%m')}"
+    return {"texto": titulo, "fuente": fuente, "url": enlace,
+            "_titular": titulo, "_rss": True}
+
+
+def noticia_de(simbolo, sesion, nombre=None):
+    """«Por qué hoy» verificado. Orden de rutas: (1) Google News RSS
+    — titular causal de la ventana de la sesión, con medio y enlace
+    reales; (2) Finnhub company-news con la guardia de nombre (del
+    día, o la caza ampliada con su fecha declarada) — su «url» es el
+    endpoint de su API, así que una entrada solo-Finnhub queda sin
+    enlace y la PUERTA de main() la deja fuera, nombrada."""
+    rss = noticia_rss(simbolo, nombre, sesion)
+    if rss:
+        return rss
     desde = (datetime.strptime(sesion, "%Y-%m-%d") - timedelta(days=1))
     hasta = (datetime.strptime(sesion, "%Y-%m-%d") + timedelta(days=1))
-    items = finnhub("company-news", simbolo,
-                    "--from", desde.strftime("%Y-%m-%d"),
-                    "--to", hasta.strftime("%Y-%m-%d"))
+    try:
+        items = finnhub("company-news", simbolo,
+                        "--from", desde.strftime("%Y-%m-%d"),
+                        "--to", hasta.strftime("%Y-%m-%d"))
+    except Exception:
+        items = None
     de_hoy = []
     for it in items or []:
         ts = it.get("datetime")
         if not ts:
             continue
-        fecha = datetime.fromtimestamp(ts, ET).strftime("%Y-%m-%d")
-        if fecha == sesion and it.get("headline"):
+        if datetime.fromtimestamp(ts, ET).strftime("%Y-%m-%d") == sesion and it.get("headline"):
             de_hoy.append(it)
-    if not de_hoy:
-        # CAZA AMPLIADA (15 dic 2026, adenda A — «ninguna búsqueda se
-        # rinde»): segunda pasada con ventana de 10 días hacia atrás;
-        # la causa puede preceder al movimiento (resultados o guía de
-        # días antes que el mercado sigue digiriendo).
+    de_hoy.sort(key=lambda x: x["datetime"], reverse=True)
+    top = _elegir(de_hoy, simbolo, nombre)
+    if top:
+        return {"texto": top["headline"], "fuente": top.get("source"),
+                "url": top.get("url"), "_titular": top["headline"]}
+    try:
         desde2 = (datetime.strptime(sesion, "%Y-%m-%d") - timedelta(days=10))
         items2 = finnhub("company-news", simbolo,
                          "--from", desde2.strftime("%Y-%m-%d"),
                          "--to", hasta.strftime("%Y-%m-%d"))
-        previos = []
-        for it in items2 or []:
-            ts = it.get("datetime")
-            if not ts:
-                continue
-            fecha = datetime.fromtimestamp(ts, ET).strftime("%Y-%m-%d")
-            if fecha <= sesion and it.get("headline"):
-                previos.append(it)
-        if not previos:
-            return {"texto": SIN_NOTICIA, "fuente": None, "url": None}
-        previos.sort(key=lambda x: x["datetime"], reverse=True)
-        top2 = previos[0]
-        return {"texto": top2["headline"], "fuente": top2.get("source"),
+    except Exception:
+        items2 = None
+    previos = []
+    for it in items2 or []:
+        ts = it.get("datetime")
+        if not ts:
+            continue
+        f = datetime.fromtimestamp(ts, ET).strftime("%Y-%m-%d")
+        if f < sesion and it.get("headline"):
+            previos.append(it)
+    previos.sort(key=lambda x: x["datetime"], reverse=True)
+    top2 = _elegir(previos, simbolo, nombre)
+    if top2:
+        f2 = datetime.fromtimestamp(top2["datetime"], ET).strftime("%Y-%m-%d")
+        fuente2 = top2.get("source") or "Finnhub"
+        return {"texto": top2["headline"],
+                "fuente": f"{fuente2} · {f2[8:10]}/{f2[5:7]}",
                 "url": top2.get("url"), "_titular": top2["headline"],
                 "_ampliada": True}
-    de_hoy.sort(key=lambda x: x["datetime"], reverse=True)
-    top = de_hoy[0]
-    return {"texto": top["headline"], "fuente": top.get("source"),
-            "url": top.get("url"), "_titular": top["headline"]}
-
-
-def lectura_datos(c):
-    """«Por qué se mueve» cuando NO hay noticia confirmada: lectura
-    honesta de los datos (nunca una causa inventada). Compara el
-    movimiento contra el mercado (SPY) y contra su propio volumen:
-    arrastre general vs. movimiento propio, dicho como lo que es."""
-    var = c["variacion_dia_pct"]
-    rel = c["volumen_relativo"]
-    mkt = c.get("var_mercado")
-    direccion = "sube" if (var or 0) >= 0 else "cae"
-    texto = (f"Sin noticia confirmada hoy en las fuentes de la casa, y aun "
-             f"así se mueve fuerte: {direccion} {abs(var):.2f}% con un "
-             f"volumen de {rel}× su promedio de 20 días. ")
-    if mkt is not None:
-        if (var or 0) * mkt > 0 and abs(var or 0) <= 1.5 * abs(mkt) + 1:
-            texto += (f"El mercado en conjunto va {mkt:+.2f}% hoy: buena "
-                      f"parte de este movimiento es arrastre general, no "
-                      f"una historia propia de la empresa.")
-        else:
-            texto += (f"El mercado en conjunto va {mkt:+.2f}% hoy, así que "
-                      f"esto es movimiento propio: cuando una acción se "
-                      f"mueve así, con este volumen y sin titular público, "
-                      f"suele haber posicionamiento fuerte detrás. La casa "
-                      f"lo deja en vigilancia con los datos a la vista — "
-                      f"no inventa la causa.")
-    return {"texto": texto, "fuente": None, "url": None}
+    return {"texto": SIN_NOTICIA, "fuente": None, "url": None}
 
 
 def normalizar(valores):
@@ -590,36 +691,6 @@ def puntuar(candidatos):
     return candidatos
 
 
-def garantizar_mezcla(ordenados):
-    """Top 10 con al menos 2 ganadoras y 2 perdedoras, si existen fuera."""
-    top = ordenados[:10]
-    resto = ordenados[10:]
-
-    def signo(c):
-        v = c["variacion_dia_pct"] or 0
-        return 1 if v > 0 else (-1 if v < 0 else 0)
-
-    for buscado in (1, -1):
-        while sum(1 for c in top if signo(c) == buscado) < 2:
-            entran = [c for c in resto if signo(c) == buscado]
-            if not entran:
-                break
-            # Sale la de menor score del top que NO sea del signo buscado
-            # y que no deje al otro signo bajo su mínimo (índice > 0).
-            salen = [c for c in top[1:] if signo(c) != buscado]
-            if not salen:
-                break
-            sale = min(salen, key=lambda c: c["score"])
-            entra = max(entran, key=lambda c: c["score"])
-            top.remove(sale)
-            resto.remove(entra)
-            resto.append(sale)
-            top.append(entra)
-            top.sort(key=lambda c: c["score"], reverse=True)
-    top.sort(key=lambda c: c["score"], reverse=True)
-    return top
-
-
 def main():
     ahora = datetime.now(CST)
     hoy_et = datetime.now(ET).strftime("%Y-%m-%d")
@@ -646,7 +717,6 @@ def main():
         print(f"  chart falló {sim}: {motivo}")
 
     ordenados = puntuar(candidatos)
-    top = garantizar_mezcla(ordenados)
     cerrados = (sesion != hoy_et)
     if not cerrados:
         # CIERRE REAL (14 dic 2026, noche): si la corrida es DESPUÉS
@@ -662,11 +732,35 @@ def main():
         if (ahora_et.hour, ahora_et.minute) >= (cierre_h, 0):
             cerrados = True
 
+    # PUERTA DE NOTICIA VERIFICADA (18 dic 2026): ver el docstring.
+    # Se recorre el ranking por score; sin porqué verificado del día
+    # (titular que nombra a la empresa + fuente + enlace legible) la
+    # empresa NO entra. La mezcla por signo cede ante la puerta.
     entradas = []
-    sin_porque = []
-    for i, c in enumerate(top, start=1):
+    top = []
+    rechazadas = []
+    for c in ordenados:
+        if len(entradas) >= 10:
+            break
         sim = c["simbolo"]
         nombre = c.get("nombre_lista") or sim
+        try:
+            noticia = noticia_de(sim, sesion, nombre)
+        except Exception as exc:
+            print(f"  noticia falló {sim}: {str(exc)[:120]}")
+            noticia = {"texto": SIN_NOTICIA, "fuente": None, "url": None}
+        if noticia.get("_titular"):
+            noticia["texto"] = resumir_titular(
+                noticia.pop("_titular"), sim,
+                c["variacion_dia_pct"], c["volumen_relativo"])
+        url_n = noticia.get("url") or ""
+        if (noticia.get("texto") == SIN_NOTICIA
+                or not noticia.get("fuente") or not url_n
+                or "finnhub.io" in url_n):
+            rechazadas.append(sim)
+            print(f"  PUERTA: {sim} fuera — sin noticia verificada del "
+                  f"día con fuente y enlace")
+            continue
         industria = None
         try:
             perfil = finnhub("profile", sim)
@@ -678,37 +772,9 @@ def main():
         except Exception as exc:
             print(f"  profile falló {sim}: {str(exc)[:120]}")
         que_hace = que_hace_de(sim, nombre, industria, cache)
-        try:
-            noticia = noticia_de(sim, sesion)
-        except Exception as exc:
-            print(f"  company-news falló {sim}: {str(exc)[:120]}")
-            noticia = {"texto": SIN_NOTICIA, "fuente": None, "url": None}
-        if noticia.get("texto") == SIN_NOTICIA:
-            noticia = lectura_datos(c)
-        if noticia.get("_titular"):
-            noticia["texto"] = resumir_titular(
-                noticia.pop("_titular"), sim,
-                c["variacion_dia_pct"], c["volumen_relativo"])
-        if noticia.get("texto") == SIN_NOTICIA:
-            noticia = lectura_datos(c)
-        # PUERTA DE PORQUÉ (15 dic 2026, auditoría de cierre): un
-        # «porqué» que solo repite el dato («Sube 11.50% en la sesión,
-        # con volumen de 9.4×…») NO es un porqué. Si el texto final es
-        # exactamente esa repetición, la tarjeta cae a la lectura
-        # honesta de datos — jamás sale la repetición disfrazada.
-        if re.fullmatch(r"(Sube|Cae) [\d.,]+% en la sesión(, con volumen de [\d.,]+× su promedio de 20 días)?\.",
-                        (noticia.get("texto") or "").strip()):
-            noticia = lectura_datos(c)
-        if not noticia.get("fuente"):
-            sin_porque.append(sim)
-        if noticia.get("url") and "finnhub.io" in noticia["url"]:
-            # Finnhub devuelve su propia URL de API como «url» del
-            # ítem: no es un artículo legible para el visitante (es
-            # un endpoint con llave). Se conserva la FUENTE nombrada
-            # y se quita el enlace: la tarjeta jamás enlaza a la API.
-            noticia["url"] = None
+        top.append(c)
         entradas.append({
-            "rango": i,
+            "rango": len(entradas) + 1,
             "simbolo": sim,
             "nombre": nombre,
             "precio": c["precio"],
@@ -721,15 +787,21 @@ def main():
             "listas": c["listas"],
             "por_que_hoy": {"texto": noticia["texto"],
                             "fuente": noticia["fuente"],
-                            "url": noticia["url"]},
+                            "url": url_n},
             "que_hace": que_hace,
         })
-        print(f"#{i} {sim}: score {c['score']} · ${c['precio']} · "
-              f"{c['variacion_dia_pct']}% · vol {c['volumen']} "
-              f"({c['volumen_relativo']}× prom20)")
+        print(f"#{len(entradas)} {sim}: score {c['score']} · "
+              f"${c['precio']} · {c['variacion_dia_pct']}% · "
+              f"vol {c['volumen']} ({c['volumen_relativo']}× prom20) · "
+              f"porqué: {noticia['fuente']}")
 
     cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=1),
                           encoding="utf-8")
+    if not entradas:
+        print("FALLÓ PUERTA: ninguna candidata trajo noticia verificada "
+              "del día; NO se escribe movimientos.json (queda la "
+              "sesión anterior, rotulada con su fecha).")
+        return 2
     doc = {
         "generado": ahora.strftime("%Y-%m-%d"),
         "hora": ahora.strftime("%H:%M"),
@@ -738,21 +810,21 @@ def main():
         "rotulo": (f"Última sesión cerrada: {sesion}" if cerrados
                    else f"Datos de la sesión de hoy, en curso · {sesion}"),
         "metodo": METODO,
+        "puerta": (f"{len(entradas)} empresas con noticia verificada "
+                   f"del día; {len(rechazadas)} candidatas por "
+                   f"movimiento quedaron fuera por no traer porqué "
+                   f"verificado con fuente y enlace."),
         "fuente": ("Listas públicas y gráficos diarios de Yahoo Finance; "
-                   "noticias y perfiles de Finnhub"),
+                   "noticias de Finnhub y Google News, siempre con el "
+                   "titular nombrando a la empresa"),
         "movimientos": entradas,
     }
     (RAIZ / "movimientos.json").write_text(
         json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"movimientos.json escrito: {len(entradas)} entradas · "
           f"sesión {sesion} · mercadosCerrados={cerrados} · "
-          f"#1 = {entradas[0]['simbolo']}")
-    if sin_porque:
-        print(f"FALLA NOMBRADA: porqué sin verificar en "
-              f"{len(sin_porque)} de {len(entradas)} tarjetas "
-              f"({', '.join(sin_porque)}) — se pinta solo la lectura "
-              f"de datos, sin causa inventada; se reintenta por otra "
-              f"ruta en la próxima corrida.")
+          f"#1 = {entradas[0]['simbolo']} · fuera por la puerta: "
+          f"{len(rechazadas)} ({', '.join(rechazadas[:12])})")
 
     escribir_valuacion(top, candidatos, ahora, sesion)
     escribir_semana(candidatos, ahora, sesion)
