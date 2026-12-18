@@ -11,7 +11,12 @@
    "estado": "Aguascalientes",
    "poblacion": 1425607,
    "consulta": "\"Aguascalientes\" México",
-   "fuentes_locales": [],
+   "fuentes_locales": [
+    "oem.com.mx",
+    "lja.mx",
+    "binoticias.com",
+    "desdelared.com.mx"
+   ],
    "nombre_en": "Aguascalientes"
   },
   {
@@ -41,7 +46,11 @@
    "estado": "Campeche",
    "poblacion": 928363,
    "consulta": "\"Campeche\" México",
-   "fuentes_locales": [],
+   "fuentes_locales": [
+    "poresto.com",
+    "lajornadamaya.mx",
+    "larevista.com.mx"
+   ],
    "nombre_en": "Campeche"
   },
   {
@@ -231,7 +240,12 @@
    "estado": "Quintana Roo",
    "poblacion": 1857985,
    "consulta": "\"Quintana Roo\" México",
-   "fuentes_locales": [],
+   "fuentes_locales": [
+    "poresto.com",
+    "sipse.com",
+    "lajornadamaya.mx",
+    "quintanaroohoy.com"
+   ],
    "nombre_en": "Quintana Roo"
   },
   {
@@ -261,7 +275,12 @@
    "estado": "Sonora",
    "poblacion": 2944840,
    "consulta": "\"Sonora\" México",
-   "fuentes_locales": [],
+   "fuentes_locales": [
+    "proyectopuente.com.mx",
+    "expreso.com.mx",
+    "oem.com.mx",
+    "elimparcial.com"
+   ],
    "nombre_en": "Sonora"
   },
   {
@@ -291,7 +310,11 @@
    "estado": "Tlaxcala",
    "poblacion": 1342977,
    "consulta": "\"Tlaxcala\" México",
-   "fuentes_locales": [],
+   "fuentes_locales": [
+    "oem.com.mx",
+    "e-tlaxcala.mx",
+    "gentetlx.com.mx"
+   ],
    "nombre_en": "Tlaxcala"
   },
   {
@@ -494,7 +517,10 @@
     "novedadesdetabasco.com.mx",
     "poresto.net",
     "sipse.com",
-    "lucesdelsiglo.com"
+    "lucesdelsiglo.com",
+    "poresto.com",
+    "lajornadamaya.mx",
+    "quintanaroohoy.com"
    ],
    "nombre_en": "Cancun"
   },
@@ -545,7 +571,11 @@
    "consulta": "\"Hermosillo\" Sonora",
    "fuentes_locales": [
     "elimparcial.com",
-    "elsoldehermosillo.com.mx"
+    "elsoldehermosillo.com.mx",
+    "proyectopuente.com.mx",
+    "expreso.com.mx",
+    "oem.com.mx",
+    "primeraplana.digital"
    ],
    "nombre_en": "Hermosillo"
   },
@@ -693,7 +723,11 @@
    "poblacion": 97641,
    "consulta": "\"Tlaxcala (ciudad)\" Tlaxcala",
    "fuentes_locales": [
-    "elsoldetlaxcala.com.mx"
+    "elsoldetlaxcala.com.mx",
+    "oem.com.mx",
+    "e-tlaxcala.mx",
+    "gentetlx.com.mx",
+    "urbanopuebla.com.mx"
    ],
    "nombre_en": "Tlaxcala (city)"
   },
@@ -741,7 +775,10 @@
    "poblacion": 249623,
    "consulta": "\"Campeche (ciudad)\" Campeche",
    "fuentes_locales": [
-    "tribunacampeche.com"
+    "tribunacampeche.com",
+    "poresto.com",
+    "lajornadamaya.mx",
+    "larevista.com.mx"
    ],
    "nombre_en": "Campeche (city)"
   },
@@ -753,7 +790,12 @@
    "poblacion": 169028,
    "consulta": "\"Chetumal\" Quintana Roo",
    "fuentes_locales": [
-    "poresto.net"
+    "poresto.net",
+    "poresto.com",
+    "sipse.com",
+    "diariocambio22.mx",
+    "quintanaroohoy.com",
+    "palcoquintanarroense.com.mx"
    ],
    "nombre_en": "Chetumal"
   },
@@ -867,7 +909,12 @@
    "consulta": "\"Playa del Carmen\" Quintana Roo",
    "fuentes_locales": [
     "poresto.net",
-    "sipse.com"
+    "sipse.com",
+    "lajornadamaya.mx",
+    "palcoquintanarroense.com.mx",
+    "quintanaroohoy.com",
+    "elquintanarroense.com.mx",
+    "noticaribe.com.mx"
    ],
    "nombre_en": "Playa del Carmen"
   },
@@ -1208,7 +1255,12 @@
     "thehill.com",
     "time.com",
     "usatoday.com",
-    "valor.globo.com"
+    "valor.globo.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
    "poblacion": 216000000
   },
@@ -1236,9 +1288,18 @@
     "theglobeandmail.com",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 40000000
+   "poblacion": 40000000,
+   "alias": [
+    "Ottawa",
+    "Toronto"
+   ]
   },
   {
    "id": "reino-unido",
@@ -1264,9 +1325,22 @@
     "theguardian.com",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 67000000
+   "poblacion": 67000000,
+   "alias": [
+    "Londres",
+    "Inglaterra"
+   ],
+   "variantes": [
+    "Londres noticias",
+    "Inglaterra noticias"
+   ]
   },
   {
    "id": "francia",
@@ -1292,9 +1366,19 @@
     "rfi.fr",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "infobae.com"
    ],
-   "poblacion": 68000000
+   "poblacion": 68000000,
+   "alias": [
+    "París"
+   ],
+   "variantes": [
+    "París noticias"
+   ]
   },
   {
    "id": "alemania",
@@ -1320,9 +1404,16 @@
     "tagesschau.de",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 84000000
+   "poblacion": 84000000,
+   "alias": [
+    "Berlín"
+   ]
   },
   {
    "id": "italia",
@@ -1351,9 +1442,17 @@
     "repubblica.it",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 59000000
+   "poblacion": 59000000,
+   "alias": [
+    "Roma"
+   ]
   },
   {
    "id": "china",
@@ -1382,7 +1481,12 @@
     "thehill.com",
     "time.com",
     "usatoday.com",
-    "xinhuanet.com"
+    "xinhuanet.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
    "poblacion": 1412000000
   },
@@ -1410,9 +1514,17 @@
     "reuters.com",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 125000000
+   "poblacion": 125000000,
+   "alias": [
+    "Tokio"
+   ]
   },
   {
    "id": "india",
@@ -1438,9 +1550,17 @@
     "thehindu.com",
     "time.com",
     "timesofindia.indiatimes.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 1429000000
+   "poblacion": 1429000000,
+   "alias": [
+    "Nueva Delhi"
+   ]
   },
   {
    "id": "corea-del-sur",
@@ -1465,9 +1585,20 @@
     "reuters.com",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 51700000
+   "poblacion": 51700000,
+   "alias": [
+    "Seúl"
+   ],
+   "variantes": [
+    "Seúl noticias"
+   ]
   },
   {
    "id": "australia",
@@ -1492,9 +1623,18 @@
     "theguardian.com",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 26000000
+   "poblacion": 26000000,
+   "alias": [
+    "Sídney",
+    "Canberra"
+   ]
   },
   {
    "id": "israel",
@@ -1520,9 +1660,21 @@
     "thehill.com",
     "time.com",
     "timesofisrael.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 9700000
+   "poblacion": 9700000,
+   "alias": [
+    "Jerusalén",
+    "Tel Aviv"
+   ],
+   "variantes": [
+    "Jerusalén noticias"
+   ]
   },
   {
    "id": "ucrania",
@@ -1548,9 +1700,17 @@
     "reuters.com",
     "thehill.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 38000000
+   "poblacion": 38000000,
+   "alias": [
+    "Kiev"
+   ]
   },
   {
    "id": "rusia",
@@ -1575,9 +1735,20 @@
     "thehill.com",
     "themoscowtimes.com",
     "time.com",
-    "usatoday.com"
+    "usatoday.com",
+    "efe.com",
+    "dw.com",
+    "elpais.com",
+    "france24.com",
+    "infobae.com"
    ],
-   "poblacion": 144000000
+   "poblacion": 144000000,
+   "alias": [
+    "Moscú"
+   ],
+   "variantes": [
+    "Moscú noticias"
+   ]
   },
   {
    "id": "america-latina",
@@ -1620,6 +1791,10 @@
     "thehill.com",
     "time.com",
     "usatoday.com"
+   ],
+   "variantes": [
+    "Latinoamérica noticias",
+    "Latinoamérica"
    ]
   },
   {

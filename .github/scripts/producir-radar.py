@@ -61,8 +61,8 @@ def dominio_de(url):
         return ""
 
 
-def rss_url(consulta, idioma="es"):
-    q = urllib.parse.quote(consulta + " when:30d")
+def rss_url(consulta, idioma="es", dias=30):
+    q = urllib.parse.quote(consulta + f" when:{dias}d")
     if idioma == "en":
         return f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
     return f"https://news.google.com/rss/search?q={q}&hl=es-419&gl=MX&ceid=MX:es-419"
@@ -217,8 +217,12 @@ def _variantes(lugar):
     solo corren si una ventana queda bajo el mínimo (regla de
     Juanpa, 18 dic: semana y mes SIEMPRE con 3 piezas reales y no
     redundantes; en países y escalas mayores, hoy también — en
-    China o en un país entero algo pasa a diario)."""
-    nombre = lugar["nombre"]
+    China o en un país entero algo pasa a diario). El nombre de
+    CONSULTA es el nombre base: el de catálogo de los estados
+    lleva el sufijo « (estado)» para distinguirlos de su capital
+    en pantalla, y ese sufijo ENVENENA la búsqueda (la corrida
+    del 18 dic dejó 19 estados bajo el mínimo de hoy por esto)."""
+    nombre = lugar["nombre"].split(" (")[0]
     cand = []
     if lugar["tipo"] in ("estado", "ciudad"):
         cand.append(f'"{nombre}"')
@@ -226,6 +230,7 @@ def _variantes(lugar):
     cand.append(f"{nombre} gobierno OR economía OR política OR seguridad OR sociedad")
     if lugar["tipo"] in ("pais", "zona", "continente", "mundo"):
         cand.append(f"{nombre} noticias")
+    cand += list(lugar.get("variantes") or [])
     vistos, salida = set(), []
     for c in cand:
         if c != lugar["consulta"] and c not in vistos:
@@ -234,107 +239,101 @@ def _variantes(lugar):
 
 
 def producir_lugar(lugar, hoy, d_semana, d_mes):
+    """v3.2 (18 dic): cada ventana se busca con SU ventana de
+    Google News (when:1d/7d/30d). La v3.1 traía todo con when:30d
+    y el ranking de relevancia ENTERRABA lo de hoy entre 100
+    ítems viejos: Puebla (estado) salía con hoy=0 teniendo
+    noticias, y el resultado variaba entre corridas. Mínimos de
+    Juanpa: semana y mes con 3 en todos los lugares; hoy con 3
+    en estados y escalas mayores, y al menos 1 en ciudades cuando
+    lo hay. Sin relleno: lo que ni con todas las rondas aparece
+    queda nombrado en fallos_minimos."""
     permitidos = set(DOMINIOS_NACIONALES) | set(lugar.get("fuentes_locales") or [])
     intento = {"consulta": lugar["consulta"], "items_leidos": 0, "errores": []}
+    consultas = [lugar["consulta"]] + _variantes(lugar)
+    meta_hoy = 3 if (lugar["tipo"] in GRANDES or lugar["tipo"] == "estado") else 1
+    METAS = {"hoy": meta_hoy, "semana": 3, "mes": 3}
+    RANGOS = {"hoy": (hoy, hoy), "semana": (d_semana, hoy), "mes": (d_mes, hoy)}
+    DIAS = {"hoy": 1, "semana": 7, "mes": 30}
 
-    def clasificar(pool):
-        ventanas = {"hoy": [], "semana": [], "mes": []}
-        elegidas = []
-        for p in pool:
-            if any(misma_historia(p["titulo"], q["titulo"]) for q in elegidas):
-                continue
-            if p["fecha"] == hoy:
-                destino = "hoy"
-            elif p["fecha"] >= d_semana:
-                destino = "semana"
-            elif p["fecha"] >= d_mes:
-                destino = "mes"
-            else:
-                continue
-            if len(ventanas[destino]) >= TOPE:
-                continue
-            ventanas[destino].append(p)
-            elegidas.append(p)
-        return ventanas
-
-    def traer(consulta, idioma="es"):
+    def traer(consulta, dias, idioma="es"):
         try:
-            return piezas_de(leer_rss(rss_url(consulta, idioma)), permitidos)
+            return piezas_de(leer_rss(rss_url(consulta, idioma, dias)), permitidos)
         except Exception as e:
             intento["errores"].append(str(e)[:120])
             return []
 
-    pool = traer(lugar["consulta"])
-    intento["items_leidos"] = len(pool)
+    def elegir(pool, ventana, elegidas):
+        desde, hasta = RANGOS[ventana]
+        salida = []
+        for p in sorted(pool, key=lambda p: (p["fecha"], p["hora"]), reverse=True):
+            if not (desde <= p["fecha"] <= hasta):
+                continue
+            if ventana == "semana" and p["fecha"] == hoy:
+                continue
+            if ventana == "mes" and p["fecha"] >= d_semana:
+                continue
+            if any(misma_historia(p["titulo"], q["titulo"]) for q in elegidas + salida):
+                continue
+            salida.append(p)
+            if len(salida) >= TOPE:
+                break
+        return salida
 
-    def ordenar(po):
-        vistos, unico = set(), []
-        for p in sorted(po, key=lambda p: (p["fecha"], p["hora"]), reverse=True):
-            if p["url"] not in vistos:
-                vistos.add(p["url"]); unico.append(p)
-        return unico
-
-    def faltan(v):
-        return (len(v["semana"]) < 3 or len(v["mes"]) < 3
-                or (lugar["tipo"] in GRANDES and len(v["hoy"]) < 3)
-                or (lugar["tipo"] == "estado" and len(v["hoy"]) < 3))
-
-    ventanas = clasificar(ordenar(pool))
-    for consulta in _variantes(lugar):
-        if not faltan(ventanas):
-            break
-        intento["variantes"] = intento.get("variantes", 0) + 1
-        pool += traer(consulta)
-        intento["items_leidos"] = len(pool)
-        ventanas = clasificar(ordenar(pool))
-    if faltan(ventanas):
-        # Ronda anclada en sitios auditados (la que ya probó el
-        # inglés): densidad de lista blanca garantizada.
-        sitios = [d for d in DOMINIOS_NACIONALES if d in permitidos][:8]
-        if sitios:
-            q = lugar["nombre"] + " (" + " OR ".join("site:" + d for d in sitios) + ")"
-            intento["ronda_sitios"] = len(sitios)
-            # Puerta de relevancia de la ronda anclada: la búsqueda
-            # por sitio devuelve páginas donde el lugar solo se
-            # menciona de pasada (Italia → páginas de Meta en
-            # italiano); la pieza debe NOMBRAR al lugar en su
-            # titular para contar.
-            aguja = _sin_acentos(lugar["nombre"].split(" (")[0].lower())
-            pool += [p for p in traer(q)
-                     if aguja in _sin_acentos(p["titulo"].lower())]
-            intento["items_leidos"] = len(pool)
-            ventanas = clasificar(ordenar(pool))
-    intento["minimos"] = {"hoy": len(ventanas["hoy"]), "semana": len(ventanas["semana"]),
-                          "mes": len(ventanas["mes"])}
+    ventanas = {"hoy": [], "semana": [], "mes": []}
+    elegidas = []
+    for ventana in ("hoy", "semana", "mes"):
+        pool, vistos = [], set()
+        for q in consultas:
+            crudas = traer(q, DIAS[ventana])
+            intento["items_leidos"] += len(crudas)
+            for p in crudas:
+                if p["url"] not in vistos:
+                    vistos.add(p["url"]); pool.append(p)
+            ventanas[ventana] = elegir(pool, ventana, elegidas)
+            if len(ventanas[ventana]) >= METAS[ventana]:
+                break
+        if len(ventanas[ventana]) < METAS[ventana]:
+            sitios = [d for d in (list(lugar.get("fuentes_locales") or []) + sorted(DOMINIOS_NACIONALES)) if d in permitidos][:8]
+            if sitios:
+                q = lugar["nombre"].split(" (")[0] + " (" + " OR ".join("site:" + d for d in sitios) + ")"
+                agujas = [_sin_acentos(a.lower()) for a in [lugar["nombre"].split(" (")[0]] + list(lugar.get("alias") or [])]
+                for p in traer(q, DIAS[ventana]):
+                    if p["url"] not in vistos and any(a in _sin_acentos(p["titulo"].lower()) for a in agujas):
+                        vistos.add(p["url"]); pool.append(p)
+                intento["ronda_sitios"] = intento.get("ronda_sitios", 0) + 1
+                ventanas[ventana] = elegir(pool, ventana, elegidas)
+        elegidas += ventanas[ventana]
+    intento["variantes"] = len(consultas) - 1
+    intento["minimos"] = {k: len(v) for k, v in ventanas.items()}
     ventanas_en = None
     if lugar["tipo"] in GRANDES and lugar.get("consulta_en"):
-        # (a) Inglés NATIVO: la edición EN de las mismas fuentes
-        # (Reuters/AP/BBC/DW publican en inglés), sin traducir nada.
-        # Segunda ronda anclada en medios (lección del estreno: la
-        # búsqueda EN abierta devuelve ~100 ítems pero solo ~9% pasa
-        # la lista blanca — prensa regional de EE. UU. — y la ventana
-        # de hoy quedaba vacía; la ronda site: garantiza densidad de
-        # fuentes auditadas, como la tercera ronda de «Hoy en…»).
+        # Inglés NATIVO con la misma disciplina por ventana.
         try:
-            pool_en = piezas_de(leer_rss(rss_url(lugar["consulta_en"], "en")), permitidos)
-            hoy_en = sum(1 for p in pool_en if p["fecha"] == hoy)
-            sem_en = sum(1 for p in pool_en if d_semana <= p["fecha"] < hoy)
-            if hoy_en < 3 or sem_en < 3:
-                sitios = [d for d in ("reuters.com", "apnews.com", "bbc.com", "bloomberg.com",
-                                      "theguardian.com", "dw.com", "efe.com", "elpais.com")
-                          if d in permitidos]
-                if sitios:
-                    q2 = lugar["consulta_en"] + " (" + " OR ".join("site:" + d for d in sitios[:8]) + ")"
-                    pool_en += piezas_de(leer_rss(rss_url(q2, "en")), permitidos)
-                    intento["ronda_en_sitios"] = len(sitios)
-            pool_en.sort(key=lambda p: (p["fecha"], p["hora"]), reverse=True)
-            ventanas_en = clasificar(pool_en)
-            intento["items_en"] = len(pool_en)
+            ventanas_en = {"hoy": [], "semana": [], "mes": []}
+            elegidas_en = []
+            for ventana in ("hoy", "semana", "mes"):
+                pool_en, vistos_en = [], set()
+                for q in [lugar["consulta_en"]]:
+                    for p in traer(q, DIAS[ventana], "en"):
+                        if p["url"] not in vistos_en:
+                            vistos_en.add(p["url"]); pool_en.append(p)
+                ventanas_en[ventana] = elegir(pool_en, ventana, elegidas_en)
+                if len(ventanas_en[ventana]) < METAS[ventana]:
+                    sitios = [d for d in ("reuters.com", "apnews.com", "bbc.com", "bloomberg.com",
+                                          "theguardian.com", "dw.com", "efe.com", "elpais.com")
+                              if d in permitidos]
+                    if sitios:
+                        q2 = lugar["consulta_en"] + " (" + " OR ".join("site:" + d for d in sitios[:8]) + ")"
+                        for p in traer(q2, DIAS[ventana], "en"):
+                            if p["url"] not in vistos_en:
+                                vistos_en.add(p["url"]); pool_en.append(p)
+                        ventanas_en[ventana] = elegir(pool_en, ventana, elegidas_en)
+                elegidas_en += ventanas_en[ventana]
+            intento["items_en"] = sum(len(x) for x in ventanas_en.values())
         except Exception as e:
             intento["errores"].append("EN: " + str(e)[:80])
     if lugar["tipo"] in ("estado", "ciudad") or lugar.get("hispano"):
-        # (b) Titular nacido en español: traducción por script con
-        # puerta de cifras/nombres, cacheada por URL entre corridas.
         previo = {}
         ruta_prev = DIR_DATOS / f"{lugar['id']}.json"
         if ruta_prev.exists():
@@ -362,7 +361,7 @@ def main():
     d_mes = (ahora - timedelta(days=29)).strftime("%Y-%m-%d")
     catalogo = json.loads(CATALOGO.read_text(encoding="utf-8"))
     lugares = catalogo["lugares"]
-    with ThreadPoolExecutor(max_workers=8) as ex:
+    with ThreadPoolExecutor(max_workers=4) as ex:
         resultados = list(ex.map(lambda l: producir_lugar(l, hoy, d_semana, d_mes), lugares))
     # compat: resultados de 4-tuplas (lugar, ventanas, intento, ventanas_en)
     total_items = sum(r[2]["items_leidos"] for r in resultados)
@@ -420,7 +419,7 @@ def main():
     fallos_minimos = []
     for i in indice["lugares"]:
         tipo = next(l["tipo"] for l in lugares if l["id"] == i["id"])
-        if i["semana"] < 3 or i["mes"] < 3 or (tipo in GRANDES and i["hoy"] < 3):
+        if i["semana"] < 3 or i["mes"] < 3 or ((tipo in GRANDES or tipo == "estado") and i["hoy"] < 3):
             fallos_minimos.append({"id": i["id"], "hoy": i["hoy"],
                                    "semana": i["semana"], "mes": i["mes"]})
     con_hoy = sum(1 for i in indice["lugares"] if i["hoy"] > 0)
