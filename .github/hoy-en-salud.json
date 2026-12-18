@@ -1,22 +1,15 @@
 {
- "estado": "SIN SEÑAL CON PRUEBA",
- "sello_temas_hoy": "2026-12-18 08:35 CST",
+ "estado": "OK",
+ "sello_temas_hoy": "2026-12-18 08:41 CST",
  "fecha_temas_hoy": "2026-12-18",
  "piezas_hoy_por_tema": {
-  "ia": 0,
-  "finanzas": 0,
-  "economia": 0,
-  "politica": 0,
-  "mundo": 0,
-  "idolos": 0
+  "ia": 5,
+  "finanzas": 5,
+  "economia": 5,
+  "politica": 4,
+  "mundo": 5,
+  "idolos": 5
  },
- "temas_cortos": [
-  "ia",
-  "finanzas",
-  "economia",
-  "politica",
-  "mundo",
-  "idolos"
- ],
- "recibo": "el productor salió 2 (transporte falló en TODAS las consultas a Google News desde el runner; el detalle de cada intento va en el log de la corrida); se conserva el último archivo bueno, sello 2026-12-18 08:35 CST; temas cortos hoy: ia, finanzas, economia, politica, mundo, idolos"
+ "temas_cortos": [],
+ "recibo": "las 6 secciones traen ≥3 piezas de hoy (2026-12-18); sello del archivo: 2026-12-18 08:41 CST"
 }
