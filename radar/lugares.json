@@ -1,0 +1,822 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-18",
+ "nota": "Catálogo de datos de MI RADAR: sumar un lugar = sumar una entrada aquí. Ningún lugar vive en código. fuentes_locales se suma a la lista blanca nacional (validar-temas-hoy.py) solo para ese lugar.",
+ "max_por_lector": 3,
+ "lugares": [
+  {
+   "id": "aguascalientes",
+   "nombre": "Aguascalientes",
+   "tipo": "estado",
+   "estado": "Aguascalientes",
+   "poblacion": 1425607,
+   "consulta": "\"Aguascalientes\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "baja-california",
+   "nombre": "Baja California",
+   "tipo": "estado",
+   "estado": "Baja California",
+   "poblacion": 3769020,
+   "consulta": "\"Baja California\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "baja-california-sur",
+   "nombre": "Baja California Sur",
+   "tipo": "estado",
+   "estado": "Baja California Sur",
+   "poblacion": 798447,
+   "consulta": "\"Baja California Sur\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "campeche",
+   "nombre": "Campeche",
+   "tipo": "estado",
+   "estado": "Campeche",
+   "poblacion": 928363,
+   "consulta": "\"Campeche\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "chiapas",
+   "nombre": "Chiapas",
+   "tipo": "estado",
+   "estado": "Chiapas",
+   "poblacion": 5543828,
+   "consulta": "\"Chiapas\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "chihuahua",
+   "nombre": "Chihuahua",
+   "tipo": "estado",
+   "estado": "Chihuahua",
+   "poblacion": 3741868,
+   "consulta": "\"Chihuahua\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "ciudad-de-mexico",
+   "nombre": "Ciudad de México",
+   "tipo": "estado",
+   "estado": "Ciudad de México",
+   "poblacion": 9209944,
+   "consulta": "\"Ciudad de México\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "coahuila",
+   "nombre": "Coahuila",
+   "tipo": "estado",
+   "estado": "Coahuila",
+   "poblacion": 3146771,
+   "consulta": "\"Coahuila\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "colima",
+   "nombre": "Colima",
+   "tipo": "estado",
+   "estado": "Colima",
+   "poblacion": 731391,
+   "consulta": "\"Colima\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "durango",
+   "nombre": "Durango",
+   "tipo": "estado",
+   "estado": "Durango",
+   "poblacion": 1832650,
+   "consulta": "\"Durango\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "guanajuato",
+   "nombre": "Guanajuato",
+   "tipo": "estado",
+   "estado": "Guanajuato",
+   "poblacion": 6166934,
+   "consulta": "\"Guanajuato\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "guerrero",
+   "nombre": "Guerrero",
+   "tipo": "estado",
+   "estado": "Guerrero",
+   "poblacion": 3540685,
+   "consulta": "\"Guerrero\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "hidalgo",
+   "nombre": "Hidalgo",
+   "tipo": "estado",
+   "estado": "Hidalgo",
+   "poblacion": 3082841,
+   "consulta": "\"Hidalgo\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "jalisco",
+   "nombre": "Jalisco",
+   "tipo": "estado",
+   "estado": "Jalisco",
+   "poblacion": 8348151,
+   "consulta": "\"Jalisco\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "estado-de-mexico",
+   "nombre": "Estado de México",
+   "tipo": "estado",
+   "estado": "Estado de México",
+   "poblacion": 16992418,
+   "consulta": "\"Estado de México\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "michoacan",
+   "nombre": "Michoacán",
+   "tipo": "estado",
+   "estado": "Michoacán",
+   "poblacion": 4748846,
+   "consulta": "\"Michoacán\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "morelos",
+   "nombre": "Morelos",
+   "tipo": "estado",
+   "estado": "Morelos",
+   "poblacion": 1971520,
+   "consulta": "\"Morelos\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "nayarit",
+   "nombre": "Nayarit",
+   "tipo": "estado",
+   "estado": "Nayarit",
+   "poblacion": 1235456,
+   "consulta": "\"Nayarit\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "nuevo-leon",
+   "nombre": "Nuevo León",
+   "tipo": "estado",
+   "estado": "Nuevo León",
+   "poblacion": 5784442,
+   "consulta": "\"Nuevo León\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "oaxaca",
+   "nombre": "Oaxaca",
+   "tipo": "estado",
+   "estado": "Oaxaca",
+   "poblacion": 4132148,
+   "consulta": "\"Oaxaca\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "puebla-estado",
+   "nombre": "Puebla (estado)",
+   "tipo": "estado",
+   "estado": "Puebla (estado)",
+   "poblacion": 6583278,
+   "consulta": "\"Puebla (estado)\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "queretaro-estado",
+   "nombre": "Querétaro (estado)",
+   "tipo": "estado",
+   "estado": "Querétaro (estado)",
+   "poblacion": 2368467,
+   "consulta": "\"Querétaro (estado)\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "quintana-roo",
+   "nombre": "Quintana Roo",
+   "tipo": "estado",
+   "estado": "Quintana Roo",
+   "poblacion": 1857985,
+   "consulta": "\"Quintana Roo\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "san-luis-potosi-estado",
+   "nombre": "San Luis Potosí (estado)",
+   "tipo": "estado",
+   "estado": "San Luis Potosí (estado)",
+   "poblacion": 2822255,
+   "consulta": "\"San Luis Potosí (estado)\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "sinaloa",
+   "nombre": "Sinaloa",
+   "tipo": "estado",
+   "estado": "Sinaloa",
+   "poblacion": 3026943,
+   "consulta": "\"Sinaloa\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "sonora",
+   "nombre": "Sonora",
+   "tipo": "estado",
+   "estado": "Sonora",
+   "poblacion": 2944840,
+   "consulta": "\"Sonora\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "tabasco",
+   "nombre": "Tabasco",
+   "tipo": "estado",
+   "estado": "Tabasco",
+   "poblacion": 2402905,
+   "consulta": "\"Tabasco\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "tamaulipas",
+   "nombre": "Tamaulipas",
+   "tipo": "estado",
+   "estado": "Tamaulipas",
+   "poblacion": 3527735,
+   "consulta": "\"Tamaulipas\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "tlaxcala",
+   "nombre": "Tlaxcala",
+   "tipo": "estado",
+   "estado": "Tlaxcala",
+   "poblacion": 1342977,
+   "consulta": "\"Tlaxcala\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "veracruz",
+   "nombre": "Veracruz",
+   "tipo": "estado",
+   "estado": "Veracruz",
+   "poblacion": 8062579,
+   "consulta": "\"Veracruz\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "yucatan",
+   "nombre": "Yucatán",
+   "tipo": "estado",
+   "estado": "Yucatán",
+   "poblacion": 2320898,
+   "consulta": "\"Yucatán\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "zacatecas",
+   "nombre": "Zacatecas",
+   "tipo": "estado",
+   "estado": "Zacatecas",
+   "poblacion": 1622138,
+   "consulta": "\"Zacatecas\" México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "puebla",
+   "nombre": "Puebla",
+   "tipo": "ciudad",
+   "estado": "Puebla",
+   "poblacion": 1692181,
+   "consulta": "\"Puebla\" Puebla",
+   "fuentes_locales": [
+    "elpopular.mx",
+    "elsoldepuebla.com.mx",
+    "municipiospuebla.mx",
+    "pueblaonline.com.mx",
+    "retodiario.com.mx"
+   ]
+  },
+  {
+   "id": "san-pedro-cholula",
+   "nombre": "San Pedro Cholula",
+   "tipo": "ciudad",
+   "estado": "Puebla",
+   "poblacion": 138433,
+   "consulta": "\"San Pedro Cholula\" Puebla",
+   "fuentes_locales": [
+    "elpopular.mx",
+    "municipiospuebla.mx"
+   ]
+  },
+  {
+   "id": "guadalajara",
+   "nombre": "Guadalajara",
+   "tipo": "ciudad",
+   "estado": "Jalisco",
+   "poblacion": 1385629,
+   "consulta": "\"Guadalajara\" Jalisco",
+   "fuentes_locales": [
+    "informador.mx",
+    "mural.com.mx",
+    "udgtv.com"
+   ]
+  },
+  {
+   "id": "zapopan",
+   "nombre": "Zapopan",
+   "tipo": "ciudad",
+   "estado": "Jalisco",
+   "poblacion": 1476491,
+   "consulta": "\"Zapopan\" Jalisco",
+   "fuentes_locales": [
+    "informador.mx",
+    "mural.com.mx"
+   ]
+  },
+  {
+   "id": "monterrey",
+   "nombre": "Monterrey",
+   "tipo": "ciudad",
+   "estado": "Nuevo León",
+   "poblacion": 1142952,
+   "consulta": "\"Monterrey\" Nuevo León",
+   "fuentes_locales": [
+    "elnorte.com",
+    "milenio.com",
+    "info7.mx",
+    "abcnoticias.mx"
+   ]
+  },
+  {
+   "id": "tijuana",
+   "nombre": "Tijuana",
+   "tipo": "ciudad",
+   "estado": "Baja California",
+   "poblacion": 1922523,
+   "consulta": "\"Tijuana\" Baja California",
+   "fuentes_locales": [
+    "zetatijuana.com",
+    "elimparcial.com",
+    "frontera.info"
+   ]
+  },
+  {
+   "id": "juarez",
+   "nombre": "Ciudad Juárez",
+   "tipo": "ciudad",
+   "estado": "Chihuahua",
+   "poblacion": 1512450,
+   "consulta": "\"Ciudad Juárez\" Chihuahua",
+   "fuentes_locales": [
+    "diario.mx",
+    "elnorte.mx"
+   ]
+  },
+  {
+   "id": "leon",
+   "nombre": "León",
+   "tipo": "ciudad",
+   "estado": "Guanajuato",
+   "poblacion": 1721215,
+   "consulta": "\"León\" Guanajuato",
+   "fuentes_locales": [
+    "am.com.mx",
+    "heraldoleon.mx"
+   ]
+  },
+  {
+   "id": "queretaro",
+   "nombre": "Querétaro",
+   "tipo": "ciudad",
+   "estado": "Querétaro",
+   "poblacion": 1049777,
+   "consulta": "\"Querétaro\" Querétaro",
+   "fuentes_locales": [
+    "amqueretaro.com",
+    "diariodequeretaro.com.mx"
+   ]
+  },
+  {
+   "id": "merida",
+   "nombre": "Mérida",
+   "tipo": "ciudad",
+   "estado": "Yucatán",
+   "poblacion": 995129,
+   "consulta": "\"Mérida\" Yucatán",
+   "fuentes_locales": [
+    "yucatan.com.mx",
+    "poresto.net",
+    "sipse.com"
+   ]
+  },
+  {
+   "id": "cancun",
+   "nombre": "Cancún",
+   "tipo": "ciudad",
+   "estado": "Quintana Roo",
+   "poblacion": 888797,
+   "consulta": "\"Cancún\" Quintana Roo",
+   "fuentes_locales": [
+    "novedadesdetabasco.com.mx",
+    "poresto.net",
+    "sipse.com",
+    "lucesdelsiglo.com"
+   ]
+  },
+  {
+   "id": "toluca",
+   "nombre": "Toluca",
+   "tipo": "ciudad",
+   "estado": "Estado de México",
+   "poblacion": 910608,
+   "consulta": "\"Toluca\" Estado de México",
+   "fuentes_locales": [
+    "elsoldetoluca.com.mx"
+   ]
+  },
+  {
+   "id": "chihuahua-ciudad",
+   "nombre": "Chihuahua (ciudad)",
+   "tipo": "ciudad",
+   "estado": "Chihuahua",
+   "poblacion": 937674,
+   "consulta": "\"Chihuahua (ciudad)\" Chihuahua",
+   "fuentes_locales": [
+    "eldiariodechihuahua.mx",
+    "elheraldodechihuahua.com.mx"
+   ]
+  },
+  {
+   "id": "morelia",
+   "nombre": "Morelia",
+   "tipo": "ciudad",
+   "estado": "Michoacán",
+   "poblacion": 849053,
+   "consulta": "\"Morelia\" Michoacán",
+   "fuentes_locales": [
+    "mimorelia.com",
+    "cambiodemichoacan.com.mx"
+   ]
+  },
+  {
+   "id": "hermosillo",
+   "nombre": "Hermosillo",
+   "tipo": "ciudad",
+   "estado": "Sonora",
+   "poblacion": 936263,
+   "consulta": "\"Hermosillo\" Sonora",
+   "fuentes_locales": [
+    "elimparcial.com",
+    "elsoldehermosillo.com.mx"
+   ]
+  },
+  {
+   "id": "culiacan",
+   "nombre": "Culiacán",
+   "tipo": "ciudad",
+   "estado": "Sinaloa",
+   "poblacion": 1008530,
+   "consulta": "\"Culiacán\" Sinaloa",
+   "fuentes_locales": [
+    "eldebate.com.mx",
+    "noroeste.com.mx"
+   ]
+  },
+  {
+   "id": "aguascalientes-ciudad",
+   "nombre": "Aguascalientes (ciudad)",
+   "tipo": "ciudad",
+   "estado": "Aguascalientes",
+   "poblacion": 863893,
+   "consulta": "\"Aguascalientes (ciudad)\" Aguascalientes",
+   "fuentes_locales": [
+    "hidrocalidodigital.com",
+    "heraldo.mx"
+   ]
+  },
+  {
+   "id": "mexicali",
+   "nombre": "Mexicali",
+   "tipo": "ciudad",
+   "estado": "Baja California",
+   "poblacion": 1034794,
+   "consulta": "\"Mexicali\" Baja California",
+   "fuentes_locales": [
+    "lacronica.com",
+    "elimparcial.com"
+   ]
+  },
+  {
+   "id": "veracruz-puerto",
+   "nombre": "Veracruz (puerto)",
+   "tipo": "ciudad",
+   "estado": "Veracruz",
+   "poblacion": 607209,
+   "consulta": "\"Veracruz (puerto)\" Veracruz",
+   "fuentes_locales": [
+    "imagendeveracruz.mx",
+    "diariodexalapa.com.mx"
+   ]
+  },
+  {
+   "id": "xalapa",
+   "nombre": "Xalapa",
+   "tipo": "ciudad",
+   "estado": "Veracruz",
+   "poblacion": 488531,
+   "consulta": "\"Xalapa\" Veracruz",
+   "fuentes_locales": [
+    "diariodexalapa.com.mx"
+   ]
+  },
+  {
+   "id": "tuxtla-gutierrez",
+   "nombre": "Tuxtla Gutiérrez",
+   "tipo": "ciudad",
+   "estado": "Chiapas",
+   "poblacion": 604147,
+   "consulta": "\"Tuxtla Gutiérrez\" Chiapas",
+   "fuentes_locales": [
+    "diariodechiapas.com"
+   ]
+  },
+  {
+   "id": "villahermosa",
+   "nombre": "Villahermosa",
+   "tipo": "ciudad",
+   "estado": "Tabasco",
+   "poblacion": 833907,
+   "consulta": "\"Villahermosa\" Tabasco",
+   "fuentes_locales": [
+    "tabascohoy.com"
+   ]
+  },
+  {
+   "id": "durango-ciudad",
+   "nombre": "Durango (ciudad)",
+   "tipo": "ciudad",
+   "estado": "Durango",
+   "poblacion": 688697,
+   "consulta": "\"Durango (ciudad)\" Durango",
+   "fuentes_locales": [
+    "elsiglodedurango.com.mx"
+   ]
+  },
+  {
+   "id": "tepic",
+   "nombre": "Tepic",
+   "tipo": "ciudad",
+   "estado": "Nayarit",
+   "poblacion": 371541,
+   "consulta": "\"Tepic\" Nayarit",
+   "fuentes_locales": []
+  },
+  {
+   "id": "cuernavaca",
+   "nombre": "Cuernavaca",
+   "tipo": "ciudad",
+   "estado": "Morelos",
+   "poblacion": 378476,
+   "consulta": "\"Cuernavaca\" Morelos",
+   "fuentes_locales": [
+    "elsoldecuernavaca.com.mx",
+    "diariodemorelos.com"
+   ]
+  },
+  {
+   "id": "pachuca",
+   "nombre": "Pachuca",
+   "tipo": "ciudad",
+   "estado": "Hidalgo",
+   "poblacion": 314331,
+   "consulta": "\"Pachuca\" Hidalgo",
+   "fuentes_locales": [
+    "criteriohidalgo.com",
+    "elsoldehidalgo.com.mx"
+   ]
+  },
+  {
+   "id": "tlaxcala-ciudad",
+   "nombre": "Tlaxcala (ciudad)",
+   "tipo": "ciudad",
+   "estado": "Tlaxcala",
+   "poblacion": 97641,
+   "consulta": "\"Tlaxcala (ciudad)\" Tlaxcala",
+   "fuentes_locales": [
+    "elsoldetlaxcala.com.mx"
+   ]
+  },
+  {
+   "id": "colima-ciudad",
+   "nombre": "Colima (ciudad)",
+   "tipo": "ciudad",
+   "estado": "Colima",
+   "poblacion": 157048,
+   "consulta": "\"Colima (ciudad)\" Colima",
+   "fuentes_locales": [
+    "diariodecolima.com"
+   ]
+  },
+  {
+   "id": "la-paz",
+   "nombre": "La Paz",
+   "tipo": "ciudad",
+   "estado": "Baja California Sur",
+   "poblacion": 250141,
+   "consulta": "\"La Paz\" Baja California Sur",
+   "fuentes_locales": [
+    "elsudcaliforniano.mx"
+   ]
+  },
+  {
+   "id": "los-cabos",
+   "nombre": "Los Cabos",
+   "tipo": "ciudad",
+   "estado": "Baja California Sur",
+   "poblacion": 351111,
+   "consulta": "\"Los Cabos\" Baja California Sur",
+   "fuentes_locales": [
+    "elsudcaliforniano.mx"
+   ]
+  },
+  {
+   "id": "campeche-ciudad",
+   "nombre": "Campeche (ciudad)",
+   "tipo": "ciudad",
+   "estado": "Campeche",
+   "poblacion": 249623,
+   "consulta": "\"Campeche (ciudad)\" Campeche",
+   "fuentes_locales": [
+    "tribunacampeche.com"
+   ]
+  },
+  {
+   "id": "chetumal",
+   "nombre": "Chetumal",
+   "tipo": "ciudad",
+   "estado": "Quintana Roo",
+   "poblacion": 169028,
+   "consulta": "\"Chetumal\" Quintana Roo",
+   "fuentes_locales": [
+    "poresto.net"
+   ]
+  },
+  {
+   "id": "saltillo",
+   "nombre": "Saltillo",
+   "tipo": "ciudad",
+   "estado": "Coahuila",
+   "poblacion": 879958,
+   "consulta": "\"Saltillo\" Coahuila",
+   "fuentes_locales": [
+    "vanguardia.com.mx",
+    "elsiglodetorreon.com.mx"
+   ]
+  },
+  {
+   "id": "torreon",
+   "nombre": "Torreón",
+   "tipo": "ciudad",
+   "estado": "Coahuila",
+   "poblacion": 720848,
+   "consulta": "\"Torreón\" Coahuila",
+   "fuentes_locales": [
+    "elsiglodetorreon.com.mx",
+    "vanguardia.com.mx"
+   ]
+  },
+  {
+   "id": "reynosa",
+   "nombre": "Reynosa",
+   "tipo": "ciudad",
+   "estado": "Tamaulipas",
+   "poblacion": 691557,
+   "consulta": "\"Reynosa\" Tamaulipas",
+   "fuentes_locales": [
+    "elmañana.com"
+   ]
+  },
+  {
+   "id": "tampico",
+   "nombre": "Tampico",
+   "tipo": "ciudad",
+   "estado": "Tamaulipas",
+   "poblacion": 297373,
+   "consulta": "\"Tampico\" Tamaulipas",
+   "fuentes_locales": [
+    "milenio.com"
+   ]
+  },
+  {
+   "id": "acapulco",
+   "nombre": "Acapulco",
+   "tipo": "ciudad",
+   "estado": "Guerrero",
+   "poblacion": 779566,
+   "consulta": "\"Acapulco\" Guerrero",
+   "fuentes_locales": [
+    "elsoldeacapulco.com.mx"
+   ]
+  },
+  {
+   "id": "oaxaca-ciudad",
+   "nombre": "Oaxaca de Juárez",
+   "tipo": "ciudad",
+   "estado": "Oaxaca",
+   "poblacion": 270955,
+   "consulta": "\"Oaxaca de Juárez\" Oaxaca",
+   "fuentes_locales": [
+    "imparcialoaxaca.mx",
+    "nvinoticias.com"
+   ]
+  },
+  {
+   "id": "san-luis-potosi",
+   "nombre": "San Luis Potosí (ciudad)",
+   "tipo": "ciudad",
+   "estado": "San Luis Potosí",
+   "poblacion": 911908,
+   "consulta": "\"San Luis Potosí (ciudad)\" San Luis Potosí",
+   "fuentes_locales": [
+    "pulsoslp.com.mx",
+    "elsoldesanluis.com.mx"
+   ]
+  },
+  {
+   "id": "mazatlan",
+   "nombre": "Mazatlán",
+   "tipo": "ciudad",
+   "estado": "Sinaloa",
+   "poblacion": 441975,
+   "consulta": "\"Mazatlán\" Sinaloa",
+   "fuentes_locales": [
+    "noroeste.com.mx",
+    "eldebate.com.mx"
+   ]
+  },
+  {
+   "id": "playa-del-carmen",
+   "nombre": "Playa del Carmen",
+   "tipo": "ciudad",
+   "estado": "Quintana Roo",
+   "poblacion": 304942,
+   "consulta": "\"Playa del Carmen\" Quintana Roo",
+   "fuentes_locales": [
+    "poresto.net",
+    "sipse.com"
+   ]
+  },
+  {
+   "id": "ecatepec",
+   "nombre": "Ecatepec",
+   "tipo": "ciudad",
+   "estado": "Estado de México",
+   "poblacion": 1645352,
+   "consulta": "\"Ecatepec\" Estado de México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "naucalpan",
+   "nombre": "Naucalpan",
+   "tipo": "ciudad",
+   "estado": "Estado de México",
+   "poblacion": 834434,
+   "consulta": "\"Naucalpan\" Estado de México",
+   "fuentes_locales": []
+  },
+  {
+   "id": "atlixco",
+   "nombre": "Atlixco",
+   "tipo": "ciudad",
+   "estado": "Puebla",
+   "poblacion": 141793,
+   "consulta": "\"Atlixco\" Puebla",
+   "fuentes_locales": [
+    "elpopular.mx",
+    "municipiospuebla.mx"
+   ]
+  },
+  {
+   "id": "tehuacan",
+   "nombre": "Tehuacán",
+   "tipo": "ciudad",
+   "estado": "Puebla",
+   "poblacion": 327312,
+   "consulta": "\"Tehuacán\" Puebla",
+   "fuentes_locales": [
+    "elpopular.mx"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Puerta de MI RADAR (18 dic 2026): catálogo íntegro, un archivo
+vivo por lugar, frescura del índice, ventanas sin duplicados de
+historia y «sin novedades» solo con corrida real (corrio=true y
+recibo de intento). Corre en el workflow del radar y en el
+Centinela (chequeo 12). Sin red: valida lo que hay en el repo."""
+import json, re, sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parent
+MX = ZoneInfo("America/Mexico_City")
+
+
+def misma_historia(a, b):
+    stop = {"de", "la", "el", "en", "a", "los", "las", "un", "una", "y", "o", "que", "su", "se", "es", "del", "con", "por", "para", "contra", "tras", "ya", "hoy"}
+    def toks(t):
+        return set(w for w in re.findall(r"[a-záéíóúñ0-9]+", t.lower()) if w not in stop and len(w) > 2)
+    A, B = toks(a), toks(b)
+    if A and B and len(A & B) / len(A | B) >= 0.22:
+        return True
+    pa = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+\b", a)) | set(re.findall(r"\b[A-Z][a-z]+\b", a))
+    pb = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+\b", b)) | set(re.findall(r"\b[A-Z][a-z]+\b", b))
+    return len(pa & pb) >= 2
+
+
+def main():
+    fallas = []
+    cat_ruta = RAIZ / "radar" / "lugares.json"
+    if not cat_ruta.exists():
+        print("FALLA RADAR: no existe radar/lugares.json")
+        return 1
+    cat = json.loads(cat_ruta.read_text(encoding="utf-8"))
+    lugares = cat.get("lugares") or []
+    ids = [l.get("id") for l in lugares]
+    if len(ids) != len(set(ids)):
+        fallas.append("catálogo con ids duplicados")
+    for l in lugares:
+        for campo in ("id", "nombre", "tipo", "estado", "consulta"):
+            if not str(l.get(campo) or "").strip():
+                fallas.append(f"lugar {l.get('id')}: falta «{campo}» en el catálogo")
+    ind_ruta = RAIZ / "radar" / "indice.json"
+    if not ind_ruta.exists():
+        fallas.append("no existe radar/indice.json — el productor no ha corrido")
+        indice = {}
+    else:
+        indice = json.loads(ind_ruta.read_text(encoding="utf-8"))
+    ahora = datetime.now(MX)
+    gen = str(indice.get("generado") or "")
+    try:
+        gen_dt = datetime.strptime(gen[:16], "%Y-%m-%d %H:%M").replace(tzinfo=MX)
+        edad_h = (ahora - gen_dt).total_seconds() / 3600
+        if edad_h > 8:
+            fallas.append(f"índice vencido: generado {gen} (hace {edad_h:.1f} h; cadencia 2 h)")
+    except Exception:
+        fallas.append(f"índice sin sello legible: {gen!r}")
+    for l in lugares:
+        ruta = RAIZ / "radar" / "datos" / f"{l['id']}.json"
+        if not ruta.exists():
+            fallas.append(f"{l['id']}: sin archivo vivo radar/datos/{l['id']}.json")
+            continue
+        doc = json.loads(ruta.read_text(encoding="utf-8"))
+        if doc.get("corrio") is not True:
+            fallas.append(f"{l['id']}: corrio != true — «sin novedades» sin corrida no es válido")
+        if not (doc.get("intento") or {}).get("consulta"):
+            fallas.append(f"{l['id']}: sin recibo de intento (consulta)")
+        vistas = []
+        for ventana, piezas in (doc.get("ventanas") or {}).items():
+            for p in piezas:
+                for campo in ("titulo", "url", "fuente", "fecha"):
+                    if not str(p.get(campo) or "").strip():
+                        fallas.append(f"{l['id']}/{ventana}: pieza sin «{campo}»")
+                if any(misma_historia(p["titulo"], q["titulo"]) for q in vistas):
+                    fallas.append(f"{l['id']}: historia duplicada entre ventanas: «{p['titulo'][:60]}»")
+                vistas.append(p)
+    if fallas:
+        print(f"FALLA RADAR — {len(fallas)} hallazgos:")
+        for f in fallas:
+            print(" -", f)
+        return 1
+    print(f"RADAR OK: catálogo íntegro ({len(lugares)} lugares), archivos vivos frescos, sin duplicados de historia.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

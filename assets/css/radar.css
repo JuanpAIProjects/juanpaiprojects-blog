@@ -1,0 +1,48 @@
+/* ============================================================
+   MI RADAR (18 dic 2026) — JUANPERIODICO (vino #6B1F2A; en oscuro
+   #E79AAB, los tokens de la casa en .acento-vino). Tarjetas en
+   rejilla en escritorio y en carril horizontal con snap en el
+   teléfono (cero muros). Contraste: el acento solo va en filetes,
+   pestañas activas y títulos de ventana; el texto de las piezas
+   usa --tinta sobre --crema-2, los pares ya medidos de la casa.
+   ============================================================ */
+.radar-cab{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:baseline;justify-content:space-between;margin:.4rem 0 .8rem}
+.radar-estado{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--acento)}
+.radar-sello{font-size:.78rem;font-weight:700;color:var(--tinta-suave)}
+.radar-rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.radar-tarjeta{background:var(--crema-2);border:1px solid var(--borde);border-top:3px solid var(--acento);border-radius:14px;padding:.85rem .9rem;display:flex;flex-direction:column;gap:.55rem;min-width:0}
+.radar-tarjeta-cab{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.radar-tarjeta-cab h3{font-family:var(--titular);font-size:1.18rem;line-height:1.15;color:var(--tinta);margin:0}
+.radar-tipo{font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tinta-suave);white-space:nowrap}
+.radar-tabs{display:flex;gap:.35rem}
+.radar-tab{flex:1;border:1px solid var(--borde);background:transparent;color:var(--tinta-suave);border-radius:999px;padding:.32rem .2rem;font-size:.78rem;font-weight:700;cursor:pointer;min-height:36px}
+.radar-tab.activa{background:var(--acento);border-color:var(--acento);color:var(--crema)}
+html[data-tema="oscuro"] .radar-tab.activa{color:#2A1216}
+@media (prefers-color-scheme:dark){html[data-tema="sistema"] .radar-tab.activa{color:#2A1216}}
+.radar-n{background:color-mix(in srgb,currentColor 18%,transparent);border-radius:99px;padding:0 .35rem;font-size:.72rem}
+.radar-panel.oculto{display:none}
+.radar-ventana-tit{font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--acento);margin:0 0 .35rem}
+.radar-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.radar-pieza{padding:.45rem 0;border-top:1px solid var(--borde)}
+.radar-pieza:first-child{border-top:0;padding-top:.1rem}
+.radar-pieza a{color:var(--tinta);text-decoration:none;font-weight:600;font-size:.94rem;line-height:1.3;display:block}
+.radar-pieza a:hover{text-decoration:underline}
+.radar-meta{display:block;margin-top:.15rem;font-size:.74rem;color:var(--tinta-suave)}
+.radar-vacio{font-size:.9rem;color:var(--tinta-suave);margin:.2rem 0}
+.radar-selector{margin-top:1.1rem;border:1px dashed color-mix(in srgb,var(--acento) 45%,transparent);border-radius:14px;padding:.9rem}
+.radar-sel-tit{font-weight:800;font-size:.92rem;color:var(--tinta);margin:0 0 .5rem}
+.radar-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.radar-chip{background:color-mix(in srgb,var(--acento) 12%,transparent);color:var(--tinta);border:1px solid color-mix(in srgb,var(--acento) 40%,transparent);border-radius:999px;padding:.25rem .4rem .25rem .7rem;font-size:.85rem;font-weight:700;display:inline-flex;align-items:center;gap:.3rem}
+.radar-chip button{border:0;background:transparent;color:inherit;font-size:1rem;cursor:pointer;min-width:32px;min-height:32px;border-radius:99px}
+.radar-buscador{width:100%;box-sizing:border-box;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:10px;background:var(--crema);color:var(--tinta);font-size:1rem}
+.radar-resultados{display:flex;flex-direction:column;gap:.35rem;margin-top:.5rem}
+.radar-opcion{text-align:left;border:1px solid var(--borde);background:var(--crema-2);color:var(--tinta);border-radius:10px;padding:.55rem .7rem;font-size:.95rem;font-weight:600;cursor:pointer;min-height:44px}
+.radar-opcion span{color:var(--tinta-suave);font-weight:500;font-size:.82rem}
+.radar-aviso{color:var(--acento);font-weight:700;font-size:.88rem}
+.radar-pie{margin-top:.9rem;font-size:.9rem}
+.radar-pie a{color:var(--acento);font-weight:700}
+@media (max-width:620px){
+  .radar-rejilla{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;padding-bottom:.3rem;scrollbar-width:none}
+  .radar-rejilla::-webkit-scrollbar{display:none}
+  .radar-tarjeta{flex:0 0 86%;scroll-snap-align:start;scroll-snap-stop:always}
+}

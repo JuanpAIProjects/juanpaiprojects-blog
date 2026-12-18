@@ -49,7 +49,7 @@ SITIO = "https://juanpaiprojects.com"
 CADENCIAS = {"mercado.json": 3, "tickers.json": 3, "termometros.json": 3,
              "macro.json": 1, "en-desarrollo.json": 1, "ultima-hora.json": 1,
              "movimientos.json": 1, "animo.json": 1, "reto.json": 1,
-             "temas-hoy.json": 0, "previa-hoy.json": 1, "termometro.json": 1, "ig.json": 2, "x.json": 2,
+             "temas-hoy.json": 0, "previa-hoy.json": 1, "ig.json": 2, "x.json": 2,
              "threads.json": 2, "tiktok.json": 2, "youtube.json": 2}
 
 VIVOS = ["mercado.json", "tickers.json", "termometros.json", "macro.json",
@@ -485,29 +485,24 @@ def main():
     except Exception as e:
         avisos.append(f"Chequeo de sellos vivos (SUMA 7C) no corrió: {str(e)[:80]}")
 
-
-    # (12) KALSHI/POLYMARKET VIVOS (SUMA 8, 18 dic 2026): el dato
-    # de predicción servido (termometro.json, corte único del
-    # Termómetro) se refresca cada ~10 min por Actions, 24/7.
-    # Sello vencido: >30 min dentro de la ventana de mercados
-    # (lun–vie 09:00–23:59 UTC y cola 00:00–01:59 mar–sáb) o
-    # >3 h en cualquier hora = CRÍTICO: un dato de predicción
-    # viejo disfrazado de vivo es exactamente la falla que la
-    # SUMA 8 vino a matar.
+    # (12) MI RADAR (18 dic 2026): catálogo íntegro, archivo vivo
+    # por lugar, índice fresco según su cadencia (2 h; crítico si
+    # pasa de 8 h), ventanas sin duplicados de historia y «sin
+    # novedades» solo con corrida real (corrio=true + recibo).
+    # La lógica vive en check-radar.py (raíz) y aquí se ejercita.
     try:
-        _tm = json.loads((RAIZ / "termometro.json").read_text(encoding="utf-8"))
-        _sello12 = datetime.strptime(f"{_tm.get('fecha')} {_tm.get('hora')}",
-                                     "%Y-%m-%d %H:%M").replace(tzinfo=MX)
-        _edad = (ahora.astimezone(MX) - _sello12).total_seconds() / 60
-        _utc = ahora.astimezone(timezone.utc)
-        _en_vent = (_utc.weekday() < 5 and _utc.hour >= 9) or \
-                   (_utc.weekday() in (1, 2, 3, 4, 5) and _utc.hour < 2)
-        if (_en_vent and _edad > 30) or _edad > 180:
-            criticos.append(f"Termómetro Kalshi/Polymarket vencido: sello {_tm.get('fecha')} {_tm.get('hora')} ({int(_edad)} min) — la tubería de 10 min no está corriendo (SUMA 8)")
-        chequeos["termometro_vivo_8"] = {"sello": f"{_tm.get('fecha')} {_tm.get('hora')}",
-                                         "edad_min": round(_edad), "en_ventana": _en_vent}
+        import importlib.util as _ilu12
+        _sp12 = _ilu12.spec_from_file_location("check_radar", RAIZ / "check-radar.py")
+        _md12 = _ilu12.module_from_spec(_sp12); _sp12.loader.exec_module(_md12)
+        import io as _io12, contextlib as _cx12
+        _buf12 = _io12.StringIO()
+        with _cx12.redirect_stdout(_buf12):
+            _rc12 = _md12.main()
+        chequeos["mi_radar"] = {"codigo": _rc12, "salida": _buf12.getvalue()[:300]}
+        if _rc12 != 0:
+            criticos.append("MI RADAR: check-radar.py reprobó — " + _buf12.getvalue().strip().splitlines()[-1][:160])
     except Exception as e:
-        avisos.append(f"Chequeo del Termómetro vivo (SUMA 8) no corrió: {str(e)[:80]}")
+        criticos.append(f"MI RADAR: el chequeo no corrió: {str(e)[:80]}")
 
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),

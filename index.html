@@ -327,6 +327,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=9"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=6" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/del-dia.css?v=6"></noscript>
+  <link rel="stylesheet" href="assets/css/radar.css?v=1">
   <link rel="preload" as="style" href="assets/css/reto.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/reto.css?v=2"></noscript>
   <link rel="preload" as="style" href="assets/css/termometros.css?v=8" onload="this.onload=null;this.rel='stylesheet'">
@@ -685,6 +686,18 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
          Solo se pinta si el JSON es de hoy: jamás un medidor viejo
          disfrazado de actual. Sustituye al viejo panel de texto del
          Termómetro dentro del Tablero. -->
+    <div class="hojeo-pagina"><section class="seccion contenedor revelar seccion-marco acento-vino" id="mi-radar" aria-label="Mi Radar">
+      <div class="seccion-encabezado">
+        <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · tu radar</span><span class="lg-en">JUANPERIODICO · your radar</span></p>
+        <h2 class="seccion-titulo"><span class="lg-es">Mi Radar</span><span class="lg-en">My Radar</span></h2>
+        <p class="seccion-desc"><span class="lg-es">Lo que pasa en <strong>tus lugares</strong>: elige hasta 3 y sigue su hoy, su semana y su mes con noticias verificadas. Sin cuentas: tu radar vive en tu dispositivo.</span><span class="lg-en">What happens in <strong>your places</strong>: pick up to 3 and follow their today, week and month with verified news. No accounts: your radar lives on your device.</span></p>
+      </div>
+      <div data-radar>
+        <div data-radar-cab class="radar-cab"></div>
+        <div data-radar-rejilla class="radar-rejilla"><p class="radar-vacio">Cargando tu radar…</p></div>
+        <p class="radar-pie"><a href="/mi-radar.html"><span class="lg-es">Arma tu radar: elige tus 3 lugares</span><span class="lg-en">Build your radar: pick your 3 places</span></a></p>
+      </div>
+    </section></div>
     <div class="hojeo-pagina"><section class="contenedor revelar seccion-marco acento-vino" id="actualizaciones" aria-label="Actualizaciones">
           <div class="seccion-encabezado"><div><p class="seccion-kicker"><span class="lg-es">Lo que se mueve hoy</span><span class="lg-en">What's moving today</span></p><h2><span class="lg-es">Actualizaciones</span><span class="lg-en">Updates</span></h2><span class="regla"></span><span class="mosaico-nota"><span class="lg-es">El río del día: todo lo que se movió, en orden de hora, con su hora real.</span><span class="lg-en">The day's stream: everything that moved, in time order, with its real timestamp.</span></span></div></div>
       <!-- UNA SOLA LISTA (14 dic 2026, noche — fusión aprobada en la
@@ -1191,6 +1204,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   <script defer src="assets/js/main.js?v=95"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
+  <script defer src="assets/js/radar.js?v=1"></script>
   <script src="assets/js/novedades.js?v=10" defer></script>
   <script defer src="assets/js/movimientos.js?v=11"></script>
   <script defer src="assets/js/termometros.js?v=10"></script>
