@@ -309,8 +309,8 @@ def main():
         try:
             thd = json.loads(th.read_text(encoding="utf-8"))
             for tema in ("ia", "finanzas", "economia", "politica", "mundo", "idolos"):
-                items = (thd.get("temas") or {}).get(tema) or []
-                n_hoy = sum(1 for it in items if isinstance(it, dict) and it.get("fecha") == hoy_mx)
+                items = ((thd.get("temas") or {}).get(tema) or {}).get("piezas") or []
+                n_hoy = len(items) if thd.get("fecha") == hoy_mx else 0
                 he[tema] = n_hoy
                 if thd.get("fecha") != hoy_mx or n_hoy < 3:
                     criticos.append(f"Hoy en… incompleto: {tema} con {n_hoy}/3 piezas de hoy (sello temas-hoy: {thd.get('fecha')})")

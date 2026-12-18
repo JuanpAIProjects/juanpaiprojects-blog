@@ -153,12 +153,14 @@ def main():
         pertinentes = [p for p in pool
                        if any(c in (" " + p["titulo"].lower() + " ") for c in claves)]
         elegidas = (pertinentes if len(pertinentes) >= 3 else pool)[:5]
-        temas[tema] = elegidas
+        temas[tema] = {"piezas": [{"titulo": p["titulo"], "url": p["url"],
+                                   "fuente": p["medio"], "hora": p["hora"],
+                                   "fecha": p["fecha"]} for p in elegidas]}
         if len(elegidas) < 3:
             fallos.append({"tema": tema, "piezas_hoy": len(elegidas), "intento": intento})
     doc = {
         "fecha": hoy,
-        "generado": ahora.strftime("%Y-%m-%d %H:%M"),
+        "generado": ahora.strftime("%Y-%m-%d %H:%M") + " CST",
         "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json); piezas con fecha de publicación de hoy, hora de México",
         "minimo_por_tema": 3,
         "temas": temas,
