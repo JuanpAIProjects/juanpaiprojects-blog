@@ -1,12 +1,11 @@
 {
- "actualizado": "2026-12-17T22:12:30Z",
- "hora_mx": "2026-12-17 16:12",
+ "actualizado": "2026-12-18T05:31:57Z",
+ "hora_mx": "2026-12-17 23:31",
  "resumen": {
   "criticos": [],
   "avisos": [
-   "ultima-hora.json con sello de hace 3 días",
-   "movimientos.json con sello de hace 2 días",
-   "animo.json con sello de hace 3 días"
+   "Enlaces externos muertos: 2 de 40 revisados",
+   "termometros.json con sello mixto: fed a las 06:40 vs archivo 21:07"
   ]
  },
  "chequeos": {
@@ -20,15 +19,16 @@
    "termometros.json": "sello 2026-12-17 (0 d)",
    "macro.json": "sello 2026-12-17 (0 d)",
    "en-desarrollo.json": "sello 2026-12-17 (0 d)",
-   "ultima-hora.json": "sello 2026-12-14 (3 d)",
-   "movimientos.json": "sello 2026-12-15 (2 d)",
-   "animo.json": "sello 2026-12-14 (3 d)",
+   "ultima-hora.json": "sello 2026-12-17 (0 d)",
+   "movimientos.json": "sello 2026-12-17 (0 d)",
+   "animo.json": "sello 2026-12-17 (0 d)",
    "ig.json": "sin sello legible",
    "x.json": "sin sello legible",
    "threads.json": "sin sello legible",
    "tiktok.json": "sin sello legible",
    "youtube.json": "sin sello legible",
-   "reto.json": "sello 2026-12-17 (0 d)"
+   "reto.json": "sello 2026-12-17 (0 d)",
+   "temas-hoy.json": "sello 2026-12-17 (0 d)"
   },
   "rutas_internas": {
    "muertas": [],
@@ -58,11 +58,29 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 3,
-   "muertos": [],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
+   "revisados": 40,
+   "muertos": [
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404",
+    "https://juanpaiprojects.com/herramientas.html → 404"
+   ],
+   "alto_por_429": []
+  },
+  "hoy_en": {
+   "ia": 5,
+   "finanzas": 5,
+   "economia": 5,
+   "politica": 5,
+   "mundo": 5,
+   "idolos": 5
+  },
+  "termometros_sello": {
+   "mixtos": [
+    "fed a las 06:40 vs archivo 21:07"
    ]
+  },
+  "seguimientos_actividad": {
+   "ultima": "2026-12-17",
+   "dias": 0
   }
  }
 }
