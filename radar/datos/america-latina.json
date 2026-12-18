@@ -6,7 +6,7 @@
   "tipo": "zona",
   "estado": "Zona"
  },
- "generado": "2026-12-18 16:12 CST",
+ "generado": "2026-12-18 16:15 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -138,15 +138,18 @@
  },
  "intento": {
   "consulta": "\"América Latina\" noticias",
-  "items_leidos": 154,
-  "errores": [],
+  "items_leidos": 141,
+  "errores": [
+   "name 'time' is not defined",
+   "name 'time' is not defined"
+  ],
   "variantes": 5,
   "minimos": {
    "hoy": 5,
    "semana": 5,
    "mes": 5
   },
-  "items_en": 15
+  "items_en": 12
  },
  "ventanas_en": {
   "hoy": [
@@ -175,62 +178,38 @@
     "hora": "14:00"
    },
    {
-    "titulo": "Chloe Mitchell's killer was among NI's most dangerous sex offenders",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5EVktKMXhVVFdiQ1lIOXFtYjFfNG1BcGJIa3NOUzZGQ05MRmpTMFgxSHl4bTFHQ0txRHBfY0d2VUdpUmdkN2Vkakp1RFFqcV9nR2JDTHltRjA1SFk?oc=5",
+    "titulo": "The Chase star replaced in panto by Emmerdale actor",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5SZEtTQ1gzakg4VTRGT0d6QVdBaUlBZGhSOGRzb1dYZ1lES1l5QWQwUU5LRk5IaUZZV0VRaE5PNl9BbDBIQzlndUZYTmhvRV8zODctUmkzdkZFdTg?oc=5",
     "fuente": "BBC",
     "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "13:03"
+    "hora": "13:59"
    },
    {
-    "titulo": "New US Sanctions Target Cuba’s Reliance on Chinese Solar Panels",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNjJ3T2FXdTJGcTJBTGE1NlFIaFRDUXVVbWVNdWtKVWRBU18tWGFBWDVPT2t0OHVDcWVoY2d2YnVibllhYXRJeGJSOU1UZ0hhNEh5T0dUWTBEV05ENEN4LU9iYjRpT2R3YTF2MGtWWjRQTnkxWTNJY3RwQ1NQZ3dzU0hMTGZwSU01SGdvTmRRcmhScFlNTDNGRzBRa2VUQU1hSzRkMlUxM1k4bU9PQjBLaTFwX2I?oc=5",
-    "fuente": "Bloomberg.com",
-    "dominio": "bloomberg.com",
+    "titulo": "\"Short synopsis\" from Castaway",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFB6Y1dfRFRxZGdtNkRoQzBfbEZZQ2RrQVFrNnp0Z2dwUk1FQVNmcWNJdWNYSGd6UGF2R0l6dU0tcGNXU2oyWlN1TG1kLUJwV3huNFhZam9ZVi0?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "12:59"
+    "hora": "13:39"
    }
   ],
   "semana": [
    {
-    "titulo": "How Rising Rates Are Reshaping Japan’s $7 Trillion Piggy Bank",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPelpQdmw0VlctdHl6UWg0OXNWc1BLMWlKczVpVHNTSkJRRkt4UGJoVWxhT3JFSmRsZHZYbUNYWFRETVJnZC1tX25HMnJsTGFhajNRTkN3MHlnVGtBRFhsNzFhc0FfWE9UZ2pZRnZMZWFORkEwS2xmS3BFWmlubDF0YlVfR2tGdEZMX3NJeWNBVzM0Nnd6dTlVc2taQWxuVUpsQ0JpbFFQanhLVk90X0xhWUoxYWo2UQ?oc=5",
-    "fuente": "Bloomberg.com",
-    "dominio": "bloomberg.com",
-    "fecha": "2026-12-17",
-    "hora": "23:20"
-   },
-   {
-    "titulo": "Lutnick grilling, Epstein rebuke serve as preview of Trump's headaches to come in Congress: Analysis",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kU3FLMlRLa3dmcWljMllkcDlQbWFDdExBSU40aWl4V0ZnMlp1eDVsbXNOTFp1aUdrTWUwNlo5YnpSRzVFb2ktUlVKWTNiTjRlNWczR01vVUZ6SVU?oc=5",
+    "titulo": "'They give us joy' - Millions of migrating monarch butterflies arrive in Mexico",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE0zWkVmZFQyNVFERFJRX3N4YnRyVHlDUFdTeEptQ21PZUxkUVJBelBmQXE2TGJjY3JXU2liZGttcHhsSjYwT21raGdEcFpvTFpkcGdKZ1FQQmE?oc=5",
     "fuente": "BBC",
     "dominio": "bbc.com",
-    "fecha": "2026-12-17",
-    "hora": "20:38"
+    "fecha": "2026-12-16",
+    "hora": "15:19"
    },
    {
-    "titulo": "Crypto thefts soar past $9bn to new high, researchers say",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9jRzdMX0oxTkg5MDNWSk85VE9DMktuVzNYM1FEOUxWNUNSXzJseXJjQVJNNEt3TFlzSUZMSjNQSFI0bGFVWW9hREtZU1JOZy1DS25FOFU5WlpjSWM?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-17",
-    "hora": "20:13"
-   },
-   {
-    "titulo": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nTVpKRUJybjFvbXZGQS1hbWlQRTZuYVVTajFyMDluajd2OGRQc1pRcUxnalViZ3Bkck0xMWVERWUybE5kS011b2hXY2dMMFNQZzdtN2ttN1dDaVU?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-17",
-    "hora": "17:22"
-   },
-   {
-    "titulo": "Holy Land’s top Catholic leader visits flooded camp in Gaza",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNdXJuSWRwZFN5aGlfVzczVlFHVVFpZktOOGJaUTVjQVVWTGJCa1JMRHN1YmFPZjNFOTRxNHhkek5PNnJGQ3JXZXVveHNvYU91UGlpTlRrNkl6NGhpdU1Nem9pRTFlMVZaTy1aSm94cDhZMFRSOVdEcFBQRkFVeG5LVHhQcjhiQ08zaG5VaGVEOVNMcXZzRGtpdGQyWk1lbU5RMVFtQlkwWjhMN1E?oc=5",
-    "fuente": "AP News",
-    "dominio": "apnews.com",
-    "fecha": "2026-12-17",
-    "hora": "15:17"
+    "titulo": "Why is Trump ramping up pressure on Cuba – and where does Turkiye fit in?",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZWFCd092TjZNbUl5WVlzb0JqbmRKUmJ2WHVyRFJWREtrSWJKLTJPMDJzUkNTdzdLUUVFYlcxU2xyVGtqLUdMdFBodDVWQmRiQS1SNVoySnp3cVZoemtvQ0tKT2VEV0NkbmhuZHhvNS13T0xrSmdHelBGZnJOYlpTZFNueE1JUG03THNGTTZPdnhOOXBqcnlVVmhud3RhNF9vQTN1Rld1NUdMaFV6X1HSAbMBQVVfeXFMTlRGclBZaEdOeE4zUkY2LVJIZW4tRzJvTW5EVE5GQ1RNd0N0bnRUb3RySnMzQ0RsVmNmWE5tZWdGM2VQcHd0X3F5Vzg4ZjJrbGdVNUY4R01Sb1VRaElDXzA0RVV5M01nWV9vZGxfVW1rb0Y4ZGEyNnk1VWhZeEc3U0h0NWp5emg3U3NsSm9NcmsycWZ4cEtweUxuV0pHV3FPckV5Z2JjZ0ZXNzA3Q2ZBajc4eGc?oc=5",
+    "fuente": "Al Jazeera",
+    "dominio": "aljazeera.com",
+    "fecha": "2026-12-12",
+    "hora": "14:29"
    }
   ],
   "mes": [

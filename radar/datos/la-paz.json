@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Baja California Sur"
  },
- "generado": "2026-12-18 16:12 CST",
+ "generado": "2026-12-18 16:15 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -115,7 +115,9 @@
  "intento": {
   "consulta": "\"La Paz\" Baja California Sur",
   "items_leidos": 31,
-  "errores": [],
+  "errores": [
+   "name 'time' is not defined"
+  ],
   "variantes": 3,
   "minimos": {
    "hoy": 5,

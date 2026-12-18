@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 16:12 CST",
+ "generado": "2026-12-18 16:15 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -122,8 +122,10 @@
  },
  "intento": {
   "consulta": "\"Australia\" noticias",
-  "items_leidos": 95,
-  "errores": [],
+  "items_leidos": 96,
+  "errores": [
+   "name 'time' is not defined"
+  ],
   "variantes": 3,
   "minimos": {
    "hoy": 3,
@@ -135,12 +137,12 @@
  "ventanas_en": {
   "hoy": [
    {
-    "titulo": "‘Nightmare’: Inside Trump’s ‘shambolic’ G20",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPb0ZFbzBvY0V3dlRqdThxUWdrU2RjbHVxbU9HLTRfQmljNExtYUJoVV9ZSmN0dGUzT05lS256aENWUFpuOHV6d3ZkNjZScXRWWTdwWE1GaklzVVFBYzExQXZOb3FjQVNGU20yUjRNWWtVUmh1NDdMMzJUVzJjdHF5NGZjZGkxemZVcTREQ2RNQkg3TkVRaFpwSUZrOFN3SEVIaFhqY2ZRamI0b0NmN3pmcGVBTnc3bXFzYlNCWE1CTjJKN2lUWHh0NdIBzgFBVV95cUxOY3hGWUxRQTNCYXVKN1IxalhEUUFwSGYwUU1zenN5U1dyV1daYTBuRDJMa0N1VmRRNURnNm9aWER3ZkNpZDhLTGZCR1BMSW5iR2lVOHFBZFJjcTc4dVRZMHhIMkUxdjEyaEx1ZF9jMzdKeElFbTlUR1Vxa0s2R0twV2VadHg1aEo2a0oyYjl5bHdQY2wwU0t4Sm01anZnelZva2ZET0tjOFFqNFJyanRvbHJDUm5TQWxPR09JOFNlUlBxajlhSDN5c21ZWllYUQ?oc=5",
-    "fuente": "News.com.au",
-    "dominio": "news.com.au",
+    "titulo": "Thousands of artworks seized as experts say pieces in Picasso show were fake",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOem1Yd1BRZnFhckVoMlZoYXNicFRaWGtGTjlpUHhhUVhJSE9yTjRlWnBfZHlIVF94TGlsc1lBcjNWLTJhNW5HYnJ4RlRYUW9BZm9oWUlJd29SUmFKTnV2WVVFNDFBZEdWWW9nMUF0SWtwazl6dFNScUFHNTV2TEVTbGJxeXRNTmpVVk45WkhkblRJeWRKMXA0VjZvejVfaVIyVnFYWlZOYURabS1ISEpEdEN1eEpmb2ppYnFwZnNGVQ?oc=5",
+    "fuente": "The Guardian",
+    "dominio": "theguardian.com",
     "fecha": "2026-12-18",
-    "hora": "15:30"
+    "hora": "15:36"
    },
    {
     "titulo": "Attempt to widen eligibility of Australia’s PBS subsidy for weight loss drug Wegovy rejected",
@@ -159,20 +161,20 @@
     "hora": "15:12"
    },
    {
-    "titulo": "US strikes suspected drug-trafficking boat in Caribbean",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQbHFrdE5kV2dDSXhkWEc3bFdFVWpzSWU1Um5ZUjdjRjZaVWlkVXlySVdwdUJWSUdRaFNmNjlzdXppZ3l5aUhsWXpGMkxGY1FNRGVOVWJuVXk5a1loTHhZNDlxQU5pd2hlMXBZYUN3QVo3RDNOS1hucC1OdTVwazZOTUxkZlZISHg5N25sNFFqMDJSdF9kTEFrS1hPUC1GZ2U4b0hFRDE3NUxwWEhYSDhWSm1CYzJHYXZFZDgzSTc5ZzU?oc=5",
-    "fuente": "News.com.au",
-    "dominio": "news.com.au",
+    "titulo": "US says China quoted Trump inaccurately after remarks trigger outrage in Taiwan",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOa2c1dl9kUUt6NUlSNlM1ckMySzg5bFlseFdHVW1pLVZTVTYxblVGMDVTTnJienp3cE85d1R4UWViSUtVNGt4NWVMaXZ1SEtzcEtVZ2VIUXJEbjlwMm9MbF93NEJ1OWtiOFhoVGJBYVExRm80N1VNYUhuYURuTENDc1hoQ3I1YUF1Ym1zMXVwMmxfR0JmMGJPMmFncw?oc=5",
+    "fuente": "The Guardian",
+    "dominio": "theguardian.com",
     "fecha": "2026-12-18",
-    "hora": "14:14"
+    "hora": "15:12"
    },
    {
-    "titulo": "Update after 23yo died in Bali, heart removed",
-    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPcDZXbVhCSW91dzMxQXZMemNiOF9xNVJ0MlpLRXhBb3VzcnRnSEJLdkFVQkJNTHJqSTdqNnB0aF8xd1RRTmdLeHpTMWlMUndWcEw1SzlqbEdObWlwX0NMeVQ1alRkMUNadXVDMm5xYWNnUEZORzRmallVVUpkaTYzRUZ0Zi04NThqSElKM3JuRkRqNDZpMWlfbkRLaVVDUXk3NjI4YmpKNElWVkhBalBpdkJmcTJIcjV5MWFrbExUckM5VVJZYi1yZkgxN2dYV3FFeHJVNWJ3SzYzM3hySFAtRWZaRy1GSXNXdWROZlMtLUxTSzQyN3FYMFkyelp6YzdpNl9nMWJ1aFkyWkxLeWNV0gGUAkFVX3lxTE11SnBTOWI3OHRVWVlVbDE5QzJtaUI1Nmg3THVIeXkwQ3hBSE1zUlotTGVZSzVJeEs1TVYyY2VBanFTd19DTUpRVjdsVG9kSWEzLWg0YTNTdWI3SXY0NnhsMkQyRUozVEtPZWhtUWxaa2w2Rms0LUstOTdEQUE5cm8wWFFXQzNFNzNRZWZVTUdoaGZPZGo5QmFnMkc5UmtHN3M3OG42aHJsMnIxY3FFMXhUVEZMalVQTDVjbXVxRXozQTlscTZJbjhSZGhZeFJ1c3BBWFNQUGFqX29WQXlMYVlleEREQVlZb2VjR0pFZTlmZ2JrNHlDWGFiR05LMndBREU3VGVjbWViSGV4Zm1LMTJKYTlRdw?oc=5",
-    "fuente": "News.com.au",
-    "dominio": "news.com.au",
+    "titulo": "ECB criticised over block on Harry Brook’s Pakistan Super League move",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNaF9YdDAwOTZtS0cyQW1yQ0t2RWZkS0hmbENhc2EtU1pZV3hsYzBiWGJselZxRjJrXy1lUUVmNWw1SHA5ZTFGcVZTUDU1S1ZpVlNZVU1KaWNxdEZTQ0kzTFp2dV9ObFpPX1lrQlh6cFVGQ2hZd2ZTZm9obXQ3TzRrcFlidlRhTnNwYWp4OWhlWVE1bFlVbzh1UnJwZTZFWmJpcmhxQTFadkstSXJLM2xIQw?oc=5",
+    "fuente": "The Guardian",
+    "dominio": "theguardian.com",
     "fecha": "2026-12-18",
-    "hora": "14:01"
+    "hora": "15:04"
    }
   ],
   "semana": [

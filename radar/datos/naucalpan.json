@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Estado de México"
  },
- "generado": "2026-12-18 16:12 CST",
+ "generado": "2026-12-18 16:15 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -35,16 +35,16 @@
     "hora": "13:46"
    },
    {
-    "titulo": "\"KONDOY. LOS NUEVOS CAMINOS DE LA NACIÓN AYUUK\", UN RETRATO ACTUAL DE LA COMUNIDAD MIXE EN LA SIERRA NORTE DE OAXACA",
-    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZVRtMDVvM1J2M1cwUEVnV1k4bEU5MEVfNDFzWU02cEg5Y3FINFRRc0ZuWVBzTHhjRVJrejN5VnFTdHgzZ05xTGJuVFE5UDNiREZrTlJVd1JWV09BVnNVVnpOMGoxQ3N6VEltU2RSUktSam1CeWJmQm1ScFQzQm5PVVJGT3RRN3dVaWl5ZnlUUU5EdlMxWTVUNkRMU1VzckJWUWhnSm1XR0NDel9xWEkzOTJUMVFKdWxZVUUzZFQ4ZXZ1OEtmS3pvaXlCOG53RUktem5HSmxURFVUMTZGOC0zZ0VPMDNRekQ5enpN?oc=5",
+    "titulo": "EL MUSEO DE GUADALUPE CUMPLE 109 AÑOS Y CELEBRA CON LA EXPOSICIÓN VARIACIONES GUADALUPANAS: UNA MIRADA ACTUAL",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOMzQzYTVVRWxoMVZxdlpUQ1ZoWXVYaFMtODIyN0xiNGZKbDFPU0l5bHg5VXZVenE2ZE53cGhCNENGc3JMLVM2Z1IyYlFtTkswTjBGLXA1ZXc3NWdZRHJJaUhEYVZoeENROVJNcDN2MWZ1VGU2QzJCSnN5b3hXOEUyZDJtdDh2WDhSYlNUY3NfeGc4TVAxVVd0UXZVNEpBaUVtM2tBX0kwaVZvS09qUVhCMUd3b1BLZ1hqWThvUVZPdnJxbVpMcWVqZ19tblVxUzVUWk5tVG9uWW03V2tBb05UV2ZZWk9OZw?oc=5",
     "fuente": "Gob MX",
     "dominio": "gob.mx",
     "fecha": "2026-12-18",
     "hora": "13:46"
    },
    {
-    "titulo": "RECORDARÁN AL ESCRITOR REGIOMONTANO ALFONSO REYES EN SU 67 ANIVERSARIO LUCTUOSO",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQemNkNDFaMHhGM3lyNEYtbmJxSVJjV0htaTRJaXhSWTVJNU1hTkR5ZHNDcXZiNFhrZGhxaXJTUVVMOF91QlQtV0ZUMHRUejNZY2xHaTQxQlNFVFhTZWFwM3Z2bWsyWmVZZldoWG83S1BDMGpOZUVDTlg4SjJDb1lxUDlWdmtSMV9FM003a0hMS1VOQjh0QVltbkdsRC1HTjBoLU9XcEg4TFBvbmhXVzAzSjdvYmMzSzZ2Yl9tbVFYRQ?oc=5",
+    "titulo": "\"KONDOY. LOS NUEVOS CAMINOS DE LA NACIÓN AYUUK\", UN RETRATO ACTUAL DE LA COMUNIDAD MIXE EN LA SIERRA NORTE DE OAXACA",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNZVRtMDVvM1J2M1cwUEVnV1k4bEU5MEVfNDFzWU02cEg5Y3FINFRRc0ZuWVBzTHhjRVJrejN5VnFTdHgzZ05xTGJuVFE5UDNiREZrTlJVd1JWV09BVnNVVnpOMGoxQ3N6VEltU2RSUktSam1CeWJmQm1ScFQzQm5PVVJGT3RRN3dVaWl5ZnlUUU5EdlMxWTVUNkRMU1VzckJWUWhnSm1XR0NDel9xWEkzOTJUMVFKdWxZVUUzZFQ4ZXZ1OEtmS3pvaXlCOG53RUktem5HSmxURFVUMTZGOC0zZ0VPMDNRekQ5enpN?oc=5",
     "fuente": "Gob MX",
     "dominio": "gob.mx",
     "fecha": "2026-12-18",
@@ -138,8 +138,10 @@
  },
  "intento": {
   "consulta": "\"Naucalpan\" Estado de México",
-  "items_leidos": 48,
-  "errores": [],
+  "items_leidos": 47,
+  "errores": [
+   "name 'time' is not defined"
+  ],
   "variantes": 3,
   "minimos": {
    "hoy": 5,

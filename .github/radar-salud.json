@@ -1,60 +1,24 @@
 {
- "actualizado": "2026-12-18 16:12 CST",
+ "actualizado": "2026-12-18 16:15 CST",
  "estado": "OK",
  "fallos_minimos": [
-  {
-   "id": "baja-california-sur",
-   "hoy": 0,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "colima",
-   "hoy": 1,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "nayarit",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "tabasco",
-   "hoy": 1,
-   "semana": 4,
-   "mes": 4
-  },
   {
    "id": "san-pedro-cholula",
    "hoy": 4,
    "semana": 4,
    "mes": 2
-  },
-  {
-   "id": "xalapa",
-   "hoy": 1,
-   "semana": 2,
-   "mes": 3
-  },
-  {
-   "id": "oceania",
-   "hoy": 2,
-   "semana": 3,
-   "mes": 5
   }
  ],
  "lugares": 112,
- "con_hoy": 111,
- "items_leidos": 8690,
- "consultas_con_error": 5,
+ "con_hoy": 112,
+ "items_leidos": 9386,
+ "consultas_con_error": 21,
  "con_ventanas_en": 35,
  "mt": {
-  "ok": 69,
-  "puerta_descartes": 10,
-  "errores": 1,
-  "desde_cache": 66,
+  "ok": 61,
+  "puerta_descartes": 19,
+  "errores": 0,
+  "desde_cache": 120,
   "tope_por_corrida": 80
  }
 }

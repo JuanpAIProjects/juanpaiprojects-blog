@@ -6,7 +6,7 @@
   "tipo": "zona",
   "estado": "Zona"
  },
- "generado": "2026-12-18 16:12 CST",
+ "generado": "2026-12-18 16:15 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -45,14 +45,6 @@
     "hora": "12:43"
    },
    {
-    "titulo": "India: gases y derrumbes dificultan el rescate de más de 50 mineros atrapados",
-    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPdU55alptS19sM1EyTlpmNVJsUzFUZUFpWlNTLVZSMVRyd1RRd1NTYjBLTVdDSzlsVmFVWENQMzJNdW1lUFB6NmRETWNhVXdSYW5taGQxR25feGhjbkFKQV9MT2RMWGJJRHhHSFlLRWJMMXplYnRzR3l2TFZodExtY0RmX3NPU3FhMk1xenVZZGhiRWFmWlNZLXZjVi1FTnlZM01pYThScGRPYTY2VXhFQjVXM3VIcHBhUTM3U2FyOGFIQ3FDdmRjMHpES19hLUlNbGpn?oc=5",
-    "fuente": "France 24",
-    "dominio": "france24.com",
-    "fecha": "2026-12-15",
-    "hora": "06:03"
-   },
-   {
     "titulo": "Corea del Norte revisará su estrategia nuclear ante lo que considera amenazas de EE. UU. y sus aliados",
     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPM0J0YzczclFBdXMzYTY0RnA4V2dXaHUzYVhOVlFtTTJQVllmUFh6TEgtbjFpQTdWLUc1dnlQdm40NGgxSnJsREJKNVBFN1V0VFhLcXNtSzdFTzlKSFZvYk14dkJIMnZIS3JIVFBEbDg0RmZ0T3NlNm1EVnF4T1ZsNTlKek1BVWgxdjZKNFpFSE4xYkJWOGNDSEJ1eU40X2JfNXBwLXRwRElBSU14RkRzbzlNU01ZSFFpRjl1bGc0MFlqbmN4NEp6OGFJQ1BIcVJuS3RPOG1tYzViZEpKRzhIdkhGWE45S0xueWNtbjU1eEZZazg?oc=5",
     "fuente": "France 24",
@@ -61,12 +53,12 @@
     "hora": "03:08"
    },
    {
-    "titulo": "En imágenes: el terremoto en China que dejó decenas de muertos",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSlNQbXdycUZYam9VQWVEckdkTWhVNm9LNUxxY0NVUEtsbm9CRkhwYkEtaXIyYkV3REpaTUc0cllyUFBtZlcyX2pZM1J2THdydVRXYVJhS2VhaGNFejd5NTFfajRxQUtMUFlxdW1ucW9WNWlnTzRNYW56Nm9TSGJSRk1lY0FvZTJQSDFSOGpXZHpBZGZNNXNhUnBjTDVxYi1PV2dRWUJ4djdraGtFOGdEb1RMM2NwZWdhY2pWQWVjTTBCTi1tOXc?oc=5",
-    "fuente": "France 24",
-    "dominio": "france24.com",
-    "fecha": "2026-12-14",
-    "hora": "20:35"
+    "titulo": "Los taxis sin conductor, robots y tecnológicas en Shenzhen reflejan las ambiciones de China",
+    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZHNtN1pRUFpyQlJ1blNPSEl5cDZpNnJHd25Uc2FQYU1yNHQ0RTRKNDRXMW4xWFUwU0I2VGsxa2x2NW53S1FIZXEyY0NTWlBFUnRvR2lKenJZbXVwWjkwNHFfUVgyd3NkS2htYXBvNnJtN0NzbUg1bjhSLVgxczFISzM0bzVNbmhLeHkyOXlQQW9Yc0JONlRiWGh5WlZsUzBpcWZtNUFnTGJCLUtlS05iYk1Ud1I0U1RlTVhKQnNfTzNWWm9YdzQwVERmV0tzVWd5OEJUV1R2dE52ejVndTRrMjctXzdneUs5WTZfcw?oc=5",
+    "fuente": "Los Angeles Times",
+    "dominio": "latimes.com",
+    "fecha": "2026-12-12",
+    "hora": "01:57"
    }
   ],
   "mes": [
@@ -115,11 +107,13 @@
  "intento": {
   "consulta": "\"Asia-Pacífico\" noticias",
   "items_leidos": 17,
-  "errores": [],
+  "errores": [
+   "name 'time' is not defined"
+  ],
   "variantes": 3,
   "minimos": {
    "hoy": 3,
-   "semana": 4,
+   "semana": 3,
    "mes": 5
   },
   "items_en": 15
@@ -132,7 +126,7 @@
     "fuente": "AP News",
     "dominio": "apnews.com",
     "fecha": "2026-12-18",
-    "hora": "16:04"
+    "hora": "16:12"
    },
    {
     "titulo": "Hundreds attend funeral for Chinese immigrant killed on New York subway",
@@ -151,20 +145,20 @@
     "hora": "15:12"
    },
    {
+    "titulo": "Wall Street Braces for Triple Witching as Stocks Rally Fades",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPOW4zOGxFME02OGxSSWFuLUhSMG1yLVcyUVpBMVg3U2t1WFV1bnRVRWJ6b3JoQ3dwd1o3UFR4dC1rX1Bjd3Znc0t0S0pENmZIZy1NbWNKQzhSQlhIM2RWNGVqNXVWR05WNEZlVDdPcjVsMkRlcTZ3ZDB4WE1USzZGRXVGU0lDekNCNldHejRHUW52Z3RjNUhDaGd4ajFGc3NUeGE1QnA2NVZpT1VyRVBCUElOZmg?oc=5",
+    "fuente": "Bloomberg.com",
+    "dominio": "bloomberg.com",
+    "fecha": "2026-12-18",
+    "hora": "15:09"
+   },
+   {
     "titulo": "Trump administration gears up for a legal fight over new Epstein files law",
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxObDVteGFFalVKdHAzS2IzWVpaVV9nSVM1TDFZZTVXM3F6dVFhUWVtaFZNRlZERzJtdGlHSWVGemRmRFRGdTJtY2xDNDlMRjItQS1HRWRib0F3V0xNNFo5YmFNQzQxVVlNaUZCenFkY1VCZmNKbnNfT1ZKWHpWT2VJSmY4bUF5TDZaQzVyVHpOa0lyQV9MRDA0OFRQMUl1Ty1Uc1NjNENVbmU?oc=5",
     "fuente": "AP News",
     "dominio": "apnews.com",
     "fecha": "2026-12-18",
     "hora": "14:07"
-   },
-   {
-    "titulo": "First showings of Dune: Part Three in China reportedly cancelled after Dalai Lama comment",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNM3RyTmI4ZWlIZ18zY2NqNWlSdUo0ZVdqMjdOQzBKQy1fRlRJZnE3WWNUMUhici1zUWtRWnJtbHU4NnM2Wl9CUmk5MU9tQmNaWWUyVkpvZGtCOTlrMGFwajREUkJkcENTZWcxclhEWlZJV1phTDZxQ0E4RkR5ZlJXc29hOEhWb0hMa2ZsWWQ3emZHTUNSdUNRWVljNlA2d1d1ZC1WWGx1YmQ1TDI4SkxOQW5iaXp6VXlyVjJKQk5tYlVTcEZ0U2toZ2R3cXhDVEk?oc=5",
-    "fuente": "The Guardian",
-    "dominio": "theguardian.com",
-    "fecha": "2026-12-18",
-    "hora": "13:51"
    }
   ],
   "semana": [

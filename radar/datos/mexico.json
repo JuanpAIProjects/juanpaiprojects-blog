@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 16:12 CST",
+ "generado": "2026-12-18 16:15 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -117,28 +117,22 @@
     "dominio": "boletines.guanajuato.gob.mx",
     "fecha": "2026-12-07",
     "hora": "02:00"
-   },
-   {
-    "titulo": "México quiere quintuplicar el comercio de la Alianza del Pacífico con más compras entre socios",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOWnJEQ0FtT21EMnZzSV9oOUs3WV93UTZ3OWdxTjlTemV5UW5Wd3g0VnR1eDVuNi1QNGdXdHd3eENaM1lNTWJJZ2g4MGVueVZTUF9pRVg1TjdhNFV0clk1aHZTYm1yUXRqc3hkdEw4OEF3RDRMdnJUZW1QQ19FUWN1TWJMWWIwNFE2R1hIbjhabnVNOEtUbTFjQTZRa19fZnfSAawBQVVfeXFMUHFiSUdkRU5nVVEzZUpuaHhXNzNIOHU5ZmZCb0pza1o0Um11VVBNWGFOV2VhVVJ6b3pQVzQ2ZHhBUHRGay1ITGxfaUdhVzg3NU9DdEpTdGtRQjhiVzdHeHVBcGVhb1lLNWU3WGxxSmxkbFE0SWVQald5eUFHSHViRnZPSWZXOXpYSEhZanJQeXhJLTNCVGRSZ2tPVS15MWZmTE9QVmN4eHlLMUtScw?oc=5",
-    "fuente": "Expansión",
-    "dominio": "expansion.mx",
-    "fecha": "2026-12-04",
-    "hora": "10:35"
    }
   ]
  },
  "intento": {
   "consulta": "\"México\" gobierno OR economía OR política",
   "items_leidos": 115,
-  "errores": [],
+  "errores": [
+   "name 'time' is not defined"
+  ],
   "variantes": 3,
   "minimos": {
    "hoy": 4,
    "semana": 5,
-   "mes": 5
+   "mes": 4
   },
-  "items_en": 14
+  "items_en": 15
  },
  "ventanas_en": {
   "hoy": [
@@ -217,45 +211,53 @@
     "hora": "02:00"
    },
    {
-    "titulo": "LA Magazine celebrates Mexico with December edition",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPY2RXS3hGRHdRXzdpQ3ZlLTVmcjVYTTJBejc2TmlXRVhvalk4d2xUZGEwRVcwQjdlMm51RFh2MlZDanl6Y0JIMXhYcVI1QmZ1MjhteGoyUmRVbzJCQld6THNFU0JnZ05DNVlWcUxIamlGVXpuWTRBM3o0YzdzdGdLblpTSWUtV0lvb1NrQ2RUWHpLdkdrbW1yZA?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
+    "titulo": "Mexico leaves G20 without US trade deal as tariffs weigh on manufacturers",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxONE9VSkhUUE5rMVptWVdQV3ZFLWNhUDZHUEdzUDNiTElnczd0WVVIYjFCb3JRUzdLTU9Sd09yaFIwRWFvYWw1TGFwR3NWdTluSzd6U2JZTVBobVJ4NVA0SDRLQk9PcVRSTFl2WVlPWk80TFRKWW5VOFFpRGRsblRpN2RYZ3l1Z21VWW9URk1XOWFVQktyYTFnbDlKRVV2bkE3bUl3Z3k4VkRYSE9PcVN6RzVEQmR3R1hPbTUtUlZMWTNwVEF3YXhIYTd1d1JnUQ?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
     "fecha": "2026-12-15",
-    "hora": "13:14"
+    "hora": "13:06"
    }
   ],
   "mes": [
    {
-    "titulo": "Militarised and fractured: 20 years of Mexico's drug war",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5WWTJKbG9xRDk5STA1TTBoNllVUmhQbnpkSTdwT0pvalp3TGFRWkdGTXNaVlpsdWtJa0FTc29tbXRRTC1QMEYwb0tRcGdIMDFsZ0pmVmhkYTFva0k?oc=5",
+    "titulo": "How Canada's Carney and India's Modi are mending ruptured ties",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5rNlRaSTl1Wmx6ZGdwaGUwTElmbnlKaWE5dTRqTUVoTWliZHVBelhpalNMTkNoZllsWEhzR2ozYkRlQ1hhTmNPSXN3VHJISzBPNFQ3LUxUeEVGdms?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-11",
+    "hora": "17:37"
+   },
+   {
+    "titulo": "A legacy of bloodshed plagues Mexico’s ‘war on drugs’ 20 years later",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdndSc2N4eXhrVnA3X3F3YTlxSXowSmVvQXFQa2NQTnMzZTZhUksxZWR6QlNCN2I4S1Z2OWNUNlkzcko1UWEtUkpGOGc5VG94STBrYkx6UnQ2QVd3ZlFBb1dkNTZmZXFVNTUwZ2Y0X1JROFpYVDVfVDZEV0NsRjBaNFBVQlo5STBqc3NKUkIzWTBpU0NnSzA0UG9JTmdFNHdackl1Q21GRFljcGg2TWZUYWthNXo1VnFaeUE?oc=5",
+    "fuente": "AP News",
+    "dominio": "apnews.com",
+    "fecha": "2026-12-11",
+    "hora": "08:37"
+   },
+   {
+    "titulo": "CIA meddled in Havana syndrome inquiry and mocked victims, US House panel finds",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBLWVBZVUk3bXJYRXducVljdnBOb29IMktfTlpvNWkxQTV2ajlvSjhaMkJJRHlCRjlCdTM0UzA2c1dSSXpIVVRWNDAxcEU0Z2JGa0tELWJnUmVjdnM?oc=5",
     "fuente": "BBC",
     "dominio": "bbc.com",
     "fecha": "2026-12-09",
-    "hora": "18:27"
+    "hora": "02:00"
    },
    {
-    "titulo": "US warns travelers to Mexico that banned items in bags, cars carry lengthy prison sentences",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQY3d5eFF0enJwR21seVZWZk0tV2hZYk5CdW1GQjNKdml2VU8xMlNab3p5TWJjRHBxNUhtcDZKaG9FU3RneXNvd1VBQnltOEF4Y1VXakc4ZUhSVUtOWnNRLXVaaklwYUZMal9HSlI0V05PTjQtWVB0aXd0aFotR2x0Zm1wNmhENC14RkoySllYeVowVDljS1ZpQmR4dzQyZkRZMFBWN0VQNjVhektleFJ30gG0AUFVX3lxTE9BcWxCOHRoR2FhV2xBT0xTbXdrMi1sYldlQVlpcHZtLWd2WHU0T0xFdUsxVjhKV1EyQ1FPSXBOajR2YUJyWXNSODhIb1Nsbkl4bmFFeHBiT21nRFlmbWY4ZDJTanFyaFpzbUstWkFWWjNOOG5sUlFMUW1MeVRqRWdZenkzaFJhZ1ROanA4cmZnTXVrSFBvV09aWDVXTDNfUnpld0kwZXptMWhuZUl6dEptd016Qg?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
+    "titulo": "Northumberland animal rescue inundated by Minecraft pet axolotl craze",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wMHBPMVlpams3UG9XbkdaZkgxRFRoUVNhVDlPVjR3YTVFQnRzM3ppSUpvTXFkQmZjaWU5ZFBEYm5zT0N4QjlEaENDalZjUy14Q0VsN254dkFrOU0?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2026-12-07",
     "hora": "02:00"
    },
    {
-    "titulo": "Mayor of Mexican \"Hamptons\" among 4 city leaders arrested for extortion in \"Operation Swarm\"",
-    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOY1pZcVhLVVRKZjNxV3BMRUNPM1cyYkJLMDZVb1Q1cVJ2T1NVMGl0Z0dXbjZ0LWNqWWkxWkpUc0ZBcXFma1oyWjJEWHdhLXRPWlNwY3Jlby1FRTdhSHdtQUZpVE1ueERaMzVMZlVHeHMwd0l5Y1FYV05EU3RwWHVLdGdlXzg?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
-    "fecha": "2026-12-03",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "U.S. opens hotline for tips about cartels, as Mexico calls DEA lapses the \"Fast and Furious of Fentanyl\"",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQcjlrWVRFUVNxYUIweVBMWDRFQkpqdW42TnZva3dwaEhQSFF1ZjlSbUk4cU9BcFBqMXg1eEJ0NXV3RU5Id2dXZHhmMDJjVXY3YlVicEhjYnE3Tkg1N3VNaXlHTExrUm00dkpQMUh6RVF5cDh1blJ1NkdHWjdkU0FZRA?oc=5",
-    "fuente": "CBS News",
-    "dominio": "cbsnews.com",
-    "fecha": "2026-11-27",
+    "titulo": "Cuba condemns plane dropping leaflets over 'violation' of its airspace",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4yanVpb1FNckwtSXVwOFVrOXBSSUFHV250ZHFaZUxTb0lPQWtVNHBpOHh3cGlDaGxtOWo1Y3ZHLWt2eW9UR2FZbF9XMmFyM3Zrd04wUWpKMDVHV3M?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-05",
     "hora": "02:00"
    }
   ]
