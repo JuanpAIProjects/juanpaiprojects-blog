@@ -183,6 +183,19 @@ def main():
                                    "fecha": p["fecha"]} for p in elegidas]}
         if len(elegidas) < 3:
             fallos.append({"tema": tema, "piezas_hoy": len(elegidas), "intento": intento})
+    # FUENTE CAÍDA DEL TODO (18 dic 2026): si TODAS las consultas de
+    # TODOS los temas devolvieron error de transporte (p. ej. 503 de
+    # Google News desde el runner) y no llegó ni un ítem, NO se
+    # escribe el archivo: pisar el bueno con un vacío deja la sección
+    # muerta en vivo. La corrida igual cierra FALLÓ con su recibo.
+    if len(fallos) == len(TEMAS) and all(
+            len(f["intento"].get("errores", [])) >= len(TEMAS[f["tema"]])
+            and f["intento"].get("items_hoy", 0) == 0 for f in fallos):
+        print("FUENTE SIN SEÑAL: todas las consultas fallaron en transporte; "
+              "el archivo vigente NO se toca.")
+        for f in fallos:
+            print(f"  FALLÓ {f['tema']}: {f['intento'].get('errores')}")
+        return 2
     doc = {
         "fecha": hoy,
         "generado": ahora.strftime("%Y-%m-%d %H:%M") + " CST",

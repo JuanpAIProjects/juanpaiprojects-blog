@@ -163,6 +163,14 @@ def dato_indice(sym):
     # La fila de cierre dice SU fecha (auditoría 18 dic 2026): un
     # «15:00» pelón bajo un encabezado «Datos de hoy» se leía como
     # las 15:00 de hoy, una hora que ni había llegado.
+    ahora_et = datetime.now(ET)
+    if fecha_cierre == hoy_et and ahora_et.hour * 60 + ahora_et.minute < 960:
+        # Barra de HOY antes del cierre (16:00 ET): es una lectura en
+        # curso, no el cierre de las 15:00 — se etiqueta con su hora.
+        return {"precio": precio, "previo": previo,
+                "var": (precio / previo - 1) * 100,
+                "en_sesion": True, "hora_item": hora_mx(ahora_et),
+                "fecha": fecha_cierre}
     hora_item = "15:00" if fecha_cierre == hoy_et else f"cierre {fecha_cierre[8:10]}/{fecha_cierre[5:7]} · 15:00"
     return {"precio": precio, "previo": previo,
             "var": (precio / previo - 1) * 100,
