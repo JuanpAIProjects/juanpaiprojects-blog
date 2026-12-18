@@ -158,6 +158,22 @@ def piezas_de(xml_bytes, hoy_mx):
         })
     return out
 
+
+def misma_historia(a, b):
+    """Dedup por HISTORIA (18 dic 2026): dos titulares cuentan la misma
+    historia si comparten >=0.22 de tokens significativos o dos nombres
+    propios. El productor elegía por clave exacta de titular y la misma
+    historia entraba dos veces con otro medio (vencimiento de opciones
+    por Investing MX y ES; Williams x3 en economía; Epstein x2)."""
+    stop = {"de","la","el","en","a","los","las","un","una","y","o","que","su","se","es","del","con","por","para","contra","tras","ya","hoy","wall","street"}
+    def toks(t):
+        return set(w for w in re.findall(r"[a-záéíóúñ0-9]+", t.lower()) if w not in stop and len(w) > 2)
+    A, B = toks(a), toks(b)
+    if A and B and len(A & B) / len(A | B) >= 0.22: return True
+    pa = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+", a)) | set(re.findall(r"\b[A-Z][a-z]+", a))
+    pb = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+", b)) | set(re.findall(r"\b[A-Z][a-z]+", b))
+    return len(pa & pb) >= 2
+
 def clave(titulo):
     return re.sub(r"[^a-z0-9áéíóúñ ]", "", titulo.lower()).strip()[:80]
 
@@ -184,7 +200,13 @@ def main():
         claves = FILTROS.get(tema, [])
         pertinentes = [p for p in pool
                        if any(c in (" " + p["titulo"].lower() + " ") for c in claves)]
-        elegidas = (pertinentes if len(pertinentes) >= 3 else pool)[:5]
+        _pool = pertinentes if len(pertinentes) >= 3 else pool
+        elegidas = []
+        for _p in _pool:
+            if any(misma_historia(_p["titulo"], _q["titulo"]) for _q in elegidas):
+                continue  # misma historia, otro medio: no entra dos veces
+            elegidas.append(_p)
+            if len(elegidas) >= 5: break
         temas[tema] = {"piezas": [{"titulo": p["titulo"], "url": p["url"],
                                    "fuente": p["medio"], "dominio": p.get("dominio", ""),
                                    "hora": p["hora"],
