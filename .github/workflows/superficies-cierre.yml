@@ -1,0 +1,66 @@
+name: Superficies de cierre (movimientos y ánimo)
+
+# Productor vivo para movimientos.json (Los 10) y animo.json
+# (17 dic 2026): sus sellos llevaban 2–3 días porque dependían de que
+# un job de Muse pasara. Los generadores YA existían en la raíz del
+# repo (generar-movimientos.py / generar-animo.py, patrón 02 de la
+# casa); desde hoy corren aquí, en el repo público, tras el cierre.
+# Degradación asentada: en el runner no vive la llave de Finnhub de
+# la casa (jamás entra al repo público), así que el «por qué hoy» de
+# movimientos sale de la lectura de datos de Yahoo del propio script
+# y valuacion.json asienta la falta de EPS de Finnhub — el script ya
+# degrada así por diseño; cuando corre en la casa, con su llave, la
+# calidad es la completa. animo.json es lectura pública pura.
+# Commits solo-datos: 0 min de Netlify (excluidos del disparador).
+# valuacion.json y movimientos-semana.json NO viajan aquí: no están
+# excluidos del disparador (sus pintores leen la copia del deploy) y
+# siguen saliendo con las corridas de la casa, como hasta hoy.
+
+on:
+  schedule:
+    - cron: "35 14 * * 1-5"
+    - cron: "20 22 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: superficies-cierre
+  cancel-in-progress: false
+
+jobs:
+  cierre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generar ánimo (Fear & Greed vía su espejo público)
+        id: animo
+        continue-on-error: true
+        run: python3 generar-animo.py
+
+      - name: Generar movimientos (Yahoo; Finnhub degrada sin llave)
+        id: movimientos
+        continue-on-error: true
+        run: python3 generar-movimientos.py
+
+      - name: Commit de datos (solo si hay diff)
+        if: always()
+        run: |
+          git add movimientos.json animo.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios: sin commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "cierre: movimientos/animo $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
+          git push || (git pull --rebase origin main && git push)
+
+      - name: Falla visible si ambos generadores cayeron
+        if: steps.animo.outcome == 'failure' && steps.movimientos.outcome == 'failure'
+        run: |
+          echo "::error::Ambos generadores de cierre fallaron — ver pasos"
+          exit 1

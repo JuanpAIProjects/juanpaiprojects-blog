@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Productor de «Hoy en…» (17 dic 2026) — el productor que faltaba.
+
+Corre en GitHub Actions del repo público (cero tokens de Muse, cero
+llaves): cada 30 min junta, por cada uno de los 6 temas del escritorio
+(IA, finanzas, economía, política, mundo, ídolos), un MÍNIMO de 3
+piezas verificadas DEL DÍA desde Google News RSS — fuente ya auditada
+de la casa (carril REVISIÓN 30 del tablero .github/fuentes-salud.json;
+los medios son los que Google News indexa de su censo público).
+
+Verificada = ítem de RSS con fecha de publicación de HOY (hora de
+México), titular, medio y URL reales leídos en la corrida. Nada se
+inventa: si un tema no junta 3 tras la búsqueda amplia (dos rondas de
+consultas por tema, ES y EN), el tema queda asentado como FALLÓ con su
+recibo de intento (consultas corridas + ítems de hoy encontrados) en
+el propio JSON y la corrida cierra en rojo — PUERTA UNIVERSAL DE
+FUENTES: «sin señal» solo cierra con recibo; el hueco se reporta, no
+se disfraza con notas viejas. La regla vieja de «una nota vieja con
+su fecha» murió el 17 dic 2026 por orden de Juanpa.
+
+Escribe temas-hoy.json (JSON vivo: se lee del repo público en el
+navegador y está excluido del disparador de builds de Netlify).
+Un 429 de la fuente detiene esa consulta y se asienta; no se
+reintenta por otra ruta en la misma corrida.
+"""
+import json, re, sys, urllib.error, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parents[2]
+SALIDA = RAIZ / "temas-hoy.json"
+MX = ZoneInfo("America/Mexico_City")
+UA = {"User-Agent": "Mozilla/5.0 (juanpaiprojects hoy-en; github-actions)"}
+
+# Dos rondas por tema: la específica y la amplia (la búsqueda se
+# amplía dentro de la fuente auditada antes de declarar el hueco).
+TEMAS = {
+    "ia": [
+        ("\"inteligencia artificial\" OR OpenAI OR Anthropic OR Nvidia OR Gemini OR Claude IA", "es"),
+        ("\"artificial intelligence\" OR OpenAI OR Anthropic OR Nvidia OR AI chips", "en"),
+    ],
+    "finanzas": [
+        ("Wall Street OR bolsa OR mercados OR acciones OR Nasdaq", "es"),
+        ("stock market OR Wall Street OR Fed rates OR earnings", "en"),
+    ],
+    "economia": [
+        ("inflación OR \"Banco de México\" OR PIB OR empleo México OR economía mexicana", "es"),
+        ("inflation OR \"Federal Reserve\" OR \"jobs report\" OR GDP OR \"interest rates\"", "en"),
+    ],
+    "politica": [
+        ("aranceles OR Trump comercio OR gobierno mercados OR Congreso economía", "es"),
+        ("tariffs OR Trump trade OR Congress economy OR sanctions markets", "en"),
+    ],
+    "mundo": [
+        ("mundo OR global OR China OR Europa OR guerra economía", "es"),
+        ("world OR global markets OR China OR Europe economy", "en"),
+    ],
+    "idolos": [
+        ("\"Bad Bunny\" OR Messi OR Marvel OR Avengers", "es"),
+        ("\"Bad Bunny\" OR Messi OR Marvel OR Avengers box office", "en"),
+    ],
+}
+
+FILTROS = {
+    "ia": ["inteligencia artificial", "artificial intelligence", "openai", "anthropic",
+           "nvidia", "gemini", "claude", " ai ", "ia ", "chips", "semiconductor"],
+    "finanzas": ["wall street", "bolsa", "nasdaq", "s&p", "dow", "acciones", "mercados",
+                 "micron", "nvidia", "fed", "stock", "shares", "earnings"],
+    "economia": ["inflación", "inflacion", "inflation", "pib", "gdp", "empleo", "jobs",
+                 "economía", "economia", "economy", "tasas", "rates", "recesión", "recession",
+                 "banco de méxico", "federal reserve", "fed"],
+    "politica": ["trump", "arancel", "tarifa", "tariff", "congreso", "congress", "senado",
+                 "gobierno", "sancion", "sanction", "casa blanca", "white house"],
+    "mundo": ["china", "europa", "europe", "global", "mundo", "world", "guerra", "war",
+              "ucrania", "ukraine", "israel", "irán", "iran", "argentina", "milei"],
+    "idolos": ["bad bunny", "benito", "messi", "marvel", "avengers", "doomsday"],
+}
+
+def rss_url(consulta, idioma):
+    if idioma == "es":
+        loc = "hl=es-419&gl=MX&ceid=MX:es-419"
+    else:
+        loc = "hl=en-US&gl=US&ceid=US:en"
+    q = urllib.parse.quote(consulta + " when:1d")
+    return f"https://news.google.com/rss/search?q={q}&{loc}"
+
+def leer_rss(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=25) as r:
+        if r.status == 429:
+            raise RuntimeError("429 de Google News RSS (alto de la fuente)")
+        return r.read()
+
+def piezas_de(xml_bytes, hoy_mx):
+    raiz = ET.fromstring(xml_bytes)
+    out = []
+    for it in raiz.iter("item"):
+        titulo = (it.findtext("title") or "").strip()
+        enlace = (it.findtext("link") or "").strip()
+        fecha_txt = (it.findtext("pubDate") or "").strip()
+        fuente_el = it.find("source")
+        medio = (fuente_el.text or "").strip() if fuente_el is not None else ""
+        if not titulo or not enlace or not fecha_txt:
+            continue
+        try:
+            dt = parsedate_to_datetime(fecha_txt)
+        except Exception:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        dt_mx = dt.astimezone(MX)
+        if dt_mx.strftime("%Y-%m-%d") != hoy_mx:
+            continue
+        # Google News sufija el titular con « - Medio»: se quita.
+        if medio and titulo.endswith(" - " + medio):
+            titulo = titulo[: -len(" - " + medio)].strip()
+        out.append({
+            "titulo": titulo,
+            "medio": medio or "Google News",
+            "hora": dt_mx.strftime("%H:%M"),
+            "fecha": hoy_mx,
+            "url": enlace,
+        })
+    return out
+
+def clave(titulo):
+    return re.sub(r"[^a-z0-9áéíóúñ ]", "", titulo.lower()).strip()[:80]
+
+def main():
+    ahora = datetime.now(MX)
+    hoy = ahora.strftime("%Y-%m-%d")
+    temas, fallos = {}, []
+    for tema, consultas in TEMAS.items():
+        vistas, intento = {}, {"consultas": [], "items_hoy": 0, "errores": []}
+        for consulta, idioma in consultas:
+            url = rss_url(consulta, idioma)
+            intento["consultas"].append(url)
+            try:
+                piezas = piezas_de(leer_rss(url), hoy)
+            except Exception as e:
+                intento["errores"].append(f"{consulta[:40]}…: {str(e)[:90]}")
+                continue
+            intento["items_hoy"] += len(piezas)
+            for p in piezas:
+                vistas.setdefault(clave(p["titulo"]), p)
+            if len(vistas) >= 5:
+                break  # ya hay de sobra; no se quema la fuente
+        pool = sorted(vistas.values(), key=lambda p: p["hora"], reverse=True)
+        claves = FILTROS.get(tema, [])
+        pertinentes = [p for p in pool
+                       if any(c in (" " + p["titulo"].lower() + " ") for c in claves)]
+        elegidas = (pertinentes if len(pertinentes) >= 3 else pool)[:5]
+        temas[tema] = elegidas
+        if len(elegidas) < 3:
+            fallos.append({"tema": tema, "piezas_hoy": len(elegidas), "intento": intento})
+    doc = {
+        "fecha": hoy,
+        "generado": ahora.strftime("%Y-%m-%d %H:%M"),
+        "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json); piezas con fecha de publicación de hoy, hora de México",
+        "minimo_por_tema": 3,
+        "temas": temas,
+        "fallos": fallos,
+    }
+    SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+    for tema, piezas in temas.items():
+        print(f"{tema}: {len(piezas)} piezas de hoy")
+    if fallos:
+        for f in fallos:
+            print(f"FALLÓ {f['tema']}: {f['piezas_hoy']}/3 — intento: {f['intento']}")
+        return 1
+    print("Hoy en… completo: 6 temas × ≥3 piezas verificadas de hoy.")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

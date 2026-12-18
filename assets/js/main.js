@@ -822,8 +822,9 @@
     if (!grid || !Array.isArray(posts)) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     function traer(nombre) { return cargarJSON(nombre).catch(function () { return null; }); }
-    Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json"), traer("macro.json")]).then(function (rs) {
-      var ed = rs[0], segs = rs[1] || {}, macro = rs[2];
+    function traerVivo(nombre) { var RAWV = "https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/"; return fetch(RAWV + nombre).then(function (r) { if (!r.ok) throw new Error(nombre); return r.json(); }).catch(function () { return cargarJSON(nombre).catch(function () { return null; }); }); }
+    Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json"), traer("macro.json"), traerVivo("temas-hoy.json")]).then(function (rs) {
+      var ed = rs[0], segs = rs[1] || {}, macro = rs[2], hoyEn = rs[3];
       var notas = [];
       // Economia con datos duros de la casa: macro.json (FRED via la
       // Terminal) — tasa de la Fed, inflacion y desempleo, cada uno
@@ -903,15 +904,22 @@
         // Los datos oficiales (macro) se etiquetan como lo que
         // son, con su fecha, y no cuentan como novedad.
         var delTemaAll = unicas.filter(function (n) { return n.tema === tema.id; });
-        var noticiasT = delTemaAll.filter(function (n) { return n.origen !== "dato"; });
         var datosT = delTemaAll.filter(function (n) { return n.origen === "dato"; });
-        var hayHoy = noticiasT.some(function (n) { return n.fecha === hoyMX; });
-        var delTema = (hayHoy ? noticiasT.slice(0, 3) : noticiasT.slice(0, 1)).concat(datosT.slice(0, 2));
+        // HOY EN… CON PRODUCTOR (17 dic 2026): manda temas-hoy.json
+        // (productor en Actions, 6 temas x mínimo 3 piezas verificadas
+        // DEL DÍA). La regla vieja de «una nota vieja con su fecha»
+        // murió: tema con <3 piezas de hoy NO se pinta como «hoy».
+        var vivas = (hoyEn && hoyEn.temas && Array.isArray(hoyEn.temas[tema.id]) && hoyEn.fecha === hoyMX)
+          ? hoyEn.temas[tema.id].filter(function (n) { return n && n.fecha === hoyMX; }) : [];
+        var hayHoy = vivas.length >= 3;
+        var noticiasT = vivas.map(function (n) { return { tema: tema.id, origen: "vivo", titulo: n.titulo, estado: n.medio ? ("Según " + n.medio) : "", fecha: n.fecha, hora: n.hora || "", url: n.url || "" }; });
+        var delTema = (hayHoy ? noticiasT.slice(0, 5) : []).concat(datosT.slice(0, 2));
         delTema.sort(function (a, b) {
           var ka = (a.fecha || "") + " " + (a.hora || ""), kb = (b.fecha || "") + " " + (b.hora || "");
           return ka < kb ? 1 : (ka > kb ? -1 : 0);
         });
-        if (!delTema.length) return "";
+        // Sin piezas ni datos: el bloque se pinta igual, con su
+        // estado honesto (el hueco se nombra, no se esconde).
         var vivasHoy = hayHoy;
         var items = delTema.map(function (n) {
           var cuando = (n.fecha ? fechaRio(n.fecha) : "") + (n.hora ? " · " + n.hora : "");
@@ -928,14 +936,16 @@
         var ventana = delTema[delTema.length - 1].fecha
           ? "Ventana: notas del " + fechaRio(delTema[delTema.length - 1].fecha) + " al " + fechaRio(delTema[0].fecha) + ". "
           : "";
-        var sinNovedad = (!hayHoy && noticiasT.length)
-          ? '<p class="tema-sinnovedad">Sin novedad hoy · su última nota es del ' + esc(fechaRio(noticiasT[0].fecha)) + ".</p>"
+        var falloTema = null;
+        if (!hayHoy && hoyEn && Array.isArray(hoyEn.fallos)) { hoyEn.fallos.forEach(function (f) { if (f && f.tema === tema.id) falloTema = f; }); }
+        var sinNovedad = !hayHoy
+          ? '<p class="tema-sinnovedad">Sin 3 piezas verificadas de hoy todavía' + (falloTema ? " · el productor lo reportó como FALLÓ (" + esc(String(falloTema.piezas_hoy)) + "/3)" : "") + ": este tema no se pinta como «hoy» hasta juntarlas.</p>"
           : "";
         return '<article class="tema-bloque"><h3>' + esc(tema.nombre) + "</h3>" +
           '<p class="tema-desc">' + esc(tema.desc) + "</p>" + sinNovedad +
           '<ul class="tema-notas">' + items + "</ul>" +
           '<details class="tema-detalle"><summary>Detalle</summary><p>' + esc(ventana) +
-          esc(vivasHoy ? "Este tema tiene notas vivas de hoy." : (noticiasT.length ? "Hoy este tema no se movió: se muestra su última nota fechada, sin rellenar." : "Hoy este tema solo trae su dato oficial, con su fecha.")) +
+          esc(vivasHoy ? "Este tema tiene notas vivas de hoy." : (noticiasT.length ? "Hoy este tema aún no junta 3 piezas verificadas del día: no se pinta como «hoy» ni se rellena con notas viejas." : "Hoy este tema solo trae su dato oficial, con su fecha.")) +
           ' <a href="' + esc(base() + "asi-verificamos.html") + '">Cómo se verifica cada nota y de dónde sale cada dato →</a>' +
           "</p></details></article>";
       }).join("");

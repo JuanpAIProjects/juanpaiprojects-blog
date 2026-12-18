@@ -1,0 +1,57 @@
+name: Superficies editoriales vivas
+
+# Productor de «Hoy en…» + volteo post-evento (17 dic 2026): la
+# reparación de raíz de las superficies que quedaron sin productor.
+# Corre en el repo público: minutos de Actions ilimitados, cero
+# tokens de Muse, cero llaves (solo el GITHUB_TOKEN del repo).
+# temas-hoy.json y en-desarrollo.json están excluidos del disparador
+# de builds de Netlify: estos commits cuestan 0 min de build.
+# Si un tema no junta 3 piezas verificadas de hoy, el productor
+# asienta el FALLÓ con su recibo en temas-hoy.json y la corrida
+# cierra en ROJO tras commitear: el hueco se reporta, no se disfraza.
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: superficies-editoriales
+  cancel-in-progress: false
+
+jobs:
+  hoy-en:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Producir «Hoy en…» (6 temas × ≥3 piezas de hoy)
+        id: hoyen
+        continue-on-error: true
+        run: python3 .github/scripts/producir-hoy-en.py
+
+      - name: Voltear la banda si su evento ya ocurrió
+        run: python3 .github/scripts/voltear-banda.py
+
+      - name: Commit de datos (solo si hay diff)
+        if: always()
+        run: |
+          git add temas-hoy.json en-desarrollo.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios: sin commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "hoy-en: productor $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
+          git push || (git pull --rebase origin main && git push)
+
+      - name: Falla visible si un tema quedó FALLÓ
+        if: steps.hoyen.outcome == 'failure'
+        run: |
+          echo "::error::«Hoy en…» incompleto — ver fallos en temas-hoy.json"
+          exit 1

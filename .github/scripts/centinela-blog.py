@@ -46,10 +46,17 @@ MX = ZoneInfo("America/Mexico_City")
 UA = {"User-Agent": "Mozilla/5.0 (juanpaiprojects centinela; github-actions)"}
 SITIO = "https://juanpaiprojects.com"
 
+CADENCIAS = {"mercado.json": 3, "tickers.json": 3, "termometros.json": 3,
+             "macro.json": 1, "en-desarrollo.json": 1, "ultima-hora.json": 1,
+             "movimientos.json": 1, "animo.json": 1, "reto.json": 1,
+             "temas-hoy.json": 0, "ig.json": 2, "x.json": 2,
+             "threads.json": 2, "tiktok.json": 2, "youtube.json": 2}
+
 VIVOS = ["mercado.json", "tickers.json", "termometros.json", "macro.json",
          "en-desarrollo.json", "ultima-hora.json", "movimientos.json",
          "animo.json", "ig.json", "x.json", "threads.json", "tiktok.json",
-         "youtube.json", "reto.json"]
+         "youtube.json", "reto.json",
+         "temas-hoy.json"]
 CASAS = ["JUANPERIODICO", "JUANPANALISIS", "JUANPINGENIO",
          "JUANPOPERA", "JUANPUNIVERSO"]
 
@@ -129,8 +136,11 @@ def main():
         dias = (datetime.strptime(hoy_mx, "%Y-%m-%d")
                 - datetime.strptime(sello, "%Y-%m-%d")).days
         frescura[nombre] = f"sello {sello} ({dias} d)"
-        if dias >= 2:
-            avisos.append(f"{nombre} con sello de hace {dias} días")
+        cad = CADENCIAS.get(nombre, 1)
+        if dias > cad:
+            criticos.append(f"{nombre} VENCIDO: sello de hace {dias} días (cadencia {cad} d)")
+        elif dias == cad and cad >= 1:
+            avisos.append(f"{nombre} en su límite de cadencia ({dias} d)")
     chequeos["frescura_vivos"] = frescura
 
     # (3) Rutas internas e imágenes locales
@@ -291,6 +301,66 @@ def main():
     if ext_muertos:
         avisos.append(f"Enlaces externos muertos: {len(ext_muertos)} "
                       f"de {revisados} revisados")
+
+    # (2b) «Hoy en…»: ≥3 piezas de HOY por tema (mecánico)
+    he = {}
+    th = RAIZ / "temas-hoy.json"
+    if th.exists():
+        try:
+            thd = json.loads(th.read_text(encoding="utf-8"))
+            for tema in ("ia", "finanzas", "economia", "politica", "mundo", "idolos"):
+                items = (thd.get("temas") or {}).get(tema) or []
+                n_hoy = sum(1 for it in items if isinstance(it, dict) and it.get("fecha") == hoy_mx)
+                he[tema] = n_hoy
+                if thd.get("fecha") != hoy_mx or n_hoy < 3:
+                    criticos.append(f"Hoy en… incompleto: {tema} con {n_hoy}/3 piezas de hoy (sello temas-hoy: {thd.get('fecha')})")
+        except Exception as e:
+            criticos.append(f"temas-hoy.json no parsea en el centinela: {str(e)[:60]}")
+    else:
+        criticos.append("temas-hoy.json AUSENTE: «Hoy en…» sin productor")
+    chequeos["hoy_en"] = he
+
+    # (2c) termometros.json: sello mixto entre bloques
+    tp = RAIZ / "termometros.json"
+    if tp.exists():
+        try:
+            td = json.loads(tp.read_text(encoding="utf-8"))
+            def mins(h):
+                try:
+                    a, b = str(h).split(":"); return int(a) * 60 + int(b)
+                except Exception:
+                    return None
+            base_h = mins(td.get("hora"))
+            mixtos = []
+            for bloque in ("fed", "miedo"):
+                bh = mins((td.get(bloque) or {}).get("hora"))
+                if base_h is not None and bh is not None and abs(base_h - bh) > 180:
+                    mixtos.append(f"{bloque} a las {(td.get(bloque) or {}).get('hora')} vs archivo {td.get('hora')}")
+            chequeos["termometros_sello"] = {"mixtos": mixtos}
+            if mixtos:
+                avisos.append("termometros.json con sello mixto: " + "; ".join(mixtos))
+        except Exception:
+            pass
+
+    # (2d) seguimientos.json: última actividad de las historias
+    sp = RAIZ / "seguimientos.json"
+    if sp.exists():
+        try:
+            sd = json.loads(sp.read_text(encoding="utf-8"))
+            ult = ""
+            for s in (sd.values() if isinstance(sd, dict) else []):
+                if not isinstance(s, dict):
+                    continue
+                for a in s.get("actualizaciones") or []:
+                    if a.get("fecha", "") > ult: ult = a["fecha"]
+                c = s.get("cierre") or {}
+                if c.get("fecha", "") > ult: ult = c["fecha"]
+            dias_seg = (datetime.strptime(hoy_mx, "%Y-%m-%d") - datetime.strptime(ult, "%Y-%m-%d")).days if ult else None
+            chequeos["seguimientos_actividad"] = {"ultima": ult, "dias": dias_seg}
+            if dias_seg is not None and dias_seg > 7:
+                avisos.append(f"seguimientos.json sin actividad hace {dias_seg} días")
+        except Exception:
+            pass
 
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),

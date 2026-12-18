@@ -1,138 +1,231 @@
 {
- "fecha": "2026-12-16",
- "generado": "2026-12-16 23:03 CST",
+ "fecha": "2026-12-17",
+ "generado": "2026-12-17 18:10",
+ "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json); piezas con fecha de publicación de hoy, hora de México",
+ "minimo_por_tema": 3,
  "temas": {
-  "economia": {
-   "piezas": [
-    {
-     "fuente": "Reuters",
-     "resumen": "El Departamento de Comercio reportó 0.0% en noviembre, tras un +0.3% revisado en octubre; sin autos, gasolina, materiales de construcción ni restaurantes, el gasto subió 0.7%: el consumidor sí gasta, pero la gasolina cayó cerca de 11% en el mes y maquilla la cifra total.",
-     "titulo": "Las ventas minoristas de EE. UU. quedaron planas en noviembre: la gasolina barata frenó el total",
-     "url": "https://www.reuters.com/es/economia/ZKPSRXPHN5MCVLSU4FVEOA44EQ-2026-12-16/"
-    },
-    {
-     "fuente": "calcu.mx (calendario de INEGI y Banxico)",
-     "resumen": "La decisión de política monetaria —cuánto cuesta el dinero en México— es el jueves 17 a las 13:00, hora de la Ciudad de México; el mismo día, el INEGI —la oficina nacional de estadística— publica las ventas minoristas de octubre a las 06:00.",
-     "titulo": "Banxico decide mañana con la tasa en 6.25% y sin consenso público a la vista",
-     "url": "https://calcu.mx/calendario-economico"
-    },
-    {
-     "fuente": "El Heraldo de México",
-     "resumen": "En la encuesta de diciembre de Banxico a 41 grupos de consultoría, la inflación esperada para el cierre del año subió de 4.00% a 4.01%, mientras la subyacente —la que marca la tendencia de fondo— bajó a 3.72%: esperan que el repunte venga de los precios más volátiles, no del fondo.",
-     "titulo": "Los especialistas suben su pronóstico de inflación 2026 a 4.01% y ven el dólar en 19.40",
-     "url": "https://heraldodemexico.com.mx/economia/2026/12/16/se-deteriora-el-panorama-desinflacionario-de-mexico-en-2026-2933107.html"
-    }
-   ]
-  },
-  "finanzas": {
-   "piezas": [
-    {
-     "fuente": "Oracle — informe 10-Q ante la SEC (vía TECHi)",
-     "resumen": "Oracle —la empresa de software y nube— informó al regulador que devolverá los prepagos de clientes tras cancelar contratos por la norma estadounidense sobre cómputo de IA; su acción, en cambio, se disparó 9.86% tras superar las estimaciones del trimestre.",
-     "titulo": "Oracle devolverá US$13,300 millones en prepagos por la regla de EE. UU. sobre chips",
-     "url": "https://www.techi.com/oracle-refund-customer-prepayments-us-chip-rule-10-q/"
-    },
-    {
-     "fuente": "The Motley Fool",
-     "resumen": "Cerró el 16 de diciembre en US$123.28 y cotiza a unas 7.7 veces los beneficios que los analistas esperan para el próximo año: el precio se desplomó desde octubre, pero las previsiones de ganancias subieron en el mismo tramo.",
-     "titulo": "Nvidia rebota 3.4% tras caer casi 50% desde su máximo de octubre",
-     "url": "https://www.fool.com/investing/2026/12/16/nvidia-is-down-nearly-50-from-its-high-history-says-a-usd10-000-investment-made-now-could-be-worth-this-much-by-2027/"
-    },
-    {
-     "fuente": "FXStreet",
-     "resumen": "La capitalización total del mercado cripto se contrajo 26.43% en un mes, hasta 1.61 billones de dólares, mientras el índice dólar subió 0.39% a 106.221: cuando todo se vende a la vez, ni el refugio clásico se salva.",
-     "titulo": "El bitcoin se hunde hacia US$43,800 y el oro cae 1.15% en la liquidación entre activos",
-     "url": "https://www.fxstreet.es/analysis/la-liquidacion-entre-activos-impulsa-al-bitcoin-hacia-43800-y-hace-caer-al-oro-un-115-202612161038"
-    }
-   ]
-  },
-  "ia": {
-   "piezas": [
-    {
-     "fuente": "Reuters (vía BusinessLine)",
-     "resumen": "Reuters reportó el 15 de diciembre, con dos fuentes, que Nvidia avisó a sus clientes chinos la suspensión de envíos de cuatro productos que cumplían los controles de exportación estadounidenses; la guía trimestral de la empresa ya excluía los ingresos de cómputo de China.",
-     "titulo": "Nvidia suspende los envíos a China de cuatro chips que sí cumplían las reglas de EE. UU.",
-     "url": "https://www.thehindubusinessline.com/info-tech/nvidia-halts-china-shipments-of-ai-chips-that-comply-with-us-export-rules-sources-say/article71816636.ece"
-    },
-    {
-     "fuente": "TechCrunch",
-     "resumen": "El informe del Anthropic Institute —el centro de investigación de la empresa creadora de Claude— contó cuántos agentes trabajaban a la vez en octubre: unos ocho por cada humano, y aun así se topan con la burocracia interna.",
-     "titulo": "Anthropic ya opera con 43,000 agentes de IA junto a unos 5,300 empleados",
-     "url": "https://techcrunch.com/2026/12/15/ai-agents-are-running-into-a-busywork-problem/"
-    },
-    {
-     "fuente": "TechCrunch",
-     "resumen": "Perplexity —el buscador que responde con IA en vez de dar enlaces— cerró financiación a una valoración de 35,000 millones de dólares; su director, Aravind Srinivas, anunció el cierre sin revelar cuánto dinero se levantó.",
-     "titulo": "Perplexity cierra una ronda que la valora en US$35,000 millones, con Nvidia dentro",
-     "url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/"
-    }
-   ]
-  },
-  "idolos": {
-   "piezas": [
-    {
-     "fuente": "CNN Español (datos de Billboard Boxscore)",
-     "resumen": "Según Billboard —la revista que mide la industria de la música—, la gira «Debí Tirar Más Fotos» vendió 3.1 millones de entradas en 57 conciertos por Australia, Europa y Latinoamérica; el negocio completo de las giras latinas creció 15.4% contra 2025.",
-     "titulo": "Bad Bunny cierra 2026 con la gira latina más lucrativa del año: US$472.2 millones",
-     "url": "https://cnnespanol.cnn.com/2026/12/10/entretenimiento/bad-bunny-gira-latina-mas-lucrativa-2026-billboard-orix?cid=external-feeds_iluminar_meta"
-    },
-    {
-     "fuente": "La FM",
-     "resumen": "La revista TIME lo anunció el 8 de diciembre. En la entrevista, Benito dijo que en 2027 no saldrá de gira ni lanzará música: su siguiente escenario es el cine, como protagonista de «Porto Rico», el drama histórico dirigido por Residente, junto a Javier Bardem y Edward Norton.",
-     "titulo": "TIME nombra a Bad Bunny Ícono del Año 2026… y él anuncia pausa para 2027",
-     "url": "https://www.lafm.com.co/entretenimiento/bad-bunny-icono-2026-claves-exito-emprearial-419637"
-    },
-    {
-     "fuente": "Pasión Fútbol",
-     "resumen": "Mattel lo presentó el 8 de diciembre como el primer futbolista de su colección Kenbassadors; según Forbes, Messi ganó unos US$140 millones entre mayo de 2025 y mayo de 2026 — la mitad fuera de la cancha — y el Inter Miami ya vale unos US$1,350 millones.",
-     "titulo": "Messi, primer futbolista en la línea Barbie Signature: su marca gana más fuera de la cancha",
-     "url": "https://www.pasionfutbol.com/en/news/lionel-messis-commercial-explosion-in-the-united-states-from-mls-superstar-to-hollywoods-marketing-phenomenon-20261210-0004.html"
-    }
-   ]
-  },
-  "mundo": {
-   "piezas": [
-    {
-     "fuente": "EFE (vía Swissinfo)",
-     "resumen": "Ursula von der Leyen y António Costa —las cabezas de la Comisión y del Consejo europeos— se reúnen en Bruselas con Narendra Modi, el primer ministro de la India, para la firma formal del acuerdo: uno de los mayores pactos comerciales del año entre dos economías gigantes.",
-     "titulo": "La Unión Europea y la India firman su acuerdo de libre comercio",
-     "url": "https://www.swissinfo.ch/spa/miércoles,-16-de-diciembre-de-2026-(08.00-gmt)/92550032"
-    },
-    {
-     "fuente": "EFE (vía Swissinfo)",
-     "resumen": "Los líderes europeos discuten hoy subir la presión a Rusia y aprueban el nombramiento de Pablo Hernández de Cos —exgobernador del Banco de España— como presidente del Banco Central Europeo, la institución que decide las tasas de interés de la eurozona.",
-     "titulo": "La UE debate más apoyo a Ucrania y da el visto bueno al nuevo presidente del BCE",
-     "url": "https://www.swissinfo.ch/spa/hoy-será-noticia-en-el-mundo.-miércoles,-16-de-diciembre/92549477"
-    },
-    {
-     "fuente": "EFE (vía Infobae)",
-     "resumen": "El Banco Central de Indonesia encareció el dinero este miércoles, el mismo día en que el mercado descuenta una posible alza de la Fed —el banco central de Estados Unidos— en enero: no hay un ciclo global único, hay veinte decisiones distintas.",
-     "titulo": "Indonesia sube su tasa 25 puntos, a 6.25%: cada banco central pelea su propia inflación",
-     "url": "https://www.infobae.com/america/agencias/2026/12/16/ampliacion-de-cobertura-efe-audiovisual-internacional-16-dic-1100-gmt/?outputType=amp-type"
-    }
-   ]
-  },
-  "politica": {
-   "piezas": [
-    {
-     "fuente": "Reuters",
-     "resumen": "En Doral, Florida, Trump rechazó la supervisión internacional de la inteligencia artificial, pero dejó una puerta abierta: discutir salvaguardias con Xi Jinping —el presidente de China— si Pekín también las acepta; los líderes europeos empujaban hacia una cooperación más amplia.",
-     "titulo": "Trump cierra el G20 rechazando un régimen global para la IA",
-     "url": "https://www.reuters.com/es/mundo/NNJXFF47ERJYRDBWQCHKG4QOM4-2026-12-15/"
-    },
-    {
-     "fuente": "BioBioChile (Deutsche Welle)",
-     "resumen": "La agencia estatal china Xinhua informó que ambos mandatarios acordaron cooperar en el sector de los chips y que Trump se mostró dispuesto a exportar más semiconductores a China; la tregua arancelaria entre ambos países expira el 10 de enero y no se anunció prórroga.",
-     "titulo": "Tras la cena Trump–Xi, China anuncia acuerdo de cooperación en semiconductores",
-     "url": "https://www.biobiochile.cl/noticias/internacional/deutsche-welle/2026/12/16/trump-dice-que-podria-establecer-limites-a-la-ia-si-china-lo-hace.shtml"
-    },
-    {
-     "fuente": "TechRepublic",
-     "resumen": "La CMA —la autoridad británica de competencia— dictó medidas cautelares urgentes con efecto inmediato mientras investiga un posible abuso de posición dominante: Meta no puede cerrar WhatsApp a los agentes de IA de terceros.",
-     "titulo": "Reino Unido ordena a Meta no bloquear a los agentes de IA rivales en WhatsApp",
-     "url": "https://www.techrepublic.com/article/news-uk-cma-meta-whatsapp-rival-ai-agents-emea/"
-    }
-   ]
-  }
- }
+  "ia": [
+   {
+    "titulo": "Cuatro estados de EE.UU. demandan a empresas de IA por suponer peligros extremos para la ciudadanía",
+    "medio": "Democracy Now!",
+    "hora": "17:53",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVWhFOE1OdXJ3Sm1fUWFZazNJQXR5bTRmQkxGMjhtckltTGJtMENnMUU2S09GNGdYMGRHdC1hcWdNSmFJSUtDUHNKaGNWeUZVSjA0NkVycjVvcWp5SWd2eDltQVAyS0Z3bmFfVDd0NlhvYzd6TGlEakVOTVd0Q1ZOV2ZqampDZGxXbDNGWW9ob2d4c2Z1aFNkNWp2eF9oMG91MDJaUWtTVkhXQmdwb1ZOUTFKdk1OVHE5V2pmSlYyUQ?oc=5"
+   },
+   {
+    "titulo": "La estrella de OnlyFans, Sophie Rain, culpa a la IA de ver sus ganancias reducidas",
+    "medio": "Infobae",
+    "hora": "17:50",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPakJudC0yQmx5ajV4N2FSZTU0YTZMUTlQc2lsekNOVXBkTEwwdUIzRVVkazkxalg2dy1NYmhjVzNPOTctY085Zk51Y0VUeW9MYjRSSnFLcEZXMlZQbUdhYlAzUy1qWkFFOGJEalZUcTRJaEdNcHpOZk9GMXVDTmpYQ3VIbTc2Zk5Va0JkVlNlRFV1b2p5cmxGUUdKT1Y3MmFnUl9iTVFRcHIwYkpZMUVjTF9pUS1fanp2VlVSVzRWZEN6VVpwc1lSTmFWNVXSAecBQVVfeXFMTVZHRHRSSDVsX2pxZjRZbEpJZG9xN04yUTlVaGxHNDlZcjYxbVFUcS1zRVpmSU9PY2ZuN1lMUXFqNXB2WDk1ZExpWmVMekI1RnhBaDBFVWoyWGNRbG5mM3hhSDdSMlgwOXRzX0RjVHFpWW5ULUJVc0RwN2hINkdacTRONUV3XzJjcEpzeTZrY3ZmdUVvVlo1Zm9lUVhreWtLRm1hRkk3RGVwS21idTNGTmZ1ekVhbnl4M3hmOUh2dER4SkNiN3NSTklCVTFFTlc2STdoZ2djaTBEMU9CMEc0S0ZVNHJsTlV3?oc=5"
+   },
+   {
+    "titulo": "Google lanza en Gemini su nuevo modelo de IA especializado en ciberseguridad: así funciona y quiénes tendrán acceso",
+    "medio": "NTN24",
+    "hora": "17:03",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQVGJYRmFidzJBX3RzTUNCVzZHVjhOc3d4TklSWTdUVC0xdXZYRnFqV1Z5OTYxODhaOU1zM3NxZUloU2ZPVnQ5WU5HMVRMY0ZxSl80UEhTV0ZycnpxZWlaejh1SDZtRFo1eU9ETTVGaV9IWEJ3bU9KUS1YZ0lDN0N0MDI4M0ZGeXFtYmRmbFZ5UGt4S1VoLTBuRk1YRU1mOUlMY2tqSV8tc2I2UFRzRW8wSWg2UzBuWmM1emQ3Ry1BUm5acFZwa3E3UHZYT1BNREt6NVM3MEFPVV93anU5VmlqUktIaThGdG9PaWVUYlM0Q093TFN0anlmMzBwZTk0R2JjZkln0gGDAkFVX3lxTE1IaDJDSjhRckFFMnFsN0dDYUozOXNkdnJrUTU2V2ZpQUJyRTh5LW4zQlhmakY5RTdfWnNLbnM3anV1eDZ0Tk5BdDhieVg2LUtMQlc4RkFYT2RwaVlERlhiUjJ2SEJOM3lDRzZhelBXZlVFUzlrMWFGQnJEYkdWcXF2d3F4YXU2TjhNOVpIMGdsZ2lBYy15YUpEQlQxc3R5ZnBnQ1lXeVJETzZhMTVJN2R4ZW1nZGFPUHRrbFM2U09WOHJaeWdCNkZrbU5WZklEcThjTkd0UXlBSTl4ZTA3eTBwdGdqZEZPRUNOVk0zakhrbTgxMkROTWwySzNxdmVrd0MxS0U?oc=5"
+   },
+   {
+    "titulo": "Anthropic: 43.000 agentes de IA y 5.300 empleados",
+    "medio": "El Ecosistema Startup",
+    "hora": "16:36",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQbjdnYmVUY1ZfZGxvUTF0YXYxbDdqcnVqVUtIZFNJc1luNG03MkNMSFo1d0ZqdTFUd2x0cWc3N1BPQW14UnFhaE9iVUFGeWtWQVA3ZWxmYy05c2dqQ2lreFpZbl9jMTdiNDRtWFcxYzd0cG04NmlFQ1I4aXJGOG1iTE1zWFRCUQ?oc=5"
+   },
+   {
+    "titulo": "Cuatro estados demandan a empresas de IA por seguridad",
+    "medio": "El Tiempo Latino",
+    "hora": "16:27",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdlhnZk5XLVZ0dWFKaFNybVRfWm13c1gwWFZsYjZJZEkwWkRFRnVSVl91QXJvaEcyWEFJajNWbmpNMjllU0lubVJYTWJCaUF4RVRfam1hcmNud2JkNm9DeFNwZGRuMGo3UWRKNTI0eHFjYUo1R3c3OUhySWVXSHBaMndGQUhxVU4waTNtNmdDZUhqLW1qYkoyMjduTlNNaDJUdkxPWDVacWk5SUN4N3hGUFdBTGI0aDlzUVFHT04zdFlkN0Q4SHdsZVJHVkFKQ3hMdE9j?oc=5"
+   }
+  ],
+  "finanzas": [
+   {
+    "titulo": "Micron cae tras sus resultados pese a superar las previsiones de Wall Street",
+    "medio": "DiarioBitcoin",
+    "hora": "18:04",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU0pTbzJ0RXQyV3dzSERvOTRWOTdTMlhxVGRFVmxYVmpZcXpmSnRhR3k1VkVtcW5EU0o1aloydjFaaTN1ZlZLQmlEWE50VnkxaVlTM2Z5RzdGX1FQeGw0bDc0dG5tZXBlREo3LWF6dmZDQ1VBcGgydlRWSXNwRnp5cFF6NWtZWHpDcGpTNXU5WmRlMUFOd3FUanpOb2YxQXN4QXNDR2UyYmZRUmkyUDVycmZXNE13RmM?oc=5"
+   },
+   {
+    "titulo": "Wall Street cierra en verde tras fuertes repuntes de tecnológicas",
+    "medio": "El Horizonte",
+    "hora": "17:36",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPRjNVZ240dkhJRkNjdjkxSzI1MVpPNFRJdks4REFwM1lfSVEyMUNGSC1SMDE5WWI2Znl3ZUFlTTJFNVBfcERySGNVN3duYmNHLXNlRkc1eTJnYmE4aGRoZ2FqLWlpczB0V3psUEhKS0laRnNNUXhBejdoT1ZCOWFCdHJKcGRaQzcxZmI0Ym1UWDJ3ZDl3WllXZ2V6c0JsNUJNajVSUk5ucjFvREgtVHFrZkxB?oc=5"
+   },
+   {
+    "titulo": "Wall Street cierra en verde y Nasdaq sube 4.14%, impulsado por Nvidia",
+    "medio": "El Comentario",
+    "hora": "17:23",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE4yc1Rxd3lXb0NiWGtVTUIwdnpxSDJoa290QmcxTVE3NXVNV09fS3dnLUpEMXpaeW1aQ1lxNjZLLWxGTi1rNnM4QTNScjdWdVE?oc=5"
+   },
+   {
+    "titulo": "Wall Street cierra con fuertes ganancias impulsado por el repunte de Nvidia",
+    "medio": "Ahora Tabasco Noticias",
+    "hora": "17:09",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSmRnellqTUdnamQ5c3d1alRGZXVaUjlUbFhEMjFQZjJKa3FxVndFVWtuakI4VHN1blBZUkNOakJscHRadVNXVXR3UVlraGNoelo0OXBSUV9XN1pZbWRnRklueWVaOE1iMjd1QlFXM0pvaHFhaXZMUkFTMHluaG12MjRZb3pUZURxRDIzM2JyWFRod1ZCWjkxRzY2bXB1NktwbFlN?oc=5"
+   },
+   {
+    "titulo": "Wall Street abre en verde impulsada de nuevo por las tecnológicas",
+    "medio": "Noticias Venevisión",
+    "hora": "16:57",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOalE3VWVqRVhMUlJTTFdUTFZSSkdCdVBJSmRuS0ZyUVhMVHgyN2hvVklLZUpEQzhfWVpCQVZfNDVqYzBnSmo3WjNUbGFackVJem5PRVMxcm9jZUs4MEVISk12SEgxVl84TXhQUlBjTjBqUUdLVkJRZnZXTjJtOHQtQzN0amRxMHlaWk04T1hxSGhkMV9sNExxaU5oTHQ2a25aWTRBOGo3M2cxT2pkNVQtNGdWajY?oc=5"
+   }
+  ],
+  "economia": [
+   {
+    "titulo": "CDMX rompe récord en empleo formal durante noviembre: Brugada",
+    "medio": "El Universal",
+    "hora": "17:06",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNeXZqZW5Idk9pMHhMbzhkYWhEaFF3TlNtR2dyeTFGb3VfczR1R2l4d080WUJuS1N4dFRxWlNrcHpVS1FjSjRUNHBNSms1dTl4WEVHSmcxcXVja0FBMkJhWU1KOTdYVWctM3pQaTh6aUZOSjNCSFRBRDN3c0VEWHZTTy1ZNWxGcUc5VVgzVzFUTURBdHl4dmxTelZEUGg5ZTEwXzJBZEVIUEhtQU0zR3pkdGFLS1cxem5BbE1aNHBMRXBYZUVnMURJZXhVcUNFTXfSAeMBQVVfeXFMUFcydWFXTkI1YmVrZ2YyWE5PQnowOTJSNmZkcTVBYzQtYmVXbW1MU1lIalNrTHpIYjdsdFhzU3VCb0JqMmtmMVZZb1ptYWFOZUJKeUZUZmdwZ0szcHhhNWswX2RhQ0dUWDdDMVZoMDhUQUQ5V1dnd2YtWVhrOTBTdVYzVkZQTU8zYmFsTER2LTIwYVVhWmRMenJJWkNlRmVoZDZqa2dxWkxpMmExcUtQWFJtVUlxSUwzUi1yYWk1RkxNOUtNLURWWE9wRk0xemxtWDB4RzhMbE52bmJ3SGZFRlhOVlE?oc=5"
+   },
+   {
+    "titulo": "Banxico mantiene tasa de interés en 6.25% y eleva pronósticos de inflación para México",
+    "medio": "ContraRéplica",
+    "hora": "15:42",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOZVhvYmx4LTczWW00TW53Nk1SSVl4Mld2X0dyOHFzZkRudHNPVzl1Wlg1dTBkV2w4RklhSHZ1YVkycThHVEcxNzhIVFVIWTJHakp2cGFjeUpUZnRMMUpaVWZmNE5hZmxhQWFHSlRSWFVSSjN0ZUtaWDJsUjVRVllmNXFLMnBjYUtrcGZJQmdTLUJYeW84NURKT2IyLVZOZkVMRlhKcVo5c1NBSmtDazRmeGRIQ0lGamlZek55NVBhNU9uM0ZaTHFDSGNB?oc=5"
+   },
+   {
+    "titulo": "La economía informal en México crece cuatro veces más que el PIB nacional en 2025",
+    "medio": "Cinco Radio",
+    "hora": "15:34",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQaG8yVDFZTzNRbFR3YnA3amMwYUxnSjd1bTdzekFMNm1hQnJ0WG5UdkgwOVU1bmlFNkZ5RGNJYlEwd0lqOEVrUWdMNmV3THhOejhWejh1enZEMTJMdmlTN1N4SzFmczFTNUJ2MDRYWHZaX2lubnUyMTg0ZFB4VUlleHJ3ci1lYmozallLWVA1alltV2pZeE9qbFQtMG5UN3JhcmE4R3R2RjVQX01p?oc=5"
+   },
+   {
+    "titulo": "México generó 25 de cada 100 pesos del PIB mediante la informalidad, revela Inegi",
+    "medio": "UnoTV",
+    "hora": "15:24",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYzg0UHdzbHhzT2dzSEdkaDRHYWxRWHRSNkEySzRkbnA3dnpnZEtHSF9rSnRSTkI3QWFhSWZsQ19yeWF6RTVYQS1OM09aeDVDeHpHSy1YT1JtNGhlTXZRekY3RGc2aFVWaUVjcDktS3RsMjVKU1Z1V05tOTlUTy16Rk9DR04zOS1qbm1TcEIyVDUtZlBUdmp6NU1xcGxlT3h3QTRwbWs1dnZmZF9FMk0ybmFB?oc=5"
+   },
+   {
+    "titulo": "México, partido por la informalidad: domina el empleo, pero aporta 25% del PIB",
+    "medio": "Publimetro México",
+    "hora": "15:10",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPYzJYZTNtLXJnT29xQUJDM0hYbVZyUDc0dkxKWXlYVkpTUHg2TFllMV90WXRvbFZSMzNrS1lwTGdWcEptTUE5VHZHU083QlpPQ0lJTkRCTVU1MWdhVjdKd0JLSzJ0b2h5QnNJVkxmYUZYazE1WjZhTXdYcjFmdnRRWkRSbnhkakxOeHFEZWViU0ZkNWYtX2tYRQ?oc=5"
+   }
+  ],
+  "politica": [
+   {
+    "titulo": "El Congreso anuló abrumadoramente el veto de Trump obligando a divulgar más sobre el caso Epstein",
+    "medio": "Telemundo",
+    "hora": "17:46",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOVmEwWkhNTVR3cnBnZE1KenpWUnhaYlFzZTZVUkREaE5pdk4tVFRObGQzdkZsalB1SG5yZnFva1NnemFraGwyUjNJV0xWYmxKTmtrMGdsSmtuN1JJaUJUU1VOaGFzZFptOTVISjJnbEZtSDN3czJ0Qm00bEpzdHVlMVJNN1RPTm1JVVFNLTh5clViZlNVTVlEd21GQ2pRZHdzaVBhZXo3WXg3OWtqVk1WaEtEb19nSnNianA3d3RIN2hQYW1lWGxLNWIyYmpra2ZGWHJzN0FiQVV0M2stOHRSVTBaWTJaWjNSc1JzOEswQVhpTk02V1hfYjhaNzFTVy1fYXdiX2xHN0xveWV5S0x4X1ZZdzdNZw?oc=5"
+   },
+   {
+    "titulo": "El Congreso de Estados Unidos votó en contra del veto de Donald Trump en el caso Jeffrey Epstein",
+    "medio": "Minutouno",
+    "hora": "17:20",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOanpfUGhvRDBWWGNPNlJqNk04dDlpTHpKb2RoT2dhc1V2c3VIcG1ud2xBUk1yY0taclZZeWtOUXY5Y3B3UUpKN2lZNTRmbTFYNUNDREdESUhtdmdBdThWR25OVlA0ZUJ3T3NtNjNTakFwTFlkVW5PNWkwUHpuVDRtbnc3S2lzZzBERVVDT1NrNkE1UE5GbGxyeVg3Y3BYUnlYTFZpbGplLXVtemk2YUhQS2JoQ3QtRGZJaFJ4ZjhTUnFwc2_SAcMBQVVfeXFMTmp6X1Bob0QwVlhjTzZSajZNOHQ5aUx6Sm9kaE9nYXNVdnN1SHBtbndsQVJNcmNLWnJWWXlrTlF2OWNwd1FKSjdpWTU0Zm0xWDVDQ0RHRElIbXZnQXU4VkduTlZQNGVCd09zbTYzU2pBcExZZFVuTzVpMFB6blQ0bW53N0tpc2cwREVVQ09TazZBNVBORmxscnlYN2NwWFJ5WExWaWxqZS11bXppNmFIUEtiaEN0LURmSWhSeGY4U1JxcHNv?oc=5"
+   },
+   {
+    "titulo": "Congreso de EEUU vota contra la importación de vehículos de China",
+    "medio": "Diario Las Américas",
+    "hora": "16:02",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOQ2xKQ2hHbi1vXzBLdnF6blZRLUhHT2ZydWI1SGo3bkx2a01uUmpXMGNlb2laSi1PcHVKSnc0TUJWbll4cE13YjNaT1A0bHF6WEtKWDJKYi1SYzNvR0hUOTB2eG84OXF3SkpkSzZsb0VGZWZRQVpfTE1UaGpQVTZ4YUFPUmxuTWZxWjhjV25kZjlxejMwRFF4eG1oeDhoOVJtbUU1ZDhpZ9IBrAFBVV95cUxPQlY2T2ZjcE0zelNiVG5JNXkxdG5Fal9HMnM3dHpQbVBNTlZQdHltbHRXZUFiNkdjTTlZa3NHTTJrM25WQXFWaWhYN0RzcE5iX08zNkhfOUZpT3ZjaEllRGE1YWxxUzVQQUpqTjhLcXl0RUFscDJDQ3dZam1xaHNBUDYtc3QtREhFck5kQUhCcnpwMnRab3phamlCMl9fck5xV3JrTTBtQTd6VVN0?oc=5"
+   },
+   {
+    "titulo": "Trump se \"decepciona\" de Warsh al frente de la Fed; sostiene que bajar tasas ayudará a reducir deuda",
+    "medio": "El Economista",
+    "hora": "16:01",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNENrako2WmRoRnIzN2tNbmk5TnlUYzY4cGkxT3pCZWUzQ3VyZDkxWk4zV3dOWUNPQmF5cXdWaFlLWFNkZUhnSmxTeHF4T0NoZ1Y0c2tJUmM4dU9TSjhPVUR6NUlUX2U1VnJib3NwV2dBcHpVLUNZSzcwbFI0WENBV0V4RzRtblhlZDh6aE5qRjdsNE9BMjlZc1RGLURBSXVva3hmM0RleTdFYjdJNWlmWDJESEl4UDZuZnZ1ZFFRazBvSmxGNGlaVTRhZUJlUlljNXpJM9IB2gFBVV95cUxQTUpkOUFQYTVZN3lpbGZfdE5YZl9KOHVHd1h4UG1EREdfUVZ1eG1RT3lDOW9RcUpiZUtfdGM3ZEIzNGdxYkJQc2JzRzd5S3JrVVpPeEY0TFBONkZZVklhbXRZd1NMcmVoZE5QRjZBUGw1V1RGOU5xX3RCSjA2R09BWVFQX2ZiRFlzU0ltbkI1dzFIeWM5bTNoRlNuLVlhU1JSRXlZQTdZb0ZEb2JDbXVvSjVHdHpGY1FTM3N3REJNOXFSTFBNaE9zZDctZUVCLWw1UmhvdjlYc21jUQ?oc=5"
+   },
+   {
+    "titulo": "Trump dice que no tiene “nada que esconder” tras anular el Congreso su veto sobre Epstein",
+    "medio": "El Comercio Perú",
+    "hora": "15:30",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxQU212Y3hhZTF0UmdzdHBDTzBnWVFtMmNqZHp0dVhxVGpwWldxMTBycHpvdjFlU29UVlF1QnRMZ2xfU2N1ckZzUkl4Qm5kZkduRC1aMmlyQ2dMV0xIaVFOVktxT3QxLVg0VTZiZzh2WWFjNVl2NzdYdnJjb3ViVnVzQ1Y5MkxSbEQyTHc2dHFmY1hGRU5zTXM4Z1BLRDVpODFoR0Ffak1IWGdWRi12bzZXbldiUlJCSnM1ZFBVRnd3VUJOSy1heWVvclN2MExla1ViZHNFRFdqQXhVUkpob3NMUGtXQjBIMjdEemQ0VEdGQmF0a3JiSEQ4eVE1cURENUVsaDZSU0NpRmxUMmUwSmVvcnVMMTE4WjlidGxEbmpQN3YxZDVuOU5Id0Vn0gG-AkFVX3lxTFBwQkROMUJsYld6bzVWcHJTWEdfR3phZ1lkV1ZvaFhjZ0lSbG9uMzJzWURocVlTV3AzTG5lc205cDFRMVl1eW4xcEhRNncwZU5YYkstUmJBSzdjWVRwZUFZLUwta0xsQ18tem00Vl9heVk3ZlZQZVNGVm5CV3g3bzhaLWlOYlpIMl9oaEM0ems1QW56d1VTdGNLY2JIb3I3N2p5aDBLZVAzZmJBSjNJTGdYb1Y5WlBaZEpIVFplTHhpNEZEVFBaZlF4OGJfUWNyTFFhVW5NcGxqYnZzakxGSzllaTdPcUlteTd3VUVNZFdQOEZ3YjU0YlpxdmNxMHk4VGwxNWwtWGU1dWhSUXpFY3VZVlZWQ2hxN0xoSTRHWU5qMnRDLWVIT1EyRjRtaWxlNjVMYzV1bEt0RTZNUFBqZw?oc=5"
+   }
+  ],
+  "mundo": [
+   {
+    "titulo": "La economía de Israel tras tres años de guerra",
+    "medio": "Política Exterior",
+    "hora": "16:52",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOQkVQWTJwYnhwOGZ0Yy1MMDljRUhkcXQ5VGN6U2tvMUhwalF6VTNWV0JDYWt4MzlOcnpWV29XcWtMUlhjeGx2bnc5cWtmbHo2Rk5uYlB4NUdJZGRpSnZSVXNSeEV1MGpRSlhIeENQYVJMRWItYkZMZkQ1ZFNPYnBzSGM3QU13VzJCd1J0d0RsZzFSa2c?oc=5"
+   },
+   {
+    "titulo": "El impacto de las guerras de los 12 y los 40 días sobre la economía iraní",
+    "medio": "Política Exterior",
+    "hora": "16:52",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOd2wtczRRc3poT2lnN0tBUngzbHdTeS1TNEtlM0VYTVhrVkhzX2dvWjFoTVUxNVkta043UHRrb2xMX1lFY1NLOElpVDc2cDlhV0pQdlVILUdPZ3F3UGk2Y3lneTUyVEFBQ3pFOFBRMXpzc1luVk1FSGo2VFIteW00dEc2eElPeFlwaFBORHZBZzBQaHA0V3dkYTFsMFZTQVU2emtCYm5SbW51dnhyUGhiVVRZeGxjdXc?oc=5"
+   },
+   {
+    "titulo": "Ilan Goldfajn analiza la economía de Argentina con Milei al frente en el America Business Forum",
+    "medio": "Mundo Ejecutivo CDMX",
+    "hora": "16:17",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUm1oV3MwX3JkMkxpbEFzc0l2U0M3T01CWmhvZUNmVWxTelRnXzNWUzZSZFVvaVhnYkF0Mm1GV3RTREg2WDBnODNhN1MtVnZMaEtEU1VMQlBjNnhiVVZoMGI4VUFqMkdjMWcxVGQxVjhkTHJLMjVSS0toRFl4dXRWTXF1N1NUejNsZW10OTNfMEdfVV9XTG90T2J1dnZUdzYtZnNqLURyd1YtSEVGRk5KVC1yMjJvTzNNT2k2VGpndWVhWUNuMGhvVy0zMW5OSG5XSDEzWDkyX3VtVms?oc=5"
+   },
+   {
+    "titulo": "China advierte que defenderá a sus automotrices tras el veto aprobado por Senado de EE.UU.",
+    "medio": "Noticias Venevisión",
+    "hora": "15:34",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPQTFuMk9rb1gzdzFVMnRUR2JCeWNVZDlyclRDcmVRdWtxa0JMUGJSNzRMSnZtOWhGdGJXMk5NdjR3RTh5cm5yckloOGwzLXhoY2IybXRpRk5ERlVobjh3anlmZHFrcGdUVERINkhuUlhrOHFiMWdFY0FhQWR2Zi1ETVRhRW1UWnQ4MXcxdnh2UDRhQVNmU2RPT1NaSlhJSGR0ZXJUa21qQVdiZTBsX0diakdLOVB5ZkdMSXJNNi1vcE1iVUFUS21mV1hkZktpZUNNeGFZ?oc=5"
+   },
+   {
+    "titulo": "Borrell: “Lo que está haciendo Estados Unidos con Cuba es un crimen de guerra”",
+    "medio": "Nueva Economía Fórum",
+    "hora": "15:03",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQdDB5NVEzQzRSRkZhNktnTHY3OXNuZVZvMHpORzNfOWtwMXozR2lqWEVhMmU3ai15Qk96SnZZZlBlaFJhazh0LTNBbGpxX1dOZmowLWtPb1pRMGhvckM0amc0dXBrTk9CYkwtbDRNVXkwNXFCNTc0dDNzU2JQMUNUR052c1IyNXZhMVBCQm5DSF9kUTBtWjhEaHZVSGNHaU1XN1RScEtIeExJSW1JVWJWcDg0NkJSbV9LZzVN?oc=5"
+   }
+  ],
+  "idolos": [
+   {
+    "titulo": "“Avengers: Doomsday” arrasa en taquilla pese a recibir las peores críticas del MCU",
+    "medio": "Reto Diario",
+    "hora": "18:01",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPZ0ZIdER4NVdSVmxVd284NHVqeHVORmVaY1RWSkdkQWdNNm1uZENpa3ZEZC1tazMyYURXS2QydzNiRnk2OEZhY2F2Z1RVTFpDM1lvLU55cm56cmxDZlJiT1hxbktTVWdNWHhEREVnWFN2MnFMMnY2MDRrOXNMV2RMaS1YMlVmMmpUZzZ5QmhOMnVFaHluMjV3M2FQRFd0SFdOYVplSzFoVzhaS2M5aTUxdzJwVXBHMWQwcEVQU1pvOXU5SExSelE?oc=5"
+   },
+   {
+    "titulo": "Venganza, un platillo frío en ‘Avengers: Doomsday’",
+    "medio": "Infobaja",
+    "hora": "17:52",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBtNUh0djU1RHJ3dDJQbURLTDVxNDZJdGhCcDRNWnM2d2ZmZExsUEoyWnp5Y28wZlFKWlhQTjRZY0V6cFBzWEtYTnVBS1gxUm91VlVVUFBJVkNudVBYYVhoblhjZFpGbzBoUlBqNWRsMDA1d3RWSG0zel9UeEY3UQ?oc=5"
+   },
+   {
+    "titulo": "Avengers: Doomsday suma 13.9 millones de impresiones en redes sociales; divide a fans de Marvel",
+    "medio": "Ruptura360",
+    "hora": "17:52",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBlUzBHclR3dGZxT3NGdHpoM0l5aFMtUHgwdHRJODNXZ3JWNEN1dDNkdWpnc2VFb1Z2OWdERTRGZkFCN2gxZnVTTmpXQ1lzWWF1bm02ZEtkLW1ZN1c4VVh2VVVEU19UTTE2dFZ0Q0J0dXdOdlVOSG53eENacw?oc=5"
+   },
+   {
+    "titulo": "Cinemex busca recuperar asistencia previa a pandemia con estreno de 'Avengers: Doomsday'",
+    "medio": "MILENIO",
+    "hora": "17:50",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZ09NYzc1R2FobVMtN2RrWEJuMi1WMlhTcWdBMV9lUFhOZjZ5RV9nQVpJVjJXN3J5Vjd2aDJhMDhkUDlVZEt0WnRSLVY1Slc0NHZIdXM2ZkJFaC1Jd2trUXo4akxmdXNwTE8tRkxJNUhWMmtmRkV4N3dCWFozTmZ1OTVuQmc4MnNfaDlGeF9ZaUZPRnVqZy01TNIBmAFBVV95cUxPZzhRYWVoMDZCc1BLYWtMenpONG1SZTdHbk9GbGVHWlNGNkRDRV9jWElaSmhNMG1LM2dhTGV2eVJQN2tycTNqSW1GcGVnYmg0ZFdidk5zQ2VzOXgySnNOZW1hM1I3M0p3SzIyRkNXRmNpVGdReEJUc2pwelBUcnRyWGxRMzRLbmI3M0JKclhzZzZiS01kVERUXw?oc=5"
+   },
+   {
+    "titulo": "Florence Pugh Queda Impresionada con Chris Hemsworth en el Set de ‘Avengers: Doomsday’: “Es Un Dios”",
+    "medio": "Diario CAMBIO22",
+    "hora": "17:49",
+    "fecha": "2026-12-17",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOVVFU19Dd3RobkpIOG13RG03V3FyXzJaS1J1TWhEeEVOck9OcmtkNEZ2LWEzU2RlWFJ6YVBNQmgxN1RQVnFHNVEzR2FGbEIxV0c0TFNqREpJeEgtcjJqYnNiQkVGVnozRGxYdnJjSC1vYm52TUM4ODB4TXJLV0hWMWxiYlV1V3BrM2ZqMkMyX2ZsbFVDWUNWeHR3SnhXMzVJdmhJOTFtcnNXRnRjaXNicm5NUERXVVh0SzlfVWVR?oc=5"
+   }
+  ]
+ },
+ "fallos": []
 }

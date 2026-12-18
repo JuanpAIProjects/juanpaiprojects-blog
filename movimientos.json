@@ -1,282 +1,283 @@
 {
- "generado": "2026-12-15",
- "hora": "20:05",
- "sesion": "2026-12-15",
+ "generado": "2026-12-17",
+ "hora": "18:10",
+ "sesion": "2026-12-17",
  "mercadosCerrados": true,
- "rotulo": "Última sesión cerrada: 2026-12-15",
+ "rotulo": "Última sesión cerrada: 2026-12-17",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Con mezcla garantizada: al menos 2 ganadoras y 2 perdedoras si las listas las traen.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias y perfiles de Finnhub",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "RLAY",
-   "nombre": "Relay Therapeutics, Inc.",
-   "precio": 22.81,
-   "variacion_dia_pct": 16.5,
-   "volumen": 13254044,
-   "volumen_promedio_20d": 3108415,
-   "volumen_relativo": 4.26,
+   "simbolo": "AGLT",
+   "nombre": "Churchill Capital Corp XI",
+   "precio": 12.73,
+   "variacion_dia_pct": 23.83,
+   "volumen": 8253671,
+   "volumen_promedio_20d": 3402715,
+   "volumen_relativo": 2.43,
    "sparkline": [
-    19.23,
-    18.9,
-    19.3,
-    19.58,
-    22.81
+    10.42,
+    10.77,
+    10.72,
+    10.28,
+    12.73
    ],
-   "score": 79.5,
+   "score": 77.72,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 16.50% en la sesión, con volumen de 4.3× su promedio de 20 días.",
-    "fuente": "Yahoo",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 23.83% con un volumen de 2.43× su promedio de 20 días. El mercado en conjunto va +3.30% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
     "url": null
    },
-   "que_hace": "Relay Therapeutics, Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Churchill Capital Corp XI: empresa del sector de n/a que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
+   "simbolo": "CIFR",
+   "nombre": "Cipher Digital Inc",
+   "precio": 7.44,
+   "variacion_dia_pct": 12.9,
+   "volumen": 91342981,
+   "volumen_promedio_20d": 48865755,
+   "volumen_relativo": 1.87,
+   "sparkline": [
+    6.62,
+    6.41,
+    6.28,
+    6.59,
+    7.44
+   ],
+   "score": 66.51,
+   "listas": [
+    "most_actives",
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 12.90% con un volumen de 1.87× su promedio de 20 días. El mercado en conjunto va +3.30% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Cipher Digital Inc: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 3,
+   "simbolo": "KMX",
+   "nombre": "Carmax Inc",
+   "precio": 56.29,
+   "variacion_dia_pct": 13.9,
+   "volumen": 7540534,
+   "volumen_promedio_20d": 2339115,
+   "volumen_relativo": 3.22,
+   "sparkline": [
+    51.83,
+    50.6,
+    48.05,
+    49.42,
+    56.29
+   ],
+   "score": 65.52,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "CarMax, Inc. 2027 Q3 - Results - Earnings Call Presentation",
+    "fuente": "SeekingAlpha",
+    "url": null
+   },
+   "que_hace": "Carmax Inc: empresa del sector de comercio minorista que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 4,
+   "simbolo": "BMNR",
+   "nombre": "BitMine Immersion Technologies, Inc.",
+   "precio": 12.51,
+   "variacion_dia_pct": 17.35,
+   "volumen": 44305765,
+   "volumen_promedio_20d": 41193730,
+   "volumen_relativo": 1.08,
+   "sparkline": [
+    11.31,
+    11.31,
+    10.86,
+    10.66,
+    12.51
+   ],
+   "score": 64.69,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 17.35% con un volumen de 1.08× su promedio de 20 días. El mercado en conjunto va +3.30% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "BitMine Immersion Technologies, Inc.: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "NVDA",
+   "nombre": "NVIDIA Corporation",
+   "precio": 137.77,
+   "variacion_dia_pct": 11.75,
+   "volumen": 382040245,
+   "volumen_promedio_20d": 328519270,
+   "volumen_relativo": 1.16,
+   "sparkline": [
+    127.53,
+    123.62,
+    119.22,
+    123.28,
+    137.77
+   ],
+   "score": 64.38,
+   "listas": [
+    "most_actives",
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Arqit Quantum Inc. Q4 2026 Earnings Call Summary",
+    "fuente": "Yahoo",
+    "url": null
+   },
+   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
+  },
+  {
+   "rango": 6,
+   "simbolo": "GLXY",
+   "nombre": "Galaxy Digital Inc",
+   "precio": 10.48,
+   "variacion_dia_pct": 16.19,
+   "volumen": 14650014,
+   "volumen_promedio_20d": 9654010,
+   "volumen_relativo": 1.52,
+   "sparkline": [
+    9.15,
+    8.92,
+    8.79,
+    9.02,
+    10.48
+   ],
+   "score": 62.94,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 16.19% con un volumen de 1.52× su promedio de 20 días. El mercado en conjunto va +3.30% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Galaxy Digital Inc: empresa del sector de servicios financieros que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "SKYD",
+   "nombre": "Skydance Corporation",
+   "precio": 8.45,
+   "variacion_dia_pct": 10.6,
+   "volumen": 40902898,
+   "volumen_promedio_20d": 17337435,
+   "volumen_relativo": 2.36,
+   "sparkline": [
+    7.06,
+    7.74,
+    7.76,
+    7.64,
+    8.45
+   ],
+   "score": 62.87,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 10.60% con un volumen de 2.36× su promedio de 20 días. El mercado en conjunto va +3.30% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "fuente": null,
+    "url": null
+   },
+   "que_hace": "Skydance Corporation: empresa de medios y entretenimiento que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
    "simbolo": "GRAL",
    "nombre": "Grail Inc",
-   "precio": 87.0,
-   "variacion_dia_pct": -11.19,
-   "volumen": 3350237,
-   "volumen_promedio_20d": 567805,
-   "volumen_relativo": 5.9,
+   "precio": 90.87,
+   "variacion_dia_pct": -8.52,
+   "volumen": 4179082,
+   "volumen_promedio_20d": 749370,
+   "volumen_relativo": 5.58,
    "sparkline": [
-    110.54,
-    100.54,
     100.48,
     97.96,
-    87.0
+    87.0,
+    99.33,
+    90.87
    ],
-   "score": 70.6,
+   "score": 61.46,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 11.19% con un volumen de 5.9× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 8.52% con un volumen de 5.58× su promedio de 20 días. El mercado en conjunto va +3.30% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
    "que_hace": "Grail Inc: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
-   "simbolo": "ORCL",
-   "nombre": "Oracle Corporation",
-   "precio": 108.32,
-   "variacion_dia_pct": 9.86,
-   "volumen": 97704234,
-   "volumen_promedio_20d": 32881345,
-   "volumen_relativo": 2.97,
-   "sparkline": [
-    99.35,
-    96.76,
-    97.18,
-    98.6,
-    108.32
-   ],
-   "score": 68.55,
-   "listas": [
-    "most_actives",
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 9.86% con un volumen de 2.97× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Vende bases de datos y la nube Oracle Cloud; crece rentando infraestructura para IA."
-  },
-  {
-   "rango": 4,
-   "simbolo": "SLS",
-   "nombre": "Sellas Life Sciences Group Inc",
-   "precio": 11.38,
-   "variacion_dia_pct": -19.63,
-   "volumen": 21091646,
-   "volumen_promedio_20d": 18192005,
-   "volumen_relativo": 1.16,
-   "sparkline": [
-    17.62,
-    16.77,
-    16.56,
-    14.16,
-    11.38
-   ],
-   "score": 66.7,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 19.63% con un volumen de 1.16× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Sellas Life Sciences Group Inc: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
-   "simbolo": "MANE",
-   "nombre": "Veradermics, Incorporated",
-   "precio": 147.17,
-   "variacion_dia_pct": 14.31,
-   "volumen": 1336320,
-   "volumen_promedio_20d": 466290,
-   "volumen_relativo": 2.87,
-   "sparkline": [
-    129.7,
-    123.78,
-    127.3,
-    128.75,
-    147.17
-   ],
-   "score": 62.22,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 14.31% con un volumen de 2.87× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Veradermics, Incorporated: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 6,
-   "simbolo": "PFE",
-   "nombre": "Pfizer Inc.",
-   "precio": 26.59,
-   "variacion_dia_pct": -4.9,
-   "volumen": 99470187,
-   "volumen_promedio_20d": 31006270,
-   "volumen_relativo": 3.21,
-   "sparkline": [
-    28.37,
-    28.05,
-    27.82,
-    27.96,
-    26.59
-   ],
-   "score": 60.95,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 4.90% con un volumen de 3.21× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Pfizer Inc.: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
-   "simbolo": "ACI",
-   "nombre": "Albertsons Companies, Inc.",
-   "precio": 10.58,
-   "variacion_dia_pct": -11.24,
-   "volumen": 14434743,
-   "volumen_promedio_20d": 6303165,
-   "volumen_relativo": 2.29,
-   "sparkline": [
-    12.46,
-    12.04,
-    11.84,
-    11.92,
-    10.58
-   ],
-   "score": 60.91,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 11.24% con un volumen de 2.29× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Albertsons Companies, Inc.: empresa del sector de comercio minorista que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 8,
-   "simbolo": "NET",
-   "nombre": "Cloudflare, Inc.",
-   "precio": 343.54,
-   "variacion_dia_pct": 10.27,
-   "volumen": 12162777,
-   "volumen_promedio_20d": 5490185,
-   "volumen_relativo": 2.22,
-   "sparkline": [
-    349.6,
-    330.87,
-    309.43,
-    311.54,
-    343.54
-   ],
-   "score": 58.16,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 10.27% con un volumen de 2.22× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Cloudflare, Inc.: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
    "rango": 9,
-   "simbolo": "WRBY",
-   "nombre": "Warby Parker Inc.",
-   "precio": 19.92,
-   "variacion_dia_pct": -10.83,
-   "volumen": 7347473,
-   "volumen_promedio_20d": 3720705,
-   "volumen_relativo": 1.97,
+   "simbolo": "ARM",
+   "nombre": "ARM Holdings PLC",
+   "precio": 192.6,
+   "variacion_dia_pct": 12.77,
+   "volumen": 12668428,
+   "volumen_promedio_20d": 5793070,
+   "volumen_relativo": 2.19,
    "sparkline": [
-    24.5,
-    21.81,
-    23.24,
-    22.34,
-    19.92
+    156.95,
+    151.9,
+    156.44,
+    170.79,
+    192.6
    ],
-   "score": 55.72,
+   "score": 61.32,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 10.83% con un volumen de 1.97× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 12.77% con un volumen de 2.19× su promedio de 20 días. El mercado en conjunto va +3.30% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Warby Parker Inc.: empresa del sector de comercio minorista que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Diseña la arquitectura de chips que usan casi todos los teléfonos del mundo y la licencia a los fabricantes."
   },
   {
    "rango": 10,
-   "simbolo": "VIRT",
-   "nombre": "Virtu Financial Inc",
-   "precio": 49.65,
-   "variacion_dia_pct": -10.56,
-   "volumen": 3081236,
-   "volumen_promedio_20d": 1343950,
-   "volumen_relativo": 2.29,
+   "simbolo": "LEN",
+   "nombre": "Lennar Corporation",
+   "precio": 66.09,
+   "variacion_dia_pct": -5.49,
+   "volumen": 16729328,
+   "volumen_promedio_20d": 4345555,
+   "volumen_relativo": 3.85,
    "sparkline": [
-    62.59,
-    59.11,
-    58.97,
-    55.51,
-    49.65
+    75.91,
+    72.88,
+    71.46,
+    69.93,
+    66.09
    ],
-   "score": 54.76,
+   "score": 57.51,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 10.56% con un volumen de 2.29× su promedio de 20 días. El mercado en conjunto va -1.27% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
+    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 5.49% con un volumen de 3.85× su promedio de 20 días. El mercado en conjunto va +3.30% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
     "fuente": null,
     "url": null
    },
-   "que_hace": "Virtu Financial Inc: empresa del sector de servicios financieros que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Lennar Corporation: empresa del sector de consumer products que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
