@@ -39,7 +39,17 @@ jobs:
         run: |
           set +e
           python3 .github/scripts/producir-radar.py
-          echo "code=$?" >> "$GITHUB_OUTPUT"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # Rojo si el productor REVENTÓ (código 1 u otro inesperado):
+          # el 2 es «sin señal» legítimo (archivos intactos, salud lo
+          # dice) y el 0 es éxito. Corrección 18 dic: un NameError en
+          # la puerta MT salió 1 y la corrida se pintó verde entera
+          # con datos viejos — un desplome jamás se disfraza de éxito.
+          if [ "$code" != "0" ] && [ "$code" != "2" ]; then
+            echo "::error::MI RADAR: el productor reventó (código $code); datos intactos, corrida en rojo"
+            exit 1
+          fi
 
       - name: Puerta de datos (check-radar)
         if: steps.radar.outputs.code != '2'

@@ -152,6 +152,19 @@ def _mt_una(titulo):
         return None
 
 
+# Acrónimos cuyo nombre EN es OTRO acrónimo asentado (PIB→GDP,
+# ONU→UN…): pasan si aparece el original o su forma inglesa.
+_ACR_EN = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
+           "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",),
+           "BCE": ("ECB",)}
+
+def _acronimo_pasa(acr, texto_en):
+    tl = texto_en.lower()
+    if acr.lower() in tl:
+        return True
+    return any(f.lower() in tl for f in _ACR_EN.get(acr, ()))
+
+
 def traducir_pieza(pieza):
     """Puerta mecánica: si la traducción altera cualquier cifra o
     nombre propio del original, se descarta y manda el original."""
