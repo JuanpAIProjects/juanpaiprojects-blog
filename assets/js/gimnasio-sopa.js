@@ -45,6 +45,7 @@
      restaurar NUNCA vuelve a cobrar. Antes la sopa no sumaba nada
      y recargar la pagina borraba el avance. */
   var XP_PALABRA = 5, XP_COMPLETA = 10;
+  var bonoCompletaEnSesion = false; /* el +10 de completarla se cobro en ESTA sesion */
   var claveSopa = null, xpCobradas = {};
   function guardarSopa() {
     if (!esDelDia || !claveSopa) return;
@@ -72,6 +73,7 @@
     if (!window.Piso) return 0;
     var total = XP_PALABRA + (encontradas === palabras.length ? XP_COMPLETA : 0);
     window.Piso.sumarXP(total);
+    if (encontradas === palabras.length) bonoCompletaEnSesion = true;
     xpCobradas[p.datos.sopa] = 1;
     return total;
   }
@@ -233,7 +235,7 @@
         var xpNueva = esDelDia ? cobrarXP(p) : 0;
         if (esDelDia) guardarSopa();
         avisoEl.textContent = "¡Palabra! " + p.datos.palabra + ": " + p.datos.definicion +
-          (xpNueva ? " (+" + xpNueva + " XP de Juegos y retos)" : "");
+          (xpNueva ? " (+" + XP_PALABRA + " XP de Juegos y retos)" : "");
         if (encontradas === palabras.length) cerrar();
         return true;
       }
@@ -246,6 +248,7 @@
     finalEl.innerHTML = "<strong>¡Sopa completa!</strong> " +
       (esDelDia ? "La de hoy, resuelta en " : "Práctica resuelta en ") + tiempo + ".<br>" +
       palabras.map(function (p) { return "<strong>" + esc(p.datos.palabra) + ":</strong> " + esc(p.datos.definicion); }).join("<br>") +
+      (esDelDia && bonoCompletaEnSesion ? "<br>Completarla te sumó <strong>+10 XP</strong> extra de Juegos y retos." : "") +
       '<br><a href="/nota-del-dia">Todas las palabras del día, en el archivo de La nota del día →</a>';
     finalEl.hidden = false;
     avisoEl.textContent = "Sopa completa. Mañana hay otra.";

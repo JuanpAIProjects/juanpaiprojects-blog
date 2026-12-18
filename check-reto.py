@@ -58,6 +58,12 @@ def validar(datos, ahora=None):
     for campo in ("pregunta_es", "pregunta_en"):
         if not hoy_bloque.get(campo):
             defectos.append(f"reto: hoy.{campo} vacío — el reto nace bilingüe o no nace")
+    for campo in ("tema_es", "tema_en"):
+        if not hoy_bloque.get(campo):
+            defectos.append(f"reto: hoy.{campo} vacío — el tema del reto nace bilingüe o no nace")
+    for i, op in enumerate(hoy_bloque.get("opciones") or []):
+        if not (op.get("es") and op.get("en")):
+            defectos.append(f"reto: hoy.opciones[{i}] sin versión ES/EN — las opciones nacen bilingües o no nacen")
 
     ay = datos.get("ayer")
     if ay is None:
@@ -74,6 +80,12 @@ def validar(datos, ahora=None):
         for campo in ("pregunta_es", "pregunta_en", "explicacion_es", "explicacion_en"):
             if not ay.get(campo):
                 defectos.append(f"reto: ayer.{campo} vacío")
+        for campo in ("tema_es", "tema_en"):
+            if not ay.get(campo):
+                defectos.append(f"reto: ayer.{campo} vacío")
+        for i, op in enumerate(ay.get("opciones") or []):
+            if not (op.get("es") and op.get("en")):
+                defectos.append(f"reto: ayer.opciones[{i}] sin versión ES/EN")
         for campo in ("explicacion_es", "explicacion_en"):
             if len(ay.get(campo) or "") > 240:
                 defectos.append(f"reto: ayer.{campo} pasa de 240 caracteres — la explicación va en ≤2 líneas")
@@ -83,6 +95,12 @@ def validar(datos, ahora=None):
     ids = [o.get("id") for o in ops]
     if len(ops) != 3 or any(not i for i in ids):
         defectos.append("reto: la predicción no trae exactamente 3 rangos con id")
+    for campo in ("titulo_es", "titulo_en", "detalle_es", "detalle_en", "fuente_es", "fuente_en"):
+        if not pr.get(campo):
+            defectos.append(f"reto: prediccion.{campo} vacío — la predicción nace bilingüe o no nace")
+    for i, op in enumerate(ops):
+        if not (op.get("es") and op.get("en")):
+            defectos.append(f"reto: prediccion.opciones[{i}] sin versión ES/EN — los rangos nacen bilingües o no nacen")
     try:
         cierre = datetime.fromisoformat(pr.get("cierre", ""))
         dato = datetime.fromisoformat(pr.get("dato", ""))

@@ -359,7 +359,7 @@
         if (!r.ok) throw new Error("local reto.json");
         return r.json();
       });
-    }).then(pintar).catch(function () {
+    }).then(function (d) { pintar(d); }).catch(function () {
       var s = document.getElementById("reto");
       if (s) s.hidden = true; // sin datos válidos, el bloque no se pinta
     });
