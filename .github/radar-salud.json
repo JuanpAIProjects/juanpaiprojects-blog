@@ -1,16 +1,144 @@
 {
- "actualizado": "2026-12-18 14:41 CST",
+ "actualizado": "2026-12-18 16:00 CST",
  "estado": "OK",
+ "fallos_minimos": [
+  {
+   "id": "aguascalientes",
+   "hoy": 2,
+   "semana": 2,
+   "mes": 5
+  },
+  {
+   "id": "quintana-roo",
+   "hoy": 0,
+   "semana": 2,
+   "mes": 4
+  },
+  {
+   "id": "hermosillo",
+   "hoy": 1,
+   "semana": 1,
+   "mes": 5
+  },
+  {
+   "id": "tlaxcala-ciudad",
+   "hoy": 0,
+   "semana": 1,
+   "mes": 5
+  },
+  {
+   "id": "campeche-ciudad",
+   "hoy": 1,
+   "semana": 0,
+   "mes": 5
+  },
+  {
+   "id": "chetumal",
+   "hoy": 1,
+   "semana": 1,
+   "mes": 5
+  },
+  {
+   "id": "playa-del-carmen",
+   "hoy": 0,
+   "semana": 1,
+   "mes": 0
+  },
+  {
+   "id": "reino-unido",
+   "hoy": 2,
+   "semana": 1,
+   "mes": 0
+  },
+  {
+   "id": "francia",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "corea-del-sur",
+   "hoy": 1,
+   "semana": 3,
+   "mes": 2
+  },
+  {
+   "id": "israel",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "rusia",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "america-latina",
+   "hoy": 0,
+   "semana": 1,
+   "mes": 0
+  },
+  {
+   "id": "america-del-norte",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "sudamerica",
+   "hoy": 0,
+   "semana": 4,
+   "mes": 5
+  },
+  {
+   "id": "caribe",
+   "hoy": 2,
+   "semana": 4,
+   "mes": 5
+  },
+  {
+   "id": "medio-oriente",
+   "hoy": 1,
+   "semana": 3,
+   "mes": 5
+  },
+  {
+   "id": "asia-pacifico",
+   "hoy": 1,
+   "semana": 2,
+   "mes": 5
+  },
+  {
+   "id": "asia",
+   "hoy": 1,
+   "semana": 4,
+   "mes": 5
+  },
+  {
+   "id": "africa",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "oceania",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  }
+ ],
  "lugares": 112,
- "con_hoy": 63,
- "items_leidos": 2403,
- "consultas_con_error": 0,
- "con_ventanas_en": 35,
+ "con_hoy": 88,
+ "items_leidos": 7808,
+ "consultas_con_error": 27,
+ "con_ventanas_en": 27,
  "mt": {
-  "ok": 67,
-  "puerta_descartes": 13,
+  "ok": 72,
+  "puerta_descartes": 8,
   "errores": 0,
-  "desde_cache": 76,
+  "desde_cache": 75,
   "tope_por_corrida": 80
  }
 }

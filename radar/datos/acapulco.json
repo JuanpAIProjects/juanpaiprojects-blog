@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Guerrero"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -80,8 +80,13 @@
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Acapulco%22%20Guerrero%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
+  "consulta": "\"Acapulco\" Guerrero",
   "items_leidos": 13,
-  "errores": []
+  "errores": [],
+  "minimos": {
+   "hoy": 0,
+   "semana": 5,
+   "mes": 3
+  }
  }
 }

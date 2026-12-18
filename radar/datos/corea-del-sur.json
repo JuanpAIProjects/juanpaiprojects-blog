@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -53,18 +53,43 @@
     "dominio": "apnews.com",
     "fecha": "2026-12-10",
     "hora": "12:13"
+   },
+   {
+    "titulo": "Seúl y Washington reafirman su \"objetivo común\" de desnuclearizar a Pyongyang",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNQm5qLWp2RTYzYThSX0FrdG5CaWpvQkEtYkNTc29ZTG4wdmJBNHk3Wkgya0dDOTFjb09Yal9BTEVYQTBpWWpldVprT3Z5S0xTVTJEZWJxTFoxSlBBQnJtTWluVi11elF1ZU5ra2JldjVzZkVPYUZqUFRyZTN1aHRXbHlKN1pHQXZadklIRGdKdjFPdml2cGE4ajFrZzBwSE1WTzRYMmM4Zk5ZZ2PSAasBQVVfeXFMUFFGNFUtbkQxb0V4MWpNcmU2ckhEQmdicENjX1JLSW1GM1o4SzUtVmZ1cVExUG1ZVU9PbF9LWjJtSnBFbGg2VEh2ckl6eXJGa2xPTnZDMkFVY0hBeklQUXJVRUlkX0RuRWtPM2d2QWFITzhzbGlHYW45c0M5eDlKYTg1T3d5QXhqbm85elhJdEtLOE9fVi11LVZNTnFqME5NaHJ5blZsZEwyVWI4?oc=5",
+    "fuente": "DW.com",
+    "dominio": "dw.com",
+    "fecha": "2026-12-10",
+    "hora": "06:48"
    }
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Corea%20del%20Sur%22%20noticias%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 28,
-  "errores": [],
+  "consulta": "\"Corea del Sur\" noticias",
+  "items_leidos": 94,
+  "errores": [
+   "name 'time' is not defined"
+  ],
+  "variantes": 3,
+  "ronda_sitios": 8,
+  "minimos": {
+   "hoy": 1,
+   "semana": 3,
+   "mes": 2
+  },
   "ronda_en_sitios": 6,
   "items_en": 120
  },
  "ventanas_en": {
   "hoy": [
+   {
+    "titulo": "Eight nations call for end to attacks on commercial shipping after talks in Berlin",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPd0tkWDgwcWFjV29qMDIyclZCM0RhQWt4MEZuV2lRZGxrOUp5YmlwYndPVWswaV9lUGl3Njc2U3NCTUZENTVvdXdad1FkQzYtZ1BITWhuLUZHd01FOWx6VFZTQ1BxYjkxSVlQazA4VERORExLNE01T0t6M0NhSnVCcUtVQ0I4a1BVYW5KS2tZSFNRWElreGhKRnoyeU1tV21RTjlhWDRR?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-18",
+    "hora": "11:33"
+   },
    {
     "titulo": "EU Floats Japan, Korea Car-Parts Access If They Align on China",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPZElZcE1laVNsdjBNaFpuY3d1ZUxYYy10d2FKY1ZPc3p0OGMzU2ppbmE1c0FXNFNnSlJrQnBoM05hSGdjcmFTTzVsLWZfYjR4NEIxRXNZa2hBQl9vbVZleEhMbmhpS20wLTctalMwZjNIM3JTWm9xdGZyMzFJdVp1eXFKeVZiYVRYcWl0d202Mlp6Wmxwdm9HMG91UG51bWZ6ZEtIWWh3S0ZlTjVGUzlRdDV3?oc=5",
@@ -108,6 +133,14 @@
     "hora": "16:42"
    },
    {
+    "titulo": "DOJ threatens to challenge Epstein files law, backing Trump",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQMGpyWGRGbmo5cGNoeWZDdEhUcElUMUoydjVoWl9OWVA4MXhJM25UbUFqT2lNT2Z0RFF4WklIOFg1bERXRVg5eHB1d3BMNGZTUHYxUkltRHNKXzlfNllIZmZ5SUJuei0zelk1QkgzVGdVYU5iTFAxdFBEa2dJQ2VZeXI4TXVQem85UEJlOS1uaHBuem5rc0preDc1Y0RWbEdOcTMw?oc=5",
+    "fuente": "Reuters",
+    "dominio": "reuters.com",
+    "fecha": "2026-12-17",
+    "hora": "15:35"
+   },
+   {
     "titulo": "Pushback and finger-pointing: Inside Lutnick’s hearing on Nvidia chip smuggling",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE81bXhpM3czaDhSR0hKX2dhSHhNdWp3a2xTQ0RiTGl6UjUwZ3FiTE1rV0lnbVNFZG5tUlN5NVROSE1vX1U3VzhIZk04ek9lalpJOEtLbTB3R0I?oc=5",
     "fuente": "BBC",
@@ -130,14 +163,6 @@
     "dominio": "bbc.com",
     "fecha": "2026-12-17",
     "hora": "13:22"
-   },
-   {
-    "titulo": "Nortje takes six wickets as South Africa fight back against England",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOazJrLXcxTWJRdUdqVlBOM053WkVuWlFHTUQ5QXduTFNwWGVxS0p1blg2VGJ0aGhWNVVyMURFbXBuZEo2U2ktVmV2cDlURm56ZU1lVzlFZzB6c0JGN0FaTUxiR01QNzhGZ0tnaHAyUU02aGZWb25HZmZlTTBiRnUycDllUmptZHZlWmF3ODA2X29Ga2hNbFJXVmpKOExwWTRwZlE?oc=5",
-    "fuente": "Reuters",
-    "dominio": "reuters.com",
-    "fecha": "2026-12-17",
-    "hora": "13:06"
    }
   ],
   "mes": [
@@ -166,20 +191,20 @@
     "hora": "08:13"
    },
    {
-    "titulo": "At scene of Kyiv car bomb attack that killed Ukrainian military chiefs",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8yQUM5NDZQbDVxWXR3b2hpQkViN0F2OEt6VGtfeU9QcGZPbVM3dUU2MlZWdzhqdG9MVFBWUlRwUkRTVjU0WjlTcE9NZ3FMUUszM3Z1TDhoR1E?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-11",
-    "hora": "06:20"
+    "titulo": "North Korea fires short-range ballistic missiles for a second straight day, Seoul says",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQX3BHM3IzeWk2Y3FwXzNtc1J4ZzFWdU9KaWl2Z2dmenNGWjRleUtOOWRVRUt4dkUtczFtU0ZnT0R4QmtzTzQtN0lYWURuMWc5NHYtWTZhdEoxRU9YcWpSMzVBdDBQaEw0UHRrREdCMXNvUjZ6OGo3Q2k1TVp3cWQ5emxHdlVvMDMycDZINGd6M1YzMWFPcmJUbEN0NFltLUJfRTFMVUVZOTRocjZIUXp3dUI0Wms?oc=5",
+    "fuente": "NBC News",
+    "dominio": "nbcnews.com",
+    "fecha": "2026-12-10",
+    "hora": "04:40"
    },
    {
-    "titulo": "Whitley's futuristic solar-powered mural",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5TT3hYMm9GTC1nR044SVpHZ3dWdms1aHNuRDVxeTBoNjQxRHdfNjRLSE1LQmgzQ2FZLU5uUVJPVTFUNGpIUjNGUHRvSUhKR2h2ZU9WTEpXY3M?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
+    "titulo": "US Army missile unit once focused on Europe shifts to support Asia in latest pivot from Europe",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOeW1XYm1JbWs1Ukk0aENKN0tFM3pYeW9zZzVpdThZTm1Qem9uSDZZSlFyam1XdWI1ZlE0SFZjSHdOR3h0aWttSm55WkR5cGRpSG5wR096WGpjR2R2bTJRVkRGYVZ6dFA3bWRyNEFUTWQ5SVBxLXhQU2FVVDh5M2RxSVMwUF9RTnBlTkdSVFlwbmtIOE5tRjhQenAyRzBaY3lWV3lF?oc=5",
+    "fuente": "AP News",
+    "dominio": "apnews.com",
     "fecha": "2026-12-10",
-    "hora": "08:30"
+    "hora": "02:00"
    }
   ]
  }

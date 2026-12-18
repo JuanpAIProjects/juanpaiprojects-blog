@@ -6,10 +6,19 @@
   "tipo": "ciudad",
   "estado": "Quintana Roo"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "ADO registra mayor demanda de pasajeros en Chetumal y busca ampliar servicios a terminal alterna",
+    "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxQTzhkeWJzeVEtbjhZeVFPVzdHcHl1WUlnUTVFcjdQSUJDTTA2bmMyUlpPTWpYdTFibl9zTTBZQXhpYzhrQWxUX2l0ZEFCZWtGMGJzRG51UDBSdWE4T3F1RFlZQW42VDNzd2NaTUxtcjJKRU9GcDNsUWR1X1Bqb2M5cHZ4SXhRcm1MZ01BWmtmRWM3Z2tZdVU4UU1WUlBSTVFwQWlTU3BuUU93TmtGQ2I1SGZ3TV81ZHllbVFUS2JHNmRqWTMwMFVPMFM3RUtRTEtaTF95WG5ZVzdjS0ViSU5Pd2x5M2lnTk9kT0RjUDJwWUVyYnZ5cjR5VDFVWQ?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "quintanaroo.heraldodemexico.com.mx",
+    "fecha": "2026-12-18",
+    "hora": "15:47"
+   }
+  ],
   "semana": [
    {
     "titulo": "Cozumel, Chetumal y Puerto Morelos definidos: MORENA cierra segundo bloqueo rumbo a 2027",
@@ -46,26 +55,35 @@
     "hora": "15:23"
    },
    {
+    "titulo": "Mara Lezama reabre el Parque del Puente Colgante, corazón familiar de Chetumal",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOS2x6T2N2clR0NTZubTlBcmNDSkVzeGo2enFZbFA3Wk44QXRFUDlPZzZFWGVqdEJ6ejFPcTB1endfR01qbnJWNTdoeDRmbDAxWEpGaEZRYnVFZG4zT0F0NWpHRVVHMVJlSFM5blQ4U3V5WEZ1MlRXbF9uU3hvdTdydWV1REk0NTF4WjdjaFY2a0dhdVNJdDIzQk9USktWMW8?oc=5",
+    "fuente": "Gobierno del Estado de Quintana Roo",
+    "dominio": "qroo.gob.mx",
+    "fecha": "2026-12-03",
+    "hora": "15:20"
+   },
+   {
     "titulo": "Retiran rejas del muelle fiscal de Chetumal tras rechazo ciudadano",
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcHZoU1BTak1lQmJvc3NSRTdnOU85Zld5SkZ6VzBQS0RTVXh3Z19LSHY1VjgxeklTVFA5aFZ3eU5CSGFNME1VNzVnd0NDUE5pOEFPai1QVU93Q3dXWWNXcWU4enpTR2Fzbmt4ODBHYUJCVDlqaWIyeU9KcjRZY3QtamJLeTM4OEZxQjEtZy1XMjc0SkQ3SjZ0S2Vka3I5SVJ0NXh2RmpVbC1qRndsekV0WWctVmdPLWZmSWZKY0pkdUpKcXZ3TzN2TmsxLVZhWXMtQlE?oc=5",
     "fuente": "El Heraldo de México",
     "dominio": "quintanaroo.heraldodemexico.com.mx",
     "fecha": "2026-12-02",
     "hora": "02:00"
-   },
-   {
-    "titulo": "Inauguran Mara Lezama y Verónica Lezama las 12 villas navideñas para el disfrute gratuito de las familias en Chetumal",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNR2hGQm5hZUh3emdvdWRCaV84eEtpdUdCV2QxekpGWW1Hc3ZjcVVDdS0xeGhtenM3ZUxKTVB1b1V0TldRUnR6TnhzU3ZfME1xaUNhQ1NIOWRPNkJzYTZ0NFVSLVBOZjJVYXU0cHk1TFEyYzJoVXFtMmtqbXV1VkN3cFBORFVPQVMwVE40X1loYnplSDhOb2RSdHotTnZfMUJ0VjluSnJYWjlRYWJtR3ItdHBRWDROQjNCWDR6X1RZM3BEeWcxczlZNzBKUHJuZzE3TzdJYQ?oc=5",
-    "fuente": "Gobierno del Estado de Quintana Roo",
-    "dominio": "qroo.gob.mx",
-    "fecha": "2026-12-01",
-    "hora": "20:07"
    }
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Chetumal%22%20Quintana%20Roo%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 6,
-  "errores": []
+  "consulta": "\"Chetumal\" Quintana Roo",
+  "items_leidos": 26,
+  "errores": [
+   "name 'time' is not defined"
+  ],
+  "variantes": 3,
+  "ronda_sitios": 8,
+  "minimos": {
+   "hoy": 1,
+   "semana": 1,
+   "mes": 5
+  }
  }
 }

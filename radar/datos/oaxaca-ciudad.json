@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Oaxaca"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -121,8 +121,13 @@
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Oaxaca%20de%20Ju%C3%A1rez%22%20Oaxaca%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
+  "consulta": "\"Oaxaca de Juárez\" Oaxaca",
   "items_leidos": 19,
-  "errores": []
+  "errores": [],
+  "minimos": {
+   "hoy": 4,
+   "semana": 5,
+   "mes": 4
+  }
  }
 }

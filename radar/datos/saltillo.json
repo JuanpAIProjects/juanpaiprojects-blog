@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Coahuila"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -31,7 +31,7 @@
    {
     "titulo": "Estos serán los efectos del frente frío 12 en Coahuila y Durango este jueves; conoce los detalles",
     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOUkZST1d6U3p3U3RwVGRHNUJ3VEkteVhMa19FZVVpMGtjOUY2Smh5SnpackZDeUtVVmNQcms2YUY4MXJzRVB5LVdVOWctWDBvVXRSRDlQT3ROV2FfZHRSREVnT2hiRURCTHNjSkFjd2lMaGlEOHBMZERkYWNpVE1wNHZ6YWl2N3hyU0xBSG1BZ0xNbUdMYk5xM1BMNNIBmwFBVV95cUxPYm4temdrMk5LcWprMzNQNWdUOG9UZVlmczJHUEw1M2ZjWU5ta3V2c1ZZRDdyOTJqbGdBd0pHUi1LcUtrN3M5SlRvMDY3U2pVSHdsQTJiblc2NVJPUXd1M19IM2tXaGIzelZHcHRNaEtYYzA1d0Jhb05pajVTTGxwNXhRcDFxYkF6dnVGWlpJTFVmak0wQjlraGZ4Zw?oc=5",
-    "fuente": "Milenio",
+    "fuente": "MILENIO",
     "dominio": "milenio.com",
     "fecha": "2026-12-16",
     "hora": "18:51"
@@ -63,20 +63,20 @@
   ],
   "mes": [
    {
+    "titulo": "Saltillo y San Pedro Garza García preparan convenio de colaboración en seguridad",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZ2JVdW5KWGZMYWRwclpIR09OSmNNUUFpQVFuSGF5bGsydUN3QndDUy1ITlNleXB4U1FvMEhGaGxJM2p6YTJLNU9manZCNUVOYURTUkJ2akRNSWdybUctaFBkN216T01seW9XMG9oR1A5dUJlUVZ2Rmc0XzVFNl9idEpGU3lmNmh2dnfSAYoBQVVfeXFMT0E5WXFndXIxM1psZUtQQmNOak4yVm80TzhPNEV3NjdNamtqNUZQV1RCbUFiTVFjUEJxXy1GU0Fqbzc2QkowTGM4THBXODNrZnhVS1hTR0FxTVk2UlFCMnVHd2tpNnBuNXFxX1NzMHBhQW4yM04tbUJ6dl9vcmI5T3ZkRWQ5ZWc0X1p3?oc=5",
+    "fuente": "MILENIO",
+    "dominio": "milenio.com",
+    "fecha": "2026-12-10",
+    "hora": "19:36"
+   },
+   {
     "titulo": "Mejora Javier Díaz movilidad: repara pavimento en colonia El Cerrito",
     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUFo2NHI1MUhsVkE3bW9RRFJ6d2dWbVZaOFE2RUs5T1RCdnVPdGx3RzU3T2tNei1uLWFMNEVLaXBEcks1b1pTeTBlcmNabG5sM2puYnlVb1ExTGlXT091RWh1azlGbDRYRDdlUThzVGdsYmVfY0t4WkdUbE9DeUFRVndKTHVJMXMzcllTcnUxUGdYellxeVVj?oc=5",
     "fuente": "Municipio de Saltillo",
     "dominio": "saltillo.gob.mx",
     "fecha": "2026-12-10",
     "hora": "02:00"
-   },
-   {
-    "titulo": "Pronostican lluvias aisladas, heladas en zonas serranas y rachas de viento de hasta 50 km por hora en Coahuila",
-    "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNR3MyTV9UZ21ta3JBODJTWDJRajdsZzVFTXpPQ2lCZHl0UGFXN3BuZ1I5TDRsUFNIa2RWY3BYeXJ1Ri1DcV8yeTI5YmsySUo5MWFqbk5COFJwYWpkWFhYZzYtNmUwSERIT0RYeFAxVnJPVVJ3U19xTXc0M3g2UjJOWmRoU1JGY2NKSXdCUW1ld3hzTkV2XzhzZDJsSVN2bl90WFJxY215eEhSX1VQeE5hZHpVS2xGMmc4MUhlcjdjb25hNGVfWmg1SmpIMnVSLVBKeDZHaG1oWVR2dWRjNmdFUERHR09EMURJTDBpWHhn?oc=5",
-    "fuente": "Gobierno De Coahuila",
-    "dominio": "coahuila.gob.mx",
-    "fecha": "2026-12-10",
-    "hora": "01:35"
    },
    {
     "titulo": "Clima en Saltillo: frío, lluvia ligera y bajas temperaturas este jueves 10 de diciembre",
@@ -105,8 +105,13 @@
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Saltillo%22%20Coahuila%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 30,
-  "errores": []
+  "consulta": "\"Saltillo\" Coahuila",
+  "items_leidos": 32,
+  "errores": [],
+  "minimos": {
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
+  }
  }
 }

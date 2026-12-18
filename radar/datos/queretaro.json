@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Querétaro"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -84,7 +84,7 @@
     "fuente": "El Economista",
     "dominio": "eleconomista.com.mx",
     "fecha": "2026-12-09",
-    "hora": "16:25"
+    "hora": "02:00"
    },
    {
     "titulo": "Economía de Querétaro crece 1.3% en 2025 impulsada por los servicios y la construcción",
@@ -105,8 +105,13 @@
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Quer%C3%A9taro%22%20Quer%C3%A9taro%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 36,
-  "errores": []
+  "consulta": "\"Querétaro\" Querétaro",
+  "items_leidos": 35,
+  "errores": [],
+  "minimos": {
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
+  }
  }
 }

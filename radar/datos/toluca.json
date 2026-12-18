@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Estado de México"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -129,8 +129,13 @@
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Toluca%22%20Estado%20de%20M%C3%A9xico%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 32,
-  "errores": []
+  "consulta": "\"Toluca\" Estado de México",
+  "items_leidos": 31,
+  "errores": [],
+  "minimos": {
+   "hoy": 4,
+   "semana": 5,
+   "mes": 5
+  }
  }
 }

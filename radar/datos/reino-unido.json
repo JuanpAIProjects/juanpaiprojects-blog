@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -17,17 +17,17 @@
     "dominio": "infobae.com",
     "fecha": "2026-12-18",
     "hora": "11:31"
+   },
+   {
+    "titulo": "Burnham niega ruptura con el rey Carlos III por reforma a Cámara de los Lores; Buckingham ve necesario proteger “fortalezas existentes”",
+    "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQMkw1aVdISk9pUkhLUHp1dnlFUWwyVm43WnhlaTFlc0FaMUt6RWR5LWs0MkVtemJlSWUwdGVGbTI0WTVrajhRTFlLcFNFMGxnYlh5OFF1QkJTRHQ5LV9jSElTS0dvVHpKaTFETk91RVZla2lCQjVJSG1GeS1MRVhzVGVWdm5TZ1J6MW5Zd0hEelUtOF9ZUVRnX0NtVF9TSEJ3ODlRTFk2RExNSW9ZU0tOMElNOEcyNHBZQkt2dWNETFJzNURPVXhIeDI1VFJTRFZmYmlDeUliQ05GSnhEaEhTRUFMTzNkMG9yNG5zSklvcTQ4Y2RHOHNFTVRWa2lXZUk?oc=5",
+    "fuente": "El Universal",
+    "dominio": "eluniversal.com.mx",
+    "fecha": "2026-12-18",
+    "hora": "11:17"
    }
   ],
   "semana": [
-   {
-    "titulo": "La Cámara de los Lores británica podría ser sustituída por un senado elegido, aunque el rey Carlos pone objeciones",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPVWlEcGpSM0p1b2JaakMzdm1Zd2F0cXhaVFc5bnFTczM0OHFhMXcxTTN5MndnWTZ2TFItRUFNcVdBRzFiVC1yRHVmZDVwdlhXcGlweHAzeWVBODZFNTlJWHNjX2RPNHFmMXBIVDlRVS1adi1HdmpKd0hRbzVidXJBWloxVXQ5X3FLM1l5Z0VSTDc?oc=5",
-    "fuente": "CNN en Español",
-    "dominio": "cnnespanol.cnn.com",
-    "fecha": "2026-12-17",
-    "hora": "09:35"
-   },
    {
     "titulo": "Cómo se financia la BBC y por qué es polémico el plan del gobierno para que todos los hogares paguen US$190 al año",
     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1rWVR5WEZlMWdwZE16YXRFQW5IUXNsWXZFemVnRW1lRUhlM2VnaS0yaFd0Ym8tUGw5Unpod2dOd3ZNSkU2eXAzVDVxLS1iLWt4S3ZEbUxibzBGblQw0gFiQVVfeXFMT2JyT3FHbmJPSG82aTVTYjJ3cE1XclY4N2NTQWVvNWxaZWV3cHhXQUZwQjZnVHdPSkE0UVBiV0p5R1F1TDNIckdvUkxFb3pxVTkwaEx6ZGplZGNwa1Q1VVdVN2c?oc=5",
@@ -40,10 +40,19 @@
   "mes": []
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Reino%20Unido%22%20noticias%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 24,
-  "errores": [],
-  "items_en": 30
+  "consulta": "\"Reino Unido\" noticias",
+  "items_leidos": 93,
+  "errores": [
+   "name 'time' is not defined"
+  ],
+  "variantes": 3,
+  "ronda_sitios": 8,
+  "minimos": {
+   "hoy": 2,
+   "semana": 1,
+   "mes": 0
+  },
+  "items_en": 31
  },
  "ventanas_en": {
   "hoy": [

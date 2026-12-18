@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Quintana Roo"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -18,21 +18,22 @@
     "dominio": "quintanaroo.heraldodemexico.com.mx",
     "fecha": "2026-12-17",
     "hora": "21:00"
-   },
-   {
-    "titulo": "Quintana Roo centralizará datos de monitoreo, contención y limpieza del sargazo",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTHQ0bmM3RUZQLXpuVm1VN3RFRXVtV09QQmFfc0RCdEZIV1M3OGdfam1OUmFtZjFRQjdhUTNyOUd0XzNSZVdEOWlRV0F6VTNZUzFrQlVRcUlMUDdsQTExTHBzTUY3TkxSbDFLY1g5ZkJNdFFYWk9EX1laX0Itb3FoNlRPZ0xTTUJoLVZOai1UREZPYzFRV2JWc3JQWTBzUElUVWRXNzhjSmlndmtHVjV4YTdNelhIMFZUSzJ2N2RBSHQ2Skw3Y1Z1QTN30gHPAUFVX3lxTE5Vb0xZaWFBMXlBWThpbjNueTFKa3dtenFaVG1xeWJuR3JZUEhNRERRYnE1QXJRVFRzTHk2aDRZb1dKZVBGVWVlRkt6aEl5TjdoNjdYM0tSdHZBTk1WWDhFcUxJbmJGZDZDSjRsX3lmbXBHcTJPSGJrcXRiUTZUMzdscXF3N0tYXzNrZ01qY1ppRk05czVaYjNWd09GWGRmdTBFNTFidDhXbkd2V2xmcGY0YklmWkttVzRnZ1p0UEFKZS1YNUJYYnRQVk1UaUpsdw?oc=5",
-    "fuente": "El Economista",
-    "dominio": "eleconomista.com.mx",
-    "fecha": "2026-12-16",
-    "hora": "18:20"
    }
   ],
   "mes": []
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Playa%20del%20Carmen%22%20Quintana%20Roo%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 16,
-  "errores": []
+  "consulta": "\"Playa del Carmen\" Quintana Roo",
+  "items_leidos": 88,
+  "errores": [
+   "name 'time' is not defined"
+  ],
+  "variantes": 3,
+  "ronda_sitios": 8,
+  "minimos": {
+   "hoy": 0,
+   "semana": 1,
+   "mes": 0
+  }
  }
 }

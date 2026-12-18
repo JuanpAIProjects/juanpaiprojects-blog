@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Guanajuato"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -129,8 +129,13 @@
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Le%C3%B3n%22%20Guanajuato%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
+  "consulta": "\"León\" Guanajuato",
   "items_leidos": 30,
-  "errores": []
+  "errores": [],
+  "minimos": {
+   "hoy": 4,
+   "semana": 5,
+   "mes": 5
+  }
  }
 }

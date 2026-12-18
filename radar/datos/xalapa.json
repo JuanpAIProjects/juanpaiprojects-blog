@@ -6,7 +6,7 @@
   "tipo": "ciudad",
   "estado": "Veracruz"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -34,17 +34,17 @@
     "dominio": "infobae.com",
     "fecha": "2026-12-15",
     "hora": "13:50"
-   },
-   {
-    "titulo": "Inicia Festival de Navidad en Xalapa con la inauguración de la pista de hielo gratuita",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQbU5kRGxtMV9Qb181NEEwZ2d4MUJfaE1LT195OUxaOG9IU2ZYbFB0N3FqNVNmYi1SRkFKYTkwdk4yOExpblpRbjNXS3Z1WmJFM09RdHlBaU91WmpNc1BfM0l1b0JwLU9JdTRMTm1QMEY4Y0txRlFObDlUT3M4alNlYjRsWXJfWlRBVTZyRXozMmlvYmZWSWZJUW42VlVwd01iNmx3eWI1cW10Mjl1UERaLXVRVm96VnpDTDYxOGZCTDRWZUp5?oc=5",
-    "fuente": "Gobierno del Estado de Veracruz",
-    "dominio": "veracruz.gob.mx",
-    "fecha": "2026-12-12",
-    "hora": "02:00"
    }
   ],
   "mes": [
+   {
+    "titulo": "Este viernes, inauguración de la pista de hielo en el parque Juárez",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQN3VsMnRsc2x4LUNZRFFneDBMRkdMUXppQzVTNDhOb1Utakg3bkprT3Zod1I3Nks1TlBYME0wV0NDOS00cVRmREV4Q0pnS2MweF9MdWhVelphbjk1VVNwVF9UUEp0bGRhZ2t1aEJtTm9Tc2VFOGFpREZLc0g5ZVl0ZVBzSExTVWJVN2U2Qmdzb2hpZTFveHN2ZzBXcDVEUU1wUEJTVlBXTFg?oc=5",
+    "fuente": "Ayuntamiento de Xalapa",
+    "dominio": "xalapa.gob.mx",
+    "fecha": "2026-12-10",
+    "hora": "18:05"
+   },
    {
     "titulo": "Clima en Xalapa: jueves 10 de diciembre con ambiente frío y cielo nublado",
     "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQVUVJMHZnYTQ3Zm1uTTh0cnd5UjRxTjlQQVNDakU4a2dLTzd4ZWRJcmpuVTlSSnhUeDN1Ymp4WUUxU0x3Z25jLW0yWWJqZDZfVWZvb3JJMWs1LTVuTWdCcVFvVWdkZGQ1cm45cjlsNTA1b205ajAzV1UxNTlERFN5TGk5TkpwNFAycnF1akUxc3JHcGM1TFh5SWlZRXo5N21PQ2RJSmg3T1paRU0zRUp1bGg0UXBBWGgyQnpnVk5fbEtUR0wxZVdLbFVJWkJtWFpQY1F5Wk9GS0F5dFZOaTVrd25paFdJaGU1bzYtSVF0VHN6N1FoNTBNZWtHNlF5ZG9jZXl3dThfeHZiWG5Fc1BMaFoxNEwyNzhIS2xpOWtB?oc=5",
@@ -52,6 +52,14 @@
     "dominio": "heraldodemexico.com.mx",
     "fecha": "2026-12-09",
     "hora": "23:00"
+   },
+   {
+    "titulo": "Trabaja la CMAS para reestablecer suministro de agua en la colonia Obrero Campesina",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUzNfLXEtdWYxQzl4XzdkcnlVb2s4dEplQ1NNdEZPMjZ0QklzdWtIY1ZDZmlFODBJTFZvMUoxb21xZXAzdVNCUUN4NnlzdjFHc3ZWbW9jVHd6SnlnWS1FOXYxWGpxY2RvdDhlX1FJTllhZXlFX0VWeGxMYk5pS1lWWlAya0x1bVpoNHEzMkRoYy11WTFySTFsZ2QyRF9LV24xQm92ZXAtYnYtNVRiTDIxMFlnT1BBc0RRdzZ1WWpRMA?oc=5",
+    "fuente": "Ayuntamiento de Xalapa",
+    "dominio": "xalapa.gob.mx",
+    "fecha": "2026-12-09",
+    "hora": "16:06"
    },
    {
     "titulo": "SSP informa sobre cierres viales en Xalapa por festejos en El Dique y el Desfile Navideño",
@@ -64,8 +72,14 @@
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Xalapa%22%20Veracruz%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 9,
-  "errores": []
+  "consulta": "\"Xalapa\" Veracruz",
+  "items_leidos": 13,
+  "errores": [],
+  "variantes": 1,
+  "minimos": {
+   "hoy": 0,
+   "semana": 3,
+   "mes": 4
+  }
  }
 }

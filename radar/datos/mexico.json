@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -121,21 +121,42 @@
   ]
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22M%C3%A9xico%22%20gobierno%20OR%20econom%C3%ADa%20OR%20pol%C3%ADtica%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 50,
+  "consulta": "\"México\" gobierno OR economía OR política",
+  "items_leidos": 49,
   "errores": [],
+  "minimos": {
+   "hoy": 3,
+   "semana": 5,
+   "mes": 5
+  },
   "ronda_en_sitios": 6,
-  "items_en": 112
+  "items_en": 113
  },
  "ventanas_en": {
   "hoy": [
+   {
+    "titulo": "Indiana appeals court overturns convictions and 130-year sentence in Delphi teen murders",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPY1JWV1lVcHdRcjI4MWZWbXpJR2hmQkh6LXU3d3FOUVY5Z0h1eEc4V3ZmajVDNUJYS0o5ekROS3VhQV8xOUxpZWo3ZWQwM2JIQUdPUVZkVjg0UU1YWUtUbXd6clVVdTZNRGdrQmQwMXE0bjRteEo5SGV2U05SVlRKaXJ1cHR6UDVrNTFxQkxGMUFHZi1CSWZlNERTMS1YTGNYa2FFcy1yNUpZOFBpWmtqTVl2b1JYMnRu?oc=5",
+    "fuente": "AP News",
+    "dominio": "apnews.com",
+    "fecha": "2026-12-18",
+    "hora": "15:24"
+   },
+   {
+    "titulo": "US hits online extremist group Maniac Murder Cult with foreign terrorist designation",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQeEF0ZV9tci13T1RwQ0ZwbGlPMUhrU2d3eGk2bnk5aWhrYW5GMkpzLV9VdG1POVJXV1BaMFlPUkNiSU1LN3BQdkFFcGhTbVNibG83U1lxSFZZX1RTZW5HLXpfMTk2eXZxYUtGNDUtaGlfVG1Ed2lwZWpDZWluTDhBU2szaGJHRnZBNjhzTEYwUk01VEt5YU1kLVp2ZEg0NFNUNDdCZDA0bG9sM2pjdDh6SkstX29WVDh6bHVxOVln?oc=5",
+    "fuente": "AP News",
+    "dominio": "apnews.com",
+    "fecha": "2026-12-18",
+    "hora": "13:55"
+   },
    {
     "titulo": "Oklahoma’s Richard Glossip tells AP his case shows the risk of executing ‘somebody innocent’",
     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSll0X3ZxdHdhR0p4THpPUHFabEV4YmxROERYLWp1U2h0c21OSjEzY1V6REdOZ3JkWEZ1Z1JxMUtYbDg3UzFtNFdaODlnc1ZOTFJCa09URTdrak55ZlktTlZORm1FeUxSb29sZWtGVjBVOXVHcFlPUW4tUUNXZHBkY2NDenJ2TE9GWDNQOU5iZzhsdk1nWHoyRE51SkNQUmtXc2xZMU1Bdw?oc=5",
     "fuente": "AP News",
     "dominio": "apnews.com",
     "fecha": "2026-12-18",
-    "hora": "13:43"
+    "hora": "13:24"
    },
    {
     "titulo": "Arkansas Supreme Court chief justice challenges suspension amid bar exam scandal",
@@ -146,28 +167,12 @@
     "hora": "13:13"
    },
    {
-    "titulo": "Ukraine strikes Crimea’s Kerch Bridge again as Zelenskyy urges an extended ceasefire",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQOGZaZXM2YmlwaVQzMFdqQktneHZzM1JXVEtzMTVHd1dQNm04cHFVcExDc3NHMVlieXJXeTZibTl4RWxFWDQ0TXFMZGRYVjlINlM0d0N0UVFmaEhNZmlWYWRxaG5uZExLRjE3Nlp1SXVITVZCQW5fRHAtd20xT21ldnNDTGduT1dDb2pFWG9nWkVIaW5BV1I3VkMwVVJZeXc?oc=5",
+    "titulo": "WHO chief visits Congo to push for truce in the rebel conflict disrupting Ebola response",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaWpNRzFKUmpsbEJjakRzNGF3VDFpUUxCdFhLR3Q2UVR2aVFqQ2lvR0pwOXVLaVBpZGR6UlRRSUtzSW1Dc3VsdVMwckdZc1VRYnBNYXlrVHEtdXdaMklCeWwwa2lwMGlGZjEzR2phQ0lSdEpUMDVlazJud3ZOS2lFRDhNaHBVMjZ1ekdqT0hpNXROZDI5bUFaYkZZcEVqM1ha?oc=5",
     "fuente": "AP News",
     "dominio": "apnews.com",
     "fecha": "2026-12-18",
-    "hora": "12:17"
-   },
-   {
-    "titulo": "Japan warns of possible major earthquake after magnitude 7.2 quake off Hokkaido",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZUJLRUJBMGhwZjBOWmFLZTQ5dWt6aUs1alRLMWprcmw1ekJjd2pEMGZaYkZvUkNVRG5XVTE3VnZPRV8tUWRCY2pndmpoY2ZUMkVod0g2dUFycHAxYzdyNlNHSi1lMU1mWXVTYWRGcks1OHEwZ2ctbTJlNG42OWlEZUZMTTBvU2RzZTdweElrdm5GUQ?oc=5",
-    "fuente": "AP News",
-    "dominio": "apnews.com",
-    "fecha": "2026-12-18",
-    "hora": "12:10"
-   },
-   {
-    "titulo": "Senate passes 5-year farm bill to shore up food and agriculture support and Trump says he'll sign it",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbEZhaHVuc1RLcE90NHlmWXF5TE01cTFJYmtoM1RjRVRiNlRBanVTUFBaSVRka2NIWlFoUmJ0RDhmbDl3UDlsM0tJSkV2dG9XOGswRU1uamd5bVd1SHMxZl9uclFhbmNiS0NzSzZEclZCS29kX0NWSDdzeHk1cGhwRmxrVGtrdmM2LW9qN0hkSDBzUW5NRzJLVld0SEU?oc=5",
-    "fuente": "AP News",
-    "dominio": "apnews.com",
-    "fecha": "2026-12-18",
-    "hora": "12:09"
+    "hora": "12:58"
    }
   ],
   "semana": [
@@ -178,6 +183,14 @@
     "dominio": "apnews.com",
     "fecha": "2026-12-17",
     "hora": "23:22"
+   },
+   {
+    "titulo": "Former intelligence official Tulsi Gabbard breaks with Trump over his veto of Epstein files",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRW9XT2JTM3FqLXJsX09wODJ1R01DWlZTZ1FlSE5KN1JmalNEVGNSdHVFQ05RODVZTEdrazhraGp2SFpjMFdEOVFZV0dzcFNmMkJrMGpwTEhzRHVfMmFBRHcwa1c0dTk5TlFHbDVwQTFOWkcyNmY2Z3RSRnpUZHJLbFY4QVRwMXZHTDNMQUdOSFFtNUdUUWxIem5fZ3BtakU?oc=5",
+    "fuente": "AP News",
+    "dominio": "apnews.com",
+    "fecha": "2026-12-17",
+    "hora": "20:24"
    },
    {
     "titulo": "Mexico central bank holds rate at 6.25%, suggests rates will remain steady",
@@ -202,14 +215,6 @@
     "dominio": "reuters.com",
     "fecha": "2026-12-17",
     "hora": "13:19"
-   },
-   {
-    "titulo": "US records first net migration loss in more than 70 years, Census Bureau says",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPNTZtd01iaVZhZ2FtS1hjRHRwb3l1QzVoQ0liRFBiSUtHVlBBamxodUxhMTFHeWhyRnNDTkxaMVBuZU9QMFN2NFlwQW0yQmF0QjRodU1WZEZCekRBbEhSY01YdlZjQlJEX3F4RU4yQ3NETTlQUTBxVGJhY1BRRUc1eWRtMEthTWV3YVBwOWtNV1c0NGU1VE9teHlSb0t5dmhQNnVudnR5ZVl6QkxYTVg5OG4yM2FGd1JBZVE?oc=5",
-    "fuente": "Reuters",
-    "dominio": "reuters.com",
-    "fecha": "2026-12-17",
-    "hora": "13:09"
    }
   ],
   "mes": [
@@ -246,11 +251,11 @@
     "hora": "02:00"
    },
    {
-    "titulo": "Northumberland animal rescue inundated by Minecraft pet axolotl craze",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5wMHBPMVlpams3UG9XbkdaZkgxRFRoUVNhVDlPVjR3YTVFQnRzM3ppSUpvTXFkQmZjaWU5ZFBEYm5zT0N4QjlEaENDalZjUy14Q0VsN254dkFrOU0?oc=5",
+    "titulo": "Cuba condemns plane dropping leaflets over 'violation' of its airspace",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4yanVpb1FNckwtSXVwOFVrOXBSSUFHV250ZHFaZUxTb0lPQWtVNHBpOHh3cGlDaGxtOWo1Y3ZHLWt2eW9UR2FZbF9XMmFyM3Zrd04wUWpKMDVHV3M?oc=5",
     "fuente": "BBC",
     "dominio": "bbc.com",
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-05",
     "hora": "02:00"
    }
   ]

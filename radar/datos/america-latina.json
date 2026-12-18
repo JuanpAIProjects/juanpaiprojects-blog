@@ -6,7 +6,7 @@
   "tipo": "zona",
   "estado": "Zona"
  },
- "generado": "2026-12-18 14:41 CST",
+ "generado": "2026-12-18 16:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -23,14 +23,31 @@
   "mes": []
  },
  "intento": {
-  "consulta": "https://news.google.com/rss/search?q=%22Am%C3%A9rica%20Latina%22%20noticias%20when%3A30d&hl=es-419&gl=MX&ceid=MX:es-419",
-  "items_leidos": 13,
-  "errores": [],
+  "consulta": "\"América Latina\" noticias",
+  "items_leidos": 68,
+  "errores": [
+   "name 'time' is not defined"
+  ],
+  "variantes": 3,
+  "ronda_sitios": 8,
+  "minimos": {
+   "hoy": 0,
+   "semana": 1,
+   "mes": 0
+  },
   "ronda_en_sitios": 8,
-  "items_en": 106
+  "items_en": 107
  },
  "ventanas_en": {
   "hoy": [
+   {
+    "titulo": "Landslide kills 21 in Peru as El Niño causes havoc in Latin America",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQajlXbFRQalA2TVVBREI4Rm5QdkEwVG1fSWluS01zTFRsODAwSk9obm1oSW1WemQtZTlwS1FZUDdFbEUxZWp1WFNPT0wtVkttdlpkQnRsSVJlWVJvMWdVWHFYOVE4NGN5V25kNHFQWElTWm54UWNYd1ExdnBkYVlrNUwxVHRka1JtR214enBqX19WaWJuLVFkM2VRUVJ3bk92cGhRM1RxanpvZG44NVBOTi1uMGRXb2ZvekJIVGpvMlJwaHUt?oc=5",
+    "fuente": "The Guardian",
+    "dominio": "theguardian.com",
+    "fecha": "2026-12-18",
+    "hora": "14:01"
+   },
    {
     "titulo": "Woman suffers life-threatening injuries as three hurt on Glasgow Carnival ride",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE85T3BSUEhVbjBHV1Z5UWlocXVzZE5SQlM5eTJsd3h3U0dfTmZSR0NwVlM3ZzNiYmxaMGhqWllMbHZDcHNEdFdqZmdqaF9aZlBWa0o0T0VERWhoTFk?oc=5",
@@ -40,12 +57,12 @@
     "hora": "14:00"
    },
    {
-    "titulo": "Landslide kills 20 in Peru as El Niño continues to devastate Latin America",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQajlXbFRQalA2TVVBREI4Rm5QdkEwVG1fSWluS01zTFRsODAwSk9obm1oSW1WemQtZTlwS1FZUDdFbEUxZWp1WFNPT0wtVkttdlpkQnRsSVJlWVJvMWdVWHFYOVE4NGN5V25kNHFQWElTWm54UWNYd1ExdnBkYVlrNUwxVHRka1JtR214enBqX19WaWJuLVFkM2VRUVJ3bk92cGhRM1RxanpvZG44NVBOTi1uMGRXb2ZvekJIVGpvMlJwaHUt?oc=5",
-    "fuente": "The Guardian",
-    "dominio": "theguardian.com",
+    "titulo": "New US Sanctions Target Cuba’s Reliance on Chinese Solar Panels",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNjJ3T2FXdTJGcTJBTGE1NlFIaFRDUXVVbWVNdWtKVWRBU18tWGFBWDVPT2t0OHVDcWVoY2d2YnVibllhYXRJeGJSOU1UZ0hhNEh5T0dUWTBEV05ENEN4LU9iYjRpT2R3YTF2MGtWWjRQTnkxWTNJY3RwQ1NQZ3dzU0hMTGZwSU01SGdvTmRRcmhScFlNTDNGRzBRa2VUQU1hSzRkMlUxM1k4bU9PQjBLaTFwX2I?oc=5",
+    "fuente": "Bloomberg.com",
+    "dominio": "bloomberg.com",
     "fecha": "2026-12-18",
-    "hora": "13:25"
+    "hora": "12:59"
    },
    {
     "titulo": "Afghan men jailed for train sex attack on girl, 14",
@@ -53,23 +70,15 @@
     "fuente": "BBC",
     "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "11:07"
+    "hora": "12:04"
    },
    {
-    "titulo": "At least 21 killed by mudslide in Peruvian Andes",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5YUzF0UzRKekM1VHprbXpvc00tTHFtWVZJZTV0eTEwSFNlVWtxbGtIWDAwYUt3Qm1SQTJHdEVIeHJxX1d3UHlZMVhVYWI1UjhxOEtVLUZhOHhrVEk?oc=5",
+    "titulo": "CalMac ferry out of action until January and Turkish newbuilds delayed",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4wZGVONjR0OF9JTVZFSnJPNGFfTmJER2w3RkZlVW5mQXdMLTZlT3VOSXpJa2lqRkpFNFNOWWJITWlyMGUzcU5mcUs0dmhqZWRsVGtDemVLYl96WVk?oc=5",
     "fuente": "BBC",
     "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "11:01"
-   },
-   {
-    "titulo": "'Letters take five weeks to arrive - what's going on with our mail?'",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JZnFkSlpVR1NUUWZqbGpSZXdsMGZxZE9FZnVSSl9xTjRqVlI4UmRtZllJMlA0a0JjZkRPQ3FWNEZ2Q3NJeHp5MS1vMEZZeFhhUjVTUng4cWppY2s?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-18",
-    "hora": "10:59"
+    "hora": "11:39"
    }
   ],
   "semana": [
@@ -98,20 +107,20 @@
     "hora": "20:13"
    },
    {
-    "titulo": "Board of Peace and Cairo sign deal to train new Gaza police force in Egypt",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE94Tk9EZkRsMzEwMDJSdUsySHZXT3dmM0dXVi1DU0x3RU85YjVXcm1jcU9wNmlaVU1ESzl4NFdwcmtYVFFMcUVQYXZmVTRUT2hOUUxXY1RMa0N6RlU?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-17",
-    "hora": "20:02"
-   },
-   {
     "titulo": "Tragedy of a social media moderator in Spain and her family's fight for justice",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBjeVVKd180Z3JGX3dxMVI1Y3F6TTN2ODFSZ2NXaVRPMHpPdFEwWHF0d29PcWtMQXoyaUxIRWYtR3lsNU04dVIzd3l0LVEyU0tTZTFvQ2FkSVFIWmc?oc=5",
     "fuente": "BBC",
     "dominio": "bbc.com",
     "fecha": "2026-12-17",
     "hora": "18:34"
+   },
+   {
+    "titulo": "Lutnick faces calls to quit as he rejects blame for Nvidia chip smuggling in fiery hearing",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1nTVpKRUJybjFvbXZGQS1hbWlQRTZuYVVTajFyMDluajd2OGRQc1pRcUxnalViZ3Bkck0xMWVERWUybE5kS011b2hXY2dMMFNQZzdtN2ttN1dDaVU?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-17",
+    "hora": "17:22"
    }
   ],
   "mes": [
