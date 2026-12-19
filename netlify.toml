@@ -43,7 +43,18 @@
   # build y la frescura visible es la misma o mejor. Por eso la
   # exclusión SOLO cubre JSON que algún pintor lee vía raw: un JSON
   # excluido sin pintor raw quedaría viejo en el sitio.
-  ignore = "bash -c 'BASE=\"${CACHED_COMMIT_REF:-$CACHED_COMMIT_SHA}\"; if [ -z \"$BASE\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$BASE\" \"$COMMIT_REF\" -- . \":(exclude)README.md\" \":(exclude)gimnasio/datos/README.md\" \":(exclude)*.md\" \":(exclude)*.py\" \":(exclude)generar-animo.py\" \":(exclude)generar-demanda.py\" \":(exclude)generar-movimientos.py\" \":(exclude)generar-tickers.py\" \":(exclude)generar-universo.py\" \":(exclude)refrescar-franja.py\" \":(exclude)watchlist-semanal.py\" \":(exclude)assets/audio/qa\" \":(exclude)desarrollo-*.json\" \":(exclude).github\" \":(exclude)mercado.json\" \":(exclude)termometros.json\" \":(exclude)macro.json\" \":(exclude)en-desarrollo.json\" \":(exclude)ultima-hora.json\" \":(exclude)movimientos.json\" \":(exclude)tickers.json\" \":(exclude)animo.json\" \":(exclude)ig.json\" \":(exclude)x.json\" \":(exclude)threads.json\" \":(exclude)tiktok.json\" \":(exclude)youtube.json\" \":(exclude)reto.json\"; then exit 0; else exit 1; fi'"
+  # OMEGA — IGNORE ESTRICTO (19 dic 2026, orden de Juanpa «Ábrelo
+  # todo»): el build por git SOLO se dispara cuando el empuje toca
+  # una página o un post real: HTML/CSS/JS, posts/, en/, assets de
+  # página (imágenes/audio/video), netlify/ (funciones) o este
+  # netlify.toml. TODO empuje de datos queda fuera: cualquier *.json
+  # (vivos, espejos y superficies de GitHub Actions), *.md, *.py y
+  # .github/. Los datos no se pierden: los pintores de portada leen
+  # los JSON desde el repo público (raw) como fuente primaria, los
+  # JSON viajan dentro del siguiente deploy de página, y la ruta de
+  # fondo OMEGA publica los datos por la API de Netlify (0 minutos
+  # de build). Sin BASE/COMMIT_REF o ante error del diff: construye.
+  ignore = "bash -c 'BASE=\"${CACHED_COMMIT_REF:-}\"; if [ -z \"$BASE\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$BASE\" \"$COMMIT_REF\" -- . \":(exclude)*.json\" \":(exclude,glob)**/*.json\" \":(exclude)*.md\" \":(exclude,glob)**/*.md\" \":(exclude)*.py\" \":(exclude,glob)**/*.py\" \":(exclude).github\" \":(exclude,glob).github/**\" \":(exclude)assets/audio/qa\" \":(exclude,glob)assets/audio/qa/**\"; then exit 0; else exit 1; fi'"
 
 # Seguridad básica en todas las rutas
 [[headers]]
