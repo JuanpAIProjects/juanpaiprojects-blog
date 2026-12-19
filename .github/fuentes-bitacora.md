@@ -59,3 +59,12 @@ PUERTA UNIVERSAL DE FUENTES (17 dic 2026): toda fuente debida cierra LEÍDA, LE�
 | 2026-12-19 13:36 | hoy-en | idolos | LEÍDA | google-news: ok (4 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-19 13:36 | hoy-en | finanzas-personales | LEÍDA | banco evergreen de la casa: rotación día ordinal 739969, piezas [9, 2, 5] de 10 (sin repetir en el ciclo) |
 | 2026-12-19 13:36 | hoy-en | motivacion | LEÍDA | banco evergreen de la casa: rotación día ordinal 739969, piezas [9, 15, 2] de 20 (sin repetir en el ciclo) |
+| 2026-12-19 16:41 | hoy-en | ia | LEÍDA | google-news: ok (18 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 16:41 | hoy-en | tecnologia | LEÍDA | google-news: ok (26 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 16:41 | hoy-en | finanzas | LEÍDA POR ESPEJO | google-news: ok (6 piezas nuevas) · ruta32-dominio: ok (5 piezas nuevas) · ruta33-cnbc: ok (1 piezas del tema en el feed de hoy) |
+| 2026-12-19 16:41 | hoy-en | economia | LEÍDA | google-news: ok (12 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 16:41 | hoy-en | politica | LEÍDA | google-news: ok (27 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 16:41 | hoy-en | mundo | LEÍDA | google-news: ok (78 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 16:41 | hoy-en | idolos | LEÍDA | google-news: ok (7 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 16:41 | hoy-en | finanzas-personales | LEÍDA | banco evergreen de la casa: rotación día ordinal 739969, piezas [9, 2, 5] de 10 (sin repetir en el ciclo) |
+| 2026-12-19 16:41 | hoy-en | motivacion | LEÍDA | banco evergreen de la casa: rotación día ordinal 739969, piezas [9, 15, 2] de 20 (sin repetir en el ciclo) |
