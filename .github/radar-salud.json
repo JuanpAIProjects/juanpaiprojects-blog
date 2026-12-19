@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19 17:03 CST",
+ "actualizado": "2026-12-19 17:37 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
@@ -21,21 +21,21 @@
    "mes": 3
   },
   {
+   "id": "michoacan",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  },
+  {
    "id": "zacatecas",
    "hoy": 0,
    "semana": 5,
    "mes": 5
   },
   {
-   "id": "italia",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 3
-  },
-  {
    "id": "asia-pacifico",
    "hoy": 2,
-   "semana": 5,
+   "semana": 4,
    "mes": 3
   },
   {
@@ -43,24 +43,18 @@
    "hoy": 2,
    "semana": 5,
    "mes": 5
-  },
-  {
-   "id": "oceania",
-   "hoy": 2,
-   "semana": 4,
-   "mes": 5
   }
  ],
- "lugares": 112,
- "con_hoy": 110,
- "items_leidos": 9094,
+ "lugares": 113,
+ "con_hoy": 111,
+ "items_leidos": 9228,
  "consultas_con_error": 0,
  "con_ventanas_en": 35,
  "mt": {
-  "ok": 65,
-  "puerta_descartes": 15,
+  "ok": 62,
+  "puerta_descartes": 18,
   "errores": 0,
-  "desde_cache": 112,
+  "desde_cache": 166,
   "tope_por_corrida": 80
  }
 }
