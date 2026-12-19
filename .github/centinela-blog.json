@@ -1,25 +1,26 @@
 {
- "actualizado": "2026-12-19T17:13:16Z",
- "hora_mx": "2026-12-19 11:13",
+ "actualizado": "2026-12-19T21:27:00Z",
+ "hora_mx": "2026-12-19 15:27",
  "resumen": {
   "criticos": [
    "ultima-hora.json VENCIDO: sello de hace 2 días (cadencia 1 d)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
    "Páginas sin el color de su casa: ['posts/2026-12-16-applovin-ofrece-comprar-criteo.html', 'posts/2026-12-16-la-previa.html', 'posts/2026-12-17-la-previa.html', 'posts/2026-12-17-micron-resultado-record.html', 'posts/2026-12-18-la-previa.html', 'posts/2026-12-18-micron-batio-todo-cae.html']",
-   "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']"
+   "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']",
+   "JERGA PÚBLICA: lenguaje interno en textos del lector —   - temas-hoy/motivacion (es): «umbral» — «umbral» nombra el umbral interno de publicación :: Sube tu umbral de incomodidad a diario"
   ],
   "avisos": [
    "movimientos.json en su límite de cadencia (1 d)",
-   "animo.json en su límite de cadencia (1 d)"
+   "animo.json en su límite de cadencia (1 d)",
+   "Enlaces externos muertos: 1 de 4 revisados"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 156,
+   "total": 157,
    "invalidos": []
   },
   "frescura_vivos": {
-   "mercado.json": "sello 2026-12-18 (1 d)",
+   "mercado.json": "sello 2026-12-19 (0 d)",
    "tickers.json": "sello 2026-12-18 (1 d)",
    "termometros.json": "sello 2026-12-19 (0 d)",
    "macro.json": "sello 2026-12-19 (0 d)",
@@ -45,7 +46,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 131,
+   "urls": 132,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -64,19 +65,24 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 3,
-   "muertos": [],
+   "revisados": 4,
+   "muertos": [
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+   ],
    "alto_por_429": [
     "https://ig.me/m/juanpaiprojects"
    ]
   },
   "hoy_en": {
    "ia": 5,
-   "finanzas": 0,
-   "economia": 3,
+   "tecnologia": 4,
+   "finanzas": 3,
+   "economia": 4,
    "politica": 5,
    "mundo": 5,
-   "idolos": 3
+   "idolos": 3,
+   "finanzas-personales": 3,
+   "motivacion": 3
   },
   "termometros_sello": {
    "mixtos": []
@@ -93,6 +99,7 @@
     "posts/2026-12-17-micron-resultado-record.html",
     "posts/2026-12-18-la-previa.html",
     "posts/2026-12-18-micron-batio-todo-cae.html",
+    "posts/2026-12-19-japon-sube-tasa-1-5.html",
     "posts/2026-12-19-la-previa.html"
    ]
   },
@@ -114,7 +121,7 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 11
+   "hora_mx": 15
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -126,12 +133,17 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 138
+   "paginas": 140
   },
   "jerga_publica": {
-   "ok": true,
+   "ok": false,
    "salida": [
-    "JERGA PÚBLICA: OK — ningún texto público trae lenguaje interno."
+    "JERGA PÚBLICA: FALLA — estos textos no pueden salir así:",
+    "  - en-desarrollo 2026-12-19 12:03: «barrido» — «barrido» es nombre interno de una pasada del sistema :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des",
+    "  - en-desarrollo 2026-12-19 12:03: «corrida de espejo» — «corrida de espejo» es jerga del sistema :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des",
+    "  - en-desarrollo 2026-12-19 12:03: «de espejo» — «de espejo» es jerga del sistema :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des",
+    "  - en-desarrollo 2026-12-19 12:03: «Franja» — «franja» es nombre interno de la cinta de mercados :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des",
+    "  - en-desarrollo 2026-12-19 12:03: «residentes» — «residentes» es el nombre interno de los tickers vigilados :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des"
    ]
   }
  }
