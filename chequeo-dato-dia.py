@@ -95,8 +95,15 @@ def superficies(fecha):
     th = cargar("temas-hoy.json") or {}
     piezas = []
     for tema, arr in (th.get("temas") or {}).items():
-        for it in arr or []:
-            piezas.append(it.get("titulo", ""))
+        # Formato vigente: {temas:{id:{piezas:[…]}}} — contrato del pintor
+        # pintarDesdeTemasHoy; se tolera el viejo {temas:{id:[…]}}.
+        # Mismo patrón que validar-temas-hoy.py. Puerta de no-regresión:
+        # `python3 chequeo-dato-dia.py` contra el temas-hoy.json vigente
+        # debe dar veredicto (APRUEBA/REPRUEBA), nunca AttributeError.
+        lista = (arr.get("piezas") or []) if isinstance(arr, dict) else (arr or [])
+        for it in lista:
+            if isinstance(it, dict):
+                piezas.append(it.get("titulo", ""))
     if piezas:
         out["temas-hoy.json (Hoy en…)"] = " · ".join(piezas)
     mer = cargar("mercado.json") or {}
