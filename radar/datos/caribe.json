@@ -6,7 +6,7 @@
   "tipo": "zona",
   "estado": "Zona"
  },
- "generado": "2026-12-19 01:56 CST",
+ "generado": "2026-12-19 08:13 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -89,8 +89,10 @@
  },
  "intento": {
   "consulta": "\"Caribe\" noticias",
-  "items_leidos": 42,
-  "errores": [],
+  "items_leidos": 33,
+  "errores": [
+   "name 'time' is not defined"
+  ],
   "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
@@ -98,19 +100,52 @@
    "semana": 4,
    "mes": 5
   },
-  "items_en": 10
+  "items_en": 15
  },
  "ventanas_en": {
-  "hoy": [],
-  "semana": [
+  "hoy": [
    {
-    "titulo": "Latest US military boat strike kills 3 in Caribbean",
-    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5NTEc3MXJyQnd6b2tJU3BlU29Jd1lSRHBRNUlIaW44bDdVNktIWVJuTy1SN3Vpa1k0VE5ZVVZSYno1S2VQN3dOUkU5S3F0d2laMmp5b1JaT1dGVzFWNU1mcFdQSndyMUxtWDlKSUwwMmZaUXlCTlNCV3BiRTLSAYIBQVVfeXFMUFBYWUUyd3F0ckRVZE5SczVLTWMxSkM3aUFDMzlkNkg0TXRuaXY4bWNZdlRzMzZJVnBJelpWRFRua3dYLTl0ZzBKel92MFFyTjBuS3Z6UDRpdDJjQWFPMU9vSEFrb002VDBxeFRJWUtHeUpTRmhTelZHb2NvdGREVFJ4QQ?oc=5",
-    "fuente": "The Hill",
-    "dominio": "thehill.com",
-    "fecha": "2026-12-18",
-    "hora": "14:45"
+    "titulo": "‘An act of war’: why a crypto mogul’s plan for a private Caribbean enclave is causing outrage",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNV1lKT09ObUdVenVrd1dkSkE3OG1Pc1JRLWxjanlqT1p1blMyZFVadmtXMTdqS040WlNORm5idW92ZzRMT0M1a3YtQUphMDRsdE5EWjlVcnFHWGJtck9kTTVURWtPcXh0QlF5cnp2eFFFRVVTTmZhSUw5bU1WSGYydldNU2tObXRVN2lhYklXR05ERURZQjUwbXAzeVF2M3dQRFBiUXBzaEpzbXROeGtER2Nvc1hMN2thZ3FQdC11LU1NSXFaLXdHUjZIZ0lEdUIt?oc=5",
+    "fuente": "The Guardian",
+    "dominio": "theguardian.com",
+    "fecha": "2026-12-19",
+    "hora": "07:02"
    },
+   {
+    "titulo": "Sydney to host William's environmental Earthshot Prize in 2027",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBBR2s1M0RKTk5wU1ZEdDVsY1duY3dQVjEtS0Q5dC01b19WdlBnUU1fWEpzWkJpMWh5b3ZhbmNRY3JGX0pzWjlUREpidFRRakRtTXc2ZWxYLTkyalE?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-19",
+    "hora": "07:01"
+   },
+   {
+    "titulo": "'I didn't feel the bullet hit me', says man hurt in Krakow attack",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1POGJUOFVWOG03RmZVbF9ZQlVPdG5aVUFQbS1tNDI0UHVaZ09BQVh0LVJDUnJqRGdMN3ZUTl9HbG9NMGVPQmY5Mm5XSVlET05taHplQjBwbGs1Skk?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-19",
+    "hora": "04:26"
+   },
+   {
+    "titulo": "Bluewater Shopping Centre disorder sees three teenagers arrested",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBQbHAzZHE2cnZJTE5NYU80bW1TdmNFdTNPV0hCcE9oQkk3NE5keURpRFIteV9STDdEcnJWc3Jsbk5HOTFYOHVqOVNQdDhrUW0xSFI2b3hFSUU3S3M?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-19",
+    "hora": "04:26"
+   },
+   {
+    "titulo": "Sir Ranulph Fiennes's stepson says countless are desperate to see him after court ruling",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE84MExjUy1md3RmcUQ1aHphRkZ1enhiT1p5aFFMX2d2cWJiN2E3M2FHQVpQZUUwckRUQWp6ZFduX0FxamJhMDdJdzVMeUVTNDdFVEdyMlAyV2hIaEE?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-19",
+    "hora": "04:21"
+   }
+  ],
+  "semana": [
    {
     "titulo": "Popular cruise line cracks down on dinner no-shows with sky-high fees",
     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPSFFZaWxXWDhCSkZycXVrcmRMbTlQUldPbzRnaE92Vi1VSkxIcmZNTnhHakQwVk8xWnZUMzl4U043WG9UMTBwVGJtZzVtZFFzZUZ0MGVvMDdIcHpSNmZJcm5OV2ZGR3o2M3NhVnNhY2JFdjRGSlMwOXJWSjBHaTZlcmlKTkhWU19fc1l1S3pxdWFfaDlfQmw00gGcAUFVX3lxTE9sNkc1X3ZfdGVUaFZwZ016cjFfMllFVGR5em45T3BTSkZoNVcyZlhyWWhoYVhDSXhWelBMd3lOV1ptd0ZCMUQxdkhoTXExdDlwamw5Z0FreThQR29RbmJqVkpGNkJFQWFNbVVBMFlsU1ZMeTNoRlNEakFaRk9RNy1wNVlBV1hsZkJNbVg5RkFDRDNzaThlX3llTVdERw?oc=5",
@@ -128,20 +163,28 @@
     "hora": "13:12"
    },
    {
+    "titulo": "US military strike on boat in the Caribbean kills three people",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNVUxxQkJocGhEc3FjV0Zra29EMFJad0N2Y3JaOFlaV2hnaG1yWnd1MVR1WXdQX1RrRFByRHJibU9jeTFiU3VlTnRRRmJHV3h3MGY5SjFWZG1iZ1FRQmJjQlR1X0tRMFAxZGpabGRjZ2xwRlNwTU1nYTZNRFlsdFV4cXAtWDN1LW5CQmNMVHNqN0RVT1o1OVlzRFA4dEJNZ3NSc3M3c3Z3MNIBrAFBVV95cUxPUUR1SE9PYnRwVTJIQkV1ZV9NeGM1U3h1NGNaN0UzclFqZFp0VmRvRnhoOTZYNXY0WWxFQ08taVhaQWdNRDlxalpIaEp1YjNTMTRnVVZWVmU2S29lSm1ZMDM3Wkx0ODBoUldtUnU0dk9mR2dOdFJ5NTRsNEFaTUFXOE02Q0hjNC1DeXJoMTg4clJfRmhlQVh2bVZ2X1BHeWVtYjRWWGRBQTIxd2dZ?oc=5",
+    "fuente": "Al Jazeera",
+    "dominio": "aljazeera.com",
+    "fecha": "2026-12-18",
+    "hora": "01:36"
+   },
+   {
+    "titulo": "3 killed in latest U.S. strike on alleged drug boat in Caribbean, Pentagon says",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5ORXlaU18zSFloSmtSUlJUdXZfRk5feGpxOHNHTHVMS2c0UkkyMC1UTjU0VHNOOVR5dm95eFEzZVI4c1VuM2RvdUlHZ0xuZVRRRnNCQW9OY21FbXBuNm11cXBqVTZOQWJGUkh0SmVaT1BJT0NYSHc?oc=5",
+    "fuente": "CBS News",
+    "dominio": "cbsnews.com",
+    "fecha": "2026-12-17",
+    "hora": "22:38"
+   },
+   {
     "titulo": "‘Demonic activity is alive and well’: the exorcists of the Caribbean",
     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPaHgxRlVHNW5ZazAyOTlsbHdCWUhzdDk0ZzVmSVc5QVVsTUVXSjNIMjhvcWs2UlVpMEVZTU9yR2pMek9WbGpkcTc2SlcwYTVPQVF5V1ltRTVGYVkwVkhjazRZSllIZTVvZGhHc0pMS3h3eDRmcXBvOEF6d0lHWG1EREpJSVpibDNwR2R2YzloNktLdjNqZUN2UnVrYUljVjY2N0d2WVp1bks0QQ?oc=5",
     "fuente": "The Guardian",
     "dominio": "theguardian.com",
     "fecha": "2026-12-17",
     "hora": "14:51"
-   },
-   {
-    "titulo": "Americans warned of sexual assaults, armed robbery at popular Caribbean hot spot",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPbHdMcEt2MlVMOGFjM04yQ1daOG5USVZZNGF0QmZLUnZ4QnRacHBFRkpBZ3NyMTh3TURVc0ZSZzJwdFNRMWxCcXJMdXFHRW5DbmNhdXV0NzdVaVdiTTJzUi1CUHB1WmJ5dWdNMG04X1pIckdORVVLS0hWbGwtbDJmLWdNNzFfbVVLYVZpbVhhQXppanRfRTQyc1hhMlk3X2QwckJmLXAxd9IBrAFBVV95cUxQQ1cwb2h2WDVUamNKMVA3MHU2UXRCM05mbVcwVUNBWDY2MG04VzZuSGc0c2ZVLXAxVndfNndScERycXh6RnA4MmdSdkF4dHJrZ0ZRT2lZNmotTXhRUkpSNjZ5Y0FBeC0zVTJ5LWJleTZFWTB0VjRrcUlxTDY5Ymc3YXFxY0JPMGEtVUhMZlBTYmNDVmhtVDZqRjBRNF9VRThTcF9LczdJd296c3Z4?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
-    "fecha": "2026-12-14",
-    "hora": "15:21"
    }
   ],
   "mes": [
@@ -170,19 +213,19 @@
     "hora": "02:00"
    },
    {
-    "titulo": "US forces hit suspected drug-running speedboat in Caribbean, killing six in latest strike",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZmNnUm1tYW9acm00VEFUbzc2eTBQMFA5RUxveVltTDFLa1JjQzFYSFdYcTlfdGtOQjU5WGNVa0hMd3psR0FLUURkRWh0b2JCQks2QWxXZnFJSm9tM2NvalJJa2Z4blROMzhFMlRsMjExWlN6VlRITWs1MEc4SkJMY3R4ZVJpQkZtUFRCcjFzeDVoRXlpdWM3QVRicERGU0ZiVmNGRjRIR2k2QmFFUUHSAbMBQVVfeXFMUFdIWHZ0dURMX3BQNjdhOExuZ0N1MjVKaElHbzU2Rk1OSzU5aUljX1hCQnhITXp6WU1ZNWF1b0RQT0xKSDI1UHhkRndfcHpLSzgyd19mTi1JaHY3Mk9PY1F2RFlUb2ZNem41ekdtMVVjX2FLeldUeHhhejhValptS2dteG80ZGhoRWpJcDJqYVN2RGlldW9EelN5bVhYdUt2dzJib0VWT0JBelItMVcyM0hwSE0?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
-    "fecha": "2026-11-30",
+    "titulo": "Tiny Caribbean island turns to Bitcoin tycoon to help save its economy as citizenship program ends",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQ1JSUEpOX21mQUdnWVE3dWlBZlhoTzB6N19JQUUwYzJDeEh3MTN1bVRhVGRVRGpwUmdETHpadkJXY3B0bWJhVG9OSF9jM2lwUjVhVEp0VDdmY3B5bjFBaFRaQTdFSEFndGdwbng0YlFSWXVYcElEbU4wMkR2cW1OdTV6V3Bfc2tGaUl2RUJ2TXBCdmx4OHdBZUhWdTVwWDltdW80MmlxOVEtQQ?oc=5",
+    "fuente": "AP News",
+    "dominio": "apnews.com",
+    "fecha": "2026-11-29",
     "hora": "02:00"
    },
    {
-    "titulo": "Tiny Caribbean island turns to Bitcoin tycoon to save its economy",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPc2RSVmhKcWpUWkFBTXJXekRYenBpTktfSzczak5OMG5rQ09rdGRUdkFIMWNtQWx1bmJ2cFpHZmNOZGdaTTVtX01MT1dqcVhGR01ZVXZ0NEtIZXJqaV9pbjFWMWlhcEJkSDVpYUQ3c2J6Zm1Lek5KNHJyaUt6WDVyRzVmaDhuODdwRDRMbW5OaUNCUklTVVo2UDZlcmZONFU?oc=5",
-    "fuente": "NBC News",
-    "dominio": "nbcnews.com",
-    "fecha": "2026-11-30",
+    "titulo": "Man on cruise ship goes overboard off Bahamas, search underway",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObHRldl90OEZkdFF3RWhZNnFsemVTeVNtUV9nTzdMZnhXTW5ZZ0NRS2k0QlNtSTdWbDl5TmVuMjVxcHZnTVo1Zzc2eERHRVQ4QmFadmJZcFd1UE1DZFRqcWcyTU9YdlhKUWtCclpUQTZsTXJDeG04LXl6LWo0Y0pCTzhlbF9KU1RNR3ZHeXRvNA?oc=5",
+    "fuente": "CBS News",
+    "dominio": "cbsnews.com",
+    "fecha": "2026-11-24",
     "hora": "02:00"
    }
   ]
