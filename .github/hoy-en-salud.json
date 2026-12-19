@@ -1,22 +1,20 @@
 {
  "estado": "FALLÓ",
- "sello_temas_hoy": "2026-12-19 01:17 CST",
+ "sello_temas_hoy": "2026-12-19 05:19 CST",
  "fecha_temas_hoy": "2026-12-19",
  "piezas_hoy_por_tema": {
-  "ia": 0,
-  "finanzas": 0,
-  "economia": 0,
-  "politica": 1,
-  "mundo": 2,
-  "idolos": 2
+  "ia": 2,
+  "finanzas": 1,
+  "economia": 1,
+  "politica": 2,
+  "mundo": 5,
+  "idolos": 3
  },
  "temas_cortos": [
   "ia",
   "finanzas",
   "economia",
-  "politica",
-  "mundo",
-  "idolos"
+  "politica"
  ],
- "recibo": "la fuente respondió pero estos temas no juntaron 3 piezas verificadas de hoy: ia, finanzas, economia, politica, mundo, idolos (conteo: {'ia': 0, 'finanzas': 0, 'economia': 0, 'politica': 1, 'mundo': 2, 'idolos': 2}); el Centinela lo levanta como crítico el mismo día"
+ "recibo": "la fuente respondió pero estos temas no juntaron 3 piezas verificadas de hoy: ia, finanzas, economia, politica (conteo: {'ia': 2, 'finanzas': 1, 'economia': 1, 'politica': 2, 'mundo': 5, 'idolos': 3}); el Centinela lo levanta como crítico el mismo día"
 }
