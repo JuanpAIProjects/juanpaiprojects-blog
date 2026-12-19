@@ -322,6 +322,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   <link rel="preload" as="style" href="assets/css/estilos.css?v=107" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" as="style" href="assets/css/idioma.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=107">
+  <link rel="stylesheet" href="assets/css/paso-asi.css?v=1">
   <link rel="stylesheet" href="assets/css/idioma.css?v=3"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=9" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=9"></noscript>
@@ -927,6 +928,21 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 
         
 
+    <!-- PASÓ ASÍ (19 dic 2026): carril propio de la serie evergreen
+         de historias de JUANPERIODICO, bajo la cadena del héroe (el
+         hojeo de arriba NO se toca: ni su contador ni sus páginas).
+         Lo pinta main.js (pintarPasoAsi) desde posts.json filtrando
+         serie == "PASÓ ASÍ": es el archivo acumulativo público de la
+         serie. Carril horizontal SIEMPRE (también a ≤620 px, reglas
+         en assets/css/paso-asi.css): tarjetas en fila con snap,
+         jamás un muro vertical. Sin episodios, la sección no nace. -->
+    <section class="paso-asi contenedor revelar" id="paso-asi" aria-label="PASÓ ASÍ, la serie de historias de JUANPERIODICO" hidden>
+      <p class="pa-kicker"><span class="lg-es">JUANPERIODICO · Serie evergreen · lunes, miércoles y domingo, 19:30</span><span class="lg-en">JUANPERIODICO · Evergreen series · Mon, Wed &amp; Sun, 7:30 pm</span></p>
+      <h2><span class="lg-es">PASÓ ASÍ</span><span class="lg-en">THAT'S HOW IT HAPPENED</span></h2>
+      <p class="pa-sub"><span class="lg-es">Historias reales reconstruidas paso a paso, con el mecanismo a la vista: el video arriba y el texto completo en cada post, para que la historia se quede.</span><span class="lg-en">True stories rebuilt step by step, mechanism in plain sight: the video up top and the full text in every post.</span></p>
+      <div class="pa-carril" id="paso-asi-carril"></div>
+    </section>
+
     <section class="buscador buscador-compacto seccion-acento acento-verde revelar" data-buscador data-modo="soluciones" data-compacto="1" aria-label="Buscador de soluciones">
       <h2><span class="lg-es">¿Qué necesitas solucionar?</span><span class="lg-en">What do you need to solve?</span></h2>
       <p class="buscador-sub">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
@@ -1202,7 +1218,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=99"></script>
+  <script defer src="assets/js/main.js?v=100"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
   <script defer src="assets/js/radar.js?v=3"></script>

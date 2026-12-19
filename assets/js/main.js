@@ -1200,6 +1200,32 @@
 
   // DEL DÍA (10 dic 2026): pinta Dato/Efeméride/Frase/Tip desde
   // del-dia.json SOLO si es de hoy; si no, la sección queda oculta.
+  // PASÓ ASÍ (19 dic 2026): carril propio de la serie en la portada,
+  // bajo la cadena del héroe. Filtra posts.json por la marca de serie
+  // y pinta tarjetas horizontales (portada del video, chip de serie,
+  // título, fecha y resumen). Sin episodios, la sección no nace.
+  function pintarPasoAsi(posts) {
+    var sec = document.getElementById("paso-asi");
+    var carril = document.getElementById("paso-asi-carril");
+    if (!sec || !carril || !Array.isArray(posts)) return;
+    var eps = posts.filter(function (p) { return p && p.serie === "PASÓ ASÍ"; });
+    if (!eps.length) return;
+    carril.innerHTML = eps.map(function (p) {
+      var fp = partirFecha(p.fecha);
+      var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.fecha || "");
+      return '<a class="pa-tarjeta" href="' + esc(p.url || "#") + '">' +
+        (p.videoCover ? '<img loading="lazy" src="' + esc(p.videoCover) + '" alt="">' : "") +
+        '<span class="pa-tarjeta-cuerpo">' +
+        '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
+        "<h3>" + esc(p.titulo || "") + "</h3>" +
+        '<p class="pa-meta">' + esc(fecha) + (p.lectura ? " · " + esc(p.lectura) + " de lectura" : "") + "</p>" +
+        '<p class="pa-resumen">' + esc(p.resumen || "") + "</p>" +
+        '<p class="pa-ver">Ver el episodio →</p>' +
+        "</span></a>";
+    }).join("");
+    sec.hidden = false;
+  }
+
   function pintarDelDia() {
     var sec = document.getElementById("del-dia");
     if (!sec) return;
@@ -2994,7 +3020,7 @@
           // post del día y el exprés); el análisis, el módulo
           // rotante, los rieles y la racha se pintan de la misma
           // carga de posts.json.
-          pintarRio(posts); pintarMosaico(posts); pintarEscritorioTemas(posts); pintarLoDeAyer(posts); pintarDelAutorInicio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
+          pintarRio(posts); pintarPasoAsi(posts); pintarMosaico(posts); pintarEscritorioTemas(posts); pintarLoDeAyer(posts); pintarDelAutorInicio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
         }
         if (hayArchivo) pintarArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
