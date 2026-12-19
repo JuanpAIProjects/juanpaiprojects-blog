@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-18T22:06:51Z",
- "hora_mx": "2026-12-18 16:06",
+ "actualizado": "2026-12-19T05:23:10Z",
+ "hora_mx": "2026-12-18 23:23",
  "resumen": {
   "criticos": [
    "Páginas sin el color de su casa: ['posts/2026-12-16-applovin-ofrece-comprar-criteo.html', 'posts/2026-12-16-la-previa.html', 'posts/2026-12-17-la-previa.html', 'posts/2026-12-17-micron-resultado-record.html', 'posts/2026-12-18-la-previa.html', 'posts/2026-12-18-micron-batio-todo-cae.html']",
-   "MI RADAR: check-radar.py reprobó —  - zacatecas: bajo el mínimo (hoy 2, semana 5, mes 5) y el productor NO lo nombró en fallos_minimos"
+   "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']"
   ],
   "avisos": [
    "ultima-hora.json en su límite de cadencia (1 d)",
-   "termometros.json con sello mixto: fed a las 14:56 vs archivo 06:40"
+   "termometros.json con sello mixto: fed a las 18:14 vs archivo 06:40"
   ]
  },
  "chequeos": {
@@ -72,13 +72,13 @@
    "ia": 5,
    "finanzas": 5,
    "economia": 5,
-   "politica": 3,
+   "politica": 5,
    "mundo": 5,
-   "idolos": 3
+   "idolos": 4
   },
   "termometros_sello": {
    "mixtos": [
-    "fed a las 14:56 vs archivo 06:40"
+    "fed a las 18:14 vs archivo 06:40"
    ]
   },
   "seguimientos_actividad": {
@@ -96,21 +96,36 @@
    ]
   },
   "movimientos_puerta": {
-   "malas": []
+   "malas": [
+    "ROIV",
+    "ANT",
+    "LBTYB",
+    "BB",
+    "GM",
+    "RGTI",
+    "KMB",
+    "DAN",
+    "CCL",
+    "PRAX"
+   ]
   },
   "heroe_suma7": {
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 16
+   "hora_mx": 23
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 5,
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 1,
-   "salida": "FALLA RADAR — 19 hallazgos:\n - baja-california: bajo el mínimo (hoy 1, semana 5, mes 5) y el productor NO lo nombró en fallos_minimos\n - baja-california-sur: bajo el mínimo (hoy 0, semana 5, mes 5) y el productor NO lo nombró en fallos_minimos\n - campeche: bajo el mínimo (hoy 2, semana 5, mes 5) y e"
+   "codigo": 0,
+   "salida": "RADAR OK: catálogo íntegro (112 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+  },
+  "cableado_casa": {
+   "huerfanas": [],
+   "paginas": 137
   }
  }
 }
