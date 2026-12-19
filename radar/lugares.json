@@ -1,6 +1,6 @@
 {
  "version": 2,
- "actualizado": "2026-12-18",
+ "actualizado": "2026-12-19",
  "nota": "Catálogo de datos de MI RADAR: sumar un lugar = sumar una entrada aquí. Tipos: ciudad, estado, pais, zona, continente, mundo. fuentes_locales se suma a la lista blanca nacional solo para ese lugar; consulta_en alimenta las ventanas nativas en inglés de las escalas grandes; hispano=true marca los países cuyos titulares nacen en español (traducción por script con puerta).",
  "max_por_lector": 3,
  "lugares": [
@@ -397,6 +397,30 @@
     "intoleranciadiario.com"
    ],
    "nombre_en": "Puebla"
+  },
+  {
+   "id": "san-andres-cholula",
+   "nombre": "San Andrés Cholula",
+   "tipo": "ciudad",
+   "estado": "Puebla",
+   "poblacion": 154448,
+   "consulta": "\"San Andrés Cholula\" Puebla",
+   "fuentes_locales": [
+    "elpopular.mx",
+    "municipiospuebla.mx",
+    "oem.com.mx",
+    "lajornadadeoriente.com.mx",
+    "e-consulta.com",
+    "diariocambio.com.mx",
+    "mediatik.com.mx",
+    "contigopuebla.mx",
+    "alcancediario.mx",
+    "parabolica.mx",
+    "angulo7.com.mx",
+    "intoleranciadiario.com",
+    "retodiario.com.mx"
+   ],
+   "nombre_en": "San Andres Cholula"
   },
   {
    "id": "san-pedro-cholula",
