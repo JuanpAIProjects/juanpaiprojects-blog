@@ -1,36 +1,29 @@
 {
- "actualizado": "2026-12-19T12:23:33Z",
- "hora_mx": "2026-12-19 06:23",
+ "actualizado": "2026-12-19T17:13:16Z",
+ "hora_mx": "2026-12-19 11:13",
  "resumen": {
   "criticos": [
    "ultima-hora.json VENCIDO: sello de hace 2 días (cadencia 1 d)",
-   "Hoy en… incompleto: ia con 2/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
-   "Hoy en… incompleto: finanzas con 1/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
-   "Hoy en… incompleto: economia con 1/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
-   "Hoy en… incompleto: politica con 2/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
+   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
    "Páginas sin el color de su casa: ['posts/2026-12-16-applovin-ofrece-comprar-criteo.html', 'posts/2026-12-16-la-previa.html', 'posts/2026-12-17-la-previa.html', 'posts/2026-12-17-micron-resultado-record.html', 'posts/2026-12-18-la-previa.html', 'posts/2026-12-18-micron-batio-todo-cae.html']",
    "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']"
   ],
   "avisos": [
-   "macro.json en su límite de cadencia (1 d)",
-   "en-desarrollo.json en su límite de cadencia (1 d)",
    "movimientos.json en su límite de cadencia (1 d)",
-   "animo.json en su límite de cadencia (1 d)",
-   "reto.json en su límite de cadencia (1 d)",
-   "previa-hoy.json en su límite de cadencia (1 d)"
+   "animo.json en su límite de cadencia (1 d)"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 155,
+   "total": 156,
    "invalidos": []
   },
   "frescura_vivos": {
    "mercado.json": "sello 2026-12-18 (1 d)",
    "tickers.json": "sello 2026-12-18 (1 d)",
-   "termometros.json": "sello 2026-12-18 (1 d)",
-   "macro.json": "sello 2026-12-18 (1 d)",
-   "en-desarrollo.json": "sello 2026-12-18 (1 d)",
+   "termometros.json": "sello 2026-12-19 (0 d)",
+   "macro.json": "sello 2026-12-19 (0 d)",
+   "en-desarrollo.json": "sello 2026-12-19 (0 d)",
    "ultima-hora.json": "sello 2026-12-17 (2 d)",
    "movimientos.json": "sello 2026-12-18 (1 d)",
    "animo.json": "sello 2026-12-18 (1 d)",
@@ -39,9 +32,9 @@
    "threads.json": "sin sello legible",
    "tiktok.json": "sin sello legible",
    "youtube.json": "sin sello legible",
-   "reto.json": "sello 2026-12-18 (1 d)",
+   "reto.json": "sello 2026-12-19 (0 d)",
    "temas-hoy.json": "sello 2026-12-19 (0 d)",
-   "previa-hoy.json": "sello 2026-12-18 (1 d)"
+   "previa-hoy.json": "sello 2026-12-19 (0 d)"
   },
   "rutas_internas": {
    "muertas": [],
@@ -52,7 +45,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 130,
+   "urls": 131,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -78,10 +71,10 @@
    ]
   },
   "hoy_en": {
-   "ia": 2,
-   "finanzas": 1,
-   "economia": 1,
-   "politica": 2,
+   "ia": 5,
+   "finanzas": 0,
+   "economia": 3,
+   "politica": 5,
    "mundo": 5,
    "idolos": 3
   },
@@ -99,7 +92,8 @@
     "posts/2026-12-17-la-previa.html",
     "posts/2026-12-17-micron-resultado-record.html",
     "posts/2026-12-18-la-previa.html",
-    "posts/2026-12-18-micron-batio-todo-cae.html"
+    "posts/2026-12-18-micron-batio-todo-cae.html",
+    "posts/2026-12-19-la-previa.html"
    ]
   },
   "movimientos_puerta": {
@@ -116,17 +110,14 @@
     "PRAX"
    ]
   },
-  "heroe_madrugada_7b": {
-   "anuncio_en_pintor": true
-  },
   "heroe_suma7": {
-   "ed_hoy": false,
-   "previa_hoy": false,
+   "ed_hoy": true,
+   "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 6
+   "hora_mx": 11
   },
   "sellos_vivos_7c": {
-   "usos_selloVivo": 5,
+   "usos_selloVivo": 3,
    "vencidos": []
   },
   "mi_radar": {
@@ -135,7 +126,13 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 137
+   "paginas": 138
+  },
+  "jerga_publica": {
+   "ok": true,
+   "salida": [
+    "JERGA PÚBLICA: OK — ningún texto público trae lenguaje interno."
+   ]
   }
  }
 }
