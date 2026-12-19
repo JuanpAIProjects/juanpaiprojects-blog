@@ -1,76 +1,22 @@
 {
  "generado": "2026-12-18",
- "hora": "08:26",
+ "hora": "19:25",
  "sesion": "2026-12-17",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-17",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 62 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 37 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "GLXY",
-   "nombre": "Galaxy Digital",
-   "precio": 10.48,
-   "variacion_dia_pct": 16.19,
-   "volumen": 14719800,
-   "volumen_promedio_20d": 9654010,
-   "volumen_relativo": 1.52,
-   "sparkline": [
-    9.15,
-    8.92,
-    8.79,
-    9.02,
-    10.48
-   ],
-   "score": 54.23,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Sube 16.19% en la sesión, con volumen de 1.5× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdDRwa3AxWWZBN0NMVEt0YV8zV09fUkdCQTA5OVFhM1NwUUxtR29YVUJQMzFIWndId0lXYnBLMjNDWlFiNk94bFNrOGIza1lKeElROHVtU2xFVVF6WFF2WWVuY2h5Zkd4R2txUmo4cUdkMXBnVFVLM3pIQVZ6WHlaZG9xdHVYTGhDbE1NbDhjeUhEaE1PMzZfNDJPMU8?oc=5"
-   },
-   "que_hace": "Galaxy Digital: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 2,
-   "simbolo": "BMNR",
-   "nombre": "Bitmine Immersion Technologies, Inc.",
-   "precio": 12.51,
-   "variacion_dia_pct": 17.35,
-   "volumen": 44533100,
-   "volumen_promedio_20d": 41193730,
-   "volumen_relativo": 1.08,
-   "sparkline": [
-    11.31,
-    11.31,
-    10.86,
-    10.66,
-    12.51
-   ],
-   "score": 53.86,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 17.35% en la sesión, con volumen de 1.1× su promedio de 20 días.",
-    "fuente": "FXLeaders",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQSVBRRkZBaWpEWk5fY1IydS04V2ltSjdHRlpqMlFEQUxCSHZ3TnFoQjVIalgzTWp2VmZHU2lCU1hOOGFvdk5XQ0VRV3Z2aWRBeTdqaURiVDdOSHAwRFctc0d4LWg1TVpoQzR0eDBEb3pSWlV0ZzF2R0RpWi0wT2E3MWNOMWh3MmFPekktU0kzNlVMQ1RKZkd4b2R1QVNodnpLU2NTRkRhTmdyN2VOVFFWN2RqSEM1Q1F4NlVfZE9Scw?oc=5"
-   },
-   "que_hace": "Bitmine Immersion Technologies, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 3,
    "simbolo": "MU",
    "nombre": "Micron Technology, Inc.",
    "precio": 859.81,
    "variacion_dia_pct": 7.24,
-   "volumen": 50559100,
-   "volumen_promedio_20d": 39962680,
-   "volumen_relativo": 1.27,
+   "volumen": 52451600,
+   "volumen_promedio_20d": 40617789,
+   "volumen_relativo": 1.29,
    "sparkline": [
     756.75,
     739.65,
@@ -78,9 +24,9 @@
     801.79,
     859.81
    ],
-   "score": 41.88,
+   "score": 62.14,
    "listas": [
-    "most_actives"
+    "day_losers"
    ],
    "por_que_hoy": {
     "texto": "Reportó resultados por encima de lo que esperaba el mercado. Sube 7.24% en la sesión, con volumen de 1.3× su promedio de 20 días.",
@@ -90,68 +36,41 @@
    "que_hace": "Fabrica chips de memoria (DRAM y NAND) que usan centros de datos, computadoras y teléfonos."
   },
   {
-   "rango": 4,
-   "simbolo": "ACN",
-   "nombre": "Accenture plc",
-   "precio": 213.98,
-   "variacion_dia_pct": -3.13,
-   "volumen": 11688300,
-   "volumen_promedio_20d": 5112625,
-   "volumen_relativo": 2.29,
+   "rango": 2,
+   "simbolo": "RCUS",
+   "nombre": "Arcus Biosciences, Inc.",
+   "precio": 17.18,
+   "variacion_dia_pct": 5.4,
+   "volumen": 2777500,
+   "volumen_promedio_20d": 1796405,
+   "volumen_relativo": 1.55,
    "sparkline": [
-    238.93,
-    233.94,
-    227.78,
-    220.9,
-    213.98
+    17.52,
+    16.96,
+    16.09,
+    16.3,
+    17.18
    ],
-   "score": 40.88,
+   "score": 54.82,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Reportó resultados por encima de lo que esperaba el mercado. Cae 3.13% en la sesión, con volumen de 2.3× su promedio de 20 días.",
-    "fuente": "Briefs Finance",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObUo5a3FCVTJkTTE5LWtTOWQ2dWxKTE9aVnhqOGg0MUpQcmNsVWY5V2w3cmlOc3BwN1Vob3NSMzNrUDNBM3N5dURoVVVwWm1oNFQwMzRxTjhyOXM5S2x1dzZMTXVuTGRlSWRkWW1OQmJ2amlRXzQ2TWVIZll4R0FlVFZza0lZS3h4THlsem5OVWk?oc=5"
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Sube 5.40% en la sesión, con volumen de 1.6× su promedio de 20 días.",
+    "fuente": "Crypto Briefing · 16/12",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBlb1RxLW1LWFJuRFZzbHBnM2xyR28xMDc1NUQ2Smg3dy1ZNnp5c2tJTjIyYmVvNkczOGQwdEtVRkdEd1JGUVQwcDh4SWZjMVp3ZnR5alhka2toNjhpRzR5NUlVUFZJR2ZLSXVMZzhzTl90dzVVaXU3Ukk1bG8?oc=5"
    },
-   "que_hace": "Accenture plc: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Arcus Biosciences, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 5,
-   "simbolo": "PENG",
-   "nombre": "Penguin Solutions, Inc.",
-   "precio": 43.29,
-   "variacion_dia_pct": 14.07,
-   "volumen": 2325700,
-   "volumen_promedio_20d": 2101010,
-   "volumen_relativo": 1.11,
-   "sparkline": [
-    35.86,
-    35.48,
-    35.32,
-    37.95,
-    43.29
-   ],
-   "score": 39.08,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 14.07% en la sesión, con volumen de 1.1× su promedio de 20 días.",
-    "fuente": "International Business Times Australia",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQcGM0N3dkNUViZ21LdjJhM21WRll1YlhyblVKSnI2dlIwVFJBeXVta212SDJyZ2FCOEJ0VHAyYzVuMWdBOXRIQ2cwZ2dhQWRCbk8tOUx3UUdwX21tZE11U1Q5NEhyLUZKRXViaWwtQlVGM0RhREVrQVFqTkNwUkdkOUFCenZmam1Wc00yTGNjLU9Yd3Nl?oc=5"
-   },
-   "que_hace": "Penguin Solutions, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 6,
+   "rango": 3,
    "simbolo": "SNDK",
    "nombre": "Sandisk Corporation",
    "precio": 96.55,
    "variacion_dia_pct": 4.93,
-   "volumen": 109312300,
-   "volumen_promedio_20d": 116113910,
-   "volumen_relativo": 0.94,
+   "volumen": 111867800,
+   "volumen_promedio_20d": 116777421,
+   "volumen_relativo": 0.96,
    "sparkline": [
     85.59,
     86.2,
@@ -159,124 +78,207 @@
     92.01,
     96.55
    ],
-   "score": 35.81,
+   "score": 53.97,
    "listas": [
-    "most_actives"
+    "most_actives",
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 4.93% en la sesión, con volumen de 0.9× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPMVY4ajVianRNbF9ERlduX19Lb3VpaWFLektfbk1XajhhNzR1djJPS0xXY2FvU2NDRG9UWTFLSlVnM2k1TGx4SzNHWEs5MkVwS1VQOUtaaXNncXFYcF9WV3VSdmpyMDh5Q3RyazNkUDlXU3owTVVzVGszVGo5ZEc4RUhBM2NJY3FBakI1SmQtNjNYZHVTbkE5T290dnNpdw?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 4.93% en la sesión, con volumen de 1.0× su promedio de 20 días.",
+    "fuente": "Stocktwits",
+    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxOc09zNzZCS0U0ZHQzLTUxYXFFanNRQWRQTkZjNGllSXdqVjdtWm8zYVRuMk1NSVJ5c1hxVmdoTjVCbjZhdmIwWmZYWlpIdkhSQmEtbzZvanBRN0NsUW11bjhod1RXX1JtenctdFczUmpncEFZSE5qTVNyWWgwTFl3c25CSVktYTZLTWc2WG56aHJORjhBemNZeThzSkFGSkRGV1lkN1BSZHpEeVNyTDdQTUlOR3NHSldjTTJSd1ZidjZWdzB5U3U0QzBDRmFpZm1ZRDZMMVZqcVpYajBzMm5Vay1CT2FCQWJoWnhwLXFSX0J1VGpiM2xRT3ZRR3RpTTFOdjRkYk9pNVBlY3hBWENv?oc=5"
    },
    "que_hace": "Fabrica memoria flash y discos de estado sólido (SSD) bajo la marca SanDisk."
   },
   {
-   "rango": 7,
-   "simbolo": "NU",
-   "nombre": "Nu Holdings Ltd.",
-   "precio": 12.64,
-   "variacion_dia_pct": 2.6,
-   "volumen": 52811200,
-   "volumen_promedio_20d": 60230530,
-   "volumen_relativo": 0.88,
+   "rango": 4,
+   "simbolo": "NKE",
+   "nombre": "NIKE, Inc.",
+   "precio": 34.01,
+   "variacion_dia_pct": 1.25,
+   "volumen": 41180100,
+   "volumen_promedio_20d": 23708521,
+   "volumen_relativo": 1.74,
    "sparkline": [
-    12.62,
-    12.54,
-    12.54,
-    12.32,
-    12.64
+    34.16,
+    34.52,
+    33.8,
+    33.59,
+    34.01
    ],
-   "score": 28.59,
+   "score": 52.78,
    "listas": [
-    "most_actives"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "NU's AI Agents Debut: Will Nubank Transform Digital Banking? - TradingView",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxObk9mdmZrRFpoT0RzWVkwZG9CSGV4OVV0ZTA0dWVYTEkyZFpsQTFISU9saGx1Ynl4TGdWZjRBMVlXUFRSUEZlbWVoUnd3Q3pOX01kbWNKdnh5c0lqSDM2ZjdhcmhCTkpWVzZvMTVmbzQ2U0RoRm1xN2k2SlRKUFBYcjE1X3N1QkR3LWszRnZZTFR0a1oySFBEVk10OUVaSGV4cmNqOWZsY04wTzdkZUFEZ2lNZjU?oc=5"
+    "texto": "Reportó resultados por debajo de lo esperado por el mercado. Sube 1.25% en la sesión, con volumen de 1.7× su promedio de 20 días.",
+    "fuente": "Stocktwits",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNLTVIZmdvaW9oaHpwT0Jxd0NmT0xHVWluQmJlZ2QwSGdLYWw0ZmF1R0haQ2VnVDBPd1pUVkhyNzczLTJlZFpNYVRKTHVhbGNpOVhkRGVIT21jeU84NW9HUHpZcDhMZmIyMGRZdWdpNEYxQ0xMU0VCTEpFcU1WTnlzajB3MkdlQ296MVg1eHIxOEJKcDUxMVd6aGJRLXdGZDUyckI5YkFtdWhJaWUxbTFPQWxrWHcxOFo0cXZZU19aaFY?oc=5"
    },
-   "que_hace": "Nu Holdings Ltd.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "NIKE, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "SLS",
+   "nombre": "SELLAS Life Sciences Group, Inc.",
+   "precio": 11.46,
+   "variacion_dia_pct": 6.9,
+   "volumen": 9986200,
+   "volumen_promedio_20d": 12244968,
+   "volumen_relativo": 0.82,
+   "sparkline": [
+    16.56,
+    14.16,
+    11.38,
+    10.72,
+    11.46
+   ],
+   "score": 51.04,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 6.90% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1OYUExaDAwRUQ4dWN5U1IxRFdnOE41Y2kzUzFXSE5OdEhnWVdQYlNMMHhkSEduM09OTlk3TjF3UXZ5b3M4ZndHSi0zT1JTTjU0S1paNExHTXlWQUpETGp5N2w3elVZM2pWRERoVlZqUzZDRk55UGxV?oc=5"
+   },
+   "que_hace": "SELLAS Life Sciences Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 6,
+   "simbolo": "WK",
+   "nombre": "Workiva Inc.",
+   "precio": 64.24,
+   "variacion_dia_pct": 4.07,
+   "volumen": 1139300,
+   "volumen_promedio_20d": 712984,
+   "volumen_relativo": 1.6,
+   "sparkline": [
+    62.96,
+    64.01,
+    62.24,
+    61.73,
+    64.24
+   ],
+   "score": 50.5,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Sube 4.07% en la sesión, con volumen de 1.6× su promedio de 20 días.",
+    "fuente": "StockTitan",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYmJuLXBzYmpfTFUwX2pmLVhqZVZhZ2FBUkYtcGZNSWFPbWJ0N0JxUzJBc0FiSEVNcUdJdzdDMmZPNm1JcGNMZ0lRdndTTXNPSHljZlVWZWFZc2Y1bVMxQXVEM2U4NHIzTFlQVndYcnNLd3d5VDQ5V0ZERG0zODNPNHBVbXNYRGhoa3FZbGFzbks0bkkycFNzMlRvR2ZUY3liLW9XVVJDb2c?oc=5"
+   },
+   "que_hace": "Workiva Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "BB",
+   "nombre": "BlackBerry Limited",
+   "precio": 11.71,
+   "variacion_dia_pct": 2.36,
+   "volumen": 16571200,
+   "volumen_promedio_20d": 13138226,
+   "volumen_relativo": 1.26,
+   "sparkline": [
+    10.55,
+    10.66,
+    11.16,
+    11.44,
+    11.71
+   ],
+   "score": 48.46,
+   "listas": [
+    "most_actives",
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "BlackBerry Limited 2027 Q3 - Results - Earnings Call Presentation (BB:CA) 2026-12-17 - Seeking Alpha",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZkJKZXV0UXZzaHdQMjBpUWlQeVJ5akZBdk9jSGUtODVCMlQ0UjB0V2VNd0pwWnU4SUVYdmgwV2VoZW5rWDNSdWVoRS1HVmMxTjRvUEFva2RzUmtHZFNmYlFRUzJWLUh5S0JRczYwOHFyR3JyUnRvLVpoTXE3WXVOZTNMb05VTUc5SjlKZHJKVHVpanlIcjA1a2xSTEJQQkR1V0ZpU0JDTkxJcEpseldScGFhQnQ2RWJzTGJNZm9zTDlGV09VZGc?oc=5"
+   },
+   "que_hace": "BlackBerry Limited: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 8,
-   "simbolo": "ANT",
-   "nombre": "Anthropic, PBC Class A Common Stock",
-   "precio": 137.5,
-   "variacion_dia_pct": 4.64,
-   "volumen": 135060400,
-   "volumen_promedio_20d": 226238684,
-   "volumen_relativo": 0.6,
+   "simbolo": "GM",
+   "nombre": "General Motors Company",
+   "precio": 83.37,
+   "variacion_dia_pct": 0.99,
+   "volumen": 8442700,
+   "volumen_promedio_20d": 6589611,
+   "volumen_relativo": 1.28,
    "sparkline": [
-    121.64,
-    123.21,
-    129.22,
-    131.4,
-    137.5
+    84.13,
+    83.2,
+    80.89,
+    82.55,
+    83.37
    ],
-   "score": 28.24,
+   "score": 44.24,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 4.64% en la sesión, con volumen de 0.6× su promedio de 20 días.",
-    "fuente": "Nasdaq",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOZ1BZWDhmOXMyN0tsYklSaXRvdXFfTzBXZEdrT0M4bkFIeFhxOFBlMHZqVEhlenp0ckFJUUZwN3lhbkY1dldoM0xfa0Q1VWNTcG9IX1pSSDZWNmRYZmxOcFFVb0FUWEVQV2JyOXRjY2lBTGF1bTJ3YmFSMUJwWUJqNF9GVzE1a0JybGtPcVpQZ3pUVlJZSjlUVkFaX1E5cHVwYkRWNUxpQktfNjVPdVp4QUZGVjFuaFdr?oc=5"
+    "texto": "Reportó resultados por encima de lo que esperaba el mercado. Sube 0.99% en la sesión, con volumen de 1.3× su promedio de 20 días.",
+    "fuente": "Briefs Finance",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPVHJYME5BcFFob2F1Zm1QeDhlNVZUM3VnQ3k1N0ZCcmE5VmpfUWJmUk9BbGdvVHVoWVhoRWVadkZDSFBvY3IxQ1RsNHVIWWRRUFhZUXRLOFVUTHRyTjFMLXpTSDg4RExWblpaZ3JZc2o5bW5iYkN4dGpjOTNRZlpRdlN3eDhhenJlZXNPWm53?oc=5"
    },
-   "que_hace": "Anthropic, PBC Class A Common Stock: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "General Motors Company: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 9,
-   "simbolo": "ORKA",
-   "nombre": "Oruka Therapeutics, Inc.",
-   "precio": 116.51,
-   "variacion_dia_pct": -4.3,
-   "volumen": 1654000,
-   "volumen_promedio_20d": 1720450,
-   "volumen_relativo": 0.96,
+   "simbolo": "KMB",
+   "nombre": "Kimberly-Clark Corporation",
+   "precio": 102.29,
+   "variacion_dia_pct": -0.09,
+   "volumen": 8684500,
+   "volumen_promedio_20d": 6071621,
+   "volumen_relativo": 1.43,
    "sparkline": [
-    94.07,
-    109.37,
-    105.29,
-    121.75,
-    116.51
+    104.65,
+    104.47,
+    103.66,
+    102.38,
+    102.29
    ],
-   "score": 20.59,
+   "score": 43.98,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Allogene Therapeutics Survey Signals Broader CAR T Access, but Trial Results Remain Pending - Yahoo Finance",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPT0VHYUJoUFBfUFZpYldjUC11X0w4aGF5Y055cldCeS1PcmlYQ3czR0hObF9lcUd0dVZYSk5DUExmVm1vRm9lcENzcUNRNFZrMHFWbUZjY2hSdnc4RW5jcHE2SFkzRGd6bnhUbzdHaGNTQk05cUROZnh6V0ZtdFd0ajhsRXA3LXZfVS1CaE9zRjVWaU9Sd05XRl9NdTF6dnU1TDVuZzVEblc?oc=5"
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 0.09% en la sesión, con volumen de 1.4× su promedio de 20 días.",
+    "fuente": "MarketBeat",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPdUtNS3ZrbHAwYlBVUTlSVEVNaFBzUmg0MkxOdmVUUTRPNGdVVmlRSmdKcTNIemFCUmJ0ZVdGejI1a21oLVpHSVA1YTR6cXdhUlpPTTBoX01CTC1LeThzTjhZRE9CSmJDRE4zTEVFVlAxdlQ3ZHA4QV9Mb1dhZ2lzSk5Ua0VuQTFYSm4xWnctVTFwbXNVWVM5Z1dzM09hbjRQMGVkVHJreGpEMHN5bU84R2FGc1hlMlU0d2FaZFl3LUstRkZrOUE?oc=5"
    },
-   "que_hace": "Oruka Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Kimberly-Clark Corporation: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 10,
-   "simbolo": "LKNCY",
-   "nombre": "Luckin Coffee Inc.",
-   "precio": 35.5,
-   "variacion_dia_pct": -4.13,
-   "volumen": 1265100,
-   "volumen_promedio_20d": 1642600,
-   "volumen_relativo": 0.77,
+   "simbolo": "MDLN",
+   "nombre": "Medline Inc.",
+   "precio": 41.94,
+   "variacion_dia_pct": 0.87,
+   "volumen": 11893600,
+   "volumen_promedio_20d": 9913189,
+   "volumen_relativo": 1.2,
    "sparkline": [
-    37.5,
-    36.78,
-    36.07,
-    37.03,
-    35.5
+    40.2,
+    40.62,
+    41.17,
+    41.58,
+    41.94
    ],
-   "score": 15.53,
+   "score": 43.68,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Are Consumer Staples Stocks Lagging Luckin Coffee (LKNCY) This Year? - Nasdaq",
-    "fuente": "Nasdaq",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOHY5eXBDekhjMHBNd294T1A5Qkt6Sktwd0htWVpwR3JsZGNRWG1nMEEtaUYtT1NCSU5GMi1JUWppemVXeWdPTXA2blRtLXlHTV9lSVBjSVBUay1rcjlRdG5aUXR2TkYtc1d2MEpoSWg2YjZBbmJDb3Vwd3dFaEtDU0JRTDZ2SU45RkFTTFJQaU9Cby1nc1Fr?oc=5"
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Sube 0.87% en la sesión, con volumen de 1.2× su promedio de 20 días.",
+    "fuente": "StreetInsider · 16/12",
+    "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxPdFBDTm54VTVlNEw1eUp3M2RNX1NKWUktRjZmcDVZamk4bVJqVXVrcEkzOElFQjRXRUFYMmEwZENYRVFnajRKSTBMaEpBUG9GUkRxV2hXSEk4OTFQc3hHUGVSS0RiNkxiTHNXeFdHdjZYQnBCQUxpQnV2SnBKbWlOQ25SM0pVQ19EbWYxaUY1cjhhS1BwTi1hZS04V0J3UWpoc1h1WEs2YngxY2xiakRVS2JOSnFxbzFiR1BTbDhoQVIwMVlwTHhZQWpGSHJlelZhLUJZakRIR2F2WEN1Qk5OYlRzdUZCM3l6TC0taldjbWdOdlNYYlpMMGF6WlFzUVhSaEtiZ0FkT2JTa1hkNTlZZjdvdXhDM0VfZ1BVTnlqZnlGRkZaNTJkSkVmX3kxT1J0QldMTUpCaXRJMGhWYVdPOXRyZERGazdLZmwxOUVfTzQ2MWcz?oc=5"
    },
-   "que_hace": "Luckin Coffee Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Medline Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
