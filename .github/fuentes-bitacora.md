@@ -28,3 +28,9 @@ PUERTA UNIVERSAL DE FUENTES (17 dic 2026): toda fuente debida cierra LEÍDA, LE�
 | 2026-12-19 07:06 | hoy-en | politica | LEÍDA | google-news: ok (10 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-19 07:06 | hoy-en | mundo | LEÍDA | google-news: ok (21 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-19 07:06 | hoy-en | idolos | LEÍDA | google-news: ok (3 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 09:59 | hoy-en | ia | LEÍDA | google-news: ok (13 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 09:59 | hoy-en | finanzas | SIN SEÑAL CON PRUEBA | 2/3 publicables · google-news: ok (4 piezas nuevas) · ruta32-dominio: ok (0 piezas nuevas) · ruta33-cnbc: ok (0 piezas del tema en el feed de hoy) |
+| 2026-12-19 09:59 | hoy-en | economia | LEÍDA | google-news: ok (5 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 09:59 | hoy-en | politica | LEÍDA | google-news: ok (15 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 09:59 | hoy-en | mundo | LEÍDA | google-news: ok (40 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 09:59 | hoy-en | idolos | LEÍDA | google-news: ok (3 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
