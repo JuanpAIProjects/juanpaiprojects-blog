@@ -53,7 +53,16 @@ jobs:
           for i in 1 2 3 4 5; do
             git push && break
             git fetch origin main
-            git pull --rebase origin main
+            # Puerta anti-carrera (poda 19 dic 2026, run 50519288028): el
+            # rebase moría con «cannot pull with rebase: You have unstaged
+            # changes» por la suciedad del productor FUERA del commit. Lo
+            # producido por este paso ya está commiteado arriba; el resto
+            # unstaged se descarta antes del rebase y un rebase fallido se
+            # aborta antes de reintentar. Sin esto, la carrera volvía a
+            # matar el asentamiento aunque el productor saliera 1 por
+            # contenido (economía corta) con su estado ya asentado.
+            git checkout -- .
+            git pull --rebase origin main || git rebase --abort
             sleep 5
             if [ "$i" = "5" ]; then echo "push imposible tras 5 intentos"; exit 1; fi
           done
@@ -103,7 +112,16 @@ jobs:
           for i in 1 2 3 4 5; do
             git push && break
             git fetch origin main
-            git pull --rebase origin main
+            # Puerta anti-carrera (poda 19 dic 2026, run 50519288028): el
+            # rebase moría con «cannot pull with rebase: You have unstaged
+            # changes» por la suciedad del productor FUERA del commit. Lo
+            # producido por este paso ya está commiteado arriba; el resto
+            # unstaged se descarta antes del rebase y un rebase fallido se
+            # aborta antes de reintentar. Sin esto, la carrera volvía a
+            # matar el asentamiento aunque el productor saliera 1 por
+            # contenido (economía corta) con su estado ya asentado.
+            git checkout -- .
+            git pull --rebase origin main || git rebase --abort
             sleep 5
             if [ "$i" = "5" ]; then echo "push imposible tras 5 intentos"; exit 1; fi
           done
