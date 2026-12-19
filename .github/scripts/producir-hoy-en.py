@@ -2,8 +2,8 @@
 """Productor de «Hoy en…» (17 dic 2026) — el productor que faltaba.
 
 Corre en GitHub Actions del repo público (cero tokens de Muse, cero
-llaves): cada 30 min junta, por cada uno de los 6 temas del escritorio
-(IA, finanzas, economía, política, mundo, ídolos), un MÍNIMO de 3
+llaves): cada 30 min junta, por cada uno de los 7 temas del escritorio
+(IA, tecnología, finanzas, economía, política, mundo, ídolos), un MÍNIMO de 3
 piezas verificadas DEL DÍA desde Google News RSS — fuente ya auditada
 de la casa (carril REVISIÓN 30 del tablero .github/fuentes-salud.json;
 los medios son los que Google News indexa de su censo público).
@@ -54,6 +54,11 @@ la cuarta o quinta pieza de un tema (relleno) jamás le quita a
 otro tema una de sus 3 (cazado el mismo día: IA se quedó la de
 AP/Nvidia como quinta y finanzas cayó a 2).
 
+NOTA TECNOLOGÍA (19 dic 2026): «tecnologia» corre en la FASE A como
+los demás temas y reclama sus historias en su turno (tras «ia»):
+la dedup entre temas le quita la IA pura y la bolsa, y sus filtros
+no aceptan piezas cuyo ángulo sea un ticker o un modelo de IA.
+
 Escribe temas-hoy.json (JSON vivo: se lee del repo público en el
 navegador y está excluido del disparador de builds de Netlify).
 Un 429 de la fuente detiene esa consulta y se asienta; no se
@@ -98,6 +103,21 @@ TEMAS = {
         ("\"inteligencia artificial\" OR OpenAI OR Anthropic OR Nvidia OR Gemini OR Claude IA", "es"),
         ("\"artificial intelligence\" OR OpenAI OR Anthropic OR Nvidia OR AI chips", "en"),
     ],
+    # TECNOLOGÍA (19 dic 2026, orden de Juanpa): tema PROPIO, separado
+    # de IA y de bolsa — gadgets, internet, ciberseguridad, espacio,
+    # ciencia aplicada y consumo tech. Las rondas excluyen la IA pura
+    # (eso es «Hoy en IA») y los tickers (eso es finanzas): la pieza
+    # de tecnología es la industria y el producto, no el modelo de
+    # IA ni el precio de la acción.
+    "tecnologia": [
+        ("gadgets OR smartphones OR ciberseguridad OR \"internet\" OR videojuegos OR \"realidad virtual\" tecnología", "es"),
+        ("gadgets OR smartphones OR cybersecurity OR space exploration OR consumer tech OR wearables", "en"),
+        ("NASA OR SpaceX cohete OR satélite OR \"exploración espacial\" OR ciencia aplicada OR robótica", "es"),
+        ("NASA OR rocket launch OR satellite OR quantum computing OR robotics OR electric vehicles technology", "en"),
+        ("PlayStation OR Xbox OR Nintendo OR drones OR Starlink OR \"realidad aumentada\" OR \"computación cuántica\" OR \"impresión 3D\"", "es"),
+        ("PlayStation OR Xbox OR Nintendo OR drones OR Starlink OR \"augmented reality\" OR \"3D printing\" OR gaming technology", "en"),
+        ("Apple OR Samsung OR \"Google Pixel\" OR Android OR iOS OR Microsoft Windows tecnología", "es"),
+    ],
     "finanzas": [
         ("Wall Street OR bolsa OR mercados OR acciones OR Nasdaq", "es"),
         ("stock market OR Wall Street OR Fed rates OR earnings", "en"),
@@ -141,6 +161,14 @@ TEMAS = {
 FILTROS = {
     "ia": ["inteligencia artificial", "artificial intelligence", "openai", "anthropic",
            "nvidia", "gemini", "claude", " ai ", "ia ", "chips", "semiconductor"],
+    "tecnologia": ["gadget", "smartphone", "iphone", "android", "ciberseguridad", "cybersecurity",
+                 "hacker", "internet", "videojuego", "gaming", "consola", "nasa", "spacex",
+                 "espacio", " space ", "cohete", "rocket", "satélite", "satellite", "robótica",
+                 "robotics", "robot", "cuántica", "quantum", "wearable", "realidad virtual",
+                 "tecnología", "technology", " tech ", "electric vehicle", "vehículo eléctrico",
+                 "batería", "battery", "semiconductor", "chip", "playstation", "xbox",
+                 "nintendo", "starlink", "dron", "drone", "apple", "samsung", "pixel",
+                 "android", " ios ", "windows", "laptop", "auriculares", "headphones"],
     "finanzas": ["wall street", "bolsa", "nasdaq", "s&p", "dow", "acciones", "mercados",
                  "micron", "nvidia", "fed", "stock", "shares", "earnings"],
     "economia": ["inflación", "inflacion", "inflation", "pib", "gdp", "empleo", "jobs",
@@ -243,6 +271,7 @@ def clave(titulo):
 # tira; anclar por dominio concentra la señal en medios auditados.
 DOMINIOS_RUTA32 = {
     "ia": ["techcrunch.com", "theverge.com", "wired.com", "bloomberg.com"],
+    "tecnologia": ["theverge.com", "wired.com", "techcrunch.com", "techrepublic.com", "cnbc.com"],
     "finanzas": ["bloomberg.com", "cnbc.com", "marketwatch.com", "barrons.com"],
     "economia": ["bloomberg.com", "reuters.com", "ft.com", "elfinanciero.com.mx",
                  "cnbc.com", "marketwatch.com", "eleconomista.com.mx", "expansion.mx"],
@@ -252,6 +281,7 @@ DOMINIOS_RUTA32 = {
 }
 CONSULTA_RUTA32 = {
     "ia": "inteligencia artificial OR OpenAI OR Nvidia OR Anthropic",
+    "tecnologia": "gadgets OR ciberseguridad OR NASA OR espacio OR smartphones",
     "finanzas": "Wall Street OR bolsa OR Nasdaq OR mercados",
     "economia": "inflación OR economía OR tasas OR empleo",
     "politica": "Trump OR aranceles OR gobierno OR Congreso",
@@ -496,10 +526,27 @@ def main():
         pool = [p for p in pool
                 if not any(misma_historia(p["titulo"], t)
                            for t in excluidas)]
+        if tema_t == "tecnologia":
+            # TECNOLOGÍA ≠ IA (19 dic 2026): una pieza cuyo ángulo es
+            # la IA (modelo, inteligencia artificial, OpenAI…) vive
+            # en «Hoy en IA», jamás rellena tecnología aunque su
+            # titular diga «tecnología».
+            pool = [p for p in pool
+                    if not re.search(r"inteligencia artificial|artificial intelligence|bolsa|wall street|stock market|earnings|\bopenai\b|\banthropic\b|\bchatgpt\b|\bgemini\b|\bclaude\b|\bia\b|\bai\b",
+                                     " " + p["titulo"].lower() + " ")]
+            # TECNOLOGÍA ≠ GUERRA/POLÍTICA (19 dic 2026): un dron de
+            # combate es noticia de mundo, no de tecnología — la
+            # pieza tech es el producto, la industria o la ciencia.
+            pool = [p for p in pool
+                    if not re.search(r"ataque|guerra|misil|ejército|militar|soldados|tropas|bombardeo",
+                                     p["titulo"].lower())]
         claves_t = FILTROS.get(tema_t, [])
         pertinentes = [p for p in pool
                        if any(c in (" " + p["titulo"].lower() + " ") for c in claves_t)]
-        _pool = pertinentes if len(pertinentes) >= 3 else pool
+        # TECNOLOGÍA solo publica PERTINENTES (19 dic 2026): sin
+        # respaldo del pool amplio — el respaldo metía noticias de
+        # guerra/política con un dron en el titular.
+        _pool = pertinentes if (len(pertinentes) >= 3 or tema_t == "tecnologia") else pool
         sel = []
         for _p in _pool:
             if any(misma_historia(_p["titulo"], _q["titulo"]) for _q in sel):
@@ -625,7 +672,7 @@ def main():
         for f in fallos:
             print(f"FALLÓ {f['tema']}: {f['piezas_hoy']}/3 — intento: {f['intento']}")
         return 1
-    print("Hoy en… completo: 6 temas × ≥3 piezas verificadas de hoy.")
+    print(f"Hoy en… completo: {len(TEMAS)} temas × ≥3 piezas verificadas de hoy.")
     return 0
 
 if __name__ == "__main__":

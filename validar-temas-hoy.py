@@ -34,7 +34,7 @@ from datetime import datetime
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
-TEMAS = ("ia", "finanzas", "economia", "politica", "mundo", "idolos")
+TEMAS = ("ia", "tecnologia", "finanzas", "economia", "politica", "mundo", "idolos")
 MINIMO = 3
 
 # LISTA BLANCA DE FUENTES (16 dic 2026, auditoría de frescura — registro

@@ -735,7 +735,8 @@
   // Si un tema no tiene nada vivo hoy, muestra su ultima nota
   // fechada: jamas vacio ni inventado.
   var TEMAS_DESK = [
-    { id: "ia", nombre: "Hoy en IA", desc: "Lo último de la inteligencia artificial: modelos, chips y las empresas que los venden." },
+    { id: "ia", nombre: "Hoy en IA", nombreEn: "Today in AI", desc: "Lo último de la inteligencia artificial: modelos, chips y las empresas que los venden." },
+    { id: "tecnologia", nombre: "Hoy en tecnología", nombreEn: "Today in tech", desc: "Gadgets, internet, ciberseguridad, espacio y ciencia aplicada: la tecnología que usas todos los días, sin IA y sin bolsa." },
     { id: "finanzas", nombre: "Hoy en finanzas", desc: "Bolsa, tasas y los precios que mueven tu dinero, con su lectura del día." },
     { id: "economia", nombre: "Hoy en economía", desc: "Inflación, empleo y crecimiento: los datos que explican el rumbo del dinero." },
     { id: "politica", nombre: "Hoy en política", desc: "Política solo cuando mueve dinero: decisiones, aranceles y leyes que pegan en mercados y bolsillos." },
@@ -749,7 +750,8 @@
     if (/trump|casa blanca|congreso|senado|arancel|tarifa|sancion|elecci|gobierno/.test(t) && /mercado|bolsa|acci|invers|econom|comercio|d[oó]lar|petr[oó]leo|tasas|arancel|tarifa|empresa|negocio/.test(t)) return "politica";
     if (/china|congreso|senado|\bg20\b|bloqueo/.test(t)) return "mundo"; // hechos globales que impactan a la IA y los mercados
     if (/reporta|resultados trimestrales/.test(t) && !/anthropic|openai/.test(t)) return "finanzas";
-    if (/inteligencia artificial|\bia\b|chips?|anthropic|openai|gemini|claude|nvidia|agentes|tecnolog/.test(t)) return "ia";
+    if (/ciberseguridad|gadget|smartphone|iphone|android|videojuego|consola|\bnasa\b|espacio|cohete|sat[ée]lite|rob[óo]tica|realidad virtual/.test(t)) return "tecnologia";
+    if (/inteligencia artificial|\bia\b|chips?|anthropic|openai|gemini|claude|nvidia|agentes/.test(t)) return "ia";
     if (/mercado|bolsa|acci[oó]n|acciones|fed\b|kalshi|polymarket|term[oó]metro|micron|oracle|invers|nasdaq|s&p|dow\b|ticker/.test(t)) return "finanzas";
     if (/econom|inflaci[oó]n|\bpib\b|empleo|recesi[oó]n|arancel|tasas de inter/.test(t)) return "economia";
     if (/mundo|global|g20|china|ee\. ?uu|estados unidos|guerra|elecci|pol[ií]tic|congreso|senado|trump/.test(t)) return "mundo";
@@ -757,7 +759,7 @@
     if (/^IA|IA /.test(tc)) return "ia";
     if (/mercado|finanzas/i.test(tc)) return "finanzas";
     if (/econom/i.test(tc)) return "economia";
-    if (/ciberseguridad/i.test(tc)) return "ia";
+    if (/ciberseguridad/i.test(tc)) return "tecnologia";
     if (/negocios/i.test(tc)) return "finanzas";
     return ""; // sin tema del escritorio (motivacion, herramientas, finanzas personales): no se rellena
   }

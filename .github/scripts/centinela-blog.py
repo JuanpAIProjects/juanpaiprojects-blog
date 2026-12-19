@@ -308,7 +308,7 @@ def main():
     if th.exists():
         try:
             thd = json.loads(th.read_text(encoding="utf-8"))
-            for tema in ("ia", "finanzas", "economia", "politica", "mundo", "idolos"):
+            for tema in ("ia", "tecnologia", "finanzas", "economia", "politica", "mundo", "idolos"):
                 items = ((thd.get("temas") or {}).get(tema) or {}).get("piezas") or []
                 n_hoy = len(items) if thd.get("fecha") == hoy_mx else 0
                 he[tema] = n_hoy

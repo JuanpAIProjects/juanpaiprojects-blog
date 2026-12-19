@@ -36,9 +36,9 @@ except Exception as e:
 
 hoy = datetime.now(MX).strftime("%Y-%m-%d")
 # 19 dic 2026: el productor ya NO publica temas cortos en `temas`
-# (viven en `fallos` con su recibo) — el tablero cuenta los 6 temas
+# (viven en `fallos` con su recibo) — el tablero cuenta los 7 temas
 # esperados: un tema ausente de `temas` es un tema corto, nombrado.
-ESPERADOS = ("ia", "finanzas", "economia", "politica", "mundo", "idolos")
+ESPERADOS = ("ia", "tecnologia", "finanzas", "economia", "politica", "mundo", "idolos")
 cortos, npiezas = [], {}
 for tid in ESPERADOS:
     t = temas.get(tid) or {}
@@ -49,7 +49,7 @@ for tid in ESPERADOS:
 
 if not cortos:
     estado = "OK"
-    recibo = (f"las 6 secciones traen ≥3 piezas de hoy ({hoy}); "
+    recibo = (f"las {len(ESPERADOS)} secciones traen ≥3 piezas de hoy ({hoy}); "
               f"sello del archivo: {doc.get('generado')}")
 elif exit_prod == 2:
     estado = "SIN SEÑAL CON PRUEBA"
