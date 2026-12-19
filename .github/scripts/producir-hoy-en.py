@@ -272,7 +272,7 @@ def clave(titulo):
 DOMINIOS_RUTA32 = {
     "ia": ["techcrunch.com", "theverge.com", "wired.com", "bloomberg.com"],
     "tecnologia": ["theverge.com", "wired.com", "techcrunch.com", "techrepublic.com", "cnbc.com"],
-    "finanzas": ["bloomberg.com", "cnbc.com", "marketwatch.com", "barrons.com"],
+    "finanzas": ["bloomberg.com", "cnbc.com", "marketwatch.com", "barrons.com", "reuters.com", "apnews.com", "wsj.com", "ft.com"],
     "economia": ["bloomberg.com", "reuters.com", "ft.com", "elfinanciero.com.mx",
                  "cnbc.com", "marketwatch.com", "eleconomista.com.mx", "expansion.mx"],
     "politica": ["reuters.com", "apnews.com", "bloomberg.com", "wsj.com"],
@@ -548,9 +548,21 @@ def main():
         # guerra/política con un dron en el titular.
         _pool = pertinentes if (len(pertinentes) >= 3 or tema_t == "tecnologia") else pool
         sel = []
+        _por_dominio = {}
         for _p in _pool:
             if any(misma_historia(_p["titulo"], _q["titulo"]) for _q in sel):
                 continue  # misma historia, otro medio: no entra dos veces
+            # TOPE POR DOMINIO (19 dic 2026, precisión de Juanpa —
+            # «reales verificadas, no medios chafas»): ningún medio
+            # llena solo un tema; máximo 2 piezas del mismo dominio
+            # por tema. La auditoría del 19 dic cazó finanzas con 4/4
+            # de un solo medio débil (fool.com): con el tope, el tema
+            # se surte de la lista blanca completa o FALLA con recibo
+            # antes que salir de un solo medio.
+            _dom = _p.get("dominio", "")
+            if _dom and _por_dominio.get(_dom, 0) >= 2:
+                continue
+            _por_dominio[_dom] = _por_dominio.get(_dom, 0) + 1
             sel.append(_p)
             if len(sel) >= 8: break
         for _p in sel:
