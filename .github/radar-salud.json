@@ -1,24 +1,48 @@
 {
- "actualizado": "2026-12-18 16:15 CST",
+ "actualizado": "2026-12-18 19:20 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
-   "id": "san-pedro-cholula",
-   "hoy": 4,
+   "id": "coahuila",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 3
+  },
+  {
+   "id": "playa-del-carmen",
+   "hoy": 5,
+   "semana": 2,
+   "mes": 3
+  },
+  {
+   "id": "sudamerica",
+   "hoy": 1,
+   "semana": 3,
+   "mes": 4
+  },
+  {
+   "id": "asia-pacifico",
+   "hoy": 2,
    "semana": 4,
-   "mes": 2
+   "mes": 5
+  },
+  {
+   "id": "oceania",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
   }
  ],
  "lugares": 112,
  "con_hoy": 112,
- "items_leidos": 9386,
- "consultas_con_error": 21,
+ "items_leidos": 9508,
+ "consultas_con_error": 22,
  "con_ventanas_en": 35,
  "mt": {
-  "ok": 61,
-  "puerta_descartes": 19,
+  "ok": 54,
+  "puerta_descartes": 26,
   "errores": 0,
-  "desde_cache": 120,
+  "desde_cache": 128,
   "tope_por_corrida": 80
  }
 }

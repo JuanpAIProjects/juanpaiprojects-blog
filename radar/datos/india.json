@@ -6,7 +6,7 @@
   "tipo": "pais",
   "estado": "País"
  },
- "generado": "2026-12-18 16:15 CST",
+ "generado": "2026-12-18 19:20 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -16,7 +16,7 @@
     "fuente": "DW.com",
     "dominio": "dw.com",
     "fecha": "2026-12-18",
-    "hora": "09:44"
+    "hora": "08:36"
    },
    {
     "titulo": "Canadá invertirá 250.000 millones en la India en los próximos 15 años, según Nueva Delhi",
@@ -108,19 +108,11 @@
     "fuente": "Infobae",
     "dominio": "infobae.com",
     "fecha": "2026-12-10",
-    "hora": "16:29"
+    "hora": "02:00"
    },
    {
     "titulo": "India Martínez da la bienvenida a su primer hijo: “No sabía que se podía llorar tanto de amor y felicidad”",
     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOQlJic1pQaWVjUW93RURLYWp0Z1RaTHVCaUthcHg0eU9lM2xKeGpPaFk2bXo2WGNJTXhuVUFmaUtITDF0dVZnSTN3VjB2VTBjR213aDZBQ2E0U1dwTm5iSmFuZUprRzNkenpfU3RXdnVoZWhodENFZ1BhRHlZcG1tX0NobExWUlBJMjhOaWptT0p2Nm9XUG9uZ19RSWJaajQ5bkJzSm53dTJra2JIZERsWXdRVFhBMU14c2dhTVVLa2QwT21QWmhVUUgyYU9xNTRrZHllVXgzWjZma2hW0gHwAUFVX3lxTFAwUXlmTEVxcUlvdjRjUVZjMF9USVp2amJDNURNd2EybWI5MVFQTmZxUnhiWUs0ekJncE8xWDNpanJvRDJNYzhGeXItNEVZVUxVSTZhMzZ5eHRtSWVRdUhwR1doN1YtRnd0S185ZmNkbWpxYm5WOG5xSVVsT1BvbFc0a2Y2V3lEU0NjdzVCb0duWmwzMW82YzE3TExpY2ZqQ1VGaDFoNkFab3A5Y0RHazhmVDNLVVUtOWZCVnBBTlhBX24xMlRiTmhUQzNIRmlyc0NKN3lzbllJZ3Q4a01nZkp2eHVfY2hxQ3RkVXhHOEhRbQ?oc=5",
-    "fuente": "EL PAÍS",
-    "dominio": "elpais.com",
-    "fecha": "2026-12-07",
-    "hora": "02:00"
-   },
-   {
-    "titulo": "Una tierra en llamas en la India: así es la vida junto al carbón que arde desde hace un siglo bajo Jharia",
-    "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPTFBKNk1VY2o4cThVLWk2MG04WWNyallWZ1d0QTRXTnBlcFRrZjBfU18zN1ZuN2dEWHlkMzU3M0pfMy1DczVXbUp6Y2phUTlTUWtGQ3ZVMmlndUN6UDJrQUV5U1dwa1NGRjJNbkFkQURqQ3dQMTlnNUo0QlNqdnpEVTZuZWlMdjU2T3MtTUxFOWE1dzFrR2stTnRzUXJtb1BFQnpwZFd6ejFxZF9vVjlsN285ek1qemdlSDlxYmVxWlJJbWRaZ25NZE42eE5SRFd2UVk5bVlXQVpJdUtNd1EyT05ING1weFNYbWc?oc=5",
     "fuente": "EL PAÍS",
     "dominio": "elpais.com",
     "fecha": "2026-12-07",
@@ -130,57 +122,59 @@
  },
  "intento": {
   "consulta": "\"India\" noticias",
-  "items_leidos": 73,
-  "errores": [],
+  "items_leidos": 70,
+  "errores": [
+   "name 'time' is not defined"
+  ],
   "variantes": 3,
   "minimos": {
    "hoy": 5,
    "semana": 5,
-   "mes": 4
+   "mes": 3
   },
   "items_en": 15
  },
  "ventanas_en": {
   "hoy": [
    {
-    "titulo": "Assembly thanks PM for boosting India’s position in global trade",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOVVJBM1JZSkVvQjAwY0t5dVVCcE92VjFGT3l6TTNkakJoUEFxNGY2d2pxQnExZEh2RGpiUjhiTm9fRlloU2FrX09NNElRUV9Cd1lRT3c1SF9JVE52cU03bmlod1ZJdjFrLUVBQ0x1MjEzU09XQ0lZWGgtU2dKdjkzQmRCVXlXcUFFOW53UmFDRF9fTzVNc3E3NFNzOVlwdGo0MS0xLUo2aW1aN2l0cVNidzlSbW5TZlZqVC1XbExlY1RSY001ZDJtZEVta1dxdENTemfSAdcBQVVfeXFMTXFwcVhNQ3lpaEZGSXE4VzdOQk4xNWREX3RCWXhsa1ZPUE9kZURJVDZ2dHFWdjBOOWVBZ2FNeDgyeVNCUV9xUlJIbU1GRWFpZXZWcE45SllGajh1Ti0yalUwckg1bHZOWkFJTnZSYl9lQkZUSHNPNmVycTAzYTA0V1NFWF9OakF4VzIyc2ltVUF5MU96dzlwd1RRZms2MnphTDR4NUpzd0VZQm55cmM3aFZBeE9FQUI0ZmdrVGxRRGtPWVVhRjJBQkpOR3VpWVZWSGZQaHYxUFk?oc=5",
-    "fuente": "The Times of India",
-    "dominio": "timesofindia.indiatimes.com",
+    "titulo": "Watch: Emotional testimony and an apology - Inside Luigi Mangione’s sentencing",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBPcnZINmxOYS03XzlXR1RaZTY1S3NrbmhwZ055OGtHcnlsaWdTWFRubDZ3cmZoTnVhelktSXFVeElacW5yZXRxN0RYUTdxUFFLV3FIaHo1RGs?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "15:04"
+    "hora": "18:16"
    },
    {
-    "titulo": "News Analysis | SpaceX’s Starmind exposes hidden costs of renting orbital resilience",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNcnhmOE15S3FMU3JCdHdjaGYxZTJGanV3Y2hRQzlCTEItdFhPN3ZxYnd4R25jTE5Ma21RcElNa0tMQ0Z4M0hDUXJrNGxrSlNWV3RZakZHaWpDOUtKenZpUy1VUmhmLVRwQ0JQYjhOdkZwR0dTSFRyWVB0N0U4SkhlcW1VcEUwVGVfekxiMG45X2Jlc21rNzBOeTNMV3pIaU5HUTA5dUZSQUhLZ2kzRWN0Ymc1UXlybTVQVUhjRDJkYWRuUzhVeGxaWG1yaTM5MkhfVFZGRGNna9IB3gFBVV95cUxQWmVxN3FsNFViV0dDSHF1eDhwNlZuNGtLYkNpSWtESGlFNHNKTWlDSUVwakhqX0xtLXYtdjV1LUM0UGxORmdlTE9wdlZqVHpseUNuVVhOcDJBeVNLdnpvWTJvalpFNzJDUU1HTW1vWTI2aTlzZmxrM0czelJyd1MyeFNQbERxcWIwRm94clAzNU1FYklWMGtWajhtY3FhNXFaNEZHa3ZvZzYtOUMxMF9VWlNKcTgxVVhuZnYzNWU0cnhXa2c0eXlPbjdtMDQtbTh1WFM5YnBHazdyb0F6RWc?oc=5",
-    "fuente": "The Hindu",
-    "dominio": "thehindu.com",
+    "titulo": "Canada, US ‘Almost There’ on Tariff Deal, Carney Tells CBC",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOXgwZmlaSmhnSktGczk4dl85VTFoOVpaNEFkdU5EV0hDZU04VkdjV3UyeTlNM0MzNVRzMDR3RlJmSDFSMUdNdUNKemZuQjg2ekRPWjFDa2prcFF2ZDY0b3JxWDdKNGtDSEYxUDQwdElPRXBSX1NLYWVOUFI4dXpNaGJzcHg4RFY1dFFrbkxMMUdSaEVqRDNtU2hFeUJEaEstQXVRSDRadEY?oc=5",
+    "fuente": "Bloomberg",
+    "dominio": "bloomberg.com",
     "fecha": "2026-12-18",
-    "hora": "15:00"
+    "hora": "17:00"
    },
    {
-    "titulo": "Gangster & Rohtak honeytrap suspect extradited from Baku",
-    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPaFBqaDJyMEM1N2FZT3R6dDhtSnlCMUwxUVRMMWVfX0cxR1NxZkxxTE55R2ZSZUlxLXNXVG5feEVJaFREZndZeXZCRFpoRkVQWGNLbzdnX1RES2J1RFRBWDJhdEdnUHpIby1sSWY4QXdlYkxSa3Z6aVVDNFRDcldxd0RuMVJ1S19vSE5WYzF1eHRhUnpSTzlPMEppRVpkN2tOTzE0cTNDUTd3ZGVUY3RFWXhvdmljWFVyaHBkMHFKZm0zV183RWJVWVFHN05aUEZDNjV3bEZZU3c5ZjFFUWRDQ0JEaUhYSnZnZERURmpKcGVodlkxeDVIOW5Qc3NfLTlVc3FxS2ZLMC1tUFhRUEcw0gHEAUFVX3lxTE02MlFlTXpSSDVPZkdGWG9GRU9JdHl5RXE2dWdFbFRvaDJsTThuWjRFTXNSWVhkdjYxNWFKZkpFeXZwSFBjYXlHWWk2U09UUUdodWx5NUl0OGRIVXY0Sm95MFpYRy1pUVBGbWRFb2dxQVh5MTNuQkRqZ0h4TXZXaHAyX3FsQ2E3QXk5ZjVuN3RuX194RVh5bnoxLU5kenFBWUUtTUMyTGZ6aXRBQ1MtbWZsUnJwd1dFUUpwVjY1MzJmQV9ubWk?oc=5",
-    "fuente": "The Times of India",
-    "dominio": "timesofindia.indiatimes.com",
+    "titulo": "Arrests after disorder at shopping centre",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0yQ185bkN3ZEZtYXFiQUhmZmRkN0xoVmpDeW9LY3pyclNpLWNPcW1KTm9FczFtYVpFM2tVX1lNQnZ2US1BT3RYSkhvam9NZVZuMXhHdXgtSWhjT00?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "14:45"
+    "hora": "15:18"
    },
    {
-    "titulo": "India, US Sign Agreement On Mutual Submarine Rescue Support",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQUW0xNWRGLXp0ZnotS05tQmxXRm9JUXdXdXBONl9yQ3lDU0dMQjVnaVY5OXZITS16TXZPY2Q3NDZ1UmhNRFZ4ZWtzY21PbGZZSXhYbncxMkJJNGY0T3N3bzBaaE83TjJnTlVnZk1XUjJZV0F5aHM0aTdGZDdOOHZ1U2lQbG9LWmZIN2hHc25ub0NSM09iM2RMdjZ1VTZqLWVR0gGoAUFVX3lxTE9sbkNmajJRem5qaFEyQ1h1NGV0REZsUER0TWxHRzM1TlVCZ05EMG5PYVdwWFhHWWhpSExlMVVMcHJNUFBFRmRkYVNvUFFSNm80NThhb0NCXzJHeWlValhpTWtQUlpsWWh6THZ4R1lYYkxhSGswaGRQNzdzM3FJd3RySm94QzRkWWZ4LUpzcE5IM1hIT0RPb2tYNWs1VF9pTmEzYkhIektfNA?oc=5",
-    "fuente": "NDTV",
-    "dominio": "ndtv.com",
+    "titulo": "Woman suffers life-threatening injuries as three hurt on Glasgow Carnival ride",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE85T3BSUEhVbjBHV1Z5UWlocXVzZE5SQlM5eTJsd3h3U0dfTmZSR0NwVlM3ZzNiYmxaMGhqWllMbHZDcHNEdFdqZmdqaF9aZlBWa0o0T0VERWhoTFk?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "14:44"
+    "hora": "15:12"
    },
    {
-    "titulo": "AQI likely to remain poor",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPUXlzMVIwbjFvcXBwYVNqUjhDaVpHRVFqcnpyRVllVEJEVXhYaTlRc1V6T1BwMEFBWjR6TXc5VzBuLUJmV20yUFVPeExMRmh5X3B6MW1HMnJPckdzV09lX05uazB3ZHQtZGU2cjljOUwtejdqaDRUMml6MEpvOEFsaTZ0Y0RPQlZ5V3MwUjNEMXBSTUxPd0dqQ29PM3hsUGvSAaQBQVVfeXFMTmdCb05XeUJLeHhxU0pUY3dDNERhNDhfMDhXSUktSEM3eHZyTHhSVHJwdEMxdHlLeTBHeXlzb1BWM1VEZVlhWmZHT085aW5OY3ROVjlnaUl3OGFXUkIzakdRMzBCbW9mVzFaTjFmRkhYZ0VncjdDUHJmRjlYMkhQVGdwUVE2Z3NJUUkxWnBRcGVXZ3lGbElua2xvRUZwclJUV25Sb1o?oc=5",
-    "fuente": "The Times of India",
-    "dominio": "timesofindia.indiatimes.com",
+    "titulo": "Stumped | IPL and PSL battle for overseas talent heats up",
+    "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1WZUJDVFBzSkZIb2ZabTZLelRsb1FlaXozYldKSHRGSlRwaGxXd1hBQkt1OHExSVNWbXdQVUVCdUZCMWhIeFgySHVORlBHZVlJ?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2026-12-18",
-    "hora": "13:37"
+    "hora": "14:43"
    }
   ],
   "semana": [
@@ -264,7 +258,7 @@
     "fuente": "CBS News",
     "dominio": "cbsnews.com",
     "fecha": "2026-12-10",
-    "hora": "09:45"
+    "hora": "02:00"
    }
   ]
  }
