@@ -1,259 +1,142 @@
 {
- "fecha": "2026-12-18",
- "generado": "2026-12-18 23:52 CST",
+ "fecha": "2026-12-19",
+ "generado": "2026-12-19 01:17 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json); piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "temas": {
   "ia": {
-   "piezas": [
-    {
-     "titulo": "Anthropic refuerza límites de Claude para frenar avances en IA",
-     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPNVI2amVyVE1ZQWlLZVZBUDFRT0laTmgzcm9WMFZ4cHE5R2dVVlp5ZEh4TGtzQlBHdnFkYkx2MzJ1LXV4YjVFMlZIUTE1M3l2N09MUmU2dkk0RndYd1pxX01jYTdsaXM5TXlocW5JalExRmRVN2VKVURlZnRvRU12c2RKZ2hxejRKY1Y1UzJydzZzc2VnNTZyS2dZWUd4SzRPZVV2czVlYTZnMTVoMDJWZzctZXRDY2dJRHA5U0tKNA?oc=5",
-     "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
-     "dominio": "mx.investing.com",
-     "hora": "22:22",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "El 37% de los consumidores utiliza la IA para buscar ofertas durante la temporada navideña",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNdWZtTk9kWXVQa2dUN0RTQjdyTnh3NGh0eDdaNWRhMUF1aWxoc0pSZTBuZ1JLQmFBVUY5cnRCaERNRHVZOVpBVWl6M1lZQzc0elRiZTY4cU83WUlucTVrWTkydjNqVUp0SFJjN0UzYmV6bXpRbzdpQlpEUlRRYWwtRGgwRXhYVW14aGlhNXFWRXQzcFJjbHREaGVIMmNKX21QaWpVUVdRdGpwWUR1ZXpaNHpieDl5dEZkR25GMUxQMEttZDhNdkHSAcsBQVVfeXFMUDhiNG9NaDZzaGpIaS13MXdCUmoyMTVCbFBqZjFJcFlYMDN0NDY5eldWeTVFOFNKOEZfTVB4TnI5dFNlazVEMmVVNzc3YjlQTnl2Z01EVlVrRWNTSGttaGFaSk9vZXhHc0xIU3QtZHJZbWJHclVISnhya1REX3g1LTliY2JiMGFicXJ5MUpzYkxST3U2M1gwd0dfdXlaSE1lTjdXT2ItQXlDLXpqWnRkM2s2X3JqY0lDX2FiekcxSUtGOV91YnpndWNMbk0?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "17:00",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Nvidia exige controles sobre quién alquila computadoras con sus chips para IA",
-     "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxObVZQSmVqU3doc3ZOVnhldS0wNzJpT0oxUXdycElnUWpncjV1X0ZtV0JHOHYzbG5tb3k3OG45Q2F4bTBqYkNUMHJraUZ4Rk83My1SdFowRml0UjNVVUYxbU80Z0w0UndkMnhNSEF0cXo2ejkzZXN0aXl0TmYyOFFET3ZjSThha2NIcVp2bVhraFJob0oxeExUclUwU0dzOWVtSkdUYnBTc3lWUER2dHRCTHNRN1JoWk1PSkt30gHWAUFVX3lxTE55MDZCdWt2Qk0tVFFfdXZjaVFFTFpicWlRMkRtdzZkZ2ltdHFLYUh3dl9fcVZfNWNlVWdlVWdVbDFqOFQ3RFEwaXJRdDFFMmYxazBoRTdMX2IybExfXzJ3TjFwMktEWnJuc1BqeUZKem1SN190OUk2ejBldV9mWURfcjM3cERvYWJtT3M4eTRwOUswemU4U0s0Mm1CeGhuaDBUamdHanFhOEpRd1g5dUszSUJobk1iSGtKU3lhRnhrLTR6b05qanZMZXg4TVN1MF9JYkhqTFE?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "14:18",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Hipnotiza a la red un viaje psicodélico hecho con IA que parece un fragmento perdido del cine de los 70",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcWl5VEJXWWJwWHZpeUxid1Q5aGRqYklZWWhiMUZVY1JkQWtsdEsxdUY4c2QzbWl0M19oWXM4OEtoOXNfSVJ5SkFfM0VVUDJsUGVwdTJzMy13OUQxcGNFYlkwRzBiajd6UGxPbHhJUnRMNzR5dHlmd2U1TDNBQlZodFlDYTg3UVp5WktralJadFBhMzhMMWJpRkhfam15eWVGT1HSAaIBQVVfeXFMT21QS001YkxPY3ByNnhSamFNUGFLNm1KbjVHRlVUYUxBeHkwdGh4ZnMyUnBBbDlab2wtNlBIQUlVT0hmYXFEUWhxVE9hS1dyWWprcGNlMWZISUhUNHl1bjBocUFDamJoUGhlbG92Mmc1WTJ4VTRKWGxZbDcwV1pBNVBndHItR3AxUDJNZUhtLUlxYUJpc2RJbmdvbUM3NWt2MUNB?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "14:12",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Nvidia podría ganar más arrendando chips de IA que vendiéndolos",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSVpUbXhWTHZxR0UtNVVkZGxnUEpoYnloMVlpMGktYTJsTlo1TDgyVmE3RU9RNzZOSUxOM2twRWVkckNjUU1kUnZMSWZnSWY2c1hMOHo5RzZGN2hKSXVobnZVbW1GWFJIUTNrT2FGRnJ4YlpXXzVGN3BXQ2duSi1OS0dMYURlc0k1ZGJsajRla2VVWnJJQXQ1cVRJZXctSDBQVXZnejZweWYzVXZJLWFjZ3BhSVBmeVcx?oc=5",
-     "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
-     "dominio": "mx.investing.com",
-     "hora": "14:07",
-     "fecha": "2026-12-18"
-    }
-   ]
+   "piezas": []
   },
   "finanzas": {
-   "piezas": [
-    {
-     "titulo": "Anthropic supera por primera vez los 2 billones de dólares en Wall Street",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPdHNOUnZtb21KcFhTclRpLU5EbWRNNGR3NUl3R1A1TEw2V0NiclZrMHVRd0dYUVlkVXFRRFBmSjdERHNwV25WRVdVZDRvNVg3UDZWVXlOcHlqT2MteUUwaWRELTl1LXdCbnVUVEdHZjdKWTFoQ2l5b0RXcUd6c01fYm5McU44LWVvZ2pzZDVtLUNSTzdyRDk3T0lzMWxDZ1lTZlVsOXVTMkJiTUdTVHhPRURhaHc1Y2tfMi1zMHpB0gHDAUFVX3lxTE5HM0NyUlM1OHY2cTZmLVE2UElWMUhGcW9hZHpWZmMxa3JERGNsaXhHVXAzUDB1WkphZ0diTWdOZHUtcFhMZ1pNLTRoMXVRcEFrZ1hQTzZUVmIxQmphSG04Y29vUm9Pa0oxX0RyaDJ2Y051MGRkYV93SDh5TFRVOFpYWXpvV0J1eU80VW1IOGtGNnJrazl1eW5VUERLNUVDbF9uZ0N5cnBXSnJjOUx2Qk94MDlfNmFUandaeHFqbFg1bkZocw?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "19:14",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Bolsa Mexicana de Valores cae y retoma tendencia negativa semanal",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSXBrZWpXYlNqQ05OVmxmRXVVeXFmVFA3enFFelYwZ2kxejRkRHhoR1UtQjU1ZDRQQ0ZFM2RTUFRpWG9EdV9qMy1vUXJyVF9NYjFmTHRGM3c4LXBUNWhLVmljLS1sM0ZUWmlab2pWSlltQVU1aGNQbkhsNGpGZ29mOEhrNS0wVVQzR1p4VXgxV3liUdIBkgFBVV95cUxPcjVJekFEYm91TlpmWjJhNVZVTnludWFhaDIzRTd3SUFsa2xrWmFKNnRoMlc1WUJPTEhWRExyUllSZmdkaE5SNjRBS2txWjZaa1V6ZTdLOTNiSmJmM3c1SU9nekx5Z1RBOEEwSFFZMEh1elB4ajJEMGs1eHRScW15VHN5WFg0bkVWRjEybkpRTWJGQQ?oc=5",
-     "fuente": "MILENIO",
-     "dominio": "milenio.com",
-     "hora": "10:01",
-     "fecha": "2026-12-18"
-    }
-   ]
+   "piezas": []
   },
   "economia": {
-   "piezas": [
-    {
-     "titulo": "Las claves económicas de la semana (14 al 18 de diciembre): De tasas del Banxico y consumo",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNd0NBSElOQzRsRUhia1hZZ3NsRjNfNU02cW4xZEZGanhveEJHZFBzSUV2TTdTdUdBMVByVHBUYVFZaENyVWp0LUtTWXFjdFFXNEFrNWlrSnVHM1FHWHhZZUVyZm9kQkRWSE5KcmstU2lmZE1UZmRGanNoYmZmZnZIWmhjU0xwNUZabUVpd0ZBQWJxQXhibWdzUFpMSlc2Vk9rQnQ4ejFFMWxKbVhGTlpuU0V2SHVheTNRRzJ3elFfQ0hoUdIBxwFBVV95cUxPMTM0RnVFM3dqR3g4RV9NOGQ1eFB5S0ZsMVdta3VxSFN2UGd0X09TVFRIYnZPb3UxY3pzbmhQLUozbGxaR0s0dXotVWV2RkpJb0V3SkduZnlHV01yUlNTbUgyRDZHYW8xMWx6SG1BVXdCSkI5eEtZVlJhd2M2Q29HUFF3X0d2RWVSNmR1RDNKNWZUal9rdEN0aGw2dG5HN1drTGNZNklNb2V3eXF1bGNNU1NEcHB5ai1Oa3lNTm5WV3hGSmk5NTdz?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "22:18",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Wall St Week: Ahead Inflation data headlines holiday-shortened week as investors hope for Santa rally",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0RiNWJzV0d5OTNlMF9sUGdnb0ppcEhNS2Jad0FOS2VTbUM4WjJUOWNzSWh5bmRkRW5vWFBnbjNzc1hsUTVKeEFieXVTalAwOHg5MkJvVUZXNmJtUERRMWh5R21KaWpMOFJfckp6TXVoeld5RklER1U1eExNTWtmN2FvZFFPblE0TWlqdnJrS2hDcGl4TVFUek5td0tKUWxCYUY5a1NQS0JWUF9mcURKNHo2SXE3dG9KSWVVazVR?oc=5",
-     "fuente": "Reuters",
-     "dominio": "reuters.com",
-     "hora": "20:21",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Softer Canadian inflation sends the Loonie to a second weekly fall",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOM2lMcnVSR2VsZzB4cGFEYTMycjNhZU9LY0hLSHVQWWFwVUdBTGxsbm96WHh2RnU1MmhIOVMybjVSU1NoX3VxUzRnX05RcjlsTzBhX3ZvZm9BVjMzNEpmMWtLRUczXzAxbmVNSGpYNVd5bERWWWkyMEUya2dyRUZmeW9xT253TWNydnZNZ05jMGo4elpEdFhCQTl4emhoQmxuRUlfRl9fMkRRRkxQQlE?oc=5",
-     "fuente": "FXStreet",
-     "dominio": "fxstreet.com",
-     "hora": "17:15",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Trump says he wants Fed's Cook out, as Hassett prepares report",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOYnVrNmZCS2hUWkhvN2NvWWtRdWtkeFNMS3dXR0k2WW9OOEdYc3hWOWU2Q3NIaWJwZHllMWJ5QlY2bnl1RGtpZ3lwSXhldU9DWjBhTzJqaENEN2lWaFBTdEpsV0hwQnlTcC1ZT180NkFaVDlacEh2TTJsemFILUpnMFlNMXJISUl0czZEYVp6Z01FSjdtdzFZQ3VQSm9hZkUtelFDeUZ1QQ?oc=5",
-     "fuente": "Reuters",
-     "dominio": "reuters.com",
-     "hora": "16:54",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Watch Goldman’s Top Analysts on Why They Expect Lower Inflation in 2027",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOXzR2OEhuRmZaanMzdjBuaVI5Vl92d2F2emd1X3pMeUZuWGlRODZOQ0Nnd2N3ZFNiMEVTTElMR3lWWThrN0hMUjRld3IyZzNMLVp0UmllUFVKYWM1ajdNbHJobUcxUmtUN0VfVmhtc1hLOC1ER29DZzhpUmtQUmlnUXAySkE1YXVvbkhrbHh1cWZ5Zl8welJ3b0pWTDNoeTg2SVFkWDV3R3pacjMtZjNFOFloYmU?oc=5",
-     "fuente": "Bloomberg",
-     "dominio": "bloomberg.com",
-     "hora": "16:27",
-     "fecha": "2026-12-18"
-    }
-   ]
+   "piezas": []
   },
   "politica": {
    "piezas": [
     {
-     "titulo": "Trump warns of troop withdrawal if South Korea fails to reach trade deal",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOa3BsWGNvc3RoRmV1bTdnNUpOemVzUUcwUERuVEpvWXlxZ1N2aHRtNHBMaXFDYnppU3J6cENnbWJldjZ6MWU1NXZkbWxSQjZ2YVN6WXQyMkh6U2U0WGpQenh5WFBiMS1SaXFVeEZfajlMVGhPb0NIeGY1QWhmSjc5V1Y0eVhvaWQ3c2c4ejgyQ054YjRtMThYWEExak5xMEtpNlk5VTA1Tl9uZTBsVnpNVG13WTBZcUpGVmczSW5BRUVUdw?oc=5",
-     "fuente": "Investing.com",
-     "dominio": "investing.com",
-     "hora": "21:06",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Trump-Xi Bromance Is Masking Risks for Southeast Asia",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbTNkUE83cmotTlphQUxPZkhodmZoekVZTFVmQUxNSGhIaTYxQXh2MTB5cWRKd296c1hVbWo4blR5dWtnUmdvV05rRDZJR1RvZ3FMY1NVUTg5T3A4ZkRGQ2tkMW8zbEJCZWNwa3ZsRk8xd0xfU09fWGE4Qk84Y3VSeEJzbHlOekx5cnZWeEFvQVVTNGRhRzAzSEJ1T0dSTGRuRVp2NktIMlRjNTNCVGpUWnBkaw?oc=5",
+     "titulo": "Central Banks End 2026 Treading Carefully",
+     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZTBsX1lpUlRUaUpCaWtjWTh6cG5DMzN6dDhkZ1hKdG1MT1VhdzA5MVlEaFB1TlBrUXRfQzRmQ1NCVk05VkhQblNpYXVqbW9TREpsOU9fSXRnRzFTYjVYM3A0dlFOS2tfUjhKWF9QMENYOVVIVm9zN3YzcEtIZFBpc0wxSXpYcHdqcEJDSndwY0FuMGItUU5KaGlLQQ?oc=5",
      "fuente": "Bloomberg",
      "dominio": "bloomberg.com",
-     "hora": "19:01",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Jueza de EU bloquea política de Trump de detener migrantes en Guantánamo",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWUhYX0ZzTno1a1d6Z2Y0XzNaODRaTHVwVmd5enJGUWdIc2J6amZucVhhZWE3ejZadHd6aS1UamNWWWxORVBBQ2J1Z1lqeVJGazR2bVE2cnk0Rmk2NjJPaXN6OF9kWkgtSTZCSVM1WFVSdmJCNkRackdjR0xsR00zUjlOcGJJUW1vMHRqcWpXSmltVUdJZGtGajc5eXVqdzVhSXhsb1FKTHoyb0NZNHJ0M3VMVmFpQ05CbUd4bHRJUmpSZ2RQTXVWRNIBzgFBVV95cUxQT0NTaDlzaFlpVGNpbmdfRmhpbHJZem5MTjNPUW8zUG1Ua3p6YnFQQXhIQzltQnlpWFI0ZHk5MTN4eExTRGdNSG8tdEw3YUlHMHRGRURtbWxqenVXRU4zWFhIQmVPalBKbFptWjV5Q2FPcnVfMjl5WXJYdkFXeDNNQVNkZThSakIxSjVnTXNzWTBGNXN2V1h4NjBjSjEwczE2LXRRRk8wWjlnOGsyTk5xeXUzMktOYkI3WC04SF9lWmk2QmpQM0dMcllQLXgtdw?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "18:18",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Marko Cortés exige al Gobierno enviar al Senado el Acuerdo Global Modernizado con la Unión Europea",
-     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNUUZYaTJwaF9rWWJwaWZrQWhZYnhlTDgyYjZtX2kxZGhfcEpnTjRSaXlCSGw3c21xYncyM2ZHZzl0ZVoxLWVRYWNjQUFoRFRBYnJTejdnUWJWSXdtN3F6QldpUGJaWWNiUHh1bk5lSHdCTWVVWF9xaFJtVy1PTll4MmxTa2JLeVl1azVFeEtyMUR4Tk43Q2FkUG5YVlMwUTBXc1dOWndCWGlLNUtVSDFnbFV3SEhPZDhnN2FjeEoxQ0wzeG1NMXRjN3F3R1N5aC1ZeG1n?oc=5",
-     "fuente": "Senado de la Republica",
-     "dominio": "pan.senado.gob.mx",
-     "hora": "17:01",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Eight Charts Showing How Trump’s Trade Breakup Will Outlast Him",
-     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcGxlNzAyTnYyZlJsQTZhTmZnR1hpdWNRMEIwSnZxTFRWdUdMZ1NTZkJvbDF1a2Q1ekVXMzZ6WWRQQUpLRFNVNTdLLWFGUzJldFNRM0Ytd2g0RThCZXJaLUFMSkJUZm93Wlc3YXg0Q3lsNk5IUHI2ckxhZkRWdXo3ZjlWRVhlTThsd25XYmFVWWtlQUthbHpxOEpkNXFPendCRFdsM21xZzI?oc=5",
-     "fuente": "WSJ",
-     "dominio": "wsj.com",
-     "hora": "13:02",
-     "fecha": "2026-12-18"
+     "hora": "00:18",
+     "fecha": "2026-12-19"
     }
    ]
   },
   "mundo": {
    "piezas": [
     {
-     "titulo": "Ante las crecientes bajas en Ucrania, Putin aprobó el quinto aumento del ejército ruso este año",
-     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOTF9QMENKNUYtZUp0dUpYTVk1Y29lYTNycUw0MmhsdTdiWm15aG1Ba2dObkZsSEhma1dhQ0RKblRFMWR1VHp3cVVGWEdHZkdJUTdWbzJGZUNfZV92cHpGV0J4eVlfS0pHaUR5UGtWRVJLb1BUVmg4SkM3T2I5OFBxLWd3Wlh1MGs4U1pHenB3alJSRVA0V1lNa1NXV2k3bnBLNXFaWkhmWmpyZzRiVXBxampxMjNLOGpfMlM3UkYxVDlCemladl9kWDF1V2l1OEVzeGJQVWZlNGZ1XzJJ0gH3AUFVX3lxTFBXZXNDeEVKaklvckxvU3pyZmxfNkN5WEpteE1vUnlZYk9OTG1SV1kzQW9ScTdZRGlVZ0tpVmp3dFBiLU9TRTBoSFlyYnBSNF84RDlmVy0xYktZTXJ2c0F6X3lyZGRneWE5TE5FRS0xWk81enVnWHZsOGhKbk5uRFgxUzZCU2RRVlJFbDg2UFpQaUdzSHpOOTFYSGkzVHktNU5qVS1iNTl2dTJ0TkJhTkRUVGNNZjd0dHM1ZzRWQ0FnNlYzS0ZTa2NZRTcwWVJkZGNLZzhrSmV6a0tuZk5LNjFxcHdWN2N6cDFZQlFueFA0QlZnVnRBcTQ?oc=5",
+     "titulo": "Balance de la Cumbre del G20",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1CbEZhczFOVEZZcC1KR1hqNGdBZ01vQmlNbTZjdGg1Y09NQTJqRFphZ1dFXzRPSS1fSWpqMl9PQ1VQalZRZDFtTU9yTVl6a3dkVzRTTGlyMUhvVklGbzdzZ1NHay1SX2pmNEs0VGlIRjNnak9QYUdhRlJlamvSAZcBQVVfeXFMTXdXTXU2ZVZpWnZpSmxmdklSZGVYRVFFU3pzYnVlLTJXeFZWTVdqUHpRVXQ3YUxwUG1tMTgtS0tCX0lnUkFRcmhjZGNXZHhaLWswbEpuUkN1dFFqVDd2d2ZDWU9UdkJhdHlQMkZJN3d4ZGpuMXJoWEpkeDhVZEsxMXl1Tndxd19FMjZCOGw3OWQ2QUhsMEhvVQ?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "18:42",
-     "fecha": "2026-12-18"
+     "hora": "00:13",
+     "fecha": "2026-12-19"
     },
     {
-     "titulo": "La Unión Europea exigió a Irán el cese inmediato de los ataques contra buques mercantes en el golfo Pérsico",
-     "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOQlBXSjNUTzVCcEhGOHZoRUswRjAwYU5GZW96dHNzWTQxeVRnSFZjRHlpRF9VM1ZQV3p6ZG5oZjVDTm43VzJhN1Vsd3BXbHpNcm53c1RZZk44SFM3a1Y3Mkd3WTYzVDR3SUtVT0pKNmNrSXIxbTRWUnNIaXNMY3dmUFcybWRxMEVDclBXdmQ3dk1heU94VEZQWFFxdERPRkU1aWtvVEZGVFdaY2pSTG8xX1ltLW4zSUQ1MDVkanZhalBWTDZIV1VIbHhKNnJzOGVFTEpINFltY1YxdHEyWkhQeXFjX2VUZ1g5NWdKamF30gGIAkFVX3lxTE41VWF0aUczSmxqLWV5UmdnRjhTaTlIbTAtdjJvUGd4djRRZXkxbURRWFZGZnZEdDAzanNYdE9PcDl3SHdpSFFEaWNBUmtYSTBMb2tFdk5rbjJoM25Ob0RBWkdEaFFieWRoUm5JMGxJMVl3OFFkbkkzZnBINy11MUk1bmFUajNyNTExcVpSaDE5SVFPMlZ6NDN6Yng2UUtRQmtrR3hUbHNpZzZwX19Edk5xWFB2eXZrcFVfS3hBSjZqX1ZKcm4wZVVPMFlZTTBfZWEzZ0tZVmd0RThpYUFJQXpmbExiOUFKSzdORE5YWVR0dTEwSXZseTdxeE1HYk95OGJkTHNEdC0tLQ?oc=5",
+     "titulo": "Ömür Budak, embajador de Turquía: “Nuestra industria de la defensa es dinámica y competitiva en el mundo”",
+     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNYVNPeElYVE4wdnE4SHA0bGluMER3QlRhZFNsVWl5Z29HVXR0TGVBU2Mxb3FNOXlVNW85aWRhMmt2WmdteTNOM3pqa044dS1iU0F2bHo2dXBJMGoyb09qSXkzd21SVzJhUF9rRzhkbmUwUERMSE1Hb2RrTEZyUlhCSVMxUnhtaFZqQVhwVk51bFF0c2N5dWpmRTREa1pzWkxOR3VucjlBOVhzSElOQlZlSmNvd1M2eWtNT2ZSRG95emRzOExoOWNqa29wRWRNN0IzOHUzazJmM0vSAfMBQVVfeXFMTWZUV3ItNzZYU0EzUGJ1cVdESjZqeG1YczdScUR0ZEt0YW1RMHktTXRZTjZVX01aV25XS0hhcm9OcnVya1RpSXp5WEhUNEFGVlpuNzh5UkRuVldmVzdwazFoU2h5eVZybTRhWHNKLXhFTU5GbnlKT053UmJva0xLdXBXZEVXcUI2MnczMmFWMDljZm5ZbW9lb0hsQkdnNm1pWDhLSnUwRmRiVmFhM2VaUUJPNzhhSjdXemtuZTM3VkNRVFNzb3huaFhfTU9ET2ZZN3BwOVB3UmFjMXlZcE4xaHpJcU1Pd1doQ21yclE2MVZYQVNJ?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "16:09",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Estados Unidos calificó de \"inexacta\" la versión difundida por China sobre los comentarios de Donald Trump acerca de Taiwán",
-     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNelFJcGJBREJJQkFBaHlSYmhuRkdHUUk0c3dZVDNvRGxmMmNFeDhsMWd2bDdEMGVDWjVUMkJ0bEFXSFpIUXFYcW1yM2ZQN1F1N2F3SGpGNE9FRHVQTVJqMUxZWWRpeHdTUy1STUJMWGZrY2gwcEFMNkYzWlJvWXkyRVVSV1RDamhOc3Y2dzBrbjZhbmh1MjVGcG5sY1FZWXBBVG9TQjJlMkNCTkMzMnVuUmRVc2dVWTBmN3kxdkk5eUxXMWV5elNjZWphVWc4U3NRX3VOWl93ZXh4anRfZ0x5UHN3WFVtanZabHdySDR2Z01salQxNC1MSHcyTTM5U2Q20gGbAkFVX3lxTE1QQ2NzbDRPNmw5WTkxeEZkNEhBOE1kTmFJb2ZpS3JMVzdELV80dXBCUndsalA2d0FZY0NfYnNXaUhiN29ET2M2T081Q1FldVdzdldIWXlyNGhYQ2tPeUdIb0dLazRNQVBaTm53NmpCNm1vSmlBWmd4XzQtdXZVZmpianp0dXFBdUZJeHNpdmZUZjZORUlia1BkNmp6MThfSFBiTFloQTBCeHpYTkstQ1BCRU5NRTNlQ00zSUdvTWVhMUM2RjBiVHZSVWFoSWR0TnhkRjFFemZQWm54T29fcU9DbzhVcDV6cmwxd1Jaa0NnVndLVkkxR0t2WXdzQm41X2hsWnQzWHFaYnVUNFo1N0tndW9wb1FRSFdPOFE?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "15:13",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "La advertencia de una consultora global sobre lo que puede pasar en Haití si las tropas salvadoreñas se retiran",
-     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOcl9Memo0Zi1YV1RGMVVVbGxhNGJwbmQ4LUVxT1d0RHJ6ak5OYUVSWWZYMVpXZXhEX01VdUlNMnRQVnFEQXBYWHNpT3NJOGRkWTBtN2xFYkRnVm4yRjg1ek1Fd0JmLWNsczRqeVhrV1VjLTg5ajYzd2J3Sl80VUVscVJVUUp0ZXFjQ01vcl9UOUJkb01WRDRBbVd0eVA2Uk53RElGWjVrai1OT0ZKTWxEeE5wLVRHV2dONVFzWGwxWWkyNHNxOE0weTg4dHNWck1JSi1aX1BJbGVjRHc3Q2t6RjN0a3N3dTdjdUQzLUcyWW3SAYsCQVVfeXFMUFl3NFFwOC1tY3JlX21yMUp5MkpfVVJsa24zblJEdDVtWl91UzdhWGd1ZGs1c2FYZXhoUTZlZWYzYmF6NklJdW5nMUdmUnJKQnlFZkF3bm52WU1JM0ExQV9KZVVyRDA2dVNSUWpaenp5TU82TGpGUGRjTmw1Nk5DVnBnSWh1U1lWN1F6bXdDLWZlTXZTeFJvUUpvdnB4NVd3TjdvS25RUnJBeERVOTZzR3pDY0tMX29rTWF0TlpKYTZxanNGQjRZNUVaNmU1SnVIdXFaVUR6QXlnOXU4MnV5MS0wUkRPZ1ZXZnNiUE1KekFOZkFjem9SWFBZWWlIYVRjWXQ5QldjUTY1Z05N?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "13:41",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Gadi Eisenkot anunció una presencia militar prolongada de Israel en la Franja de Gaza",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNOXBsX18xLW9PbVpIb1FCUDBqdER2ak5VVUJmMnJuWm5ZYkdzVE94d3VyQU5EekJJUFRJSWxrYVhwMTdJNlRnLXRiVVUzclkwNy1XdDgyVVJ6YlM1RkZOTmNYM0RJWmcxNzhsQ01ZUVY5V0w2dkN1c1RfTlotY2JTaVhJMXZXVDkyRHVkUlUtVzRLSjI5dDQxN08zY1JBMWdSVVZmZXlKd2c4UUwyRjNrMUZ3S0toMEh5aEU5d1M3d2Rvc2ZwOVhtT3F1aW1XRkZh0gHrAUFVX3lxTFAyUkNKeUdLenN4emhpdHZrRWhiTVp3UmNGS2JLci11V1lSUXZVS2FiRnBmcE5jZkJWOTVuQm40aHVNSDQ1a1lSMThXcjBxYzk1N3Eyc05lcWtpd3ZJOTRQaER5eF9TZndlRy0zVkVURTRCNVotQ1JMT2hETGV6V1Q3SnJlVWMzTTkxN05md0pQZnExYmVXMVFyVUdpdi03Si1JVG85dWpDak9Mc3NNT08xZkxzM1FYVlNiNEtBcUp5ZEpTQ0VaTWU4YUwyN2VzQ1FXRDV1d3c1WTdtemN2SFh4cTdxTHFtaHBqOVE?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "12:36",
-     "fecha": "2026-12-18"
+     "hora": "00:09",
+     "fecha": "2026-12-19"
     }
    ]
   },
   "idolos": {
    "piezas": [
     {
-     "titulo": "Samuel L. Jackson cuestiona a Marvel por no aparecer en las últimas películas de ‘Vengadores’: “Ellos saben cómo me siento al respecto”",
-     "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxORGh2Rmg3VFdpRHFiUExWMUI1YnA0ZXhIYW9LM3JiVUYxX2tFNTJrQldUc0JLX2otRk1aTERDOFFlSVljWlRTZjkxbHVGYjhtNmJpRm9oOENqc1hEeU81MGdGNlF6M05KVmsxdlFJMHFzaVMxX05yMjlnVmpTcDhnZVNWMmNPMEtUYkFHZ2R4cmZObGtZWThBVkMzRllEQWpIeHIwUjg5MVd5R1M3Q21vUWRqaWprNEVqMlllOGV3YjJ1TVRkcnM0U1gtS1pPRkZyX2ppRWZ5VlY0MkNLTzhPazVndUIzUnBlczJ2QVM0TlFTazFWdERtVERqc3kycXgxeE1MNmo3ZDNSdWM2?oc=5",
+     "titulo": "El gesto desconocido de Messi con Ángel Correa y el deslumbrante torneo en el que el jugador de River fue ungido como su “sucesor”",
+     "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPWVo3M0lOc2p6SlliNE0xbmRpdGxPdnlHU1hhV2xWRUhQTmdhMW5nQ1EzTDNyTzVRaEJsZFRZLTJtWXk1NmRVT2NwSXhyWURmWEJjOFVWV2huM29oZGZvMC01M184UU13QTJhRkM1UERmbF9BcWFIVmMxdHZLdVZUUHk1c1BZdVJ0YklNWGlMTFc4SWF4MWUtaldVZy1ISDBNdjhkSHRaZkt3OWtSVDdLbzdzSVhKb2t2OXBXSk5vUHctbDBMcVN0QnRGNXd1R3V3bGFvNWQ3NnJ2ckd5SHdRWVRTQ0paM3VjWlQySFpmRzlKOW9kb2lqNUdYelAxMnRmWDM00gGeAkFVX3lxTE9MNFdnX0FHTWxMZjhBLWVmcGRHVHNoOHBHNTRtYi11LUx6YUNSa1l5TS1tQTktRWcxblViendZN1JFcHdodElYY0JBUGdiYzM5bUxNRWc3R3Ntd2FJYUNCM1dBalBweDdYZFhhTno0Yld2QTBNNEJDek0yTXdsd2pReGx5UnBnMm0tTm5oYmZMTG9jcWxLdUdwU3JORm54LW5IZXQtUlMxOVpFeXhrOVM3M0JmdUJYZjVjdUpjQWNjR3dIVERXT3hZSE94VUhKRERib1R3cjhDSzJ2WmozX0plM21FaUphVlpWeTNEYXJDX0tFRjdFZldrZF9Ucl9wYkxkNGc2d09yVnJfTmphQkYxTVlBcXB6WFhuZi1kQXc?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "23:38",
-     "fecha": "2026-12-18"
+     "hora": "00:04",
+     "fecha": "2026-12-19"
     },
     {
-     "titulo": "¿Romperá récord histórico? 'Avengers: Doomsday' ya suma 318 millones de dólares en taquilla mundial",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQSW9WS1J6eUZ1YUJWY0JTR3NrdTg1NkpJTmY5R0VLUDQ0WEhRUV9IZnZjcW1lOVBROHZTSUN1M2hfdDgtU2dxRXBfazJ4VnFwUTVndVBVYUhuQUdVMGl1ZS1XbTc5WmlsbTJZMzVhY0lEcTYwLTNWUmdJWU9JVkctRUR3ck9pOHFVd21rTFpWVFpuQdIBkgFBVV95cUxOR1hzLVBfOExDMmZCb25EcjR2dzlEUVFRRXB3M1hjcC16eTEweXU3QTU0MWxDQ05JdnBLaXhYS2szMmxOOExWMXVfc1R6MXpmRjdDMzV3VUlvbHptX2hvVDdUM2gxdVZGTVluNEpUSERlNjF3U3VqUWJlZzVNTVBnelVzNVd1aEFhZjZQaFZyMXY0QQ?oc=5",
-     "fuente": "Milenio",
-     "dominio": "milenio.com",
-     "hora": "20:25",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Muere Pat Vegas, cofundador y bajista de Redbone, a los 85 años; su música sonó en el Universo Marvel",
-     "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPbll1akFQNFBjNG9VT0dNRW81blNISHpyMHl3SkZ6RmljQ3BaakFydVJVQUxVRWZxZGV5eDluU21Ed3h4dmpaLWxUUGpfNFgyS05BSFhxLW5jYktwcXdvdC12bWRtWGJRcHhQTC11X2xGVUlsbm5jY3ZKQno1MWJKSEdaZ3VxbWUtczZ3N2pLWnZiNFhZVk1JWmZtQVk3SzM4bWU2RGY1T0tGcmFDdUl3RTFkUklWQnJJNEdxZTZFaExER3JzMEV4dlFsckV0YmlVaGRDOWxDaU5YUDNBRzhGQTcxSDVnSFpiV3Q4?oc=5",
-     "fuente": "El Financiero",
-     "dominio": "elfinanciero.com.mx",
-     "hora": "19:57",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Tenoch Huerta confiesa que no sabía nadar cuando obtuvo el papel de Namor: los desafíos que enfrentó antes de ser una estrella de Marvel",
-     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNVXJINmdtOVpfeTJqbjlGMW1FaTJubEVoQnFGUGpDMm9iZVBRWlkwMXY5ekQ3SmdEeHhDVkxwQU1Ud0hodVdOT2lBWUtlZFktSE4yRGZ0aHhEYzZ2bTlOLVlZWkJHaDdiS0pYQnRzQmNOR09pclpDMEI0dThsYk1ST3BsM29BTXpudkk4WHcxZ3p4VnpfRW43ZDlsY3VxT1FBbWpKVkY2dGkyWnNHX2txM3J3OHVMbW9ZSHA2Qi0xX2tSQ1ZVSXNRSTJDZzZwQ2F3YlBrMW85Zk5IX3g2Qlg5RGhLd2pQUlBvYXdpN25Bajl2dFQxVDQxaVFkV2hxWXRDTGQzVEQ5U3F1d9IBpAJBVV95cUxNd2ZMRDdfVEJFU2NQV0I4VDJDTnhVMmZnTU9YZGR5OTRXLU5vSmZ5aWRERmlVMFBEMHBRRERvdXFjTWE1N3JpaE5RM0t4UUZDUFAyell4cmdzbVhtMDdBaHVHVFpUei1yTGFEakdKSzE0MEpYdHJnRHgtVnZQSjBzR0ZicTFfVU1pb1BTX0JsRmVsaEYwU0Y5RU5XdWxlWlBuWE10UVlFcUZTYllwX3ZWZUZoUkxicktpZEVDRWxiS2tBTURpOE1qYnJ4Y0dkS2xDNjMtNkwtUktzQzZ5cF9iT1F2dlBNQXVoeU8zOGY2VmFPZ1RZSTdKalFRTTNwbVdDbXRabFhnX1I0N3pBWFRjMkI0TUt1N0F0UERCQVl6d0FpR0Na?oc=5",
+     "titulo": "Crítica de ‘Vengadores: Doomsday’: Marvel se traiciona a sí misma en un desfile de tramas inconexas, personajes irrelevantes e imágenes peligrosamente cercanas a la IA",
+     "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQRFpHbUJ0QVVlLWN5R2dQZl9pakhVVHotbmFLRkcwTXdkYnlJQjJyb3UyUW5kTjdUekZSYlgwcXVIYUR5WUstOGpZakVwQkxaOFZaeldCVG9fSUt2a1loX1k5aUlia05qaVVjdmFVVW5vdjFpQktxYndOLVRheHpUQmpPTXkwOVFWLUY3aF9zV090Q0VyR0dtc0dIaDdydkpndE16MGI3UHNEQ0VZQXdCOWpCMzZKVWkydFpRT20yQWppQTNlTjg1cjZrX1BleF9PdGE1NjBnUlZ4T2NINVkxSFZGMEtfaXUxOERkeGR3MGlBVW9SbHRhZUJQRk1MVFQyUGd4dFY2c0xRVnlWZlZEcDdwWmpxYTk2ZlJVbjBBX3hkM0w2aFNmNk8xVmZjU0p4eGxwOGhsZXjSAdMCQVVfeXFMT01YRnI1bHVzMnZqMlVjb3E1ZkdvWkFCZURXSjM1Ym1vNGN3bjk1WHFUOFhVQkdhTkg2c3ZhT1hSVFNoTWdHU1Qzd1V3dWxSUVpzR3NtYUh3YjMxYmFCQ3dlYXFiMThwUTBrX0ZsLU1TMEhyUTF3V3A4X0ZRbm9RVjFMZWo5T25OSnZSMmh5cmpyV0c5S0Q3NnoxVllycUF4YTJpRFZMd1VKM2k2ODFzTkxER0Zfcm5iNmt3Z3VxNnEwZkVRcDFmaGFTZThQWEtSbGhVSUFKZDhjLXJyMERndE4tZ3Fqd0J1UnBLeFM1a2UxaFVMWFkybFd0WnJGVE5FZGlSQzg1TC1vbUUzQXhtNEllSzVwSENxemhXalVReDg5bXQ5b2g0VFpGQkVyLWJLTXpjYVNRYmpZSTd2ZllXQUNveUxoWl82alR4QUVZSTR6QW5B?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "18:39",
-     "fecha": "2026-12-18"
-    },
-    {
-     "titulo": "Los hijos de Shakira se hacen presentes en el universo Marvel: acaparan miradas en la premier de Miami",
-     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOd3VERGU3OHM2eng1c2FkdVY4X0VsQUxIci1rZHpqWTdlWW9FX3BJbG9BZW1TbW5LMWlDbmpTekRIV2h4bS1jcG1Hc0ZTNjBXX0Y2NmZnV3JScmlyOXZGUjAxSVhpZm5VZHFXUUNEQzhEaHJWb01NWHo5QXBBMTIwaDJpVWJaWWJDWURSSlM0bXZBRE5aQzJLMWRHQ3lMelptdTZGcDNsWEVCRzlKUm10TjYwX250MzNkMkh3NnhVeUtydHdXYzNsTEdRRnY5QUF0YWVmS0dpTWN2d1A0MmNQMFc2WXVvNFBJOEt0dUtfN01jNUE?oc=5",
-     "fuente": "El Universal",
-     "dominio": "eluniversal.com.mx",
-     "hora": "17:15",
-     "fecha": "2026-12-18"
+     "hora": "00:00",
+     "fecha": "2026-12-19"
     }
    ]
   }
  },
  "fallos": [
   {
+   "tema": "ia",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=%22inteligencia%20artificial%22%20OR%20OpenAI%20OR%20Anthropic%20OR%20Nvidia%20OR%20Gemini%20OR%20Claude%20IA%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22artificial%20intelligence%22%20OR%20OpenAI%20OR%20Anthropic%20OR%20Nvidia%20OR%20AI%20chips%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "items_hoy": 0,
+    "errores": []
+   }
+  },
+  {
    "tema": "finanzas",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=Wall%20Street%20OR%20bolsa%20OR%20mercados%20OR%20acciones%20OR%20Nasdaq%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=stock%20market%20OR%20Wall%20Street%20OR%20Fed%20rates%20OR%20earnings%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "items_hoy": 0,
+    "errores": []
+   }
+  },
+  {
+   "tema": "economia",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=inflaci%C3%B3n%20OR%20%22Banco%20de%20M%C3%A9xico%22%20OR%20PIB%20OR%20empleo%20M%C3%A9xico%20OR%20econom%C3%ADa%20mexicana%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=inflation%20OR%20%22Federal%20Reserve%22%20OR%20%22jobs%20report%22%20OR%20GDP%20OR%20%22interest%20rates%22%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "items_hoy": 0,
+    "errores": []
+   }
+  },
+  {
+   "tema": "politica",
+   "piezas_hoy": 1,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=aranceles%20OR%20Trump%20comercio%20OR%20gobierno%20mercados%20OR%20Congreso%20econom%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=tariffs%20OR%20Trump%20trade%20OR%20Congress%20economy%20OR%20sanctions%20markets%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "items_hoy": 1,
+    "errores": []
+   }
+  },
+  {
+   "tema": "mundo",
    "piezas_hoy": 2,
    "intento": {
     "consultas": [
-     "https://news.google.com/rss/search?q=Wall%20Street%20OR%20bolsa%20OR%20mercados%20OR%20acciones%20OR%20Nasdaq%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+     "https://news.google.com/rss/search?q=mundo%20OR%20global%20OR%20China%20OR%20Europa%20OR%20guerra%20econom%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=world%20OR%20global%20markets%20OR%20China%20OR%20Europe%20economy%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=mundo%20econom%C3%ADa%20OR%20pol%C3%ADtica%20internacional%20site%3Adw.com%20OR%20site%3Aefe.com%20OR%20site%3Ainfobae.com%20OR%20site%3Abbc.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
     ],
-    "items_hoy": 12,
+    "items_hoy": 2,
+    "errores": []
+   }
+  },
+  {
+   "tema": "idolos",
+   "piezas_hoy": 2,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20box%20office%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
+    ],
+    "items_hoy": 2,
     "errores": []
    }
   }
