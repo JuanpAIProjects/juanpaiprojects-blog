@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-18T08:11:00-06:00",
+ "actualizado": "2026-12-19T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-17",
-  "pregunta_es": "Inviertes $10,000 a un interés compuesto del 10% anual y no tocas un solo peso. ¿Al cierre de qué año tu saldo supera por primera vez los $20,000?",
-  "pregunta_en": "You invest $10,000 at 10% annual compound interest and never touch a cent. At the close of which year does your balance first pass $20,000?",
-  "tema_es": "Interés compuesto",
-  "tema_en": "Compound interest",
-  "opciones": [
-   {
-    "en": "At the close of year 7",
-    "es": "Al cierre del año 7"
-   },
-   {
-    "en": "At the close of year 8",
-    "es": "Al cierre del año 8"
-   },
-   {
-    "en": "At the close of year 10",
-    "es": "Al cierre del año 10"
-   }
-  ],
-  "correcta": 1,
-  "explicacion_es": "Al 10% anual: año 7 = $19,487 y año 8 = $21,436. El saldo cruza los $20,000 al cierre del año 8: duplicar al 10% toma poco más de 7 años (la regla del 72 dice 7.2).",
-  "explicacion_en": "At 10% a year: year 7 = $19,487 and year 8 = $21,436. The balance first passes $20,000 at the close of year 8: doubling at 10% takes just over 7 years (the rule of 72 says 7.2)."
- },
- "fecha": "2026-12-18",
- "hoy": {
+  "fecha": "2026-12-18",
   "pregunta_es": "Una acción vale $200. En un año sube 50% y al año siguiente baja 50%. Sin meter ni sacar un peso, ¿cuánto vale al final de los dos años?",
   "pregunta_en": "A stock is worth $200. In one year it rises 50%, and the next year it falls 50%. Without adding or taking out a cent, what is it worth at the end of the two years?",
   "tema_es": "Subir y bajar no se cancelan",
@@ -42,6 +18,30 @@
    {
     "es": "$250 — gana 25%",
     "en": "$250 — it gains 25%"
+   }
+  ],
+  "correcta": 1,
+  "explicacion_es": "$200 sube 50% y llega a $300; de ahí baja 50% y queda en $150. Subir y bajar el mismo porcentaje no se cancela: la bajada se calcula sobre el saldo ya crecido.",
+  "explicacion_en": "$200 rises 50% to $300; from there it falls 50% to $150. Rising and falling by the same percentage does not cancel out: the drop is computed on the already-grown balance."
+ },
+ "fecha": "2026-12-19",
+ "hoy": {
+  "pregunta_es": "Inviertes $100,000 en un fondo que no se mueve en 10 años (rinde 0%), pero cobra una comisión de 2% anual sobre tu saldo. Sin meter ni sacar un peso, ¿cuánto te queda al final de los 10 años?",
+  "pregunta_en": "You invest $100,000 in a fund that does not move for 10 years (0% return), but charges a 2% annual fee on your balance. Without adding or taking out a cent, how much is left after 10 years?",
+  "tema_es": "La comisión también compone",
+  "tema_en": "Fees compound too",
+  "opciones": [
+   {
+    "es": "$100,000 — si el mercado no se mueve, tu dinero tampoco",
+    "en": "$100,000 — if the market does not move, neither does your money"
+   },
+   {
+    "es": "$81,707 — la comisión se comió 18.3%",
+    "en": "$81,707 — the fee ate 18.3%"
+   },
+   {
+    "es": "$80,000 — pierdes exactamente 2% por 10 años",
+    "en": "$80,000 — you lose exactly 2% times 10 years"
    }
   ]
  },

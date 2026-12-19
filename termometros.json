@@ -1,21 +1,19 @@
 {
- "fecha": "2026-12-18",
+ "fecha": "2026-12-19",
  "hora": "06:40",
  "fed": {
   "evento": "Decisión de la Fed, 27 ene 2027: alza de 25 puntos base",
-  "kalshi": 80,
-  "polymarket": 82,
-  "divergencia": 2,
-  "hora": "04:58",
-  "fuente": "Kalshi y Polymarket, lectura automática cada 10 minutos",
-  "kalshi_crudo": 82,
-  "polymarket_crudo": 83
+  "kalshi": 82,
+  "polymarket": 83,
+  "divergencia": 1,
+  "hora": "06:40",
+  "fuente": "Kalshi y Polymarket, leídos por Antes de la apertura de hoy"
  },
  "miedo": {
-  "vix": 23.77,
+  "vix": 20.38,
   "escala_max": 100,
   "hora": "06:40",
-  "fuente": "FRED (serie VIXCLS), dato del 16 dic, vía la Terminal de la casa",
+  "fuente": "FRED (serie VIXCLS), dato del 17 dic, vía la Terminal de la casa",
   "zonas": [
    {
     "hasta": 15,
@@ -36,8 +34,8 @@
   ]
  },
  "recesion": {
-  "spread_pp": 0.18,
-  "fecha_dato": "2026-12-17",
+  "spread_pp": 0.17,
+  "fecha_dato": "2026-12-18",
   "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
  },
  "valuacion": {
@@ -50,8 +48,8 @@
   "ruta": "testfol"
  },
  "credito": {
-  "spread_pp": 3.89,
-  "fecha_dato": "2026-12-16",
+  "spread_pp": 3.71,
+  "fecha_dato": "2026-12-17",
   "fuente": "FRED (ICE BofA US High Yield OAS, serie BAMLH0A0HYM2)",
   "zonas": [
    {
