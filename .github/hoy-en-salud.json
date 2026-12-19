@@ -1,15 +1,17 @@
 {
- "estado": "OK",
- "sello_temas_hoy": "2026-12-18 19:55 CST",
+ "estado": "FALLÓ",
+ "sello_temas_hoy": "2026-12-18 23:52 CST",
  "fecha_temas_hoy": "2026-12-18",
  "piezas_hoy_por_tema": {
   "ia": 5,
-  "finanzas": 5,
+  "finanzas": 2,
   "economia": 5,
   "politica": 5,
   "mundo": 5,
-  "idolos": 4
+  "idolos": 5
  },
- "temas_cortos": [],
- "recibo": "las 6 secciones traen ≥3 piezas de hoy (2026-12-18); sello del archivo: 2026-12-18 19:55 CST"
+ "temas_cortos": [
+  "finanzas"
+ ],
+ "recibo": "la fuente respondió pero estos temas no juntaron 3 piezas verificadas de hoy: finanzas (conteo: {'ia': 5, 'finanzas': 2, 'economia': 5, 'politica': 5, 'mundo': 5, 'idolos': 5}); el Centinela lo levanta como crítico el mismo día"
 }
