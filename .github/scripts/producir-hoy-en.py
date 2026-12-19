@@ -461,7 +461,7 @@ def publicable_es(p):
 
 BITACORA = RAIZ / ".github" / "fuentes-bitacora.md"
 
-def asentar_bitacora(ahora, temas_ok, fallos, recibos_ruta):
+def asentar_bitacora(ahora, temas_ok, fallos, recibos_ruta, extra=()):
     """Bitácora compartida de fuentes (PUERTA UNIVERSAL, 17 dic
     2026): cada corrida deja su línea por tema con el estado de sus
     rutas — LEÍDA (juntó ≥3), LEÍDA POR ESPEJO (llegó por una ruta
@@ -491,7 +491,7 @@ def asentar_bitacora(ahora, temas_ok, fallos, recibos_ruta):
     if BITACORA.exists():
         previas = [l for l in BITACORA.read_text(encoding="utf-8").splitlines()
                    if l.startswith("| 20")]
-    todas = (previas + lineas)[-240:]
+    todas = (previas + lineas + list(extra))[-240:]
     BITACORA.write_text(encabezado + "\n".join(todas) + "\n", encoding="utf-8")
 
 def main():
@@ -640,6 +640,52 @@ def main():
             piezas_out.append(q)
         temas[tema_b] = {"piezas": piezas_out}
     sello = ahora.strftime("%Y-%m-%d %H:%M")
+    # TEMAS CONSEJO (19 dic 2026, ampliación de Juanpa): «Hoy en
+    # finanzas personales» y «Hoy en motivación» NO son temas de
+    # noticias — su materia prima es el BANCO EVERGREEN de la casa
+    # (bancos-hoy-en.json en la raíz del repo: los 10 conceptos del
+    # dinero de la Biblioteca y los 20 lemas de Juanpa). Rotación
+    # DETERMINISTA por día ordinal: cada día salen 3 piezas del
+    # banco con desplazamientos fijos, sin repetir dentro del ciclo
+    # completo (10 días finanzas, 20 días motivación) y sin que
+    # Muse gaste un token. La primera pieza es la del día (tip /
+    # principio). REGLAS DURAS: análisis siempre general, jamás
+    # casos reales de Juanpa; motivación sin humo ni gurú; y si el
+    # banco falta o viene corto, el tema FALLA con recibo — jamás
+    # se inventa un tip para rellenar.
+    lineas_consejo = []
+    try:
+        bancos = json.loads((RAIZ / "bancos-hoy-en.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        bancos = {}
+        print(f"BANCO NO LEÍDO: {e}")
+    ordinal = ahora.date().toordinal()
+    for tema_c, fuente_dia in (("finanzas-personales", "Tip del día · Banco evergreen de la casa"),
+                               ("motivacion", "Principio del día · Los 20 lemas")):
+        banco = bancos.get(tema_c) or []
+        if len(banco) >= 3:
+            n = len(banco)
+            pasos = (0, max(1, n // 3), max(2, 2 * n // 3))
+            idxs = [(ordinal + s) % n for s in pasos]
+            piezas_c = []
+            for j, ix in enumerate(idxs):
+                b = banco[ix]
+                piezas_c.append({
+                    "titulo": b["titulo"], "titulo_es": b["titulo_es"],
+                    "url": "https://juanpaiprojects.com/",
+                    "fuente": fuente_dia if j == 0 else fuente_dia.split("·")[1].strip(),
+                    "dominio": "juanpaiprojects.com",
+                    "hora": ahora.strftime("%H:%M"), "fecha": hoy,
+                    "resumen": b["tip"]})
+            temas[tema_c] = {"piezas": piezas_c}
+            lineas_consejo.append(
+                f"| {sello} | hoy-en | {tema_c} | LEÍDA | banco evergreen de la casa: rotación día ordinal {ordinal}, piezas {idxs} de {n} (sin repetir en el ciclo) |")
+        else:
+            fallos.append({"tema": tema_c, "piezas_hoy": 0,
+                           "intento": {"errores": [f"banco evergreen no disponible o corto ({len(banco)} piezas) en bancos-hoy-en.json"]}})
+            lineas_consejo.append(
+                f"| {sello} | hoy-en | {tema_c} | SIN SEÑAL CON PRUEBA | banco evergreen de la casa: {len(banco)} piezas leídas de bancos-hoy-en.json (se exigen ≥3) |")
+
     # FUENTE CAÍDA DEL TODO (18 dic 2026): si NINGUNA ruta de NINGÚN
     # tema trajo una sola pieza utilizable (transporte caído en
     # bloque), NO se escribe el archivo: pisar el bueno con un vacío
@@ -665,7 +711,7 @@ def main():
         "cache_traducciones": _cache_traducciones,
     }
     SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
-    asentar_bitacora(sello, set(temas), fallos, recibos_ruta)
+    asentar_bitacora(sello, set(temas), fallos, recibos_ruta, extra=lineas_consejo)
     for tema, datos in temas.items():
         print(f"{tema}: {len(datos['piezas'])} piezas de hoy")
     if fallos:

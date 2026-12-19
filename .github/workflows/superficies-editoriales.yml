@@ -35,7 +35,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Producir «Hoy en…» (7 temas × ≥3 piezas de hoy)
+      - name: Producir «Hoy en…» (9 temas × ≥3 piezas de hoy)
         id: hoyen
         run: |
           set +e

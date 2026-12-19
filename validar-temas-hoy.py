@@ -34,7 +34,8 @@ from datetime import datetime
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
-TEMAS = ("ia", "tecnologia", "finanzas", "economia", "politica", "mundo", "idolos")
+TEMAS = ("ia", "tecnologia", "finanzas", "economia", "politica", "mundo", "idolos",
+         "finanzas-personales", "motivacion")  # +2 temas consejo (19 dic 2026): tip/principio del banco evergreen, no noticias
 MINIMO = 3
 
 # LISTA BLANCA DE FUENTES (16 dic 2026, auditoría de frescura — registro
@@ -62,6 +63,7 @@ DOMINIOS_PERMITIDOS = {
     "sec.gov", "banxico.org.mx", "inegi.org.mx", "gob.mx", "gov.uk",
     "anthropic.com", "openai.com", "blog.google", "microsoft.com",
     "nvidia.com", "apple.com", "meta.com", "aboutamazon.com",
+    "juanpaiprojects.com",  # banco evergreen PROPIO (temas consejo, 19 dic 2026)
 }
 
 

@@ -38,7 +38,7 @@ hoy = datetime.now(MX).strftime("%Y-%m-%d")
 # 19 dic 2026: el productor ya NO publica temas cortos en `temas`
 # (viven en `fallos` con su recibo) — el tablero cuenta los 7 temas
 # esperados: un tema ausente de `temas` es un tema corto, nombrado.
-ESPERADOS = ("ia", "tecnologia", "finanzas", "economia", "politica", "mundo", "idolos")
+ESPERADOS = ("ia", "tecnologia", "finanzas", "economia", "politica", "mundo", "idolos", "finanzas-personales", "motivacion")
 cortos, npiezas = [], {}
 for tid in ESPERADOS:
     t = temas.get(tid) or {}

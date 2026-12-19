@@ -741,6 +741,8 @@
     { id: "economia", nombre: "Hoy en economía", desc: "Inflación, empleo y crecimiento: los datos que explican el rumbo del dinero." },
     { id: "politica", nombre: "Hoy en política", desc: "Política solo cuando mueve dinero: decisiones, aranceles y leyes que pegan en mercados y bolsillos." },
     { id: "mundo", nombre: "Hoy en el mundo", desc: "Hechos globales solo en cuanto pegan en la IA, las finanzas o la economía." },
+    { id: "finanzas-personales", nombre: "Hoy en finanzas personales", nombreEn: "Today in personal finance", desc: "El tip del día para tu dinero, desde el banco evergreen de la casa: conceptos que sí se aplican, en general y sin casos de nadie. Contenido educativo; no es recomendación de inversión.", consejo: true },
+    { id: "motivacion", nombre: "Hoy en motivación", nombreEn: "Today in motivation", desc: "El principio del día de los 20 lemas de la casa, con su aplicación concreta. Sin humo, sin gurú: sustancia que se puede hacer hoy.", consejo: true },
     { id: "idolos", nombre: "Hoy en ídolos", desc: "Bad Bunny, Messi y Marvel por sus números: el negocio detrás de los ídolos." }
   ];
   function temaDeNota(texto, temaCampo) {
@@ -829,8 +831,9 @@
         '<p class="tema-desc">' + tema.desc + "</p>" +
         '<ul class="tema-notas">' + items + "</ul>" +
         '<details class="tema-detalle"><summary><span class="lg-es">Detalle</span><span class="lg-en">Details</span></summary><p>' +
-        '<span class="lg-es">Piezas verificadas hoy en sus fuentes vivas, enlazadas en cada título. </span>' +
-        '<span class="lg-en">Stories verified today in their live sources, linked from each headline. </span>' +
+        (tema.consejo
+          ? '<span class="lg-es">Del banco evergreen de la casa, rotado a diario sin repetir dentro de su ciclo; no es noticia del día. </span><span class="lg-en">From the house evergreen bank, rotated daily with no repeats inside its cycle; not today\'s news. </span>'
+          : '<span class="lg-es">Piezas verificadas hoy en sus fuentes vivas, enlazadas en cada título. </span><span class="lg-en">Stories verified today in their live sources, linked from each headline. </span>') +
         '<a href="' + esc(base() + "asi-verificamos.html") + '"><span class="lg-es">Cómo se verifica cada nota y de dónde sale cada dato →</span><span class="lg-en">How every story is checked and where each figure comes from →</span></a>' +
         "</p></details></article>";
     }).join("");
