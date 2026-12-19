@@ -15,6 +15,11 @@ Esta puerta reprueba (exit 1) si:
   2. «Hoy en…» (temas-hoy.json) trae, dentro de un mismo tema, dos
      titulares de la misma historia (similitud de tokens >= 0.22 o
      dos nombres propios compartidos).
+  3. «Hoy en…» trae la misma historia en DOS temas distintos
+     (19 dic 2026, segunda pasada: Bloomberg/China salió en
+     política y mundo a la vez). Una historia, un solo lugar: el
+     productor deduplica también entre temas y esta puerta lo
+     vigila sobre el archivo publicado.
 
 Uso: python3 check-sin-redundancia.py   (desde la raíz del repo)
 """
@@ -64,6 +69,17 @@ def main():
             for j in range(i + 1, len(ps)):
                 if misma_historia(ps[i]["titulo"], ps[j]["titulo"]):
                     fallas.append(f"temas-hoy/{tema}: misma historia {ps[i]['hora']} y {ps[j]['hora']}")
+    # 3. Entre temas: ninguna historia puede vivir en dos temas.
+    todas = [(tema, p) for tema, v in (temas_doc.get("temas") or {}).items()
+             for p in v.get("piezas", [])]
+    for i in range(len(todas)):
+        for j in range(i + 1, len(todas)):
+            (t1, p1), (t2, p2) = todas[i], todas[j]
+            if t1 == t2: continue
+            if p1.get("url") and p1.get("url") == p2.get("url"):
+                fallas.append(f"temas-hoy: misma URL en {t1} y {t2} — «{p1['titulo'][:60]}»")
+            elif misma_historia(p1["titulo"], p2["titulo"]):
+                fallas.append(f"temas-hoy: misma historia en {t1} y {t2} — «{p1['titulo'][:60]}»")
     if fallas:
         print("SIN REDUNDANCIA: FALLA"); [print(" -", f) for f in fallas]; return 1
     print("SIN REDUNDANCIA: OK — una entrada por historia en el río de hoy y en «Hoy en…».")

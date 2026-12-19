@@ -37,6 +37,23 @@ cero tokens de Muse en operación) y solo cuentan para el mínimo
 las piezas que la vista en español puede pintar en español: titular
 original en español o con `titulo_es` que pasó la puerta.
 
+CORRECCIÓN 19 dic 2026 (segunda pasada): la dedup por historia
+solo corría DENTRO de cada tema y la misma historia salía en dos
+temas a la vez (Bloomberg/China en política y mundo; AP/Nvidia en
+finanzas y política; Bloomberg/bancos centrales en economía y
+mundo). La casa prohíbe redundancia — una historia, un solo
+lugar: la selección de cada tema ahora se filtra contra las
+historias ya publicadas por los temas anteriores (en el orden de
+TEMAS) y cada tema que publica reclama las suyas. El tema que
+pierde una historia la repone con su siguiente pieza válida de
+las rutas ya corridas (y las rutas 32/33 si aún no corrían); si
+sin ella no junta 3, sigue la ruta FALLÓ de siempre, con recibo.
+El reclamo va en DOS FASES: primero cada tema asegura su mínimo
+de 3 y solo después, en una segunda vuelta, se rellena hasta 5 —
+la cuarta o quinta pieza de un tema (relleno) jamás le quita a
+otro tema una de sus 3 (cazado el mismo día: IA se quedó la de
+AP/Nvidia como quinta y finanzas cayó a 2).
+
 Escribe temas-hoy.json (JSON vivo: se lee del repo público en el
 navegador y está excluido del disparador de builds de Netlify).
 Un 429 de la fuente detiene esa consulta y se asienta; no se
@@ -99,6 +116,13 @@ TEMAS = {
     "politica": [
         ("aranceles OR Trump comercio OR gobierno mercados OR Congreso economía", "es"),
         ("tariffs OR Trump trade OR Congress economy OR sanctions markets", "en"),
+        # Ronda amplia 2 (19 dic, segunda pasada): con la dedup
+        # ENTRE temas, política perdió ante finanzas la pieza de AP
+        # que compartían y se quedó en 2 — las dos rondas angostas
+        # no veían la política dura del día (Trump/Kim Jong-un,
+        # DW). Esta ronda la pesca dentro de la misma fuente
+        # auditada, anclada en Trump/Casa Blanca.
+        ("Trump OR \"Casa Blanca\" OR \"Kim Jong-un\"", "es"),
     ],
     "mundo": [
         ("mundo OR global OR China OR Europa OR guerra economía", "es"),
@@ -459,6 +483,32 @@ def main():
     except Exception as e:
         cnbc_errores = [str(e)[:120]]
     temas, fallos, recibos_ruta = {}, [], {}
+    # Dedup ENTRE temas (19 dic 2026): historias ya publicadas por
+    # los temas anteriores de esta corrida, en el orden de TEMAS.
+    # El primer tema que reclama una historia se la queda.
+    historias_globales = []
+    pendientes = {}  # tema -> (vistas, base de 3) para la fase B
+
+    def elegir(vistas_t, tema_t, tope, excluidas):
+        pool = sorted(vistas_t.values(), key=lambda p: p["hora"], reverse=True)
+        # Fuera las historias ya publicadas por otro tema: una
+        # historia vive en un solo lugar de «Hoy en…».
+        pool = [p for p in pool
+                if not any(misma_historia(p["titulo"], t)
+                           for t in excluidas)]
+        claves_t = FILTROS.get(tema_t, [])
+        pertinentes = [p for p in pool
+                       if any(c in (" " + p["titulo"].lower() + " ") for c in claves_t)]
+        _pool = pertinentes if len(pertinentes) >= 3 else pool
+        sel = []
+        for _p in _pool:
+            if any(misma_historia(_p["titulo"], _q["titulo"]) for _q in sel):
+                continue  # misma historia, otro medio: no entra dos veces
+            sel.append(_p)
+            if len(sel) >= 8: break
+        for _p in sel:
+            traducir_es(_p)
+        return [p for p in sel if publicable_es(p)][:tope]
     for tema, consultas in TEMAS.items():
         vistas, intento = {}, {"consultas": [], "items_hoy": 0, "errores": [],
                                "rutas": {}}
@@ -486,29 +536,13 @@ def main():
                                f"error de transporte: {errs[0][:80]}")
             return len(vistas)
 
-        def elegir():
-            pool = sorted(vistas.values(), key=lambda p: p["hora"], reverse=True)
-            claves_t = FILTROS.get(tema, [])
-            pertinentes = [p for p in pool
-                           if any(c in (" " + p["titulo"].lower() + " ") for c in claves_t)]
-            _pool = pertinentes if len(pertinentes) >= 3 else pool
-            sel = []
-            for _p in _pool:
-                if any(misma_historia(_p["titulo"], _q["titulo"]) for _q in sel):
-                    continue  # misma historia, otro medio: no entra dos veces
-                sel.append(_p)
-                if len(sel) >= 8: break
-            for _p in sel:
-                traducir_es(_p)
-            return [p for p in sel if publicable_es(p)][:5]
-
         # Ruta principal: rondas ES/EN de Google News.
         correr_ronda("google-news", consultas)
-        elegidas = elegir()
+        elegidas = elegir(vistas, tema, 3, historias_globales)
         # Ruta 32 (Cable Mundial por Dominio) si la principal quedó corta.
         if len(elegidas) < 3:
             correr_ronda("ruta32-dominio", consultas_ruta32(tema))
-            elegidas = elegir()
+            elegidas = elegir(vistas, tema, 3, historias_globales)
         else:
             recibos["ruta32-dominio"] = "no necesaria (la principal juntó ≥3)"
         # Ruta 33 (CNBC RSS directo) si aún falta.
@@ -525,25 +559,39 @@ def main():
             recibos["ruta33-cnbc"] = (f"error de transporte: {(cnbc_errores or [''])[0][:80]}"
                                       if cnbc_errores and not cnbc_pool else
                                       f"ok ({n33} piezas del tema en el feed de hoy)")
-            elegidas = elegir()
+            elegidas = elegir(vistas, tema, 3, historias_globales)
         else:
             recibos["ruta33-cnbc"] = "no necesaria (rutas previas juntaron ≥3)"
         recibos_ruta[tema] = recibos
         if len(elegidas) >= 3:
-            piezas_out = []
-            for p in elegidas:
-                q = {"titulo": p["titulo"], "url": p["url"],
-                     "fuente": p["medio"], "dominio": p.get("dominio", ""),
-                     "hora": p["hora"], "fecha": p["fecha"]}
-                if p.get("titulo_es"):
-                    q["titulo_es"] = p["titulo_es"]
-                piezas_out.append(q)
-            temas[tema] = {"piezas": piezas_out}
+            # FASE A: el tema reclama solo su mínimo (3). El relleno
+            # hasta 5 llega en la fase B, cuando todos los temas ya
+            # aseguraron su mínimo.
+            historias_globales.extend(p["titulo"] for p in elegidas)
+            pendientes[tema] = (vistas, elegidas)
         else:
             # PUERTA 19 dic 2026: el tema corto NO se publica — vive
             # solo aquí, con el recibo completo del intento por ruta.
             fallos.append({"tema": tema, "piezas_hoy": len(elegidas),
                            "intento": intento})
+    # FASE B (19 dic 2026): con todos los mínimos asegurados, cada
+    # tema se rellena hasta 5 con lo que ningún otro tema reclamó.
+    for tema_b, (vistas_b, base_b) in pendientes.items():
+        propias = [p["titulo"] for p in base_b]
+        ajenas = [t for t in historias_globales if t not in propias]
+        completas = elegir(vistas_b, tema_b, 5, ajenas)
+        for p in completas:
+            if p["titulo"] not in historias_globales:
+                historias_globales.append(p["titulo"])
+        piezas_out = []
+        for p in completas:
+            q = {"titulo": p["titulo"], "url": p["url"],
+                 "fuente": p["medio"], "dominio": p.get("dominio", ""),
+                 "hora": p["hora"], "fecha": p["fecha"]}
+            if p.get("titulo_es"):
+                q["titulo_es"] = p["titulo_es"]
+            piezas_out.append(q)
+        temas[tema_b] = {"piezas": piezas_out}
     sello = ahora.strftime("%Y-%m-%d %H:%M")
     # FUENTE CAÍDA DEL TODO (18 dic 2026): si NINGUNA ruta de NINGÚN
     # tema trajo una sola pieza utilizable (transporte caído en

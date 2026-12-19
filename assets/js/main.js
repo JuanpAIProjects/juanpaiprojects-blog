@@ -1614,7 +1614,7 @@
       sello.textContent = (mandaBanda || edHoy) ? "Post del día" : (pvHoy ? "La Previa de hoy" : (anuncio ? "El día de hoy" : "Lo más reciente"));
       horaEl.textContent = " · " + fechaDiaLarga(fechaSello);
       titEl.textContent = titular;
-      var bajada = mandaBanda ? "" : (anuncio ? "La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Actualizaciones, Hoy en… y Mercados se actualizan a todas horas y cada sección trae su fecha y hora." : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || ""))));
+      var bajada = mandaBanda ? "" : (anuncio ? "La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Hoy en… y Mercados se actualizan a todas horas, el post del día trae su bitácora al día, y cada sección trae su fecha y hora." : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || ""))));
       if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }
       if (url) {
         if (/^https?:\/\//.test(url)) {

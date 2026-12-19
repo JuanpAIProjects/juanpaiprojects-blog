@@ -10,3 +10,21 @@ PUERTA UNIVERSAL DE FUENTES (17 dic 2026): toda fuente debida cierra LEÍDA, LE�
 | 2026-12-19 06:55 | hoy-en | politica | LEÍDA POR ESPEJO | google-news: ok (2 piezas nuevas) · ruta32-dominio: ok (2 piezas nuevas) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-19 06:55 | hoy-en | mundo | LEÍDA | google-news: ok (20 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-19 06:55 | hoy-en | idolos | LEÍDA | google-news: ok (3 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:04 | hoy-en | ia | LEÍDA | google-news: ok (7 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:04 | hoy-en | finanzas | LEÍDA | google-news: ok (4 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:04 | hoy-en | economia | LEÍDA POR ESPEJO | google-news: ok (2 piezas nuevas) · ruta32-dominio: ok (1 piezas nuevas) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:04 | hoy-en | politica | SIN SEÑAL CON PRUEBA | 2/3 publicables · google-news: ok (2 piezas nuevas) · ruta32-dominio: ok (2 piezas nuevas) · ruta33-cnbc: ok (0 piezas del tema en el feed de hoy) |
+| 2026-12-19 07:04 | hoy-en | mundo | LEÍDA | google-news: ok (21 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:04 | hoy-en | idolos | LEÍDA | google-news: ok (3 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:05 | hoy-en | ia | LEÍDA | google-news: error de transporte: "artificial intelligence" OR OpenAI OR A…: HTTP Error 429: Too Many Requests · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:05 | hoy-en | finanzas | SIN SEÑAL CON PRUEBA | 2/3 publicables · google-news: ok (4 piezas nuevas) · ruta32-dominio: ok (0 piezas nuevas) · ruta33-cnbc: ok (0 piezas del tema en el feed de hoy) |
+| 2026-12-19 07:05 | hoy-en | economia | LEÍDA POR ESPEJO | google-news: ok (2 piezas nuevas) · ruta32-dominio: ok (1 piezas nuevas) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:05 | hoy-en | politica | LEÍDA | google-news: ok (10 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:05 | hoy-en | mundo | LEÍDA | google-news: ok (21 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:05 | hoy-en | idolos | LEÍDA | google-news: ok (3 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:06 | hoy-en | ia | LEÍDA | google-news: ok (9 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:06 | hoy-en | finanzas | LEÍDA | google-news: ok (4 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:06 | hoy-en | economia | LEÍDA POR ESPEJO | google-news: ok (2 piezas nuevas) · ruta32-dominio: ok (1 piezas nuevas) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:06 | hoy-en | politica | LEÍDA | google-news: ok (10 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:06 | hoy-en | mundo | LEÍDA | google-news: ok (21 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-19 07:06 | hoy-en | idolos | LEÍDA | google-news: ok (3 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |

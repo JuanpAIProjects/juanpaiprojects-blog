@@ -613,7 +613,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     document.getElementById("principal-sello").textContent=heroeSello;
     document.getElementById("principal-hora").textContent=" · "+larga(heroeFecha);
     document.getElementById("principal-titulo").textContent=heroeTit;
-    var baj=banda?"":(anuncio?"La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Actualizaciones, Hoy en… y Mercados se actualizan a todas horas y cada sección trae su fecha y hora.":(edHoy?(edUsar.resumen||""):(pvHoy?(pvHoy.resumen||""):(edUsar.resumen||""))));
+    var baj=banda?"":(anuncio?"La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Hoy en… y Mercados se actualizan a todas horas, el post del día trae su bitácora al día, y cada sección trae su fecha y hora.":(edHoy?(edUsar.resumen||""):(pvHoy?(pvHoy.resumen||""):(edUsar.resumen||""))));
     var bajEl=document.getElementById("principal-bajada");
     if(baj){bajEl.textContent=baj;bajEl.hidden=false;}
     var url=anuncio?"":(banda?uhHoy.url:(edHoy?(edUsar.url||""):(pvHoy?(pvHoy.url||""):(edUsar.url||""))));
@@ -1202,7 +1202,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=96"></script>
+  <script defer src="assets/js/main.js?v=97"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
   <script defer src="assets/js/radar.js?v=3"></script>
