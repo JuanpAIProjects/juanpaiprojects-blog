@@ -10,19 +10,41 @@
 .tm-medidor { position: relative; height: 16px; border-radius: 8px; overflow: visible;
   border: 1px solid var(--borde, #D8CDB4); margin: 1.1rem 0 .35rem; }
 .tm-zona { position: absolute; top: 0; height: 100%; }
+/* Zonas por CLASE (19 dic 2026): el color de cada zona vivía en el
+   style inline de index.html y el tema oscuro solo podía
+   «arreglarlo» con un filtro brightness(0.55) que dejaba la barra
+   lavada e ilegible (1.0–1.6:1 contra la tarjeta oscura, medido
+   por fórmula). Ahora cada zona tiene clase y paleta propia por
+   tema; los hex de claro son EXACTAMENTE los de siempre. */
+.tm-zona.z-neutra { background: #E8DFC9; }
+.tm-zona.z-verde-suave { background: #BFD8C8; }
+.tm-zona.z-verde { background: #1D6A4A; }
+.tm-zona.z-roja { background: #E88B76; }
+.tm-zona.z-ambar { background: #F2C48D; }
 .tm-zona:first-child { border-radius: 8px 0 0 8px; }
 .tm-zona:last-of-type { border-radius: 0 8px 8px 0; }
 .tm-cero { position: absolute; left: 50%; top: -4px; width: 2px; height: 24px;
   background: var(--tinta, #00343F); }
 .tm-marca { position: absolute; top: -6px; width: 4px; height: 28px; border-radius: 2px;
-  transform: translateX(-50%); background: var(--tinta, #00343F); z-index: 2; }
+  transform: translateX(-50%); background: var(--tinta, #00343F); z-index: 2;
+  /* Anillo del color de la tarjeta (19 dic 2026): el marcador
+     cruza zonas de su mismo color (el de Polymarket sobre la zona
+     verde) y sin anillo se fundía con la barra — el «marcador que
+     flota raro» de la captura. El anillo lo separa de cualquier
+     zona que cruce, en claro y en oscuro. */
+  box-shadow: 0 0 0 2px var(--crema-2, #F8F3E6); }
 .tm-marca::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%);
-  width: 10px; height: 10px; border-radius: 50%; }
+  width: 10px; height: 10px; border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--crema-2, #F8F3E6); }
 .tm-marca-kalshi { background: #00343F; } .tm-marca-kalshi::after { top: -13px; background: #00343F; }
 .tm-marca-poly { background: #1D6A4A; } .tm-marca-poly::after { top: 24px; background: #1D6A4A; }
 .tm-marca-vix { background: #D73119; } .tm-marca-vix::after { top: -13px; background: #D73119; }
 .tm-marca-curva { background: #00343F; } .tm-marca-curva::after { top: -13px; background: #00343F; }
-.tm-marca-animo { background: #B98A1C; } .tm-marca-animo::after { top: -13px; background: #B98A1C; }
+.tm-marca-animo { background: #8F6B0D; } .tm-marca-animo::after { top: -13px; background: #8F6B0D; }
+/* #8F6B0D (19 dic 2026): el dorado viejo #B98A1C medía 2.82:1
+   contra la tarjeta clara — bajo la vara de 3:1 para gráficos.
+   Este tono pasa contra la tarjeta (4.43), la zona neutra (3.70)
+   y la ámbar (3.05); el anillo hace el resto al cruzar zonas. */
 .tm-marca-cape { background: #00343F; } .tm-marca-cape::after { top: -13px; background: #00343F; }
 .tm-marca-credito { background: #00343F; } .tm-marca-credito::after { top: -13px; background: #00343F; }
 .tm-escala { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .15rem .6rem; font-size: .72rem;
@@ -46,17 +68,30 @@
 
 /* TEMA OSCURO (12 dic 2026): el chip nació con fondo duro #FFFDF6 y
    texto heredado crema = ilegible; las marcas Kalshi/curva (#00343F)
-   se perdían sobre la tarjeta oscura. Las zonas de color se atenúan
-   para integrarse al fondo. */
+   se perdían sobre la tarjeta oscura.
+   PALETA OSCURA PROPIA (19 dic 2026, defecto de Juanpa: la barra se
+   veía lavada): el filtro brightness(0.55) murió — dejaba las zonas
+   en 1.0–1.6:1 contra la tarjeta. Cada zona trae su hex oscuro,
+   medido por fórmula WCAG contra la tarjeta oscura (#0B3A45):
+   todas ≥3:1 (tabla en la pasada: qa-contraste-termometros).
+   El borde del medidor y el del chip suben a --tinta-tenue
+   (#93ACA0, 5.07:1): con --borde (#33555F) medían 1.53:1. */
 @media (prefers-color-scheme: dark){
- .tm-chip{background:var(--crema-3);color:var(--tinta)}
+ .tm-chip{background:var(--crema-3);color:var(--tinta);border-color:var(--tinta-tenue)}
+ .tm-medidor{border-color:var(--tinta-tenue)}
  .tm-marca-kalshi,.tm-marca-curva,.tm-marca-cape,.tm-marca-credito{background:var(--tinta)}
  .tm-marca-kalshi::after,.tm-marca-curva::after,.tm-marca-cape::after,.tm-marca-credito::after{background:var(--tinta)}
  .tm-marca-poly{background:var(--verde)}
  .tm-marca-poly::after{background:var(--verde)}
  .tm-marca-vix{background:var(--coral)}
  .tm-marca-vix::after{background:var(--coral)}
- .tm-zona{filter:brightness(0.55) saturate(0.85)}
+ .tm-marca-animo{background:var(--dorado)}
+ .tm-marca-animo::after{background:var(--dorado)}
+ .tm-zona.z-neutra{background:#C9B98A}
+ .tm-zona.z-verde-suave{background:#7FBF9A}
+ .tm-zona.z-verde{background:#35B26F}
+ .tm-zona.z-roja{background:#E8836B}
+ .tm-zona.z-ambar{background:#E5B84F}
 }
 
 /* Header fijo: que ningun ancla ni salto quede tapado (correccion 12 dic 2026) */
@@ -76,11 +111,18 @@ html { scroll-padding-top: 160px; }
    aplicaban y los hex claros quedaban sobre el fondo oscuro. El
    mismo conjunto se aplica ahora por html[data-tema="oscuro"],
    espejo del bloque de la media query. */
-html[data-tema="oscuro"] .tm-chip{background:var(--crema-3);color:var(--tinta)}
+html[data-tema="oscuro"] .tm-chip{background:var(--crema-3);color:var(--tinta);border-color:var(--tinta-tenue)}
+html[data-tema="oscuro"] .tm-medidor{border-color:var(--tinta-tenue)}
 html[data-tema="oscuro"] .tm-marca-kalshi, html[data-tema="oscuro"] .tm-marca-curva, html[data-tema="oscuro"] .tm-marca-cape, html[data-tema="oscuro"] .tm-marca-credito{background:var(--tinta)}
 html[data-tema="oscuro"] .tm-marca-kalshi::after, html[data-tema="oscuro"] .tm-marca-curva::after, html[data-tema="oscuro"] .tm-marca-cape::after, html[data-tema="oscuro"] .tm-marca-credito::after{background:var(--tinta)}
 html[data-tema="oscuro"] .tm-marca-poly{background:var(--verde)}
 html[data-tema="oscuro"] .tm-marca-poly::after{background:var(--verde)}
 html[data-tema="oscuro"] .tm-marca-vix{background:var(--coral)}
 html[data-tema="oscuro"] .tm-marca-vix::after{background:var(--coral)}
-html[data-tema="oscuro"] .tm-zona{filter:brightness(0.55) saturate(0.85)}
+html[data-tema="oscuro"] .tm-marca-animo{background:var(--dorado)}
+html[data-tema="oscuro"] .tm-marca-animo::after{background:var(--dorado)}
+html[data-tema="oscuro"] .tm-zona.z-neutra{background:#C9B98A}
+html[data-tema="oscuro"] .tm-zona.z-verde-suave{background:#7FBF9A}
+html[data-tema="oscuro"] .tm-zona.z-verde{background:#35B26F}
+html[data-tema="oscuro"] .tm-zona.z-roja{background:#E8836B}
+html[data-tema="oscuro"] .tm-zona.z-ambar{background:#E5B84F}

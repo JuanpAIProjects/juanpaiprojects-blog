@@ -48,10 +48,18 @@ jobs:
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
+      # PUERTA EN LA RUTA DE PRODUCCIÓN (19 dic 2026): hasta hoy
+      # validar-temas-hoy.py solo corría en jobs de Muse y el
+      # workflow commiteaba temas de 1–2 piezas. Si la puerta
+      # reprueba (tema publicado corto, pieza sin dominio auditado,
+      # titular en inglés sin titulo_es, hueco sin recibo), el paso
+      # falla y el commit NO corre: la maquinaria rota sí es rojo.
+      - name: Puerta «Hoy en…» antes de publicar (validar-temas-hoy)
+        run: python3 validar-temas-hoy.py
+
       - name: Commit de datos y del tablero (solo si hay diff)
-        if: always()
         run: |
-          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json
+          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0

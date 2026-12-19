@@ -191,8 +191,17 @@
       alguno = true;
     }
     if (!alguno) return;
+    // SELLO ÚNICO DESDE EL DATO (19 dic 2026, defecto cazado por
+    // Juanpa: el encabezado decía 06:40 y el medidor de la Fed
+    // «leído a las 04:58»): el sello de la sección se DERIVA de las
+    // horas reales de lectura que trae el archivo — es la hora MÁS
+    // ANTIGUA entre la del archivo y la de cada medidor con hora
+    // propia. La sección jamás se dice más fresca que su dato más
+    // viejo; cada medidor sigue pintando su hora junto a su cifra.
+    var horasSello = [d.hora, d.fed && d.fed.hora, d.miedo && d.miedo.hora]
+      .filter(function (h) { return /^\d{2}:\d{2}$/.test(h || ""); }).sort();
     document.getElementById("termometros-sello").textContent =
-      "Actualizado a las " + (d.hora || "") + " · cada medidor trae su propia hora y fuente";
+      "Actualizado a las " + (horasSello[0] || d.hora || "") + " · cada medidor trae su propia hora y fuente";
     sec.hidden = false;
     // ÁNIMO DEL MERCADO (12 dic 2026): el índice miedo/codicia de
     // la casa (animo.json, de generar-animo.py) se mudó aquí desde

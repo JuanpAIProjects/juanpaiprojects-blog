@@ -330,8 +330,8 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   <link rel="stylesheet" href="assets/css/radar.css?v=4">
   <link rel="preload" as="style" href="assets/css/reto.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/reto.css?v=2"></noscript>
-  <link rel="preload" as="style" href="assets/css/termometros.css?v=8" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/termometros.css?v=8"></noscript>
+  <link rel="preload" as="style" href="assets/css/termometros.css?v=9" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/termometros.css?v=9"></noscript>
   <link rel="preload" as="style" href="assets/css/fuentes.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/fuentes.css?v=2"></noscript>
   <script type="application/ld+json">
@@ -698,19 +698,20 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
         <p class="radar-pie"><a href="/mi-radar.html"><span class="lg-es">Arma tu radar: elige tus 3 lugares</span><span class="lg-en">Build your radar: pick your 3 places</span></a></p>
       </div>
     </section></div>
-    <div class="hojeo-pagina"><section class="contenedor revelar seccion-marco acento-vino" id="actualizaciones" aria-label="Actualizaciones">
-          <div class="seccion-encabezado"><div><p class="seccion-kicker"><span class="lg-es">Lo que se mueve hoy</span><span class="lg-en">What's moving today</span></p><h2><span class="lg-es">Actualizaciones</span><span class="lg-en">Updates</span></h2><span class="regla"></span><span class="mosaico-nota"><span class="lg-es">El río del día: todo lo que se movió, en orden de hora, con su hora real.</span><span class="lg-en">The day's stream: everything that moved, in time order, with its real timestamp.</span></span></div></div>
-      <!-- UNA SOLA LISTA (14 dic 2026, noche — fusión aprobada en la
-           auditoría editorial): las actualizaciones del héroe y el
-           río del día se pintan FUSIONADOS por main.js
-           (pintarActualizaciones) en una sola lista cronológica
-           inversa, sin duplicados, y cada renglón enlaza a su pieza
-           cuando la fuente trae URL. Los dos bloques de antes
-           (principal-vivo + rio-dia) repetían las notas del héroe. -->
-      <div class="rio-dia" id="actualizaciones-vivo" hidden>
-          <p class="rio-dia-sello" id="actualizaciones-sello"></p>
-          <ul class="ed-lista" id="actualizaciones-lista"></ul>
-          <p class="ed-revision" id="actualizaciones-revision" hidden></p>
+    <div class="hojeo-pagina"><section class="contenedor revelar seccion-marco acento-vino" id="lo-de-ayer" aria-label="Lo de ayer">
+          <div class="seccion-encabezado"><div><p class="seccion-kicker"><span class="lg-es">El día anterior, completo</span><span class="lg-en">Yesterday, complete</span></p><h2><span class="lg-es">Lo de ayer</span><span class="lg-en">Yesterday</span></h2><span class="regla"></span><span class="mosaico-nota"><span class="lg-es">El post de ayer y las piezas de ayer, tal como salieron. Lo de hoy se cuenta dentro del post de hoy, en su bitácora.</span><span class="lg-en">Yesterday's post and yesterday's pieces, as they ran. Today's developments are told inside today's post, in its log.</span></span></div></div>
+      <!-- LO DE AYER (19 dic 2026, orden de Juanpa): esta página del
+           hojeo era «Actualizaciones» — el registro interno del
+           sistema disfrazado de río (jerga pública y cada entrada
+           como un solo enlace gigante al post de ayer). Murió: la
+           pinta main.js (pintarLoDeAyer) desde posts.json con las
+           piezas de ayer, título como único enlace por pieza. Las
+           actualizaciones del día viven DENTRO del post de hoy
+           (bitacora-hoy.json + bitacora.js), cortas y en lenguaje
+           humano, con la puerta check-jerga-publica.py. -->
+      <div class="rio-dia" id="lo-de-ayer-vivo" hidden>
+          <p class="rio-dia-sello" id="lo-de-ayer-sello"></p>
+          <ul class="ed-lista" id="lo-de-ayer-lista"></ul>
         </div>
     </section></div>
 
@@ -765,9 +766,9 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
           <p class="tm-titulo">Termómetro de la Fed</p>
           <p class="tm-evento" id="tm-fed-evento"></p>
           <div class="tm-medidor" role="img" id="tm-fed-medidor">
-            <span class="tm-zona" style="left:0;width:50%;background:#E8DFC9"></span>
-            <span class="tm-zona" style="left:50%;width:30%;background:#BFD8C8"></span>
-            <span class="tm-zona" style="left:80%;width:20%;background:#1D6A4A"></span>
+            <span class="tm-zona z-neutra" style="left:0;width:50%"></span>
+            <span class="tm-zona z-verde-suave" style="left:50%;width:30%"></span>
+            <span class="tm-zona z-verde" style="left:80%;width:20%"></span>
             <span class="tm-marca tm-marca-kalshi" id="tm-fed-kalshi"></span>
             <span class="tm-marca tm-marca-poly" id="tm-fed-poly"></span>
           </div>
@@ -779,11 +780,11 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
           <p class="tm-titulo">Ánimo del mercado</p>
           <p class="tm-evento">Índice miedo/codicia de la casa · 0 a 100</p>
           <div class="tm-medidor" role="img" id="tm-animo-medidor">
-            <span class="tm-zona" style="left:0;width:25%;background:#E88B76"></span>
-            <span class="tm-zona" style="left:25%;width:20%;background:#F2C48D"></span>
-            <span class="tm-zona" style="left:45%;width:10%;background:#E8DFC9"></span>
-            <span class="tm-zona" style="left:55%;width:20%;background:#BFD8C8"></span>
-            <span class="tm-zona" style="left:75%;width:25%;background:#1D6A4A"></span>
+            <span class="tm-zona z-roja" style="left:0;width:25%"></span>
+            <span class="tm-zona z-ambar" style="left:25%;width:20%"></span>
+            <span class="tm-zona z-neutra" style="left:45%;width:10%"></span>
+            <span class="tm-zona z-verde-suave" style="left:55%;width:20%"></span>
+            <span class="tm-zona z-verde" style="left:75%;width:25%"></span>
             <span class="tm-marca tm-marca-animo" id="tm-animo-marca"></span>
           </div>
           <p class="tm-escala"><span>Miedo extremo</span><span>Neutral</span><span>Codicia extrema</span></p>
@@ -794,10 +795,10 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
           <p class="tm-titulo">Índice del miedo</p>
           <p class="tm-evento">VIX · volatilidad del S&amp;P 500</p>
           <div class="tm-medidor" role="img" id="tm-miedo-medidor">
-            <span class="tm-zona" style="left:0;width:15%;background:#BFD8C8"></span>
-            <span class="tm-zona" style="left:15%;width:10%;background:#E8DFC9"></span>
-            <span class="tm-zona" style="left:25%;width:15%;background:#F2C48D"></span>
-            <span class="tm-zona" style="left:40%;width:60%;background:#E88B76"></span>
+            <span class="tm-zona z-verde-suave" style="left:0;width:15%"></span>
+            <span class="tm-zona z-neutra" style="left:15%;width:10%"></span>
+            <span class="tm-zona z-ambar" style="left:25%;width:15%"></span>
+            <span class="tm-zona z-roja" style="left:40%;width:60%"></span>
             <span class="tm-marca tm-marca-vix" id="tm-miedo-marca"></span>
           </div>
           <p class="tm-escala"><span>Calma</span><span>Tensión</span><span>Miedo</span><span>Miedo extremo</span></p>
@@ -808,8 +809,8 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
           <p class="tm-titulo">Termómetro de recesión</p>
           <p class="tm-evento">Curva de rendimientos · bono 10 años − bono 2 años</p>
           <div class="tm-medidor" role="img" id="tm-recesion-medidor">
-            <span class="tm-zona" style="left:0;width:50%;background:#E88B76"></span>
-            <span class="tm-zona" style="left:50%;width:50%;background:#BFD8C8"></span>
+            <span class="tm-zona z-roja" style="left:0;width:50%"></span>
+            <span class="tm-zona z-verde-suave" style="left:50%;width:50%"></span>
             <span class="tm-cero"></span>
             <span class="tm-marca tm-marca-curva" id="tm-recesion-marca"></span>
           </div>
@@ -821,10 +822,10 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
           <p class="tm-titulo">Termómetro de crédito</p>
           <p class="tm-evento">Spread high-yield · cuánto extra exige el mercado por prestarle a las empresas más débiles</p>
           <div class="tm-medidor" role="img" id="tm-credito-medidor">
-            <span class="tm-zona" style="left:0;width:30%;background:#BFD8C8"></span>
-            <span class="tm-zona" style="left:30%;width:15%;background:#E8DFC9"></span>
-            <span class="tm-zona" style="left:45%;width:15%;background:#F2C48D"></span>
-            <span class="tm-zona" style="left:60%;width:40%;background:#E88B76"></span>
+            <span class="tm-zona z-verde-suave" style="left:0;width:30%"></span>
+            <span class="tm-zona z-neutra" style="left:30%;width:15%"></span>
+            <span class="tm-zona z-ambar" style="left:45%;width:15%"></span>
+            <span class="tm-zona z-roja" style="left:60%;width:40%"></span>
             <span class="tm-marca tm-marca-credito" id="tm-credito-marca"></span>
           </div>
           <p class="tm-escala"><span>0 · calma</span><span>3</span><span>4,5 · tensión</span><span>6 · estrés</span><span>10 · crisis</span></p>
@@ -835,10 +836,10 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
           <p class="tm-titulo">Termómetro de valuación</p>
           <p class="tm-evento">Shiller CAPE · cuánto se paga por cada dólar de ganancias promedio de los últimos 10 años</p>
           <div class="tm-medidor" role="img" id="tm-valuacion-medidor">
-            <span class="tm-zona" style="left:0;width:30%;background:#BFD8C8"></span>
-            <span class="tm-zona" style="left:30%;width:10%;background:#E8DFC9"></span>
-            <span class="tm-zona" style="left:40%;width:20%;background:#F2C48D"></span>
-            <span class="tm-zona" style="left:60%;width:40%;background:#E88B76"></span>
+            <span class="tm-zona z-verde-suave" style="left:0;width:30%"></span>
+            <span class="tm-zona z-neutra" style="left:30%;width:10%"></span>
+            <span class="tm-zona z-ambar" style="left:40%;width:20%"></span>
+            <span class="tm-zona z-roja" style="left:60%;width:40%"></span>
             <span class="tm-marca tm-marca-cape" id="tm-valuacion-marca"></span>
           </div>
           <p class="tm-escala"><span>Barata</span><span>Su zona histórica</span><span>Cara</span><span>Muy cara</span></p>
@@ -1201,13 +1202,13 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=95"></script>
+  <script defer src="assets/js/main.js?v=96"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
   <script defer src="assets/js/radar.js?v=3"></script>
   <script src="assets/js/novedades.js?v=10" defer></script>
   <script defer src="assets/js/movimientos.js?v=11"></script>
-  <script defer src="assets/js/termometros.js?v=10"></script>
+  <script defer src="assets/js/termometros.js?v=11"></script>
   <!-- Brevo: textos de validación y envío del formulario de suscripción -->
   <script>
     window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';

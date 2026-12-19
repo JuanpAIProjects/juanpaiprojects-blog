@@ -35,8 +35,13 @@ except Exception as e:
     sys.exit(1)
 
 hoy = datetime.now(MX).strftime("%Y-%m-%d")
+# 19 dic 2026: el productor ya NO publica temas cortos en `temas`
+# (viven en `fallos` con su recibo) — el tablero cuenta los 6 temas
+# esperados: un tema ausente de `temas` es un tema corto, nombrado.
+ESPERADOS = ("ia", "finanzas", "economia", "politica", "mundo", "idolos")
 cortos, npiezas = [], {}
-for tid, t in temas.items():
+for tid in ESPERADOS:
+    t = temas.get(tid) or {}
     n = sum(1 for p in t.get("piezas", []) if p.get("fecha") == hoy)
     npiezas[tid] = n
     if n < 3:

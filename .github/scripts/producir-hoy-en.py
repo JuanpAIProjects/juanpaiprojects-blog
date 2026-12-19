@@ -10,13 +10,32 @@ los medios son los que Google News indexa de su censo público).
 
 Verificada = ítem de RSS con fecha de publicación de HOY (hora de
 México), titular, medio y URL reales leídos en la corrida. Nada se
-inventa: si un tema no junta 3 tras la búsqueda amplia (dos rondas de
-consultas por tema, ES y EN), el tema queda asentado como FALLÓ con su
-recibo de intento (consultas corridas + ítems de hoy encontrados) en
-el propio JSON y la corrida cierra en rojo — PUERTA UNIVERSAL DE
+inventa: si un tema no junta 3 tras agotar las rutas auditadas de la
+casa — rondas ES/EN de Google News, ruta 32 «Cable Mundial por
+Dominio» (consultas ancladas site: a medios de la lista blanca) y
+ruta 33 (RSS directo de CNBC) — el tema queda asentado como FALLÓ
+con su recibo de intento por ruta en el propio JSON, en
+.github/hoy-en-salud.json (vía asentar-hoy-en.py) y en la bitácora
+compartida .github/fuentes-bitacora.md — PUERTA UNIVERSAL DE
 FUENTES: «sin señal» solo cierra con recibo; el hueco se reporta, no
 se disfraza con notas viejas. La regla vieja de «una nota vieja con
 su fecha» murió el 17 dic 2026 por orden de Juanpa.
+
+CORRECCIÓN 19 dic 2026 (defecto visto por Juanpa en su iPhone: la
+portada salió con temas de 1–2 piezas): el productor ESCRIBÍA los
+temas cortos dentro de `temas` y el workflow, desde la Suma 5,
+commiteaba el archivo aunque la corrida saliera en 1 — la puerta
+existía (validar-temas-hoy.py) pero NO corría en la ruta de
+producción de Actions. Desde hoy: (1) un tema con <3 piezas
+publicables NO entra a `temas` — vive solo en `fallos` con su
+recibo; el pintor además filtra <3 por defensa; (2) el workflow
+corre validar-temas-hoy.py ANTES del commit y si reprueba no hay
+commit; (3) cada pieza con titular en inglés trae `titulo_es`
+traducido por ESTE script (MT gratuito GTX→MyMemory, mismo
+mecanismo y misma puerta de cifras/acrónimos que producir-radar.py;
+cero tokens de Muse en operación) y solo cuentan para el mínimo
+las piezas que la vista en español puede pintar en español: titular
+original en español o con `titulo_es` que pasó la puerta.
 
 Escribe temas-hoy.json (JSON vivo: se lee del repo público en el
 navegador y está excluido del disparador de builds de Netlify).
@@ -65,10 +84,17 @@ TEMAS = {
     "finanzas": [
         ("Wall Street OR bolsa OR mercados OR acciones OR Nasdaq", "es"),
         ("stock market OR Wall Street OR Fed rates OR earnings", "en"),
+        # Ronda amplia 2 (19 dic): los sábados la señal de las dos
+        # primeras rondas se queda en 2–3 piezas; esta trae el
+        # análisis de índices y dividendos del día.
+        ("\"S&P 500\" OR \"Dow Jones\" OR dividendos OR rendimientos bolsa OR acciones para 2027", "es"),
+        ("\"S&P 500\" outlook OR dividend stocks OR stock picks OR shares rise OR shares fall", "en"),
     ],
     "economia": [
         ("inflación OR \"Banco de México\" OR PIB OR empleo México OR economía mexicana", "es"),
         ("inflation OR \"Federal Reserve\" OR \"jobs report\" OR GDP OR \"interest rates\"", "en"),
+        ("Banxico OR peso mexicano OR dólar OR \"economía mundial\" OR bancos centrales", "es"),
+        ("\"global economy\" OR \"central banks\" OR ECB OR \"Bank of Japan\" OR \"interest rate\"", "en"),
     ],
     "politica": [
         ("aranceles OR Trump comercio OR gobierno mercados OR Congreso economía", "es"),
@@ -170,74 +196,383 @@ def misma_historia(a, b):
         return set(w for w in re.findall(r"[a-záéíóúñ0-9]+", t.lower()) if w not in stop and len(w) > 2)
     A, B = toks(a), toks(b)
     if A and B and len(A & B) / len(A | B) >= 0.22: return True
-    pa = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+", a)) | set(re.findall(r"\b[A-Z][a-z]+", a))
-    pb = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+", b)) | set(re.findall(r"\b[A-Z][a-z]+", b))
-    return len(pa & pb) >= 2
+    # Nombres propios por FRASE (19 dic 2026): «Wall Street» es UN
+    # nombre, no dos — contar sus palabras por separado fundía
+    # historias distintas del mismo mercado (dos piezas de finanzas
+    # sobre Wall Street se «deduplicaban» entre sí y el tema se
+    # quedaba corto). La misma corrección vive en
+    # check-sin-redundancia.py.
+    def nombres(t):
+        seqs = re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚ][a-záéíóúñ]+)+", t)
+        solos = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+\b", t))
+        en_seq = set(w for s in seqs for w in s.split())
+        return set(seqs) | {w for w in solos if w not in en_seq}
+    return len(nombres(a) & nombres(b)) >= 2
 
 def clave(titulo):
     return re.sub(r"[^a-z0-9áéíóúñ ]", "", titulo.lower()).strip()[:80]
 
+# ─── RUTA 32 · CABLE MUNDIAL POR DOMINIO (19 dic 2026) ───
+# Tercera ruta auditada de la casa: la misma fuente (Google News
+# RSS) pero con la consulta ANCLADA a dominios de la lista blanca.
+# La búsqueda amplia devuelve prensa fuera de lista que el filtro
+# tira; anclar por dominio concentra la señal en medios auditados.
+DOMINIOS_RUTA32 = {
+    "ia": ["techcrunch.com", "theverge.com", "wired.com", "bloomberg.com"],
+    "finanzas": ["bloomberg.com", "cnbc.com", "marketwatch.com", "barrons.com"],
+    "economia": ["bloomberg.com", "reuters.com", "ft.com", "elfinanciero.com.mx",
+                 "cnbc.com", "marketwatch.com", "eleconomista.com.mx", "expansion.mx"],
+    "politica": ["reuters.com", "apnews.com", "bloomberg.com", "wsj.com"],
+    "mundo": ["dw.com", "efe.com", "infobae.com", "bbc.com"],
+    "idolos": ["espn.com", "espn.com.mx", "infobae.com", "bloomberg.com"],
+}
+CONSULTA_RUTA32 = {
+    "ia": "inteligencia artificial OR OpenAI OR Nvidia OR Anthropic",
+    "finanzas": "Wall Street OR bolsa OR Nasdaq OR mercados",
+    "economia": "inflación OR economía OR tasas OR empleo",
+    "politica": "Trump OR aranceles OR gobierno OR Congreso",
+    "mundo": "mundo OR internacional OR economía OR política",
+    "idolos": "\"Bad Bunny\" OR Messi OR Marvel OR Avengers",
+}
+
+def consultas_ruta32(tema):
+    sitios = " OR ".join(f"site:{d}" for d in DOMINIOS_RUTA32.get(tema, []))
+    return [(f"{CONSULTA_RUTA32.get(tema, tema)} {sitios}", "es")]
+
+# ─── RUTA 33 · CNBC RSS DIRECTO (19 dic 2026) ───
+# Feed RSS propio de CNBC (dominio en la lista blanca), leído sin
+# pasar por Google News: diversifica el transporte cuando Google
+# limita (429) y trae las piezas de mercados/economía del día con
+# su hora real de publicación.
+FEEDS_CNBC = [
+    "https://www.cnbc.com/id/100003114/device/rss/rss.html",  # Top News
+    "https://www.cnbc.com/id/15839135/device/rss/rss.html",   # Earnings
+    "https://www.cnbc.com/id/20910258/device/rss/rss.html",   # Economy
+    "https://www.cnbc.com/id/19854910/device/rss/rss.html",   # Technology
+]
+
+def piezas_cnbc(hoy_mx):
+    """Lee los feeds de CNBC una sola vez por corrida y devuelve
+    las piezas de HOY (hora de México). Lanza si TODOS los feeds
+    caen en transporte; si alguno responde, su recibo parcial se
+    devuelve en el segundo valor."""
+    out, errores, ok = [], [], 0
+    for feed in FEEDS_CNBC:
+        try:
+            xml = leer_rss(feed)
+            ok += 1
+        except Exception as e:
+            errores.append(f"CNBC {feed.split('/id/')[1].split('/')[0]}: {str(e)[:70]}")
+            continue
+        raiz = ET.fromstring(xml)
+        for it in raiz.iter("item"):
+            titulo = (it.findtext("title") or "").strip()
+            enlace = (it.findtext("link") or "").strip()
+            fecha_txt = (it.findtext("pubDate") or "").strip()
+            if not titulo or not enlace or not fecha_txt:
+                continue
+            try:
+                dt = parsedate_to_datetime(fecha_txt)
+            except Exception:
+                continue
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            dt_mx = dt.astimezone(MX)
+            if dt_mx.strftime("%Y-%m-%d") != hoy_mx:
+                continue
+            out.append({"titulo": titulo, "medio": "CNBC", "dominio": "cnbc.com",
+                        "hora": dt_mx.strftime("%H:%M"), "fecha": hoy_mx,
+                        "url": enlace})
+    if not ok:
+        raise RuntimeError("CNBC RSS: todos los feeds cayeron — " + "; ".join(errores))
+    return out, errores
+
+# ─── TRADUCCIÓN ES POR SCRIPT (19 dic 2026) ───
+# Mismo mecanismo que producir-radar.py (GTX → MyMemory, puerta de
+# cifras y acrónimos, caché), en dirección EN→ES: la vista en
+# español de «Hoy en…» jamás pinta un titular en inglés. Si la
+# traducción cae o reprueba la puerta, la pieza NO cuenta para el
+# mínimo (podrá entrar cuando una corrida posterior la traduzca).
+MT_TOPE = 40
+_mt = {"restantes": MT_TOPE, "ok": 0, "puerta": 0, "errores": 0, "cache": 0}
+_cache_traducciones = {}
+
+_ES_MARCAS = ("á", "é", "í", "ó", "ú", "ñ", "¿", "¡")
+_ES_PALABRAS = {"de", "la", "el", "en", "los", "las", "una", "un", "que", "del",
+                "con", "por", "para", "su", "al", "es", "son", "más", "tras",
+                "ante", "sobre", "según", "cómo", "qué"}
+_EN_PALABRAS = {"the", "of", "and", "to", "in", "for", "with", "as", "at", "on",
+                "by", "says", "after", "over", "amid", "into", "from", "that",
+                "this", "will", "are", "is", "has", "have", "its", "it", "my",
+                "his", "her", "their", "our", "your", "would", "could",
+                "should", "new", "news", "stock", "stocks", "market",
+                "markets", "global", "economy", "interest", "rate", "rates",
+                "raise", "raises", "bank", "banks", "trade", "growth",
+                "sales", "price", "prices", "company", "companies", "year",
+                "years", "week", "month", "today", "report", "reports",
+                "earnings", "shares", "investors", "business", "world",
+                "deal", "plan", "plans", "power", "energy", "oil", "gold",
+                "charting", "favorite", "semiconductor", "scenario",
+                "central", "carefully", "treading", "shadow", "fears", "outlook",
+                "cast", "long", "fall", "falls", "tech", "end",
+                "precedent", "flip", "amid", "ahead", "ahead"}
+
+def parece_ingles(titulo):
+    t = " " + titulo.lower() + " "
+    if any(m in titulo for m in _ES_MARCAS):
+        return False
+    palabras = set(re.findall(r"[a-záéíóúñ]+", t))
+    es = len(palabras & _ES_PALABRAS)
+    en = len(palabras & _EN_PALABRAS)
+    return en >= 2 and en > es
+
+def _cifras(t):
+    # Secuencias de DÍGITOS, sin separadores ni moneda: la traducción
+    # localiza el formato («$10,000» → «10.000 dólares», «19.2%» →
+    # «19,2%») sin tocar la cifra; comparar el formato crudo
+    # descartaba traducciones fieles (cazado el 19 dic con dos
+    # titulares de finanzas). Lo que no puede cambiar es el dígito.
+    return re.findall(r"\d+", t)
+
+_ACR_ES = {"GDP": ("PIB",), "ECB": ("BCE",), "UN": ("ONU",), "NATO": ("OTAN",),
+           "IMF": ("FMI",), "WHO": ("OMS",), "OECD": ("OCDE",),
+           "BOJ": ("Banco de Japón",), "BOE": ("Banco de Inglaterra",),
+           "CPI": ("IPC",), "SEC": ("SEC", "Comisión de Bolsa")}
+
+def _acronimo_pasa_es(acr, texto_es):
+    tl = texto_es.lower()
+    if acr.lower() in tl:
+        return True
+    return any(f.lower() in tl for f in _ACR_ES.get(acr, ()))
+
+def _mt_una_es(titulo):
+    q = urllib.parse.quote(titulo)
+    try:
+        req = urllib.request.Request(
+            f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q={q}",
+            headers={"User-Agent": "Mozilla/5.0 (hoy-en mt)"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            d = json.loads(r.read())
+            return "".join(x[0] for x in d[0] if x and x[0]).strip()
+    except Exception:
+        pass
+    try:
+        req = urllib.request.Request(
+            f"https://api.mymemory.translated.net/get?q={q}&langpair=en|es",
+            headers={"User-Agent": "Mozilla/5.0 (hoy-en mt)"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            d = json.loads(r.read())
+            t = (d.get("responseData") or {}).get("translatedText") or ""
+            return t.strip() or None
+    except Exception:
+        return None
+
+def traducir_es(pieza):
+    """Rellena pieza['titulo_es'] si el titular es inglés y la
+    traducción pasa la puerta (cifras exactas, acrónimos exactos,
+    largo cuerdo). Caché por clave de titular en el propio JSON."""
+    titulo = pieza["titulo"]
+    if not parece_ingles(titulo):
+        return
+    k = clave(titulo)
+    if k in _cache_traducciones:
+        pieza["titulo_es"] = _cache_traducciones[k]
+        _mt["cache"] += 1
+        return
+    if _mt["restantes"] <= 0:
+        return
+    _mt["restantes"] -= 1
+    t = _mt_una_es(titulo)
+    if not t or t.lower() == titulo.lower():
+        _mt["errores"] += 1
+        return
+    if _cifras(titulo) != _cifras(t):
+        _mt["puerta"] += 1
+        return
+    acronimos = set(re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", titulo))
+    if any(not _acronimo_pasa_es(a, t) for a in acronimos):
+        _mt["puerta"] += 1
+        return
+    if len(t) > 1.6 * len(titulo):
+        _mt["puerta"] += 1
+        return
+    pieza["titulo_es"] = t
+    _cache_traducciones[k] = t
+    _mt["ok"] += 1
+
+def publicable_es(p):
+    """La vista ES solo pinta español: titular ya en español o con
+    titulo_es que pasó la puerta."""
+    return not parece_ingles(p["titulo"]) or bool(p.get("titulo_es"))
+
+BITACORA = RAIZ / ".github" / "fuentes-bitacora.md"
+
+def asentar_bitacora(ahora, temas_ok, fallos, recibos_ruta):
+    """Bitácora compartida de fuentes (PUERTA UNIVERSAL, 17 dic
+    2026): cada corrida deja su línea por tema con el estado de sus
+    rutas — LEÍDA (juntó ≥3), LEÍDA POR ESPEJO (llegó por una ruta
+    alterna tras fallar la principal) o SIN SEÑAL CON PRUEBA (el
+    recibo del intento va en la línea). Se conserva la cola del
+    archivo para que no crezca sin límite."""
+    lineas = []
+    for tema in TEMAS:
+        rutas = recibos_ruta.get(tema, {})
+        detalle = " · ".join(f"{r}: {v}" for r, v in rutas.items())
+        if tema in temas_ok:
+            uso_espejo = any(not str(rutas.get(r, "no necesaria")).startswith("no necesaria")
+                             for r in ("ruta32-dominio", "ruta33-cnbc"))
+            estado = "LEÍDA POR ESPEJO" if uso_espejo else "LEÍDA"
+            lineas.append(f"| {ahora} | hoy-en | {tema} | {estado} | {detalle} |")
+        else:
+            f = next((x for x in fallos if x["tema"] == tema), {})
+            lineas.append(f"| {ahora} | hoy-en | {tema} | SIN SEÑAL CON PRUEBA | "
+                          f"{f.get('piezas_hoy', 0)}/3 publicables · {detalle} |")
+    encabezado = ("# Bitácora de fuentes del blog\n\n"
+                  "PUERTA UNIVERSAL DE FUENTES (17 dic 2026): toda fuente debida cierra "
+                  "LEÍDA, LEÍDA POR ESPEJO o SIN SEÑAL CON PRUEBA (con el recibo del "
+                  "intento). El Centinela y el estudio de los lunes auditan esta bitácora.\n\n"
+                  "| Sello (CST) | Productor | Tema | Estado | Recibo por ruta |\n"
+                  "|---|---|---|---|---|\n")
+    previas = []
+    if BITACORA.exists():
+        previas = [l for l in BITACORA.read_text(encoding="utf-8").splitlines()
+                   if l.startswith("| 20")]
+    todas = (previas + lineas)[-240:]
+    BITACORA.write_text(encabezado + "\n".join(todas) + "\n", encoding="utf-8")
+
 def main():
     ahora = datetime.now(MX)
     hoy = ahora.strftime("%Y-%m-%d")
-    temas, fallos = {}, []
+    # Caché de traducciones del archivo vigente (mismo día): no se
+    # retraduce lo ya traducido hoy.
+    global _cache_traducciones
+    try:
+        previo = json.loads(SALIDA.read_text(encoding="utf-8"))
+        if previo.get("fecha") == hoy:
+            _cache_traducciones = dict(previo.get("cache_traducciones") or {})
+    except Exception:
+        _cache_traducciones = {}
+    # Ruta 33 se lee UNA vez por corrida y se reparte por tema.
+    cnbc_pool, cnbc_errores = [], None
+    try:
+        cnbc_pool, cnbc_errores = piezas_cnbc(hoy)
+    except Exception as e:
+        cnbc_errores = [str(e)[:120]]
+    temas, fallos, recibos_ruta = {}, [], {}
     for tema, consultas in TEMAS.items():
-        vistas, intento = {}, {"consultas": [], "items_hoy": 0, "errores": []}
-        for consulta, idioma in consultas:
-            url = rss_url(consulta, idioma)
-            intento["consultas"].append(url)
-            try:
-                piezas = piezas_de(leer_rss(url), hoy)
-            except Exception as e:
-                intento["errores"].append(f"{consulta[:40]}…: {str(e)[:90]}")
-                continue
-            intento["items_hoy"] += len(piezas)
-            for p in piezas:
-                vistas.setdefault(clave(p["titulo"]), p)
-            if len(vistas) >= 12:
-                break  # colchón suficiente tras el filtro de lista blanca
-        pool = sorted(vistas.values(), key=lambda p: p["hora"], reverse=True)
-        claves = FILTROS.get(tema, [])
-        pertinentes = [p for p in pool
-                       if any(c in (" " + p["titulo"].lower() + " ") for c in claves)]
-        _pool = pertinentes if len(pertinentes) >= 3 else pool
-        elegidas = []
-        for _p in _pool:
-            if any(misma_historia(_p["titulo"], _q["titulo"]) for _q in elegidas):
-                continue  # misma historia, otro medio: no entra dos veces
-            elegidas.append(_p)
-            if len(elegidas) >= 5: break
-        temas[tema] = {"piezas": [{"titulo": p["titulo"], "url": p["url"],
-                                   "fuente": p["medio"], "dominio": p.get("dominio", ""),
-                                   "hora": p["hora"],
-                                   "fecha": p["fecha"]} for p in elegidas]}
+        vistas, intento = {}, {"consultas": [], "items_hoy": 0, "errores": [],
+                               "rutas": {}}
+        recibos = {}
+
+        def correr_ronda(nombre, lista_consultas):
+            n0 = len(vistas)
+            errs = []
+            for consulta, idioma in lista_consultas:
+                url = rss_url(consulta, idioma)
+                intento["consultas"].append(url)
+                try:
+                    piezas = piezas_de(leer_rss(url), hoy)
+                except Exception as e:
+                    errs.append(f"{consulta[:40]}…: {str(e)[:90]}")
+                    intento["errores"].append(errs[-1])
+                    continue
+                intento["items_hoy"] += len(piezas)
+                for p in piezas:
+                    vistas.setdefault(clave(p["titulo"]), p)
+            intento["rutas"][nombre] = {"items_hoy": intento["items_hoy"],
+                                        "errores": errs}
+            recibos[nombre] = (f"ok ({len(vistas) - n0} piezas nuevas)"
+                               if not errs else
+                               f"error de transporte: {errs[0][:80]}")
+            return len(vistas)
+
+        def elegir():
+            pool = sorted(vistas.values(), key=lambda p: p["hora"], reverse=True)
+            claves_t = FILTROS.get(tema, [])
+            pertinentes = [p for p in pool
+                           if any(c in (" " + p["titulo"].lower() + " ") for c in claves_t)]
+            _pool = pertinentes if len(pertinentes) >= 3 else pool
+            sel = []
+            for _p in _pool:
+                if any(misma_historia(_p["titulo"], _q["titulo"]) for _q in sel):
+                    continue  # misma historia, otro medio: no entra dos veces
+                sel.append(_p)
+                if len(sel) >= 8: break
+            for _p in sel:
+                traducir_es(_p)
+            return [p for p in sel if publicable_es(p)][:5]
+
+        # Ruta principal: rondas ES/EN de Google News.
+        correr_ronda("google-news", consultas)
+        elegidas = elegir()
+        # Ruta 32 (Cable Mundial por Dominio) si la principal quedó corta.
         if len(elegidas) < 3:
-            fallos.append({"tema": tema, "piezas_hoy": len(elegidas), "intento": intento})
-    # FUENTE CAÍDA DEL TODO (18 dic 2026): si TODAS las consultas de
-    # TODOS los temas devolvieron error de transporte (p. ej. 503 de
-    # Google News desde el runner) y no llegó ni un ítem, NO se
-    # escribe el archivo: pisar el bueno con un vacío deja la sección
-    # muerta en vivo. La corrida igual cierra FALLÓ con su recibo.
-    if sum(f["intento"].get("items_hoy", 0) for f in fallos) == 0 and len(fallos) == len(TEMAS):
-        # CERO piezas utilizables en total (transporte caído, feed
-        # vacío o un filtro roto): jamás se pisa el archivo bueno
-        # con un vacío — la corrida cierra SIN SEÑAL (2) con recibo.
-        print("FUENTE SIN SEÑAL: todas las consultas fallaron en transporte; "
+            correr_ronda("ruta32-dominio", consultas_ruta32(tema))
+            elegidas = elegir()
+        else:
+            recibos["ruta32-dominio"] = "no necesaria (la principal juntó ≥3)"
+        # Ruta 33 (CNBC RSS directo) si aún falta.
+        if len(elegidas) < 3:
+            claves_t = FILTROS.get(tema, [])
+            n33 = 0
+            for p in cnbc_pool:
+                if any(c in (" " + p["titulo"].lower() + " ") for c in claves_t):
+                    if clave(p["titulo"]) not in vistas:
+                        vistas[clave(p["titulo"])] = p
+                        n33 += 1
+            intento["rutas"]["ruta33-cnbc"] = {"items_hoy": n33,
+                                               "errores": cnbc_errores or []}
+            recibos["ruta33-cnbc"] = (f"error de transporte: {(cnbc_errores or [''])[0][:80]}"
+                                      if cnbc_errores and not cnbc_pool else
+                                      f"ok ({n33} piezas del tema en el feed de hoy)")
+            elegidas = elegir()
+        else:
+            recibos["ruta33-cnbc"] = "no necesaria (rutas previas juntaron ≥3)"
+        recibos_ruta[tema] = recibos
+        if len(elegidas) >= 3:
+            piezas_out = []
+            for p in elegidas:
+                q = {"titulo": p["titulo"], "url": p["url"],
+                     "fuente": p["medio"], "dominio": p.get("dominio", ""),
+                     "hora": p["hora"], "fecha": p["fecha"]}
+                if p.get("titulo_es"):
+                    q["titulo_es"] = p["titulo_es"]
+                piezas_out.append(q)
+            temas[tema] = {"piezas": piezas_out}
+        else:
+            # PUERTA 19 dic 2026: el tema corto NO se publica — vive
+            # solo aquí, con el recibo completo del intento por ruta.
+            fallos.append({"tema": tema, "piezas_hoy": len(elegidas),
+                           "intento": intento})
+    sello = ahora.strftime("%Y-%m-%d %H:%M")
+    # FUENTE CAÍDA DEL TODO (18 dic 2026): si NINGUNA ruta de NINGÚN
+    # tema trajo una sola pieza utilizable (transporte caído en
+    # bloque), NO se escribe el archivo: pisar el bueno con un vacío
+    # deja la sección muerta en vivo. La corrida cierra SIN SEÑAL
+    # (2) con recibo y la bitácora lo asienta igual.
+    if not temas and len(fallos) == len(TEMAS):
+        print("FUENTE SIN SEÑAL: ninguna ruta trajo piezas utilizables; "
               "el archivo vigente NO se toca.")
         for f in fallos:
             print(f"  FALLÓ {f['tema']}: {f['intento'].get('errores')}")
+        asentar_bitacora(sello, set(), fallos, recibos_ruta)
         return 2
     doc = {
         "fecha": hoy,
-        "generado": ahora.strftime("%Y-%m-%d %H:%M") + " CST",
-        "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json); piezas con fecha de publicación de hoy, hora de México",
+        "generado": sello + " CST",
+        "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
         "minimo_por_tema": 3,
         "temas": temas,
         "fallos": fallos,
+        "traduccion": {"ok": _mt["ok"], "puerta_descartes": _mt["puerta"],
+                       "errores": _mt["errores"], "desde_cache": _mt["cache"],
+                       "tope_por_corrida": MT_TOPE},
+        "cache_traducciones": _cache_traducciones,
     }
     SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
-    for tema, piezas in temas.items():
-        print(f"{tema}: {len(piezas)} piezas de hoy")
+    asentar_bitacora(sello, set(temas), fallos, recibos_ruta)
+    for tema, datos in temas.items():
+        print(f"{tema}: {len(datos['piezas'])} piezas de hoy")
     if fallos:
         for f in fallos:
             print(f"FALLÓ {f['tema']}: {f['piezas_hoy']}/3 — intento: {f['intento']}")

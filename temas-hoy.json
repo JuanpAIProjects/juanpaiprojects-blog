@@ -1,25 +1,50 @@
 {
  "fecha": "2026-12-19",
- "generado": "2026-12-19 05:19 CST",
- "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json); piezas con fecha de publicación de hoy, hora de México",
+ "generado": "2026-12-19 06:55 CST",
+ "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "temas": {
   "ia": {
    "piezas": [
+    {
+     "titulo": "La inteligencia artificial ayuda a Microsoft a reescribir código de Windows para reducir fallas de seguridad",
+     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPRV9IczhURVBINjk2VWxKY2FsVTl3T0RINDBxTmZ1S3FwVVFzQmphd2ZBeVoxZUJuNF81OGdOMDVkVGc5VVNRbF9hOFlUbEEtSDl5QVpVRUZtMHdaRmdiWXVOSkdQVnFmZThfbFZmVEd3OHFENUdYVWptVXRVMGtfWUMzSVJjdGlWaWRtcDMxcDh4UEl2RG83NHFjeHVnTHdxWHFWN0lGVnVQaXpWZ1A4RnMwd2M0VVdOcUc0R1NXRVZmaERkR2V2UFdCeHc5VzJJUHZ2Ml9UOEVOWnk0aW5RbGkwbGnSAf8BQVVfeXFMTlVfcFVtcktXa1pMSlQyTHlFT0pKTGk1aUZyZUpxMEVWNEljdlF4S041OW80LWROZ0ZrZ3RONmxpSDdWODVrcmFkaHVtYWZFTzM5bmcxUGJTOTN0TkVVT21XSTFiaHFxUGZtaHFpdy1sZi1wVGZUNG1YdG9SdHo1WVVHdHlpOHJXTWpwejJmTllDVTRNLXB4Qm5IaUx0ZmVBaUdWUzBIV0EwSFNwNTRrTl8xTzczVHgxUnIwUEF1UzJJSTBldjkwVkZkb2FPVEd1RXQ4WTFfZzVSQlVVZ241RXBmY29xenNlSHJOZ295NWJJek1tN3doOWpXdm83c0NB?oc=5",
+     "fuente": "Infobae",
+     "dominio": "infobae.com",
+     "hora": "06:38",
+     "fecha": "2026-12-19"
+    },
+    {
+     "titulo": "La historia de Dario y Daniela Amodei: dos hermanos con carreras opuestas que crearon Claude, la IA de Anthropic",
+     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPdkwzTmlNOFpUZGlicWNRNU9BTEhIeVFuRThYM194VXdPdVNoZlhDdVJEYW50LVlUYzdYb0swWGt4M0h3c0xkbXJWb0tWV2hEY25YSkxIYmNSY0J6N0ozT2lrNjM3QVc0Mnp1ZlZjcjQ3a3d3VGdYdURINk9YTkVmeTd1WVk3ZmRybzVjLVFFS2lfeEE5bV9oUmhmZTRwaVI0VG13LWNiS3AzWG5UbnJnR0Z1dkc2S0NOTlNmdkQ4SElGaHoxZVkyd1JwNkNlc2ZyUXBXdVVhV2xpdEc4OWtOZmhXSGxrVknSAYICQVVfeXFMTkRJZ29xMVhMSW1PeUctb21mS3lhM00zTTlIbkhHdmJEci1fOU50QUpaOFVHN04zTTBLVExsNUx3SENXVWtrMlJqR3pNNUZ1WnlJX0hvQ0kyZ0F4SHNLbWtnY3lJYWRSbjB6WEZMUmFma0p3bG1jOGN5eXVaRTI4ZkFXMTAzRVFfS1M1Ry1aMEhxbkdpMHJDa2pZTnNnQ3BfTGZyX1pud1NQU2NTSDNRSzdSU0tOWEhMSEl2NFhWM1phUUdZaUZIM3VKaW5jcVAzVHlpekhnQS1BaElLYl9ScTRud1U3TnNJWF81aFRSakN4MnZpOHpMZWJXbUl2aW1xRmR3?oc=5",
+     "fuente": "Infobae",
+     "dominio": "infobae.com",
+     "hora": "05:30",
+     "fecha": "2026-12-19"
+    },
+    {
+     "titulo": "El rápido desarrollo de la IA dispara el miedo a que escape del control humano",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPODIzNDdKZWJsYkxvaUF3SjZZTVJlZWlPa0lmZW8wRVRNSk5WWmJYbl96ZkRrOFowX3lPenBIZExhZWdDd2g4czkxeTZfLXpPemxhdmpiYzRwWnJJeHZtM294S1VnVnJOcFlhZVJ0NkE4N2NyQ1VXTzZ4STkyRmRZMV9FSjZIUmNRel9yT3FfZGU0LXEwYkNMVmlhOXVES1AzOGRGUUhpNDQ1Sk5jdEtrWl9aWnNvUU91Wm9oYzZKMzA3R3BsSmUyNU9wMNIB5gFBVV95cUxNbFU4bGhYd0Y4RkIxLUxwY19DNnFqOWtDR0xBV2M1REtSUzZfdVc2cFJ1UkhvYVotd1RkMG9yZmtoVkNfM0lPbS0zbmpWQmFzQlVCN2FMZHpid2E4clNZQ1hNTUdMTDJIZDlfSGlRemxWR0x1a2lFeVljbGlyemtfOFU4QTEwcU84eHJIY2RTWnhIWXRXamRpb2liRXltd1NRSVZsZFQ4TWcwaVNYcE1rZUQzNW9JbjZyaEVJVUZjbVhWckpFNktnd0FLR1FGQkkwZDBBaFdWZV9vcHY1QWNxS1BLX2NVQQ?oc=5",
+     "fuente": "Infobae",
+     "dominio": "infobae.com",
+     "hora": "05:16",
+     "fecha": "2026-12-19"
+    },
     {
      "titulo": "My 3 Favorite AI Semiconductor Stocks for 2027",
      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNX0hJTGtuTGE2VUh5aWozTkR1S1pFQzlCMld1ZnlENm5jNVVUamJveHRRSEMwVlM0Z0hBVnRzdmItQWR5bEJRdWVoWTFybm10XzBzZVBwa0I5TUs0dmE5em9oQ3BXRGVVZkU1VDB4V25McG93akhiOXBtcWtvXy1PdGRac0U4OXc1QVpCV0VwSktnQ00?oc=5",
      "fuente": "The Motley Fool",
      "dominio": "fool.com",
      "hora": "03:06",
-     "fecha": "2026-12-19"
+     "fecha": "2026-12-19",
+     "titulo_es": "Mis 3 acciones favoritas de semiconductores de IA para 2027"
     },
     {
-     "titulo": "Taiwan to Investigate Firms Sanctioned by US Over Chip Diversion",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQd05rVnBHcXo3QUdIV25KclV1VzJLOFdVbDNwU1RLdDl5QzVFUXNnWDVpc1dQX2V2Uno3QmdMVFJUd0NGd1AtQmJnRHB0amVhNFBXX20tbnpwZ0QyNmJRRTVDb0lNa1BOZDE0TGtoMG9uZ0MtRlJ4QzRrY21ZM1o0dVVVOTBxUWtVLTluTTJUTHpuVUg5T2g1V0E4Qzd2bDB4LV9fOUF3WUU0U2FxNEFwMkNkcENRdw?oc=5",
-     "fuente": "Bloomberg",
-     "dominio": "bloomberg.com",
-     "hora": "02:44",
+     "titulo": "Hipnotiza a la red un viaje psicodélico hecho con IA que parece un fragmento perdido del cine de los 70",
+     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcWl5VEJXWWJwWHZpeUxid1Q5aGRqYklZWWhiMUZVY1JkQWtsdEsxdUY4c2QzbWl0M19oWXM4OEtoOXNfSVJ5SkFfM0VVUDJsUGVwdTJzMy13OUQxcGNFYlkwRzBiajd6UGxPbHhJUnRMNzR5dHlmd2U1TDNBQlZodFlDYTg3UVp5WktralJadFBhMzhMMWJpRkhfam15eWVGT1HSAaIBQVVfeXFMT21QS001YkxPY3ByNnhSamFNUGFLNm1KbjVHRlVUYUxBeHkwdGh4ZnMyUnBBbDlab2wtNlBIQUlVT0hmYXFEUWhxVE9hS1dyWWprcGNlMWZISUhUNHl1bjBocUFDamJoUGhlbG92Mmc1WTJ4VTRKWGxZbDcwV1pBNVBndHItR3AxUDJNZUhtLUlxYUJpc2RJbmdvbUM3NWt2MUNB?oc=5",
+     "fuente": "DW.com",
+     "dominio": "dw.com",
+     "hora": "01:08",
      "fecha": "2026-12-19"
     }
    ]
@@ -27,11 +52,29 @@
   "finanzas": {
    "piezas": [
     {
+     "titulo": "Prediction: The S&P 500 Will Rise by 19.2% in 2027, According to 9 Wall Street Banks",
+     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOZVFMdWtrUTJRUjRKSm5Rb0FCWDR3MFJtMG5kUUxRSWk1N3NVZTNSb29jWG9mb2ZxTjhybU40RTlVNHhURVFIWDZTOS0xcExIeE5ZNmlyYWpUQUR5SkF1QkUySTBXT2FEWGMxcGFfdGZ0dVpGRzJwVmd3dXlvZ01KYVhCWXByZXBkVFlXMnlGcXpEeHE3ZVZTX0p1ek5tY29vSUR4Z2FyVWRCUFNxV0E?oc=5",
+     "fuente": "The Motley Fool",
+     "dominio": "fool.com",
+     "hora": "06:31",
+     "fecha": "2026-12-19",
+     "titulo_es": "Predicción: el S&P 500 subirá un 19,2% en 2027, según 9 bancos de Wall Street"
+    },
+    {
      "titulo": "Nvidia Stock: $10,000 Invested Today Will Be Worth This Much by Year-End 2027, According to Wall Street",
      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbi1OUGFJd1hLSl8zTTJwS2dzTnJzUkdWVnlfYk9hQjdONkpOZjlIYTA1VFNSaGtmXzc1MWRtbHVjMDNlQ2RNdF9ldktrcDBlQUdxNkw2bHprNlVvOTZDaEVLRy1KZnNPUXBjMTZObU9uR1l6SG9IR21UNW1hT0hpS2JDRFQ5bzFPTU1XSTdFdGVldTgzNGUyUHVuazZ4WHhfaGc?oc=5",
      "fuente": "The Motley Fool",
      "dominio": "fool.com",
      "hora": "04:12",
+     "fecha": "2026-12-19",
+     "titulo_es": "Acciones de Nvidia: 10.000 dólares invertidos hoy valdrán tanto para finales de 2027, según Wall Street"
+    },
+    {
+     "titulo": "¿Por qué importa Nvidia? Es un pilar de la IA, de Wall Street y de la economía de EEUU",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR29zVkFJWEFZdklJU2hqUUMxa2ZRTTJkU05iam1mZm4xRlZsXzhSQ3FWS1RYb2J3cEZYa3VBc0tQdWpybzBTSlNiNEttYmtSYnY1aWpKZF9oWDFpOWEtd19ieGVadF9heHJoclhXTmc0RHlFSDdxbEdRM2tCZ0pmNk5GZnRzTHhPYlBqd3NLVGtZZy1KVUxUMm5hcGN5ZmtyWk5QVA?oc=5",
+     "fuente": "AP News",
+     "dominio": "apnews.com",
+     "hora": "00:54",
      "fecha": "2026-12-19"
     }
    ]
@@ -39,31 +82,58 @@
   "economia": {
    "piezas": [
     {
-     "titulo": "Charting the Global Economy: ECB, BOJ Raise Interest Rate",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdWEwMjRFNjFVUlVVWjNoZGxrVndiX2Q0YjJwZUFfVDN2QzNZbjJ1RzFDeXRGcUdROXVEbC05TUI2NkxidDN0SzhsUHdiN0hVRy1QRVNoNERSOFA0VTJTMlFLSXJUUmhBNUM4YUxFSnAtTWNvdzFiandCVGxJckFYYzZwaEhfRkdZT083cHducHlFUEJlcFV3Y1p1amFnQVJSZXNNaW1ZQjhYd0EwSVBWZU5TcFlvdw?oc=5",
-     "fuente": "Bloomberg",
-     "dominio": "bloomberg.com",
-     "hora": "04:00",
+     "titulo": "Aguinaldo 2026: ¿Cuál es la fecha límite para pagarlo según la LFT?",
+     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQc2t0ejJQeFQwajMtS002NFRZWTFuSGxOVHFvM1M2bjB1VmRXRmRrUlZQRm1ZZ2F6UWZoSG9hdFdFcFpKMjlyRjVrVFlMWGFfM2FteHVleFVLYkMyUFBpaDUxZVFmQnpxNkdvNXFqUHJVX2dHdmNvakYyNk9GcGtYSzROSUZNY2ZHcG1nbWxESjBLOGlxZ1M2eTBCVTNYUnlMSk4wekpPYVhUY2vSAbABQVVfeXFMTUhSMjJkeVZ0eTJoNFRrbUUzQmExZWNwai1YN0tvU2haQTlFOU43YzJZZ0xDT2REa0NXdHRLalViYTR2Smhmc1MyVElBQ1RHUGdpWngydXpRektIRzVpSUpiNXlSNmpvNXJpcjFNVWhkbGwzMFlVWTZOTjA3dl9WMUJYVmhubGZBRnY4YTg2dURBbE1mX1ExdU5uekxxWGwzYzhFVnlDN2V4M0YwQy1WbFk?oc=5",
+     "fuente": "El Economista",
+     "dominio": "eleconomista.com.mx",
+     "hora": "06:00",
      "fecha": "2026-12-19"
-    }
-   ]
-  },
-  "politica": {
-   "piezas": [
+    },
     {
      "titulo": "Central Banks End 2026 Treading Carefully",
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZTBsX1lpUlRUaUpCaWtjWTh6cG5DMzN6dDhkZ1hKdG1MT1VhdzA5MVlEaFB1TlBrUXRfQzRmQ1NCVk05VkhQblNpYXVqbW9TREpsOU9fSXRnRzFTYjVYM3A0dlFOS2tfUjhKWF9QMENYOVVIVm9zN3YzcEtIZFBpc0wxSXpYcHdqcEJDSndwY0FuMGItUU5KaGlLQQ?oc=5",
      "fuente": "Bloomberg",
      "dominio": "bloomberg.com",
      "hora": "04:48",
+     "fecha": "2026-12-19",
+     "titulo_es": "Los bancos centrales terminan 2026 con cautela"
+    },
+    {
+     "titulo": "Charting the Global Economy: ECB, BOJ Raise Interest Rate",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdWEwMjRFNjFVUlVVWjNoZGxrVndiX2Q0YjJwZUFfVDN2QzNZbjJ1RzFDeXRGcUdROXVEbC05TUI2NkxidDN0SzhsUHdiN0hVRy1QRVNoNERSOFA0VTJTMlFLSXJUUmhBNUM4YUxFSnAtTWNvdzFiandCVGxJckFYYzZwaEhfRkdZT083cHducHlFUEJlcFV3Y1p1amFnQVJSZXNNaW1ZQjhYd0EwSVBWZU5TcFlvdw?oc=5",
+     "fuente": "Bloomberg",
+     "dominio": "bloomberg.com",
+     "hora": "04:00",
+     "fecha": "2026-12-19",
+     "titulo_es": "Trazando la economía global: BCE y BOJ aumentan la tasa de interés"
+    }
+   ]
+  },
+  "politica": {
+   "piezas": [
+    {
+     "titulo": "The Jensen Huang China-Flip Scenario Has Precedent",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYV80bmZYcHVHQU81ckl6eTBoSmFZeWczY2JPMUxNZ21OUGx0NU1zc3lIQ3ZPTG1taWNKY2FIOG5jWktDSG5Ia2FtWXB4bkJRMkxWbjlNRGZndGlCMlJJb2E5dGpZQWVIVVdXa2QwWjJvc2tPYkgzOUpQb3BodzdpZ1NXUThSYjNLUW9wdzhUMWVGeUFCam1sVDJ1UUtPMXhIR1pFUGFOQ1hid3hYbjU5bUppYVl1cy1uYVpsTw?oc=5",
+     "fuente": "Bloomberg",
+     "dominio": "bloomberg.com",
+     "hora": "05:45",
+     "fecha": "2026-12-19",
+     "titulo_es": "El escenario del cambio de China de Jensen Huang tiene un precedente"
+    },
+    {
+     "titulo": "¿Por qué importa Nvidia? Es un pilar de la IA, de Wall Street y de la economía de EEUU",
+     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR29zVkFJWEFZdklJU2hqUUMxa2ZRTTJkU05iam1mZm4xRlZsXzhSQ3FWS1RYb2J3cEZYa3VBc0tQdWpybzBTSlNiNEttYmtSYnY1aWpKZF9oWDFpOWEtd19ieGVadF9heHJoclhXTmc0RHlFSDdxbEdRM2tCZ0pmNk5GZnRzTHhPYlBqd3NLVGtZZy1KVUxUMm5hcGN5ZmtyWk5QVA?oc=5",
+     "fuente": "AP News",
+     "dominio": "apnews.com",
+     "hora": "00:54",
      "fecha": "2026-12-19"
     },
     {
-     "titulo": "The 2 Biggest Threats to President Donald Trump's Economy and the AI-Driven Bull Market in 2027 Are, Ironically, Trump and AI",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQNzVaZ2R4MUtDNE5CVTc2SWVDcnhBLVl6bHVRMWtQLUlWU2syWDNFNVZvVGRscEt6YkI5OTkyb2FLQ2Z0eV9YbWlPeFlTcTRPakdVS0RSQTZKeHl5S0xuUlpiUEtBZFJTeEJmclBOc0dWbl9tbHZNUWM4NGlwV0FWaUNLeXJLLU4ybHhzd0tjQmljZWJVMUQyNDE3ZjJpNDk0dTNpZUR0ZGxVY2xZbGFBVFNxTTNHSHRIY1ljdGZYbmdGa2lxQmFJamN4dWpzZXBr?oc=5",
-     "fuente": "The Motley Fool",
-     "dominio": "fool.com",
-     "hora": "03:04",
+     "titulo": "La ONU extiende un año la misión de paz en la República Democrática del Congo",
+     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPR29xcjZ0Xy1kaE5RazI4aFRzdUxxd2VQRHFZOUFtV3lNZUhaNl9xN3pDY014djhQb2VIRnd5djdjVVd3a1BWVktmSmc3ZnBNRE9DUTJFTFFveWI4Wlk0SnQyWElVeVB6OWpnSi1JTGY4N3hpZENKTUZlOGVqR1BJZElWZGxNSktwRmh1MHRIZ1BuSlRhNFE?oc=5",
+     "fuente": "AP News",
+     "dominio": "apnews.com",
+     "hora": "00:06",
      "fecha": "2026-12-19"
     }
    ]
@@ -71,27 +141,28 @@
   "mundo": {
    "piezas": [
     {
-     "titulo": "\"Es casi como una obsesión\": julmust, el refresco navideño sueco que rivaliza con Coca-Cola",
-     "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQeFNGTmh6QTJhTHYxUDFVVndHT3gxRGV2ZEJTWFE0SldGVGV5X2ZXeHFoaV9Cc2VjeGlLVzBXQ2JWSWZFSDY2MXVoQmZ4d0gzWVpmdjRSLWlGWFhf0gFiQVVfeXFMTXpYRFhTbFE5aFFjNWR5czIxa1hYeXE3RHBVREIyeHNqcFc1bWItejlCSUJjRy1pNk42em9zeXBBWGxSdkJxMTJpaHRpNTdpRGdkc3d2NFF0Y000ekEtaU5WSlE?oc=5",
-     "fuente": "BBC",
-     "dominio": "bbc.com",
-     "hora": "04:15",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Trump espera reunirse con Kim Jong-un en 2027 y dice tener \"muy buena relación\" con él",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOcTJpQm5JalpBTzM1dk5CTDcyRi1QdlJRVWV1VGZDd0llOHlsVTlzUWE0UTNxZEQ3YkFYb2M1TFhSc2k3dnRtYzc1X3J5TmFWUS1zMTNsLTZseENCZm0tZkhxT18waW9nbHByNWJCMkZXNUNfSWJXR09pNzUwUTQwV2w0YTlLLS1WS3ZUTHEzcHhMQ05rN0VZNGswbW1qQ2ExeXJmc2pB?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "04:08",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Charting the Global Economy: ECB, BOJ Raise Interest Rate",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdWEwMjRFNjFVUlVVWjNoZGxrVndiX2Q0YjJwZUFfVDN2QzNZbjJ1RzFDeXRGcUdROXVEbC05TUI2NkxidDN0SzhsUHdiN0hVRy1QRVNoNERSOFA0VTJTMlFLSXJUUmhBNUM4YUxFSnAtTWNvdzFiandCVGxJckFYYzZwaEhfRkdZT083cHducHlFUEJlcFV3Y1p1amFnQVJSZXNNaW1ZQjhYd0EwSVBWZU5TcFlvdw?oc=5",
+     "titulo": "The Jensen Huang China-Flip Scenario Has Precedent",
+     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOYV80bmZYcHVHQU81ckl6eTBoSmFZeWczY2JPMUxNZ21OUGx0NU1zc3lIQ3ZPTG1taWNKY2FIOG5jWktDSG5Ia2FtWXB4bkJRMkxWbjlNRGZndGlCMlJJb2E5dGpZQWVIVVdXa2QwWjJvc2tPYkgzOUpQb3BodzdpZ1NXUThSYjNLUW9wdzhUMWVGeUFCam1sVDJ1UUtPMXhIR1pFUGFOQ1hid3hYbjU5bUppYVl1cy1uYVpsTw?oc=5",
      "fuente": "Bloomberg",
      "dominio": "bloomberg.com",
-     "hora": "04:00",
+     "hora": "05:45",
+     "fecha": "2026-12-19",
+     "titulo_es": "El escenario del cambio de China de Jensen Huang tiene un precedente"
+    },
+    {
+     "titulo": "Las inundaciones por El Niño provocaron el desplazamiento de más de 8.000 familias indígenas del Chaco paraguayo: “El hambre apremia”",
+     "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQUlpST0ZBZ1phWU52eXQxOE1GVTg2V0c0Q2JfQkFac2t3WmFYVlplR1ZFaV9pLU5aSnJOVElzeVVFeGxOaEs1Qk5mZm5CcEprYzhRVXE2dENfd2xPYk9ZWWhxMmprOFBva2liMDl4c0lLZnAwek51emRRQVRLWEdqZzduQ2tpYkVSal9Sd3B3YzhLUC1pZWhSbTVvSXNCbUxrTm12dzFYOEVQeFRHUWtyblJGcy1tU3doQXVScFNucURBcC1DdGpSYkxyVGp6Rjd5bkx2STFZRWdPY2FtT0xNWDZpZXplVml6MGhFblNETUJ5R2J5RHVjRGY0MmNqWm1peFk0LU91cFB6X0VOdzc5aVB2XzR1Q2vSAbICQVVfeXFMTXNtQ01BY1JGRmpFUDZ2NmliRU1CSDRMNDZEM0tzalNVdHhUcEtCOXhyR3ZaOExfNWNBMXVrR0ZvaEtiMkV1X3dMclh4UFV5R0hUU215Zk0yLXJyTXlORkYwcXhPSEpJaUVtZk1iMTBGU2NkMEhGdkZBMVBlYl9naEJhNFhrNm9lZHlwdVpCOXdxMG1TWE1nZUlOY3lfTHZKaXpFNmZpVThPQVNQQklQRnMxaVM0aW5CU19Fd1ZWTFFUSGJ2aDhCUkRNWEw2ZWlqVERsQzd5anZWR1VCVzZNU0o1X1p5akFOX2lmNGEzNDNUY3Vsa00xaDE1dDBONWdYaE9QVFRxOC1oSldKSUMwYkNDWG9ZSHR3YXFIQXdVeEpVdGlwblpxRWN2aTlmbWd5aEJR?oc=5",
+     "fuente": "Infobae",
+     "dominio": "infobae.com",
+     "hora": "05:12",
+     "fecha": "2026-12-19"
+    },
+    {
+     "titulo": "Una \"Cenicienta de la vida real\": Lilian May Davies, la chica pobre de Gales que se convirtió en una princesa nórdica",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE42V0NpdlNLeURjdUdDTnlnWXpBZnpSaS0teHBPYWRtOG5MYno3M2lHZWhZazBmcEI5VWVmcEgzRVhDNEZzRWFaMWowdlFsMnJSazd4XzRTUVlHdXZydjZaalln0gFiQVVfeXFMTjZXQ2l2U0t5RGN1R0NOeWdZekFmelJpLS14cE9hZG04bkxiejczaUdlaFlrMGZwQjlVZWZwSDNFWEM0RnNFYVoxajB2UWwyclJrN3hfNFNRWUd1dnJ2NlpqWWc?oc=5",
+     "fuente": "BBC",
+     "dominio": "bbc.com",
+     "hora": "05:03",
      "fecha": "2026-12-19"
     },
     {
@@ -99,15 +170,16 @@
      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZTBsX1lpUlRUaUpCaWtjWTh6cG5DMzN6dDhkZ1hKdG1MT1VhdzA5MVlEaFB1TlBrUXRfQzRmQ1NCVk05VkhQblNpYXVqbW9TREpsOU9fSXRnRzFTYjVYM3A0dlFOS2tfUjhKWF9QMENYOVVIVm9zN3YzcEtIZFBpc0wxSXpYcHdqcEJDSndwY0FuMGItUU5KaGlLQQ?oc=5",
      "fuente": "Bloomberg",
      "dominio": "bloomberg.com",
-     "hora": "03:18",
-     "fecha": "2026-12-19"
+     "hora": "04:48",
+     "fecha": "2026-12-19",
+     "titulo_es": "Los bancos centrales terminan 2026 con cautela"
     },
     {
-     "titulo": "Fiscalía de El Salvador pide cadena perpetua para 563 presuntos pandilleros de Barrio 18",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNYTBGTjdvcG0weHFPZEQxSU9GWFBGd1c0M0F0Z2htXzdPQ3B1OTVkUEFpVEFFWktsYkNkY3RMSHpSSEJxMU5uX1UxbmVBaWIwSXZmN2hpbzNDQzVIQnc5NmQyUENrejRMak00WDZKb3RDOGNhWmRaMXA0VVVpRWRRUi1xWm5zb19HTmE3VnhWOXE3cHMtTXhZWDJUb3NFMEd6ak5J?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "02:11",
+     "titulo": "\"Es casi como una obsesión\": julmust, el refresco navideño sueco que rivaliza con Coca-Cola",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE16WERYU2xROWhRYzVkeXMyMWtYWHlxN0RwVURCMnhzanBXNW1iLXo5QklCY0ctaTZONnpvc3lwQVhsUnZCcTEyaWh0aTU3aURnZHN3djRRdGNNNHpBLWlOVkpR0gFiQVVfeXFMTXpYRFhTbFE5aFFjNWR5czIxa1hYeXE3RHBVREIyeHNqcFc1bWItejlCSUJjRy1pNk42em9zeXBBWGxSdkJxMTJpaHRpNTdpRGdkc3d2NFF0Y000ekEtaU5WSlE?oc=5",
+     "fuente": "BBC",
+     "dominio": "bbc.com",
+     "hora": "04:14",
      "fecha": "2026-12-19"
     }
    ]
@@ -116,10 +188,10 @@
    "piezas": [
     {
      "titulo": "Bad Bunny, epicentro de la consagración de la música en español en 2026",
-     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNbEVRQ1YyWGlQNy1lLUxPaE54NkszaUJRYXBxT2J2enNyQl81QXp0dzNNY3o3RndiaUtIQTZGNjdFaVdoYXFEOXJvZDkycXRBX3dtRzZsTWphUkpQUjJYcTZjdkdZdjBTUXhwQWc5LTY4TF9zTlJ2VGNHR0lyeUE2Y3hRNVYyMlB2c2FhZEtqdzU5UQ?oc=5",
-     "fuente": "EFE - Agencia de noticias",
-     "dominio": "efe.com",
-     "hora": "05:12",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMFJteS1zdmJBbWNCN0U5TlUtTlJRWnVVSEdqdV9reU9SZ19scHB2bVVNdWp4SEF3V3lFbkRjbFpVYTYtT3M4WGRUc0RkWW4yRGR4bGxIZm1icklFd0ZyV2wwVjlma3FuUGN0b2M1MEFEY3lZWGdUbmRwUGh4VzRoNUZaQThxYktoQzZGVVlUdWZlY3U1WDN5OE5VNkFxWWhoakY3M040ZFJhNFZlQXVESjl3cC1RNjR2R0ZzeGhVTmPSAdsBQVVfeXFMT0I2X3h3bWZ2Q2Jod2hVbEJyX28tSnZ1dmI1czRES2J1SENOUDNXVWl6UlZaLWxjVF8xdEstU3p5V2w3WWN2UGdUVUdRWTVaTDlZbldjYTc3bVhibENvU3luWTFkekV3UEswbU8yVU0wVmFpd052T0hqWUhQd2RPMU5YQlNwTGw3eGY2SndJVllYbGc0OC1BZEFFNlFTREltSDgtWGVnRnlJbzlDYThzUUMzNWRfM0pkY3loTVRLRWlkOG5oYmhqZXNpanFmcGRBTDBKVW51VUVsSDFz?oc=5",
+     "fuente": "Infobae",
+     "dominio": "infobae.com",
+     "hora": "05:18",
      "fecha": "2026-12-19"
     },
     {
@@ -141,56 +213,20 @@
    ]
   }
  },
- "fallos": [
-  {
-   "tema": "ia",
-   "piezas_hoy": 2,
-   "intento": {
-    "consultas": [
-     "https://news.google.com/rss/search?q=%22inteligencia%20artificial%22%20OR%20OpenAI%20OR%20Anthropic%20OR%20Nvidia%20OR%20Gemini%20OR%20Claude%20IA%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
-     "https://news.google.com/rss/search?q=%22artificial%20intelligence%22%20OR%20OpenAI%20OR%20Anthropic%20OR%20Nvidia%20OR%20AI%20chips%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
-    ],
-    "items_hoy": 2,
-    "errores": [
-     "\"inteligencia artificial\" OR OpenAI OR A…: HTTP Error 429: Too Many Requests"
-    ]
-   }
-  },
-  {
-   "tema": "finanzas",
-   "piezas_hoy": 1,
-   "intento": {
-    "consultas": [
-     "https://news.google.com/rss/search?q=Wall%20Street%20OR%20bolsa%20OR%20mercados%20OR%20acciones%20OR%20Nasdaq%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
-     "https://news.google.com/rss/search?q=stock%20market%20OR%20Wall%20Street%20OR%20Fed%20rates%20OR%20earnings%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
-    ],
-    "items_hoy": 2,
-    "errores": []
-   }
-  },
-  {
-   "tema": "economia",
-   "piezas_hoy": 1,
-   "intento": {
-    "consultas": [
-     "https://news.google.com/rss/search?q=inflaci%C3%B3n%20OR%20%22Banco%20de%20M%C3%A9xico%22%20OR%20PIB%20OR%20empleo%20M%C3%A9xico%20OR%20econom%C3%ADa%20mexicana%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
-     "https://news.google.com/rss/search?q=inflation%20OR%20%22Federal%20Reserve%22%20OR%20%22jobs%20report%22%20OR%20GDP%20OR%20%22interest%20rates%22%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
-    ],
-    "items_hoy": 1,
-    "errores": []
-   }
-  },
-  {
-   "tema": "politica",
-   "piezas_hoy": 2,
-   "intento": {
-    "consultas": [
-     "https://news.google.com/rss/search?q=aranceles%20OR%20Trump%20comercio%20OR%20gobierno%20mercados%20OR%20Congreso%20econom%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
-     "https://news.google.com/rss/search?q=tariffs%20OR%20Trump%20trade%20OR%20Congress%20economy%20OR%20sanctions%20markets%20when%3A1d&hl=en-US&gl=US&ceid=US:en"
-    ],
-    "items_hoy": 2,
-    "errores": []
-   }
-  }
- ]
+ "fallos": [],
+ "traduccion": {
+  "ok": 2,
+  "puerta_descartes": 3,
+  "errores": 0,
+  "desde_cache": 10,
+  "tope_por_corrida": 40
+ },
+ "cache_traducciones": {
+  "the jensen huang chinaflip scenario has precedent": "El escenario del cambio de China de Jensen Huang tiene un precedente",
+  "my 3 favorite ai semiconductor stocks for 2027": "Mis 3 acciones favoritas de semiconductores de IA para 2027",
+  "charting the global economy ecb boj raise interest rate": "Trazando la economía global: BCE y BOJ aumentan la tasa de interés",
+  "prediction the sp 500 will rise by 192 in 2027 according to 9 wall street banks": "Predicción: el S&P 500 subirá un 19,2% en 2027, según 9 bancos de Wall Street",
+  "nvidia stock 10000 invested today will be worth this much by yearend 2027 accord": "Acciones de Nvidia: 10.000 dólares invertidos hoy valdrán tanto para finales de 2027, según Wall Street",
+  "central banks end 2026 treading carefully": "Los bancos centrales terminan 2026 con cautela"
+ }
 }

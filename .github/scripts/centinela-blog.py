@@ -36,7 +36,7 @@ import sys
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -334,7 +334,16 @@ def main():
             mixtos = []
             for bloque in ("fed", "miedo"):
                 bh = mins((td.get(bloque) or {}).get("hora"))
-                if base_h is not None and bh is not None and abs(base_h - bh) > 180:
+                # 19 dic 2026: la regla vieja (diferencia absoluta
+                # >180 min) dejó pasar el defecto que Juanpa cazó
+                # (archivo 06:40 con fed leído 04:58 = 102 min). Lo
+                # prohibido es que el ARCHIVO se diga más nuevo que
+                # su dato: un medidor >30 min POR DETRÁS de la hora
+                # del archivo es sello mixto. Un medidor MÁS nuevo
+                # que el archivo es frescura legítima (el Fed se
+                # refresca cada 10 min) y el pintor sella con la
+                # hora más antigua, así que no engaña.
+                if base_h is not None and bh is not None and base_h - bh > 30:
                     mixtos.append(f"{bloque} a las {(td.get(bloque) or {}).get('hora')} vs archivo {td.get('hora')}")
             chequeos["termometros_sello"] = {"mixtos": mixtos}
             if mixtos:
@@ -449,20 +458,29 @@ def main():
 
 
     # (11) SELLOS VIVOS (SUMA 7C, 18 dic 2026): cada sección viva
-    # (Actualizaciones, Hoy en…, Mercados hoy) muestra su sello de
-    # frescura en el formato único de selloVivo() y su dato no puede
-    # ser de otro día tras las 07:00 (Mercados: solo días de bolsa,
-    # lun–vie). Sección sin sello cableado o con sello vencido =
-    # CRÍTICO: el lector no puede saber si lee algo fresco.
+    # (Hoy en…, Mercados hoy) muestra su sello de frescura en el
+    # formato único de selloVivo() y su dato no puede ser de otro
+    # día tras las 07:00 (Mercados: solo días de bolsa, lun–vie).
+    # Sección sin sello cableado o con sello vencido = CRÍTICO: el
+    # lector no puede saber si lee algo fresco.
+    # 19 dic 2026: «Actualizaciones» murió como sección (orden de
+    # Juanpa) — en su lugar «Lo de ayer» firma con su sello y las
+    # actualizaciones del día viven en bitacora-hoy.json, dentro
+    # del post de hoy: aquí se vigila que la bitácora sea de hoy y
+    # que posts.json traiga las piezas de ayer para la sección.
     try:
         _mj = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8")
-        _faltan = [e for e in ("actualizaciones-sello", "mosaico-sello",
+        _faltan = [e for e in ("lo-de-ayer-sello", "mosaico-sello",
                                "mercado-sello") if f'id="{e}"' not in idx]
         _usos = _mj.count("selloVivo(")
         if _faltan:
             criticos.append(f"Secciones vivas sin elemento de sello en index: {_faltan} (SUMA 7C)")
-        if _usos < 4:
-            criticos.append(f"selloVivo() con solo {_usos} apariciones en main.js: falta cablearlo en los tres pintores (SUMA 7C)")
+        # 19 dic 2026: los pintores que firman con selloVivo son
+        # Hoy en… y Mercados hoy (+ la definición) = 3 apariciones;
+        # «Lo de ayer» firma con la fecha de ayer, no con sello de
+        # frescura, porque su dato ES ayer por diseño.
+        if _usos < 3:
+            criticos.append(f"selloVivo() con solo {_usos} apariciones en main.js: falta cablearlo en los pintores vivos (SUMA 7C)")
         _th = json.loads((RAIZ / "temas-hoy.json").read_text(encoding="utf-8"))
         _mk = json.loads((RAIZ / "mercado.json").read_text(encoding="utf-8"))
         _hora11 = ahora.astimezone(MX).hour
@@ -472,12 +490,17 @@ def main():
                 _vencidos.append("Hoy en… (temas-hoy no es de hoy)")
             if ahora.astimezone(MX).weekday() < 5 and str(_mk.get("actualizado", ""))[:10] != hoy_mx and _hora11 >= 9:
                 _vencidos.append("Mercados hoy (mercado.json no es de hoy en día de bolsa)")
-            _ult = ""
-            for _a in (_ed.get("actualizaciones") or []):
-                if isinstance(_a, dict) and _a.get("hora"):
-                    _ult = max(_ult, _a["hora"])
-            if _ed.get("fecha") != hoy_mx and not _ult:
-                _vencidos.append("Actualizaciones (sin río de hoy)")
+            # 19 dic 2026: la bitácora del día (dentro del post de
+            # hoy) debe ser de hoy, y «Lo de ayer» necesita piezas
+            # de ayer en posts.json.
+            _bit = RAIZ / "bitacora-hoy.json"
+            if not _bit.exists() or json.loads(_bit.read_text(encoding="utf-8")).get("fecha") != hoy_mx:
+                _vencidos.append("Bitácora del día (bitacora-hoy.json no es de hoy)")
+            _ayer11 = (ahora.astimezone(MX) - timedelta(days=1)).strftime("%Y-%m-%d")
+            _posts11 = json.loads((RAIZ / "posts.json").read_text(encoding="utf-8"))
+            _lista11 = _posts11 if isinstance(_posts11, list) else _posts11.get("posts", [])
+            if not any(p.get("fecha") == _ayer11 for p in _lista11 if isinstance(p, dict)):
+                _vencidos.append("Lo de ayer (posts.json sin piezas de ayer)")
         if _vencidos:
             criticos.append(f"Sellos vivos vencidos: {_vencidos} (SUMA 7C)")
         chequeos["sellos_vivos_7c"] = {"usos_selloVivo": _usos,
@@ -536,6 +559,29 @@ def main():
             criticos.append(f"CABLEADO DE CASA: {len(huerfanas)} páginas con controles muertos: {huerfanas[:5]}")
     except Exception as e:
         criticos.append(f"CABLEADO DE CASA: el chequeo no corrió: {str(e)[:80]}")
+
+    # (14) JERGA PÚBLICA (19 dic 2026): check-jerga-publica.py corre
+    # sobre los textos que el lector ve (héroe, seguimientos de hoy
+    # y ayer, bitácora del post, titulares de «Hoy en…»). Lenguaje
+    # interno en público = CRÍTICO el mismo día: fue el defecto de
+    # la sección «Actualizaciones» que Juanpa cazó en su iPhone.
+    try:
+        import importlib.util as _ilu2
+        _spec2 = _ilu2.spec_from_file_location(
+            "check_jerga_publica", RAIZ / "check-jerga-publica.py")
+        _mod2 = _ilu2.module_from_spec(_spec2)
+        import io as _io2, contextlib as _ctx2
+        _buf2 = _io2.StringIO()
+        with _ctx2.redirect_stdout(_buf2):
+            _spec2.loader.exec_module(_mod2)
+            _rc2 = _mod2.main()
+        chequeos["jerga_publica"] = {"ok": _rc2 == 0,
+                                     "salida": _buf2.getvalue().strip().splitlines()[:6]}
+        if _rc2 != 0:
+            criticos.append("JERGA PÚBLICA: lenguaje interno en textos del lector — "
+                            + _buf2.getvalue().strip().splitlines()[-1][:160])
+    except Exception as e:
+        criticos.append(f"JERGA PÚBLICA: el chequeo no corrió: {str(e)[:80]}")
 
     doc = {
         "actualizado": ahora.strftime("%Y-%m-%dT%H:%M:%SZ"),

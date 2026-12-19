@@ -36,7 +36,13 @@ def protagonista(texto):
         if i >= 0 and i < pos: mejor, pos = p, i
     return mejor
 def propios(t):
-    return set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+", t)) | set(re.findall(r"\b[A-Z][a-z]+", t))
+    # Nombres propios por FRASE (19 dic 2026, espejo del productor):
+    # «Wall Street» es UN nombre, no dos; contar palabras sueltas
+    # fundía historias distintas del mismo mercado.
+    seqs = re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+(?:\s+[A-ZÁÉÍÓÚ][a-záéíóúñ]+)+", t)
+    solos = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+\b", t))
+    en_seq = set(w for s in seqs for w in s.split())
+    return set(seqs) | {w for w in solos if w not in en_seq}
 def misma_historia(a, b):
     return jac(a, b) >= 0.22 or len(propios(a) & propios(b)) >= 2
 def main():
