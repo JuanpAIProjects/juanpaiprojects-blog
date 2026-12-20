@@ -15,6 +15,13 @@
 // 4. Degradación honesta: sin llave de Gemini, con el cupo del día agotado
 //    o si Gemini no responde, responde el buscador sobre el índice,
 //    rotulado como buscador. Nunca finge ser IA.
+// 5. SEGUNDO MOTOR (Groq, 20 dic 2026): ante 429/503/timeout/error de
+//    Gemini se reintenta la MISMA pregunta en Groq (nivel gratis) con el
+//    mismo prompt solo-archivo y la MISMA puerta de cita — la puerta es
+//    agnóstica al motor: la cita se verifica contra el índice, la
+//    escriba quien la escriba. Solo si AMBOS motores caen baja la caja
+//    a buscador rotulado. Los topes son COMPARTIDOS: las 200 llamadas
+//    del día cuentan los intentos de Gemini y de Groq juntos.
 //
 // FORMATO CLÁSICO v1 (ver la nota en push-avisar.js): handler + esbuild.
 // Sin cuentas: no se guardan preguntas ni datos personales; solo conteos
@@ -29,7 +36,7 @@ const TOPE_PREGUNTA = 300;
 // general: ninguna función pública sin límites por usuario). Cifras
 // para un blog personal, declaradas en el endpoint de salud:
 // · por visitante (hash de IP): 5 preguntas con IA por hora y 20 al día;
-// · global: 200 LLAMADAS a Gemini al día (cuentan los intentos, no solo
+// · global: 200 LLAMADAS al día a los MOTORES — Gemini + Groq — (cuentan los intentos, no solo
 //   los aciertos: una ráfaga de fallos también quema cupo y se frena).
 // Al rebasar cualquier tope, la caja baja a modo buscador con su rótulo
 // honesto — jamás un error feo ni una respuesta sin puerta de cita.
@@ -47,6 +54,19 @@ const TOPE_IA_DIA = Number(process.env.PREGUNTALE_TOPE_IA_DIA || 200);
 // nivel gratis (el estado conocido desde noviembre).
 const MODELO = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 const MODELO_RESPALDO = 'gemini-3-flash-preview';
+// SEGUNDO MOTOR — GROQ (20 dic 2026, aprobado por Juanpa): Gemini se
+// saturó dos veces hoy en el nivel gratis (503 por saturación ajena) y
+// la caja se quedaba sin cerebro. Modelo verificado el 20 dic 2026 en
+// la documentación oficial de Groq (console.groq.com/docs/models y
+// /docs/rate-limits): los Llama 3.1/3.3 pasaron a «Enterprise» (fuera
+// del nivel gratis); el modelo de producción más capaz que el nivel
+// gratis sí sirve es openai/gpt-oss-120b (120B, ~500 t/s), con
+// openai/gpt-oss-20b de respaldo ante cualquier error del principal.
+// La llave vive SOLO en Netlify (GROQ_API_KEY, paso de Juanpa); sin
+// ella la salud declara el segundo motor «esperando-llave» y la caja
+// sigue con Gemini como hasta hoy — jamás se finge el rescate.
+const MODELO_GROQ = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
+const MODELO_GROQ_RESPALDO = 'openai/gpt-oss-20b';
 
 const json = (statusCode, obj) => ({
   statusCode,
@@ -308,16 +328,19 @@ async function registrarUso(visitante, dia, hora) {
   };
 }
 
-const CONTEO_BASE = { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0, intentosGemini: 0 };
+const CONTEO_BASE = { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0, intentosGemini: 0, intentosGroq: 0, rescatesGroq: 0 , ambitos: { general: 0, pieza: 0, hoy: 0, analisis: 0 } };
 function normalizarConteo(c) {
-  return { ...CONTEO_BASE, ...(c || {}) };
+  const base = { ...CONTEO_BASE, ...(c || {}) };
+  base.ambitos = { ...CONTEO_BASE.ambitos, ...((c && c.ambitos) || {}) };
+  return base;
 }
 
-// ---------- Gemini (solo-archivo) ----------
+// ---------- motores (solo-archivo): Gemini primero, Groq rescata ----------
 
-async function preguntarGemini(pregunta, candidatas, idioma, correccion = '') {
-  const llave = process.env.GEMINI_API_KEY;
-  if (!llave) return { ok: false, motivo: 'sin-llave' };
+// El prompt solo-archivo es UNO solo para los dos motores: mismo
+// contexto, misma instrucción, misma copia literal de 80
+// caracteres. Lo único que cambia entre motores es el transporte.
+function construirPrompt(pregunta, candidatas, idioma, correccion = '') {
   const contexto = candidatas.map((c, i) =>
     `PIEZA ${i + 1}\nTítulo: ${c.entrada.titulo}\nFecha: ${c.entrada.fecha}\nURL: ${c.entrada.url}\nFragmento: ${c.fragmento || c.entrada.resumen}`
   ).join('\n\n');
@@ -329,6 +352,60 @@ async function preguntarGemini(pregunta, candidatas, idioma, correccion = '') {
   const instruccion = (idioma === 'en'
     ? 'You answer readers of a newspaper ONLY from the published pieces provided. Never use outside knowledge, never add facts that are not in the text. If the pieces do not answer the question, say so. Reply with a JSON object only: {"respuesta": "your answer, in English, 60 words max, plain language, using only facts from the piece you cite", "cita_url": "the exact URL of the piece you used", "cita_fragmento": "the EXACT first 80 characters of that piece\'s Fragmento, copied character for character, with nothing changed or added"}.'
     : 'Respondes a lectores de un periódico SOLO desde las piezas publicadas que se te dan. Nunca uses conocimiento externo ni agregues datos que no estén en el texto. Si las piezas no responden la pregunta, dilo. Responde únicamente con un objeto JSON: {"respuesta": "tu respuesta, en español, máximo 60 palabras, lenguaje llano, usando solo datos de la pieza que citas", "cita_url": "la URL exacta de la pieza que usaste", "cita_fragmento": "los PRIMEROS 80 caracteres EXACTOS del Fragmento de esa pieza, copiados carácter por carácter, sin cambiar ni agregar nada"}.') + correccion;
+  return { contexto, instruccion };
+}
+// ---------- Groq (segundo motor, solo-archivo) ----------
+// Transporte OpenAI-compatible de GroqCloud. Devuelve la MISMA forma
+// que preguntarGemini ({ok, respuesta, cita_url, cita_fragmento} o
+// {ok:false, motivo}) para que la puerta de cita y el handler no sepan
+// — ni les importe — qué motor escribió la respuesta.
+async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
+  const llave = process.env.GROQ_API_KEY;
+  if (!llave) return { ok: false, motivo: 'sin-llave-groq' };
+  const { contexto, instruccion } = construirPrompt(pregunta, candidatas, idioma, correccion);
+  let ultimoStatus = 0;
+  for (const modelo of [MODELO_GROQ, MODELO_GROQ_RESPALDO]) {
+    let r;
+    try {
+      r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + llave },
+        body: JSON.stringify({
+          model: modelo,
+          messages: [
+            { role: 'system', content: instruccion },
+            { role: 'user', content: `Pregunta del lector: ${pregunta}\n\n${contexto}` },
+          ],
+          temperature: 0.2,
+          max_completion_tokens: 900,
+          response_format: { type: 'json_object' },
+        }),
+        signal: AbortSignal.timeout(9000),
+      });
+    } catch {
+      return { ok: false, motivo: 'groq-error' };
+    }
+    if (!r.ok) { ultimoStatus = r.status; continue; }
+    try {
+      const datos = await r.json();
+      let texto = String((((datos.choices || [])[0] || {}).message || {}).content || '').trim()
+        .replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+      const parsed = JSON.parse(texto);
+      if (!parsed || typeof parsed.respuesta !== 'string' || !parsed.respuesta.trim()) return { ok: false, motivo: 'groq-formato' };
+      return { ok: true, respuesta: parsed.respuesta.trim().slice(0, 700), cita_url: parsed.cita_url, cita_fragmento: parsed.cita_fragmento };
+    } catch {
+      return { ok: false, motivo: 'groq-error' };
+    }
+  }
+  return { ok: false, motivo: 'groq-' + ultimoStatus };
+}
+
+// ---------- Gemini (primer motor, solo-archivo) ----------
+
+async function preguntarGemini(pregunta, candidatas, idioma, correccion = '') {
+  const llave = process.env.GEMINI_API_KEY;
+  if (!llave) return { ok: false, motivo: 'sin-llave' };
+  const { contexto, instruccion } = construirPrompt(pregunta, candidatas, idioma, correccion);
   const cuerpo = {
     systemInstruction: { parts: [{ text: instruccion }] },
     contents: [{ role: 'user', parts: [{ text: `Pregunta del lector: ${pregunta}\n\n${contexto}` }] }],
@@ -377,20 +454,80 @@ async function preguntarGemini(pregunta, candidatas, idioma, correccion = '') {
   }
 }
 
+// ---------- ámbitos (la llave enciende todo, 20 dic 2026) ----------
+// UNA sola función, UNA sola puerta de cita, UN solo medidor global y
+// los mismos topes por visitante para TODAS las superficies:
+// · general  — PREGÚNTALE (/preguntale): todo el archivo publicado.
+// · pieza    — «Pregunta sobre esta pieza» en cada post: primero SOLO la
+//              pieza abierta; si la pieza no alcanza, el archivo (la
+//              salida declara el alcance: pieza o archivo).
+// · hoy      — «Interroga el día» en EN VIVO: SOLO piezas con fecha de
+//              HOY (México). Lo de ayer no entra ni como «lo cercano».
+// · analisis — buscador por significado en JUANPANALISIS: expansión
+//              DETERMINISTA de conceptos (sinónimos y alias de empresas)
+//              sobre el mismo índice; sin embeddings ni llaves nuevas
+//              en ningún otro sitio (la llave vive solo en Netlify).
+const AMBITOS = new Set(['general', 'pieza', 'hoy', 'analisis']);
+
+// Mapa de conceptos: término del lector -> términos que el archivo usa.
+// Determinista, en código, sin IA: es la «incrustación» barata de la
+// casa. Solo se expande cuando el término gatillo está en la pregunta.
+const CONCEPTOS = {
+  semiconductores: ['chips', 'gpu', 'nvidia'], semiconductor: ['chips', 'gpu', 'nvidia'],
+  graficas: ['gpu', 'chips', 'nvidia'], grafica: ['grafica', 'precio', 'base', 'retroceso'],
+  tarjetas: ['gpu', 'chips'], procesador: ['chips', 'gpu'], procesadores: ['chips', 'gpu'],
+  endeudamiento: ['deuda'], deudas: ['deuda'], apalancamiento: ['deuda'],
+  cara: ['precio', 'valuacion'], caro: ['precio', 'valuacion'], barata: ['precio', 'valuacion'],
+  barato: ['precio', 'valuacion'], sobrevalorada: ['precio', 'valuacion'], valuacion: ['precio', 'valuacion'],
+  ganancias: ['utilidad', 'resultados', 'ingresos'], beneficios: ['utilidad', 'ganancias'],
+  ventas: ['ingresos', 'ventas'], facturacion: ['ingresos', 'ventas'],
+  trabajo: ['empleo'], trabajadores: ['empleo'], contrataciones: ['empleo'],
+  inflacion: ['inflacion', 'precios', 'pce', 'ipp'], precios: ['inflacion', 'precios'],
+  tasas: ['tasa', 'fed'], intereses: ['tasa', 'fed'], banco: ['fed', 'tasa', 'central'],
+  petroleo: ['energia', 'crudo'], energia: ['petroleo', 'crudo', 'energia'],
+  nube: ['nube', 'centros', 'datos'], streaming: ['suscriptores', 'streaming'],
+  publicidad: ['publicidad', 'anuncios'], anuncios: ['publicidad'],
+  cuvantica: ['cuantica'], cuantica: ['cuantica', 'quant'],
+  uranio: ['uranio', 'nuclear'], nuclear: ['uranio'],
+  ciberseguridad: ['ciberseguridad', 'seguridad'], hackers: ['ciberseguridad', 'seguridad'],
+  vivienda: ['vivienda', 'casas'], satelites: ['satelites', 'espacio'], espacio: ['satelites', 'spacex'],
+  nvda: ['nvidia'], googl: ['google', 'alphabet'], goog: ['google', 'alphabet'],
+  tsm: ['tsmc', 'taiwan'], wmt: ['walmart'], spcx: ['spacex'],
+  cibr: ['ciberseguridad'], urnm: ['uranio'], qtum: ['cuantica'],
+  alphabet: ['google'], tsmc: ['taiwan', 'chips'], applovin: ['applovin'],
+  musk: ['musk', 'tesla', 'spacex'], buffet: ['buffett'], buffett: ['buffett', 'berkshire'],
+  benito: ['bad', 'bunny'], conejo: ['bad', 'bunny'],
+};
+export function expandirPregunta(pregunta) {
+  const terminos = tokenizar(pregunta);
+  const extra = [];
+  for (const t of terminos) {
+    const exp = CONCEPTOS[t];
+    if (exp) for (const e of exp) if (!terminos.includes(e) && !extra.includes(e)) extra.push(e);
+  }
+  return extra.length ? pregunta + ' ' + extra.join(' ') : pregunta;
+}
+
 // ---------- textos ----------
 
 const TXT = {
   es: {
     noPublicado: 'Eso no lo hemos publicado.',
+    noPublicadoHoy: 'Hoy no hemos publicado eso.',
     cercano: 'Lo más cercano que sí hemos publicado es esto:',
     buscadorNota: 'Ahora mismo respondo como buscador del archivo: estas son las piezas que coinciden con tu pregunta.',
+    buscadorSemantico: 'Buscador por significado: estas son las piezas del archivo que tratan ese tema, aunque el titular use otras palabras.',
     sinCoincidencia: 'Ninguna pieza del archivo coincide con esa pregunta.',
+    sinCoincidenciaHoy: 'Ninguna pieza de hoy coincide con esa pregunta.',
   },
   en: {
     noPublicado: 'We have not published that.',
+    noPublicadoHoy: 'We have not published that today.',
     cercano: 'The closest thing we have published is this:',
     buscadorNota: 'Right now I am answering as the archive search: these are the pieces that match your question.',
+    buscadorSemantico: 'Meaning search: these are the archive pieces that cover that topic, even if the headline uses other words.',
     sinCoincidencia: 'No piece in the archive matches that question.',
+    sinCoincidenciaHoy: 'No piece from today matches that question.',
   },
 };
 
@@ -399,15 +536,15 @@ const TXT = {
 // pieza. La cita (url + fragmento) no cambia: solo el título mostrado.
 const tituloVisible = (entrada, idioma) => (idioma === 'en' && entrada.tituloEn) ? entrada.tituloEn : entrada.titulo;
 
-function respuestaBuscador(candidatas, idioma, motivo) {
+function respuestaBuscador(candidatas, idioma, motivo, ambito = 'general') {
   const t = TXT[idioma];
   if (!candidatas.length) {
-    return { modo: 'buscador', motivo, respuesta: t.sinCoincidencia, citas: [] };
+    return { modo: 'buscador', motivo, respuesta: ambito === 'hoy' ? t.sinCoincidenciaHoy : t.sinCoincidencia, citas: [] };
   }
   return {
     modo: 'buscador',
     motivo,
-    respuesta: t.buscadorNota,
+    respuesta: ambito === 'analisis' ? t.buscadorSemantico : t.buscadorNota,
     citas: candidatas.slice(0, 3).map((c) => ({
       titulo: tituloVisible(c.entrada, idioma), fecha: c.entrada.fecha, url: c.entrada.url,
       fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
@@ -430,7 +567,16 @@ export async function handler(event) {
     return json(200, {
       ok: true, fecha: dia, conteo,
       indice: indice ? { total: indice.total, generado: indice.generado } : null,
-      topes: { porVisitanteHora: TOPE_VISITANTE_HORA, porVisitanteDia: TOPE_POR_VISITANTE_DIA, llamadasGeminiDia: TOPE_IA_DIA },
+      // UN solo medidor global de llamadas a Gemini, compartido por las
+      // cuatro superficies (general/pieza/hoy/analisis): el abuso en una
+      // caja se ve en este mismo conteo y frena a todas por igual.
+      topes: { porVisitanteHora: TOPE_VISITANTE_HORA, porVisitanteDia: TOPE_POR_VISITANTE_DIA, llamadasGeminiDia: TOPE_IA_DIA, compartidoEntreSuperficies: true },
+      superficies: ['general', 'pieza', 'hoy', 'analisis'],
+      motores: {
+        gemini: { modelo: MODELO, intentos: conteo.intentosGemini, ia: conteo.ia - conteo.rescatesGroq },
+        groq: { modelo: MODELO_GROQ, intentos: conteo.intentosGroq, rescates: conteo.rescatesGroq, estado: process.env.GROQ_API_KEY ? 'activo' : 'esperando-llave' },
+      },
+      segundoMotor: process.env.GROQ_API_KEY ? 'groq-activo' : 'esperando-llave',
     });
   }
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Método no permitido' };
@@ -446,6 +592,10 @@ export async function handler(event) {
   if (pregunta.length > TOPE_PREGUNTA) return json(400, { ok: false, error: 'Pregunta demasiado larga' });
   const idioma = detectarIdioma(pregunta);
   const t = TXT[idioma];
+  // Ámbito de la superficie que pregunta (lista blanca; lo desconocido
+  // cae a general, jamás abre una ruta nueva).
+  const ambito = AMBITOS.has(String((body && body.ambito) || '')) ? String(body.ambito) : 'general';
+  const urlPieza = String((body && body.urlPieza) || '').replace(/^\//, '').slice(0, 200);
 
   // Anti-abuso: visitante = hash de IP del día (sin guardar la IP ni la
   // pregunta). Su conteo se registra tras saber si la pregunta tiene
@@ -458,8 +608,40 @@ export async function handler(event) {
 
   const conteo = normalizarConteo(await leerMaximos(store, 'conteo-' + dia, memoria.conteos, false));
   conteo.preguntas += 1;
+  conteo.ambitos[ambito] = (conteo.ambitos[ambito] || 0) + 1;
 
-  const candidatas = recuperar(indice, pregunta);
+  // Alcance por superficie: se filtra el índice ANTES de recuperar, y la
+  // puerta de cita verifica siempre contra el índice COMPLETO (la cita
+  // o existe en el archivo publicado o no hay respuesta de IA).
+  let indiceAlcance = indice;
+  let alcance = 'archivo';
+  let fechaAlcance = dia;
+  if (ambito === 'hoy') {
+    let entradasDia = indice.entradas.filter((e) => e.fecha === dia);
+    alcance = 'hoy';
+    if (!entradasDia.length) {
+      // Peor hora (orden transversal 20 dic): hoy aún no tiene piezas y
+      // ninguna caja nace vacía — se responde con el último día con
+      // piezas publicadas, ROTULADO con su fecha (alcance ultimo-dia y
+      // fechaAlcance en la salida), jamás disfrazado de hoy.
+      const ultima = indice.entradas.reduce((m, e) => (e.fecha > m ? e.fecha : m), '');
+      if (ultima) {
+        entradasDia = indice.entradas.filter((e) => e.fecha === ultima);
+        fechaAlcance = ultima;
+        alcance = 'ultimo-dia';
+      }
+    }
+    indiceAlcance = { ...indice, entradas: entradasDia };
+  } else if (ambito === 'pieza' && urlPieza) {
+    const entradaPieza = indice.entradas.find((e) => e.url === urlPieza);
+    if (entradaPieza) {
+      const soloPieza = { ...indice, entradas: [entradaPieza] };
+      const candPieza = recuperar(soloPieza, pregunta).filter(tieneSustancia);
+      if (candPieza.length) { indiceAlcance = soloPieza; alcance = 'pieza'; }
+    }
+  }
+  const preguntaEfectiva = ambito === 'analisis' ? expandirPregunta(pregunta) : pregunta;
+  const candidatas = recuperar(indiceAlcance, preguntaEfectiva);
   const conSustancia = candidatas.filter(tieneSustancia);
   // Registro de uso: solo cuenta la pregunta que podría gastar IA.
   const uso = conSustancia.length ? await registrarUso(visitante, dia, horaMX()) : { hora: 0, dia: 0 };
@@ -470,25 +652,46 @@ export async function handler(event) {
     conteo.sinArchivo += 1;
     salida = {
       modo: 'sin-archivo',
-      respuesta: t.noPublicado + (candidatas.length ? ' ' + t.cercano : ''),
-      citas: candidatas.slice(0, 1).map((c) => ({
-        titulo: tituloVisible(c.entrada, idioma), fecha: c.entrada.fecha, url: c.entrada.url,
+      ambito, alcance, fechaAlcance,
+      respuesta: (ambito === 'hoy' && alcance === 'hoy' ? t.noPublicadoHoy : t.noPublicado) + (candidatas.length && alcance !== 'hoy' ? ' ' + t.cercano : ''),
+      citas: (alcance === 'hoy' ? [] : candidatas.slice(0, 1)).map((c) => ({
+        titulo: c.entrada.titulo, fecha: c.entrada.fecha, url: c.entrada.url,
         fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
       })),
     };
-  } else if (uso.hora > TOPE_VISITANTE_HORA || uso.dia > TOPE_POR_VISITANTE_DIA || conteo.intentosGemini >= TOPE_IA_DIA) {
+  } else if (uso.hora > TOPE_VISITANTE_HORA || uso.dia > TOPE_POR_VISITANTE_DIA || (conteo.intentosGemini + conteo.intentosGroq) >= TOPE_IA_DIA) {
     // Cualquier tope rebasado = degradado honesto a buscador, con el
     // motivo exacto en la respuesta (el rótulo público es el mismo).
     conteo.buscador += 1;
     const motivo = uso.hora > TOPE_VISITANTE_HORA
       ? 'limite-visitante-hora'
       : uso.dia > TOPE_POR_VISITANTE_DIA ? 'limite-visitante' : 'cupo-dia';
-    salida = respuestaBuscador(conSustancia, idioma, motivo);
+    salida = { ...respuestaBuscador(conSustancia, idioma, motivo, ambito), ambito, alcance, fechaAlcance };
   } else {
-    // Los intentos cuentan solo cuando hay llave y la llamada sale de
-    // verdad: sin llave no se quema cupo de nadie.
-    if (process.env.GEMINI_API_KEY) conteo.intentosGemini += 1;
-    let g = await preguntarGemini(pregunta, conSustancia, idioma);
+    // MOTORES EN CADENA (los intentos cuentan solo cuando hay llave y
+    // la llamada sale de verdad: sin llave no se quema cupo de nadie;
+    // y cuentan contra el MISMO tope global de 200/día entre los dos).
+    // Gemini primero; ante su 429/503/timeout/error, Groq reintenta la
+    // misma pregunta. La puerta de cita no sabe qué motor respondió.
+    let g = { ok: false, motivo: 'sin-llave' };
+    let motorIA = null;
+    const intentarMotores = async (correccion) => {
+      if (process.env.GEMINI_API_KEY && conteo.intentosGemini + conteo.intentosGroq < TOPE_IA_DIA) {
+        conteo.intentosGemini += 1;
+        const gg = await preguntarGemini(pregunta, conSustancia, idioma, correccion);
+        if (gg.ok) return { g: gg, motor: 'gemini' };
+        g = gg;
+      }
+      if (process.env.GROQ_API_KEY && conteo.intentosGemini + conteo.intentosGroq < TOPE_IA_DIA) {
+        conteo.intentosGroq += 1;
+        const gq = await preguntarGroq(pregunta, conSustancia, idioma, correccion);
+        if (gq.ok) return { g: gq, motor: 'groq' };
+        g = gq;
+      }
+      return { g, motor: null };
+    };
+    let intento = await intentarMotores('');
+    g = intento.g; motorIA = intento.motor;
     let cita = g.ok ? verificarCita(indice, g.cita_url, g.cita_fragmento) : null;
     if (g.ok && !cita) {
       // Un reintento con la corrección nombrada: el primer fragmento no
@@ -497,22 +700,25 @@ export async function handler(event) {
       const aviso = idioma === 'en'
         ? ' IMPORTANT: your previous fragment was NOT an exact copy from the text and was rejected. This time copy the first 80 characters of the Fragmento word for word.'
         : ' IMPORTANTE: tu fragmento anterior NO era copia exacta del texto y fue rechazado. Esta vez copia los primeros 80 caracteres del Fragmento palabra por palabra.';
-      if (process.env.GEMINI_API_KEY) conteo.intentosGemini += 1;
-      g = await preguntarGemini(pregunta, conSustancia, idioma, aviso);
-      cita = g.ok ? verificarCita(indice, g.cita_url, g.cita_fragmento) : null;
+      intento = await intentarMotores(aviso);
+      if (intento.g.ok) {
+        g = intento.g; motorIA = intento.motor;
+        cita = verificarCita(indice, g.cita_url, g.cita_fragmento);
+      }
     }
     if (g.ok && cita) {
       conteo.ia += 1;
       if (idioma === 'en' && cita.tituloEn) cita = { ...cita, titulo: cita.tituloEn };
-      salida = { modo: 'ia', respuesta: g.respuesta, citas: [cita] };
+      if (motorIA === 'groq') conteo.rescatesGroq += 1;
+      salida = { modo: 'ia', ambito, alcance, fechaAlcance, respuesta: g.respuesta, citas: [cita] };
     } else {
-      // Puerta de cita reprobada o Gemini caído: buscador honesto, rotulado.
+      // Puerta de cita reprobada o AMBOS motores caídos: buscador honesto, rotulado.
       conteo.buscador += 1;
-      salida = respuestaBuscador(conSustancia, idioma, g.ok ? 'cita-no-verificada' : g.motivo);
+      salida = { ...respuestaBuscador(conSustancia, idioma, g.ok ? 'cita-no-verificada' : g.motivo, ambito), ambito, alcance, fechaAlcance };
     }
   }
   await guardarClave(store, 'conteo-' + dia, conteo, memoria.conteos);
   return json(200, { ok: true, idioma, ...salida });
 }
 
-export const _interno = { normalizar, tokenizar, recuperar, verificarCita, detectarIdioma, tieneSustancia };
+export const _interno = { normalizar, tokenizar, recuperar, verificarCita, detectarIdioma, tieneSustancia, expandirPregunta };
