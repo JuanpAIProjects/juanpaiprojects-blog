@@ -180,20 +180,37 @@ async function blobs() {
     return null;
   }
 }
-// LECTURA FUERTE para límites y conteo (corrección del 20 dic 2026 tras
-// la ráfaga de prueba en producción): con la consistencia eventual de
-// Blobs, 7 llamadas seguidas se pisaron los contadores entre instancias
-// (preguntas sumó 3 de 7 y el freno por hora nunca se vio) — un límite
-// que una ráfaga evade no es límite. La lectura fuerte lee el primario;
-// si el entorno no la soporta (BlobsConsistencyError, el caso conocido
-// de push-avisar con connectLambda), se cae a la eventual y a memoria.
-async function leerFuerte(store, clave, respaldo) {
-  try {
-    const fuerte = getStore({ name: 'preguntale', consistency: 'strong' });
-    const v = await fuerte.get(clave, { type: 'json' });
-    if (v) return v;
-  } catch { /* cae a la lectura normal */ }
-  return leerClave(store, clave, respaldo);
+// LECTURA POR MÁXIMOS para límites y conteo (corrección del 20 dic 2026,
+// medida en producción): Blobs en funciones clásicas es de consistencia
+// eventual — la escritura tarda ~3–6 s en ser legible entre instancias
+// (medido: preguntas +1 visible a los ~6 s) y la lectura fuerte no está
+// disponible con connectLambda (BlobsConsistencyError, el caso conocido
+// de push-avisar). Una ráfaga rápida se pisaba los contadores y el freno
+// no se veía. La lectura correcta aquí es el MÁXIMO entre lo que esta
+// instancia lleva en memoria (inmediato: frena la ráfaga que pega en la
+// misma instancia caliente) y lo guardado en Blobs (global: frena en
+// cuanto la propagación alcanza, y el tope global del día converge
+// siempre). Un límite que una ráfaga evade por completo no es límite;
+// este diseño lo acota a la ventana de propagación entre instancias.
+async function leerMaximos(store, clave, respaldo, esMapa) {
+  let mejor = respaldo[clave] || null;
+  if (store) {
+    try {
+      const v = await store.get(clave, { type: 'json' });
+      if (v) {
+        if (!mejor) mejor = v;
+        else if (esMapa) {
+          mejor = { ...v };
+          for (const k of Object.keys(mejor)) mejor[k] = Math.max(mejor[k] || 0, (respaldo[clave] || {})[k] || 0);
+          for (const k of Object.keys(respaldo[clave] || {})) mejor[k] = Math.max(mejor[k] || 0, (respaldo[clave] || {})[k] || 0);
+        } else {
+          mejor = { ...v };
+          for (const k of Object.keys(mejor)) mejor[k] = Math.max(mejor[k] || 0, (respaldo[clave] || {})[k] || 0);
+        }
+      }
+    } catch { /* la memoria ya trae lo de esta instancia */ }
+  }
+  return mejor;
 }
 async function leerClave(store, clave, respaldo) {
   if (store) {
@@ -312,7 +329,7 @@ export async function handler(event) {
   const dia = diaMX();
 
   if (event.httpMethod === 'GET' && qs.modo === 'salud') {
-    const conteo = normalizarConteo(await leerFuerte(store, 'conteo-' + dia, memoria.conteos));
+    const conteo = normalizarConteo(await leerMaximos(store, 'conteo-' + dia, memoria.conteos, false));
     const indice = await traerIndice(base);
     return json(200, {
       ok: true, fecha: dia, conteo,
@@ -339,18 +356,18 @@ export async function handler(event) {
   const ip = (event.headers && (event.headers['x-nf-client-connection-ip'] || event.headers['client-ip'] || '')) || '';
   const visitante = createHash('sha256').update(ip + '|' + dia).digest('hex').slice(0, 24);
   const claveLimite = 'limite-' + dia;
-  const limites = (await leerFuerte(store, claveLimite, memoria.limites)) || {};
+  const limites = (await leerMaximos(store, claveLimite, memoria.limites, true)) || {};
   limites[visitante] = (limites[visitante] || 0) + 1;
   await guardarClave(store, claveLimite, limites, memoria.limites);
   const claveLimiteHora = 'limite-hora-' + dia + '-' + horaMX();
-  const limitesHora = (await leerFuerte(store, claveLimiteHora, memoria.limites)) || {};
+  const limitesHora = (await leerMaximos(store, claveLimiteHora, memoria.limites, true)) || {};
   limitesHora[visitante] = (limitesHora[visitante] || 0) + 1;
   await guardarClave(store, claveLimiteHora, limitesHora, memoria.limites);
 
   const indice = await traerIndice(base);
   if (!indice) return json(502, { ok: false, error: 'El archivo no respondió' });
 
-  const conteo = normalizarConteo(await leerFuerte(store, 'conteo-' + dia, memoria.conteos));
+  const conteo = normalizarConteo(await leerMaximos(store, 'conteo-' + dia, memoria.conteos, false));
   conteo.preguntas += 1;
 
   const candidatas = recuperar(indice, pregunta);
