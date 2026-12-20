@@ -15,7 +15,23 @@
    "nombre_en": "Today in…",
    "pitch": "El día entero, en siete temas, sin tener que cazarlo.",
    "pitch_en": "The whole day, in seven topics, with no hunting.",
-   "verificado": "2026-12-20: portada servida con la sección y su carril de temas."
+   "verificado": "2026-12-20: portada servida con la sección y su carril de temas.",
+   "guia": {
+    "pasos": [
+     "Entra a la portada y avanza el hojeo hasta la página «Hoy en…».",
+     "Elige tu tema: inteligencia artificial, tecnología, finanzas, economía, política, el mundo o ídolos.",
+     "Toca cualquier pieza para leerla completa en su fuente enlazada o en el blog."
+    ],
+    "pasos_en": [
+     "Open the front page and flip to the “Today in…” page.",
+     "Pick your topic: artificial intelligence, technology, finance, economy, politics, the world or idols.",
+     "Tap any piece to read it in full at its linked source or on the blog."
+    ],
+    "limites": "Cada tema junta solo piezas verificadas del día; si un tema no junta su mínimo, la casa lo declara como falla del día en vez de rellenar con notas viejas. Los consejos de finanzas personales y motivación del escritorio no son noticia: van marcados como consejo.",
+    "limites_en": "Each topic only gathers verified pieces from today; if a topic cannot reach its minimum, the house declares it a failure of the day instead of padding it with old stories. The personal-finance and motivation advice on the desktop view is not news: it is labelled as advice.",
+    "ejemplo": "Quieres saber qué pasó hoy en tecnología sin abrir diez medios: entras al tema «tecnología» y tienes las piezas del día, cada una con su fuente.",
+    "ejemplo_en": "You want today's technology news without opening ten outlets: open the “technology” topic and you have the day's pieces, each with its source."
+   }
   },
   {
    "boton": "Preguntar",
@@ -31,7 +47,23 @@
    "nombre_en": "ASK THE PAPER",
    "pitch": "El periódico que se deja interrogar — y solo responde con lo que ya publicó.",
    "pitch_en": "The newspaper you can question — and it only answers with what it already published.",
-   "verificado": "2026-12-20: modo IA VIVO y verificado sobre lo servido en español y en inglés — responde desde el archivo con la cita verificada por su puerta mecánica (pieza, fecha y enlace); fuera del archivo niega con «eso no lo hemos publicado». Con frenos públicos declarados: 5 preguntas por hora y 20 al día por lector, y 200 llamadas diarias en total; al rebasarlos responde como buscador del archivo, rotulado en la propia caja."
+   "verificado": "2026-12-20: modo IA VIVO y verificado sobre lo servido en español y en inglés — responde desde el archivo con la cita verificada por su puerta mecánica (pieza, fecha y enlace); fuera del archivo niega con «eso no lo hemos publicado». Con frenos públicos declarados: 5 preguntas por hora y 20 al día por lector, y 200 llamadas diarias en total; al rebasarlos responde como buscador del archivo, rotulado en la propia caja.",
+   "guia": {
+    "pasos": [
+     "Entra a PREGÚNTALE y escribe tu pregunta en español o en inglés, como la dirías en voz alta.",
+     "Lee la respuesta y revisa su cita: la pieza, su fecha y su enlace.",
+     "Toca el enlace para leer la pieza completa y comprobarlo todo."
+    ],
+    "pasos_en": [
+     "Open ASK THE PAPER and type your question in Spanish or English, the way you would say it out loud.",
+     "Read the answer and check its citation: the piece, its date and its link.",
+     "Tap the link to read the full piece and verify everything."
+    ],
+    "limites": "Tu pregunta puede tener hasta 300 caracteres. Las respuestas generadas tienen un cupo por visitante (5 por hora y 20 al día) y un cupo diario total de la casa: al rebasarlo, la caja no se apaga — baja a su modo buscador y te trae las piezas que coinciden, rotulado como buscador. La regla que nunca se rompe: sin cita que exista de verdad en el archivo, no hay respuesta; y lo que no se ha publicado, se dice tal cual.",
+    "limites_en": "Your question can be up to 300 characters. Generated answers have a per-visitor allowance (5 per hour and 20 per day) and a total daily allowance for the house: once it is used up, the box does not switch off — it drops to its search mode and brings you the matching pieces, labelled as search. The rule that never breaks: no citation that really exists in the archive, no answer; and whatever has not been published is said plainly.",
+    "ejemplo": "Preguntas «¿qué pasó con la tasa de Japón?» y la respuesta llega con la pieza del 19 de diciembre citada y enlazada — la abres y el dato está ahí.",
+    "ejemplo_en": "You ask “what happened with Japan's interest rate?” and the answer arrives citing the December 19 piece, linked — you open it and the number is there."
+   }
   },
   {
    "id": "en-vivo",
@@ -47,7 +79,23 @@
    "enlace": "https://juanpaiprojects.com/en-vivo",
    "boton": "Ver la parrilla en vivo",
    "boton_en": "See the live schedule",
-   "verificado": "2026-12-20: página servida con la parrilla del día y su archivo de sellos respondiendo (en-vivo.json)."
+   "verificado": "2026-12-20: página servida con la parrilla del día y su archivo de sellos respondiendo (en-vivo.json).",
+   "guia": {
+    "pasos": [
+     "Entra a EN VIVO desde la portada o el menú.",
+     "Lee la parrilla en orden: lo que está saliendo ahora, lo que sigue hoy y lo que ya salió con su hora.",
+     "Revisa los sellos vivos si quieres saber qué tan fresco está cada dato."
+    ],
+    "pasos_en": [
+     "Open LIVE from the front page or the menu.",
+     "Read the schedule in order: what is coming out now, what is next today and what already came out, with its time.",
+     "Check the live stamps if you want to know how fresh each number is."
+    ],
+    "limites": "La parrilla muestra el plan y los sellos reales del día; si una superficie se retrasa, su sello lo dice — la página nunca maquilla una hora vieja como nueva.",
+    "limites_en": "The schedule shows the day's plan and its real stamps; if a surface runs late, its stamp says so — the page never dresses an old time up as new.",
+    "ejemplo": "Son las 9:00 y quieres saber si ya salió el briefing: EN VIVO te dice qué salió, a qué hora, y qué sigue.",
+    "ejemplo_en": "It is 9:00 and you want to know whether the briefing is out: LIVE tells you what came out, at what time, and what is next."
+   }
   },
   {
    "boton": "Ver una historia viva",
@@ -63,7 +111,23 @@
    "nombre_en": "Follow the story",
    "pitch": "Las noticias se vuelven series — y tú no te pierdes la siguiente vuelta.",
    "pitch_en": "News becomes series — and you never miss the next turn.",
-   "verificado": "2026-12-20: caja de seguir servida en las piezas de las historias vivas y registro público de historias respondiendo."
+   "verificado": "2026-12-20: caja de seguir servida en las piezas de las historias vivas y registro público de historias respondiendo.",
+   "guia": {
+    "pasos": [
+     "Abre una pieza que pertenece a una historia viva: trae la caja «Sigue esta historia».",
+     "Deja tu correo y confirma el mensaje de doble confirmación que te llega.",
+     "Cuando la historia avance con una vuelta nueva, recibes la actualización por correo, con la pieza nueva y su enlace."
+    ],
+    "pasos_en": [
+     "Open a piece that belongs to a live story: it carries the “Follow the story” box.",
+     "Leave your email and confirm the double-confirmation message you receive.",
+     "When the story moves forward with a new turn, the update reaches you by email, with the new piece and its link."
+    ],
+    "limites": "Solo se envía cuando hay una vuelta nueva real y ya publicada: seguir una historia nunca crea avances ni manda avisos de relleno. Si sigues varias historias que avanzan el mismo día, llega un solo correo agrupado. Cada correo trae su baja en un toque, por historia.",
+    "limites_en": "It only sends when there is a real, already-published new turn: following a story never creates developments or filler alerts. If several stories you follow move on the same day, one grouped email arrives. Every email carries its one-tap unsubscribe, per story.",
+    "ejemplo": "Sigues la serie de los 20 lemas y, el día que sale la pieza 02, te llega sola a tu correo con su enlace.",
+    "ejemplo_en": "You follow the 20-mottos series and, the day piece 02 comes out, it lands in your inbox on its own, with its link."
+   }
   },
   {
    "boton": "Armar mi radar",
@@ -79,7 +143,23 @@
    "nombre_en": "MY RADAR",
    "pitch": "Tu ciudad, tu estado y tu mundo, en un solo radar.",
    "pitch_en": "Your city, your state and your world, on one radar.",
-   "verificado": "2026-12-20: página servida con selector de lugares y sus tres ventanas."
+   "verificado": "2026-12-20: página servida con selector de lugares y sus tres ventanas.",
+   "guia": {
+    "pasos": [
+     "Entra a MI RADAR y busca tu lugar: ciudad, estado, país, zona, continente o el mundo.",
+     "Elige hasta tres lugares; quedan guardados en tu dispositivo.",
+     "Lee cada lugar en tres ventanas: hoy, esta semana y este mes."
+    ],
+    "pasos_en": [
+     "Open MY RADAR and search for your place: city, state, country, region, continent or the world.",
+     "Pick up to three places; they stay saved on your device.",
+     "Read each place in three windows: today, this week and this month."
+    ],
+    "limites": "El tope es tres lugares por lector y la elección vive solo en tu dispositivo: sin cuenta y sin que la casa guarde tu lista. Una ventana puede decir honestamente «sin novedades» cuando no hubo piezas verificadas: jamás se rellena con notas de relleno.",
+    "limites_en": "The cap is three places per reader and the choice lives only on your device: no account and the house does not store your list. A window can honestly say “nothing new” when there were no verified pieces: it is never padded with filler.",
+    "ejemplo": "Eliges tu ciudad, tu estado y México: cada mañana sabes qué pasó en tus tres escalas sin buscar medio por medio.",
+    "ejemplo_en": "You pick your city, your state and Mexico: every morning you know what happened at your three scales without searching outlet by outlet."
+   }
   },
   {
    "boton": "Recibirlo por correo",
@@ -95,7 +175,23 @@
    "nombre_en": "Your radar by email",
    "pitch": "Tu radar se lee solo: llega a tu correo cada mañana.",
    "pitch_en": "Your radar reads itself: it lands in your inbox every morning.",
-   "verificado": "2026-12-20: formulario de alta servido en la página de MI RADAR y sistema de envío probado de punta a punta."
+   "verificado": "2026-12-20: formulario de alta servido en la página de MI RADAR y sistema de envío probado de punta a punta.",
+   "guia": {
+    "pasos": [
+     "En la página de MI RADAR, deja tu correo junto con tus lugares en el formulario del radar por correo.",
+     "Confirma tu alta cuando te llegue el mensaje.",
+     "Cada mañana recibes los titulares frescos de tus lugares, o el aviso honesto de que no hubo novedades."
+    ],
+    "pasos_en": [
+     "On the MY RADAR page, leave your email together with your places in the radar-by-email form.",
+     "Confirm your signup when the message arrives.",
+     "Every morning you receive the fresh headlines from your places, or the honest note that there was nothing new."
+    ],
+    "limites": "El correo sale solo si hay datos frescos de hoy de tus lugares; si el radar del día no corrió, no se manda nada con datos viejos. Darte de baja es un toque en cualquier correo.",
+    "limites_en": "The email only goes out if there is fresh data from today for your places; if the day's radar did not run, nothing is sent with old data. Unsubscribing is one tap in any email.",
+    "ejemplo": "Trabajas fuera de tu ciudad: tu radar te avisa en el correo lo que pasó ahí, sin que entres a buscarlo.",
+    "ejemplo_en": "You work away from your city: your radar tells you by email what happened there, without you having to go looking."
+   }
   },
   {
    "boton": "Jugar el reto de hoy",
@@ -111,7 +207,23 @@
    "nombre_en": "THE CHALLENGE",
    "pitch": "Una pregunta dura al día: tu criterio, a prueba.",
    "pitch_en": "One hard question a day: your judgment, tested.",
-   "verificado": "2026-12-20: bloque del reto servido en la portada con la pregunta del día."
+   "verificado": "2026-12-20: bloque del reto servido en la portada con la pregunta del día.",
+   "guia": {
+    "pasos": [
+     "En la portada, baja hasta EL RETO, al cierre de la página del periódico.",
+     "Responde la pregunta del día eligiendo una de las tres opciones.",
+     "Suma tu predicción semanal sobre el dato grande y vuelve mañana por la respuesta y la explicación."
+    ],
+    "pasos_en": [
+     "On the front page, scroll down to THE CHALLENGE, at the close of the paper's page.",
+     "Answer the day's question by choosing one of the three options.",
+     "Add your weekly prediction on the big number and come back tomorrow for the answer and the explanation."
+    ],
+    "limites": "La respuesta correcta de hoy nunca viaja en el reto de hoy: llega mañana, con su explicación — es diseño, no defecto, porque la gracia es que aciertes antes de saberla. Los puntos (10 por el reto diario, 30 por la predicción) y tu racha viven solo en tu dispositivo: sin cuentas, sin ranking y sin premios.",
+    "limites_en": "Today's correct answer never travels inside today's challenge: it arrives tomorrow, with its explanation — that is by design, not a bug, because the point is guessing before you know. Points (10 for the daily challenge, 30 for the prediction) and your streak live only on your device: no accounts, no ranking and no prizes.",
+    "ejemplo": "El lunes predices el dato de inflación de la semana; el día que se publica, tu predicción se califica sola contra el dato real.",
+    "ejemplo_en": "On Monday you predict the week's inflation number; the day it is published, your prediction grades itself against the real figure."
+   }
   },
   {
    "boton": "Ver los termómetros",
@@ -127,7 +239,23 @@
    "nombre_en": "Thermometers",
    "pitch": "El clima de los mercados, en seis medidores.",
    "pitch_en": "The market weather, in six gauges.",
-   "verificado": "2026-12-20: sección servida en la portada con su sello de actualización."
+   "verificado": "2026-12-20: sección servida en la portada con su sello de actualización.",
+   "guia": {
+    "pasos": [
+     "En la portada, avanza el hojeo hasta la página de Termómetros.",
+     "Lee cada medidor con su cifra y la fecha de su dato, que va junto a ella.",
+     "Si un medidor te importa, entra desde ahí a la superficie que lo explica completo."
+    ],
+    "pasos_en": [
+     "On the front page, flip to the Thermometers page.",
+     "Read each gauge with its figure and the date of its data, printed beside it.",
+     "If a gauge matters to you, follow it to the surface that explains it in full."
+    ],
+    "limites": "Cada dato tiene una sola casa en la portada y su fecha junto a la cifra: un medidor con dato de ayer se lee como de ayer, nunca como de hoy. Las probabilidades de los mercados de predicción son el juicio agregado de esos mercados, no una garantía.",
+    "limites_en": "Every figure has one single home on the front page and its date beside it: a gauge carrying yesterday's data reads as yesterday's, never as today's. Prediction-market probabilities are those markets' aggregate judgment, not a guarantee.",
+    "ejemplo": "Antes de la decisión de tasas, el medidor de la Fed te dice en un número qué espera el mercado — y de qué fecha es ese dato.",
+    "ejemplo_en": "Before the rate decision, the Fed gauge tells you in one number what the market expects — and what date that figure is from."
+   }
   },
   {
    "boton": "Ver Los 10",
@@ -143,7 +271,23 @@
    "nombre_en": "The 10 that move the market",
    "pitch": "Las diez que movieron el mercado, cada una con su porqué.",
    "pitch_en": "The ten that moved the market, each with its reason.",
-   "verificado": "2026-12-20: bloque servido en la portada y conjunto público idéntico en Datos abiertos."
+   "verificado": "2026-12-20: bloque servido en la portada y conjunto público idéntico en Datos abiertos.",
+   "guia": {
+    "pasos": [
+     "En la portada, avanza hasta «Mercados hoy»: ahí vive la lista de Los 10.",
+     "Desliza el carril tarjeta por tarjeta: precio, variación, volumen y el porqué de cada movimiento.",
+     "Toca una tarjeta para ver su detalle y saltar a «¿Está cara o barata?» con esa empresa ya cargada."
+    ],
+    "pasos_en": [
+     "On the front page, flip to “Markets today”: that is where The 10 live.",
+     "Swipe the rail card by card: price, change, volume and the reason behind each move.",
+     "Tap a card to see its detail and jump to “Expensive or cheap?” with that company already loaded."
+    ],
+    "limites": "La lista se recalcula desde cero en cada corte, por relevancia y volumen, sin favoritismos: la casa no mete a sus empresas seguidas a la fuerza. Si una movedora no trae noticia verificada, su tarjeta lo dice con una lectura honesta de datos en vez de inventar una causa.",
+    "limites_en": "The list is recalculated from scratch at every cut, by relevance and volume, with no favourites: the house does not force its own followed companies in. If a mover has no verified news, its card says so with an honest data read instead of inventing a cause.",
+    "ejemplo": "Una acción subió 12% y no sabes por qué: está en Los 10 con su porqué verificado, o con la línea honesta de que no hubo noticia.",
+    "ejemplo_en": "A stock jumped 12% and you do not know why: it is in The 10 with its verified reason, or with the honest line that there was no news."
+   }
   },
   {
    "boton": "Leer la de hoy",
@@ -159,7 +303,23 @@
    "nombre_en": "The Preview",
    "pitch": "Antes de que abra el mercado, tú ya sabes qué importa.",
    "pitch_en": "Before the market opens, you already know what matters.",
-   "verificado": "2026-12-20: la edición de hoy servida como pieza del día."
+   "verificado": "2026-12-20: la edición de hoy servida como pieza del día.",
+   "guia": {
+    "pasos": [
+     "Cada mañana, entra al blog: La Previa del día ocupa su lugar desde temprano, antes de la apertura.",
+     "Léela en tres minutos: qué reporta hoy, qué se mueve y qué vigilar.",
+     "Si prefieres correo, suscríbete una vez en el formulario del sitio y elige recibirla."
+    ],
+    "pasos_en": [
+     "Every morning, open the blog: today's Preview takes its place early, before the open.",
+     "Read it in three minutes: what reports today, what is moving and what to watch.",
+     "If you prefer email, subscribe once in the site's form and choose to receive it."
+    ],
+    "limites": "La Previa promete la agenda real del día: si una llamada de la casa no se puede marcar contra un dato, se marca contra su post publicado — nunca se rellena con la agenda de otro día rotulada como de hoy.",
+    "limites_en": "The Preview promises the day's real agenda: if a house call cannot be marked against a number, it is marked against its published post — it is never padded with another day's agenda labelled as today's.",
+    "ejemplo": "A las 7:00 ya sabes que hoy reporta tu empresa a las 16:00 y qué número espera el mercado.",
+    "ejemplo_en": "By 7:00 you already know your company reports today at 16:00 and what number the market expects."
+   }
   },
   {
    "boton": "Ver la nota",
@@ -175,7 +335,23 @@
    "nombre_en": "The note of the day",
    "pitch": "El día, abierto en seis renglones.",
    "pitch_en": "The day, opened in six lines.",
-   "verificado": "2026-12-20: página servida con la nota de hoy y su archivo."
+   "verificado": "2026-12-20: página servida con la nota de hoy y su archivo.",
+   "guia": {
+    "pasos": [
+     "Entra a La nota del día desde el pie o la portada.",
+     "Lee sus seis renglones: dato, palabra del día, sabías que, un día como hoy, frase y tip.",
+     "Busca en su archivo cualquier palabra o dato de días pasados."
+    ],
+    "pasos_en": [
+     "Open The note of the day from the footer or the front page.",
+     "Read its six lines: the number, the word of the day, a did-you-know, an on-this-day, a quote and a tip.",
+     "Search its archive for any word or number from past days."
+    ],
+    "limites": "Ningún renglón se repite dentro de su ciclo: la palabra del día no vuelve en 60 días y el dato es siempre la cifra del día con su contexto, no una curiosidad reciclada.",
+    "limites_en": "No line repeats within its cycle: the word of the day does not come back for 60 days and the number is always the day's figure with its context, not a recycled curiosity.",
+    "ejemplo": "La palabra de hoy fue «inflación subyacente»: la entiendes en una línea y mañana la reconoces en cualquier nota.",
+    "ejemplo_en": "Today's word was “core inflation”: you get it in one line and tomorrow you recognise it in any story."
+   }
   },
   {
    "boton": "Ver los episodios",
@@ -191,7 +367,23 @@
    "nombre_en": "THAT'S HOW IT HAPPENED",
    "pitch": "Historias reales, reconstruidas paso a paso.",
    "pitch_en": "True stories, rebuilt step by step.",
-   "verificado": "2026-12-20: página servida con los episodios estrenados y su horario."
+   "verificado": "2026-12-20: página servida con los episodios estrenados y su horario.",
+   "guia": {
+    "pasos": [
+     "Entra a PASÓ ASÍ desde la portada o el menú.",
+     "Elige un episodio ya estrenado de la lista, en orden del más reciente al primero.",
+     "Mira el video arriba o lee el texto completo en su post, como prefieras."
+    ],
+    "pasos_en": [
+     "Open THAT'S HOW IT HAPPENED from the front page or the menu.",
+     "Pick a released episode from the list, newest first.",
+     "Watch the video on top or read the full text in its post, as you prefer."
+    ],
+    "limites": "Solo viven aquí los episodios ya estrenados (lunes, miércoles y domingo, 19:30): nada se anuncia en la página antes de su estreno. Cada episodio reconstruye una historia real con su mecanismo a la vista; no es ficción rotulada como historia.",
+    "limites_en": "Only released episodes live here (Monday, Wednesday and Sunday, 7:30 pm): nothing is announced on the page before its premiere. Each episode rebuilds a true story with its mechanism in plain sight; it is not fiction labelled as history.",
+    "ejemplo": "El episodio de Victor Lustig te cuenta cómo se «vendió» la Torre Eiffel — paso a paso, con el truco explicado.",
+    "ejemplo_en": "The Victor Lustig episode tells you how the Eiffel Tower got “sold” — step by step, with the trick explained."
+   }
   },
   {
    "boton": "Buscar en el archivo",
@@ -207,7 +399,23 @@
    "nombre_en": "Archive search",
    "pitch": "Todo lo publicado, a una búsqueda de distancia.",
    "pitch_en": "Everything published, one search away.",
-   "verificado": "2026-12-20: buscador servido en la cabecera de las casas y archivo completo respondiendo."
+   "verificado": "2026-12-20: buscador servido en la cabecera de las casas y archivo completo respondiendo.",
+   "guia": {
+    "pasos": [
+     "Toca la lupa en la cabecera, desde cualquier página.",
+     "Escribe lo que buscas: una empresa, un tema o el problema que quieres solucionar.",
+     "Toca el resultado y aterriza directo en la pieza."
+    ],
+    "pasos_en": [
+     "Tap the magnifier in the header, from any page.",
+     "Type what you are looking for: a company, a topic or the problem you want to solve.",
+     "Tap the result and land directly on the piece."
+    ],
+    "limites": "El buscador solo encuentra lo ya publicado: lo que aún no sale no aparece, igual que en PREGÚNTALE. Para recorrer todo el histórico con filtros por serie, tema y mes, usa El archivo.",
+    "limites_en": "Search only finds what is already published: what is not out yet does not appear, just like in ASK THE PAPER. To browse the whole archive with filters by series, topic and month, use The archive.",
+    "ejemplo": "Escribes «Micron» y llegas en un toque a su examen, a la previa del día de su reporte y a la pieza de su caída.",
+    "ejemplo_en": "You type “Micron” and land in one tap on its exam, on the preview of its report day and on the piece about its drop."
+   }
   },
   {
    "boton": "Ver los exámenes",
@@ -223,7 +431,23 @@
    "nombre_en": "Company exams",
    "pitch": "El reporte de una empresa, vuelto un examen que sí se entiende.",
    "pitch_en": "A company's report, turned into an exam you can actually understand.",
-   "verificado": "2026-12-20: casa servida con sus exámenes y páginas por empresa respondiendo."
+   "verificado": "2026-12-20: casa servida con sus exámenes y páginas por empresa respondiendo.",
+   "guia": {
+    "pasos": [
+     "Entra a JUANPANALISIS y busca tu empresa en la lista de exámenes.",
+     "Lee el examen completo: qué vendió, qué ganó, qué debe y qué sigue, con su gráfica.",
+     "Si tu empresa no está, pídela desde el Centro de ayuda y pedidos a medida."
+    ],
+    "pasos_en": [
+     "Open JUANPANALISIS and find your company in the exams list.",
+     "Read the full exam: what it sold, what it earned, what it owes and what comes next, with its chart.",
+     "If your company is not there, request it from the Help centre and custom orders."
+    ],
+    "limites": "Cada examen se construye desde los documentos oficiales del reporte de la empresa: sin documento, no hay examen. Es información educativa — ningún examen recomienda comprar ni vender.",
+    "limites_en": "Every exam is built from the official documents of the company's report: no document, no exam. It is educational information — no exam recommends buying or selling.",
+    "ejemplo": "Tu empresa reportó anoche: en la mañana su examen te dice en minutos si batió lo esperado y qué guió para el siguiente trimestre.",
+    "ejemplo_en": "Your company reported last night: in the morning its exam tells you in minutes whether it beat expectations and what it guided for next quarter."
+   }
   },
   {
    "boton": "Ver el registro",
@@ -239,7 +463,23 @@
    "nombre_en": "Forecast record",
    "pitch": "Pronosticamos antes. Nos calificamos en público.",
    "pitch_en": "We forecast first. We grade ourselves in public.",
-   "verificado": "2026-12-20: página servida con el registro y su calibración."
+   "verificado": "2026-12-20: página servida con el registro y su calibración.",
+   "guia": {
+    "pasos": [
+     "Entra al Registro de pronósticos desde JUANPANALISIS.",
+     "Lee cada pronóstico con su fecha y su calificación: acierto, parcial o fallo.",
+     "Vuelve cada lunes: la calificación de la semana se asienta en la misma página."
+    ],
+    "pasos_en": [
+     "Open the Forecast record from JUANPANALISIS.",
+     "Read each forecast with its date and its grade: hit, partial or miss.",
+     "Come back every Monday: the week's grading is recorded on the same page."
+    ],
+    "limites": "El registro no se edita hacia atrás: un fallo publicado se queda publicado. Pronosticar no es garantizar — el historial completo, con sus fallas, es justo lo que esta página presume.",
+    "limites_en": "The record is never edited backwards: a published miss stays published. Forecasting is not guaranteeing — the full history, misses included, is exactly what this page shows off.",
+    "ejemplo": "Antes de creer la llamada de hoy sobre un reporte, revisas el registro: la casa lleva sus aciertos y sus fallos a la vista.",
+    "ejemplo_en": "Before believing today's call on a report, you check the record: the house keeps its hits and its misses in plain sight."
+   }
   },
   {
    "boton": "Armar mi lista",
@@ -255,7 +495,23 @@
    "nombre_en": "Your 10",
    "pitch": "Tus empresas, en un solo panel.",
    "pitch_en": "Your companies, on one panel.",
-   "verificado": "2026-12-20: página servida y funciones de guardar la lista respondiendo."
+   "verificado": "2026-12-20: página servida y funciones de guardar la lista respondiendo.",
+   "guia": {
+    "pasos": [
+     "Entra a Tus 10 desde JUANPANALISIS.",
+     "Elige tus empresas de la lista de la casa.",
+     "Tu panel queda guardado: vuelve cuando quieras y revísalo en segundos."
+    ],
+    "pasos_en": [
+     "Open Your 10 from JUANPANALISIS.",
+     "Pick your companies from the house's list.",
+     "Your panel stays saved: come back any time and check it in seconds."
+    ],
+    "limites": "La lista vive ligada a tu navegador y tu correo de recuperación: sin cuenta de la casa ni contraseñas. Solo entran las empresas que la casa cubre con examen; una empresa fuera de cobertura no se puede agregar a mano.",
+    "limites_en": "The list lives tied to your browser and your recovery email: no house account and no passwords. Only companies the house covers with an exam can join; a company outside coverage cannot be added by hand.",
+    "ejemplo": "Sigues cuatro empresas: en vez de buscarlas una por una, tu panel te las pone en fila con su movimiento del día.",
+    "ejemplo_en": "You follow four companies: instead of looking them up one by one, your panel lines them up with their move of the day."
+   }
   },
   {
    "boton": "Probar con una empresa",
@@ -271,7 +527,23 @@
    "nombre_en": "Expensive or cheap?",
    "pitch": "¿Cara o barata? Los números responden.",
    "pitch_en": "Expensive or cheap? The numbers answer.",
-   "verificado": "2026-12-20: herramienta servida y enlazada desde cada tarjeta de Los 10."
+   "verificado": "2026-12-20: herramienta servida y enlazada desde cada tarjeta de Los 10.",
+   "guia": {
+    "pasos": [
+     "Entra a «¿Está cara o barata?» — o llega desde cualquier tarjeta de Los 10, con la empresa ya cargada.",
+     "Lee el precio contra lo que la empresa gana y contra lo que ha valido en su historia.",
+     "Contrasta con su examen completo antes de concluir cualquier cosa."
+    ],
+    "pasos_en": [
+     "Open “Expensive or cheap?” — or arrive from any of The 10's cards, with the company already loaded.",
+     "Read the price against what the company earns and against what it has been worth in its history.",
+     "Cross-check with its full exam before concluding anything."
+    ],
+    "limites": "La herramienta ordena los números; no dice «compra» ni «vende» ni pone semáforos. Una acción barata contra su historia puede seguir cayendo: el precio es una foto con fecha, no una promesa.",
+    "limites_en": "The tool sorts the numbers; it never says “buy” or “sell” and shows no traffic lights. A stock that looks cheap against its history can keep falling: the price is a dated photo, not a promise.",
+    "ejemplo": "Todos hablan de una acción que «ya bajó mucho»: la cargas y ves si está barata de verdad o solo menos cara que su pico.",
+    "ejemplo_en": "Everyone talks about a stock that “already fell a lot”: you load it and see whether it is truly cheap or just less expensive than its peak."
+   }
   },
   {
    "boton": "Abrir las herramientas",
@@ -287,7 +559,23 @@
    "nombre_en": "Tools and calculators",
    "pitch": "Calcula primero. Decide después.",
    "pitch_en": "Calculate first. Decide after.",
-   "verificado": "2026-12-20: índice servido con las diez herramientas y sus páginas respondiendo."
+   "verificado": "2026-12-20: índice servido con las diez herramientas y sus páginas respondiendo.",
+   "guia": {
+    "pasos": [
+     "Entra a Herramientas y elige la tuya por el problema que traes: deuda, precio, punto de equilibrio, aguinaldo, interés compuesto…",
+     "Escribe tus números: todo se calcula al momento, en tu navegador.",
+     "Lee el resultado con su explicación en humano y su regla práctica."
+    ],
+    "pasos_en": [
+     "Open Tools and pick yours by the problem you bring: debt, pricing, break-even, Christmas bonus, compound interest…",
+     "Type your numbers: everything calculates instantly, in your browser.",
+     "Read the result with its plain-language explanation and its practical rule."
+    ],
+    "limites": "Nada de lo que escribas sale de tu dispositivo: sin correo, sin cuenta y sin guardar tus cifras. Cada calculadora declara sus supuestos junto al resultado — un número sin supuesto declarado no sale de esta página.",
+    "limites_en": "Nothing you type leaves your device: no email, no account and your figures are never stored. Every calculator declares its assumptions beside the result — a number without a declared assumption does not leave this page.",
+    "ejemplo": "Quieres salir de una deuda: pones el monto y el pago mensual y ves en qué mes terminas y cuánto interés pagas en el camino.",
+    "ejemplo_en": "You want out of a debt: enter the amount and the monthly payment and see in which month you finish and how much interest you pay along the way."
+   }
   },
   {
    "id": "aclara-viva",
@@ -303,7 +591,23 @@
    "enlace": "https://juanpaiprojects.com/analisis/herramientas",
    "boton": "Usar una calculadora viva",
    "boton_en": "Use a live calculator",
-   "verificado": "2026-12-20: el archivo público de datos sellados responde en vivo (inflación de EE. UU. de noviembre de 2026 con su fuente) y el código servido de las calculadoras lo lee al abrir."
+   "verificado": "2026-12-20: el archivo público de datos sellados responde en vivo (inflación de EE. UU. de noviembre de 2026 con su fuente) y el código servido de las calculadoras lo lee al abrir.",
+   "guia": {
+    "pasos": [
+     "Abre una calculadora conectada desde Herramientas (por ejemplo, interés compuesto o Valúa tu empresa).",
+     "Fíjate en el dato de mercado que ya viene puesto: trae su fecha y su fuente junto a la cifra.",
+     "Cambia solo tus números: el dato de mercado ya es el vigente."
+    ],
+    "pasos_en": [
+     "Open a connected calculator from Tools (for example, compound interest or Value your company).",
+     "Notice the market figure already in place: it carries its date and its source beside the number.",
+     "Change only your own numbers: the market figure is already the current one."
+    ],
+    "limites": "Solo se conecta lo que tiene una fuente pública real: lo que no tiene fuente confiable queda con su supuesto declarado, sin inventar datos. Si una fuente no responde, la calculadora abre con el último dato sellado y su fecha visible — jamás un número sin fecha ni un cero disfrazado.",
+    "limites_en": "Only what has a real public source gets connected: whatever lacks a trustworthy source keeps its declared assumption, with no invented data. If a source does not answer, the calculator opens with the last stamped figure and its date visible — never a number without a date or a disguised zero.",
+    "ejemplo": "La inflación de EE. UU. que usa la calculadora dice «noviembre de 2026» junto a su cifra: sabes de cuándo es el dato antes de decidir.",
+    "ejemplo_en": "The U.S. inflation the calculator uses says “November 2026” beside its figure: you know how old the data is before deciding."
+   }
   },
   {
    "boton": "Ver los especiales",
@@ -319,7 +623,23 @@
    "nombre_en": "Idols, in money",
    "pitch": "El fenómeno, contado por sus cifras.",
    "pitch_en": "The phenomenon, told through its numbers.",
-   "verificado": "2026-12-20: página servida con la regla de la sección y sus especiales."
+   "verificado": "2026-12-20: página servida con la regla de la sección y sus especiales.",
+   "guia": {
+    "pasos": [
+     "Entra a Ídolos desde JUANPANALISIS.",
+     "Elige el especial de la semana: un estreno, un récord o un hito del fenómeno.",
+     "Léelo por sus números: cuánto dinero mueve y dónde está el negocio."
+    ],
+    "pasos_en": [
+     "Open Idols from JUANPANALISIS.",
+     "Pick the week's special: a premiere, a record or a milestone of the phenomenon.",
+     "Read it through its numbers: how much money it moves and where the business is."
+    ],
+    "limites": "Solo entran los fenómenos de los que la casa es fan declarada y solo con un evento real y verificable en la semana: sin evento, no hay especial, y nunca es farándula suelta ni deporte puro.",
+    "limites_en": "Only the phenomena the house is a declared fan of can enter, and only with a real, verifiable event that week: no event, no special, and it is never gossip or pure sports.",
+    "ejemplo": "Un estreno rompe el récord de taquilla: el especial te dice cuánto es eso contra el presupuesto y qué significa para el estudio.",
+    "ejemplo_en": "A premiere breaks the box-office record: the special tells you how that compares with its budget and what it means for the studio."
+   }
   },
   {
    "boton": "Jugar",
@@ -335,7 +655,23 @@
    "nombre_en": "Games that train your judgment",
    "pitch": "El criterio también se entrena jugando.",
    "pitch_en": "Judgment trains by playing, too.",
-   "verificado": "2026-12-20: casa servida con sus cuatro juegos y sus páginas respondiendo."
+   "verificado": "2026-12-20: casa servida con sus cuatro juegos y sus páginas respondiendo.",
+   "guia": {
+    "pasos": [
+     "Entra a JUANPINGENIO y elige tu juego: Ganga o Trampa, Toro u Oso, el quiz de criterio o la Sopa de letras.",
+     "Juega la ronda: decide con los datos que ves, como decidirías en serio.",
+     "Suma experiencia, cuida tu racha y vuelve mañana por la sopa nueva."
+    ],
+    "pasos_en": [
+     "Open JUANPINGENIO and pick your game: Bargain or Trap, Bull or Bear, the judgment quiz or the Word Search.",
+     "Play the round: decide with the data you see, the way you would decide for real.",
+     "Earn experience, keep your streak and come back tomorrow for the new word search."
+    ],
+    "limites": "Todo se guarda solo en tu dispositivo (experiencia, niveles, racha e insignias): sin cuenta no hay tabla global, y si cambias de aparato empiezas de cero. Los juegos entrenan el criterio; ninguno mueve dinero real.",
+    "limites_en": "Everything is stored only on your device (experience, levels, streak and badges): with no account there is no global table, and if you switch devices you start over. The games train judgment; none of them moves real money.",
+    "ejemplo": "En Toro u Oso ves una gráfica sin nombre y apuestas la dirección: al revelar, aprendes si tu ojo leyó bien el impulso.",
+    "ejemplo_en": "In Bull or Bear you see an unnamed chart and bet on the direction: when it reveals, you learn whether your eye read the momentum right."
+   }
   },
   {
    "boton": "Ver el catálogo",
@@ -351,7 +687,23 @@
    "nombre_en": "Content automation",
    "pitch": "Tu contenido, publicándose solo. Tú, operando tu negocio.",
    "pitch_en": "Your content, publishing itself. You, running your business.",
-   "verificado": "2026-12-20: catálogo servido con sus paquetes, precios y las dos puertas de pedido."
+   "verificado": "2026-12-20: catálogo servido con sus paquetes, precios y las dos puertas de pedido.",
+   "guia": {
+    "pasos": [
+     "Entra al catálogo completo en JUANPOPERA y revisa los paquetes con sus precios.",
+     "Elige tu puerta: pedir directo aquí, en español, o pedir en la plataforma, con su protección.",
+     "Cuéntanos de tu proyecto en el formulario y recibe tu cotización con tiempos."
+    ],
+    "pasos_en": [
+     "Open the full catalogue in JUANPOPERA and review the packages with their prices.",
+     "Choose your door: order directly here, in Spanish, or order on the platform, with its protection.",
+     "Tell us about your project in the form and receive your quote with timelines."
+    ],
+    "limites": "Los precios y paquetes públicos son los mismos en las dos puertas: cambia la puerta, no el producto. Cada entrega trae la evidencia de que está bien hecha; el sistema publica con tu voz y tu diseño, aprobados por ti antes de operar solo.",
+    "limites_en": "The public prices and packages are the same through both doors: the door changes, not the product. Every delivery carries the evidence that it is done right; the system publishes in your voice and your design, approved by you before it runs on its own.",
+    "ejemplo": "Un negocio que publica «cuando hay tiempo» pasa a publicar todos los días con su mismo tono — mientras su dueño opera el negocio.",
+    "ejemplo_en": "A business that posts “when there is time” starts publishing every day in its own tone — while its owner runs the business."
+   }
   },
   {
    "boton": "Escribir un mensaje",
@@ -367,7 +719,23 @@
    "nombre_en": "Help centre and custom orders",
    "pitch": "Si no está en el catálogo, pídelo a medida.",
    "pitch_en": "Not in the catalogue? Order it custom-made.",
-   "verificado": "2026-12-20: formulario servido con sus tipos de mensaje, incluida la corrección con verificación contra la fuente."
+   "verificado": "2026-12-20: formulario servido con sus tipos de mensaje, incluida la corrección con verificación contra la fuente.",
+   "guia": {
+    "pasos": [
+     "Entra a Contacto desde el pie de cualquier página.",
+     "Elige el tipo de mensaje: corrección, tema que deberíamos cubrir, duda o negocio.",
+     "Escribe tu mensaje y deja tu correo: a ese correo te respondemos."
+    ],
+    "pasos_en": [
+     "Open Contact from the footer of any page.",
+     "Choose the message type: correction, a topic we should cover, a question or business.",
+     "Write your message and leave your email: we reply to that email."
+    ],
+    "limites": "Lo lee una persona, no un robot de soporte: la respuesta puede tardar lo que tarda una persona, y llega a tu correo. Si tu mensaje es una corrección, se verifica contra la fuente antes de tocar nada — y si procede, se corrige en el mismo enlace, con su nota visible.",
+    "limites_en": "A person reads it, not a support robot: the reply can take as long as a person takes, and it arrives in your email. If your message is a correction, it is verified against the source before anything is touched — and if it holds, it is corrected at the same link, with a visible note.",
+    "ejemplo": "Ves un dato que no cuadra en un post: lo reportas aquí y, si la fuente te da la razón, el post se corrige en su mismo enlace con la nota a la vista.",
+    "ejemplo_en": "You spot a figure that does not add up in a post: you report it here and, if the source backs you, the post is corrected at the same link with the note in plain sight."
+   }
   },
   {
    "boton": "Abrir el archivo",
@@ -383,7 +751,23 @@
    "nombre_en": "The archive",
    "pitch": "Todo lo publicado, en un solo archivo.",
    "pitch_en": "Everything published, in one archive.",
-   "verificado": "2026-12-20: página servida con buscador, filtros y el histórico."
+   "verificado": "2026-12-20: página servida con buscador, filtros y el histórico.",
+   "guia": {
+    "pasos": [
+     "Entra a El archivo desde JUANPUNIVERSO o el pie.",
+     "Busca por texto o filtra por serie, tema y mes.",
+     "Toca la pieza y léela completa."
+    ],
+    "pasos_en": [
+     "Open The archive from JUANPUNIVERSO or the footer.",
+     "Search by text or filter by series, topic and month.",
+     "Tap the piece and read it in full."
+    ],
+    "limites": "El archivo guarda lo publicado: una pieza programada para después no aparece antes de su estreno. La portada, en cambio, solo trae lo vivo de hoy — para lo viejo, este es el lugar.",
+    "limites_en": "The archive keeps what is published: a piece scheduled for later does not appear before its premiere. The front page, by contrast, only carries what is live today — for older pieces, this is the place.",
+    "ejemplo": "Recuerdas «algo de Micron en noviembre»: filtras por tema y mes y la pieza aparece sin excavar la portada.",
+    "ejemplo_en": "You remember “something about Micron in November”: filter by topic and month and the piece appears without digging through the front page."
+   }
   },
   {
    "boton": "Elegir mis correos",
@@ -399,7 +783,23 @@
    "nombre_en": "All the editions",
    "pitch": "Cinco correos, una sola suscripción: tú eliges el ritmo.",
    "pitch_en": "Five emails, one subscription: you choose the rhythm.",
-   "verificado": "2026-12-20: página servida con los cinco correos y su formulario único."
+   "verificado": "2026-12-20: página servida con los cinco correos y su formulario único.",
+   "guia": {
+    "pasos": [
+     "Entra a Todas las ediciones desde JUANPUNIVERSO.",
+     "Lee los cinco correos en una línea cada uno y elige tus ritmos.",
+     "Suscríbete una sola vez en el formulario: la suscripción es una, los ritmos los eliges tú."
+    ],
+    "pasos_en": [
+     "Open All the editions from JUANPUNIVERSO.",
+     "Read the five emails in one line each and choose your rhythms.",
+     "Subscribe once in the form: the subscription is one, the rhythms are your choice."
+    ],
+    "limites": "Una sola suscripción cubre los cinco correos: no hay cinco altas separadas. Darse de baja es un toque en cualquier correo, y baja todo lo que elijas.",
+    "limites_en": "One single subscription covers the five emails: there are not five separate signups. Unsubscribing is one tap in any email, and it stops everything you chose.",
+    "ejemplo": "No quieres el diario pero sí lo grande: eliges el resumen del lunes y las alertas mayores, y nada más te llega.",
+    "ejemplo_en": "You do not want the daily but you do want the big things: choose Monday's roundup and the major alerts, and nothing else reaches you."
+   }
   },
   {
    "boton": "Empezar",
@@ -415,7 +815,23 @@
    "nombre_en": "Start here",
    "pitch": "¿Primera vez? El mapa completo, en dos minutos.",
    "pitch_en": "First time? The whole map, in two minutes.",
-   "verificado": "2026-12-20: página servida como puerta de entrada de la casa."
+   "verificado": "2026-12-20: página servida como puerta de entrada de la casa.",
+   "guia": {
+    "pasos": [
+     "Entra a Empieza aquí desde JUANPUNIVERSO.",
+     "Lee el mapa en dos minutos: qué es cada casa y para qué sirve.",
+     "Salta desde ahí a tu primera pieza según lo que buscas hoy."
+    ],
+    "pasos_en": [
+     "Open Start here from JUANPUNIVERSO.",
+     "Read the map in two minutes: what each house is and what it is for.",
+     "Jump from there to your first piece, depending on what you are looking for today."
+    ],
+    "limites": "Es una puerta, no un curso: si ya conoces la casa, no la necesitas — ve directo a Conoce JUANPAI para el mapa completo de funciones.",
+    "limites_en": "It is a door, not a course: if you already know the house, you do not need it — go straight to Meet JUANPAI for the full map of functions.",
+    "ejemplo": "Llegas por un enlace compartido y no entiendes nada: dos minutos aquí y sabes dónde está cada cosa.",
+    "ejemplo_en": "You arrive from a shared link and understand nothing: two minutes here and you know where everything is."
+   }
   },
   {
    "boton": "Leer la regla",
@@ -431,7 +847,23 @@
    "nombre_en": "How we verify",
    "pitch": "Antes de creernos, lee cómo verificamos.",
    "pitch_en": "Before believing us, read how we verify.",
-   "verificado": "2026-12-20: página servida y enlazada desde el pie de todo el sitio."
+   "verificado": "2026-12-20: página servida y enlazada desde el pie de todo el sitio.",
+   "guia": {
+    "pasos": [
+     "Entra a Así verificamos desde el pie de cualquier página.",
+     "Lee la regla completa: qué se cruza antes de publicar y qué pasa cuando algo sale mal.",
+     "Si un dato te parece mal, repórtalo en Contacto: se verifica contra la fuente."
+    ],
+    "pasos_en": [
+     "Open How we verify from the footer of any page.",
+     "Read the full rule: what gets cross-checked before publishing and what happens when something goes wrong.",
+     "If a figure looks wrong to you, report it in Contact: it gets verified against the source."
+    ],
+    "limites": "La página explica la regla al lector, en lenguaje humano: los detalles internos de operación no son públicos, pero el compromiso sí — corregir en el mismo enlace, con nota visible, cuando la fuente da la razón al lector.",
+    "limites_en": "The page explains the rule to the reader, in human language: internal operating details are not public, but the commitment is — correct at the same link, with a visible note, when the source backs the reader.",
+    "ejemplo": "Antes de suscribirte, lees cómo se verifica un dato aquí y decides si esta casa merece tu correo.",
+    "ejemplo_en": "Before subscribing, you read how a figure gets verified here and decide whether this house deserves your email."
+   }
   },
   {
    "boton": "Ver los datos abiertos",
@@ -447,7 +879,23 @@
    "nombre_en": "Open data",
    "pitch": "Nuestros datos, abiertos: construye sobre ellos.",
    "pitch_en": "Our data, open: build on it.",
-   "verificado": "2026-12-20: los cuatro conjuntos responden en vivo y sus cifras coinciden con su superficie en el blog."
+   "verificado": "2026-12-20: los cuatro conjuntos responden en vivo y sus cifras coinciden con su superficie en el blog.",
+   "guia": {
+    "pasos": [
+     "Entra a Datos abiertos y elige tu conjunto: termómetros, movedoras, piezas o historias.",
+     "Abre el archivo enlazado: es un texto estructurado que cualquier programa lee, con su sello de actualización.",
+     "Úsalo en tu tablero o análisis citando la fuente, como pide la regla de uso de la página."
+    ],
+    "pasos_en": [
+     "Open Open data and pick your set: thermometers, movers, pieces or stories.",
+     "Open the linked file: it is structured text any program can read, with its update stamp.",
+     "Use it in your dashboard or analysis citing the source, as the page's rule of use asks."
+    ],
+    "limites": "Solo se sirve lo que ya es público en el blog, en una lista cerrada y declarada: ningún dato privado entra, y un conjunto fuera de la lista no se puede servir ni por error. Cada conjunto lleva el mismo sello que su superficie en el blog — la versión abierta nunca dice algo más nuevo ni más viejo que el blog.",
+    "limites_en": "Only what is already public on the blog is served, from a closed, declared list: no private data enters, and a set outside the list cannot be served even by mistake. Every set carries the same stamp as its surface on the blog — the open version never says anything newer or older than the blog.",
+    "ejemplo": "Tu tablero personal lee las movedoras cada mañana del archivo abierto, con el mismo porqué que ve cualquier lector en la portada.",
+    "ejemplo_en": "Your personal dashboard reads the movers every morning from the open file, with the same reason any reader sees on the front page."
+   }
   },
   {
    "boton": "Activar los avisos",
@@ -463,7 +911,23 @@
    "nombre_en": "News and alerts",
    "pitch": "Lo grande te avisa solo.",
    "pitch_en": "The big things alert you by themselves.",
-   "verificado": "2026-12-20: campana de novedades servida en la cabecera y funciones de aviso respondiendo."
+   "verificado": "2026-12-20: campana de novedades servida en la cabecera y funciones de aviso respondiendo.",
+   "guia": {
+    "pasos": [
+     "Toca la campana en la cabecera: ahí viven las novedades de la casa.",
+     "Si tu navegador lo ofrece, activa los avisos en ese mismo panel.",
+     "En iPhone, la propia campana te dice el paso exacto si algo falta (instalar la página en tu pantalla de inicio)."
+    ],
+    "pasos_en": [
+     "Tap the bell in the header: that is where the house's news lives.",
+     "If your browser offers it, turn on alerts in that same panel.",
+     "On iPhone, the bell itself tells you the exact step if something is missing (installing the page on your home screen)."
+    ],
+    "limites": "Los avisos son para lo importante, no para todo: la casa no manda ruido diario. Sin cuenta y sin contraseña — el permiso vive en tu navegador y lo apagas cuando quieras, en el mismo panel.",
+    "limites_en": "Alerts are for the important things, not for everything: the house does not send daily noise. No account and no password — the permission lives in your browser and you turn it off whenever you want, in the same panel.",
+    "ejemplo": "Sale una noticia mayor a mediodía: te llega el aviso en el momento, no cuando vuelvas a entrar al sitio.",
+    "ejemplo_en": "A major story breaks at noon: the alert reaches you in the moment, not when you next visit the site."
+   }
   },
   {
    "boton": "Recorrer el mapa",
@@ -479,7 +943,23 @@
    "nombre_en": "Meet JUANPAI",
    "pitch": "Todo lo que esta casa hace por ti, en una página.",
    "pitch_en": "Everything this house does for you, on one page.",
-   "verificado": "2026-12-20: esta página, servida y generada desde el manifiesto canónico."
+   "verificado": "2026-12-20: esta página, servida y generada desde el manifiesto canónico.",
+   "guia": {
+    "pasos": [
+     "Entra a Conoce JUANPAI desde JUANPUNIVERSO.",
+     "Recorre las tarjetas por casa: cada función trae su pitch, su explicación y su botón.",
+     "Toca el botón de la función que quieres y úsala en el mismo momento."
+    ],
+    "pasos_en": [
+     "Open Meet JUANPAI from JUANPUNIVERSO.",
+     "Walk the cards by house: every function carries its pitch, its explanation and its button.",
+     "Tap the button of the function you want and use it right away."
+    ],
+    "limites": "Esta página solo presume lo que se verificó en vivo como visitante: una función que aún no se puede probar no aparece aquí, aunque esté en construcción. Y se actualiza en la misma pasada en que una función nace o cambia — si algo aquí no coincide con lo que ves al usarlo, repórtalo en Contacto.",
+    "limites_en": "This page only claims what was verified live as a visitor: a function that cannot be tried yet does not appear here, even if it is under construction. And it updates in the same pass in which a function is born or changes — if anything here does not match what you see when using it, report it in Contact.",
+    "ejemplo": "Descubres por esta página que el periódico se deja interrogar y que tus lugares tienen radar propio: dos botones después, ya los estás usando.",
+    "ejemplo_en": "You discover on this page that the newspaper lets you question it and that your places have their own radar: two taps later, you are already using them."
+   }
   }
  ],
  "que_es": "Manifiesto canónico de las funciones públicas vivas de JUANPAI PROJECTS. Cada ficha fue verificada como visitante contra la función viva el 2026-12-20. Regla: ninguna función se declara lanzada sin su ficha aquí, y la ficha se actualiza en la misma pasada en que la función cambia.",

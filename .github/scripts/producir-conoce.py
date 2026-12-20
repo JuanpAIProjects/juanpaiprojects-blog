@@ -30,6 +30,7 @@ from pathlib import Path
 RAIZ = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 MANIFIESTO = RAIZ / "conoce-funciones.json"
 PAGINA = RAIZ / "universo" / "conoce.html"
+GUIA_PAGINA = RAIZ / "universo" / "guia.html"
 INDICE = RAIZ / "preguntale-indice.json"
 URL_CONOCE = "universo/conoce.html"
 
@@ -68,6 +69,15 @@ def validar(man):
         for palabra in PROHIBIDAS:
             if palabra in texto:
                 return f"ficha {f['id']}: palabra prohibida en público: {palabra}"
+        g = f.get("guia") or {}
+        for campo in ("pasos", "pasos_en", "limites", "limites_en", "ejemplo", "ejemplo_en"):
+            v = g.get(campo)
+            if not v or (isinstance(v, list) and len(v) < 2):
+                return f"ficha {f['id']}: GUÍA INCOMPLETA — falta {campo} (ninguna función se declara lanzada sin su entrada de guía)"
+        texto_guia = " ".join(str(g.get(c) or "") for c in ("limites", "ejemplo")) + " " + " ".join(g.get("pasos") or [])
+        for palabra in PROHIBIDAS:
+            if palabra in texto_guia:
+                return f"ficha {f['id']}: palabra prohibida en la guía: {palabra}"
         for token in re.findall(r"Juanp\w*|JUANP\w*", texto, flags=re.I):
             base = token.upper()
             if not any(base.startswith(p) for p in PERMITIDOS_JUANP):
@@ -103,6 +113,38 @@ def bloque(man):
     return "\n".join(partes)
 
 
+def entrada_guia(f):
+    e = html.escape
+    g = f["guia"]
+    pasos = "".join(f"<li><span class=\"lg-es\">{e(paso)}</span><span class=\"lg-en\">{e(g['pasos_en'][i])}</span></li>" for i, paso in enumerate(g["pasos"]))
+    return f"""        <article class="pf-card guia-entrada" id="guia-{e(f['id'])}">
+          <span class="pf-etiqueta">{e(f['casa'])}</span>
+          <h3><span class="lg-es">{e(f['nombre'])}</span><span class="lg-en">{e(f['nombre_en'])}</span></h3>
+          <p><span class="lg-es">{e(f['descripcion'])}</span><span class="lg-en">{e(f['descripcion_en'])}</span></p>
+          <p><strong><span class="lg-es">Cómo se usa</span><span class="lg-en">How to use it</span></strong></p>
+          <ol class="guia-pasos">{pasos}</ol>
+          <p><strong><span class="lg-es">Sus límites, dichos claro</span><span class="lg-en">Its limits, stated plainly</span></strong> <span class="lg-es">{e(g['limites'])}</span><span class="lg-en">{e(g['limites_en'])}</span></p>
+          <p><strong><span class="lg-es">Un ejemplo</span><span class="lg-en">An example</span></strong> <span class="lg-es">{e(g['ejemplo'])}</span><span class="lg-en">{e(g['ejemplo_en'])}</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="{e(f['enlace'])}"><span class="lg-es">{e(f['boton'])}</span><span class="lg-en">{e(f['boton_en'])}</span></a></div>
+        </article>"""
+
+
+def bloque_guia(man):
+    fns = man["funciones"]
+    partes = ["<!--GUIA:INICIO-->",
+              f'<p class="conoce-sello"><span class="lg-es">Guía viva · {len(fns)} funciones explicadas por completo · actualizada el {man["actualizado"]}</span><span class="lg-en">Living guide · {len(fns)} functions explained in full · updated on {man["actualizado"]}</span></p>']
+    for casa in CASAS:
+        grupo = [f for f in fns if f["casa"] == casa]
+        if not grupo:
+            continue
+        partes.append(f'<h2 class="piso-titulo conoce-casa">{casa}</h2>')
+        partes.append('<div class="pf-grid carril-h">')
+        partes.extend(entrada_guia(f) for f in grupo)
+        partes.append('</div>')
+    partes.append("<!--GUIA:FIN-->")
+    return "\n".join(partes)
+
+
 def main():
     man = json.loads(MANIFIESTO.read_text(encoding="utf-8"))
     error = validar(man)
@@ -120,6 +162,21 @@ def main():
         print(f"conoce.html regenerada: {len(man['funciones'])} tarjetas")
     else:
         print("conoce.html ya estaba al día")
+    # Guía del ecosistema: se regenera en la misma corrida, desde el
+    # mismo manifiesto. Función sin entrada de guía completa = la
+    # validación de arriba ya reprobó la corrida (no se esconde).
+    if not GUIA_PAGINA.exists():
+        return fallar("no existe universo/guia.html (plantilla de la casa)")
+    guia_html = GUIA_PAGINA.read_text(encoding="utf-8")
+    if "<!--GUIA:INICIO-->" not in guia_html or "<!--GUIA:FIN-->" not in guia_html:
+        return fallar("la guía no trae los marcadores GUIA")
+    nueva_guia = re.sub(r"<!--GUIA:INICIO-->.*?<!--GUIA:FIN-->",
+                        lambda _m: bloque_guia(man), guia_html, flags=re.S)
+    if nueva_guia != guia_html:
+        GUIA_PAGINA.write_text(nueva_guia, encoding="utf-8")
+        print(f"guia.html regenerada: {len(man['funciones'])} entradas")
+    else:
+        print("guia.html ya estaba al día")
     # Sinergia: la página entra al índice de PREGÚNTALE como pieza citable.
     if INDICE.exists():
         idx = json.loads(INDICE.read_text(encoding="utf-8"))
