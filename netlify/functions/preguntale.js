@@ -315,7 +315,18 @@ async function preguntarGemini(pregunta, candidatas, idioma, correccion = '') {
     if (r.ok) break;
   }
   try {
-    if (!r.ok) return { ok: false, motivo: 'gemini-' + r.status };
+    if (!r.ok) {
+      // Diagnóstico (20 dic 2026): con la llave recién creada, AMBOS
+      // modelos devolvieron 404 y el status solo no dice por qué. Se
+      // adjunta el mensaje de error de Google, saneado (sin la llave,
+      // que viaja en header y nunca en el cuerpo de error).
+      let detalle = '';
+      try {
+        const err = await r.json();
+        detalle = String(((err || {}).error || {}).message || '').replace(/[^a-zA-Z0-9 .,_:-]/g, '').slice(0, 110);
+      } catch { /* sin cuerpo legible */ }
+      return { ok: false, motivo: 'gemini-' + r.status + (detalle ? ' · ' + detalle : '') };
+    }
     const datos = await r.json();
     let texto = (((datos.candidates || [])[0] || {}).content || {}).parts?.map((p) => p.text || '').join('') || '';
     texto = texto.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
