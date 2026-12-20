@@ -55,6 +55,16 @@ jobs:
       - name: Reconstruir el índice de PREGÚNTALE (archivo publicado)
         run: python3 .github/scripts/producir-preguntale.py
 
+      # EN VIVO (20 dic 2026): la parrilla viva del periódico se
+      # reconstruye en ESTA misma corrida, sin job nuevo — determinista,
+      # sin IA y sin llaves; lee novedades/posts/sellos del repo y su
+      # commit va en el mismo add de abajo (todo *.json, sin build).
+      - name: Producir EN VIVO (parrilla del día)
+        run: python3 .github/scripts/producir-en-vivo.py
+
+      - name: Puerta EN VIVO antes de publicar (check-en-vivo)
+        run: python3 check-en-vivo.py
+
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
@@ -75,7 +85,7 @@ jobs:
 
       - name: Commit de datos y del tablero (solo si hay diff)
         run: |
-          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json preguntale-indice.json
+          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json preguntale-indice.json en-vivo.json .github/en-vivo-salud.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0

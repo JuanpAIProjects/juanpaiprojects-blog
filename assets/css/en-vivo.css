@@ -1,0 +1,77 @@
+/* EN VIVO (20 dic 2026): la parrilla viva del periódico.
+   Casa JUANPERIODICO: vino #6B1F2A fijo (no var(--acento), para que la
+   franja se vea igual fuera de la sección, lección de Mi Radar).
+   Contraste por fórmula WCAG, medido antes de publicar:
+   vino/crema 9.14:1 · crema/vino 9.14:1 · coral #A02310/crema 6.18:1 ·
+   rosa #FFB4A2 sobre oscuro #062A33 8.87:1 · #E8A0A8/oscuro 7.23:1. */
+.ev-franja { border-top: 3px solid #6B1F2A; }
+.ev-vivo {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: #6B1F2A; color: #EFE6D5;
+  font-size: .74rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; padding: .35rem .7rem; border-radius: 6px;
+}
+.ev-punto {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #FFB4A2; display: inline-block; flex: none;
+  animation: ev-pulso 1.6s ease-in-out infinite;
+}
+@keyframes ev-pulso { 0%,100% { opacity: 1; } 50% { opacity: .25; } }
+.ev-bloque { padding: 1.6rem 0 .4rem; }
+.ev-bloque + .ev-bloque { border-top: 1px solid var(--borde-suave); }
+.ev-kicker {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-size: .74rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; color: #A02310;
+}
+.ev-kicker .ev-punto { background: #A02310; }
+html[data-tema="oscuro"] .ev-kicker { color: #FFB4A2; }
+html[data-tema="oscuro"] .ev-kicker .ev-punto { background: #FFB4A2; }
+.ev-titulo {
+  font-family: var(--titular); font-weight: 900;
+  font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.12;
+  margin-top: .55rem; max-width: 26ch;
+}
+.ev-texto { margin-top: .7rem; color: var(--tinta-suave); max-width: 46rem; }
+.ev-media { width: 100%; max-width: 46rem; margin-top: 1rem; border-radius: 12px; }
+.ev-accion { margin-top: 1rem; }
+.ev-h2 {
+  font-family: var(--titular); font-weight: 800; font-size: 1.25rem;
+  margin-bottom: .4rem;
+}
+.ev-lista { list-style: none; margin-top: .6rem; border-top: 1px solid var(--borde-suave); }
+.ev-lista li { border-bottom: 1px solid var(--borde-suave); }
+.ev-fila {
+  display: flex; align-items: baseline; gap: .9rem;
+  padding: .6rem .2rem; text-decoration: none; color: var(--tinta);
+  line-height: 1.45;
+}
+a.ev-fila:hover strong { color: #6B1F2A; }
+html[data-tema="oscuro"] a.ev-fila:hover strong { color: #E8A0A8; }
+.ev-hora { font-weight: 800; color: #6B1F2A; white-space: nowrap; font-size: .92rem; flex: none; min-width: 3.4rem; }
+html[data-tema="oscuro"] .ev-hora { color: #E8A0A8; }
+.ev-slot { display: flex; flex-direction: column; gap: .1rem; flex: 1 1 auto; min-width: 0; }
+.ev-slot-det { color: var(--tinta-suave); font-size: .92rem; }
+.ev-estado {
+  font-size: .74rem; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--tinta-tenue); white-space: nowrap; flex: none;
+}
+.ev-estado-ok { color: #6B1F2A; }
+html[data-tema="oscuro"] .ev-estado-ok { color: #E8A0A8; }
+.ev-sello { color: var(--tinta-suave); font-size: .9rem; white-space: nowrap; flex: none; }
+.ev-generado { margin-top: 1rem; font-size: .85rem; color: var(--tinta-tenue); }
+.ev-preguntale {
+  margin: 1.8rem 0 2.4rem; padding: 1.1rem 1.2rem;
+  border: 1px solid var(--borde); border-left: 5px solid #6B1F2A;
+  border-radius: 12px; background: var(--crema-2);
+}
+.ev-preguntale p { margin-top: .35rem; color: var(--tinta-suave); max-width: 44rem; }
+.ev-preguntale .boton { margin-top: .8rem; }
+@media (max-width: 620px) {
+  .ev-fila { flex-wrap: wrap; gap: .3rem .7rem; }
+  .ev-sello { white-space: normal; }
+  .ev-titulo { font-size: 1.65rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ev-punto { animation: none; }
+}
