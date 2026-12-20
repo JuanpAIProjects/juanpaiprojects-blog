@@ -654,7 +654,7 @@ def main():
     sello = ahora.strftime("%Y-%m-%d %H:%M")
     # TEMAS CONSEJO (19 dic 2026, ampliación de Juanpa): «Hoy en
     # finanzas personales» y «Hoy en motivación» NO son temas de
-    # noticias — su materia prima es el BANCO EVERGREEN de la casa
+    # noticias — su materia prima es el BANCO DE LA CASA de la casa
     # (bancos-hoy-en.json en la raíz del repo: los 10 conceptos del
     # dinero de la Biblioteca y los 20 lemas de Juanpa). Rotación
     # DETERMINISTA por día ordinal: cada día salen 3 piezas del
@@ -672,7 +672,7 @@ def main():
         bancos = {}
         print(f"BANCO NO LEÍDO: {e}")
     ordinal = ahora.date().toordinal()
-    for tema_c, fuente_dia in (("finanzas-personales", "Tip del día · Banco evergreen de la casa"),
+    for tema_c, fuente_dia in (("finanzas-personales", "Tip del día · Banco de la casa"),
                                ("motivacion", "Principio del día · Los 20 lemas")):
         banco = bancos.get(tema_c) or []
         if len(banco) >= 3:
@@ -691,12 +691,12 @@ def main():
                     "resumen": b["tip"]})
             temas[tema_c] = {"piezas": piezas_c}
             lineas_consejo.append(
-                f"| {sello} | hoy-en | {tema_c} | LEÍDA | banco evergreen de la casa: rotación día ordinal {ordinal}, piezas {idxs} de {n} (sin repetir en el ciclo) |")
+                f"| {sello} | hoy-en | {tema_c} | LEÍDA | banco de la casa: rotación día ordinal {ordinal}, piezas {idxs} de {n} (sin repetir en el ciclo) |")
         else:
             fallos.append({"tema": tema_c, "piezas_hoy": 0,
-                           "intento": {"errores": [f"banco evergreen no disponible o corto ({len(banco)} piezas) en bancos-hoy-en.json"]}})
+                           "intento": {"errores": [f"banco de la casa no disponible o corto ({len(banco)} piezas) en bancos-hoy-en.json"]}})
             lineas_consejo.append(
-                f"| {sello} | hoy-en | {tema_c} | SIN SEÑAL CON PRUEBA | banco evergreen de la casa: {len(banco)} piezas leídas de bancos-hoy-en.json (se exigen ≥3) |")
+                f"| {sello} | hoy-en | {tema_c} | SIN SEÑAL CON PRUEBA | banco de la casa: {len(banco)} piezas leídas de bancos-hoy-en.json (se exigen ≥3) |")
 
     # FUENTE CAÍDA DEL TODO (18 dic 2026): si NINGUNA ruta de NINGÚN
     # tema trajo una sola pieza utilizable (transporte caído en
