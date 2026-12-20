@@ -131,31 +131,45 @@ jobs:
 
       - name: Commit de datos y del tablero (solo si hay diff)
         run: |
-          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json
-          if git diff --cached --quiet; then
-            echo "Sin cambios: sin commit."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "hoy-en: productor $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
-          # MITIGACIÓN DE CONCURRENCIA (20 dic 2026, patrón de la casa):
-          # en la lluvia de pushes el push puede ser rechazado (fetch
-          # first); el reintento va DENTRO de la misma corrida con
-          # rebase --autostash (los archivos generados sin asentar ya
-          # no bloquean el rebase, que era la causa de los rojos de
-          # hoy) y hasta 5 intentos antes de declarar el rojo.
-          for i in 1 2 3 4 5; do
-            if git push; then
-              echo "Push confirmado en el intento $i."
-              break
+          ADDS="temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json"
+          # MITIGACIÓN DE CONCURRENCIA v2 (20 dic 2026): el rebase de un
+          # commit de datos contra otra corrida que regeneró los MISMOS
+          # JSON cae en conflicto de contenido (visto en los logs de
+          # hoy). El patrón correcto para datos generados: si el push
+          # es rechazado, se toma la base fresca del remoto y se
+          # REGENERAN los datos en la misma corrida (los productores
+          # son deterministas e idempotentes), se re-commitea y se
+          # reintenta — hasta 3 ciclos dentro de la misma corrida.
+          for ciclo in 1 2 3; do
+            git add $ADDS
+            if git diff --cached --quiet; then
+              echo "Sin cambios: sin commit (ciclo $ciclo)."
+              exit 0
             fi
-            if [ "$i" = "5" ]; then
-              echo "Push rechazado tras 5 intentos."
+            git commit -m "hoy-en: productor $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
+            if git push; then
+              echo "Push confirmado en el ciclo $ciclo."
+              exit 0
+            fi
+            if [ "$ciclo" = "3" ]; then
+              echo "Push rechazado tras 3 ciclos de regeneración."
               exit 1
             fi
-            echo "Push rechazado (intento $i): rebase y reintento en la misma corrida."
-            git pull --rebase --autostash origin main || git rebase --abort
+            echo "Push rechazado (ciclo $ciclo): base fresca + regeneración completa en la misma corrida."
+            git fetch origin main
+            git reset --hard origin/main
+            python3 .github/scripts/producir-hoy-en.py || true
+            python3 .github/scripts/actualizar-datos-herramientas.py
+            python3 .github/scripts/voltear-banda.py
+            python3 .github/scripts/producir-preguntale.py
+            python3 .github/scripts/producir-conoce.py . || true
+            python3 .github/scripts/producir-en-vivo.py
+            python3 .github/scripts/asentar-hoy-en.py 0
+            python3 validar-temas-hoy.py
+            python3 check-jerga-publica.py --purga
+            python3 check-jerga-publica.py
             sleep 5
           done
 
