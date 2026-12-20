@@ -1266,6 +1266,37 @@
     sec.hidden = false;
   }
 
+  // PASÓ ASÍ — PÁGINA DE LA SERIE (20 dic 2026): el archivo ordenado
+  // de la serie en /paso-asi. Reutiliza la MISMA puerta de estreno:
+  // iniciar() ya entregó la lista pasada por sinNoEstrenados y este
+  // pintor vuelve a filtrar con episodioEstrenado (defensa doble,
+  // como pintarPasoAsi en la portada) — ningún código de puerta
+  // nuevo. Sin estrenados, la lista queda vacía y se ve el aviso
+  // bajo la cabecera, igual que el carril de la portada. Tarjetas:
+  // la misma horizontal del carril (miniatura + título + fecha).
+  function pintarPasoAsiArchivo(posts) {
+    var lista = document.getElementById("paso-asi-archivo-lista");
+    var vacio = document.getElementById("paso-asi-vacio");
+    if (!lista || !Array.isArray(posts)) return;
+    var ahora = new Date();
+    var eps = posts.filter(function (p) { return p && p.serie === "PASÓ ASÍ" && episodioEstrenado(p, ahora); });
+    eps.sort(function (a, b) { return String(b.estreno || b.fecha || "").localeCompare(String(a.estreno || a.fecha || "")); });
+    if (!eps.length) { lista.innerHTML = ""; if (vacio) vacio.hidden = false; return; }
+    if (vacio) vacio.hidden = true;
+    lista.innerHTML = eps.map(function (p) {
+      var fp = partirFecha(p.estreno || p.fecha);
+      var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
+      return '<a class="pa-tarjeta" href="/' + esc(p.url || "#") + '">' +
+        (p.videoCover ? '<img loading="lazy" src="/' + esc(p.videoCover) + '" alt="">' : "") +
+        '<span class="pa-tarjeta-cuerpo">' +
+        '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
+        "<h3>" + esc(p.titulo || "") + "</h3>" +
+        '<p class="pa-meta">' + esc(fecha) + (p.lectura ? " · " + esc(p.lectura) + " de lectura" : "") + "</p>" +
+        '<p class="pa-ver">Ver el episodio →</p>' +
+        "</span></a>";
+    }).join("");
+  }
+
   function pintarDelDia() {
     var sec = document.getElementById("del-dia");
     if (!sec) return;
@@ -3043,6 +3074,7 @@
 
     var hayInicio = document.getElementById("rio-lista") || document.getElementById("principal");
     var hayArchivo = document.getElementById("archivo-lista");
+    var hayPasoAsi = document.getElementById("paso-asi-archivo-lista");
     pintarPrincipal();
     pintarRelojSesion();
     pintarMercado();
@@ -3052,7 +3084,7 @@
     pintarPreviaMarcador();
     pintarSeguimiento();
     pintarPronosticos();
-    if (hayInicio || hayArchivo) {
+    if (hayInicio || hayArchivo || hayPasoAsi) {
       cargarJSON("posts.json").then(function (posts) {
         posts = Array.isArray(posts) ? posts : [];
         // PUERTA DE ESTRENO PASÓ ASÍ: la lista que alimenta TODOS
@@ -3068,6 +3100,7 @@
           pintarRio(posts); pintarPasoAsi(posts); pintarMosaico(posts); pintarEscritorioTemas(posts); pintarLoDeAyer(posts); pintarDelAutorInicio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
         }
         if (hayArchivo) pintarArchivo(posts);
+        if (hayPasoAsi) pintarPasoAsiArchivo(posts);
       }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
     }
 

@@ -51,3 +51,23 @@ html[data-tema="oscuro"] .pa-ver { color:#E79AAB; }
   html[data-tema="sistema"] .pa-meta { color:#C9D8CE; }
   html[data-tema="sistema"] .pa-ver { color:#E79AAB; }
 }
+
+/* v4 (20 dic 2026) — PÁGINA DE LA SERIE /paso-asi y enlace «ver
+   todos»: el archivo pinta las mismas tarjetas horizontales del
+   carril en una rejilla que envuelve (flex-wrap), jamás un muro
+   vertical de bloques; a ≤620 px cada tarjeta ocupa la fila y sigue
+   horizontal por dentro (miniatura 88 px + texto). Colores: los de
+   la v2 ya medidos por fórmula (crema #EFE6D5 sobre vino #6B1F2A
+   9.14:1; en oscuro, rosa #E79AAB sobre #2A0E14 8.20:1). */
+.pa-ver-todos { display:inline-block; margin-top:.9rem; color:#EFE6D5; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.pa-ver-todos:focus-visible { outline:3px solid #EFE6D5; outline-offset:3px; }
+html[data-tema="oscuro"] .pa-ver-todos { color:#E79AAB; }
+@media (prefers-color-scheme:dark){ html[data-tema="sistema"] .pa-ver-todos { color:#E79AAB; } }
+.paso-asi h1 { margin:0; color:#EFE6D5; }
+.pa-archivo { display:flex; flex-wrap:wrap; gap:1rem; padding:.9rem .1rem .6rem; }
+.pa-archivo .pa-tarjeta { flex:1 1 340px; max-width:520px; }
+.pa-archivo-vacio { margin:.9rem 0 .4rem; color:#EFE6D5; font-size:.98rem; line-height:1.5; }
+@media (max-width:620px){
+  .pa-archivo { gap:.8rem; }
+  .pa-archivo .pa-tarjeta { flex-basis:100%; max-width:100%; }
+}
