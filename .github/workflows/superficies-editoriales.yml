@@ -55,6 +55,29 @@ jobs:
       - name: Reconstruir el índice de PREGÚNTALE (archivo publicado)
         run: python3 .github/scripts/producir-preguntale.py
 
+      # LA LLAVE ENCIENDE TODO (20 dic 2026): todo post publicado trae
+      # la caja «Pregunta sobre esta pieza»; el asegurador determinista
+      # inserta su css+js si un post nuevo nace sin ellos. Se commitea
+      # EN ESTE PASO, con su propio empuje: no queda rehén de ninguna
+      # puerta posterior. (Re-cableado: el recableado de Conoce
+      # 3d399680, hecho desde una base sin este paso, lo había tirado.)
+      - name: Asegurar la caja de preguntas en cada post
+        run: |
+          python3 .github/scripts/asegurar-pregunta-caja.py
+          git add posts/
+          if git diff --cached --quiet; then
+            echo "Caja ya en todos los posts: sin commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "pregunta-caja: asegurar la caja en los posts (sin build)"
+          for i in 1 2 3; do
+            git push && break
+            git pull --rebase origin main
+            sleep 5
+          done
+
       - name: Regenerar «Conoce JUANPAI» y la Guía desde su manifiesto
         continue-on-error: true
         run: |
