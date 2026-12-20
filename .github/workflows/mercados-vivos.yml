@@ -58,6 +58,8 @@ jobs:
       - name: Regenerar datos abiertos v1 (misma fuente, mismo sello)
         run: python3 .github/scripts/producir-datos-abiertos.py
 
+      - name: Producir La Terminal (JUANPANALISIS, misma pasada)
+        run: python3 .github/scripts/producir-terminal.py
       - name: Commit solo si el contenido cambió
         run: |
           if git diff --quiet -- mercado.json tickers.json termometros.json termometro.json universo.json .github/universo-salud.json v1/; then
