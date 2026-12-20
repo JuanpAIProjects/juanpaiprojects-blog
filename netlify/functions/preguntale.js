@@ -378,7 +378,8 @@ async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
           ],
           temperature: 0.2,
           max_completion_tokens: 900,
-          response_format: { type: 'json_object' },
+          // Sin response_format a propósito: gpt-oss en Groq valida la generación
+          // contra ese modo y la reprueba (400 medido en vivo); manda la instrucción.
         }),
         signal: AbortSignal.timeout(9000),
       });
@@ -390,7 +391,12 @@ async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
       const datos = await r.json();
       let texto = String((((datos.choices || [])[0] || {}).message || {}).content || '').trim()
         .replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
-      const parsed = JSON.parse(texto);
+      let parsed;
+      try { parsed = JSON.parse(texto); } catch {
+        const i = texto.indexOf('{'); const j = texto.lastIndexOf('}');
+        if (i < 0 || j <= i) return { ok: false, motivo: 'groq-formato' };
+        parsed = JSON.parse(texto.slice(i, j + 1));
+      }
       if (!parsed || typeof parsed.respuesta !== 'string' || !parsed.respuesta.trim()) return { ok: false, motivo: 'groq-formato' };
       return { ok: true, respuesta: parsed.respuesta.trim().slice(0, 700), cita_url: parsed.cita_url, cita_fragmento: parsed.cita_fragmento };
     } catch {
