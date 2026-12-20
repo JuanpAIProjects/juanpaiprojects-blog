@@ -30,6 +30,7 @@
       preguntar: 'Preguntar', pensando: 'Buscando en el archivo…',
       ia: 'Respuesta desde el archivo · cita verificada',
       iaPieza: 'Respuesta desde esta pieza · cita verificada',
+      iaHoy: 'Respuesta desde lo de hoy · cita verificada',
       buscador: 'Buscador del archivo', buscadorSemantico: 'Buscador por significado',
       sinArchivo: 'Sin publicar', sinHoy: 'No publicado hoy',
       ultimoDia: 'Lo último publicado, del', piezaDe: 'Esta pieza: ',
@@ -51,6 +52,7 @@
       preguntar: 'Ask', pensando: 'Searching the archive…',
       ia: 'Answer from the archive · verified citation',
       iaPieza: 'Answer from this piece · verified citation',
+      iaHoy: 'Answer from today · verified citation',
       buscador: 'Archive search', buscadorSemantico: 'Meaning search',
       sinArchivo: 'Not published', sinHoy: 'Not published today',
       ultimoDia: 'Latest published, from', piezaDe: 'This piece: ',
@@ -112,7 +114,7 @@
       salida.hidden = false;
       var esBuscador = datos.modo === 'buscador';
       modo.className = 'pc-modo' + (esBuscador ? ' pc-modo-buscador' : '');
-      if (datos.modo === 'ia') modo.textContent = datos.alcance === 'pieza' ? t.iaPieza : t.ia;
+      if (datos.modo === 'ia') modo.textContent = datos.alcance === 'pieza' ? t.iaPieza : datos.alcance === 'hoy' ? t.iaHoy : t.ia;
       else if (esBuscador) modo.textContent = ambito === 'analisis' ? t.buscadorSemantico : t.buscador;
       else modo.textContent = ambito === 'hoy' ? t.sinHoy : t.sinArchivo;
       if (datos.alcance === 'ultimo-dia' && datos.fechaAlcance) {
