@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""BUSCADOR TOTAL — índice de texto completo del blog (Pagefind).
+
+Genera /pagefind/ con Pagefind (código abierto, licencia MIT, gratis):
+indexa el HTML completo de todas las piezas y páginas para que la caja
+de búsqueda de la casa responda con el párrafo exacto donde está la
+respuesta — sin servidor, sin API, sin medidor: el índice es un archivo
+estático más del sitio. El vigía Omega lo publica por API (0 minutos de
+build) con el push de esta misma corrida; netlify.toml excluye pagefind/
+del disparador de builds igual que a los JSON vivos.
+
+Determinista y sin IA: solo corre si la huella del HTML cambió desde la
+última generación (huella asentada en .github/buscador-total.json, que
+viaja en el mismo commit). Chrome de la casa (.cabecera, .pie) y la
+propia caja (.buscador) quedan fuera del índice por selector: es
+navegación repetida en las 146 páginas, no contenido.
+
+PRESUPUESTO DE PESO: el índice completo debe pesar ≤ 2 MB
+(2,097,152 bytes). Medido en la siembra (20 dic 2026): 1.4 MB para
+146 páginas en 2 idiomas. Si el índice supera el presupuesto, la
+corrida FALLA aquí y no se commitea un índice gordo en silencio.
+
+Puertas: entry presente, ≥100 páginas indexadas, peso dentro del
+presupuesto. Cualquier falla = exit != 0 = la maquinaria rota sí es
+rojo (el commit no corre).
+"""
+import hashlib
+import json
+import os
+import subprocess
+import sys
+
+RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+RAIZ = os.path.abspath(RAIZ)
+ESTADO = os.path.join(RAIZ, ".github", "buscador-total.json")
+SALIDA = os.path.join(RAIZ, "pagefind")
+PAGEFIND_VERSION = "1.4.0"
+PRESUPUESTO_BYTES = 2 * 1024 * 1024
+EXCLUIR_DIRS = {"pagefind", ".github", ".git", "node_modules"}
+
+
+def huella_html():
+    h = hashlib.sha256()
+    rutas = []
+    for base, dirs, files in os.walk(RAIZ):
+        dirs[:] = [d for d in dirs if d not in EXCLUIR_DIRS]
+        for f in files:
+            if f.endswith(".html"):
+                rutas.append(os.path.relpath(os.path.join(base, f), RAIZ))
+    for rel in sorted(rutas):
+        h.update(rel.encode())
+        with open(os.path.join(RAIZ, rel), "rb") as fh:
+            h.update(fh.read())
+    return h.hexdigest(), len(rutas)
+
+
+def peso_total(carpeta):
+    total = 0
+    for base, _dirs, files in os.walk(carpeta):
+        for f in files:
+            total += os.path.getsize(os.path.join(base, f))
+    return total
+
+
+def main():
+    huella, n_html = huella_html()
+    if os.path.exists(ESTADO) and os.path.isdir(SALIDA):
+        try:
+            prev = json.load(open(ESTADO, encoding="utf-8"))
+        except Exception:
+            prev = {}
+        if prev.get("huella") == huella:
+            print(f"buscador-total: sin cambios en el HTML ({n_html} páginas), índice vigente de {prev.get('bytes', '?')} bytes — nada que regenerar.")
+            return 0
+
+    cmd = [
+        "npx", "-y", f"pagefind@{PAGEFIND_VERSION}",
+        "--site", RAIZ,
+        "--output-path", SALIDA,
+        "--exclude-selectors", ".cabecera",
+        "--exclude-selectors", ".pie",
+        "--exclude-selectors", ".buscador",
+    ]
+    print("buscador-total: generando índice:", " ".join(cmd), flush=True)
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    sys.stdout.write(r.stdout[-2000:])
+    if r.returncode != 0:
+        sys.stderr.write(r.stderr[-2000:])
+        print("::error::buscador-total: Pagefind falló — no se commitea índice.")
+        return 1
+
+    entry = os.path.join(SALIDA, "pagefind-entry.json")
+    if not os.path.exists(entry):
+        print("::error::buscador-total: falta pagefind-entry.json tras generar.")
+        return 1
+    datos = json.load(open(entry, encoding="utf-8"))
+    paginas = sum(v.get("page_count", 0) for v in datos.get("languages", {}).values())
+    if paginas < 100:
+        print(f"::error::buscador-total: solo {paginas} páginas indexadas (<100) — índice sospechoso, no se commitea.")
+        return 1
+    total = peso_total(SALIDA)
+    if total > PRESUPUESTO_BYTES:
+        print(f"::error::buscador-total: el índice pesa {total} bytes y el presupuesto es {PRESUPUESTO_BYTES} — no se commitea.")
+        return 1
+
+    estado = {
+        "huella": huella,
+        "paginas_html": n_html,
+        "paginas_indexadas": paginas,
+        "idiomas": sorted(datos.get("languages", {}).keys()),
+        "bytes": total,
+        "presupuesto_bytes": PRESUPUESTO_BYTES,
+        "pagefind": PAGEFIND_VERSION,
+    }
+    with open(ESTADO, "w", encoding="utf-8") as fh:
+        json.dump(estado, fh, ensure_ascii=False, indent=1)
+    print(f"buscador-total: índice nuevo — {paginas} páginas, idiomas {estado['idiomas']}, {total} bytes (presupuesto {PRESUPUESTO_BYTES}).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

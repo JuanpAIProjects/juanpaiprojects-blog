@@ -110,5 +110,14 @@
   .buscador { padding: 1.1rem; }
   .buscador h2 { font-size: 1.3rem; }
 }
+/* Texto completo (20 dic 2026): el extracto trae la frase exacta donde
+   está la respuesta, con lo buscado marcado en dorado de la casa. */
+.buscador-tipo--textocompleto { color: var(--verde-oscuro, #144E35); }
+.buscador-extracto mark {
+  /* 25% medido por fórmula WCAG: el texto del extracto sobre el marcado
+     da 5.11:1 en claro y 5.42:1 en oscuro (vara 4.5:1). */
+  background: color-mix(in srgb, var(--dorado, #C9A227) 25%, transparent);
+  color: inherit; padding: 0 .12em; border-radius: 3px;
+}
 .buscador-casa{display:inline-flex;align-items:center;gap:.35rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--casa-txt)}
 .buscador-casa .icono-casa{width:16px;height:16px}

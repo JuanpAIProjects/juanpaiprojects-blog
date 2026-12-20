@@ -55,6 +55,38 @@ jobs:
       - name: Reconstruir el índice de PREGÚNTALE (archivo publicado)
         run: python3 .github/scripts/producir-preguntale.py
 
+      # EN VIVO (20 dic 2026): la parrilla viva del periódico se
+      # reconstruye en ESTA misma corrida, sin job nuevo — determinista,
+      # sin IA y sin llaves; lee novedades/posts/sellos del repo y su
+      # commit va en el mismo add de abajo (todo *.json, sin build).
+      - name: Producir EN VIVO (parrilla del día)
+        run: python3 .github/scripts/producir-en-vivo.py
+
+      - name: Puerta EN VIVO antes de publicar (check-en-vivo)
+        run: python3 check-en-vivo.py
+
+      # Conoce JUANPAI (20 dic 2026): la página viva del ecosistema se
+      # regenera desde su manifiesto canónico (conoce-funciones.json)
+      # en ESTA misma corrida, sin job nuevo — determinista, sin IA;
+      # su commit va en el mismo add de abajo. También suma la página
+      # al índice de PREGÚNTALE como pieza citable.
+      - name: Regenerar «Conoce JUANPAI» desde su manifiesto
+        run: python3 .github/scripts/producir-conoce.py
+
+      # BUSCADOR TOTAL (20 dic 2026): el índice de texto completo
+      # (Pagefind, MIT) se regenera en ESTA misma corrida, sin job
+      # nuevo — determinista, sin IA y sin llaves; solo corre si la
+      # huella del HTML cambió. Su salida (pagefind/ + el estado en
+      # .github/buscador-total.json) va en el mismo commit de abajo;
+      # pagefind/ está excluido del disparador de builds y el vigía lo
+      # publica por API a 0 minutos, como al resto de datos vivos.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Generar el índice de texto completo (Buscador total)
+        run: python3 .github/scripts/producir-buscador-total.py
+
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
@@ -75,7 +107,7 @@ jobs:
 
       - name: Commit de datos y del tablero (solo si hay diff)
         run: |
-          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json
+          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json preguntale-indice.json en-vivo.json .github/en-vivo-salud.json universo/conoce.html universo/guia.html pagefind .github/buscador-total.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0

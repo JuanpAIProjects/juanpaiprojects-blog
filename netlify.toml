@@ -54,7 +54,12 @@
   # JSON viajan dentro del siguiente deploy de página, y la ruta de
   # fondo OMEGA publica los datos por la API de Netlify (0 minutos
   # de build). Sin BASE/COMMIT_REF o ante error del diff: construye.
-  ignore = "bash -c 'BASE=\"${CACHED_COMMIT_REF:-}\"; if [ -z \"$BASE\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$BASE\" \"$COMMIT_REF\" -- . \":(exclude)*.json\" \":(exclude,glob)**/*.json\" \":(exclude)*.md\" \":(exclude,glob)**/*.md\" \":(exclude)*.py\" \":(exclude,glob)**/*.py\" \":(exclude).github\" \":(exclude,glob).github/**\" \":(exclude)assets/audio/qa\" \":(exclude,glob)assets/audio/qa/**\"; then exit 0; else exit 1; fi'"
+  # BUSCADOR TOTAL (20 dic 2026): el índice de texto completo vive en
+  # pagefind/ y lo regenera Superficies editoriales; es DATO, no página:
+  # se excluye del disparador igual que los JSON (el vigía lo publica
+  # por API a 0 minutos de build en el mismo push). 'wasm-unsafe-eval'
+  # en la CSP de abajo es lo que deja correr el WASM de Pagefind.
+  ignore = "bash -c 'BASE=\"${CACHED_COMMIT_REF:-}\"; if [ -z \"$BASE\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$BASE\" \"$COMMIT_REF\" -- . \":(exclude)*.json\" \":(exclude,glob)**/*.json\" \":(exclude)*.md\" \":(exclude,glob)**/*.md\" \":(exclude)*.py\" \":(exclude,glob)**/*.py\" \":(exclude).github\" \":(exclude,glob).github/**\" \":(exclude)assets/audio/qa\" \":(exclude,glob)assets/audio/qa/**\" \":(exclude)pagefind\" \":(exclude,glob)pagefind/**\"; then exit 0; else exit 1; fi'"
 
 # Horario de la función programada push-barrido (formato clásico v1 desde
 # el 20 dic 2026; ver la nota de formato en netlify/functions/push-avisar.js).
@@ -71,7 +76,7 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "SAMEORIGIN"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://sibforms.com https://*.sibforms.com; style-src 'self' 'unsafe-inline' https://sibforms.com https://*.sibforms.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://raw.githubusercontent.com https://*.sibforms.com https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://*.sibforms.com; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://*.sibforms.com; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://sibforms.com https://*.sibforms.com; style-src 'self' 'unsafe-inline' https://sibforms.com https://*.sibforms.com https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' https://raw.githubusercontent.com https://*.sibforms.com https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://*.sibforms.com; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self' https://*.sibforms.com; object-src 'none'"
 
 # Assets con caché larga (CSS/JS/imágenes cambian poco)
 [[headers]]
@@ -96,6 +101,15 @@
 #   primaria: esta regla solo gobierna la copia del propio sitio.
 [[headers]]
   for = "/*.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Netlify-CDN-Cache-Control = "public, max-age=60, stale-while-revalidate=240"
+
+# El índice de texto completo (Pagefind) se regenera cada media hora:
+# misma vara que los JSON — el navegador siempre revalida la entrada y
+# los fragmentos viajan con nombre con huella (inmutables de hecho).
+[[headers]]
+  for = "/pagefind/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
     Netlify-CDN-Cache-Control = "public, max-age=60, stale-while-revalidate=240"
