@@ -322,7 +322,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   <link rel="preload" as="style" href="assets/css/estilos.css?v=107" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" as="style" href="assets/css/idioma.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=107">
-  <link rel="stylesheet" href="assets/css/paso-asi.css?v=1">
+  <link rel="stylesheet" href="assets/css/paso-asi.css?v=2">
   <link rel="stylesheet" href="assets/css/idioma.css?v=3"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=9" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=9"></noscript>
@@ -932,10 +932,16 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
          de historias de JUANPERIODICO, bajo la cadena del héroe (el
          hojeo de arriba NO se toca: ni su contador ni sus páginas).
          Lo pinta main.js (pintarPasoAsi) desde posts.json filtrando
-         serie == "PASÓ ASÍ": es el archivo acumulativo público de la
-         serie. Carril horizontal SIEMPRE (también a ≤620 px, reglas
-         en assets/css/paso-asi.css): tarjetas en fila con snap,
-         jamás un muro vertical. Sin episodios, la sección no nace. -->
+         serie == "PASÓ ASÍ" Y la PUERTA DE ESTRENO (corrección
+         19 dic 2026 tras la captura de Juanpa: la portada anticipaba
+         el Ep.2 de Kodak): solo episodios ESTRENADOS — fecha del
+         manifiesto (campo «estreno») a las 19:30 America/Mexico_City
+         ya pasada. Antes de eso el episodio no aparece aquí ni en
+         ningún listado público. Carril horizontal SIEMPRE (también
+         a ≤620 px, reglas en assets/css/paso-asi.css v2): tarjetas
+         horizontales en fila con snap (miniatura recortada + título
+         + fecha), jamás un muro vertical. Sin episodios estrenados,
+         la sección entera no nace, ni su cabecera. -->
     <section class="paso-asi contenedor revelar" id="paso-asi" aria-label="PASÓ ASÍ, la serie de historias de JUANPERIODICO" hidden>
       <p class="pa-kicker"><span class="lg-es">JUANPERIODICO · Serie evergreen · lunes, miércoles y domingo, 19:30</span><span class="lg-en">JUANPERIODICO · Evergreen series · Mon, Wed &amp; Sun, 7:30 pm</span></p>
       <h2><span class="lg-es">PASÓ ASÍ</span><span class="lg-en">THAT'S HOW IT HAPPENED</span></h2>
@@ -1218,7 +1224,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=100"></script>
+  <script defer src="assets/js/main.js?v=101"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
   <script defer src="assets/js/radar.js?v=3"></script>

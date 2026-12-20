@@ -1200,26 +1200,57 @@
 
   // DEL DÍA (10 dic 2026): pinta Dato/Efeméride/Frase/Tip desde
   // del-dia.json SOLO si es de hoy; si no, la sección queda oculta.
+  // PUERTA DE ESTRENO PASÓ ASÍ (19 dic 2026, orden de Juanpa tras su
+  // captura del iPhone: la portada anticipaba el Ep.2 de Kodak un día
+  // antes de su estreno): un episodio de la serie NO existe en
+  // público hasta su estreno — la fecha de su manifiesto (campo
+  // «estreno» de posts.json; si falta, la fecha del post) a las
+  // 19:30 America/Mexico_City (campo «horaEstreno»). Antes de ese
+  // instante ningún pintor lo lista ni lo enlaza: ni el carril, ni
+  // el río, ni recientes, ni el archivo, ni «sigue leyendo». El post
+  // puede existir como archivo de la serie, pero no listado.
+  function episodioEstrenado(p, ahora) {
+    var fecha = p.estreno || p.fecha || "";
+    var hora = p.horaEstreno || "19:30";
+    var partes = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(ahora || new Date());
+    var mx = {};
+    partes.forEach(function (x) { mx[x.type] = x.value; });
+    var hoyMX = mx.year + "-" + mx.month + "-" + mx.day;
+    var horaMX = mx.hour + ":" + mx.minute;
+    if (hoyMX !== fecha) return hoyMX > fecha;
+    return horaMX >= hora;
+  }
+  function sinNoEstrenados(posts) {
+    var ahora = new Date();
+    return posts.filter(function (p) {
+      if (!p || p.serie !== "PASÓ ASÍ") return true;
+      return episodioEstrenado(p, ahora);
+    });
+  }
+
   // PASÓ ASÍ (19 dic 2026): carril propio de la serie en la portada,
   // bajo la cadena del héroe. Filtra posts.json por la marca de serie
-  // y pinta tarjetas horizontales (portada del video, chip de serie,
-  // título, fecha y resumen). Sin episodios, la sección no nace.
+  // Y por la puerta de estreno, y pinta tarjetas HORIZONTALES de
+  // carril como las demás secciones (miniatura recortada a la
+  // izquierda, chip, título y fecha de estreno): escaneable, jamás
+  // el frame vertical completo ni un muro. Sin episodios
+  // ESTRENADOS, la sección entera no nace (ni su cabecera).
   function pintarPasoAsi(posts) {
     var sec = document.getElementById("paso-asi");
     var carril = document.getElementById("paso-asi-carril");
     if (!sec || !carril || !Array.isArray(posts)) return;
-    var eps = posts.filter(function (p) { return p && p.serie === "PASÓ ASÍ"; });
+    var ahora = new Date();
+    var eps = posts.filter(function (p) { return p && p.serie === "PASÓ ASÍ" && episodioEstrenado(p, ahora); });
     if (!eps.length) return;
     carril.innerHTML = eps.map(function (p) {
-      var fp = partirFecha(p.fecha);
-      var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.fecha || "");
+      var fp = partirFecha(p.estreno || p.fecha);
+      var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
       return '<a class="pa-tarjeta" href="' + esc(p.url || "#") + '">' +
         (p.videoCover ? '<img loading="lazy" src="' + esc(p.videoCover) + '" alt="">' : "") +
         '<span class="pa-tarjeta-cuerpo">' +
         '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
         "<h3>" + esc(p.titulo || "") + "</h3>" +
         '<p class="pa-meta">' + esc(fecha) + (p.lectura ? " · " + esc(p.lectura) + " de lectura" : "") + "</p>" +
-        '<p class="pa-resumen">' + esc(p.resumen || "") + "</p>" +
         '<p class="pa-ver">Ver el episodio →</p>' +
         "</span></a>";
     }).join("");
@@ -3015,6 +3046,11 @@
     if (hayInicio || hayArchivo) {
       cargarJSON("posts.json").then(function (posts) {
         posts = Array.isArray(posts) ? posts : [];
+        // PUERTA DE ESTRENO PASÓ ASÍ: la lista que alimenta TODOS
+        // los pintores de portada y archivo ya viene sin episodios
+        // sin estrenar (ver episodioEstrenado): ningún listado ni
+        // enlace público apunta a un episodio antes de su estreno.
+        posts = sinNoEstrenados(posts);
         if (hayInicio) {
           // Portada de medio: todo aterriza en el río (incluidos el
           // post del día y el exprés); el análisis, el módulo
@@ -3028,7 +3064,9 @@
 
     if (document.getElementById("sigue-leyendo")) {
       cargarJSON("posts.json").then(function (posts) {
-        pintarSigueLeyendo(Array.isArray(posts) ? posts : []);
+        // PUERTA DE ESTRENO PASÓ ASÍ también aquí: «sigue leyendo»
+        // jamás enlaza un episodio antes de su estreno.
+        pintarSigueLeyendo(sinNoEstrenados(Array.isArray(posts) ? posts : []));
       }).catch(function () { /* sin encadenado si falla la carga */ });
     }
 
