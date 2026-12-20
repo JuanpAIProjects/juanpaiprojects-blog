@@ -1,7 +1,7 @@
 {
  "version": 1,
  "generado": "2026-12-20",
- "hora": "15:37",
+ "hora": "16:23",
  "que_es": "Datos de mercado sellados por fecha con los que abren las calculadoras conectadas de la casa. Cada dato trae su fecha y su fuente; si una fuente no responde, queda el último dato sellado con su fecha.",
  "datos": {
   "inflacion_eeuu_yoy": {
@@ -58,62 +58,5 @@
  },
  "no_conectado": {
   "inflacion_mx": "No se conecta: en FRED la inflación de México (MEXCPIALLMINMEI, OCDE) se detuvo en julio de 2024. Ninguna herramienta la presenta como dato de hoy."
- },
- "intentos_ultima_corrida": [
-  {
-   "fuente": "FRED IRSTCI01MXM156N",
-   "ruta": "fredgraph.csv",
-   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
-  },
-  {
-   "fuente": "FRED FEDFUNDS",
-   "ruta": "fredgraph.csv",
-   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
-  },
-  {
-   "fuente": "FRED DGS10",
-   "ruta": "fredgraph.csv",
-   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
-  },
-  {
-   "fuente": "FRED DGS2",
-   "ruta": "fredgraph.csv",
-   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
-  },
-  {
-   "fuente": "FRED BAMLH0A0HYM2",
-   "ruta": "fredgraph.csv",
-   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
-  },
-  {
-   "fuente": "FRED CPIAUCSL",
-   "ruta": "fredgraph.csv",
-   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
-  },
-  {
-   "fuente": "macro.json:Tasa de la Fed",
-   "ruta": "archivo del repo",
-   "resultado": "LEÍDA, dato 2026-11-01"
-  },
-  {
-   "fuente": "macro.json:Bono 10 años",
-   "ruta": "archivo del repo",
-   "resultado": "LEÍDA, dato 2026-12-17"
-  },
-  {
-   "fuente": "macro.json:Bono 2 años",
-   "ruta": "archivo del repo",
-   "resultado": "LEÍDA, dato 2026-12-17"
-  },
-  {
-   "fuente": "macro.json:Inflación mensual (IPC)",
-   "ruta": "archivo del repo",
-   "resultado": "LEÍDA, dato 2026-11-01"
-  },
-  {
-   "fuente": "termometros.json:credito",
-   "ruta": "archivo del repo",
-   "resultado": "LEÍDA, dato 2026-12-17"
-  }
- ]
+ }
 }

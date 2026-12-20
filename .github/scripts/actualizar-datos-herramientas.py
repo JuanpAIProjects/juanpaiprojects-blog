@@ -17,9 +17,12 @@ Fuentes, en orden:
 
 FALLA HONESTA: si una fuente no responde, el dato queda con su último
 valor sellado y su fecha — jamás un número sin fecha ni un cero
-disfrazado — y el intento queda asentado en `intentos` con la ruta
-corrida y lo que devolvió. Solo se acepta un dato nuevo si su fecha
-es igual o posterior a la sellada.
+disfrazado — y el intento queda asentado con la ruta corrida y lo que
+devolvió en el archivo INTERNO `.github/datos-herramientas-salud.json`.
+El JSON público solo lleva estados en lenguaje de lector: ninguna
+cadena de error cruda puede llegar a él (puerta mecánica abajo: la
+corrida reprueba antes de escribir). Solo se acepta un dato nuevo si
+su fecha es igual o posterior a la sellada.
 
 La inflación de México NO se conecta: en FRED (MEXCPIALLMINMEI,
 OCDE) la serie se detuvo en julio de 2024; usarla como «dato de hoy»
@@ -46,6 +49,14 @@ from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parents[2]
 DESTINO = RAIZ / "datos-herramientas.json"
+SALUD = RAIZ / ".github" / "datos-herramientas-salud.json"
+
+# PUERTA DE LENGUAJE (20 dic 2026, corrección V3): el JSON público es
+# superficie de lector; el diagnóstico crudo vive solo en el archivo
+# interno de salud. Si cualquiera de estas cadenas aparece en la
+# salida pública, la corrida reprueba ANTES de escribir el archivo.
+PROHIBIDO_EN_PUBLICO = ("timeouterror", "traceback", "sin señal",
+                        "sin senal", "timed out", "exception")
 MX = ZoneInfo("America/Mexico_City")
 
 SERIES_FRED = {
@@ -199,6 +210,13 @@ def main():
             cambios += 1
 
     ahora = datetime.now(MX)
+    # Diagnóstico crudo: SOLO al archivo interno de salud.
+    SALUD.parent.mkdir(parents=True, exist_ok=True)
+    SALUD.write_text(json.dumps({
+        "generado": ahora.strftime("%Y-%m-%d"),
+        "hora": ahora.strftime("%H:%M"),
+        "intentos": intentos,
+    }, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     salida = {
         "version": 1,
         "generado": ahora.strftime("%Y-%m-%d"),
@@ -209,10 +227,18 @@ def main():
         "no_conectado": {
             "inflacion_mx": "No se conecta: en FRED la inflación de México (MEXCPIALLMINMEI, OCDE) se detuvo en julio de 2024. Ninguna herramienta la presenta como dato de hoy."
         },
-        "intentos_ultima_corrida": intentos,
     }
-    if previo.get("datos") == salida["datos"] and previo.get("derivados") == salida["derivados"]:
-        print("Sin cambios en los datos: no se reescribe el archivo.")
+    # Puerta de lenguaje: ninguna cadena cruda en la salida pública.
+    texto_publico = json.dumps(salida, ensure_ascii=False).lower()
+    for prohibida in PROHIBIDO_EN_PUBLICO:
+        if prohibida in texto_publico:
+            print(f"PUERTA DE LENGUAJE REPRUEBA: «{prohibida}» en la salida pública; no se escribe datos-herramientas.json.")
+            return 1
+    if (previo.get("datos") == salida["datos"]
+            and previo.get("derivados") == salida["derivados"]
+            and previo.get("no_conectado") == salida["no_conectado"]
+            and "intentos_ultima_corrida" not in previo):
+        print("Sin cambios en los datos: no se reescribe el archivo público (la salud interna sí se actualizó).")
         return 0
     DESTINO.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n",
                        encoding="utf-8")
