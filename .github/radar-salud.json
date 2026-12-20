@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19 18:08 CST",
+ "actualizado": "2026-12-19 18:14 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
@@ -35,7 +35,7 @@
   {
    "id": "africa",
    "hoy": 2,
-   "semana": 5,
+   "semana": 4,
    "mes": 5
   },
   {
@@ -47,100 +47,10 @@
  ],
  "lugares": 113,
  "con_hoy": 111,
- "items_leidos": 9019,
+ "items_leidos": 9056,
  "consultas_con_error": 0,
  "con_ventanas_en": 35,
  "fallos_traduccion": [
-  {
-   "id": "aguascalientes",
-   "items": 14,
-   "sin_en": 2,
-   "fraccion": 0.14
-  },
-  {
-   "id": "chihuahua",
-   "items": 14,
-   "sin_en": 2,
-   "fraccion": 0.14
-  },
-  {
-   "id": "ciudad-de-mexico",
-   "items": 15,
-   "sin_en": 5,
-   "fraccion": 0.33
-  },
-  {
-   "id": "hidalgo",
-   "items": 13,
-   "sin_en": 2,
-   "fraccion": 0.15
-  },
-  {
-   "id": "jalisco",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "estado-de-mexico",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
-  },
-  {
-   "id": "michoacan",
-   "items": 12,
-   "sin_en": 3,
-   "fraccion": 0.25
-  },
-  {
-   "id": "nuevo-leon",
-   "items": 9,
-   "sin_en": 3,
-   "fraccion": 0.33
-  },
-  {
-   "id": "san-luis-potosi-estado",
-   "items": 12,
-   "sin_en": 5,
-   "fraccion": 0.42
-  },
-  {
-   "id": "veracruz",
-   "items": 15,
-   "sin_en": 2,
-   "fraccion": 0.13
-  },
-  {
-   "id": "leon",
-   "items": 15,
-   "sin_en": 2,
-   "fraccion": 0.13
-  },
-  {
-   "id": "cancun",
-   "items": 15,
-   "sin_en": 2,
-   "fraccion": 0.13
-  },
-  {
-   "id": "toluca",
-   "items": 12,
-   "sin_en": 3,
-   "fraccion": 0.25
-  },
-  {
-   "id": "morelia",
-   "items": 15,
-   "sin_en": 2,
-   "fraccion": 0.13
-  },
-  {
-   "id": "mexicali",
-   "items": 13,
-   "sin_en": 5,
-   "fraccion": 0.38
-  },
   {
    "id": "durango-ciudad",
    "items": 15,
@@ -148,75 +58,28 @@
    "fraccion": 0.13
   },
   {
-   "id": "cuernavaca",
+   "id": "torreon",
    "items": 15,
    "sin_en": 2,
    "fraccion": 0.13
-  },
-  {
-   "id": "tlaxcala-ciudad",
-   "items": 13,
-   "sin_en": 2,
-   "fraccion": 0.15
-  },
-  {
-   "id": "la-paz",
-   "items": 12,
-   "sin_en": 4,
-   "fraccion": 0.33
-  },
-  {
-   "id": "torreon",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
-  },
-  {
-   "id": "acapulco",
-   "items": 9,
-   "sin_en": 3,
-   "fraccion": 0.33
-  },
-  {
-   "id": "san-luis-potosi",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "playa-del-carmen",
-   "items": 13,
-   "sin_en": 2,
-   "fraccion": 0.15
-  },
-  {
-   "id": "naucalpan",
-   "items": 12,
-   "sin_en": 3,
-   "fraccion": 0.25
-  },
-  {
-   "id": "argentina",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
   }
  ],
  "mt": {
-  "intentados": 844,
-  "ok": 753,
-  "ok_gtx": 751,
-  "ok_mymemory": 2,
-  "puerta_descartes": 184,
+  "intentados": 117,
+  "ok": 93,
+  "ok_gtx": 0,
+  "ok_mymemory": 91,
+  "ok_nombre_propio": 2,
+  "puerta_descartes": 24,
   "errores": 0,
-  "errores_gtx": 0,
+  "errores_gtx": 115,
   "errores_mymemory": 0,
-  "desde_cache": 254,
-  "sin_traducir": 91,
-  "items_locales": 1131,
-  "con_titulo_en": 1032,
+  "desde_cache": 1012,
+  "sin_traducir": 24,
+  "items_locales": 1138,
+  "con_titulo_en": 1112,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.912
+  "cobertura_local": 0.977
  }
 }
