@@ -1088,6 +1088,102 @@
     "ejemplo": "Vas manejando y no puedes leer: abres la pieza de hoy, le das play y te la llevas narrada completa en 3 minutos 45.",
     "ejemplo_en": "You are driving and cannot read: open today's piece, press play and take it fully narrated in 3 minutes 45."
    }
+  },
+  {
+   "id": "pregunta-sobre-esta-pieza",
+   "casa": "JUANPERIODICO",
+   "nombre": "Pregunta sobre esta pieza",
+   "nombre_en": "Ask about this piece",
+   "descripcion": "Cada post trae su propia caja de pregunta, acotada a esa pieza: preguntas lo que no te quedó claro del texto que estás leyendo y la respuesta sale de la pieza misma — y del archivo cuando la pieza no alcanza — siempre con su cita verificable.",
+   "descripcion_en": "Every post carries its own question box, scoped to that piece: you ask what the text you are reading left unclear and the answer comes from the piece itself — and from the archive when the piece is not enough — always with its verifiable citation.",
+   "capacidad": "Interrogar el post que estás leyendo sin salir de él, con respuestas citadas contra la propia pieza.",
+   "capacidad_en": "Question the post you are reading without leaving it, with answers cited against the piece itself.",
+   "pitch": "El post se deja interrogar: pregúntale a la pieza misma, con cita.",
+   "pitch_en": "The post lets you question it: ask the piece itself, with a citation.",
+   "enlace": "https://juanpaiprojects.com/posts/2026-12-20-compound-effect.html",
+   "boton": "Probarlo en la pieza de hoy",
+   "boton_en": "Try it on today's piece",
+   "verificado": "2026-12-20: caja servida dentro de los posts (el código de la caja viaja en cada pieza) y la función responde en su ámbito de pieza en modo IA con citas del archivo; verificado como visitante.",
+   "guia": {
+    "pasos": [
+     "Abre cualquier post: su caja «Pregunta sobre esta pieza» va dentro de la pieza.",
+     "Escribe tu pregunta sobre ese texto, en español o en inglés.",
+     "Lee la respuesta con su cita: la pieza misma o la del archivo que la respalda, enlazada."
+    ],
+    "pasos_en": [
+     "Open any post: its “Ask about this piece” box lives inside the piece.",
+     "Type your question about that text, in Spanish or English.",
+     "Read the answer with its citation: the piece itself or the archive piece backing it, linked."
+    ],
+    "limites": "Los topes son compartidos entre las cuatro superficies de pregunta de la casa y sus dos motores: 5 preguntas por hora y 20 al día por visitante, y 200 llamadas al día en total contando los intentos. Al rebasar cualquiera, la caja no se apaga: baja a su modo buscador, rotulado. A los motores solo viaja tu pregunta y fragmentos del archivo ya publicado — nada más.",
+    "limites_en": "The caps are shared across the house's four question surfaces and their two engines: 5 questions per hour and 20 per day per visitor, and 200 calls per day in total counting attempts. Past any of them, the box does not switch off: it drops to its search mode, labelled. Only your question and fragments of the already-published archive ever travel to the engines — nothing else.",
+    "ejemplo": "Lees la pieza del efecto compuesto y preguntas «¿de dónde sale el 37.78?» — la respuesta te lo explica citando la propia pieza.",
+    "ejemplo_en": "You read the compound-effect piece and ask “where does the 37.78 come from?” — the answer explains it citing the piece itself."
+   }
+  },
+  {
+   "id": "interroga-el-dia",
+   "casa": "JUANPERIODICO",
+   "nombre": "Interroga el día",
+   "nombre_en": "Question the day",
+   "descripcion": "En EN VIVO, una caja que responde solo desde lo publicado hoy: las piezas del día con su hora. Lo de ayer y lo que aún no se publica no entra — si hoy no hay nada sobre tu tema, te lo dice tal cual.",
+   "descripcion_en": "On LIVE, a box that answers only from what was published today: the day's pieces with their times. Yesterday's pieces and anything not yet published do not enter — if there is nothing today on your topic, it tells you plainly.",
+   "capacidad": "Preguntarle al día en curso, con la garantía de que cada respuesta nació hoy y trae su hora.",
+   "capacidad_en": "Ask the current day, with the guarantee that every answer was born today and carries its time.",
+   "pitch": "Pregúntale solo a hoy: respuestas del día, con su hora, nada de ayer disfrazado.",
+   "pitch_en": "Ask only today: answers from the day, with their time, nothing from yesterday in disguise.",
+   "enlace": "https://juanpaiprojects.com/en-vivo",
+   "boton": "Interrogar el día",
+   "boton_en": "Question the day",
+   "verificado": "2026-12-20: caja servida en EN VIVO y la función responde en su ámbito de hoy en modo IA citando solo piezas del día (ante un tema que hoy no salió, lo declara sin inventar).",
+   "guia": {
+    "pasos": [
+     "Entra a EN VIVO y busca la caja «Interroga el día».",
+     "Pregunta por lo de hoy: un tema, una empresa, un dato.",
+     "Lee la respuesta: cada cita es una pieza de hoy, con su hora de salida."
+    ],
+    "pasos_en": [
+     "Open LIVE and find the “Question the day” box.",
+     "Ask about today: a topic, a company, a figure.",
+     "Read the answer: every citation is a piece from today, with its publication time."
+    ],
+    "limites": "Los topes son compartidos entre las cuatro superficies de pregunta de la casa y sus dos motores: 5 preguntas por hora y 20 al día por visitante, y 200 llamadas al día en total contando los intentos. Al rebasar cualquiera, la caja no se apaga: baja a su modo buscador, rotulado. A los motores solo viaja tu pregunta y fragmentos del archivo ya publicado — nada más. Su alcance es solo hoy: antes de la primera pieza del día, la caja responde con lo último verdadero publicado, con su fecha rotulada — jamás una cáscara vacía ni una respuesta de ayer rotulada como de hoy.",
+    "limites_en": "The caps are shared across the house's four question surfaces and their two engines: 5 questions per hour and 20 per day per visitor, and 200 calls per day in total counting attempts. Past any of them, the box does not switch off: it drops to its search mode, labelled. Only your question and fragments of the already-published archive ever travel to the engines — nothing else. Its scope is today only: before the day's first piece, the box answers with the latest true thing published, with its date labelled — never an empty shell or a yesterday answer labelled as today's.",
+    "ejemplo": "A mediodía preguntas «¿qué ha salido hoy de la Fed?» y solo entran las piezas de hoy que la tratan, con su hora.",
+    "ejemplo_en": "At noon you ask “what has come out today about the Fed?” and only today's pieces on it enter, with their times."
+   }
+  },
+  {
+   "id": "busca-por-significado",
+   "casa": "JUANPANALISIS",
+   "nombre": "Busca por significado",
+   "nombre_en": "Search by meaning",
+   "descripcion": "En JUANPANALISIS, el buscador que entiende temas, no solo palabras exactas: describes lo que buscas con tus palabras y recibes las piezas del archivo de análisis que lo tratan, citadas con su enlace, aunque el titular diga otra cosa.",
+   "descripcion_en": "In JUANPANALISIS, the search that understands topics, not just exact words: you describe what you are looking for in your own words and receive the analysis archive pieces that cover it, cited with their links, even if the headline says it differently.",
+   "capacidad": "Encontrar los análisis de un tema sin saber el titular ni la palabra exacta que usó la casa.",
+   "capacidad_en": "Find the analyses on a topic without knowing the headline or the exact word the house used.",
+   "pitch": "Busca por el tema, no por la palabra: el archivo de análisis entiende lo que quieres decir.",
+   "pitch_en": "Search by topic, not by word: the analysis archive understands what you mean.",
+   "enlace": "https://juanpaiprojects.com/analisis",
+   "boton": "Buscar por significado",
+   "boton_en": "Search by meaning",
+   "verificado": "2026-12-20: caja servida en JUANPANALISIS (el mismo código de caja, en su ámbito de análisis) y la función responde en modo IA a una descripción por tema («empresas de chips y memoria») con piezas citadas del archivo.",
+   "guia": {
+    "pasos": [
+     "Entra a JUANPANALISIS y abre su caja «Busca por significado».",
+     "Describe el tema con tus palabras: no necesitas el titular ni el término exacto.",
+     "Toca la pieza citada que te sirve y léela completa."
+    ],
+    "pasos_en": [
+     "Open JUANPANALISIS and open its “Search by meaning” box.",
+     "Describe the topic in your own words: you do not need the headline or the exact term.",
+     "Tap the cited piece that serves you and read it in full."
+    ],
+    "limites": "Los topes son compartidos entre las cuatro superficies de pregunta de la casa y sus dos motores: 5 preguntas por hora y 20 al día por visitante, y 200 llamadas al día en total contando los intentos. Al rebasar cualquiera, la caja no se apaga: baja a su modo buscador, rotulado. A los motores solo viaja tu pregunta y fragmentos del archivo ya publicado — nada más.",
+    "limites_en": "The caps are shared across the house's four question surfaces and their two engines: 5 questions per hour and 20 per day per visitor, and 200 calls per day in total counting attempts. Past any of them, the box does not switch off: it drops to its search mode, labelled. Only your question and fragments of the already-published archive ever travel to the engines — nothing else.",
+    "ejemplo": "Buscas «lo de los chips que se fueron a China» sin recordar el titular: la caja te trae el análisis de Nvidia que lo trató, citado.",
+    "ejemplo_en": "You search “the chips that ended up in China thing” without remembering the headline: the box brings you the Nvidia analysis that covered it, cited."
+   }
   }
  ],
  "que_es": "Manifiesto canónico de las funciones públicas vivas de JUANPAI PROJECTS. Cada ficha fue verificada como visitante contra la función viva el 2026-12-20. Regla: ninguna función se declara lanzada sin su ficha aquí, y la ficha se actualiza en la misma pasada en que la función cambia.",
