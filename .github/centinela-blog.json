@@ -1,21 +1,19 @@
 {
- "actualizado": "2026-12-20T21:43:11Z",
- "hora_mx": "2026-12-20 15:43",
+ "actualizado": "2026-12-20T23:00:42Z",
+ "hora_mx": "2026-12-20 17:00",
  "resumen": {
   "criticos": [
-   "Páginas sin el color de su casa: ['analisis/terminal.html', 'posts/2026-12-19-paso-asi-victor-lustig.html', 'posts/2026-12-20-compound-effect.html', 'posts/2026-12-21-paso-asi-kodak.html']",
-   "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']",
-   "Sellos vivos vencidos: ['Bitácora del día (bitacora-hoy.json no es de hoy)'] (SUMA 7C)",
-   "CABLEADO DE CASA: 1 páginas con controles muertos: ['analisis/terminal.html: menú de casas sin su script inline']"
+   "Páginas sin el color de su casa: ['posts/2026-12-20-conoce-preguntale.html', 'universo/conoce.html', 'universo/guia.html']",
+   "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']"
   ],
   "avisos": [
    "ultima-hora.json sin breaking nuevo hace 3 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
-   "Enlaces externos muertos: 2 de 40 revisados"
+   "Enlaces externos muertos: 1 de 6 revisados"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 173,
+   "total": 180,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -28,18 +26,19 @@
    "previa-hoy.json": "sello 2026-12-20 (0 d)",
    "reto.json": "sello 2026-12-20 (0 d)",
    "temas-hoy.json": "sello 2026-12-20 (0 d)",
+   "terminal.json": "sello 2026-12-20 (0 d)",
    "termometros.json": "sello 2026-12-20 (0 d)",
    "threads.json": "sin sello legible",
    "tickers.json": "sello 2026-12-18 (2 d)",
    "tiktok.json": "sin sello legible",
    "ultima-hora.json": "sello 2026-12-17 (3 d)",
+   "universo.json": "sello 2026-12-20 (0 d naturales, 0 de sesion)",
    "x.json": "sin sello legible",
-   "youtube.json": "sin sello legible",
-   "terminal.json": "sello 2026-12-20 (0 d)"
+   "youtube.json": "sin sello legible"
   },
   "cadencias": {
    "fuente": "manifiesto",
-   "superficies": 17,
+   "superficies": 18,
    "hoy_en": {
     "min_piezas": 3,
     "exigible_desde_hora_mx": 8
@@ -60,7 +59,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 128,
+   "urls": 131,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -79,21 +78,22 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 6,
    "muertos": [
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404",
-    "https://juanpaiprojects.com/herramientas.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 5,
    "tecnologia": 3,
    "finanzas": 5,
    "economia": 5,
-   "politica": 5,
-   "mundo": 4,
-   "idolos": 4,
+   "politica": 4,
+   "mundo": 5,
+   "idolos": 5,
    "finanzas-personales": 3,
    "motivacion": 3
   },
@@ -102,15 +102,14 @@
    "mixtos": []
   },
   "seguimientos_actividad": {
-   "ultima": "2026-12-17",
-   "dias": 3
+   "ultima": "2026-12-18",
+   "dias": 2
   },
   "casas_color": {
    "malas": [
-    "analisis/terminal.html",
-    "posts/2026-12-19-paso-asi-victor-lustig.html",
-    "posts/2026-12-20-compound-effect.html",
-    "posts/2026-12-21-paso-asi-kodak.html"
+    "posts/2026-12-20-conoce-preguntale.html",
+    "universo/conoce.html",
+    "universo/guia.html"
    ]
   },
   "movimientos_puerta": {
@@ -131,23 +130,19 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 15
+   "hora_mx": 17
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
-   "vencidos": [
-    "Bitácora del día (bitacora-hoy.json no es de hoy)"
-   ]
+   "vencidos": []
   },
   "mi_radar": {
    "codigo": 0,
    "salida": "RADAR OK: catálogo íntegro (113 lugares), archivos vivos frescos, sin duplicados de historia.\n"
   },
   "cableado_casa": {
-   "huerfanas": [
-    "analisis/terminal.html: menú de casas sin su script inline"
-   ],
-   "paginas": 151
+   "huerfanas": [],
+   "paginas": 154
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
