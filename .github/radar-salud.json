@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20 08:40 CST",
+ "actualizado": "2026-12-20 08:49 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
@@ -125,33 +125,26 @@
  ],
  "lugares": 113,
  "con_hoy": 101,
- "items_leidos": 10053,
+ "items_leidos": 10019,
  "consultas_con_error": 0,
  "con_ventanas_en": 35,
- "fallos_traduccion": [
-  {
-   "id": "espana",
-   "items": 15,
-   "sin_en": 2,
-   "fraccion": 0.13
-  }
- ],
+ "fallos_traduccion": [],
  "mt": {
-  "intentados": 185,
-  "ok": 173,
-  "ok_gtx": 169,
-  "ok_mymemory": 3,
-  "ok_nombre_propio": 1,
-  "puerta_descartes": 27,
+  "intentados": 39,
+  "ok": 30,
+  "ok_gtx": 30,
+  "ok_mymemory": 0,
+  "ok_nombre_propio": 0,
+  "puerta_descartes": 18,
   "errores": 0,
   "errores_gtx": 0,
   "errores_mymemory": 0,
-  "desde_cache": 825,
-  "sin_traducir": 12,
-  "items_locales": 1038,
-  "con_titulo_en": 1025,
+  "desde_cache": 1002,
+  "sin_traducir": 9,
+  "items_locales": 1042,
+  "con_titulo_en": 1032,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.987
+  "cobertura_local": 0.99
  }
 }
