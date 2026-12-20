@@ -147,6 +147,9 @@ const PUENTE_EN_ES = {
   increase: ['sube', 'subio'], raised: ['subio'], rise: ['sube'], fell: ['cayo'], fall: ['cae'],
   high: ['alto'], highest: ['alto'], billion: ['millones'], million: ['millones'],
   percent: ['porcentaje'], world: ['mundo'], country: ['pais'],
+  day: ['dia'], daily: ['diario', 'dia'], every: ['cada'], happen: ['pasa'], happens: ['pasa', 'sucede'],
+  improve: ['mejorar', 'mejora'], improves: ['mejorar', 'mejora'], improved: ['mejorar', 'mejora'],
+  effect: ['efecto'], compound: ['compuesto'],
 };
 
 // Puntúa cada entrada del índice contra la pregunta. Título pesa más que
@@ -518,6 +521,56 @@ export function expandirPregunta(pregunta) {
   return extra.length ? pregunta + ' ' + extra.join(' ') : pregunta;
 }
 
+// TALLO ligero para la puerta relajada de la pieza abierta: quita UNA
+// terminación (verbal o plural) a los tokens de 4+ letras, para que
+// «mejoras» y «mejorar» se reconozcan la misma raíz (mejor).
+function tallo(t) {
+  if (t.length < 4) return t;
+  return t.replace(/(ando|iendo|endo|ar|er|ir|ado|ido|ada|ida|as|es|os|a|e|o|s)$/, '');
+}
+
+// Candidatas de la PIEZA ABIERTA por solape relajado: la pieza es el
+// contexto declarado de su caja; si la pregunta comparte al menos un
+// token de contenido (con tallo, y con el puente EN→ES que recuperar ya
+// aplica) con su título, resumen o fragmentos, sus fragmentos mejor
+// solapados son sustancia. Sin solape no hay candidatas: la pregunta no
+// es de esta pieza y cae al archivo, como debe ser.
+export function candidatasPieza(entrada, pregunta) {
+  const base = tokenizar(pregunta);
+  const terminos = [...base];
+  for (const t of base) for (const eq of PUENTE_EN_ES[t] || []) if (!terminos.includes(eq)) terminos.push(eq);
+  const buscados = new Set(terminos.map(tallo).filter((t) => t.length >= 3));
+  if (!buscados.size) return [];
+  const puntuar = (texto) => {
+    const toks = new Set(tokenizar(texto).map(tallo));
+    let n = 0;
+    for (const b of buscados) if (toks.has(b)) n += 1;
+    return n;
+  };
+  const tituloN = puntuar(String(entrada.titulo || ''));
+  const resumenN = puntuar(String(entrada.resumen || ''));
+  const todos = new Set();
+  const juntar = (texto) => { for (const t of tokenizar(texto)) { const s = tallo(t); if (buscados.has(s)) todos.add(s); } };
+  juntar(String(entrada.titulo || '') + ' ' + String(entrada.resumen || ''));
+  for (const f of entrada.fragmentos || []) juntar(f);
+  // Vara de la puerta relajada: el solape debe tocar el TEMA DECLARADO
+  // de la pieza (su título o su resumen) y sumar al menos dos tokens de
+  // contenido en la pieza completa. Un fragmento suelto no basta: la
+  // pieza del efecto compuesto trae un quiz semanal que menciona al
+  // Banco de Japón, y eso NO hace a la pregunta de tasas «de esta
+  // pieza» — cazado por la suite pieza→archivo.
+  if (!((tituloN >= 1 || resumenN >= 1) && todos.size >= 2)) return [];
+  const frags = (entrada.fragmentos || [])
+    .map((f, i) => ({ f, i, n: puntuar(f) }))
+    .filter((x) => x.n > 0 || tituloN > 0)
+    .sort((a, b) => b.n - a.n || a.i - b.i);
+  if (!frags.length) return [];
+  return frags.slice(0, 3).map((x) => ({ entrada, fragmento: x.f, puntos: 10 + x.n, aciertos: Math.max(1, x.n), tituloHits: 1 }));
+}
+
+
+
+
 // ---------- textos ----------
 
 const TXT = {
@@ -623,6 +676,7 @@ export async function handler(event) {
   // Alcance por superficie: se filtra el índice ANTES de recuperar, y la
   // puerta de cita verifica siempre contra el índice COMPLETO (la cita
   // o existe en el archivo publicado o no hay respuesta de IA).
+  let candRelajada = [];
   let indiceAlcance = indice;
   let alcance = 'archivo';
   let fechaAlcance = dia;
@@ -648,11 +702,27 @@ export async function handler(event) {
       const soloPieza = { ...indice, entradas: [entradaPieza] };
       const candPieza = recuperar(soloPieza, pregunta).filter(tieneSustancia);
       if (candPieza.length) { indiceAlcance = soloPieza; alcance = 'pieza'; }
+      else {
+        // Puerta relajada SOLO contra la pieza abierta (corrección del
+        // 20 dic, cazada en la verificación visual como visitante): la
+        // vara estricta dejó fuera «¿qué pasa si mejoras 1% al día?»
+        // sobre la propia pieza del efecto compuesto (mejoras≠mejorar
+        // por borde de palabra, 7 puntos contra la vara de 8) y la caja
+        // negó su propio artículo citando otra pieza. La pieza abierta
+        // es el contexto declarado: si hay solape real de contenido con
+        // ella, sus fragmentos son la sustancia; sin solape, la
+        // pregunta cae al archivo como debe ser.
+        const relajadas = candidatasPieza(entradaPieza, pregunta);
+        if (relajadas.length) { indiceAlcance = soloPieza; alcance = 'pieza'; candRelajada = relajadas; }
+      }
     }
   }
   const preguntaEfectiva = ambito === 'analisis' ? expandirPregunta(pregunta) : pregunta;
   const candidatas = recuperar(indiceAlcance, preguntaEfectiva);
   const conSustancia = candidatas.filter(tieneSustancia);
+  // Puerta relajada de la pieza: si la vara estricta no dejó sustancia
+  // pero el solape relajado sí, las candidatas de la pieza mandan.
+  if (!conSustancia.length && candRelajada.length) conSustancia.push(...candRelajada);
   // Registro de uso: solo cuenta la pregunta que podría gastar IA.
   const uso = conSustancia.length ? await registrarUso(visitante, dia, horaMX()) : { hora: 0, dia: 0 };
 
