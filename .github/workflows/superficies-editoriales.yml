@@ -42,6 +42,9 @@ jobs:
           python3 .github/scripts/producir-hoy-en.py
           echo "code=$?" >> "$GITHUB_OUTPUT"
 
+      - name: Actualizar datos vivos de las herramientas (Aclara viva)
+        run: python3 .github/scripts/actualizar-datos-herramientas.py
+
       - name: Voltear la banda si su evento ya ocurrió
         run: python3 .github/scripts/voltear-banda.py
 
@@ -49,27 +52,8 @@ jobs:
       # reconstruye en ESTA misma corrida, sin job nuevo — determinista,
       # sin IA y sin llaves; su commit va en el mismo add de abajo y,
       # como todo *.json, no dispara build de Netlify.
-      # El índice se commitea EN ESTE PASO, con su propio empuje: la
-      # puerta de «Hoy en…» de abajo puede reprobar por causas ajenas
-      # (pasó en la corrida de estreno, 20 dic) y el archivo de
-      # PREGÚNTALE no puede quedar rehén de esa puerta — su frescura
-      # es suya. Empuje con rebase x3, el patrón de la casa.
       - name: Reconstruir el índice de PREGÚNTALE (archivo publicado)
-        run: |
-          python3 .github/scripts/producir-preguntale.py
-          git add preguntale-indice.json
-          if git diff --cached --quiet; then
-            echo "Índice sin cambios: sin commit."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "preguntale: índice $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
-          for i in 1 2 3; do
-            git push && break
-            git pull --rebase origin main
-            sleep 5
-          done
+        run: python3 .github/scripts/producir-preguntale.py
 
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
@@ -91,7 +75,7 @@ jobs:
 
       - name: Commit de datos y del tablero (solo si hay diff)
         run: |
-          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md preguntale-indice.json
+          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json preguntale-indice.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0

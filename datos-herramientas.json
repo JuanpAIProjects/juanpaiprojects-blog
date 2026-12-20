@@ -1,0 +1,119 @@
+{
+ "version": 1,
+ "generado": "2026-12-20",
+ "hora": "15:37",
+ "que_es": "Datos de mercado sellados por fecha con los que abren las calculadoras conectadas de la casa. Cada dato trae su fecha y su fuente; si una fuente no responde, queda el último dato sellado con su fecha.",
+ "datos": {
+  "inflacion_eeuu_yoy": {
+   "fecha": "2026-11-01",
+   "fuente": "FRED (serie CPIAUCSL): IPC de EE. UU. de noviembre de 2026 (337.196) contra noviembre de 2025 (325.063)",
+   "serie": "CPIAUCSL",
+   "valor": 3.73
+  },
+  "tasa_interbancaria_mx": {
+   "fecha": "2026-11-01",
+   "fuente": "FRED (serie IRSTCI01MXM156N): tasa interbancaria inmediata de México, dato de noviembre de 2026 (OCDE)",
+   "serie": "IRSTCI01MXM156N",
+   "valor": 5.19
+  },
+  "tasa_fed": {
+   "valor": 3.88,
+   "fecha": "2026-11-01",
+   "fuente": "FRED vía macro.json de la casa (sellado)"
+  },
+  "bono_10y": {
+   "valor": 4.99,
+   "fecha": "2026-12-17",
+   "fuente": "FRED vía macro.json de la casa (sellado)"
+  },
+  "bono_2y": {
+   "valor": 4.81,
+   "fecha": "2026-12-17",
+   "fuente": "FRED vía macro.json de la casa (sellado)"
+  },
+  "inflacion_eeuu_mensual": {
+   "valor": -0.08,
+   "fecha": "2026-11-01",
+   "fuente": "FRED vía macro.json de la casa (sellado)"
+  },
+  "spread_credito_hy": {
+   "valor": 3.71,
+   "fecha": "2026-12-17",
+   "fuente": "FRED (serie BAMLH0A0HYM2) vía termometros.json de la casa"
+  }
+ },
+ "derivados": {
+  "tasa_referencia_compuesto": {
+   "valor": 5.19,
+   "fecha": "2026-11-01",
+   "base": "tasa_interbancaria_mx",
+   "explicacion": "La calculadora abre con la tasa interbancaria de México como referencia; el visitante puede escribir cualquier otra."
+  },
+  "tasa_descuento_dcf": {
+   "valor": 11.7,
+   "fecha": "2026-12-17",
+   "formula": "bono a 10 años 4.99% (dato 2026-12-17) + spread de crédito 3.71 pp (dato 2026-12-17) + prima fija declarada de empresa privada 3.00 pp",
+   "prima_fija_pp": 3.0
+  }
+ },
+ "no_conectado": {
+  "inflacion_mx": "No se conecta: en FRED la inflación de México (MEXCPIALLMINMEI, OCDE) se detuvo en julio de 2024. Ninguna herramienta la presenta como dato de hoy."
+ },
+ "intentos_ultima_corrida": [
+  {
+   "fuente": "FRED IRSTCI01MXM156N",
+   "ruta": "fredgraph.csv",
+   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
+  },
+  {
+   "fuente": "FRED FEDFUNDS",
+   "ruta": "fredgraph.csv",
+   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
+  },
+  {
+   "fuente": "FRED DGS10",
+   "ruta": "fredgraph.csv",
+   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
+  },
+  {
+   "fuente": "FRED DGS2",
+   "ruta": "fredgraph.csv",
+   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
+  },
+  {
+   "fuente": "FRED BAMLH0A0HYM2",
+   "ruta": "fredgraph.csv",
+   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
+  },
+  {
+   "fuente": "FRED CPIAUCSL",
+   "ruta": "fredgraph.csv",
+   "resultado": "SIN SEÑAL: TimeoutError: The read operation timed out"
+  },
+  {
+   "fuente": "macro.json:Tasa de la Fed",
+   "ruta": "archivo del repo",
+   "resultado": "LEÍDA, dato 2026-11-01"
+  },
+  {
+   "fuente": "macro.json:Bono 10 años",
+   "ruta": "archivo del repo",
+   "resultado": "LEÍDA, dato 2026-12-17"
+  },
+  {
+   "fuente": "macro.json:Bono 2 años",
+   "ruta": "archivo del repo",
+   "resultado": "LEÍDA, dato 2026-12-17"
+  },
+  {
+   "fuente": "macro.json:Inflación mensual (IPC)",
+   "ruta": "archivo del repo",
+   "resultado": "LEÍDA, dato 2026-11-01"
+  },
+  {
+   "fuente": "termometros.json:credito",
+   "ruta": "archivo del repo",
+   "resultado": "LEÍDA, dato 2026-12-17"
+  }
+ ]
+}

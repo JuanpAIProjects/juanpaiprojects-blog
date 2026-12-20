@@ -36,6 +36,7 @@
   var TASA_DESCUENTO_DCF = 0.12; /* fija y declarada en la página */
 
   function valuar(d) {
+    var tasaDesc = (typeof d.tasaDescuento === "number" && d.tasaDescuento > 0) ? d.tasaDescuento : TASA_DESCUENTO_DCF;
     var ebitda = d.ventas * (d.margenPct / 100);
     var evVentas = d.ventas * d.multVentas;
     var evEbitda = ebitda * d.multEbitda;
@@ -43,15 +44,15 @@
     for (var t = 1; t <= 5; t++) {
       var flujo = ebitda * Math.pow(1 + d.crecimientoPct / 100, t);
       if (t === 5) ebitdaAnio5 = flujo;
-      sumaFlujos += flujo / Math.pow(1 + TASA_DESCUENTO_DCF, t);
+      sumaFlujos += flujo / Math.pow(1 + tasaDesc, t);
     }
     var valorTerminal = ebitdaAnio5 * d.multEbitda;
-    var evDcf = sumaFlujos + valorTerminal / Math.pow(1 + TASA_DESCUENTO_DCF, 5);
+    var evDcf = sumaFlujos + valorTerminal / Math.pow(1 + tasaDesc, 5);
     var evs = [evVentas, evEbitda, evDcf];
     var evMin = Math.min.apply(null, evs), evMax = Math.max.apply(null, evs);
     var evMedio = (evMin + evMax) / 2;
     return {
-      ebitda: ebitda, evVentas: evVentas, evEbitda: evEbitda, evDcf: evDcf,
+      ebitda: ebitda, evVentas: evVentas, evEbitda: evEbitda, evDcf: evDcf, tasaDescuento: tasaDesc,
       evMin: evMin, evMax: evMax, evMedio: evMedio,
       partMin: evMin - d.deuda + d.efectivo,
       partMax: evMax - d.deuda + d.efectivo,
@@ -139,14 +140,64 @@
     } catch (e) {}
   }
 
+  /* ============ Datos vivos sellados (Aclara viva, 20 dic 2026) ============
+     datos-herramientas.json se refresca solo en Actions desde FRED y los
+     archivos sellados de la casa. Se lee primero del repo público en crudo
+     (fuente primaria) y, si falla, de la copia local del deploy. Si ninguna
+     ruta responde, la herramienta abre con su supuesto declarado de siempre
+     y ningún número se presenta como dato de mercado. */
+  var DATOS_VIVOS = null;
+  var MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  function fechaHumana(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return iso || "";
+    return (+m[3] > 1 ? (+m[3]) + " de " : "") + MESES_ES[(+m[2]) - 1] + " de " + m[1];
+  }
+  function cargarDatosVivos() {
+    var urls = ["https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/datos-herramientas.json", "/datos-herramientas.json"];
+    function intentar(i) {
+      if (i >= urls.length) return Promise.resolve(null);
+      return fetch(urls[i]).then(function (r) { if (!r.ok) throw new Error("sin archivo"); return r.json(); })
+        .catch(function () { return intentar(i + 1); });
+    }
+    return intentar(0).then(function (d) {
+      if (d && d.datos) DATOS_VIVOS = d;
+      pintarSellosVivos();
+      return DATOS_VIVOS;
+    });
+  }
+  function pintarSellosVivos() {
+    if (!DATOS_VIVOS) return;
+    var der = DATOS_VIVOS.derivados || {};
+    var elVal = document.getElementById("val-dato-vivo");
+    if (elVal && der.tasa_descuento_dcf) {
+      elVal.textContent = "Dato vivo: la tasa de descuento del DCF ya no es un 12% fijo. Hoy es " +
+        fmtNum(der.tasa_descuento_dcf.valor, 2) + "% = " + der.tasa_descuento_dcf.formula +
+        ". Fuente: FRED vía los datos sellados de la casa; si la fuente no responde, queda la última tasa sellada con su fecha.";
+    }
+    var elIdx = document.getElementById("herr-datos-vivos");
+    if (elIdx) {
+      var partes = [];
+      var ref = der.tasa_referencia_compuesto;
+      var inter = (DATOS_VIVOS.datos || {}).tasa_interbancaria_mx;
+      if (ref && inter) partes.push("Interés compuesto abre con la tasa interbancaria de México: " + fmtNum(ref.valor, 2) + "% (dato de " + fechaHumana(inter.fecha) + ", FRED)");
+      if (der.tasa_descuento_dcf) partes.push("Valúa tu empresa descuenta al " + fmtNum(der.tasa_descuento_dcf.valor, 2) + "% (bono a 10 años + spread de crédito + prima declarada; datos de " + fechaHumana(der.tasa_descuento_dcf.fecha) + ")");
+      var tk = (DATOS_VIVOS.datos || {});
+      if (partes.length) elIdx.textContent = "Datos vivos, sellados por fecha: " + partes.join(" · ") + ". Si una fuente no responde, la herramienta abre con el último dato sellado y su fecha a la vista — nunca con un número sin fecha.";
+    }
+  }
+  if (typeof document !== "undefined") cargarDatosVivos();
+
   /* ============ 1. Valúa tu empresa ============ */
   enVivo("calc-val-form", function () {
     var sel = document.getElementById("val-sector");
     var sector = SECTORES_VALUACION[sel ? sel.value : "otro"] || SECTORES_VALUACION.otro;
+    var derVal = (DATOS_VIVOS && DATOS_VIVOS.derivados) ? DATOS_VIVOS.derivados.tasa_descuento_dcf : null;
     var r = valuar({
       ventas: val("val-ventas"), crecimientoPct: val("val-crecimiento"),
       margenPct: val("val-margen"), deuda: val("val-deuda"), efectivo: val("val-efectivo"),
-      multEbitda: sector.evEbitda, multVentas: sector.evVentas
+      multEbitda: sector.evEbitda, multVentas: sector.evVentas,
+      tasaDescuento: derVal ? derVal.valor / 100 : undefined
     });
     mostrar("val-resultado",
       "<p>Rango de valor de tu empresa (EV): <strong>" + fmt(r.evMin) + " a " + fmt(r.evMax) + "</strong></p>" +
@@ -154,7 +205,8 @@
       "en un rango de " + fmt(r.partMin) + " a " + fmt(r.partMax) + ".</p>" +
       "<p>Por ventas: " + fmt(r.evVentas) + " (" + sector.evVentas + "x ventas). " +
       "Por EBITDA: " + fmt(r.evEbitda) + " (" + sector.evEbitda + "x un EBITDA de " + fmt(r.ebitda) + "). " +
-      "Por DCF a 5 años: " + fmt(r.evDcf) + " (descuento del 12%).</p>");
+      "Por DCF a 5 años: " + fmt(r.evDcf) + " (descuento del " + fmtNum(r.tasaDescuento * 100, 2) + "%" +
+      (derVal ? ": " + esc(derVal.formula) : ": supuesto fijo de la casa, porque los datos sellados no cargaron") + ").</p>");
   });
 
   /* ============ 5. Punto de equilibrio ============ */

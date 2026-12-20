@@ -143,6 +143,34 @@
     if (!el) { return; }
     try { var t = el.getBoundingClientRect().top; if (t > 190) { window.scrollBy(0, t - 190); } } catch (e) {}
   }
+  /* Datos vivos sellados (Aclara viva, 20 dic 2026): Interés compuesto abre
+     con la tasa interbancaria de México (FRED) como tasa de referencia y
+     muestra el saldo en poder adquisitivo con la inflación interanual de
+     EE. UU. (FRED). Si los datos no cargan, queda la tasa supuesta de la
+     página y no se presenta ningún número como dato de mercado. */
+  var DATOS_VIVOS_IC = null;
+  (function () {
+    var urls = ["https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/datos-herramientas.json", "/datos-herramientas.json"];
+    function intentar(i) {
+      if (i >= urls.length) return;
+      fetch(urls[i]).then(function (r) { if (!r.ok) throw new Error("sin archivo"); return r.json(); }).then(function (d) {
+        if (!d || !d.datos) return;
+        DATOS_VIVOS_IC = d;
+        var ref = (d.derivados || {}).tasa_referencia_compuesto;
+        var inter = d.datos.tasa_interbancaria_mx;
+        var entrada = document.getElementById("ic-tasa");
+        var sello = document.getElementById("ic-dato-vivo");
+        if (ref && inter && entrada) {
+          entrada.value = ref.valor;
+          var mesesIc = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+          var partesIc = String(inter.fecha || "").split("-");
+          var fechaIc = partesIc.length === 3 ? mesesIc[(+partesIc[1]) - 1] + " de " + partesIc[0] : (inter.fecha || "");
+          if (sello) sello.textContent = "Dato vivo: esta calculadora abre con la tasa interbancaria de México, " + ref.valor + "% anual (dato de " + fechaIc + ", FRED, serie IRSTCI01MXM156N). Es la referencia sellada de la casa, no una promesa: escribe cualquier otra tasa si quieres proyectar con la tuya. Si la fuente no responde, abre con el último dato sellado y su fecha.";
+        }
+      }).catch(function () { intentar(i + 1); });
+    }
+    intentar(0);
+  })();
   var fIC = document.getElementById("calc-ic-form");
   if (fIC) fIC.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -151,7 +179,16 @@
     var saldo = cap, aportado = cap;
     for (var m = 0; m < anios * 12; m++) { saldo = saldo * (1 + tasa / 12) + ap; aportado += ap; }
     document.getElementById("ic-resultado").hidden = false;
-    document.getElementById("ic-resultado").innerHTML = "<p>Saldo final estimado: <strong>" + fmt(saldo) + "</strong></p><p>De tu bolsillo salieron " + fmt(aportado) + "; el interés compuesto puso " + fmt(saldo - aportado) + ".</p><p>Supuesto: tasa fija de " + (tasa * 100).toFixed(1) + "% anual con capitalización mensual y aportes al final de cada mes. Es una proyección educativa, no una promesa de rendimiento.</p>";
+    var lineaInflacion = "";
+    if (DATOS_VIVOS_IC && DATOS_VIVOS_IC.datos.inflacion_eeuu_yoy) {
+      var inf = DATOS_VIVOS_IC.datos.inflacion_eeuu_yoy;
+      var saldoReal = saldo / Math.pow(1 + inf.valor / 100, anios);
+      var mesesInf = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+      var partesInf = String(inf.fecha || "").split("-");
+      var fechaInf = partesInf.length === 3 ? mesesInf[(+partesInf[1]) - 1] + " de " + partesInf[0] : (inf.fecha || "");
+      lineaInflacion = "<p>En poder adquisitivo de hoy: si la inflación se mantuviera en su último dato interanual de EE. UU. (" + inf.valor + "%, " + fechaInf + ", FRED), ese saldo equivaldría a <strong>" + fmt(saldoReal) + "</strong> de hoy. La inflación de México no se usa aquí: en FRED su serie se detuvo en julio de 2024 y no se presenta como dato de hoy.</p>";
+    }
+    document.getElementById("ic-resultado").innerHTML = "<p>Saldo final estimado: <strong>" + fmt(saldo) + "</strong></p><p>De tu bolsillo salieron " + fmt(aportado) + "; el interés compuesto puso " + fmt(saldo - aportado) + ".</p>" + lineaInflacion + "<p>Supuesto: tasa fija de " + (tasa * 100).toFixed(1) + "% anual con capitalización mensual y aportes al final de cada mes. Es una proyección educativa, no una promesa de rendimiento.</p>";
     acomodarResultado(document.getElementById("ic-resultado"));
   });
   var fTC = document.getElementById("calc-tc-form");

@@ -154,6 +154,7 @@
           </select>
           <p><button class="boton boton-solido" type="submit">Calcular el rango de valor de mi empresa</button></p>
         </form>
+        <p class="herr-nota" id="val-dato-vivo" style="margin-top:1rem;">Dato vivo: la tasa de descuento del DCF se arma con datos sellados de la casa (bono a 10 años + spread de crédito + una prima fija declarada de 3.00 puntos por empresa privada). Cuando los datos cargan, aquí aparece la tasa vigente con la fecha de cada dato; si no cargan, se usa el supuesto fijo del 12% y el resultado lo dice.</p>
         <div class="int-resultado" id="val-resultado" hidden></div>
         <p class="herr-nota" style="margin-top:1rem;">Estimación educativa con los datos que tú escribes: no es una valuación formal ni una oferta.</p>
     </section>
@@ -163,7 +164,7 @@
       <ul>
         <li><strong>Por ventas:</strong> EV = ventas del último año × múltiplo EV/Ventas de tu sector.</li>
         <li><strong>Por EBITDA:</strong> EBITDA = ventas × margen EBITDA; EV = EBITDA × múltiplo EV/EBITDA de tu sector.</li>
-        <li><strong>Por DCF simplificado a 5 años:</strong> cada año el flujo es el EBITDA proyectado con tu crecimiento esperado, descontado al 12% fijo; al año 5 se suma el valor terminal = EBITDA del año 5 × múltiplo EV/EBITDA del sector, también descontado al 12%.</li>
+        <li><strong>Por DCF simplificado a 5 años:</strong> cada año el flujo es el EBITDA proyectado con tu crecimiento esperado, descontado a la tasa viva de la casa; al año 5 se suma el valor terminal = EBITDA del año 5 × múltiplo EV/EBITDA del sector, también descontado a esa tasa. La tasa viva = bono del Tesoro a 10 años + spread de crédito high yield (ambos de FRED, con su fecha sellada junto al formulario) + una prima fija declarada de 3.00 puntos por empresa privada. Si los datos sellados no cargan, se usa el supuesto fijo del 12% y el resultado lo declara.</li>
         <li><strong>Valor de tu participación:</strong> EV − deuda total + efectivo en caja, calculado para el punto medio y para cada extremo del rango.</li>
       </ul>
       <p>Los múltiplos por sector son supuestos de la casa, visibles en el selector de arriba y ajustables cambiando el sector: Tecnología/SaaS 12x EBITDA · 2.5x ventas; Servicios profesionales 8x · 1.5x; Comercio/retail 7x · 0.8x; Alimentos y eventos/hospitalidad 6x · 0.7x; Manufactura 8x · 1.0x; Salud 10x · 1.8x; Otro 7x · 1.0x. Una valuación formal revisa contratos, concentración de clientes y calidad de las cifras: esto es el punto de partida, no el dictamen.</p>
@@ -219,7 +220,7 @@
   </footer>
   <script src="../assets/js/main.js?v=78"></script>
   <script src="../assets/js/novedades.js?v=10" defer></script>
-  <script defer src="../assets/js/herramientas.js?v=3"></script>
+  <script defer src="../assets/js/herramientas.js?v=4"></script>
 <script defer src="../assets/js/prefetch.js?v=1"></script>
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script>
 <script src="../assets/js/tema.js?v=7" defer></script>
