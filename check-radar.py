@@ -16,111 +16,22 @@ RAIZ = Path(__file__).resolve().parent
 MX = ZoneInfo("America/Mexico_City")
 
 
-# --- Espejo EXACTO de la puerta de traducción del productor
-# (producir-radar.py, puerta v3 del 19 dic): cifras por valor
-# absoluto con escala y siglas solo las exigibles, sin acentos.
-# Si una copia cambia, la otra debe cambiar en la misma edición:
-# una puerta espejo más dura que el productor tumba corridas
-# buenas; una más blanda deja pasar corrupción.
-def _sin_acentos(t):
-    return "".join(c for c in unicodedata.normalize("NFD", t)
-                   if unicodedata.category(c) != "Mn")
-
-
-def _numero_crudo(s):
-    if re.fullmatch(r"\d{1,3}([.,]\d{3})+", s):
-        return float(re.sub(r"[.,]", "", s))
-    if re.fullmatch(r"\d+[.,]\d+", s):
-        return float(s.replace(",", "."))
-    return float(s)
-
-
-_ESCALAS = {
-    "es": (("mil millones", 1e9), ("billones", 1e12), ("billon", 1e12),
-           ("millones", 1e6), ("millon", 1e6), ("mdd", 1e6), ("mdp", 1e6),
-           ("mil", 1e3)),
-    "en": (("trillion", 1e12), ("billion", 1e9), ("million", 1e6),
-           ("thousand", 1e3)),
-}
-
-
-def _valores(t, idioma):
-    plano = " " + _sin_acentos(t.lower()) + " "
-    crudos = [(m.group(0), m.end()) for m in re.finditer(r"\d+(?:[.,]\d+)*", plano)]
-    valores = []
-    i = 0
-    while i < len(crudos):
-        s, fin = crudos[i]
-        v = _numero_crudo(s)
-        resto = plano[fin:fin + 16].strip()
-        escala = None
-        for palabra, mult in _ESCALAS[idioma]:
-            if resto.startswith(palabra):
-                escala = mult
-                break
-        if escala == 1e3 and i + 1 < len(crudos):
-            s2, fin2 = crudos[i + 1]
-            resto2 = plano[fin2:fin2 + 16].strip()
-            if _numero_crudo(s2) < 1000 and not any(
-                    resto2.startswith(p) for p, _ in _ESCALAS[idioma]):
-                valores.append(v * 1000 + _numero_crudo(s2))
-                i += 2
-                continue
-        valores.append(v * escala if escala else v)
-        i += 1
-    return valores
-
-
-def _cifras_pasan(titulo, t):
-    a, b = _valores(titulo, "es"), _valores(t, "en")
-    if len(a) != len(b):
-        return False
-    return all(abs(x - y) <= max(0.5, 0.02 * max(x, y))
-               for x, y in zip(sorted(a), sorted(b)))
-
-
-_ENFASIS = {"TODO", "TODA", "TODOS", "TODAS", "NUEVO", "NUEVA", "NUEVOS",
-            "NUEVAS", "HOY", "VIDEO", "VIDEOS", "FOTO", "FOTOS", "ALERTA",
-            "URGENTE", "AHORA", "GRAN", "BIEN", "SOLO", "VIVO", "GRATIS",
-            "VIVE", "MUERE", "GANA", "AQUÍ", "OFICIAL",
-            "ÚLTIMO", "ÚLTIMA", "ÚLTIMOS", "ÚLTIMAS"}
-
-_ACR_VIGILADOS = {"IMSS", "ISSSTE", "CFE", "INE", "SAT", "SHCP", "FGR",
-                  "SCJN", "INEGI", "PEMEX", "CJNG", "FBI", "CDMX", "GN",
-                  "CONAGUA", "CONAPESCA", "CONAFOR", "SEMARNAT", "SEDENA",
-                  "SEMAR", "SEGOB", "PROFECO", "CONDUSEF", "INFONAVIT",
-                  "SGIRPC", "SSPC", "SGG", "SICT"}
-
-_ACR_EN = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
-           "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",),
-           "BCE": ("ECB",), "EEUU": ("US", "USA", "U.S."),
-           "TDAH": ("ADHD",), "VIH": ("HIV",), "SIDA": ("AIDS",), "OVNI": ("UFO",),
-           "PYME": ("SME",), "PYMES": ("SME", "SMES"),
-           "MDD": ("MILLION", "USD", "DOLLAR"), "MDP": ("MILLION", "PESOS", "MXN")}
-
-
-def _acronimos_exigibles(titulo):
-    toks = set(re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", titulo))
-    letras = [c for c in titulo if c.isalpha()]
-    gritado = (sum(1 for c in letras if c.isupper()) / len(letras) > 0.5) if letras else False
-    out = set()
-    for a in toks:
-        if a in _ENFASIS or _sin_acentos(a) in _ENFASIS:
-            continue
-        if a in _ACR_VIGILADOS or _sin_acentos(a) in _ACR_VIGILADOS:
-            out.add(a)
-        elif not re.search(r"[AEIOUÁÉÍÓÚ]", a):
-            out.add(a)
-        elif not gritado:
-            out.add(a)
-    return out
-
-
-def _acronimo_pasa(acr, texto_en):
-    tl = _sin_acentos(texto_en.lower())
-    if _sin_acentos(acr.lower()) in tl:
-        return True
-    return any(f.lower() in tl for f in _ACR_EN.get(acr, ()))
+# --- PUERTA DE TRADUCCIÓN: FUENTE ÚNICA (corrección 20 dic 2026).
+# Hasta hoy este archivo traía una COPIA espejo de la puerta del
+# productor y las dos divergieron: el productor aprendió las
+# equivalencias CPI->ICC, ONG->NGO, IVA->VAT y el reloj de 12 h
+# («13:30» = «1:30 p.m.») y la copia no, así que check-radar tumbaba
+# corridas buenas del radar (4 en 24 h). La puerta ya no se copia:
+# se importan las funciones del productor y ambos juzgan igual.
+import importlib.util as _ilu_g
+_spec_g = _ilu_g.spec_from_file_location(
+    "producir_radar", RAIZ / ".github" / "scripts" / "producir-radar.py")
+_mod_g = _ilu_g.module_from_spec(_spec_g)
+_spec_g.loader.exec_module(_mod_g)
+_sin_acentos = _mod_g._sin_acentos
+_cifras_pasan = _mod_g._cifras_pasan
+_acronimos_exigibles = _mod_g._acronimos_exigibles
+_acronimo_pasa = _mod_g._acronimo_pasa
 
 
 def misma_historia(a, b):

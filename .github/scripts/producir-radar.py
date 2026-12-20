@@ -335,6 +335,20 @@ def _puerta_motivo(titulo, t):
     return None
 
 
+def _pasa_puerta(titulo, titulo_en):
+    """La misma puerta de _traducir_una, para reusar o conservar un
+    titulo_en que ya existe (cache por URL o archivo previo): un
+    titulo_en que no pasa contra el titulo ACTUAL no se hereda —
+    el cache ciego fue la causa del par monterrey (titular EN de
+    otra historia pegado a este titulo, con cifras ajenas)."""
+    if not titulo_en:
+        return False
+    if not _cifras_pasan(titulo, titulo_en):
+        return False
+    return all(_acronimo_pasa(a, titulo_en)
+               for a in _acronimos_exigibles(titulo))
+
+
 def _traducir_una(titulo):
     """GTX primero; si el transporte cae O la puerta descarta, UNA
     segunda oportunidad con MyMemory antes de dejar el original.
@@ -383,7 +397,7 @@ def fase_traduccion(resultados, previos):
         for piezas in ventanas.values():
             for p in piezas:
                 stats["items_locales"] += 1
-                if p["url"] in cache:
+                if p["url"] in cache and _pasa_puerta(p["titulo"], cache[p["url"]]):
                     p["titulo_en"] = cache[p["url"]]
                     stats["desde_cache"] += 1
                     stats["con_titulo_en"] += 1
@@ -609,6 +623,15 @@ def main():
                 and any((previo.get("ventanas") or {}).values())):
             ventanas = previo["ventanas"]
             ventanas_en = previo.get("ventanas_en")
+        # BARRIDO FINAL (20 dic 2026): ninguna ventana sale con un
+        # titulo_en que no pase la puerta contra su titulo — la
+        # misma puerta que check-radar aplica al leer. Si no pasa,
+        # el item queda sin titulo_en (cuenta en la fraccion con
+        # tolerancia) en vez de tumbar la corrida en la puerta.
+        for _piezas in ventanas.values():
+            for _p in _piezas:
+                if _p.get("titulo_en") and not _pasa_puerta(_p["titulo"], _p["titulo_en"]):
+                    del _p["titulo_en"]
         doc = {"lugar": {"id": lugar["id"], "nombre": lugar["nombre"],
                          "nombre_en": lugar.get("nombre_en") or lugar["nombre"],
                          "tipo": lugar["tipo"], "estado": lugar["estado"]},
