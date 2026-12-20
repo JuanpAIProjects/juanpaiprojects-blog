@@ -77,9 +77,23 @@ export async function handler(event) {
 
   // Consistencia fuerte: este estado es la compuerta anti-duplicados; con la consistencia
   // eventual de Blobs, dos llamadas pegadas pueden no verse entre sí y re-anunciar un post.
+  // RESPALDO (20 dic 2026): en funciones clásicas conectadas con connectLambda,
+  // el contexto de Blobs no trae 'uncachedEdgeURL' y la lectura fuerte muere
+  // con BlobsConsistencyError (verificado en el borrador 6b27e7a1: la función
+  // corría y Blobs respondía con ese error). Se intenta la fuerte y, solo si
+  // el entorno no la soporta, se cae a la eventual: la cadencia real de la
+  // cadena (webhook + barrido cada 15 min) deja minutos entre llamadas, muy
+  // por encima de la ventana de consistencia eventual (segundos).
   const modoChequeo = qs.modo === 'chequeo';
-  const estado = getStore({ name: 'push-estado', consistency: 'strong' });
-  const previo = await estado.get('ultimo-post');
+  let estado = getStore({ name: 'push-estado', consistency: 'strong' });
+  let previo;
+  try {
+    previo = await estado.get('ultimo-post');
+  } catch (e) {
+    if (!e || e.name !== 'BlobsConsistencyError') throw e;
+    estado = getStore('push-estado');
+    previo = await estado.get('ultimo-post');
+  }
   const urls = posts.filter((p) => p && typeof p.url === 'string').map((p) => p.url);
   if (!previo) {
     // En modo chequeo NO se siembra: el chequeo es de solo lectura.
