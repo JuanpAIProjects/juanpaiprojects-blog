@@ -56,6 +56,14 @@
   # de build). Sin BASE/COMMIT_REF o ante error del diff: construye.
   ignore = "bash -c 'BASE=\"${CACHED_COMMIT_REF:-}\"; if [ -z \"$BASE\" ] || [ -z \"$COMMIT_REF\" ]; then exit 1; fi; if git diff --quiet \"$BASE\" \"$COMMIT_REF\" -- . \":(exclude)*.json\" \":(exclude,glob)**/*.json\" \":(exclude)*.md\" \":(exclude,glob)**/*.md\" \":(exclude)*.py\" \":(exclude,glob)**/*.py\" \":(exclude).github\" \":(exclude,glob).github/**\" \":(exclude)assets/audio/qa\" \":(exclude,glob)assets/audio/qa/**\"; then exit 0; else exit 1; fi'"
 
+# Horario de la función programada push-barrido (formato clásico v1 desde
+# el 20 dic 2026; ver la nota de formato en netlify/functions/push-avisar.js).
+# La ruta de deploy por API (OMEGA) pasa este mismo horario en la config de
+# zip-it al crear el deploy; esta sección mantiene la paridad si algún día
+# vuelve un build de git.
+[functions."push-barrido"]
+  schedule = "*/15 * * * *"
+
 # Seguridad básica en todas las rutas
 [[headers]]
   for = "/*"

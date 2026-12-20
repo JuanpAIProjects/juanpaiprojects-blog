@@ -12,9 +12,14 @@
 // (≤15 min); si no hay nada pendiente, push-avisar responde nuevos: 0 y
 // no se manda nada. Las funciones programadas no se pueden invocar por
 // URL: solo las dispara el reloj de Netlify.
+//
+// FORMATO CLÁSICO v1 (20 dic 2026): ver la nota de formato en push-avisar.js
+// — los zips v2 subidos por la ruta de deploy por API nacen muertos en
+// Lambda (502 «error decoding lambda response»); el horario viaja en el
+// `config` de la función, que zip-it lee igual en formato clásico.
 export const config = { schedule: '*/15 * * * *' };
 
-export default async () => {
+export async function handler() {
   const base = process.env.URL || 'https://juanpaiprojects.com';
   try {
     const r = await fetch(base + '/.netlify/functions/push-avisar', {
@@ -22,9 +27,9 @@ export default async () => {
     });
     const j = await r.json().catch(() => ({}));
     console.log('push-barrido:', r.status, JSON.stringify(j));
-    return Response.json({ ok: r.ok, barrido: j });
+    return { statusCode: 200, body: JSON.stringify({ ok: r.ok, barrido: j }) };
   } catch (e) {
     console.log('push-barrido: push-avisar no respondió', String(e));
-    return Response.json({ ok: false, error: 'push-avisar no respondió' }, { status: 502 });
+    return { statusCode: 502, body: JSON.stringify({ ok: false, error: 'push-avisar no respondió' }) };
   }
-};
+}

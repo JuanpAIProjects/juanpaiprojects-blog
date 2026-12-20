@@ -4,6 +4,22 @@
 // Netlify Blobs: la primera corrida solo siembra el estado, jamás anuncia el archivo
 // entero. Las suscripciones muertas (404/410) se borran solas, como en PRISMA.
 //
+// FORMATO CLÁSICO v1 (20 dic 2026, corrección de raíz de la caída PUSH-ENTREGA):
+// esta función nació en formato v2 (export default + Request/Response). En los
+// builds de git de Netlify corría bien, pero los zips v2 que produce
+// zip-it-and-ship-it 16.8 (bootstrap de streaming, runtimeAPIVersion 2) al
+// subirse por la ruta OMEGA de deploy por API nacen MUERTOS en Lambda:
+// Netlify responde 502 «error decoding lambda response» a TODA invocación
+// (primero «unexpected end of JSON input», tras quitar el symlink de
+// node_modules «invalid character '\x00' after top-level value») — verificado
+// en producción y en borradores el 19–20 dic 2026, con el mismo código
+// corriendo perfecto en local. El formato clásico v1 (handler + esbuild,
+// runtimeAPIVersion 1) es la ruta PROBADA de la casa por API: así corren las
+// funciones de PRISMA desde el ADR-321. Blobs en funciones clásicas se
+// conecta con connectLambda(event), el puente documentado de @netlify/blobs.
+// La lógica de avisos NO cambia: mismos envíos en paralelo, mismo estado
+// post por post, mismo tope de 5, mismo modo chequeo de solo lectura.
+//
 // ARREGLO ESTRUCTURAL (14 dic 2026, cadena muerta en silencio desde el 13 dic):
 // la versión anterior mandaba los envíos UNO POR UNO y guardaba el estado SOLO al
 // final. Cuando se acumulaban varios posts (3 del 13 dic + La Previa del 14), la
@@ -30,45 +46,54 @@
 // hay sin anunciar y CUÁLES, SIN enviar nada y SIN tocar el estado — así el
 // vigía de olas verifica sin reparar en silencio: si hay pendientes, los
 // nombra como FALTA y la cadena programada es la que los manda.
-import { getStore } from '@netlify/blobs';
+import { getStore, connectLambda } from '@netlify/blobs';
 import webpush from 'web-push';
 
 const MAX_POSTS_POR_CORRIDA = 5;
 
-export default async (req) => {
-  const url = new URL(req.url);
-  const key = req.headers.get('x-aviso-key') || url.searchParams.get('k') || '';
+const json = (statusCode, obj) => ({
+  statusCode,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(obj),
+});
+
+export async function handler(event) {
+  connectLambda(event);
+  const headers = event.headers || {};
+  const headerKey = Object.keys(headers).find((h) => h.toLowerCase() === 'x-aviso-key');
+  const qs = event.queryStringParameters || {};
+  const key = (headerKey ? headers[headerKey] : '') || qs.k || '';
   if (!process.env.PUSH_AVISO_KEY || key !== process.env.PUSH_AVISO_KEY) {
-    return new Response('Sin llave', { status: 401 });
+    return { statusCode: 401, body: 'Sin llave' };
   }
   const base = process.env.URL || 'https://juanpaiprojects.com';
   let posts;
   try {
     posts = await (await fetch(base + '/posts.json')).json();
   } catch {
-    return Response.json({ ok: false, error: 'posts.json no respondió' }, { status: 502 });
+    return json(502, { ok: false, error: 'posts.json no respondió' });
   }
-  if (!Array.isArray(posts)) return Response.json({ ok: false, error: 'posts.json no es una lista' }, { status: 502 });
+  if (!Array.isArray(posts)) return json(502, { ok: false, error: 'posts.json no es una lista' });
 
   // Consistencia fuerte: este estado es la compuerta anti-duplicados; con la consistencia
   // eventual de Blobs, dos llamadas pegadas pueden no verse entre sí y re-anunciar un post.
-  const modoChequeo = url.searchParams.get('modo') === 'chequeo';
+  const modoChequeo = qs.modo === 'chequeo';
   const estado = getStore({ name: 'push-estado', consistency: 'strong' });
   const previo = await estado.get('ultimo-post');
   const urls = posts.filter((p) => p && typeof p.url === 'string').map((p) => p.url);
   if (!previo) {
     // En modo chequeo NO se siembra: el chequeo es de solo lectura.
     if (!modoChequeo) await estado.set('ultimo-post', JSON.stringify(urls));
-    return Response.json({ ok: true, nuevos: 0, sembrado: true });
+    return json(200, { ok: true, nuevos: 0, sembrado: true });
   }
   const yaAnunciadas = new Set(JSON.parse(previo));
   const nuevos = posts.filter((p) => p && typeof p.url === 'string' && !yaAnunciadas.has(p.url));
   if (modoChequeo) {
     // Solo lectura: nombra los pendientes SIN enviarlos y SIN tocar el estado.
     console.log('push-avisar chequeo:', JSON.stringify({ nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url) }));
-    return Response.json({ ok: true, chequeo: true, nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url) });
+    return json(200, { ok: true, chequeo: true, nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url) });
   }
-  if (!nuevos.length) return Response.json({ ok: true, nuevos: 0 });
+  if (!nuevos.length) return json(200, { ok: true, nuevos: 0 });
 
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:juanpaiprojects@gmail.com', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
   const subs = getStore('push-subs');
@@ -113,5 +138,5 @@ export default async (req) => {
     anunciados++;
     await estado.set('ultimo-post', JSON.stringify(urls.filter((u) => yaAnunciadas.has(u))));
   }
-  return Response.json({ ok: true, nuevos: nuevos.length, anunciados, pendientes: nuevos.length - anunciados, suscriptores: lista.blobs.length, enviados, muertos, fallidos });
-};
+  return json(200, { ok: true, nuevos: nuevos.length, anunciados, pendientes: nuevos.length - anunciados, suscriptores: lista.blobs.length, enviados, muertos, fallidos });
+}
