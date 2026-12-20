@@ -176,16 +176,43 @@ def main():
     # «ready» con las funciones muertas es la falla que nadie vio en 2 días.
     # push-avisar sin llave debe responder 401: prueba que la función
     # ARRANCA. Un 502 = función muerta: la corrida falla AQUÍ, en el acto.
-    if zips and final.get("state") == "ready" and "push-avisar" in zips:
+    # AMPLIADA A LAS 5 FUNCIONES POR NOMBRE (20 dic 2026, Omega 2.0 punto 3):
+    # watchlist y suscribir comparten el MISMO empaquetado que ya mató al
+    # push y morían igual de invisibles. Sonda GET sin llave y sin cuerpo —
+    # inocua por diseño: ninguna de las 5 escribe nada ante un GET sin
+    # datos (el rechazo ocurre ANTES de tocar Blobs). Esperado por nombre:
+    #   push-avisar 401 (sin llave) · push-suscribir 405 (solo POST) ·
+    #   watchlist-guardar 405 · watchlist-recuperar 405 ·
+    #   push-barrido 403 (programada: Netlify bloquea su invocación
+    #   directa; el 403 prueba que está registrada como scheduled — una
+    #   función muerta daría 502). En el repo del blog las 5 son obligatorias
+    #   (ausente = falla); en otros repos se prueba lo que el deploy traiga.
+    HUMO_ESPERADO = {"push-avisar": 401, "push-suscribir": 405,
+                     "push-barrido": 403, "watchlist-guardar": 405,
+                     "watchlist-recuperar": 405}
+    if zips and final.get("state") == "ready":
         url = final.get("deploy_ssl_url")
-        try:
-            with urllib.request.urlopen(url + "/.netlify/functions/push-avisar", timeout=60) as r:
-                humo = r.status
-        except urllib.error.HTTPError as e:
-            humo = e.code
-        print("puerta de humo: push-avisar sin llave ->", humo, "(esperado 401)")
-        if humo != 401:
-            print(f"::error::puerta de humo FALLÓ: push-avisar respondió {humo}, no 401 — funciones muertas en el deploy {dep_id}")
+        es_blog = os.environ.get("GITHUB_REPOSITORY", "").endswith("juanpaiprojects-blog")
+        def _sonda(nombre):
+            try:
+                with urllib.request.urlopen(url + f"/.netlify/functions/{nombre}", timeout=60) as r:
+                    return r.status
+            except urllib.error.HTTPError as e:
+                return e.code
+            except Exception as e:
+                return f"ERROR {e}"
+        fallas_humo = []
+        for nombre, esperado in HUMO_ESPERADO.items():
+            if nombre not in zips:
+                if es_blog:
+                    fallas_humo.append(f"{nombre}: AUSENTE del deploy")
+                continue
+            got = _sonda(nombre)
+            print(f"puerta de humo: {nombre} sin llave -> {got} (esperado {esperado})", flush=True)
+            if got != esperado:
+                fallas_humo.append(f"{nombre}: respondió {got}, no {esperado}")
+        if fallas_humo:
+            print(f"::error::puerta de humo FALLÓ — funciones muertas o ausentes en el deploy {dep_id}: " + "; ".join(fallas_humo))
             return 1
     print("RESULTADO_E3:", json.dumps({"draft": draft, "deploy_id": dep_id,
           "state": final.get("state"), "deploy_time": final.get("deploy_time"),

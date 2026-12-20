@@ -18,7 +18,9 @@ es el historial de aciertos; calendario.json no trae fecha por
 Purgar ahí sería editar contenido, no mantener tuberías.
 
 Chequeos: (1) todo JSON que el navegador lee parsea; (2) frescura
-de los JSON vivos por su sello; (3) rutas internas e imágenes
+de los JSON vivos por su sello, contra el MANIFIESTO DE CADENCIA
+(.github/cadencias.json — fuente única de calendarios y
+tolerancias, Omega 2.0 punto 5, 20 dic 2026); (3) rutas internas e imágenes
 locales referenciadas existen; (4) sitemap.xml válido y contra
 el árbol de páginas; (5) fugas internas en superficies públicas
 (netlify.app, etiquetas [JP]/[GSR]); (6) las 5 casas en
@@ -46,26 +48,56 @@ MX = ZoneInfo("America/Mexico_City")
 UA = {"User-Agent": "Mozilla/5.0 (juanpaiprojects centinela; github-actions)"}
 SITIO = "https://juanpaiprojects.com"
 
-# Cadencias por naturaleza (correccion 20 dic 2026): movimientos/animo
-# nacen de la SESION de bolsa (lun-vie): su edad se mide en dias de
-# sesion, no naturales -- con cadencia natural, todo fin de semana era
-# un critico garantizado sin falla real. ultima-hora es POR EVENTO
-# (solo nace con un breaking verificado; el pintor solo lo muestra si
-# es de hoy): su vejez es aviso, nunca critico.
-SESION = {"movimientos.json", "animo.json"}
-POR_EVENTO = {"ultima-hora.json"}
+# MANIFIESTO DE CADENCIA (Omega 2.0 punto 5, 20 dic 2026): los
+# calendarios y tolerancias de cada superficie viven en
+# .github/cadencias.json — FUENTE ÚNICA. Este script ya no trae
+# ninguna cadencia cableada en su código: las lee del manifiesto en
+# cada corrida. Calendarios: 'natural' (días naturales contra
+# cadencia_dias), 'sesion' (la edad se mide en días de sesión de
+# bolsa lun–vie contra cadencia_sesion — con cadencia natural, todo
+# fin de semana era un crítico garantizado sin falla real) y
+# 'evento' (el archivo solo nace con un evento verificado; su vejez
+# es aviso, nunca crítico). Los valores de RESPALDO de abajo solo
+# corren si el manifiesto falta o no parsea, y esa corrida lo asienta
+# como aviso en el tablero: la degradación nunca es silenciosa.
+_RESPALDO_SUPERFICIES = {
+    "mercado.json": {"calendario": "natural", "cadencia_dias": 3},
+    "tickers.json": {"calendario": "natural", "cadencia_dias": 3},
+    "termometros.json": {"calendario": "natural", "cadencia_dias": 3},
+    "macro.json": {"calendario": "natural", "cadencia_dias": 1},
+    "en-desarrollo.json": {"calendario": "natural", "cadencia_dias": 1},
+    "ultima-hora.json": {"calendario": "evento"},
+    "movimientos.json": {"calendario": "sesion", "cadencia_sesion": 1},
+    "animo.json": {"calendario": "sesion", "cadencia_sesion": 1},
+    "reto.json": {"calendario": "natural", "cadencia_dias": 1},
+    "temas-hoy.json": {"calendario": "natural", "cadencia_dias": 0},
+    "previa-hoy.json": {"calendario": "natural", "cadencia_dias": 1},
+    "ig.json": {"calendario": "natural", "cadencia_dias": 2},
+    "x.json": {"calendario": "natural", "cadencia_dias": 2},
+    "threads.json": {"calendario": "natural", "cadencia_dias": 2},
+    "tiktok.json": {"calendario": "natural", "cadencia_dias": 2},
+    "youtube.json": {"calendario": "natural", "cadencia_dias": 2}}
+_RESPALDO_HOY_EN = {"min_piezas": 3, "exigible_desde_hora_mx": 8}
 
-CADENCIAS = {"mercado.json": 3, "tickers.json": 3, "termometros.json": 3,
-             "macro.json": 1, "en-desarrollo.json": 1, "ultima-hora.json": 1,
-             "movimientos.json": 1, "animo.json": 1, "reto.json": 1,
-             "temas-hoy.json": 0, "previa-hoy.json": 1, "ig.json": 2, "x.json": 2,
-             "threads.json": 2, "tiktok.json": 2, "youtube.json": 2}
 
-VIVOS = ["mercado.json", "tickers.json", "termometros.json", "macro.json",
-         "en-desarrollo.json", "ultima-hora.json", "movimientos.json",
-         "animo.json", "ig.json", "x.json", "threads.json", "tiktok.json",
-         "youtube.json", "reto.json",
-         "temas-hoy.json", "previa-hoy.json"]
+def _cargar_manifiesto():
+    """Devuelve (superficies, hoy_en_cfg, fuente). fuente es
+    'manifiesto' si cadencias.json se leyó bien, 'respaldo' si no."""
+    try:
+        doc = json.loads((RAIZ / ".github" / "cadencias.json").read_text(encoding="utf-8"))
+        sup = doc["superficies"]
+        if not isinstance(sup, dict) or not sup:
+            raise ValueError("manifiesto sin superficies")
+        he = doc.get("hoy_en") or {}
+        cfg = {"min_piezas": int(he.get("min_piezas", 3)),
+               "exigible_desde_hora_mx": int(he.get("exigible_desde_hora_mx", 8))}
+        return sup, cfg, "manifiesto"
+    except Exception:
+        return dict(_RESPALDO_SUPERFICIES), dict(_RESPALDO_HOY_EN), "respaldo"
+
+
+SUPERFICIES, HOY_EN_CFG, MANIFIESTO_FUENTE = _cargar_manifiesto()
+VIVOS = list(SUPERFICIES)
 CASAS = ["JUANPERIODICO", "JUANPANALISIS", "JUANPINGENIO",
          "JUANPOPERA", "JUANPUNIVERSO"]
 
@@ -145,11 +177,16 @@ def main():
         dias = (datetime.strptime(hoy_mx, "%Y-%m-%d")
                 - datetime.strptime(sello, "%Y-%m-%d")).days
         frescura[nombre] = f"sello {sello} ({dias} d)"
-        if nombre in POR_EVENTO:
+        # El calendario de cada superficie sale del MANIFIESTO
+        # (.github/cadencias.json), no de este código.
+        spec = SUPERFICIES.get(nombre) or {}
+        cal = spec.get("calendario", "natural")
+        if cal == "evento":
             if dias >= 1:
                 avisos.append(f"{nombre} sin breaking nuevo hace {dias} d (archivo por evento; el pintor solo lo pinta si es de hoy)")
             continue
-        if nombre in SESION:
+        if cal == "sesion":
+            cad_s = int(spec.get("cadencia_sesion", 1))
             d0 = datetime.strptime(sello, "%Y-%m-%d")
             d1 = datetime.strptime(hoy_mx, "%Y-%m-%d")
             dses = 0
@@ -159,17 +196,28 @@ def main():
                 if dd.weekday() < 5:
                     dses += 1
             frescura[nombre] = f"sello {sello} ({dias} d naturales, {dses} de sesion)"
-            if dses > 1:
+            if dses > cad_s:
                 criticos.append(f"{nombre} VENCIDO: {dses} dias de sesion sin refrescar (sello {sello})")
-            elif dses == 1:
+            elif dses == cad_s and cad_s >= 1:
                 avisos.append(f"{nombre} en su limite de sesion ({sello})")
             continue
-        cad = CADENCIAS.get(nombre, 1)
+        cad = int(spec.get("cadencia_dias", 1))
         if dias > cad:
             criticos.append(f"{nombre} VENCIDO: sello de hace {dias} días (cadencia {cad} d)")
         elif dias == cad and cad >= 1:
             avisos.append(f"{nombre} en su límite de cadencia ({dias} d)")
     chequeos["frescura_vivos"] = frescura
+    # Recibo del manifiesto en el tablero + superficies históricas
+    # que el manifiesto no declare (una superficie nueva nace
+    # declarándose en cadencias.json; si falta, queda asentado).
+    chequeos["cadencias"] = {"fuente": MANIFIESTO_FUENTE,
+                             "superficies": len(SUPERFICIES),
+                             "hoy_en": HOY_EN_CFG}
+    if MANIFIESTO_FUENTE != "manifiesto":
+        avisos.append("Manifiesto de cadencias (.github/cadencias.json) no legible: corrida con valores de respaldo")
+    sin_declarar = [n for n in _RESPALDO_SUPERFICIES if n not in SUPERFICIES]
+    if sin_declarar:
+        avisos.append(f"Superficies sin declarar en el manifiesto de cadencias: {sin_declarar}")
 
     # (3) Rutas internas e imágenes locales
     ref_re = re.compile(r'(?:href|src)\s*=\s*"([^"#]+)"')
@@ -330,9 +378,17 @@ def main():
         avisos.append(f"Enlaces externos muertos: {len(ext_muertos)} "
                       f"de {revisados} revisados")
 
-    # (2b) «Hoy en…»: ≥3 piezas de HOY por tema (mecánico)
+    # (2b) «Hoy en…»: ≥min_piezas piezas de HOY por tema (mecánico).
+    # VENTANA DEL PRODUCTOR (manifiesto de cadencias, Omega 2.0
+    # punto 5): el productor junta sus piezas en la mañana — el
+    # 20 dic a las 06:29 iban 0/3 y a las 07:38 ya 5/7 temas; medir
+    # contra el reloj en vez de contra su ventana era un falso
+    # crítico estructural de cada mañana. Antes de la hora exigible
+    # del manifiesto, incompleto = AVISO; desde esa hora, = CRÍTICO.
     he = {}
     th = RAIZ / "temas-hoy.json"
+    _min_he = HOY_EN_CFG["min_piezas"]
+    _exigible = ahora.astimezone(MX).hour >= HOY_EN_CFG["exigible_desde_hora_mx"]
     if th.exists():
         try:
             thd = json.loads(th.read_text(encoding="utf-8"))
@@ -340,13 +396,18 @@ def main():
                 items = ((thd.get("temas") or {}).get(tema) or {}).get("piezas") or []
                 n_hoy = len(items) if thd.get("fecha") == hoy_mx else 0
                 he[tema] = n_hoy
-                if thd.get("fecha") != hoy_mx or n_hoy < 3:
-                    criticos.append(f"Hoy en… incompleto: {tema} con {n_hoy}/3 piezas de hoy (sello temas-hoy: {thd.get('fecha')})")
+                if thd.get("fecha") != hoy_mx or n_hoy < _min_he:
+                    msg_he = f"Hoy en… incompleto: {tema} con {n_hoy}/{_min_he} piezas de hoy (sello temas-hoy: {thd.get('fecha')})"
+                    if _exigible:
+                        criticos.append(msg_he)
+                    else:
+                        avisos.append(msg_he + " — en ventana del productor (aún no exigible)")
         except Exception as e:
             criticos.append(f"temas-hoy.json no parsea en el centinela: {str(e)[:60]}")
     else:
         criticos.append("temas-hoy.json AUSENTE: «Hoy en…» sin productor")
     chequeos["hoy_en"] = he
+    chequeos["hoy_en_exigible"] = _exigible
 
     # (2c) termometros.json: sello mixto entre bloques
     tp = RAIZ / "termometros.json"
