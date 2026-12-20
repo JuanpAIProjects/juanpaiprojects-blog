@@ -101,6 +101,19 @@ export async function handler(event) {
     return json(200, { ok: true, nuevos: 0, sembrado: true });
   }
   const yaAnunciadas = new Set(JSON.parse(previo));
+  // MODO DESANUNCIAR (admin, con la misma llave): saca UNA url del estado
+  // de anunciadas para que la cadena la anuncie cuando le toque. Nació el
+  // 20 dic 2026 para reparar el daño de la resurrección de la cadena: la
+  // primera corrida viva tras la caída (sin la puerta de estreno aún en
+  // producción) anunció 5 posts de golpe, incluidos dos episodios PASÓ ASÍ
+  // antes de su estreno; desanunciar esos dos deja que el barrido los
+  // anuncie a su hora exacta, como manda la regla.
+  if (qs.modo === 'desanunciar' && qs.url) {
+    const antes = yaAnunciadas.size;
+    yaAnunciadas.delete(qs.url);
+    await estado.set('ultimo-post', JSON.stringify(urls.filter((u) => yaAnunciadas.has(u))));
+    return json(200, { ok: true, desanunciar: qs.url, estaba: antes !== yaAnunciadas.size });
+  }
   const sinAnunciar = posts.filter((p) => p && typeof p.url === 'string' && !yaAnunciadas.has(p.url));
   // PUERTA DE ESTRENO (20 dic 2026, regla de Juanpa del 19 dic: ningún
   // anuncio de un episodio antes de su estreno, en NINGUNA superficie —
