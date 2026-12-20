@@ -36,12 +36,17 @@ const TOPE_PREGUNTA = 300;
 const TOPE_VISITANTE_HORA = 5;
 const TOPE_POR_VISITANTE_DIA = 20;
 const TOPE_IA_DIA = Number(process.env.PREGUNTALE_TOPE_IA_DIA || 200);
-// Modelo verificado EN VIVO el 20 dic 2026 por el conector de la casa:
-// gemini-flash-latest devolvió 503 (saturación del nivel gratis, el estado
-// conocido desde noviembre) y gemini-2.5-flash-lite respondió al instante.
-// Si el principal cae con 429/503 se intenta el respaldo una sola vez.
-const MODELO = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
-const MODELO_RESPALDO = 'gemini-2.5-flash';
+// MODELOS (corregido en la activación, 20 dic 2026): la llave de la casa
+// (vieja) sí ve gemini-2.5-flash-lite/flash, pero la llave NUEVA que
+// Juanpa creó para Netlify es de «usuario nuevo» y Google le cierra los
+// 2.5: 404 «This model models/gemini-2.5-flash is no longer available
+// to new users». Los modelos para llaves nuevas son la serie 3:
+// principal gemini-3.1-flash-lite, respaldo gemini-3-flash-preview, y
+// el respaldo corre ante CUALQUIER error del principal. Con la llave
+// vieja del conector, gemini-flash-latest daba 503 por saturación del
+// nivel gratis (el estado conocido desde noviembre).
+const MODELO = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+const MODELO_RESPALDO = 'gemini-3-flash-preview';
 
 const json = (statusCode, obj) => ({
   statusCode,
