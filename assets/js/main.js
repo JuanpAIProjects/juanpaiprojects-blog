@@ -1233,15 +1233,24 @@
   // Y por la puerta de estreno, y pinta tarjetas HORIZONTALES de
   // carril como las demás secciones (miniatura recortada a la
   // izquierda, chip, título y fecha de estreno): escaneable, jamás
-  // el frame vertical completo ni un muro. Sin episodios
-  // ESTRENADOS, la sección entera no nace (ni su cabecera).
+  // el frame vertical completo ni un muro.
+  // LA SECCIÓN VIVE SIEMPRE (corrección de Juanpa, 19 dic 21:07:
+  // «no encuentro por ningún lado el paso así… una sección que no
+  // se puede encontrar no existe»): la cabecera de la serie — con
+  // su horario «lunes, miércoles y domingo, 19:30» — se muestra
+  // haya o no episodios estrenados. La puerta de estreno bloquea
+  // SOLO las tarjetas y los enlaces de episodios sin estrenar,
+  // nunca la existencia de la sección. Sin estrenados, el carril
+  // queda vacío y oculto bajo la cabecera.
   function pintarPasoAsi(posts) {
     var sec = document.getElementById("paso-asi");
     var carril = document.getElementById("paso-asi-carril");
     if (!sec || !carril || !Array.isArray(posts)) return;
+    sec.hidden = false;
     var ahora = new Date();
     var eps = posts.filter(function (p) { return p && p.serie === "PASÓ ASÍ" && episodioEstrenado(p, ahora); });
-    if (!eps.length) return;
+    if (!eps.length) { carril.innerHTML = ""; carril.style.display = "none"; return; }
+    carril.style.display = "";
     carril.innerHTML = eps.map(function (p) {
       var fp = partirFecha(p.estreno || p.fecha);
       var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
