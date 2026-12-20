@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-20",
- "generado": "2026-12-20 01:27 CST",
+ "generado": "2026-12-20 03:10 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "temas": {
@@ -40,7 +40,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Tip del día · Banco de la casa",
      "dominio": "juanpaiprojects.com",
-     "hora": "01:27",
+     "hora": "03:10",
      "fecha": "2026-12-20",
      "resumen": "Aporta una cantidad fija cada mes, aunque sea chica: con los años, el tiempo aporta más que el monto. Contenido educativo; no es recomendación de inversión."
     },
@@ -50,7 +50,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Banco de la casa",
      "dominio": "juanpaiprojects.com",
-     "hora": "01:27",
+     "hora": "03:10",
      "fecha": "2026-12-20",
      "resumen": "Dibuja tu mes en un papel: qué entra, qué sale y en qué fecha. Mucha gente no gana poco: tiene las fechas desordenadas."
     },
@@ -60,7 +60,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Banco de la casa",
      "dominio": "juanpaiprojects.com",
-     "hora": "01:27",
+     "hora": "03:10",
      "fecha": "2026-12-20",
      "resumen": "Dos personas con el mismo ingreso pagan impuestos distintos según cómo lo reciben. Conoce tu régimen y consulta a tu fiscal: la estructura es parte del rendimiento."
     }
@@ -74,7 +74,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Principio del día · Los 20 lemas",
      "dominio": "juanpaiprojects.com",
-     "hora": "01:27",
+     "hora": "03:10",
      "fecha": "2026-12-20",
      "resumen": "No confíes en tus ganas: construye el sistema (rutina, lista, recordatorio) que avanza aunque un día no tengas energía."
     },
@@ -84,7 +84,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Los 20 lemas",
      "dominio": "juanpaiprojects.com",
-     "hora": "01:27",
+     "hora": "03:10",
      "fecha": "2026-12-20",
      "resumen": "En personas y en proyectos: pocos y reales valen más que muchos y de compromiso. Cuida la lista corta."
     },
@@ -94,7 +94,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Los 20 lemas",
      "dominio": "juanpaiprojects.com",
-     "hora": "01:27",
+     "hora": "03:10",
      "fecha": "2026-12-20",
      "resumen": "Si una decisión solo se sostiene porque otros la aplauden, no es tuya. Optimiza para tu criterio, no para la tribuna."
     }
@@ -104,22 +104,22 @@
  "fallos": [
   {
    "tema": "ia",
-   "piezas_hoy": 0,
+   "piezas_hoy": 1,
    "intento": {
     "consultas": [
      "https://news.google.com/rss/search?q=%22inteligencia%20artificial%22%20OR%20OpenAI%20OR%20Anthropic%20OR%20Nvidia%20OR%20Gemini%20OR%20Claude%20IA%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
      "https://news.google.com/rss/search?q=%22artificial%20intelligence%22%20OR%20OpenAI%20OR%20Anthropic%20OR%20Nvidia%20OR%20AI%20chips%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
      "https://news.google.com/rss/search?q=inteligencia%20artificial%20OR%20OpenAI%20OR%20Nvidia%20OR%20Anthropic%20site%3Atechcrunch.com%20OR%20site%3Atheverge.com%20OR%20site%3Awired.com%20OR%20site%3Abloomberg.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
     ],
-    "items_hoy": 0,
+    "items_hoy": 2,
     "errores": [],
     "rutas": {
      "google-news": {
-      "items_hoy": 0,
+      "items_hoy": 2,
       "errores": []
      },
      "ruta32-dominio": {
-      "items_hoy": 0,
+      "items_hoy": 2,
       "errores": []
      },
      "ruta33-cnbc": {
