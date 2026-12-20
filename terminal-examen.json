@@ -2,15 +2,89 @@
  "nota": "Semilla del examen de la casa para La Terminal. SOLO trae lo que la casa ya hace público en sus piezas: calificación, pruebas que pasa y fecha del cálculo. Los umbrales y el método jamás viven aquí. Se actualiza a mano, en la misma pasada, cada vez que el examen de un residente se recalcula (job semanal de JUANPANALISIS o radar de reportes). Fuente de esta siembra: examen v2 calculado el 13 dic 2026 desde los reportes oficiales ante la SEC; SPCX sin examen (sin estados anuales públicos para calificar) y los tres fondos (ETF) fuera del examen de empresas.",
  "actualizado": "2026-12-13",
  "examenes": {
-  "NVDA": {"estado": "vigente", "calificacion": 100, "pruebas": "10/10", "fecha": "2026-12-13", "pieza": {"titulo": "El reporte completo de NVIDIA (PDF)", "url": "/juanpanalisis-reportes/2026-12-12-NVDA.pdf", "fecha": "2026-12-12"}},
-  "META": {"estado": "vigente", "calificacion": 100, "pruebas": "10/10", "fecha": "2026-12-13", "pieza": {"titulo": "El reporte completo de Meta Platforms (PDF)", "url": "/juanpanalisis-reportes/2026-12-18-META.pdf", "fecha": "2026-12-18"}},
-  "GOOGL": {"estado": "vigente", "calificacion": 100, "pruebas": "10/10", "fecha": "2026-12-13", "pieza": null},
-  "TSM": {"estado": "vigente", "calificacion": 100, "pruebas": "10/10", "fecha": "2026-12-13", "pieza": null},
-  "WMT": {"estado": "vigente", "calificacion": 90, "pruebas": "9/10", "fecha": "2026-12-13", "pieza": null},
-  "APP": {"estado": "vigente", "calificacion": 55, "pruebas": "5/10", "fecha": "2026-12-13", "pieza": {"titulo": "7 lentes para leer una gráfica: AppLovin, el precio decide", "url": "/posts/2026-12-20-7-lentes-leer-una-grafica.html", "fecha": "2026-12-20"}},
-  "SPCX": {"estado": "sin_examen", "motivo_es": "Sin examen vigente: todavía no hay estados anuales públicos con los que calificarla.", "motivo_en": "No current exam: there are no public annual statements to grade it with yet.", "pieza": null},
-  "QTUM": {"estado": "sin_examen", "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.", "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.", "pieza": null},
-  "URNM": {"estado": "sin_examen", "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.", "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.", "pieza": null},
-  "CIBR": {"estado": "sin_examen", "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.", "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.", "pieza": null}
+  "NVDA": {
+   "estado": "vigente",
+   "calificacion": 100,
+   "pruebas": "10/10",
+   "fecha": "2026-12-13",
+   "pieza": {
+    "titulo": "El reporte completo de NVIDIA (PDF)",
+    "url": "/juanpanalisis-reportes/2026-12-12-NVDA.pdf",
+    "fecha": "2026-12-12",
+    "titulo_en": "The full NVIDIA report (PDF)"
+   }
+  },
+  "META": {
+   "estado": "vigente",
+   "calificacion": 100,
+   "pruebas": "10/10",
+   "fecha": "2026-12-13",
+   "pieza": {
+    "titulo": "El reporte completo de Meta Platforms (PDF)",
+    "url": "/juanpanalisis-reportes/2026-12-18-META.pdf",
+    "fecha": "2026-12-18",
+    "titulo_en": "The full Meta Platforms report (PDF)"
+   }
+  },
+  "GOOGL": {
+   "estado": "vigente",
+   "calificacion": 100,
+   "pruebas": "10/10",
+   "fecha": "2026-12-13",
+   "pieza": null
+  },
+  "TSM": {
+   "estado": "vigente",
+   "calificacion": 100,
+   "pruebas": "10/10",
+   "fecha": "2026-12-13",
+   "pieza": null
+  },
+  "WMT": {
+   "estado": "vigente",
+   "calificacion": 90,
+   "pruebas": "9/10",
+   "fecha": "2026-12-13",
+   "pieza": null
+  },
+  "APP": {
+   "estado": "vigente",
+   "calificacion": 55,
+   "pruebas": "5/10",
+   "fecha": "2026-12-13",
+   "pieza": {
+    "titulo": "7 lentes para leer una gráfica: AppLovin, el precio decide",
+    "url": "/posts/2026-12-20-7-lentes-leer-una-grafica.html",
+    "fecha": "2026-12-20",
+    "titulo_en": "7 lenses for reading a chart: AppLovin, price decides"
+   }
+  },
+  "SPCX": {
+   "estado": "sin_examen",
+   "motivo_es": "Sin examen vigente: todavía no hay estados anuales públicos con los que calificarla.",
+   "motivo_en": "No current exam: there are no public annual statements to grade it with yet.",
+   "pieza": null
+  },
+  "QTUM": {
+   "estado": "sin_examen",
+   "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.",
+   "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.",
+   "pieza": null,
+   "nombre_en": "Defiance quantum ETF"
+  },
+  "URNM": {
+   "estado": "sin_examen",
+   "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.",
+   "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.",
+   "pieza": null,
+   "nombre_en": "Sprott uranium ETF"
+  },
+  "CIBR": {
+   "estado": "sin_examen",
+   "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.",
+   "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.",
+   "pieza": null,
+   "nombre_en": "First Trust cybersecurity ETF"
+  }
  }
 }
