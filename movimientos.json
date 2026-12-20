@@ -1,96 +1,42 @@
 {
- "generado": "2026-12-18",
- "hora": "21:32",
+ "generado": "2026-12-20",
+ "hora": "16:57",
  "sesion": "2026-12-18",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-18",
- "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Con mezcla garantizada: al menos 2 ganadoras y 2 perdedoras si las listas las traen.",
- "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias y perfiles de Finnhub",
+ "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
+ "puerta": "10 empresas con noticia verificada del día; 43 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "ROIV",
-   "nombre": "Roivant Sciences Ltd",
-   "precio": 41.68,
-   "variacion_dia_pct": -1.47,
-   "volumen": 136768000,
-   "volumen_promedio_20d": 7755800,
-   "volumen_relativo": 17.63,
+   "simbolo": "MOS",
+   "nombre": "Mosaic Co",
+   "precio": 21.41,
+   "variacion_dia_pct": 3.83,
+   "volumen": 106586200,
+   "volumen_promedio_20d": 7951375,
+   "volumen_relativo": 13.4,
    "sparkline": [
-    43.94,
-    43.53,
-    42.48,
-    42.3,
-    41.68
+    20.87,
+    20.84,
+    20.88,
+    20.62,
+    21.41
    ],
-   "score": 63.19,
+   "score": 63.04,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: cae 1.47% con un volumen de 17.63× su promedio de 20 días. El mercado en conjunto va +1.15% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.83% en la sesión, con volumen de 13.4× su promedio de 20 días.",
+    "fuente": "marketscreener.com",
+    "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNT0pIREY5cjRVUXNDbGlDRDQyc3JLSk1JanN0bU5ObzRIUlU0cWtNX240Z0Y3QmJDMzVaNm5xM1M2UjBwMTFjYlFCc1JLa20wNnYxRFZUeTIwV3RUb2dEc0ZtdEtNVE1sVXpnUTVOVUNMQmpaV3FMS2VIczEwbm9IYi10M3V6LVNTSjBKeHVJdmVkWTVGcU00eWFfZHJLaXlpSlNQUWVrVWcxVTRIdGxwOWlpdXdjRHY4NldRZWxBNWpUc1pqMXg2b3VoVU9rY0lqYzJ4TDdTSVMzV3duZkZ2T3pyRkVNNy1DY1U3QTg2MVcycHJsSjVDMzkzMkVmYUFIZDF6T01mLVV6bGg2bUtzdHhmR1g1NHkwU0p4ZEV1NWZBelE?oc=5"
    },
-   "que_hace": "Roivant Sciences Ltd: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Mosaic Co: empresa del sector de industria química que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "ANT",
-   "nombre": "Anthropic, PBC",
-   "precio": 155.07,
-   "variacion_dia_pct": 12.78,
-   "volumen": 564064700,
-   "volumen_promedio_20d": 221710600,
-   "volumen_relativo": 2.54,
-   "sparkline": [
-    123.21,
-    129.22,
-    131.4,
-    137.5,
-    155.07
-   ],
-   "score": 61.8,
-   "listas": [
-    "most_actives",
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 12.78% con un volumen de 2.54× su promedio de 20 días. El mercado en conjunto va +1.15% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Anthropic, PBC: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 3,
-   "simbolo": "LBTYB",
-   "nombre": "Liberty Global Ltd",
-   "precio": 17.0,
-   "variacion_dia_pct": 22.3,
-   "volumen": 32700,
-   "volumen_promedio_20d": 7335,
-   "volumen_relativo": 4.46,
-   "sparkline": [
-    12.7,
-    12.68,
-    13.2,
-    13.9,
-    17.0
-   ],
-   "score": 58.66,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 22.30% con un volumen de 4.46× su promedio de 20 días. El mercado en conjunto va +1.15% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Liberty Global Ltd: empresa del sector de telecomunicaciones que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 4,
    "simbolo": "BB",
    "nombre": "BlackBerry Ltd",
    "precio": 12.72,
@@ -107,18 +53,17 @@
    ],
    "score": 57.79,
    "listas": [
-    "most_actives",
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 8.63% con un volumen de 5.01× su promedio de 20 días. El mercado en conjunto va +1.15% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 8.63% en la sesión, con volumen de 5.0× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQV190aUotWnI5bEV1UUw0TnNkNkZfbktXenFNOG5wRDk0Y2x4aExEX216aTUwUjZfR2lOZ2ZGbVhNbWxkSG1POTdRUlhJMy1sdzctQkdkX2dMMmhhWHZzQWRXM0RwUnU0M242dDNpLWNnTEh0SlFkcUlBQVF0dkotdEhRcGpIV2tTc25OY3VSR2hfaDBZcFNVU3E0VUhMck8wQlVqSFUxanZEa01DV3ZQN3JSSExwZEVKazRqeFJyN09YLVZyc0VLTHY1WXhPQnlDSWVWMG56bGw?oc=5"
    },
    "que_hace": "BlackBerry Ltd: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 5,
+   "rango": 3,
    "simbolo": "GM",
    "nombre": "General Motors Co",
    "precio": 85.1,
@@ -138,146 +83,200 @@
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 2.08% con un volumen de 11.35× su promedio de 20 días. El mercado en conjunto va +1.15% hoy: buena parte de este movimiento es arrastre general, no una historia propia de la empresa.",
-    "fuente": null,
-    "url": null
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 2.08% en la sesión, con volumen de 11.3× su promedio de 20 días.",
+    "fuente": "Kotak Neo",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1aS2p2NzIwb1RQTzFFVS16WUUtcXhkTVhQYWNkMWxIT0g2Nk5wTEtXRjlzTzdrZTVVNU1sSDVxOTN3ZXJWTUtBcmNZMER0QmRiQUkzWno5NERsRGVsdGZtRnhTRk5XanlsQ1ZzN3UwQ004Um5hOXdwYQ?oc=5"
    },
    "que_hace": "General Motors Co: empresa del sector de industria automotriz que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
-   "simbolo": "RGTI",
-   "nombre": "Rigetti Computing, Inc.",
-   "precio": 13.21,
-   "variacion_dia_pct": 17.42,
-   "volumen": 36510700,
-   "volumen_promedio_20d": 23168050,
-   "volumen_relativo": 1.58,
+   "rango": 4,
+   "simbolo": "AAPL",
+   "nombre": "Apple Inc.",
+   "precio": 337.76,
+   "variacion_dia_pct": 2.75,
+   "volumen": 146100300,
+   "volumen_promedio_20d": 44195555,
+   "volumen_relativo": 3.31,
    "sparkline": [
-    9.98,
-    10.69,
-    10.42,
-    11.25,
-    13.21
+    332.67,
+    327.68,
+    326.57,
+    328.73,
+    337.76
    ],
-   "score": 56.53,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 17.42% con un volumen de 1.58× su promedio de 20 días. El mercado en conjunto va +1.15% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Construye computadoras cuánticas superconductoras para gobiernos y empresas."
-  },
-  {
-   "rango": 7,
-   "simbolo": "KMB",
-   "nombre": "Kimberly-Clark Corporation",
-   "precio": 102.83,
-   "variacion_dia_pct": 0.53,
-   "volumen": 76403800,
-   "volumen_promedio_20d": 6202265,
-   "volumen_relativo": 12.32,
-   "sparkline": [
-    104.47,
-    103.66,
-    102.38,
-    102.29,
-    102.83
-   ],
-   "score": 55.93,
+   "score": 45.5,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 0.53% con un volumen de 12.32× su promedio de 20 días. El mercado en conjunto va +1.15% hoy: buena parte de este movimiento es arrastre general, no una historia propia de la empresa.",
-    "fuente": null,
-    "url": null
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 2.75% en la sesión, con volumen de 3.3× su promedio de 20 días.",
+    "fuente": "The Motley Fool",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPV3ZPS1BrbDRuNWxsczRWaTNDNzF4V1lWdEUzQXRLaXlkMXI4SWVIZjU5YjF4MGhHMmFIQTVHRGFHQVpPdVN0YlBjaEc3eTd0aE1qOXBaYndYaVF4eGlaM0xydVdjMWJMdDRZcVZ6M21VUmJ2SXRzajlfeXJiSXZWQmlTUkhHeFBjZVZwSFZpWmptNFQ2eTVEZWpPckI1NGs3NmxjY2V0ZTJ5UkJMYjNRQlRqSV9UOVpBVWVTSFZLYTgwdnlFemVYaQ?oc=5"
    },
-   "que_hace": "Kimberly-Clark Corporation: empresa del sector de consumer products que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Vende el iPhone y un ecosistema de servicios (App Store, iCloud, Apple Music) a más de dos mil millones de dispositivos."
   },
   {
-   "rango": 8,
-   "simbolo": "DAN",
-   "nombre": "Dana Inc",
-   "precio": 20.95,
-   "variacion_dia_pct": 11.67,
-   "volumen": 7563800,
-   "volumen_promedio_20d": 1920265,
-   "volumen_relativo": 3.94,
+   "rango": 5,
+   "simbolo": "RHP",
+   "nombre": "Ryman Hospitality Properties Inc",
+   "precio": 125.45,
+   "variacion_dia_pct": -6.2,
+   "volumen": 1943300,
+   "volumen_promedio_20d": 594635,
+   "volumen_relativo": 3.27,
    "sparkline": [
-    18.7,
-    18.22,
-    19.37,
-    18.76,
-    20.95
+    135.65,
+    133.04,
+    128.38,
+    133.74,
+    125.45
    ],
-   "score": 54.2,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 11.67% con un volumen de 3.94× su promedio de 20 días. El mercado en conjunto va +1.15% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Dana Inc: empresa del sector de auto components que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 9,
-   "simbolo": "CCL",
-   "nombre": "Carnival Corporation Ltd",
-   "precio": 31.25,
-   "variacion_dia_pct": 6.51,
-   "volumen": 75417200,
-   "volumen_promedio_20d": 16198935,
-   "volumen_relativo": 4.66,
-   "sparkline": [
-    28.42,
-    28.31,
-    28.68,
-    29.34,
-    31.25
-   ],
-   "score": 53.87,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Sin noticia confirmada hoy en las fuentes de la casa, y aun así se mueve fuerte: sube 6.51% con un volumen de 4.66× su promedio de 20 días. El mercado en conjunto va +1.15% hoy, así que esto es movimiento propio: cuando una acción se mueve así, con este volumen y sin titular público, suele haber posicionamiento fuerte detrás. La casa lo deja en vigilancia con los datos a la vista — no inventa la causa.",
-    "fuente": null,
-    "url": null
-   },
-   "que_hace": "Carnival Corporation Ltd: empresa del sector de hotels, restaurants & leisure que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 10,
-   "simbolo": "PRAX",
-   "nombre": "Praxis Precision Medicines, Inc.",
-   "precio": 314.19,
-   "variacion_dia_pct": -13.1,
-   "volumen": 2346000,
-   "volumen_promedio_20d": 723735,
-   "volumen_relativo": 3.24,
-   "sparkline": [
-    363.1,
-    388.65,
-    355.35,
-    361.55,
-    314.19
-   ],
-   "score": 51.15,
+   "score": 39.79,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "3 Trending Stocks Analysts Are Watching Today, December 18",
-    "fuente": "Yahoo",
-    "url": null
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 6.20% en la sesión, con volumen de 3.3× su promedio de 20 días.",
+    "fuente": "extraETF",
+    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBySDZfbURMRWpBempZX1JiTzNQUERFMmRSS0Z1ZkdxZUxabjhjU0VkZzhaZTQ2LW5OUjYwVG9yRTBBU0pWQ0pZYml6SE12YjJXeUtkb2VDRW5PWHNBbzk0?oc=5"
    },
-   "que_hace": "Praxis Precision Medicines, Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Ryman Hospitality Properties Inc: empresa del sector de bienes raíces que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 6,
+   "simbolo": "CORZ",
+   "nombre": "Core Scientific Inc",
+   "precio": 11.96,
+   "variacion_dia_pct": 8.24,
+   "volumen": 22757400,
+   "volumen_promedio_20d": 16272765,
+   "volumen_relativo": 1.4,
+   "sparkline": [
+    10.26,
+    10.41,
+    10.71,
+    11.05,
+    11.96
+   ],
+   "score": 39.25,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 8.24% en la sesión, con volumen de 1.4× su promedio de 20 días.",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcmdmWWUxVk9ZTk05dUtlZGV5Rk1MdU1EdmtWeGxpMER3dU1oby04N2o2ZExFMmVzRTVwNDEzeDhaMk8yUElXc0s2ZnFQSy14Y1BKcG9UUG5tenlhNkpWaEJZQ2dyVUd0ckxoSlBaNkFrNWxUWmVDRHJXUUE2cWYyV1FZTDhubWpsaU9QcTVWbDliaV9X?oc=5"
+   },
+   "que_hace": "Core Scientific Inc: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "BRVE",
+   "nombre": "Braveheart Bio, Inc.",
+   "precio": 37.07,
+   "variacion_dia_pct": -7.14,
+   "volumen": 1841100,
+   "volumen_promedio_20d": 757275,
+   "volumen_relativo": 2.43,
+   "sparkline": [
+    34.26,
+    31.93,
+    35.24,
+    39.92,
+    37.07
+   ],
+   "score": 37.61,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Braveheart Bio Share News - Latest Updates, Live News & More - scanx.trade",
+    "fuente": "scanx.trade",
+    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TZnhNUlp5d3YxeDdkdTFGeTJpLUMyWEhfRGYzZU81QWRpMzhoOVI1empfN1piandDU1lIdUVNRDhyYml1TTBTN3VkLXFzWUFiZ3lNMjk2ZDhWWWpzWE9uR25IOE44LUJo?oc=5"
+   },
+   "que_hace": "Braveheart Bio, Inc.: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "IREN",
+   "nombre": "IREN Limited",
+   "precio": 14.18,
+   "variacion_dia_pct": 7.51,
+   "volumen": 83307800,
+   "volumen_promedio_20d": 84042220,
+   "volumen_relativo": 0.99,
+   "sparkline": [
+    11.54,
+    11.84,
+    12.29,
+    13.19,
+    14.18
+   ],
+   "score": 37.3,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 7.51% en la sesión, con volumen de 1.0× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQV190aUotWnI5bEV1UUw0TnNkNkZfbktXenFNOG5wRDk0Y2x4aExEX216aTUwUjZfR2lOZ2ZGbVhNbWxkSG1POTdRUlhJMy1sdzctQkdkX2dMMmhhWHZzQWRXM0RwUnU0M242dDNpLWNnTEh0SlFkcUlBQVF0dkotdEhRcGpIV2tTc25OY3VSR2hfaDBZcFNVU3E0VUhMck8wQlVqSFUxanZEa01DV3ZQN3JSSExwZEVKazRqeFJyN09YLVZyc0VLTHY1WXhPQnlDSWVWMG56bGw?oc=5"
+   },
+   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
+  },
+  {
+   "rango": 9,
+   "simbolo": "ASTS",
+   "nombre": "AST SpaceMobile, Inc.",
+   "precio": 28.12,
+   "variacion_dia_pct": 8.32,
+   "volumen": 18589800,
+   "volumen_promedio_20d": 15686040,
+   "volumen_relativo": 1.19,
+   "sparkline": [
+    23.43,
+    22.98,
+    23.02,
+    25.96,
+    28.12
+   ],
+   "score": 36.93,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "ASTS: AST SpaceMobile Inc. filed SEC Form 8-K: Leadership Update - Quantisnow",
+    "fuente": "Quantisnow",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMXAxb1FsN3dTMDRrbmVrWURDM3haT3NBV0Y0dS1kTnRWUDBKeXFSeVFpTUtSeG5lM0QyS29oQ3U5YURQTzBCb1l3cWt2ZXl0Q21GRVlfWndRMXF4T3FjV2pDSi1RSUs1TE8yeVdReUdGb0RNLWwtUC1Uak1waXRXak1YaDZrRUdON3R5RUdfRkQtTnFuY1FlQzZnS3ZZeWdy?oc=5"
+   },
+   "que_hace": "Busca dar internet satelital directo a celulares comunes desde el espacio."
+  },
+  {
+   "rango": 10,
+   "simbolo": "NVO",
+   "nombre": "Novo Nordisk A/S",
+   "precio": 38.49,
+   "variacion_dia_pct": -4.28,
+   "volumen": 20087600,
+   "volumen_promedio_20d": 10498625,
+   "volumen_relativo": 1.91,
+   "sparkline": [
+    39.51,
+    39.89,
+    39.61,
+    40.21,
+    38.49
+   ],
+   "score": 36.32,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Cae 4.28% en la sesión, con volumen de 1.9× su promedio de 20 días.",
+    "fuente": "Nasdaq",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSE5vYUNCQWkxSU9SN3ItUVdZUHRZTURIVnVuOF9xQVROTmtvczA3S2d5QlNmR2RWYUdQc084eHpUUVRVbmVraVNqaGNFQ3I4Z1R3d2dKU2RCMEI2d1lhVHY0WlNsQU9tX254N0pOcUxnNGg3Zl96U1ZhalAxZ1UwWFBHbTh2S3lRb2tySjZSUjhIcEZUS2dac1oxdnFLVzd2YWlEZV9NUXNLVW05dmFsUEdCalVfU0p2cEE?oc=5"
+   },
+   "que_hace": "Novo Nordisk A/S: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
   }
  ]
 }

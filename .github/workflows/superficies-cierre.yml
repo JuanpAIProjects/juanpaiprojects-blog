@@ -46,10 +46,22 @@ jobs:
         continue-on-error: true
         run: python3 generar-movimientos.py
 
+      # PUERTA EN LA RUTA (20 dic 2026): la puerta dentro del
+      # generador no bastó — el 19 dic otro escritor empujó
+      # movimientos.json con 6 movedoras de plantilla saltándose al
+      # productor. Esta puerta corre sobre el ARCHIVO que se va a
+      # commitear, venga de quien venga: omite y NOMBRA toda
+      # movedora sin porqué verificado (fuente + enlace, sin la
+      # plantilla «Sin noticia confirmada») y asienta el hallazgo en
+      # .github/movedoras-salud.json. Si todas caen, reprueba y el
+      # commit no corre.
+      - name: Puerta de movedoras sobre el archivo (omite y nombra sin-porqué)
+        run: python3 .github/scripts/puerta-movedoras.py
+
       - name: Commit de datos (solo si hay diff)
         if: always()
         run: |
-          git add movimientos.json animo.json
+          git add movimientos.json animo.json .github/movedoras-salud.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0

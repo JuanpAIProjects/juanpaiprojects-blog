@@ -754,7 +754,7 @@ def main():
                 noticia.pop("_titular"), sim,
                 c["variacion_dia_pct"], c["volumen_relativo"])
         url_n = noticia.get("url") or ""
-        if (noticia.get("texto") == SIN_NOTICIA
+        if (SIN_NOTICIA in (noticia.get("texto") or "")
                 or not noticia.get("fuente") or not url_n
                 or "finnhub.io" in url_n):
             rechazadas.append(sim)
