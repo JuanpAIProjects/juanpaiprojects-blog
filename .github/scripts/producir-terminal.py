@@ -72,6 +72,18 @@ def serie_1y(sym):
     return fechas, vals
 
 
+# CONTRASTE (orden transversal 20 dic 2026): el precio heredado de
+# tickers.json (endpoint de cotización de Yahoo, vía refrescar-
+# mercados) se contrasta en esta misma corrida contra el último
+# cierre de la serie diaria de Yahoo (endpoint de gráficos), que es
+# una llamada independiente: si difieren, la página lo declara
+# «DIFIERE — en revisión» en el renglón, no lo esconde.
+# La ruta Stooq se midió el 20 dic 2026 y se DESCARTÓ para esta
+# superficie: sus cierres EOD difieren de AMBOS endpoints de Yahoo
+# en 9 de 10 residentes (p. ej. NVDA 180.99 vs 141.22 del
+# 2026-12-18) — es otra vendimia de datos — y SPCX ni siquiera
+# cotiza ahí (devuelve N/D). Asentado en el tema de JUANPANALISIS.
+
 def main():
     tickers = json.loads((RAIZ / "tickers.json").read_text(encoding="utf-8"))
     semilla = json.loads((RAIZ / "terminal-examen.json").read_text(encoding="utf-8"))
@@ -105,6 +117,13 @@ def main():
         if not vals and sym in anterior:
             h = anterior[sym].get("historia") or {}
             fechas, vals = h.get("fechas", []), h.get("cierres", [])
+        contraste = None
+        if vals and t.get("precio") is not None:
+            dif = abs(vals[-1] - float(t["precio"]))
+            contraste = {"fuente": "Serie diaria de Yahoo (gráficos)",
+                         "fecha": fechas[-1], "cierre": vals[-1],
+                         "coincide": bool(dif <= max(0.02, 0.005 * float(t["precio"]))),
+                         "diferencia": round(dif, 2)}
         ex = examen_por.get(sym) or {"estado": "sin_examen",
                                      "motivo_es": "Sin examen vigente.",
                                      "motivo_en": "No current exam.",
@@ -119,6 +138,7 @@ def main():
             "variacion_dia_pct": t.get("variacion_dia_pct"),
             "cierre_anterior": t.get("cierre_anterior"),
             "fuente_precio": t.get("fuente") or "Yahoo Finance",
+            "contraste": contraste,
             "historia": {"fechas": fechas, "cierres": vals},
             "examen": ex,
         })
@@ -126,6 +146,7 @@ def main():
         print(f"ERROR: solo {len(residentes)}/10 residentes; no se escribe nada.")
         return 1
     salida = {
+        "productor": "Workflow Mercados vivos · refrescar-mercados.py (precio, vía tickers.json) + producir-terminal.py (gráfica y contraste)",
         "generado": ahora.strftime("%Y-%m-%d"),
         "hora": ahora.strftime("%H:%M"),
         "zona": "America/Mexico_City",

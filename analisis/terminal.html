@@ -48,7 +48,6 @@
 .term-reloj strong{color:var(--tinta)}
 @media (max-width:620px){.term-relojes{grid-template-columns:1fr}.term-tabla{font-size:.85rem}}
 </style>
-  <link rel="stylesheet" href="../assets/css/movimiento-superficies.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ico-periodico" viewBox="0 0 24 24">
@@ -266,9 +265,11 @@
 <script>
 (function(){
   var RAW='https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/terminal.json';
-  function fmtFecha(iso){ if(!iso) return ''; var p=iso.split('-'); var meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']; return parseInt(p[2],10)+' de '+meses[parseInt(p[1],10)-1]+' de '+p[0]; }
+  function esEn(){ return document.documentElement.getAttribute('data-lang')==='en'; }
+  function fmtFecha(iso){ if(!iso) return ''; var p=iso.split('-'); if(esEn()){ var m=['January','February','March','April','May','June','July','August','September','October','November','December']; return m[parseInt(p[1],10)-1]+' '+parseInt(p[2],10)+', '+p[0]; } var meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']; return parseInt(p[2],10)+' de '+meses[parseInt(p[1],10)-1]+' de '+p[0]; }
+  function nivelTxt(n){ if(!esEn()) return n||''; var mapa={'Cierre de la sesión regular':'Regular session close','Sesión extendida':'Extended session','Premercado':'Premarket','Sesión nocturna':'Overnight session','En la sesión':'In session'}; return mapa[n]||n||''; }
   function spark(cierres){
-    if(!cierres||cierres.length<2) return '<span class="term-meta">—</span>';
+    if(!cierres||cierres.length<2) return '<span class="term-meta">'+(esEn()?'No chart reading in this run; the dated price above still stands.':'Gráfica sin lectura en esta corrida; el precio fechado de arriba sigue en pie.')+'</span>';
     var w=180,h=44,min=Math.min.apply(null,cierres),max=Math.max.apply(null,cierres),rg=(max-min)||1;
     var pts=cierres.map(function(v,i){ return (i/(cierres.length-1)*w).toFixed(1)+','+(h-3-((v-min)/rg)*(h-6)).toFixed(1); }).join(' ');
     var sube=cierres[cierres.length-1]>=cierres[0];
@@ -279,7 +280,7 @@
   function pintar(d){
     var tb=document.getElementById('term-cuerpo'); if(!tb) return;
     var en=document.documentElement.getAttribute('data-lang')==='en';
-    document.getElementById('term-sello').textContent=(en?'Latest reading: ':'Última lectura: ')+fmtFecha(d.generado)+' · '+d.hora+' (Mexico City) — '+(en?d.retraso_en:d.retraso_es);
+    document.getElementById('term-sello').textContent=(en?'Latest reading: ':'Última lectura: ')+fmtFecha(d.generado)+' · '+d.hora+' (Mexico City) — '+(en?d.retraso_en:d.retraso_es)+(d.productor?' '+(en?'Producer: ':'Productor: ')+d.productor+'.':'');
     tb.innerHTML=d.residentes.map(function(r){
       var ex=r.examen||{};
       var examenHtml, piezaHtml;
@@ -290,9 +291,12 @@
       }
       if(ex.pieza){ piezaHtml='<a href="'+ex.pieza.url+'">'+ex.pieza.titulo+'</a><br><span class="term-meta">'+fmtFecha(ex.pieza.fecha)+'</span>'; }
       else { piezaHtml='<span class="term-meta">'+(en?'No exam piece published yet.':'Sin pieza del examen publicada todavía.')+'</span>'; }
-      var varTxt=(r.variacion_dia_pct==null)?'—':((r.variacion_dia_pct>0?'+':'')+String(r.variacion_dia_pct).replace('-','−')+'%');
+      var varTxt=(r.variacion_dia_pct==null)?('<span class="term-meta">'+(en?'No daily change published in this reading.':'Sin variación del día publicada en esta lectura.')+'</span>'):((r.variacion_dia_pct>0?'+':'')+String(r.variacion_dia_pct).replace('-','−')+'%');
+      var contrasteHtml='';
+      if(r.contraste){ contrasteHtml='<br><span class="term-meta">'+(en?'Cross-check (Yahoo daily series): $':'Contraste (serie diaria de Yahoo): $')+Number(r.contraste.cierre).toFixed(2)+' · '+fmtFecha(r.contraste.fecha)+' · '+(r.contraste.coincide?(en?'matches':'coincide'):(en?'DIFFERS — under review':'DIFIERE — en revisión'))+'</span>'; }
+      else { contrasteHtml='<br><span class="term-meta">'+(en?'No cross-check in this run: the chart did not load.':'Sin contraste en esta corrida: la gráfica no cargó.')+'</span>'; }
       return '<tr><td><strong>'+r.simbolo+'</strong><br><span class="term-meta">'+r.nombre+'</span></td>'
-        +'<td><span class="term-precio">$'+Number(r.precio).toFixed(2)+'</span><br><span class="term-meta">'+(r.precio_nivel||'')+' · '+fmtFecha(r.precio_fecha)+' '+r.precio_hora+' · '+r.fuente_precio+'</span></td>'
+        +'<td><span class="term-precio">$'+Number(r.precio).toFixed(2)+'</span><br><span class="term-meta">'+nivelTxt(r.precio_nivel)+' · '+fmtFecha(r.precio_fecha)+' '+r.precio_hora+' · '+r.fuente_precio+'</span>'+contrasteHtml+'</td>'
         +'<td>'+varTxt+'</td>'
         +'<td>'+spark(r.historia?r.historia.cierres:[])+'</td>'
         +'<td>'+examenHtml+'</td>'
@@ -303,6 +307,5 @@
     .catch(function(){ fetch('../terminal.json').then(function(r){ return r.json(); }).then(pintar).catch(function(){}); });
 })();
 </script>
-  <script src="../assets/js/movimiento-superficies.js?v=2" defer></script>
 </body>
 </html>
