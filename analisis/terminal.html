@@ -271,7 +271,8 @@
     var w=180,h=44,min=Math.min.apply(null,cierres),max=Math.max.apply(null,cierres),rg=(max-min)||1;
     var pts=cierres.map(function(v,i){ return (i/(cierres.length-1)*w).toFixed(1)+','+(h-3-((v-min)/rg)*(h-6)).toFixed(1); }).join(' ');
     var sube=cierres[cierres.length-1]>=cierres[0];
-    var color=sube?'#1E7A46':'#B3402A';
+    var oscuro=document.documentElement.getAttribute('data-tema')==='oscuro';
+    var color=oscuro?(sube?'#4CC38A':'#E0654A'):(sube?'#1E7A46':'#B3402A');
     return '<svg class="term-spark" width="180" height="44" viewBox="0 0 180 44" role="img" aria-label="Gráfica de un año"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6"/></svg>';
   }
   function pintar(d){
