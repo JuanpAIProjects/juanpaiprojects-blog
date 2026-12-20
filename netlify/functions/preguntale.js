@@ -180,6 +180,21 @@ async function blobs() {
     return null;
   }
 }
+// LECTURA FUERTE para límites y conteo (corrección del 20 dic 2026 tras
+// la ráfaga de prueba en producción): con la consistencia eventual de
+// Blobs, 7 llamadas seguidas se pisaron los contadores entre instancias
+// (preguntas sumó 3 de 7 y el freno por hora nunca se vio) — un límite
+// que una ráfaga evade no es límite. La lectura fuerte lee el primario;
+// si el entorno no la soporta (BlobsConsistencyError, el caso conocido
+// de push-avisar con connectLambda), se cae a la eventual y a memoria.
+async function leerFuerte(store, clave, respaldo) {
+  try {
+    const fuerte = getStore({ name: 'preguntale', consistency: 'strong' });
+    const v = await fuerte.get(clave, { type: 'json' });
+    if (v) return v;
+  } catch { /* cae a la lectura normal */ }
+  return leerClave(store, clave, respaldo);
+}
 async function leerClave(store, clave, respaldo) {
   if (store) {
     try {
@@ -297,7 +312,7 @@ export async function handler(event) {
   const dia = diaMX();
 
   if (event.httpMethod === 'GET' && qs.modo === 'salud') {
-    const conteo = normalizarConteo(await leerClave(store, 'conteo-' + dia, memoria.conteos));
+    const conteo = normalizarConteo(await leerFuerte(store, 'conteo-' + dia, memoria.conteos));
     const indice = await traerIndice(base);
     return json(200, {
       ok: true, fecha: dia, conteo,
@@ -324,18 +339,18 @@ export async function handler(event) {
   const ip = (event.headers && (event.headers['x-nf-client-connection-ip'] || event.headers['client-ip'] || '')) || '';
   const visitante = createHash('sha256').update(ip + '|' + dia).digest('hex').slice(0, 24);
   const claveLimite = 'limite-' + dia;
-  const limites = (await leerClave(store, claveLimite, memoria.limites)) || {};
+  const limites = (await leerFuerte(store, claveLimite, memoria.limites)) || {};
   limites[visitante] = (limites[visitante] || 0) + 1;
   await guardarClave(store, claveLimite, limites, memoria.limites);
   const claveLimiteHora = 'limite-hora-' + dia + '-' + horaMX();
-  const limitesHora = (await leerClave(store, claveLimiteHora, memoria.limites)) || {};
+  const limitesHora = (await leerFuerte(store, claveLimiteHora, memoria.limites)) || {};
   limitesHora[visitante] = (limitesHora[visitante] || 0) + 1;
   await guardarClave(store, claveLimiteHora, limitesHora, memoria.limites);
 
   const indice = await traerIndice(base);
   if (!indice) return json(502, { ok: false, error: 'El archivo no respondió' });
 
-  const conteo = normalizarConteo(await leerClave(store, 'conteo-' + dia, memoria.conteos));
+  const conteo = normalizarConteo(await leerFuerte(store, 'conteo-' + dia, memoria.conteos));
   conteo.preguntas += 1;
 
   const candidatas = recuperar(indice, pregunta);
@@ -362,7 +377,9 @@ export async function handler(event) {
       : limites[visitante] > TOPE_POR_VISITANTE_DIA ? 'limite-visitante' : 'cupo-dia';
     salida = respuestaBuscador(conSustancia, idioma, motivo);
   } else {
-    conteo.intentosGemini += 1;
+    // Los intentos cuentan solo cuando hay llave y la llamada sale de
+    // verdad: sin llave no se quema cupo de nadie.
+    if (process.env.GEMINI_API_KEY) conteo.intentosGemini += 1;
     let g = await preguntarGemini(pregunta, conSustancia, idioma);
     let cita = g.ok ? verificarCita(indice, g.cita_url, g.cita_fragmento) : null;
     if (g.ok && !cita) {
@@ -372,7 +389,7 @@ export async function handler(event) {
       const aviso = idioma === 'en'
         ? ' IMPORTANT: your previous fragment was NOT an exact copy from the text and was rejected. This time copy the first 80 characters of the Fragmento word for word.'
         : ' IMPORTANTE: tu fragmento anterior NO era copia exacta del texto y fue rechazado. Esta vez copia los primeros 80 caracteres del Fragmento palabra por palabra.';
-      conteo.intentosGemini += 1;
+      if (process.env.GEMINI_API_KEY) conteo.intentosGemini += 1;
       g = await preguntarGemini(pregunta, conSustancia, idioma, aviso);
       cita = g.ok ? verificarCita(indice, g.cita_url, g.cita_fragmento) : null;
     }
