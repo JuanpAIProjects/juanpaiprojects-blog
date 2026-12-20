@@ -377,7 +377,11 @@ async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
             { role: 'user', content: `Pregunta del lector: ${pregunta}\n\n${contexto}` },
           ],
           temperature: 0.2,
-          max_completion_tokens: 900,
+          max_completion_tokens: 2500,
+          reasoning_effort: 'low',
+          // gpt-oss razona antes de responder: esfuerzo bajo y techo amplio
+          // para que el razonamiento no se coma el presupuesto de la respuesta
+          // (con 900 tokens el contenido llegaba VACÍO, medido en vivo).
           // Sin response_format a propósito: gpt-oss en Groq valida la generación
           // contra ese modo y la reprueba (400 medido en vivo); manda la instrucción.
         }),

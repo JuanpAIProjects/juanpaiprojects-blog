@@ -379,7 +379,11 @@ async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
             { role: 'user', content: `Pregunta del lector: ${pregunta}\n\n${contexto}` },
           ],
           temperature: 0.2,
-          max_completion_tokens: 900,
+          max_completion_tokens: 2500,
+          reasoning_effort: 'low',
+          // gpt-oss razona antes de responder: esfuerzo bajo y techo amplio
+          // para que el razonamiento no se coma el presupuesto de la respuesta
+          // (con 900 tokens el contenido llegaba VACÍO, medido en vivo).
           // Sin response_format a propósito: gpt-oss en Groq valida la generación
           // contra ese modo y la reprueba (400 medido en vivo); manda la instrucción.
         }),
@@ -404,13 +408,13 @@ async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
       let parsed;
       try { parsed = JSON.parse(texto); } catch {
         const i = texto.indexOf('{'); const j = texto.lastIndexOf('}');
-        if (i < 0 || j <= i) return { ok: false, motivo: 'groq-formato [' + texto.replace(/[^a-zA-Z0-9 .,;:_{}-]/g, '').slice(0, 150) + ']' };
+        if (i < 0 || j <= i) return { ok: false, motivo: 'groq-formato' };
         parsed = JSON.parse(texto.slice(i, j + 1));
       }
-      if (!parsed || typeof parsed.respuesta !== 'string' || !parsed.respuesta.trim()) return { ok: false, motivo: 'groq-formato [' + texto.replace(/[^a-zA-Z0-9 .,;:_{}-]/g, '').slice(0, 150) + ']' };
+      if (!parsed || typeof parsed.respuesta !== 'string' || !parsed.respuesta.trim()) return { ok: false, motivo: 'groq-formato' };
       return { ok: true, respuesta: parsed.respuesta.trim().slice(0, 700), cita_url: parsed.cita_url, cita_fragmento: parsed.cita_fragmento };
-    } catch (e) {
-      return { ok: false, motivo: 'groq-error [' + String(e && e.message || '').slice(0, 120) + ']' };
+    } catch {
+      return { ok: false, motivo: 'groq-error' };
     }
   }
   return { ok: false, motivo: ultimoMotivoGroq || ('groq-' + ultimoStatus) };
