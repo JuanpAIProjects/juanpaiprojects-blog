@@ -101,13 +101,32 @@ export async function handler(event) {
     return json(200, { ok: true, nuevos: 0, sembrado: true });
   }
   const yaAnunciadas = new Set(JSON.parse(previo));
-  const nuevos = posts.filter((p) => p && typeof p.url === 'string' && !yaAnunciadas.has(p.url));
+  const sinAnunciar = posts.filter((p) => p && typeof p.url === 'string' && !yaAnunciadas.has(p.url));
+  // PUERTA DE ESTRENO (20 dic 2026, regla de Juanpa del 19 dic: ningún
+  // anuncio de un episodio antes de su estreno, en NINGUNA superficie —
+  // el push es una superficie): un post con `estreno` solo se anuncia
+  // cuando su fecha+hora de estreno (America/Mexico_City) ya llegó, igual
+  // que la puerta de listados de main.js. Los que esperan NO se marcan
+  // anunciados y el chequeo los reporta aparte (enEspera), para que el
+  // vigía de olas no los grite como FALTA: están retenidos a propósito y
+  // el barrido de 15 min los anuncia al llegar su hora.
+  const ahoraMx = (() => {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hourCycle: 'h23',
+    }).formatToParts(new Date());
+    const v = Object.fromEntries(partes.map((x) => [x.type, x.value]));
+    return `${v.year}-${v.month}-${v.day} ${v.hour}:${v.minute}`;
+  })();
+  const estrenado = (p) => !p.estreno || ahoraMx >= `${p.estreno} ${p.horaEstreno || '00:00'}`;
+  const nuevos = sinAnunciar.filter(estrenado);
+  const enEspera = sinAnunciar.filter((p) => !estrenado(p));
   if (modoChequeo) {
     // Solo lectura: nombra los pendientes SIN enviarlos y SIN tocar el estado.
-    console.log('push-avisar chequeo:', JSON.stringify({ nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url) }));
-    return json(200, { ok: true, chequeo: true, nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url) });
+    console.log('push-avisar chequeo:', JSON.stringify({ nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url), enEspera: enEspera.map((p) => p.url) }));
+    return json(200, { ok: true, chequeo: true, nuevos: nuevos.length, pendientes: nuevos.map((p) => p.url), enEspera: enEspera.map((p) => p.url) });
   }
-  if (!nuevos.length) return json(200, { ok: true, nuevos: 0 });
+  if (!nuevos.length) return json(200, { ok: true, nuevos: 0, enEspera: enEspera.length });
 
   webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:juanpaiprojects@gmail.com', process.env.VAPID_PUBLIC, process.env.VAPID_PRIVATE);
   const subs = getStore('push-subs');
@@ -152,5 +171,5 @@ export async function handler(event) {
     anunciados++;
     await estado.set('ultimo-post', JSON.stringify(urls.filter((u) => yaAnunciadas.has(u))));
   }
-  return json(200, { ok: true, nuevos: nuevos.length, anunciados, pendientes: nuevos.length - anunciados, suscriptores: lista.blobs.length, enviados, muertos, fallidos });
+  return json(200, { ok: true, nuevos: nuevos.length, anunciados, pendientes: nuevos.length - anunciados, enEspera: enEspera.length, suscriptores: lista.blobs.length, enviados, muertos, fallidos });
 }
