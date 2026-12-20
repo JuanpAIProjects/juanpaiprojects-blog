@@ -48,6 +48,7 @@
 .term-reloj strong{color:var(--tinta)}
 @media (max-width:620px){.term-relojes{grid-template-columns:1fr}.term-tabla{font-size:.85rem}}
 </style>
+  <link rel="stylesheet" href="../assets/css/movimiento-superficies.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ico-periodico" viewBox="0 0 24 24">
@@ -302,5 +303,6 @@
     .catch(function(){ fetch('../terminal.json').then(function(r){ return r.json(); }).then(pintar).catch(function(){}); });
 })();
 </script>
+  <script src="../assets/js/movimiento-superficies.js?v=1" defer></script>
 </body>
 </html>

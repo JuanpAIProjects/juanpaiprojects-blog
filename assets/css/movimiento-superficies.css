@@ -1,0 +1,63 @@
+/* CAPA DE MOVIMIENTO — SUPERFICIES NUEVAS (20 dic 2026)
+   Sobre EN VIVO, Conoce, PREGÚNTALE, Datos abiertos, La Terminal y la
+   banda EN VIVO de la portada. Reutiliza los tokens --mov-* de
+   estilos.css (sistema único de la casa, 14 dic 2026) y solo añade
+   --mov-paso (paso de cascada). SOLO transform/opacity: CLS = 0.
+   Sin JS no hay estado oculto (todo vive bajo html.mov-js) y con
+   prefers-reduced-motion la capa entera se apaga. Sin colores nuevos:
+   el contraste WCAG medido de cada superficie queda intacto. */
+:root { --mov-paso: 60ms; }
+
+/* Revelación al hacerse visible (la pone el JS, una sola vez) */
+html.mov-js .mov-revela {
+  opacity: 0; transform: translateY(14px);
+}
+html.mov-js .mov-revela.mov-visible {
+  opacity: 1; transform: none;
+  transition: opacity var(--mov-dur-entrada) var(--mov-ease-entrada),
+              transform var(--mov-dur-entrada) var(--mov-ease-entrada);
+  transition-delay: var(--mov-retraso, 0ms);
+}
+/* Revelación dramática: el cambio de AHORA en EN VIVO */
+html.mov-js .mov-revela-epica {
+  opacity: 0; transform: translateY(18px) scale(.995);
+}
+html.mov-js .mov-revela-epica.mov-visible {
+  opacity: 1; transform: none;
+  transition: opacity var(--mov-dur-lenta) var(--mov-ease-entrada),
+              transform var(--mov-dur-lenta) var(--mov-ease-entrada);
+}
+/* Llegada escalonada de filas/fichas pintadas por JS (EN VIVO,
+   PREGÚNTALE, Terminal): el JS marca el contenedor con .mov-lista
+   y cada hijo entra con su --mov-retraso. */
+html.mov-js .mov-lista > * {
+  animation: movEntraSuperficie var(--mov-dur-entrada) var(--mov-ease-entrada) both;
+  animation-delay: var(--mov-retraso, 0ms);
+}
+@keyframes movEntraSuperficie {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+/* Dato que cambió de verdad (Terminal: precio/sello con texto nuevo):
+   pulso de escala, sin tocar color ni fondo. */
+.mov-cambia { animation: movPulsoDato var(--mov-dur-lenta) var(--mov-ease) 1; }
+@keyframes movPulsoDato {
+  0% { transform: scale(1); } 35% { transform: scale(1.04); } 100% { transform: scale(1); }
+}
+/* PREGÚNTALE: espera REAL (solo mientras el botón está deshabilitado
+   porque la petición está en vuelo) y entrada de la salida. */
+.pg-boton[disabled] { animation: movEspera var(--mov-dur-lenta) ease-in-out infinite alternate; }
+@keyframes movEspera { from { opacity: .55; } to { opacity: .85; } }
+html.mov-js .pg-salida.mov-entra {
+  animation: movEntraSuperficie var(--mov-dur) var(--mov-ease-entrada) both;
+}
+/* Portada: la banda EN VIVO entra suave al hacerse visible */
+html.mov-js .banda-uh.mov-revela { transform: translateY(8px); }
+html.mov-js .banda-uh.mov-revela.mov-visible { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.mov-js .mov-revela, html.mov-js .mov-revela-epica { opacity: 1 !important; transform: none !important; }
+  html.mov-js .mov-revela.mov-visible, html.mov-js .mov-revela-epica.mov-visible { transition: none !important; }
+  html.mov-js .mov-lista > * { animation: none !important; }
+  .mov-cambia, .pg-boton[disabled], html.mov-js .pg-salida.mov-entra { animation: none !important; }
+}
