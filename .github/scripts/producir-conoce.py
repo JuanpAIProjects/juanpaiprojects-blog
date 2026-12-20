@@ -218,18 +218,11 @@ def main():
     # Sinergia: la página entra al índice de PREGÚNTALE como pieza citable.
     if INDICE.exists():
         idx = json.loads(INDICE.read_text(encoding="utf-8"))
-        # tituloEn se PRESERVA (corrección V3, 20 dic 2026): el productor
-        # del índice lo siembra con la ruta de traducción de la casa y la
-        # cara en inglés de PREGÚNTALE cita con él; reconstruir la entrada
-        # desde cero lo borraba en cada corrida y el conteo de la cabecera
-        # (conTituloEn/sinTituloEn) quedaba mentiroso.
-        previa = next((e for e in idx.get("entradas", []) if e.get("url") == URL_CONOCE), {})
         entradas = [e for e in idx.get("entradas", []) if e.get("url") != URL_CONOCE]
         fragmentos = [f"{f['nombre']}: {f['pitch']} {f['descripcion']} {f['capacidad']}"
                       for f in man["funciones"]]
         entradas.append({
             "titulo": "Conoce JUANPAI: todo lo que el ecosistema hace por ti",
-            "tituloEn": previa.get("tituloEn"),
             "fecha": man["actualizado"],
             "url": URL_CONOCE,
             "tema": "JUANPUNIVERSO",
@@ -238,9 +231,6 @@ def main():
         })
         idx["entradas"] = entradas
         idx["total"] = len(entradas)
-        if "conTituloEn" in idx:
-            idx["conTituloEn"] = sum(1 for e in entradas if e.get("tituloEn"))
-            idx["sinTituloEn"] = len(entradas) - idx["conTituloEn"]
         INDICE.write_text(json.dumps(idx, ensure_ascii=False, indent=1), encoding="utf-8")
         print(f"preguntale-indice.json: entrada Conoce presente (total {len(entradas)})")
     return 0

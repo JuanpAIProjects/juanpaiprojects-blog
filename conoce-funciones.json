@@ -72,14 +72,14 @@
    "nombre_en": "LIVE",
    "descripcion": "La parrilla viva del periódico: qué está saliendo ahora, qué sigue hoy, qué ya salió con su hora exacta y la frescura real de cada superficie, cada cosa con el sello de su propia fuente.",
    "descripcion_en": "The newspaper's live schedule: what is coming out now, what is next today, what already came out with its exact time and the real freshness of each surface, everything with its own source's stamp.",
-   "capacidad": "Entra y sabe en segundos qué hay nuevo, qué viene y qué tan fresco está cada dato — y cuántas personas están en el canal contigo en este momento.",
-   "capacidad_en": "Come in and know in seconds what is new, what is coming and how fresh every number is — and how many people are in the channel with you right now.",
+   "capacidad": "Entra y sabe en segundos qué hay nuevo, qué viene y qué tan fresco está cada dato — sin adivinar si la página está al día.",
+   "capacidad_en": "Come in and know in seconds what is new, what is coming and how fresh every number is — no guessing whether the page is up to date.",
    "pitch": "El periódico, en transmisión: siempre está pasando algo.",
    "pitch_en": "The newspaper, broadcasting: something is always happening.",
    "enlace": "https://juanpaiprojects.com/en-vivo",
    "boton": "Ver la parrilla en vivo",
    "boton_en": "See the live schedule",
-   "verificado": "2026-12-20: página servida con la parrilla del día y su archivo de sellos respondiendo (en-vivo.json). El mismo día sumó lectores en vivo verificados sobre lo servido: la pastilla «N personas aquí ahora» cuenta los navegadores con la página abierta en ese momento (tres contextos de prueba marcaron 3; al cerrar uno, el conteo bajó solo al caducar su latido; recargar no duplica) y desaparece si la presencia no responde — nunca muestra un número congelado.",
+   "verificado": "2026-12-20: página servida con la parrilla del día y su archivo de sellos respondiendo (en-vivo.json).",
    "guia": {
     "pasos": [
      "Entra a EN VIVO desde la portada o el menú.",
@@ -91,10 +91,10 @@
      "Read the schedule in order: what is coming out now, what is next today and what already came out, with its time.",
      "Check the live stamps if you want to know how fresh each number is."
     ],
-    "limites": "La parrilla muestra el plan y los sellos reales del día; si una superficie se retrasa, su sello lo dice — la página nunca maquilla una hora vieja como nueva. El contador de lectores cuenta navegadores con la página abierta en ese momento, incluido el tuyo: si estás solo, dice 1; si la señal de presencia no responde, el contador desaparece en vez de quedarse congelado.",
-    "limites_en": "The schedule shows the day's plan and its real stamps; if a surface runs late, its stamp says so — the page never dresses an old time up as new. The reader counter counts browsers with the page open at that moment, including yours: if you are alone, it says 1; if the presence signal does not answer, the counter disappears instead of freezing.",
-    "ejemplo": "Son las 9:00 y quieres saber si ya salió el briefing: EN VIVO te dice qué salió, a qué hora, qué sigue — y que hay 4 personas leyéndolo contigo.",
-    "ejemplo_en": "It is 9:00 and you want to know whether the briefing is out: LIVE tells you what came out, at what time, what is next — and that 4 people are reading along with you."
+    "limites": "La parrilla muestra el plan y los sellos reales del día; si una superficie se retrasa, su sello lo dice — la página nunca maquilla una hora vieja como nueva.",
+    "limites_en": "The schedule shows the day's plan and its real stamps; if a surface runs late, its stamp says so — the page never dresses an old time up as new.",
+    "ejemplo": "Son las 9:00 y quieres saber si ya salió el briefing: EN VIVO te dice qué salió, a qué hora, y qué sigue.",
+    "ejemplo_en": "It is 9:00 and you want to know whether the briefing is out: LIVE tells you what came out, at what time, and what is next."
    }
   },
   {
@@ -1055,6 +1055,38 @@
     "limites_en": "The audience the page declares is the one the house can back with its own surfaces: no inflated figures are sold, nor formats the house does not run. A sponsorship never buys the editorial line: that is part of the deal too, and it is stated here.",
     "ejemplo": "Una marca de herramientas financieras quiere llegar a lectores que ya leen exámenes de empresas: el media kit le dice en una página si esta es su audiencia.",
     "ejemplo_en": "A financial-tools brand wants to reach readers who already read company exams: the media kit tells it on one page whether this is its audience."
+   }
+  },
+  {
+   "boton": "Escuchar la pieza de hoy",
+   "boton_en": "Listen to today's piece",
+   "capacidad": "Escucha el post en vez de leerlo: el reproductor va dentro de la pieza, con su duración real, y si un día la narración no sale, la pieza sale sin botón — nunca promete un audio que no existe.",
+   "capacidad_en": "Listen to the post instead of reading it: the player lives inside the piece with its real duration, and if a narration ever fails, the piece ships without the button — it never promises audio that does not exist.",
+   "casa": "JUANPERIODICO",
+   "descripcion": "Cada post del día trae su versión narrada con la voz de la casa y un reproductor propio dentro de la pieza: play, pausa, progreso y velocidad, sin autoplay. EN VIVO reproduce la narración de la pieza del momento en su AHORA.",
+   "descripcion_en": "Every daily post carries its own narrated version in the house voice with a built-in player inside the piece: play, pause, progress and speed, never autoplay. EN VIVO plays the current piece's narration in its NOW section.",
+   "enlace": "https://juanpaiprojects.com/posts/2026-12-20-compound-effect.html#audio",
+   "id": "escuchar-esta-pieza",
+   "nombre": "Escuchar esta pieza",
+   "nombre_en": "Listen to this piece",
+   "pitch": "El periódico también se escucha: cada pieza, narrada, en su propio reproductor.",
+   "pitch_en": "The paper listens back: every piece, narrated, in its own player.",
+   "verificado": "2026-12-20: verificado como visitante en lo servido — en la pieza de hoy (Compound Effect) el reproductor suena (contador 0:00→0:07 al darle play, la pausa lo detiene, velocidad 1×→1,25×, sin autoplay) y EN VIVO lo reproduce en su AHORA; MP3 servido 225.5 s = su duración declarada de 3 min 45 s, 64 kbps; La Previa de hoy, sin audio, muestra cero reproductores. Barrido: las 41 piezas con narración y la plantilla; puerta check-escuchar.py en verde.",
+   "guia": {
+    "pasos": [
+     "Abre el post del día: arriba trae su reproductor con la duración real de la narración.",
+     "Dale play y escúchalo como un podcast corto: puedes pausar, mover el progreso y cambiar la velocidad.",
+     "En EN VIVO, la pieza del momento también se reproduce desde su AHORA, sin salir de la parrilla."
+    ],
+    "pasos_en": [
+     "Open the day's post: at the top it carries its player with the narration's real duration.",
+     "Press play and listen to it like a short podcast: you can pause, scrub the progress and change the speed.",
+     "On LIVE, the current piece also plays from its NOW, without leaving the schedule."
+    ],
+    "limites": "Nunca hay autoplay: el audio empieza solo cuando tú le das play. Si un día la narración no sale, la pieza se publica sin botón — la casa nunca promete un audio que no existe, y La Previa, que no se narra, muestra cero reproductores. La duración que ves es la real del archivo, medida, no estimada.",
+    "limites_en": "There is never autoplay: the audio only starts when you press play. If a narration ever fails to come out, the piece publishes without the button — the house never promises audio that does not exist, and The Preview, which is not narrated, shows zero players. The duration you see is the file's real one, measured, not estimated.",
+    "ejemplo": "Vas manejando y no puedes leer: abres la pieza de hoy, le das play y te la llevas narrada completa en 3 minutos 45.",
+    "ejemplo_en": "You are driving and cannot read: open today's piece, press play and take it fully narrated in 3 minutes 45."
    }
   }
  ],
