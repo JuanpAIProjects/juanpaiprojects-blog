@@ -1,22 +1,30 @@
 {
- "actualizado": "2026-12-19T21:27:00Z",
- "hora_mx": "2026-12-19 15:27",
+ "actualizado": "2026-12-20T05:12:26Z",
+ "hora_mx": "2026-12-19 23:12",
  "resumen": {
   "criticos": [
    "ultima-hora.json VENCIDO: sello de hace 2 días (cadencia 1 d)",
+   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
+   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
+   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
+   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
+   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
+   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-19)",
    "Páginas sin el color de su casa: ['posts/2026-12-16-applovin-ofrece-comprar-criteo.html', 'posts/2026-12-16-la-previa.html', 'posts/2026-12-17-la-previa.html', 'posts/2026-12-17-micron-resultado-record.html', 'posts/2026-12-18-la-previa.html', 'posts/2026-12-18-micron-batio-todo-cae.html']",
    "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']",
+   "MI RADAR: check-radar.py reprobó —  - venezuela: 6/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
    "JERGA PÚBLICA: lenguaje interno en textos del lector —   - temas-hoy/motivacion (es): «umbral» — «umbral» nombra el umbral interno de publicación :: Sube tu umbral de incomodidad a diario"
   ],
   "avisos": [
    "movimientos.json en su límite de cadencia (1 d)",
    "animo.json en su límite de cadencia (1 d)",
-   "Enlaces externos muertos: 1 de 4 revisados"
+   "Enlaces externos muertos: 1 de 6 revisados"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 157,
+   "total": 159,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -65,7 +73,7 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 4,
+   "revisados": 6,
    "muertos": [
     "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
@@ -74,13 +82,13 @@
    ]
   },
   "hoy_en": {
-   "ia": 5,
-   "tecnologia": 4,
-   "finanzas": 3,
-   "economia": 4,
-   "politica": 5,
-   "mundo": 5,
-   "idolos": 3,
+   "ia": 0,
+   "tecnologia": 0,
+   "finanzas": 0,
+   "economia": 0,
+   "politica": 0,
+   "mundo": 0,
+   "idolos": 0,
    "finanzas-personales": 3,
    "motivacion": 3
   },
@@ -121,19 +129,19 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 15
+   "hora_mx": 23
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (112 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+   "codigo": 1,
+   "salida": "FALLA RADAR — 28 hallazgos:\n - aguascalientes: 2/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - chihuahua: 2/13 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - ciudad-de-mexico: 3/15 ítems locales sin titulo_"
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 140
+   "paginas": 141
   },
   "jerga_publica": {
    "ok": false,
