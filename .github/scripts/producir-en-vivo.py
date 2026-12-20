@@ -27,6 +27,7 @@ en-vivo.json + .github/en-vivo-salud.json. Corre dentro del workflow
 existente «Superficies editoriales vivas» (sin job nuevo).
 """
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -70,6 +71,18 @@ PARRILLA = [
      "detalle_en": "The house animated story, on video.",
      "patron_url": "paso-asi"},
 ]
+
+
+def normalizar_sello(valor):
+    """Todo sello de la lista sale en UN solo formato humano de la casa:
+    «YYYY-MM-DD HH:MM CST». Acepta ISO con T y desfase, con o sin zona
+    ya escrita; lo que no se puede fechar se devuelve tal cual y la
+    puerta check-en-vivo lo reprueba (no se pinta formato crudo)."""
+    s = str(valor or "").strip()
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})", s)
+    if m:
+        return f"{m.group(1)} {m.group(2)} CST"
+    return s
 
 
 def leer(nombre):
@@ -158,12 +171,12 @@ def main():
     temas = leer("temas-hoy.json") or {}
     if temas.get("generado"):
         sellos.append({"superficie": "Hoy en…", "superficie_en": "Today in…",
-                       "sello": temas["generado"], "url": "/#hoy-en"})
+                       "sello": normalizar_sello(temas["generado"]), "url": "/#hoy-en"})
     term = leer("termometros.json") or {}
     if term.get("fecha") and term.get("hora"):
         sellos.append({"superficie": "Termómetros",
                        "superficie_en": "Thermometers",
-                       "sello": f"{term['fecha']} {term['hora']}",
+                       "sello": normalizar_sello(f"{term['fecha']} {term['hora']}"),
                        "url": "/#termometros"})
     merc = leer("mercado.json") or {}
     if merc.get("actualizado"):
@@ -172,20 +185,20 @@ def main():
             s += f" {merc['hora']}"
         sellos.append({"superficie": "Mercados hoy",
                        "superficie_en": "Markets today",
-                       "sello": s, "url": "/#mercados"})
+                       "sello": normalizar_sello(s), "url": "/#mercados"})
     radar = leer("radar/indice.json") or {}
     if radar.get("generado"):
         sellos.append({"superficie": "Mi Radar", "superficie_en": "My Radar",
-                       "sello": radar["generado"], "url": "/mi-radar.html"})
+                       "sello": normalizar_sello(radar["generado"]), "url": "/mi-radar.html"})
     if novedades.get("actualizado"):
         sellos.append({"superficie": "Novedades",
                        "superficie_en": "What's new",
-                       "sello": str(novedades["actualizado"]),
+                       "sello": normalizar_sello(novedades["actualizado"]),
                        "url": "/#novedades"})
     reto = leer("reto.json") or {}
     if reto.get("actualizado"):
         sellos.append({"superficie": "El reto", "superficie_en": "The challenge",
-                       "sello": str(reto["actualizado"]), "url": "/del-dia.html"})
+                       "sello": normalizar_sello(reto["actualizado"]), "url": "/del-dia.html"})
     salud["recibos"]["sellos"] = len(sellos)
 
     salida = {

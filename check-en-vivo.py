@@ -45,6 +45,14 @@ for s in d.get("sigue", []):
             "publicado", "proximo"):
         errores.append(f"slot de sigue inválido: {s!r}")
 
+import re as _re
+FORMATO_SELLO = _re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2} CST$")
+for s in d.get("sellos", []):
+    if not FORMATO_SELLO.match(str(s.get("sello") or "")):
+        errores.append(f"sello fuera del formato humano de la casa: {s!r}")
+    if s.get("superficie") == "Hoy en…" and not str(s.get("sello") or "").startswith(str(d.get("fecha"))):
+        errores.append(f"sello de Hoy en… vencido: {s.get('sello')} contra fecha {d.get('fecha')}")
+
 if errores:
     print("check-en-vivo: FALLA")
     for e in errores:
