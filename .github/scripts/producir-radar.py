@@ -202,8 +202,18 @@ def _cifras_pasan(titulo, t):
     a, b = _valores(titulo, "es"), _valores(t, "en")
     if len(a) != len(b):
         return False
-    return all(abs(x - y) <= max(0.5, 0.02 * max(x, y))
-               for x, y in zip(sorted(a), sorted(b)))
+    pares = list(zip(sorted(a), sorted(b)))
+    if all(abs(x - y) <= max(0.5, 0.02 * max(x, y)) for x, y in pares):
+        return True
+    # Reloj de 12 h (correccion 20 dic 2026): «13:30 horas» vuelve de
+    # la traduccion como «1:30 p.m.» -- la misma hora, otro formato;
+    # la v3 lo descartaba como cifra corrupta (caso EFE Espana).
+    if re.search(r"\b[ap]\.m\.", (t or "").lower()):
+        mal = [(x, y) for x, y in pares
+               if abs(x - y) > max(0.5, 0.02 * max(x, y))]
+        if len(mal) == 1 and abs(abs(mal[0][0] - mal[0][1]) - 12) < 0.01:
+            return True
+    return False
 
 
 # Mayúsculas de ÉNFASIS del titular, no acrónimos: traducirlas es
@@ -292,7 +302,7 @@ def _mt_ruta(titulo, ruta):
 
 # Acrónimos cuyo nombre EN es OTRO acrónimo asentado (PIB→GDP,
 # ONU→UN…): pasan si aparece el original o su forma inglesa.
-_ACR_EN = {"CPI": ("ICC",), "ONG": ("NGO", "NGOS"), "UE": ("EU",), "BID": ("IDB",), "PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
+_ACR_EN = {"IVA": ("VAT",), "IPC": ("CPI",), "CPI": ("ICC",), "ONG": ("NGO", "NGOS"), "UE": ("EU",), "BID": ("IDB",), "PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
            "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",),
            "BCE": ("ECB",), "EEUU": ("US", "USA", "U.S."),
            "TDAH": ("ADHD",), "VIH": ("HIV",), "SIDA": ("AIDS",), "OVNI": ("UFO",),
