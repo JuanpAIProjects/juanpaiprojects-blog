@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-20T03:00:03Z",
- "hora_mx": "2026-12-19 21:00",
+ "actualizado": "2026-12-20T09:09:28Z",
+ "hora_mx": "2026-12-20 03:09",
  "regla_degradacion": "Dos fallos seguidos: carril 30 baja a 60 y carril 60 queda degradada y nombrada en el tablero.",
  "fuentes": [
   {
    "fuente": "Yahoo Finance (sello de mercados)",
    "carril": "VIVO 5–10 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "mercado.json sellado 2026-12-19 12:22 (hora MX)",
    "fallos_seguidos": 0
@@ -17,54 +17,54 @@
   {
    "fuente": "Google News RSS",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
-   "muestra": "25 ítems; primero: Gráfico de acciones interactivo de NVDA Jan 2027 195.000 call(NVDA270129C00195000) - Yahoo",
+   "muestra": "15 ítems; primero: Convertir RNVD a MXN (GraniteShares ETF Trust GraniteShares 2x Short NVDA Daily ETF Tokenized Stock (Reality) ",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Google Trends RSS MX",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
-   "muestra": "10 ítems; primero: d.j. moore",
+   "muestra": "10 ítems; primero: pedro pascal",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Google Trends RSS US",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
-   "muestra": "10 ítems; primero: kalif raymond",
+   "muestra": "10 ítems; primero: harrison ford",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Hacker News Algolia",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
-   "muestra": "20 en portada; top: Anthropic is becoming one of the greatest threats to scientific freedom (2096 pts)",
+   "muestra": "20 en portada; top: Anthropic is becoming one of the greatest threats to scientific freedom (2394 pts)",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Kalshi",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "3 eventos de muestra; primero: KXELONMARS-99",
    "fallos_seguidos": 0
@@ -72,10 +72,10 @@
   {
    "fuente": "Polymarket Gamma",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "3 eventos de muestra; primero: nba-will-the-mavericks-beat-the-grizzlies-by-more-than-5pt5-points-in-their-dece",
    "fallos_seguidos": 0
@@ -83,10 +83,10 @@
   {
    "fuente": "SEC EDGAR",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "NVIDIA CORP; último filing: 4 del 2026-12-16",
    "fallos_seguidos": 0
@@ -94,70 +94,70 @@
   {
    "fuente": "trends24 (X MX)",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "Mexico — X (Twitter) trending topics and hashtags today | trends24.in",
    "fallos_seguidos": 0,
-   "hash": "52be9f4691cf"
+   "hash": "f88786e4cce8"
   },
   {
    "fuente": "El CEO",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "Inicio | EL CEO",
    "fallos_seguidos": 0,
-   "hash": "1e992a15398b"
+   "hash": "825da8a0c8eb"
   },
   {
    "fuente": "Bloomberg Línea",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "Mercados: Noticias de las acciones, bonos, commodities y cotizaciones en la bolsa de valor",
    "fallos_seguidos": 0,
-   "hash": "e690bc06689b"
+   "hash": "c94fb15e7b99"
   },
   {
    "fuente": "Morningstar Dow Jones",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "Market News – Dow Jones | Morningstar",
    "fallos_seguidos": 0,
-   "hash": "91e964c329fe"
+   "hash": "e612a40e47fe"
   },
   {
    "fuente": "CNBC Market Insider",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "Market Insider",
    "fallos_seguidos": 0,
-   "hash": "e8f7b34fe42b"
+   "hash": "d6e21dab7613"
   },
   {
    "fuente": "Agent Use Cases",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "Agent Use Cases: what people are actually doing with AI agents",
    "fallos_seguidos": 0,
@@ -166,37 +166,38 @@
   {
    "fuente": "TheBuffettWay",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "Would Buffett own it? | The Buffett Way",
    "fallos_seguidos": 0,
-   "hash": "cafc28ae9e05"
+   "hash": "635ac1ee1292"
   },
   {
    "fuente": "Endless (TikTok MX)",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-20T03:00:03Z",
+   "ultima_lectura_buena": "2026-12-20T09:09:28Z",
    "ultimo_error": null,
    "muestra": "Tendencias de TikTok en México hoy - Endless",
    "fallos_seguidos": 0,
-   "hash": "9ba3a9ade9dc"
+   "hash": "7d67e54e5b30"
   },
   {
    "fuente": "MLQ.ai",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2026-12-20T03:00:03Z",
+   "ultima_revision": "2026-12-20T09:09:28Z",
    "ultimo_estado": "ERROR",
    "http": 403,
    "ultima_lectura_buena": null,
    "ultimo_error": "sonda falló (HTTP 403)",
    "muestra": "",
-   "fallos_seguidos": 1
+   "fallos_seguidos": 2,
+   "nota": "Degradada: 2 fallos seguidos — nombrada para las corridas de la casa."
   },
   {
    "fuente": "Finnhub",
