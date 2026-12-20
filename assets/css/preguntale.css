@@ -1,0 +1,51 @@
+/* PREGÚNTALE — JUANPERIODICO (vino de la casa #6B1F2A).
+   Contraste medido por fórmula WCAG ANTES de publicar (puerta de la casa):
+   claro: vino #6B1F2A sobre crema #EFE6D5 = 9.14:1 · crema #F8F3E6 sobre
+   vino (botón) = 10.22:1 · tinta #00343F sobre crema-2 #F8F3E6 = 12.13:1 ·
+   tinta-tenue #4A6572 sobre crema = 4.99:1 · coral #C02812 = 4.77:1.
+   oscuro (fondo #062A33): texto crema #EFE6D5 = 12.22:1 · acento vino
+   claro #E59FAD sobre #062A33 = 7.13:1 · tinta-suave #C9D8CE sobre
+   crema-2 oscuro #0B3A45 = 8.32:1 · sello buscador #F8F3E6/#7C5A0B =
+   5.70:1. Todo ≥4.5:1 para texto (medido 20 dic 2026). */
+.preguntale{padding:2rem 0 1rem}
+.pg-kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6B1F2A;margin:0 0 .5rem}
+html[data-tema="oscuro"] .pg-kicker{color:#E59FAD}
+.preguntale h1{font-family:var(--titular);font-weight:900;font-size:clamp(2rem,5.4vw,3rem);line-height:1.08;color:var(--tinta);margin:0 0 .6rem}
+.pg-sub{font-size:1.06rem;line-height:1.55;color:var(--tinta-suave);max-width:44rem;margin:0 0 1.4rem}
+.pg-form{display:flex;gap:.6rem;max-width:44rem}
+.pg-input{flex:1 1 auto;min-width:0;min-height:52px;font:inherit;font-size:1rem;color:var(--tinta);background:var(--crema-2);border:1.5px solid var(--borde);border-radius:12px;padding:.7rem 1rem}
+.pg-input:focus-visible{outline:3px solid #6B1F2A;outline-offset:2px}
+html[data-tema="oscuro"] .pg-input:focus-visible{outline-color:#E59FAD}
+.pg-boton{flex:none;min-height:52px;font:inherit;font-weight:700;font-size:.95rem;color:#F8F3E6;background:#6B1F2A;border:1.5px solid #6B1F2A;border-radius:12px;padding:.7rem 1.4rem;cursor:pointer}
+.pg-boton:hover{background:#571826;border-color:#571826}
+.pg-boton[disabled]{opacity:.55;cursor:wait}
+.pg-ejemplos{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem;max-width:44rem}
+.pg-ejemplo{font:inherit;font-size:.85rem;font-weight:600;color:#6B1F2A;background:transparent;border:1.5px solid #6B1F2A;border-radius:999px;padding:.45rem .9rem;cursor:pointer;min-height:40px}
+html[data-tema="oscuro"] .pg-ejemplo{color:#E59FAD;border-color:#E59FAD}
+.pg-ejemplo:hover{background:var(--hover)}
+.pg-nota{margin-top:1rem;font-size:.88rem;color:var(--tinta-tenue);max-width:44rem;line-height:1.5}
+.pg-salida{margin-top:1.6rem;max-width:44rem}
+.pg-salida[hidden]{display:none}
+.pg-modo{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F8F3E6;background:#6B1F2A;border-radius:6px;padding:.3rem .6rem;margin-bottom:.7rem}
+.pg-modo-buscador{background:#7C5A0B}
+.pg-respuesta{font-size:1.08rem;line-height:1.6;color:var(--tinta);margin:0 0 1rem}
+.pg-cita{border-left:5px solid #6B1F2A;background:var(--crema-2);border-radius:0 12px 12px 0;padding:1rem 1.2rem;margin:0 0 .8rem}
+html[data-tema="oscuro"] .pg-cita{border-left-color:#E59FAD}
+.pg-cita blockquote{margin:0 0 .6rem;font-size:.98rem;line-height:1.55;color:var(--tinta-suave);font-style:italic}
+.pg-cita-dato{font-size:.9rem;margin:0}
+.pg-cita-dato a{font-weight:700;color:#6B1F2A;text-decoration:none}
+html[data-tema="oscuro"] .pg-cita-dato a{color:#E59FAD}
+.pg-cita-dato a:hover{text-decoration:underline;text-underline-offset:3px}
+.pg-cita-fecha{color:var(--tinta-tenue);font-weight:600}
+.pg-error{color:var(--coral);font-weight:600}
+/* Banda de entrada en portada */
+.pg-banda{border-top:2px solid #6B1F2A;border-bottom:2px solid #6B1F2A;padding:1.4rem 0;margin-top:1.5rem}
+.pg-banda h2{font-family:var(--titular);font-weight:900;font-size:1.55rem;line-height:1.15;color:var(--tinta);margin:0 0 .4rem}
+.pg-banda p{color:var(--tinta-suave);line-height:1.55;max-width:44rem;margin:0 0 .9rem}
+.pg-banda .pg-enlace{display:inline-block;font-weight:700;color:#F8F3E6;background:#6B1F2A;border-radius:999px;padding:.7rem 1.3rem;text-decoration:none;min-height:44px}
+.pg-banda .pg-enlace:hover{background:#571826}
+@media (max-width:620px){
+  .pg-form{flex-direction:column}
+  .pg-boton{width:100%}
+  .preguntale{padding:1.4rem 0 .6rem}
+}

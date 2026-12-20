@@ -1,0 +1,359 @@
+// PREGÚNTALE — el periódico que se deja interrogar (JUANPERIODICO).
+// Recibe una pregunta de un lector y responde SOLO desde el archivo
+// publicado del blog (preguntale-indice.json, generado por
+// .github/scripts/producir-preguntale.py en las Superficies de Actions).
+//
+// CONTRATO (innegociable):
+// 1. Toda respuesta de IA sale con CITA verificable: pieza, fecha y enlace.
+//    PUERTA MECÁNICA: la cita (url + fragmento exacto) se verifica contra
+//    el índice antes de responder; si no existe de verdad, NO hay respuesta
+//    de IA y la caja baja al modo buscador, rotulado como buscador.
+// 2. Si el tema no está en el archivo: «Eso no lo hemos publicado» (y lo
+//    más cercano que SÍ exista, citado). Jamás se inventa ni se completa
+//    con conocimiento del modelo.
+// 3. Responde en el idioma de la pregunta (español/inglés).
+// 4. Degradación honesta: sin llave de Gemini, con el cupo del día agotado
+//    o si Gemini no responde, responde el buscador sobre el índice,
+//    rotulado como buscador. Nunca finge ser IA.
+//
+// FORMATO CLÁSICO v1 (ver la nota en push-avisar.js): handler + esbuild.
+// Sin cuentas: no se guardan preguntas ni datos personales; solo conteos
+// agregados del día (medidor) y un contador por visitante con hash, del día.
+import { getStore, connectLambda } from '@netlify/blobs';
+import { createHash } from 'node:crypto';
+
+const INDICE_RAW = 'https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/preguntale-indice.json';
+const TOPE_PREGUNTA = 300;
+const TOPE_POR_VISITANTE_DIA = 20;
+const TOPE_IA_DIA = Number(process.env.PREGUNTALE_TOPE_IA_DIA || 200);
+// Modelo verificado EN VIVO el 20 dic 2026 por el conector de la casa:
+// gemini-flash-latest devolvió 503 (saturación del nivel gratis, el estado
+// conocido desde noviembre) y gemini-2.5-flash-lite respondió al instante.
+// Si el principal cae con 429/503 se intenta el respaldo una sola vez.
+const MODELO = process.env.GEMINI_MODEL || 'gemini-2.5-flash-lite';
+const MODELO_RESPALDO = 'gemini-2.5-flash';
+
+const json = (statusCode, obj) => ({
+  statusCode,
+  headers: {
+    'Content-Type': 'application/json',
+    'Access-Control-Allow-Origin': 'https://juanpaiprojects.com',
+    'Cache-Control': 'no-store',
+  },
+  body: JSON.stringify(obj),
+});
+
+// ---------- utilidades puras (la puerta y la recuperación viven aquí) ----------
+
+export function normalizar(s) {
+  return String(s || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+const STOP = new Set(('de la el los las un una unos unas que en y o a con por para del al es son se su sus como mas pero si no lo le les me te mi tu este esta estos estas esto eso esa ese aquel hay fue ser han era muy ya tambien cuando donde quien quienes cual cuales cuanto cuanta hace han sido estar esto the of and to in is are was were for on with as by an a it its this that from be has have had what when where who how why did does do can could should would i you he she we they').split(' '));
+
+export function tokenizar(pregunta) {
+  return [...new Set(normalizar(pregunta).split(/[^a-z0-9%]+/).filter((t) => t.length >= 3 && !STOP.has(t)))];
+}
+
+export function detectarIdioma(pregunta) {
+  const t = ' ' + normalizar(pregunta) + ' ';
+  const es = (t.match(/ (que|qué|como|cómo|cuando|cuándo|donde|dónde|quien|quién|por que|por qué|cuanto|cuánto|han|hay|del|las|los) /g) || []).length;
+  const en = (t.match(/ (what|when|where|who|how|why|did|does|the|have|has|about) /g) || []).length;
+  if (en > es) return 'en';
+  if (/[áéíóúñ¿¡]/i.test(pregunta)) return 'es';
+  return en > 0 && es === 0 ? 'en' : 'es';
+}
+
+// Coincidencia por PALABRA COMPLETA: «casa» no cuenta dentro de «casas»
+// ni «tasa» dentro de «tasas» — la precisión manda, porque de aquí sale
+// la decisión de si un tema está o no está en el archivo.
+const regexCache = new Map();
+function coincide(textoNorm, termino) {
+  let re = regexCache.get(termino);
+  if (!re) {
+    re = new RegExp('(^|[^a-z0-9])' + termino.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)');
+    regexCache.set(termino, re);
+  }
+  return re.test(textoNorm);
+}
+
+// Puntúa cada entrada del índice contra la pregunta. Título pesa más que
+// resumen, resumen más que fragmentos. Devuelve candidatas ordenadas con
+// su mejor fragmento (el que más términos junta).
+export function recuperar(indice, pregunta, maximo = 4) {
+  const terminos = tokenizar(pregunta);
+  if (!terminos.length || !indice || !Array.isArray(indice.entradas)) return [];
+  const salida = [];
+  for (const e of indice.entradas) {
+    const titulo = normalizar(e.titulo);
+    const resumen = normalizar(e.resumen);
+    let puntos = 0;
+    let tituloHits = 0;
+    for (const t of terminos) {
+      if (coincide(titulo, t)) { puntos += 5; tituloHits += 1; }
+      if (coincide(resumen, t)) puntos += 3;
+    }
+    let mejor = null;
+    let mejorPuntos = 0;
+    for (const f of e.fragmentos || []) {
+      const nf = normalizar(f);
+      let pf = 0;
+      for (const t of terminos) if (coincide(nf, t)) pf += 1;
+      if (pf > mejorPuntos) { mejorPuntos = pf; mejor = f; }
+    }
+    puntos += mejorPuntos;
+    if (puntos > 0) salida.push({ entrada: e, puntos, fragmento: mejor, aciertos: mejorPuntos, tituloHits });
+  }
+  salida.sort((a, b) => b.puntos - a.puntos);
+  return salida.slice(0, maximo);
+}
+
+// Una candidata tiene SUSTANCIA (el tema sí está en el archivo) si el
+// título la nombra con puntaje, si su mejor fragmento junta 3+ términos,
+// o si el puntaje total es alto con 2+ términos en el fragmento. Una
+// coincidencia suelta de una palabra común jamás basta.
+export function tieneSustancia(c) {
+  return (c.tituloHits >= 1 && c.puntos >= 8) || c.aciertos >= 3 || (c.puntos >= 13 && c.aciertos >= 2);
+}
+
+// PUERTA DE CITA: la url existe en el índice Y el fragmento citado es,
+// normalizado, un subtexto real de alguno de los fragmentos (o el resumen)
+// de ESA pieza. Sin las dos cosas, no hay respuesta de IA.
+export function verificarCita(indice, url, fragmento) {
+  if (!url || !fragmento || !indice || !Array.isArray(indice.entradas)) return null;
+  const entrada = indice.entradas.find((e) => e.url === url);
+  if (!entrada) return null;
+  const buscado = normalizar(fragmento);
+  if (buscado.length < 25) return null;
+  const fuentes = [entrada.resumen || '', ...(entrada.fragmentos || [])];
+  for (const f of fuentes) {
+    if (normalizar(f).includes(buscado)) {
+      return { titulo: entrada.titulo, fecha: entrada.fecha, url: entrada.url, fragmento: String(f).slice(0, 400) };
+    }
+  }
+  return null;
+}
+
+// ---------- índice (caché en memoria caliente, 5 min) ----------
+
+let cacheIndice = { datos: null, ts: 0 };
+async function traerIndice(base) {
+  if (cacheIndice.datos && Date.now() - cacheIndice.ts < 5 * 60 * 1000) return cacheIndice.datos;
+  const urls = [INDICE_RAW, base + '/preguntale-indice.json'];
+  for (const u of urls) {
+    try {
+      const r = await fetch(u, { signal: AbortSignal.timeout(4000) });
+      if (r.ok) {
+        const datos = await r.json();
+        if (datos && Array.isArray(datos.entradas)) {
+          cacheIndice = { datos, ts: Date.now() };
+          return datos;
+        }
+      }
+    } catch { /* se prueba la siguiente ruta */ }
+  }
+  return cacheIndice.datos; // respaldo: la última copia buena en memoria
+}
+
+// ---------- medidor y límites (Blobs; si falla, memoria del proceso) ----------
+
+const memoria = { conteos: {}, limites: {} };
+async function blobs() {
+  try {
+    return getStore('preguntale');
+  } catch {
+    return null;
+  }
+}
+async function leerClave(store, clave, respaldo) {
+  if (store) {
+    try {
+      const v = await store.get(clave, { type: 'json' });
+      if (v) return v;
+    } catch { /* cae al respaldo */ }
+  }
+  return respaldo[clave] || null;
+}
+async function guardarClave(store, clave, valor, respaldo) {
+  respaldo[clave] = valor;
+  if (store) {
+    try { await store.setJSON(clave, valor); } catch { /* la memoria ya lo guarda */ }
+  }
+}
+function diaMX() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+}
+
+// ---------- Gemini (solo-archivo) ----------
+
+async function preguntarGemini(pregunta, candidatas, idioma, correccion = '') {
+  const llave = process.env.GEMINI_API_KEY;
+  if (!llave) return { ok: false, motivo: 'sin-llave' };
+  const contexto = candidatas.map((c, i) =>
+    `PIEZA ${i + 1}\nTítulo: ${c.entrada.titulo}\nFecha: ${c.entrada.fecha}\nURL: ${c.entrada.url}\nFragmento: ${c.fragmento || c.entrada.resumen}`
+  ).join('\n\n');
+  // Lección del 20 dic 2026 (prueba real con la pregunta de Japón): el
+  // modelo COMPONE una frase plausible («por unanimidad», cuando el voto
+  // fue 7 a 2) y la presenta como cita; la puerta la tumbó, como debe.
+  // Para que acierte a la primera se le pide lo más fácil de copiar sin
+  // error: el ARRANQUE literal del fragmento de la pieza que use.
+  const instruccion = (idioma === 'en'
+    ? 'You answer readers of a newspaper ONLY from the published pieces provided. Never use outside knowledge, never add facts that are not in the text. If the pieces do not answer the question, say so. Reply with a JSON object only: {"respuesta": "your answer, in English, 60 words max, plain language, using only facts from the piece you cite", "cita_url": "the exact URL of the piece you used", "cita_fragmento": "the EXACT first 80 characters of that piece\'s Fragmento, copied character for character, with nothing changed or added"}.'
+    : 'Respondes a lectores de un periódico SOLO desde las piezas publicadas que se te dan. Nunca uses conocimiento externo ni agregues datos que no estén en el texto. Si las piezas no responden la pregunta, dilo. Responde únicamente con un objeto JSON: {"respuesta": "tu respuesta, en español, máximo 60 palabras, lenguaje llano, usando solo datos de la pieza que citas", "cita_url": "la URL exacta de la pieza que usaste", "cita_fragmento": "los PRIMEROS 80 caracteres EXACTOS del Fragmento de esa pieza, copiados carácter por carácter, sin cambiar ni agregar nada"}.') + correccion;
+  const cuerpo = {
+    systemInstruction: { parts: [{ text: instruccion }] },
+    contents: [{ role: 'user', parts: [{ text: `Pregunta del lector: ${pregunta}\n\n${contexto}` }] }],
+    generationConfig: { temperature: 0.2, responseMimeType: 'application/json', maxOutputTokens: 400 },
+  };
+  let r;
+  for (const modelo of [MODELO, MODELO_RESPALDO]) {
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': llave },
+        body: JSON.stringify(cuerpo),
+        signal: AbortSignal.timeout(8000),
+      });
+    } catch {
+      return { ok: false, motivo: 'gemini-error' };
+    }
+    if (r.ok || (r.status !== 429 && r.status !== 503)) break;
+  }
+  try {
+    if (!r.ok) return { ok: false, motivo: 'gemini-' + r.status };
+    const datos = await r.json();
+    let texto = (((datos.candidates || [])[0] || {}).content || {}).parts?.map((p) => p.text || '').join('') || '';
+    texto = texto.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '');
+    const parsed = JSON.parse(texto);
+    if (!parsed || typeof parsed.respuesta !== 'string' || !parsed.respuesta.trim()) return { ok: false, motivo: 'gemini-formato' };
+    return { ok: true, respuesta: parsed.respuesta.trim().slice(0, 700), cita_url: parsed.cita_url, cita_fragmento: parsed.cita_fragmento };
+  } catch (e) {
+    return { ok: false, motivo: 'gemini-error' };
+  }
+}
+
+// ---------- textos ----------
+
+const TXT = {
+  es: {
+    noPublicado: 'Eso no lo hemos publicado.',
+    cercano: 'Lo más cercano que sí hemos publicado es esto:',
+    buscadorNota: 'Ahora mismo respondo como buscador del archivo: estas son las piezas que coinciden con tu pregunta.',
+    sinCoincidencia: 'Ninguna pieza del archivo coincide con esa pregunta.',
+  },
+  en: {
+    noPublicado: 'We have not published that.',
+    cercano: 'The closest thing we have published is this:',
+    buscadorNota: 'Right now I am answering as the archive search: these are the pieces that match your question.',
+    sinCoincidencia: 'No piece in the archive matches that question.',
+  },
+};
+
+function respuestaBuscador(candidatas, idioma, motivo) {
+  const t = TXT[idioma];
+  if (!candidatas.length) {
+    return { modo: 'buscador', motivo, respuesta: t.sinCoincidencia, citas: [] };
+  }
+  return {
+    modo: 'buscador',
+    motivo,
+    respuesta: t.buscadorNota,
+    citas: candidatas.slice(0, 3).map((c) => ({
+      titulo: c.entrada.titulo, fecha: c.entrada.fecha, url: c.entrada.url,
+      fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
+    })),
+  };
+}
+
+// ---------- handler ----------
+
+export async function handler(event) {
+  try { connectLambda(event); } catch { /* Blobs cae a memoria */ }
+  const qs = event.queryStringParameters || {};
+  const base = process.env.URL || 'https://juanpaiprojects.com';
+  const store = await blobs();
+  const dia = diaMX();
+
+  if (event.httpMethod === 'GET' && qs.modo === 'salud') {
+    const conteo = (await leerClave(store, 'conteo-' + dia, memoria.conteos)) || { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0 };
+    const indice = await traerIndice(base);
+    return json(200, { ok: true, fecha: dia, conteo, indice: indice ? { total: indice.total, generado: indice.generado } : null, topeIaDia: TOPE_IA_DIA });
+  }
+  if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Método no permitido' };
+
+  let body;
+  try {
+    body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf-8') : (event.body || ''));
+  } catch {
+    return json(400, { ok: false, error: 'JSON inválido' });
+  }
+  const pregunta = String((body && body.pregunta) || '').trim();
+  if (pregunta.length < 3) return json(400, { ok: false, error: 'Pregunta demasiado corta' });
+  if (pregunta.length > TOPE_PREGUNTA) return json(400, { ok: false, error: 'Pregunta demasiado larga' });
+  const idioma = detectarIdioma(pregunta);
+  const t = TXT[idioma];
+
+  // Anti-abuso: contador del día por visitante (hash de IP, sin guardar la IP).
+  const ip = (event.headers && (event.headers['x-nf-client-connection-ip'] || event.headers['client-ip'] || '')) || '';
+  const visitante = createHash('sha256').update(ip + '|' + dia).digest('hex').slice(0, 24);
+  const claveLimite = 'limite-' + dia;
+  const limites = (await leerClave(store, claveLimite, memoria.limites)) || {};
+  limites[visitante] = (limites[visitante] || 0) + 1;
+  await guardarClave(store, claveLimite, limites, memoria.limites);
+
+  const indice = await traerIndice(base);
+  if (!indice) return json(502, { ok: false, error: 'El archivo no respondió' });
+
+  const conteo = (await leerClave(store, 'conteo-' + dia, memoria.conteos)) || { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0 };
+  conteo.preguntas += 1;
+
+  const candidatas = recuperar(indice, pregunta);
+  const conSustancia = candidatas.filter(tieneSustancia);
+
+  let salida;
+  if (!conSustancia.length) {
+    // Contrato 2: fuera del archivo se niega, con lo más cercano citado si existe.
+    conteo.sinArchivo += 1;
+    salida = {
+      modo: 'sin-archivo',
+      respuesta: t.noPublicado + (candidatas.length ? ' ' + t.cercano : ''),
+      citas: candidatas.slice(0, 1).map((c) => ({
+        titulo: c.entrada.titulo, fecha: c.entrada.fecha, url: c.entrada.url,
+        fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
+      })),
+    };
+  } else if (limites[visitante] > TOPE_POR_VISITANTE_DIA || conteo.ia >= TOPE_IA_DIA) {
+    conteo.buscador += 1;
+    salida = respuestaBuscador(conSustancia, idioma, limites[visitante] > TOPE_POR_VISITANTE_DIA ? 'limite-visitante' : 'cupo-dia');
+  } else {
+    let g = await preguntarGemini(pregunta, conSustancia, idioma);
+    let cita = g.ok ? verificarCita(indice, g.cita_url, g.cita_fragmento) : null;
+    if (g.ok && !cita) {
+      // Un reintento con la corrección nombrada: el primer fragmento no
+      // era copia exacta del archivo. Si el segundo también falla, manda
+      // la puerta y la caja baja a buscador, rotulado.
+      const aviso = idioma === 'en'
+        ? ' IMPORTANT: your previous fragment was NOT an exact copy from the text and was rejected. This time copy the first 80 characters of the Fragmento word for word.'
+        : ' IMPORTANTE: tu fragmento anterior NO era copia exacta del texto y fue rechazado. Esta vez copia los primeros 80 caracteres del Fragmento palabra por palabra.';
+      g = await preguntarGemini(pregunta, conSustancia, idioma, aviso);
+      cita = g.ok ? verificarCita(indice, g.cita_url, g.cita_fragmento) : null;
+    }
+    if (g.ok && cita) {
+      conteo.ia += 1;
+      salida = { modo: 'ia', respuesta: g.respuesta, citas: [cita] };
+    } else {
+      // Puerta de cita reprobada o Gemini caído: buscador honesto, rotulado.
+      conteo.buscador += 1;
+      salida = respuestaBuscador(conSustancia, idioma, g.ok ? 'cita-no-verificada' : g.motivo);
+    }
+  }
+  await guardarClave(store, 'conteo-' + dia, conteo, memoria.conteos);
+  return json(200, { ok: true, idioma, ...salida });
+}
+
+export const _interno = { normalizar, tokenizar, recuperar, verificarCita, detectarIdioma, tieneSustancia };
