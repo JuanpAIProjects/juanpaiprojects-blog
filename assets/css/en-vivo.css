@@ -60,6 +60,18 @@ html[data-tema="oscuro"] .ev-hora { color: #E8A0A8; }
 html[data-tema="oscuro"] .ev-estado-ok { color: #E8A0A8; }
 .ev-sello { color: var(--tinta-suave); font-size: .9rem; white-space: nowrap; flex: none; }
 .ev-generado { margin-top: 1rem; font-size: .85rem; color: var(--tinta-tenue); }
+/* PRESENCIA (20 dic 2026): la pastilla de lectores en vivo reusa el par
+   vino #6B1F2A / crema #EFE6D5 ya medido en la cabecera de este archivo
+   (9.14:1 en ambos temas); el punto rosa #FFB4A2 es decorativo (aria-hidden). */
+.ev-presencia {
+  display: inline-flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+  background: #6B1F2A; color: #EFE6D5;
+  padding: .5rem .85rem; border-radius: 999px; margin-top: 1rem;
+  font-weight: 700; line-height: 1.35; max-width: 100%;
+}
+.ev-presencia[hidden] { display: none; }
+.ev-presencia .ev-punto { background: #FFB4A2; }
+.ev-presencia-sub { font-weight: 400; font-size: .85rem; }
 .ev-preguntale {
   margin: 1.8rem 0 2.4rem; padding: 1.1rem 1.2rem;
   border: 1px solid var(--borde); border-left: 5px solid #6B1F2A;

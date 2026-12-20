@@ -183,3 +183,80 @@
   var pintar0 = pintar;
   pintar = function (d) { ultimo = d; pintar0(d); };
 })();
+
+/* PRESENCIA — lectores en vivo (20 dic 2026): «N personas aquí ahora».
+   Cada navegador late cada 20 s a la función presencia con su propio
+   identificador efímero (UUID por pestaña en sessionStorage: recargar
+   NO duplica; una pestaña nueva sí es otro navegador presente). La
+   función cuenta los latidos frescos (ventana de 45 s) y el rótulo
+   dice exactamente lo que mide: navegadores con esta página abierta
+   en este momento, incluido el propio. Si la función no responde o
+   el conteo no llega, el rótulo DESAPARECE — jamás un número
+   congelado o inventado. */
+(function () {
+  "use strict";
+  var FN = "/.netlify/functions/presencia";
+  var id = null;
+  try {
+    id = sessionStorage.getItem("ev-presencia-id");
+    if (!id) {
+      id = (window.crypto && crypto.randomUUID)
+        ? crypto.randomUUID()
+        : "ev-" + Date.now().toString(36) + "-" +
+          Math.random().toString(36).slice(2, 10);
+      sessionStorage.setItem("ev-presencia-id", id);
+    }
+  } catch (e) {
+    id = "ev-" + Date.now().toString(36) + "-" +
+      Math.random().toString(36).slice(2, 10);
+  }
+
+  function lang() {
+    return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "es";
+  }
+  var ultimoN = 0;
+
+  function pintarPresencia(n) {
+    ultimoN = n || 0;
+    var caja = document.getElementById("ev-presencia");
+    var num = document.getElementById("ev-presencia-num");
+    var sub = document.getElementById("ev-presencia-sub");
+    if (!caja || !num || !sub) return;
+    if (!ultimoN || ultimoN < 1) { caja.hidden = true; return; }
+    if (lang() === "en") {
+      num.textContent = ultimoN === 1
+        ? "1 person here now" : ultimoN + " people here now";
+      sub.textContent = "Browsers with this page open right now — including yours.";
+    } else {
+      num.textContent = ultimoN === 1
+        ? "1 persona aquí ahora" : ultimoN + " personas aquí ahora";
+      sub.textContent = "Navegadores con esta página abierta en este momento — incluido el tuyo.";
+    }
+    caja.hidden = false;
+  }
+
+  function latido() {
+    fetch(FN, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: id }),
+      cache: "no-store"
+    }).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function (d) {
+      pintarPresencia(typeof d.ahora === "number" ? d.ahora : 0);
+    }).catch(function () { pintarPresencia(0); });
+  }
+
+  latido();
+  setInterval(latido, 20000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) latido();
+  });
+  new MutationObserver(function () {
+    if (ultimoN > 0) pintarPresencia(ultimoN);
+  }).observe(document.documentElement, {
+    attributes: true, attributeFilter: ["data-lang"]
+  });
+})();
