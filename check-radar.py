@@ -82,7 +82,7 @@ def _cifras_pasan(titulo, t):
 _ENFASIS = {"TODO", "TODA", "TODOS", "TODAS", "NUEVO", "NUEVA", "NUEVOS",
             "NUEVAS", "HOY", "VIDEO", "VIDEOS", "FOTO", "FOTOS", "ALERTA",
             "URGENTE", "AHORA", "GRAN", "BIEN", "SOLO", "VIVO", "GRATIS",
-            "VIVE", "MUERE", "GANA",
+            "VIVE", "MUERE", "GANA", "AQUÍ", "OFICIAL",
             "ÚLTIMO", "ÚLTIMA", "ÚLTIMOS", "ÚLTIMAS"}
 
 _ACR_VIGILADOS = {"IMSS", "ISSSTE", "CFE", "INE", "SAT", "SHCP", "FGR",
@@ -94,6 +94,8 @@ _ACR_VIGILADOS = {"IMSS", "ISSSTE", "CFE", "INE", "SAT", "SHCP", "FGR",
 _ACR_EN = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
            "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",),
            "BCE": ("ECB",), "EEUU": ("US", "USA", "U.S."),
+           "TDAH": ("ADHD",), "VIH": ("HIV",), "SIDA": ("AIDS",), "OVNI": ("UFO",),
+           "PYME": ("SME",), "PYMES": ("SME", "SMES"),
            "MDD": ("MILLION", "USD", "DOLLAR"), "MDP": ("MILLION", "PESOS", "MXN")}
 
 

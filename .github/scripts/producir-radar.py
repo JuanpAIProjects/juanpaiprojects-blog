@@ -212,7 +212,7 @@ def _cifras_pasan(titulo, t):
 _ENFASIS = {"TODO", "TODA", "TODOS", "TODAS", "NUEVO", "NUEVA", "NUEVOS",
             "NUEVAS", "HOY", "VIDEO", "VIDEOS", "FOTO", "FOTOS", "ALERTA",
             "URGENTE", "AHORA", "GRAN", "BIEN", "SOLO", "VIVO", "GRATIS",
-            "VIVE", "MUERE", "GANA",
+            "VIVE", "MUERE", "GANA", "AQUÍ", "OFICIAL",
             "ÚLTIMO", "ÚLTIMA", "ÚLTIMOS", "ÚLTIMAS"}
 
 # Siglas vigiladas SIEMPRE (traen vocales y aun así son siglas:
@@ -264,12 +264,21 @@ def _mt_ruta(titulo, ruta):
     q = urllib.parse.quote(titulo)
     try:
         if ruta == "gtx":
-            req = urllib.request.Request(
-                f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=en&dt=t&q={q}",
-                headers={"User-Agent": "Mozilla/5.0 (mi-radar mt)"})
-            with urllib.request.urlopen(req, timeout=15) as r:
-                d = json.loads(r.read())
-                return "".join(x[0] for x in d[0] if x and x[0]).strip() or None
+            # Dos hosts del mismo servicio: el runner de Actions
+            # vio caer googleapis una corrida entera (18:14, ok_gtx
+            # 0 con MyMemory cargando todo); el reintento por
+            # translate.google.com absorbe el corte por host/IP.
+            for host in ("translate.googleapis.com", "translate.google.com"):
+                try:
+                    req = urllib.request.Request(
+                        f"https://{host}/translate_a/single?client=gtx&sl=es&tl=en&dt=t&q={q}",
+                        headers={"User-Agent": "Mozilla/5.0 (mi-radar mt)"})
+                    with urllib.request.urlopen(req, timeout=15) as r:
+                        d = json.loads(r.read())
+                        return "".join(x[0] for x in d[0] if x and x[0]).strip() or None
+                except Exception:
+                    continue
+            return None
         req = urllib.request.Request(
             f"https://api.mymemory.translated.net/get?q={q}&langpair=es|en",
             headers={"User-Agent": "Mozilla/5.0 (mi-radar mt)"})
@@ -286,6 +295,8 @@ def _mt_ruta(titulo, ruta):
 _ACR_EN = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
            "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",),
            "BCE": ("ECB",), "EEUU": ("US", "USA", "U.S."),
+           "TDAH": ("ADHD",), "VIH": ("HIV",), "SIDA": ("AIDS",), "OVNI": ("UFO",),
+           "PYME": ("SME",), "PYMES": ("SME", "SMES"),
            "MDD": ("MILLION", "USD", "DOLLAR"), "MDP": ("MILLION", "PESOS", "MXN")}
 
 def _acronimo_pasa(acr, texto_en):
