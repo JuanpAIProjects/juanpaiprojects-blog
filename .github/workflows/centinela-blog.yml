@@ -37,7 +37,7 @@ jobs:
       - name: Commit del tablero (siempre)
         if: always()
         run: |
-          git add .github/centinela-blog.json
+          git add .github/centinela-blog.json en-desarrollo.json
           if git diff --cached --quiet; then
             echo "Tablero sin cambios: sin commit."
             exit 0

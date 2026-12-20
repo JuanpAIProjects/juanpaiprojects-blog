@@ -588,6 +588,38 @@ def main():
     except Exception as e:
         criticos.append(f"CABLEADO DE CASA: el chequeo no corrió: {str(e)[:80]}")
 
+    # (13b) PURGA AUTOMATICA DE JERGA en en-desarrollo (20 dic 2026):
+    # el escritor de la banda (job de breaking) empuja directo por API
+    # y saltaba la puerta de jerga que si corre en los workflows. La
+    # purga es mecanica y reversible (las entradas-log con lenguaje
+    # interno no son noticia: son el registro del sistema) y deja el
+    # archivo limpio ANTES del chequeo (14): la jerga ya no depende de
+    # que el escritor la corra. Queda asentada en el tablero.
+    try:
+        import importlib.util as _ilu3
+        _spec3 = _ilu3.spec_from_file_location(
+            "check_jerga_publica_purga", RAIZ / "check-jerga-publica.py")
+        _mod3 = _ilu3.module_from_spec(_spec3); _spec3.loader.exec_module(_mod3)
+        _edp = RAIZ / "en-desarrollo.json"
+        _ed = json.loads(_edp.read_text(encoding="utf-8"))
+        def _con_jerga(txt):
+            return any(pat.search(str(txt or "")) for pat, _m in _mod3.COMPILADOS)
+        _fuera = 0
+        for _campo, _claves in (("actualizaciones", ("texto",)),
+                                ("seguimiento", ("titulo", "estado", "texto"))):
+            _lst = _ed.get(_campo)
+            if isinstance(_lst, list):
+                _ok = [e for e in _lst
+                       if not any(_con_jerga(e.get(k)) for k in _claves if isinstance(e, dict))]
+                _fuera += len(_lst) - len(_ok)
+                _ed[_campo] = _ok
+        if _fuera:
+            _edp.write_text(json.dumps(_ed, ensure_ascii=False, indent=1),
+                            encoding="utf-8")
+        chequeos["jerga_purga_automatica"] = {"entradas_fuera": _fuera}
+    except Exception as e:
+        avisos.append(f"Purga de jerga no corrio: {str(e)[:80]}")
+
     # (14) JERGA PÚBLICA (19 dic 2026): check-jerga-publica.py corre
     # sobre los textos que el lector ve (héroe, seguimientos de hoy
     # y ayer, bitácora del post, titulares de «Hoy en…»). Lenguaje
