@@ -7,13 +7,118 @@ de titulo_en en los lugares locales (la v2 pasaba en vacío con
 cero traducciones guardadas). Corre en el workflow del radar y
 en el Centinela (chequeo 12). Sin red: valida lo que hay en el
 repo."""
-import json, re, sys
+import json, re, sys, unicodedata
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent
 MX = ZoneInfo("America/Mexico_City")
+
+
+# --- Espejo EXACTO de la puerta de traducción del productor
+# (producir-radar.py, puerta v3 del 19 dic): cifras por valor
+# absoluto con escala y siglas solo las exigibles, sin acentos.
+# Si una copia cambia, la otra debe cambiar en la misma edición:
+# una puerta espejo más dura que el productor tumba corridas
+# buenas; una más blanda deja pasar corrupción.
+def _sin_acentos(t):
+    return "".join(c for c in unicodedata.normalize("NFD", t)
+                   if unicodedata.category(c) != "Mn")
+
+
+def _numero_crudo(s):
+    if re.fullmatch(r"\d{1,3}([.,]\d{3})+", s):
+        return float(re.sub(r"[.,]", "", s))
+    if re.fullmatch(r"\d+[.,]\d+", s):
+        return float(s.replace(",", "."))
+    return float(s)
+
+
+_ESCALAS = {
+    "es": (("mil millones", 1e9), ("billones", 1e12), ("billon", 1e12),
+           ("millones", 1e6), ("millon", 1e6), ("mdd", 1e6), ("mdp", 1e6),
+           ("mil", 1e3)),
+    "en": (("trillion", 1e12), ("billion", 1e9), ("million", 1e6),
+           ("thousand", 1e3)),
+}
+
+
+def _valores(t, idioma):
+    plano = " " + _sin_acentos(t.lower()) + " "
+    crudos = [(m.group(0), m.end()) for m in re.finditer(r"\d+(?:[.,]\d+)*", plano)]
+    valores = []
+    i = 0
+    while i < len(crudos):
+        s, fin = crudos[i]
+        v = _numero_crudo(s)
+        resto = plano[fin:fin + 16].strip()
+        escala = None
+        for palabra, mult in _ESCALAS[idioma]:
+            if resto.startswith(palabra):
+                escala = mult
+                break
+        if escala == 1e3 and i + 1 < len(crudos):
+            s2, fin2 = crudos[i + 1]
+            resto2 = plano[fin2:fin2 + 16].strip()
+            if _numero_crudo(s2) < 1000 and not any(
+                    resto2.startswith(p) for p, _ in _ESCALAS[idioma]):
+                valores.append(v * 1000 + _numero_crudo(s2))
+                i += 2
+                continue
+        valores.append(v * escala if escala else v)
+        i += 1
+    return valores
+
+
+def _cifras_pasan(titulo, t):
+    a, b = _valores(titulo, "es"), _valores(t, "en")
+    if len(a) != len(b):
+        return False
+    return all(abs(x - y) <= max(0.5, 0.02 * max(x, y))
+               for x, y in zip(sorted(a), sorted(b)))
+
+
+_ENFASIS = {"TODO", "TODA", "TODOS", "TODAS", "NUEVO", "NUEVA", "NUEVOS",
+            "NUEVAS", "HOY", "VIDEO", "VIDEOS", "FOTO", "FOTOS", "ALERTA",
+            "URGENTE", "AHORA", "GRAN", "BIEN", "SOLO", "VIVO", "GRATIS",
+            "VIVE", "MUERE", "GANA",
+            "ÚLTIMO", "ÚLTIMA", "ÚLTIMOS", "ÚLTIMAS"}
+
+_ACR_VIGILADOS = {"IMSS", "ISSSTE", "CFE", "INE", "SAT", "SHCP", "FGR",
+                  "SCJN", "INEGI", "PEMEX", "CJNG", "FBI", "CDMX", "GN",
+                  "CONAGUA", "CONAPESCA", "CONAFOR", "SEMARNAT", "SEDENA",
+                  "SEMAR", "SEGOB", "PROFECO", "CONDUSEF", "INFONAVIT",
+                  "SGIRPC", "SSPC", "SGG", "SICT"}
+
+_ACR_EN = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
+           "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",),
+           "BCE": ("ECB",), "EEUU": ("US", "USA", "U.S."),
+           "MDD": ("MILLION", "USD", "DOLLAR"), "MDP": ("MILLION", "PESOS", "MXN")}
+
+
+def _acronimos_exigibles(titulo):
+    toks = set(re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", titulo))
+    letras = [c for c in titulo if c.isalpha()]
+    gritado = (sum(1 for c in letras if c.isupper()) / len(letras) > 0.5) if letras else False
+    out = set()
+    for a in toks:
+        if a in _ENFASIS or _sin_acentos(a) in _ENFASIS:
+            continue
+        if a in _ACR_VIGILADOS or _sin_acentos(a) in _ACR_VIGILADOS:
+            out.add(a)
+        elif not re.search(r"[AEIOUÁÉÍÓÚ]", a):
+            out.add(a)
+        elif not gritado:
+            out.add(a)
+    return out
+
+
+def _acronimo_pasa(acr, texto_en):
+    tl = _sin_acentos(texto_en.lower())
+    if _sin_acentos(acr.lower()) in tl:
+        return True
+    return any(f.lower() in tl for f in _ACR_EN.get(acr, ()))
 
 
 def misma_historia(a, b):
@@ -82,24 +187,11 @@ def main():
                     if not str(p.get(campo) or "").strip():
                         fallas.append(f"{l['id']}/{ventana}: pieza sin «{campo}»")
                 if p.get("titulo_en"):
-                    import re as _re
-                    if _re.findall(r"\d[\d.,]*%?", p["titulo"]) != _re.findall(r"\d[\d.,]*%?", p["titulo_en"]):
+                    if not _cifras_pasan(p["titulo"], p["titulo_en"]):
                         fallas.append(f"{l['id']}/{ventana}: titulo_en altera las cifras de «{p['titulo'][:50]}»")
-                    # Espejo del productor: las mayúsculas de
-                    # ÉNFASIS (TODO, NUEVO, HOY…) no son acrónimos.
-                    _ENFASIS = {"TODO", "TODA", "TODOS", "TODAS", "NUEVO", "NUEVA",
-                                "NUEVOS", "NUEVAS", "HOY", "VIDEO", "VIDEOS", "FOTO",
-                                "FOTOS", "ALERTA", "URGENTE", "AHORA", "GRAN", "BIEN",
-                                "SOLO", "VIVO", "ÚLTIMO", "ÚLTIMA", "ÚLTIMOS", "ÚLTIMAS"}
-                    _acr = {a for a in _re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", p["titulo"])
-                            if a not in _ENFASIS}
-                    _mapa = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
-                             "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",), "BCE": ("ECB",)}
-                    def _pasa(a, txt):
-                        tl = txt.lower()
-                        return a.lower() in tl or any(f.lower() in tl for f in _mapa.get(a, ()))
-                    if any(not _pasa(a, p["titulo_en"]) for a in _acr):
-                        fallas.append(f"{l['id']}/{ventana}: titulo_en pierde un acrónimo de «{p['titulo'][:50]}»")
+                    if any(not _acronimo_pasa(a, p["titulo_en"])
+                           for a in _acronimos_exigibles(p["titulo"])):
+                        fallas.append(f"{l['id']}/{ventana}: titulo_en pierde una sigla de «{p['titulo'][:50]}»")
                 if any(misma_historia(p["titulo"], q["titulo"]) for q in vistas):
                     fallas.append(f"{l['id']}: historia duplicada entre ventanas: «{p['titulo'][:60]}»")
                 vistas.append(p)

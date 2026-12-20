@@ -144,8 +144,66 @@ TOL_TRADUCCION = 0.10  # fracción sin titulo_en que un lugar local tolera…
 MIN_SIN_TRADUCIR = 2   # …y solo con al menos 2 ítems (un descarte de puerta no tumba un lugar chico)
 
 
-def _cifras(t):
-    return re.findall(r"\d[\d.,]*%?", t)
+def _numero_crudo(s):
+    """Interpreta un número con separadores ES o EN: «6.000» y
+    «6,000» son 6000 (miles); «19.1» y «2,68» son decimales."""
+    if re.fullmatch(r"\d{1,3}([.,]\d{3})+", s):
+        return float(re.sub(r"[.,]", "", s))
+    if re.fullmatch(r"\d+[.,]\d+", s):
+        return float(s.replace(",", "."))
+    return float(s)
+
+
+_ESCALAS = {
+    "es": (("mil millones", 1e9), ("billones", 1e12), ("billon", 1e12),
+           ("millones", 1e6), ("millon", 1e6), ("mdd", 1e6), ("mdp", 1e6),
+           ("mil", 1e3)),
+    "en": (("trillion", 1e12), ("billion", 1e9), ("million", 1e6),
+           ("thousand", 1e3)),
+}
+
+
+def _valores(t, idioma):
+    """Valores numéricos ABSOLUTOS del texto, con su escala: la
+    puerta v2 comparaba los dígitos crudos y descartaba
+    traducciones correctas por formato («19.100 millones» →
+    «19.1 billion» es la MISMA cifra: 1.91e10; «2 mil 900» →
+    «2,900» también). Diagnóstico 19 dic sobre 38 descartes
+    reales: 15 eran este falso positivo."""
+    plano = " " + _sin_acentos(t.lower()) + " "
+    crudos = [(m.group(0), m.end()) for m in re.finditer(r"\d+(?:[.,]\d+)*", plano)]
+    valores = []
+    i = 0
+    while i < len(crudos):
+        s, fin = crudos[i]
+        v = _numero_crudo(s)
+        resto = plano[fin:fin + 16].strip()
+        escala = None
+        for palabra, mult in _ESCALAS[idioma]:
+            if resto.startswith(palabra):
+                escala = mult
+                break
+        if escala == 1e3 and i + 1 < len(crudos):
+            # Compuesto tipo «2 mil 900» = 2900: el siguiente número
+            # pelado (<1000, sin escala propia) se suma.
+            s2, fin2 = crudos[i + 1]
+            resto2 = plano[fin2:fin2 + 16].strip()
+            if _numero_crudo(s2) < 1000 and not any(
+                    resto2.startswith(p) for p, _ in _ESCALAS[idioma]):
+                valores.append(v * 1000 + _numero_crudo(s2))
+                i += 2
+                continue
+        valores.append(v * escala if escala else v)
+        i += 1
+    return valores
+
+
+def _cifras_pasan(titulo, t):
+    a, b = _valores(titulo, "es"), _valores(t, "en")
+    if len(a) != len(b):
+        return False
+    return all(abs(x - y) <= max(0.5, 0.02 * max(x, y))
+               for x, y in zip(sorted(a), sorted(b)))
 
 
 # Mayúsculas de ÉNFASIS del titular, no acrónimos: traducirlas es
@@ -153,12 +211,42 @@ def _cifras(t):
 # know») y la puerta v2 las descartaba como si fueran siglas.
 _ENFASIS = {"TODO", "TODA", "TODOS", "TODAS", "NUEVO", "NUEVA", "NUEVOS",
             "NUEVAS", "HOY", "VIDEO", "VIDEOS", "FOTO", "FOTOS", "ALERTA",
-            "URGENTE", "AHORA", "GRAN", "BIEN", "SOLO", "VIVO",
+            "URGENTE", "AHORA", "GRAN", "BIEN", "SOLO", "VIVO", "GRATIS",
+            "VIVE", "MUERE", "GANA",
             "ÚLTIMO", "ÚLTIMA", "ÚLTIMOS", "ÚLTIMAS"}
 
+# Siglas vigiladas SIEMPRE (traen vocales y aun así son siglas:
+# si la traducción las pierde, la pieza pierde a la institución).
+_ACR_VIGILADOS = {"IMSS", "ISSSTE", "CFE", "INE", "SAT", "SHCP", "FGR",
+                  "SCJN", "INEGI", "PEMEX", "CJNG", "FBI", "CDMX", "GN",
+                  "CONAGUA", "CONAPESCA", "CONAFOR", "SEMARNAT", "SEDENA",
+                  "SEMAR", "SEGOB", "PROFECO", "CONDUSEF", "INFONAVIT",
+                  "SGIRPC", "SSPC", "SGG", "SICT"}
 
-def _acronimos(t):
-    return {a for a in re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", t) if a not in _ENFASIS}
+
+def _acronimos_exigibles(titulo):
+    """Qué mayúsculas sostenidas son SIGLAS de verdad. La puerta v2
+    trataba TODA palabra en mayúsculas como sigla: en los titulares
+    de gobierno, que vienen ENTEROS en mayúsculas, «MÉXICO»,
+    «CIUDAD» o «SECRETARÍA» reprobaban traducciones correctas
+    (22 de 38 descartes diagnosticados el 19 dic). Regla v3: es
+    exigible si está vigilada, si no trae vocales (IMSS, SGG…) o
+    si el titular NO viene gritado (ahí la mayúscula sostenida sí
+    distingue). La comparación es sin acentos: MÉXICO = MEXICO."""
+    toks = set(re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", titulo))
+    letras = [c for c in titulo if c.isalpha()]
+    gritado = (sum(1 for c in letras if c.isupper()) / len(letras) > 0.5) if letras else False
+    out = set()
+    for a in toks:
+        if a in _ENFASIS or _sin_acentos(a) in _ENFASIS:
+            continue
+        if a in _ACR_VIGILADOS or _sin_acentos(a) in _ACR_VIGILADOS:
+            out.add(a)
+        elif not re.search(r"[AEIOUÁÉÍÓÚ]", a):
+            out.add(a)
+        elif not gritado:
+            out.add(a)
+    return out
 
 
 def _propios(t):
@@ -197,28 +285,29 @@ def _mt_ruta(titulo, ruta):
 # ONU→UN…): pasan si aparece el original o su forma inglesa.
 _ACR_EN = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
            "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",),
-           "BCE": ("ECB",)}
+           "BCE": ("ECB",), "EEUU": ("US", "USA", "U.S."),
+           "MDD": ("MILLION", "USD", "DOLLAR"), "MDP": ("MILLION", "PESOS", "MXN")}
 
 def _acronimo_pasa(acr, texto_en):
-    tl = texto_en.lower()
-    if acr.lower() in tl:
+    tl = _sin_acentos(texto_en.lower())
+    if _sin_acentos(acr.lower()) in tl:
         return True
     return any(f.lower() in tl for f in _ACR_EN.get(acr, ()))
 
 
 def _puerta_motivo(titulo, t):
-    """Puerta mecánica v2 (corrección del estreno, 18 dic): la v1
-    exigía los nombres propios IDÉNTICOS y descartó 31 de 40
-    traducciones buenas («Gobierno de México» → «Government of
-    Mexico» es correcto y reprobaba). La corrupción real vive en
-    las cifras y en los acrónimos: esos dos van exactos o se
-    descarta; los nombres comunes traducidos son la traducción
-    misma. Devuelve el motivo de descarte o None si pasa."""
+    """Puerta mecánica v3 (19 dic; la v2 nació en el estreno del
+    18 dic): la corrupción real vive en las cifras y en las
+    siglas, pero medida con la regla correcta — cifras por VALOR
+    absoluto con su escala (el formato ES≠EN no es corrupción) y
+    siglas solo las exigibles (en un titular gritado, las palabras
+    comunes en mayúsculas son palabras, no siglas). Devuelve el
+    motivo de descarte o None si pasa."""
     if not t or t.lower() == titulo.lower():
         return "vacia_o_igual"
-    if _cifras(titulo) != _cifras(t):
+    if not _cifras_pasan(titulo, t):
         return "cifras"
-    if any(not _acronimo_pasa(a, t) for a in _acronimos(titulo)):
+    if any(not _acronimo_pasa(a, t) for a in _acronimos_exigibles(titulo)):
         return "acronimo"
     if len(t) > 1.6 * len(titulo):
         return "largo"
@@ -229,6 +318,10 @@ def _traducir_una(titulo):
     """GTX primero; si el transporte cae O la puerta descarta, UNA
     segunda oportunidad con MyMemory antes de dejar el original.
     Devuelve {titulo_en, ruta, intentos:[(ruta, resultado)]}."""
+    if len(titulo.split()) == 1:
+        # Titular de UNA palabra = nombre propio (CONDUSEF, PEMEX):
+        # su «traducción» es él mismo; contarlo como hueco era ruido.
+        return {"titulo_en": titulo, "ruta": "nombre_propio", "intentos": []}
     intentos = []
     for ruta in ("gtx", "mymemory"):
         t = _mt_ruta(titulo, ruta)
@@ -251,6 +344,7 @@ def fase_traduccion(resultados, previos):
     lugar para que ningún lugar se quede sin turno, las tres
     ventanas, y conteo por ruta para el tablero de salud."""
     stats = {"intentados": 0, "ok": 0, "ok_gtx": 0, "ok_mymemory": 0,
+             "ok_nombre_propio": 0,
              "puerta_descartes": 0, "errores": 0, "errores_gtx": 0,
              "errores_mymemory": 0, "desde_cache": 0, "sin_traducir": 0,
              "items_locales": 0, "con_titulo_en": 0}
@@ -307,7 +401,7 @@ def fase_traduccion(resultados, previos):
                         stats["puerta_descartes"] += 1
                 if r["titulo_en"]:
                     stats["ok"] += 1
-                    stats["ok_" + r["ruta"]] += 1
+                    stats["ok_" + r["ruta"]] += 1  # gtx | mymemory | nombre_propio
                     for g in gemelas.get(p["url"], []):
                         g["titulo_en"] = r["titulo_en"]
                         stats["con_titulo_en"] += 1
