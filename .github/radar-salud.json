@@ -1,39 +1,15 @@
 {
- "actualizado": "2026-12-20 12:25 CST",
+ "actualizado": "2026-12-20 17:36 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
-   "id": "colima",
+   "id": "chihuahua",
    "hoy": 2,
    "semana": 5,
    "mes": 5
-  },
-  {
-   "id": "durango",
-   "hoy": 1,
-   "semana": 5,
-   "mes": 4
-  },
-  {
-   "id": "queretaro-estado",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 4
-  },
-  {
-   "id": "san-luis-potosi-estado",
-   "hoy": 0,
-   "semana": 5,
-   "mes": 3
   },
   {
    "id": "sinaloa",
-   "hoy": 1,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "yucatan",
    "hoy": 2,
    "semana": 5,
    "mes": 5
@@ -45,12 +21,6 @@
    "mes": 5
   },
   {
-   "id": "alemania",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
    "id": "japon",
    "hoy": 0,
    "semana": 5,
@@ -58,39 +28,262 @@
   },
   {
    "id": "corea-del-sur",
-   "hoy": 0,
-   "semana": 3,
-   "mes": 5
-  },
-  {
-   "id": "oceania",
-   "hoy": 2,
+   "hoy": 1,
    "semana": 4,
    "mes": 5
   }
  ],
  "lugares": 113,
- "con_hoy": 106,
- "items_leidos": 9584,
+ "con_hoy": 111,
+ "items_leidos": 9053,
  "consultas_con_error": 0,
  "con_ventanas_en": 35,
- "fallos_traduccion": [],
+ "fallos_traduccion": [
+  {
+   "id": "campeche",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "ciudad-de-mexico",
+   "items": 15,
+   "sin_en": 7,
+   "fraccion": 0.47
+  },
+  {
+   "id": "estado-de-mexico",
+   "items": 15,
+   "sin_en": 5,
+   "fraccion": 0.33
+  },
+  {
+   "id": "oaxaca",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "puebla-estado",
+   "items": 15,
+   "sin_en": 4,
+   "fraccion": 0.27
+  },
+  {
+   "id": "queretaro-estado",
+   "items": 14,
+   "sin_en": 4,
+   "fraccion": 0.29
+  },
+  {
+   "id": "quintana-roo",
+   "items": 15,
+   "sin_en": 4,
+   "fraccion": 0.27
+  },
+  {
+   "id": "san-luis-potosi-estado",
+   "items": 13,
+   "sin_en": 7,
+   "fraccion": 0.54
+  },
+  {
+   "id": "sonora",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "tabasco",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "tlaxcala",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "veracruz",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "puebla",
+   "items": 15,
+   "sin_en": 4,
+   "fraccion": 0.27
+  },
+  {
+   "id": "monterrey",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "juarez",
+   "items": 9,
+   "sin_en": 3,
+   "fraccion": 0.33
+  },
+  {
+   "id": "merida",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "cancun",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "chihuahua-ciudad",
+   "items": 14,
+   "sin_en": 2,
+   "fraccion": 0.14
+  },
+  {
+   "id": "morelia",
+   "items": 15,
+   "sin_en": 5,
+   "fraccion": 0.33
+  },
+  {
+   "id": "hermosillo",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "culiacan",
+   "items": 14,
+   "sin_en": 3,
+   "fraccion": 0.21
+  },
+  {
+   "id": "aguascalientes-ciudad",
+   "items": 14,
+   "sin_en": 4,
+   "fraccion": 0.29
+  },
+  {
+   "id": "mexicali",
+   "items": 14,
+   "sin_en": 3,
+   "fraccion": 0.21
+  },
+  {
+   "id": "veracruz-puerto",
+   "items": 12,
+   "sin_en": 3,
+   "fraccion": 0.25
+  },
+  {
+   "id": "xalapa",
+   "items": 15,
+   "sin_en": 7,
+   "fraccion": 0.47
+  },
+  {
+   "id": "durango-ciudad",
+   "items": 15,
+   "sin_en": 5,
+   "fraccion": 0.33
+  },
+  {
+   "id": "campeche-ciudad",
+   "items": 11,
+   "sin_en": 7,
+   "fraccion": 0.64
+  },
+  {
+   "id": "chetumal",
+   "items": 12,
+   "sin_en": 3,
+   "fraccion": 0.25
+  },
+  {
+   "id": "saltillo",
+   "items": 15,
+   "sin_en": 4,
+   "fraccion": 0.27
+  },
+  {
+   "id": "san-luis-potosi",
+   "items": 15,
+   "sin_en": 7,
+   "fraccion": 0.47
+  },
+  {
+   "id": "playa-del-carmen",
+   "items": 12,
+   "sin_en": 3,
+   "fraccion": 0.25
+  },
+  {
+   "id": "atlixco",
+   "items": 11,
+   "sin_en": 2,
+   "fraccion": 0.18
+  },
+  {
+   "id": "tehuacan",
+   "items": 14,
+   "sin_en": 3,
+   "fraccion": 0.21
+  },
+  {
+   "id": "espana",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "argentina",
+   "items": 14,
+   "sin_en": 4,
+   "fraccion": 0.29
+  },
+  {
+   "id": "colombia",
+   "items": 15,
+   "sin_en": 4,
+   "fraccion": 0.27
+  },
+  {
+   "id": "chile",
+   "items": 12,
+   "sin_en": 4,
+   "fraccion": 0.33
+  },
+  {
+   "id": "venezuela",
+   "items": 15,
+   "sin_en": 5,
+   "fraccion": 0.33
+  }
+ ],
  "mt": {
-  "intentados": 243,
-  "ok": 230,
-  "ok_gtx": 230,
-  "ok_mymemory": 0,
+  "intentados": 316,
+  "ok": 162,
+  "ok_gtx": 0,
+  "ok_mymemory": 162,
   "ok_nombre_propio": 0,
-  "puerta_descartes": 26,
-  "errores": 0,
-  "errores_gtx": 0,
-  "errores_mymemory": 0,
-  "desde_cache": 828,
-  "sin_traducir": 13,
-  "items_locales": 1091,
-  "con_titulo_en": 1077,
+  "puerta_descartes": 11,
+  "errores": 143,
+  "errores_gtx": 316,
+  "errores_mymemory": 143,
+  "desde_cache": 781,
+  "sin_traducir": 154,
+  "items_locales": 1131,
+  "con_titulo_en": 966,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.987
+  "cobertura_local": 0.854
  }
 }
