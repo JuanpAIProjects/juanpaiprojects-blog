@@ -104,15 +104,52 @@
   }
 
   /* ---------- Texto completo (Pagefind): carga perezosa y caída honesta -- */
-  var pfPromesa = null, pfFallo = false;
+  var pfPromesa = null, pfFallo = false, pfApi = null;
+  var pfIdioma = (document.documentElement.getAttribute("lang") || "es").slice(0, 2) === "en" ? "en" : "es";
   function cargarPagefind() {
     if (pfFallo) return Promise.reject(new Error("pagefind no disponible"));
     if (!pfPromesa) {
       pfPromesa = import("/pagefind/pagefind.js")
-        .then(function (m) { return m.init().then(function () { return m; }); })
+        .then(function (m) {
+          pfApi = m;
+          return m.init({ language: pfIdioma }).then(function () { return m; });
+        })
         .catch(function (e) { pfFallo = true; pfPromesa = null; throw e; });
     }
     return pfPromesa;
+  }
+
+  /* El archivo vive en dos idiomas y cada uno tiene su índice: si la
+     consulta no encuentra nada en el idioma de la página, se busca en
+     el otro antes de declarar el vacío (una frase en español escrita
+     con la página en inglés SÍ está, en el índice en español). El
+     idioma que sí encontró queda como el de la sesión. */
+  function buscarPagefind(consulta) {
+    return cargarPagefind()
+      .then(function (m) { return m.search(consulta); })
+      .then(function (s) {
+        if (s.results.length || !pfApi) return s;
+        var otro = pfIdioma === "es" ? "en" : "es";
+        return pfApi.destroy()
+          .then(function () { return pfApi.init({ language: otro }); })
+          .then(function () { return pfApi.search(consulta); })
+          .then(function (s2) { if (s2.results.length) pfIdioma = otro; return s2; })
+          .catch(function () { return s; });
+      });
+  }
+
+  /* El enlace bueno es el del párrafo exacto: el primer sub-resultado
+     anclado (#…) cuyo extracto trae lo buscado marcado; si ninguno
+     ancla, el primero con marca; si no, el primero. */
+  function mejorSub(d) {
+    var subs = d.sub_results || [];
+    for (var i = 0; i < subs.length; i++) {
+      if (subs[i].url.indexOf("#") !== -1 && subs[i].excerpt.indexOf("<mark") !== -1) return subs[i];
+    }
+    for (var j = 0; j < subs.length; j++) {
+      if (subs[j].excerpt.indexOf("<mark") !== -1) return subs[j];
+    }
+    return subs[0] || {};
   }
 
   /* El extracto de Pagefind trae <mark> sobre lo buscado y nada más; aun
@@ -131,7 +168,7 @@
   }
 
   function tarjetaTexto(d) {
-    var sub = (d.sub_results && d.sub_results[0]) || {};
+    var sub = mejorSub(d);
     var a = document.createElement("a");
     a.className = "buscador-tarjeta";
     a.href = sub.url || d.url;
@@ -267,8 +304,7 @@
       pfPendiente = !pfFallo && !compacto;
       pintar();
       if (!pfPendiente) { pfPendiente = false; pintar(); return; }
-      cargarPagefind()
-        .then(function (m) { return m.search(consulta); })
+      buscarPagefind(consulta)
         .then(function (s) {
           var top = s.results.slice(0, modo === "contenido" ? 24 : 6);
           return Promise.all(top.map(function (r) { return r.data(); }));
