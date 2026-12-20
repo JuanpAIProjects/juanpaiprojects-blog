@@ -8,7 +8,11 @@ si el HTML aún no trae la caja, inserta su hoja de estilos en el <head>
 y su script antes de </body>. La caja misma la pinta el script en el
 navegador, acotada a la pieza abierta, contra la función de PREGÚNTALE.
 
-Idempotente: un post que ya trae «pregunta-caja.js» no se toca.
+Idempotente: un post que ya trae «pregunta-caja.js?v=2» no se toca;
+uno con la referencia vieja «?v=1» se ACTUALIZA a «?v=2» (romper la
+caché del navegador es parte de publicar un JS nuevo: sin el salto de
+versión, el visitante sigue corriendo el script anterior — cazado en
+vivo el 20 dic con el rótulo de «Interroga el día»).
 Uso: python3 asegurar-pregunta-caja.py [raiz_del_repo]
 """
 import json
@@ -18,8 +22,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 RAIZ = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
-CSS = '  <link rel="stylesheet" href="../assets/css/pregunta-caja.css?v=1">\n'
-JS = '  <script src="../assets/js/pregunta-caja.js?v=1" defer></script>\n'
+CSS = '  <link rel="stylesheet" href="../assets/css/pregunta-caja.css?v=2">\n'
+JS = '  <script src="../assets/js/pregunta-caja.js?v=2" defer></script>\n'
 
 
 def main() -> int:
@@ -38,6 +42,12 @@ def main() -> int:
             omitidos.append(p["url"] + " (sin archivo)")
             continue
         html = ruta.read_text(encoding="utf-8", errors="replace")
+        if "pregunta-caja.js?v=1" in html or "pregunta-caja.css?v=1" in html:
+            html = html.replace("pregunta-caja.js?v=1", "pregunta-caja.js?v=2")
+            html = html.replace("pregunta-caja.css?v=1", "pregunta-caja.css?v=2")
+            ruta.write_text(html, encoding="utf-8")
+            tocados += 1
+            continue
         if "pregunta-caja.js" in html:
             ya += 1
             continue
