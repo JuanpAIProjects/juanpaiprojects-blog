@@ -143,6 +143,7 @@ TEMAS = {
         # dato duro (que entre semana reclaman finanzas/mundo primero).
         ("remesas OR T-MEC OR comercio exterior OR nearshoring OR precio gasolina OR canasta básica economía", "es"),
         ("remittances OR trade deficit OR oil prices economy OR consumer prices OR wages economy", "en"),
+    ],
     "politica": [
         ("aranceles OR Trump comercio OR gobierno mercados OR Congreso economía", "es"),
         ("tariffs OR Trump trade OR Congress economy OR sanctions markets", "en"),
@@ -169,6 +170,7 @@ TEMAS = {
         # idolos (giras, derechos, taquilla, streaming) en domingo.
         ("\"Bad Bunny\" gira OR Messi derechos OR Marvel taquilla OR Avengers streaming negocio", "es"),
         ("\"Bad Bunny\" tour revenue OR Messi deal OR Marvel box office OR Avengers Disney business", "en"),
+    ],
 }
 
 FILTROS = {
