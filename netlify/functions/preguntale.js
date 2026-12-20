@@ -307,7 +307,12 @@ async function preguntarGemini(pregunta, candidatas, idioma, correccion = '') {
     } catch {
       return { ok: false, motivo: 'gemini-error' };
     }
-    if (r.ok || (r.status !== 429 && r.status !== 503)) break;
+    // Antes el respaldo solo corría ante 429/503. El 20 dic 2026, con la
+    // llave recién creada, flash-lite devolvió 404 y el modo IA quedó
+    // apagado sin intentar el respaldo: un modelo caído no puede tumbar
+    // el modo IA si el otro responde. Ahora el respaldo corre ante
+    // CUALQUIER error del principal; el motivo final trae el último status.
+    if (r.ok) break;
   }
   try {
     if (!r.ok) return { ok: false, motivo: 'gemini-' + r.status };
