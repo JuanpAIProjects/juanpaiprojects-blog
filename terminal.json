@@ -1,7 +1,7 @@
 {
  "productor": "Workflow Mercados vivos · refrescar-mercados.py (precio, vía tickers.json) + producir-terminal.py (gráfica y contraste)",
  "generado": "2026-12-20",
- "hora": "16:22",
+ "hora": "16:53",
  "zona": "America/Mexico_City",
  "retraso_es": "Precios de Yahoo Finance, la fuente pública de la casa: son el último cierre o la última lectura disponible, con su nivel de sesión y su hora a la vista. No son tiempo real.",
  "retraso_en": "Prices from Yahoo Finance, the house's public source: they are the latest close or latest available reading, with their session level and time shown. They are not real time.",
@@ -539,7 +539,8 @@
     "pieza": {
      "titulo": "El reporte completo de NVIDIA (PDF)",
      "url": "/juanpanalisis-reportes/2026-12-12-NVDA.pdf",
-     "fecha": "2026-12-12"
+     "fecha": "2026-12-12",
+     "titulo_en": "The full NVIDIA report (PDF)"
     }
    }
   },
@@ -2965,7 +2966,8 @@
     "estado": "sin_examen",
     "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.",
     "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.",
-    "pieza": null
+    "pieza": null,
+    "nombre_en": "Defiance quantum ETF"
    }
   },
   {
@@ -3501,7 +3503,8 @@
     "pieza": {
      "titulo": "El reporte completo de Meta Platforms (PDF)",
      "url": "/juanpanalisis-reportes/2026-12-18-META.pdf",
-     "fecha": "2026-12-18"
+     "fecha": "2026-12-18",
+     "titulo_en": "The full Meta Platforms report (PDF)"
     }
    }
   },
@@ -4038,7 +4041,8 @@
     "pieza": {
      "titulo": "7 lentes para leer una gráfica: AppLovin, el precio decide",
      "url": "/posts/2026-12-20-7-lentes-leer-una-grafica.html",
-     "fecha": "2026-12-20"
+     "fecha": "2026-12-20",
+     "titulo_en": "7 lenses for reading a chart: AppLovin, price decides"
     }
    }
   },
@@ -4571,7 +4575,8 @@
     "estado": "sin_examen",
     "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.",
     "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.",
-    "pieza": null
+    "pieza": null,
+    "nombre_en": "Sprott uranium ETF"
    }
   },
   {
@@ -5103,7 +5108,8 @@
     "estado": "sin_examen",
     "motivo_es": "Sin examen vigente: es un fondo (ETF); el examen califica empresas, no fondos.",
     "motivo_en": "No current exam: it is a fund (ETF); the exam grades companies, not funds.",
-    "pieza": null
+    "pieza": null,
+    "nombre_en": "First Trust cybersecurity ETF"
    }
   }
  ],
