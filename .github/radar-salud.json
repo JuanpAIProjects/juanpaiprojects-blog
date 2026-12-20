@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20 08:49 CST",
+ "actualizado": "2026-12-20 09:05 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
@@ -57,14 +57,20 @@
    "mes": 5
   },
   {
+   "id": "sonora",
+   "hoy": 0,
+   "semana": 0,
+   "mes": 5
+  },
+  {
    "id": "tamaulipas",
-   "hoy": 2,
-   "semana": 5,
+   "hoy": 0,
+   "semana": 0,
    "mes": 5
   },
   {
    "id": "yucatan",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   },
@@ -82,7 +88,7 @@
   },
   {
    "id": "alemania",
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   },
@@ -106,14 +112,8 @@
   },
   {
    "id": "medio-oriente",
-   "hoy": 1,
-   "semana": 4,
-   "mes": 3
-  },
-  {
-   "id": "asia-pacifico",
    "hoy": 2,
-   "semana": 3,
+   "semana": 4,
    "mes": 4
   },
   {
@@ -124,27 +124,27 @@
   }
  ],
  "lugares": 113,
- "con_hoy": 101,
- "items_leidos": 10019,
- "consultas_con_error": 0,
+ "con_hoy": 100,
+ "items_leidos": 6939,
+ "consultas_con_error": 417,
  "con_ventanas_en": 35,
  "fallos_traduccion": [],
  "mt": {
-  "intentados": 39,
-  "ok": 30,
-  "ok_gtx": 30,
+  "intentados": 54,
+  "ok": 46,
+  "ok_gtx": 45,
   "ok_mymemory": 0,
-  "ok_nombre_propio": 0,
-  "puerta_descartes": 18,
+  "ok_nombre_propio": 1,
+  "puerta_descartes": 8,
   "errores": 0,
   "errores_gtx": 0,
-  "errores_mymemory": 0,
-  "desde_cache": 1002,
-  "sin_traducir": 9,
-  "items_locales": 1042,
-  "con_titulo_en": 1032,
+  "errores_mymemory": 8,
+  "desde_cache": 640,
+  "sin_traducir": 8,
+  "items_locales": 695,
+  "con_titulo_en": 687,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.99
+  "cobertura_local": 0.988
  }
 }

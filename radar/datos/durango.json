@@ -6,7 +6,7 @@
   "tipo": "estado",
   "estado": "Durango"
  },
- "generado": "2026-12-20 08:49 CST",
+ "generado": "2026-12-20 09:05 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -117,14 +117,30 @@
  },
  "intento": {
   "consulta": "\"Durango\" México",
-  "items_leidos": 83,
-  "errores": [],
-  "ronda_sitios": 1,
+  "items_leidos": 0,
+  "errores": [
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable"
+  ],
+  "ronda_sitios": 3,
   "variantes": 3,
   "minimos": {
-   "hoy": 2,
-   "semana": 5,
-   "mes": 4
+   "hoy": 0,
+   "semana": 0,
+   "mes": 0
   }
  }
 }

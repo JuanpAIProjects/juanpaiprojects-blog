@@ -6,7 +6,7 @@
   "tipo": "estado",
   "estado": "Campeche"
  },
- "generado": "2026-12-20 08:49 CST",
+ "generado": "2026-12-20 09:05 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -135,13 +135,30 @@
  },
  "intento": {
   "consulta": "\"Campeche\" México",
-  "items_leidos": 93,
-  "errores": [],
+  "items_leidos": 0,
+  "errores": [
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable",
+   "HTTP Error 503: Service Unavailable"
+  ],
+  "ronda_sitios": 3,
   "variantes": 3,
   "minimos": {
-   "hoy": 3,
-   "semana": 5,
-   "mes": 5
+   "hoy": 0,
+   "semana": 0,
+   "mes": 0
   }
  }
 }
