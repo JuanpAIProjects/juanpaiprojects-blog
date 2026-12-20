@@ -1,42 +1,18 @@
 {
- "actualizado": "2026-12-20 09:05 CST",
+ "actualizado": "2026-12-20 12:25 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
-   "id": "chihuahua",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
    "id": "colima",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   },
   {
    "id": "durango",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 4
-  },
-  {
-   "id": "guanajuato",
    "hoy": 1,
    "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "jalisco",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "morelos",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
+   "mes": 4
   },
   {
    "id": "queretaro-estado",
@@ -57,18 +33,6 @@
    "mes": 5
   },
   {
-   "id": "sonora",
-   "hoy": 0,
-   "semana": 0,
-   "mes": 5
-  },
-  {
-   "id": "tamaulipas",
-   "hoy": 0,
-   "semana": 0,
-   "mes": 5
-  },
-  {
    "id": "yucatan",
    "hoy": 2,
    "semana": 5,
@@ -81,14 +45,8 @@
    "mes": 5
   },
   {
-   "id": "canada",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 4
-  },
-  {
    "id": "alemania",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   },
@@ -105,46 +63,34 @@
    "mes": 5
   },
   {
-   "id": "caribe",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "medio-oriente",
+   "id": "oceania",
    "hoy": 2,
    "semana": 4,
-   "mes": 4
-  },
-  {
-   "id": "africa",
-   "hoy": 2,
-   "semana": 3,
    "mes": 5
   }
  ],
  "lugares": 113,
- "con_hoy": 100,
- "items_leidos": 6939,
- "consultas_con_error": 417,
+ "con_hoy": 106,
+ "items_leidos": 9584,
+ "consultas_con_error": 0,
  "con_ventanas_en": 35,
  "fallos_traduccion": [],
  "mt": {
-  "intentados": 54,
-  "ok": 46,
-  "ok_gtx": 45,
+  "intentados": 243,
+  "ok": 230,
+  "ok_gtx": 230,
   "ok_mymemory": 0,
-  "ok_nombre_propio": 1,
-  "puerta_descartes": 8,
+  "ok_nombre_propio": 0,
+  "puerta_descartes": 26,
   "errores": 0,
   "errores_gtx": 0,
-  "errores_mymemory": 8,
-  "desde_cache": 640,
-  "sin_traducir": 8,
-  "items_locales": 695,
-  "con_titulo_en": 687,
+  "errores_mymemory": 0,
+  "desde_cache": 828,
+  "sin_traducir": 13,
+  "items_locales": 1091,
+  "con_titulo_en": 1077,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.988
+  "cobertura_local": 0.987
  }
 }

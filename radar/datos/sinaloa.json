@@ -6,7 +6,7 @@
   "tipo": "estado",
   "estado": "Sinaloa"
  },
- "generado": "2026-12-20 09:05 CST",
+ "generado": "2026-12-20 12:25 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -117,30 +117,14 @@
  },
  "intento": {
   "consulta": "\"Sinaloa\" México",
-  "items_leidos": 0,
-  "errores": [
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable",
-   "HTTP Error 503: Service Unavailable"
-  ],
-  "ronda_sitios": 3,
+  "items_leidos": 92,
+  "errores": [],
+  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
-   "semana": 0,
-   "mes": 0
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
   }
  }
 }
