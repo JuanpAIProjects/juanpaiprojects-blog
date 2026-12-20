@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Puerta de MI RADAR (18 dic 2026): catálogo íntegro, un archivo
-vivo por lugar, frescura del índice, ventanas sin duplicados de
-historia y «sin novedades» solo con corrida real (corrio=true y
-recibo de intento). Corre en el workflow del radar y en el
-Centinela (chequeo 12). Sin red: valida lo que hay en el repo."""
+"""Puerta de MI RADAR (18 dic 2026; puerta de traducción 19 dic):
+catálogo íntegro, un archivo vivo por lugar, frescura del índice,
+ventanas sin duplicados de historia, «sin novedades» solo con
+corrida real (corrio=true y recibo de intento) y cobertura real
+de titulo_en en los lugares locales (la v2 pasaba en vacío con
+cero traducciones guardadas). Corre en el workflow del radar y
+en el Centinela (chequeo 12). Sin red: valida lo que hay en el
+repo."""
 import json, re, sys
 from datetime import datetime
 from pathlib import Path
@@ -82,7 +85,14 @@ def main():
                     import re as _re
                     if _re.findall(r"\d[\d.,]*%?", p["titulo"]) != _re.findall(r"\d[\d.,]*%?", p["titulo_en"]):
                         fallas.append(f"{l['id']}/{ventana}: titulo_en altera las cifras de «{p['titulo'][:50]}»")
-                    _acr = set(_re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", p["titulo"]))
+                    # Espejo del productor: las mayúsculas de
+                    # ÉNFASIS (TODO, NUEVO, HOY…) no son acrónimos.
+                    _ENFASIS = {"TODO", "TODA", "TODOS", "TODAS", "NUEVO", "NUEVA",
+                                "NUEVOS", "NUEVAS", "HOY", "VIDEO", "VIDEOS", "FOTO",
+                                "FOTOS", "ALERTA", "URGENTE", "AHORA", "GRAN", "BIEN",
+                                "SOLO", "VIVO", "ÚLTIMO", "ÚLTIMA", "ÚLTIMOS", "ÚLTIMAS"}
+                    _acr = {a for a in _re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", p["titulo"])
+                            if a not in _ENFASIS}
                     _mapa = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
                              "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",), "BCE": ("ECB",)}
                     def _pasa(a, txt):
@@ -120,6 +130,42 @@ def main():
             fallas.append(f"{l['id']}: bajo el mínimo (hoy {len(v.get('hoy') or [])}, "
                           f"semana {len(v.get('semana') or [])}, mes {len(v.get('mes') or [])}) "
                           "y el productor NO lo nombró en fallos_minimos")
+    # PUERTA DE TRADUCCIÓN (19 dic 2026): la v2 «auditaba el
+    # titulo_en guardado» y con CERO guardados pasaba en vacío —
+    # así las Cholulas vivieron sin inglés con todo en verde. Un
+    # lugar local (estado/ciudad o «hispano») con ítems cuya
+    # fracción sin titulo_en supera la tolerancia del productor
+    # (mismos números: TOL 0.10 y al menos 2 ítems) es FALLA: si el
+    # productor lo nombró en fallos_traduccion, la corrida cae
+    # nombrándolo; si no lo nombró, cae por silencio. Verde solo
+    # con la traducción puesta o el hueco declarado en rojo.
+    TOL_TRADUCCION = 0.10
+    MIN_SIN_TRADUCIR = 2
+    nombrados_tr = set()
+    if salud_ruta.exists():
+        try:
+            nombrados_tr = {f["id"] for f in
+                            json.loads(salud_ruta.read_text(encoding="utf-8")).get("fallos_traduccion") or []}
+        except Exception:
+            pass  # «ilegible» ya quedó asentado arriba
+    for l in lugares:
+        if not (l["tipo"] in ("estado", "ciudad") or l.get("hispano")):
+            continue
+        try:
+            d = json.loads((RAIZ / "radar" / "datos" / f"{l['id']}.json").read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        piezas_l = [p for v in (d.get("ventanas") or {}).values() for p in v]
+        if not piezas_l:
+            continue
+        sin = sum(1 for p in piezas_l if not str(p.get("titulo_en") or "").strip())
+        if sin >= MIN_SIN_TRADUCIR and sin / len(piezas_l) > TOL_TRADUCCION:
+            if l["id"] in nombrados_tr:
+                fallas.append(f"{l['id']}: {sin}/{len(piezas_l)} ítems locales sin titulo_en "
+                              "(nombrado en fallos_traduccion — la corrida cae en voz alta)")
+            else:
+                fallas.append(f"{l['id']}: {sin}/{len(piezas_l)} ítems locales sin titulo_en "
+                              "y el productor NO lo nombró en fallos_traduccion")
     if fallas:
         print(f"FALLA RADAR — {len(fallas)} hallazgos:")
         for f in fallas:

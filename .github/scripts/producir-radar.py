@@ -25,7 +25,7 @@ Si TODAS las consultas fallan en transporte, NO se pisa ningún
 archivo bueno: la corrida cierra SIN SEÑAL (2) con su recibo en
 .github/radar-salud.json.
 """
-import json, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
+import json, re, sys, time, unicodedata, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -130,33 +130,58 @@ def piezas_de(xml_bytes, permitidos):
 
 
 GRANDES = {"pais", "zona", "continente", "mundo"}
-MT_TOPE = 80  # traducciones NUEVAS por corrida (el resto sale de caché)
-_mt = {"restantes": MT_TOPE, "ok": 0, "puerta": 0, "errores": 0, "cache": 0}
+LOCALES = ("estado", "ciudad")  # + los «hispano»: sus ventanas ES se traducen
+# Traducción justa (corrección 19 dic 2026): el tope viejo de 80
+# traducciones por corrida se consumía dentro de los hilos de los
+# PRIMEROS lugares del catálogo y los últimos (las Cholulas) se
+# quedaban sin presupuesto corrida tras corrida: 0 titulo_en con la
+# salud en verde. La traducción ahora es una FASE GLOBAL en main():
+# caché por URL de cualquier archivo previo, cola justa ronda-por-
+# lugar, las TRES ventanas y conteo por ruta en el tablero.
+MT_TOPE_NUEVAS = 1200  # techo de seguridad por corrida (la demanda real sale de caché)
+MT_HILOS = 4
+TOL_TRADUCCION = 0.10  # fracción sin titulo_en que un lugar local tolera…
+MIN_SIN_TRADUCIR = 2   # …y solo con al menos 2 ítems (un descarte de puerta no tumba un lugar chico)
 
 
 def _cifras(t):
     return re.findall(r"\d[\d.,]*%?", t)
 
 
+# Mayúsculas de ÉNFASIS del titular, no acrónimos: traducirlas es
+# correcto («TODO lo que debes saber» → «EVERYTHING you need to
+# know») y la puerta v2 las descartaba como si fueran siglas.
+_ENFASIS = {"TODO", "TODA", "TODOS", "TODAS", "NUEVO", "NUEVA", "NUEVOS",
+            "NUEVAS", "HOY", "VIDEO", "VIDEOS", "FOTO", "FOTOS", "ALERTA",
+            "URGENTE", "AHORA", "GRAN", "BIEN", "SOLO", "VIVO",
+            "ÚLTIMO", "ÚLTIMA", "ÚLTIMOS", "ÚLTIMAS"}
+
+
+def _acronimos(t):
+    return {a for a in re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", t) if a not in _ENFASIS}
+
+
 def _propios(t):
     return set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]{2,}\b", t)) | set(re.findall(r"\b[A-Z][a-z]{2,}\b", t))
 
 
-def _mt_una(titulo):
-    """Traducción por script gratuito sin llave (GTX → MyMemory).
-    Devuelve el texto o None; NUNCA lanza: el endpoint inestable
-    deja el titular original (recibo en el tablero de salud)."""
+def _mt_ruta(titulo, ruta):
+    """UNA ruta de traducción gratuita sin llave. Devuelve el texto
+    o None; NUNCA lanza: el endpoint inestable deja el titular
+    original (y el recibo por ruta va al tablero de salud).
+    Cadena verificada el 19 dic 2026: GTX responde (VM y runner);
+    MyMemory es respaldo (desde la VM dio 429 por cuota de IP, en
+    el runner resuelve); Lingva y LibreTranslate públicos quedaron
+    DESCARTADOS con recibo (403/502/exigen llave)."""
     q = urllib.parse.quote(titulo)
     try:
-        req = urllib.request.Request(
-            f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=en&dt=t&q={q}",
-            headers={"User-Agent": "Mozilla/5.0 (mi-radar mt)"})
-        with urllib.request.urlopen(req, timeout=15) as r:
-            d = json.loads(r.read())
-            return "".join(x[0] for x in d[0] if x and x[0]).strip()
-    except Exception:
-        pass
-    try:
+        if ruta == "gtx":
+            req = urllib.request.Request(
+                f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=es&tl=en&dt=t&q={q}",
+                headers={"User-Agent": "Mozilla/5.0 (mi-radar mt)"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                d = json.loads(r.read())
+                return "".join(x[0] for x in d[0] if x and x[0]).strip() or None
         req = urllib.request.Request(
             f"https://api.mymemory.translated.net/get?q={q}&langpair=es|en",
             headers={"User-Agent": "Mozilla/5.0 (mi-radar mt)"})
@@ -181,34 +206,116 @@ def _acronimo_pasa(acr, texto_en):
     return any(f.lower() in tl for f in _ACR_EN.get(acr, ()))
 
 
-def traducir_pieza(pieza):
-    """Puerta mecánica: si la traducción altera cualquier cifra o
-    nombre propio del original, se descarta y manda el original."""
-    if _mt["restantes"] <= 0:
-        return
-    _mt["restantes"] -= 1
-    t = _mt_una(pieza["titulo"])
-    if not t or t.lower() == pieza["titulo"].lower():
-        _mt["errores"] += 1
-        return
-    # Puerta v2 (corrección del estreno, 18 dic): la v1 exigía los
-    # nombres propios IDÉNTICOS y descartó 31 de 40 traducciones
-    # buenas («Gobierno de México» → «Government of Mexico» es
-    # correcto y reprobaba). La corrupción real vive en las cifras
-    # y en los acrónimos: esos dos van exactos o se descarta; los
-    # nombres comunes traducidos son la traducción misma.
-    if _cifras(pieza["titulo"]) != _cifras(t):
-        _mt["puerta"] += 1
-        return
-    acronimos = set(re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", pieza["titulo"]))
-    if any(not _acronimo_pasa(a, t) for a in acronimos):
-        _mt["puerta"] += 1
-        return
-    if len(t) > 1.6 * len(pieza["titulo"]):
-        _mt["puerta"] += 1
-        return
-    pieza["titulo_en"] = t
-    _mt["ok"] += 1
+def _puerta_motivo(titulo, t):
+    """Puerta mecánica v2 (corrección del estreno, 18 dic): la v1
+    exigía los nombres propios IDÉNTICOS y descartó 31 de 40
+    traducciones buenas («Gobierno de México» → «Government of
+    Mexico» es correcto y reprobaba). La corrupción real vive en
+    las cifras y en los acrónimos: esos dos van exactos o se
+    descarta; los nombres comunes traducidos son la traducción
+    misma. Devuelve el motivo de descarte o None si pasa."""
+    if not t or t.lower() == titulo.lower():
+        return "vacia_o_igual"
+    if _cifras(titulo) != _cifras(t):
+        return "cifras"
+    if any(not _acronimo_pasa(a, t) for a in _acronimos(titulo)):
+        return "acronimo"
+    if len(t) > 1.6 * len(titulo):
+        return "largo"
+    return None
+
+
+def _traducir_una(titulo):
+    """GTX primero; si el transporte cae O la puerta descarta, UNA
+    segunda oportunidad con MyMemory antes de dejar el original.
+    Devuelve {titulo_en, ruta, intentos:[(ruta, resultado)]}."""
+    intentos = []
+    for ruta in ("gtx", "mymemory"):
+        t = _mt_ruta(titulo, ruta)
+        if t is None:
+            intentos.append((ruta, "error"))
+            continue
+        motivo = _puerta_motivo(titulo, t)
+        if motivo is None:
+            return {"titulo_en": t, "ruta": ruta, "intentos": intentos}
+        intentos.append((ruta, "puerta:" + motivo))
+    return {"titulo_en": None, "ruta": None, "intentos": intentos}
+
+
+def fase_traduccion(resultados, previos):
+    """FASE GLOBAL de traducción (corrección 19 dic 2026, ver la
+    nota junto a MT_TOPE_NUEVAS): corre en main(), con TODOS los
+    lugares ya producidos. Caché por URL tomada de los archivos
+    previos de CUALQUIER lugar (la misma historia repetida en dos
+    municipios se traduce una sola vez), cola justa ronda-por-
+    lugar para que ningún lugar se quede sin turno, las tres
+    ventanas, y conteo por ruta para el tablero de salud."""
+    stats = {"intentados": 0, "ok": 0, "ok_gtx": 0, "ok_mymemory": 0,
+             "puerta_descartes": 0, "errores": 0, "errores_gtx": 0,
+             "errores_mymemory": 0, "desde_cache": 0, "sin_traducir": 0,
+             "items_locales": 0, "con_titulo_en": 0}
+    cache = {}
+    for doc in previos.values():
+        for piezas in (doc.get("ventanas") or {}).values():
+            for q in piezas:
+                if q.get("titulo_en"):
+                    cache[q["url"]] = q["titulo_en"]
+    por_lugar = []
+    for lugar, ventanas, intento, ventanas_en in resultados:
+        if not (lugar["tipo"] in LOCALES or lugar.get("hispano")):
+            continue
+        pendientes = []
+        for piezas in ventanas.values():
+            for p in piezas:
+                stats["items_locales"] += 1
+                if p["url"] in cache:
+                    p["titulo_en"] = cache[p["url"]]
+                    stats["desde_cache"] += 1
+                    stats["con_titulo_en"] += 1
+                else:
+                    pendientes.append(p)
+        por_lugar.append((lugar, pendientes))
+    # Cola justa: ronda por lugar; la misma URL entra una vez y su
+    # traducción se reparte a todas las piezas que la comparten.
+    cola, vistos_url, gemelas = [], set(), {}
+    for lugar, pendientes in por_lugar:
+        for p in pendientes:
+            gemelas.setdefault(p["url"], []).append(p)
+    idx = 0
+    while True:
+        vuelta = False
+        for lugar, pendientes in por_lugar:
+            if idx < len(pendientes):
+                vuelta = True
+                p = pendientes[idx]
+                if p["url"] not in vistos_url:
+                    vistos_url.add(p["url"])
+                    cola.append(p)
+        if not vuelta:
+            break
+        idx += 1
+    nuevas = cola[:MT_TOPE_NUEVAS]
+    stats["sin_traducir"] += len(cola) - len(nuevas)
+    if nuevas:
+        with ThreadPoolExecutor(max_workers=MT_HILOS) as ex:
+            for p, r in ex.map(lambda p: (p, _traducir_una(p["titulo"])), nuevas):
+                stats["intentados"] += 1
+                for ruta, res in r["intentos"]:
+                    if res == "error":
+                        stats["errores_" + ruta] += 1
+                    else:
+                        stats["puerta_descartes"] += 1
+                if r["titulo_en"]:
+                    stats["ok"] += 1
+                    stats["ok_" + r["ruta"]] += 1
+                    for g in gemelas.get(p["url"], []):
+                        g["titulo_en"] = r["titulo_en"]
+                        stats["con_titulo_en"] += 1
+                else:
+                    stats["sin_traducir"] += 1
+                    if all(res == "error" for _, res in r["intentos"]):
+                        stats["errores"] += 1
+    return stats
 
 
 def _variantes(lugar):
@@ -333,24 +440,8 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
             intento["items_en"] = sum(len(x) for x in ventanas_en.values())
         except Exception as e:
             intento["errores"].append("EN: " + str(e)[:80])
-    if lugar["tipo"] in ("estado", "ciudad") or lugar.get("hispano"):
-        previo = {}
-        ruta_prev = DIR_DATOS / f"{lugar['id']}.json"
-        if ruta_prev.exists():
-            try:
-                for v in (json.loads(ruta_prev.read_text(encoding="utf-8")).get("ventanas") or {}).values():
-                    for q in v:
-                        if q.get("titulo_en"):
-                            previo[q["url"]] = q["titulo_en"]
-            except Exception:
-                pass
-        for destino in ("hoy", "semana"):
-            for pieza in ventanas[destino]:
-                if pieza["url"] in previo:
-                    pieza["titulo_en"] = previo[pieza["url"]]
-                    _mt["cache"] += 1
-                else:
-                    traducir_pieza(pieza)
+    # La traducción EN ya NO vive aquí: es la fase global
+    # fase_traduccion() en main() (corrección 19 dic, ver arriba).
     return lugar, ventanas, intento, ventanas_en
 
 
@@ -386,6 +477,11 @@ def main():
                 previos[l["id"]] = json.loads(ruta_prev.read_text(encoding="utf-8"))
             except Exception:
                 pass
+    # FASE GLOBAL DE TRADUCCIÓN: con los previos cargados y antes
+    # de escribir, para que el respaldo «el archivo bueno no se
+    # pisa» conserve también sus titulo_en.
+    mt_stats = fase_traduccion(resultados, previos)
+    fallos_traduccion = []
     indice = {"generado": generado, "fecha": hoy, "lugares": []}
     for lugar, ventanas, intento, ventanas_en in resultados:
         # EL ARCHIVO BUENO NO SE PISA (corrección 18 dic): si la
@@ -411,6 +507,19 @@ def main():
                                   "hoy": len(ventanas["hoy"]),
                                   "semana": len(ventanas["semana"]),
                                   "mes": len(ventanas["mes"])})
+        # FALLOS DE TRADUCCIÓN (19 dic): el lugar local que queda
+        # sobre la tolerancia sin titulo_en se NOMBRA aquí y la
+        # puerta check-radar tumba la corrida — nunca más un verde
+        # vacío como el que dejó a las Cholulas sin inglés.
+        if lugar["tipo"] in LOCALES or lugar.get("hispano"):
+            piezas_l = [p for v in ventanas.values() for p in v]
+            if piezas_l:
+                sin = sum(1 for p in piezas_l if not p.get("titulo_en"))
+                if sin >= MIN_SIN_TRADUCIR and sin / len(piezas_l) > TOL_TRADUCCION:
+                    fallos_traduccion.append({
+                        "id": lugar["id"], "items": len(piezas_l),
+                        "sin_en": sin,
+                        "fraccion": round(sin / len(piezas_l), 2)})
     INDICE.write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
     # MÍNIMOS DE JUANPA (18 dic): semana y mes con 3 en TODOS los
     # lugares; hoy con 3 en países y escalas mayores. El lugar que
@@ -430,9 +539,12 @@ def main():
         "lugares": len(lugares), "con_hoy": con_hoy,
         "items_leidos": total_items, "consultas_con_error": total_errores,
         "con_ventanas_en": con_en,
-        "mt": {"ok": _mt["ok"], "puerta_descartes": _mt["puerta"],
-               "errores": _mt["errores"], "desde_cache": _mt["cache"],
-               "tope_por_corrida": MT_TOPE},
+        "fallos_traduccion": fallos_traduccion,
+        "mt": {**mt_stats,
+               "tope_nuevas_por_corrida": MT_TOPE_NUEVAS,
+               "tolerancia": TOL_TRADUCCION,
+               "cobertura_local": (round(mt_stats["con_titulo_en"] / mt_stats["items_locales"], 3)
+                                   if mt_stats["items_locales"] else None)},
     }, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"MI RADAR: {len(lugares)} lugares · {con_hoy} con piezas de hoy · "
           f"{total_items} ítems verificados en 30 días · {total_errores} consultas con error")
