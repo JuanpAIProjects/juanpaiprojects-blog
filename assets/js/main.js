@@ -21,6 +21,45 @@
    Ver README.md para el flujo de publicación.
    ============================================================ */
 
+/* OBSERVABILIDAD PROPIA (Omega 2.0, 20 dic 2026): los errores de este
+   script y las promesas rechazadas sin atrapar se avisan a la función
+   propia error-beacon (sin terceros). Payload desnudo: mensaje, ruta,
+   versión del sitio y agente. Tope de 5 avisos por carga de página; si
+   el aviso falla, no pasa nada: jamás interfiere con el sitio. */
+(function () {
+  var avisos = 0;
+  var versionSitio = "sin-version";
+  try {
+    fetch("/version.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.build) versionSitio = String(d.build); })
+      .catch(function () { /* sin versión legible, se avisa sin ella */ });
+  } catch (e) { /* el aviso nunca rompe el sitio */ }
+  function avisar(tipo, mensaje) {
+    if (avisos >= 5) return;
+    avisos += 1;
+    try {
+      var cuerpo = JSON.stringify({
+        tipo: tipo,
+        mensaje: String(mensaje || "Error sin mensaje").slice(0, 300),
+        ruta: window.location.pathname,
+        version: versionSitio,
+        ua: navigator.userAgent || "",
+      });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/.netlify/functions/error-beacon", cuerpo);
+      } else {
+        fetch("/.netlify/functions/error-beacon", { method: "POST", body: cuerpo, keepalive: true }).catch(function () {});
+      }
+    } catch (e) { /* el aviso nunca rompe el sitio */ }
+  }
+  window.addEventListener("error", function (ev) { avisar("error", ev.message || "Error sin mensaje"); });
+  window.addEventListener("unhandledrejection", function (ev) {
+    var razon = ev.reason;
+    avisar("promesa", (razon && razon.message) || String(razon || "Promesa rechazada sin atrapar"));
+  });
+})();
+
 (function () {
   "use strict";
 

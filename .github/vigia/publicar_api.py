@@ -183,13 +183,14 @@ def main():
     # datos (el rechazo ocurre ANTES de tocar Blobs). Esperado por nombre:
     #   push-avisar 401 (sin llave) · push-suscribir 405 (solo POST) ·
     #   watchlist-guardar 405 · watchlist-recuperar 405 ·
+    #   error-beacon 405 (GET sin llave de conteo; Omega 2.0 observabilidad) ·
     #   push-barrido 403 (programada: Netlify bloquea su invocación
     #   directa; el 403 prueba que está registrada como scheduled — una
     #   función muerta daría 502). En el repo del blog las 5 son obligatorias
     #   (ausente = falla); en otros repos se prueba lo que el deploy traiga.
     HUMO_ESPERADO = {"push-avisar": 401, "push-suscribir": 405,
                      "push-barrido": 403, "watchlist-guardar": 405,
-                     "watchlist-recuperar": 405}
+                     "watchlist-recuperar": 405, "error-beacon": 405}
     if zips and final.get("state") == "ready":
         url = final.get("deploy_ssl_url")
         es_blog = os.environ.get("GITHUB_REPOSITORY", "").endswith("juanpaiprojects-blog")
