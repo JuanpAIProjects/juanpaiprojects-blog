@@ -1,296 +1,9 @@
 {
  "fecha": "2026-12-19",
- "generado": "2026-12-19 19:36 CST",
+ "generado": "2026-12-19 21:01 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "temas": {
-  "ia": {
-   "piezas": [
-    {
-     "titulo": "Senado busca sancionar creación de material sexual infantil con IA",
-     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQelRpcW5ocTJtamN4ZmdTVzVab3ZUck1icWNBTjRfUzVnRmJMSXdYRkpVS1VYc1ZuSFdlYUVYNWE5MmZNbkVBN1FZcGRaOTdkRWJqTTE3UFRVRUN3TWtfRG9qM01fMmZSZXZ1TFQ5V2JIaDU4OFVkY2xHMWpJQW5mU2h2dmpiUGxsWnF0ckNiQk5RVU9hOWw1V3ozS2h6dHVyS1paYjF6WTFFc2dCcVFGcDZyMk41U2ttMTVPSzFSMXpjSU53ZVAxREItZDB2S2xLUVlna9IB6AFBVV95cUxOSFdMWDIxTXVUMHBza1pOWnJGTDVBQzQybGo1bXdVVVhDSGVNS3FvZFFuVjF3MzdlZGZLbXU0Y3VaNzRpNGRNTkVmb21pYVdTWW42Qm5SWE5GR3g1WVEyeWNYSFFoU0ViZUVHRGdwVkh4M0pIOUFRSFltOUMxREhxNVZvZkF3b1k0ejllcGh4Mk9OSUhnRXJnODQydjl5Q2tDMWFSUlk0b2N4Vkh2VFpOVTYxTWJ1N19ocUtVdFpaOW9aQV95ZGJlejVJTS1WdjRrdzBVaXhzWTRwcmRmTmp3SG5xZmNVQmYx?oc=5",
-     "fuente": "El Universal",
-     "dominio": "eluniversal.com.mx",
-     "hora": "12:59",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "The Morning Risk Report: Elizabeth Warren Sets Her Regulatory Sights on Big AI",
-     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOSUN5NHlKdlFhT3RaeDFhbFp0MXpBOXo4ZEF6ZUh6NjVTYzUybkt3ZTY5aDljc085eUE0M2d1em8yUnlqWTgyYjFFSWYyQW96MHNHZlVlQ1RsUWc2cHZHcFFOeHVFbzhMTXVrcDZmNE9VZ3RZLUU0cnJ0elRTWjVEN0ZwZWd4UTdxWHhTS1RTa1RSNnlIQlZzdjl1ZXJpVHp2R0xGNUN3S2tYSW5wbTRHN2h4MUxBbjZseXZhNGlmLXJxUTB1OGhzNkFn?oc=5",
-     "fuente": "WSJ",
-     "dominio": "wsj.com",
-     "hora": "11:24",
-     "fecha": "2026-12-19",
-     "titulo_es": "The Morning Risk Report: Elizabeth Warren fija su mirada regulatoria en la gran IA"
-    },
-    {
-     "titulo": "Inteligencia artificial incrementa el riesgo de estafas durante las compras navideñas: 10 recomendaciones que los costarricenses deben saber para evitar caer en fraudes",
-     "url": "https://news.google.com/rss/articles/CBMiugJBVV95cUxNUnZGRzlqTXJaLUU0c0RRbUMwZm1NNVg1eW5IaW41OWd3Q1lnZnlUSzNvd1dTOUZXZmZmaVNPZTRGeGc4TEJXSGI5WkdHLTJtSWg4ampxeDN1QzZZV3NtbTZzZGkxZmFxdy04TGdGUWV2OG9zSW11aFY4NzZibVRhZW5kcnFVdmVILURQTFBRRUdlcnREMnRyLWxRQnhJTHpHUU1aR2pRUE5SQ2hudjhvMUxIZEYzSjhDZTV1ejVpakpSSno1ejNnY2dfYkVsbHdVbHJwTmdSV1h5QmtJaUY2ZDU2d3NSazhSQkxKN0FwZVk5RTQycGhxbndkeXNpeFhJU1RGR0o3WjVjSE83SW1ER2RSaEJDQ0dLVWs1VF9oX0hvbW9BOVlGUWJmZE1Icng4YTEtUlZnVVFFd9IB1AJBVV95cUxNVmdpTHBRZmtUb2JtNXNmNVJhcW5VdVpXX3Z6dnJ2dVNUYklJcjFydUkxQVFPR3Ywbzc5Y0h3UWNNdlhpV2hpTGhfQkEybzJjc01BdC0wXzkzQVo2V04wMmJ5WUJ0c1BKWi1lMGtib0hIakotUW1OZVZIYmlYQTJPOGVDWnBweS0yQXRqSUJickZteTlNYXQ4N3h1UW1OdERvRTVVTVdiYUgtYmh3Mzhfd3pmRzJZQ3Frd2JjX1pIdkY4Wm9pM1M3bzBGeUJYMkl6bjN0MUpra3ZwT2RiSmpEWTFUOTBXMUtVMWE4cWFTLUZQa1pSZGE3U1NXVUt4dHJ4cVFFazVpREdOcHM4VnNfYVpEMm9EcnVSXzJGWUpTQTkyeWprYmpBbHZidlhTRUw4RGI4N01MT2lUcTFNQk0zLXhPbzl3Q3dDSXQxMlEtMDlSSGlT?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "11:11",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Hipnotiza a la red un viaje psicodélico hecho con IA que parece un fragmento perdido del cine de los 70",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPcWl5VEJXWWJwWHZpeUxid1Q5aGRqYklZWWhiMUZVY1JkQWtsdEsxdUY4c2QzbWl0M19oWXM4OEtoOXNfSVJ5SkFfM0VVUDJsUGVwdTJzMy13OUQxcGNFYlkwRzBiajd6UGxPbHhJUnRMNzR5dHlmd2U1TDNBQlZodFlDYTg3UVp5WktralJadFBhMzhMMWJpRkhfam15eWVGT1HSAaIBQVVfeXFMT21QS001YkxPY3ByNnhSamFNUGFLNm1KbjVHRlVUYUxBeHkwdGh4ZnMyUnBBbDlab2wtNlBIQUlVT0hmYXFEUWhxVE9hS1dyWWprcGNlMWZISUhUNHl1bjBocUFDamJoUGhlbG92Mmc1WTJ4VTRKWGxZbDcwV1pBNVBndHItR3AxUDJNZUhtLUlxYUJpc2RJbmdvbUM3NWt2MUNB?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "10:21",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Nvidia Is Having Its Worst Year Since 2022. History Says This Is What Happens Next.",
-     "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOSVlBa0dnUlZVQ1VVVExWTXMwS3JFSnFmWnBNcFUwa19ZNW9LaWU0UFJReVRLeEdidVBSYmFfc0drMk4wYUZGeGJ4Y0VCX2hSSnFMRV8zYkROT2xQTTQ0NFdKQk1ST3UtbHVLbEh4OGJZcEFMQ2xhWHVISmVZLXNvZmhxazlrTFA1RUZYandsTUstSi05em55TVNUUUl5ZU5DWmtrUGoxNEM5TFd0c1R1NjJhREhua0NCT1hTWTVBQVp6QQ?oc=5",
-     "fuente": "The Motley Fool",
-     "dominio": "fool.com",
-     "hora": "08:30",
-     "fecha": "2026-12-19",
-     "titulo_es": "Nvidia está teniendo su peor año desde 2022. La historia dice que esto es lo que sucederá después."
-    }
-   ]
-  },
-  "tecnologia": {
-   "piezas": [
-    {
-     "titulo": "Call of Duty: Modern Warfare 4 gratis hasta el 21 de diciembre en Switch 2, PS5, Xbox y PC",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWU4tTC1mZGk5MWhUVnZLQmFuRk4tcGdCRDdfVlk4YTFsLWFYcGRJc3JsNktUNzZfbTc4TlptenpLR1JSNEVrZXZtaWtuei1TZjMtb25fOFlrcnlYTHFvZ2xjRkhUZUpkWFotcXlTbmphY1ZKSERqbWs3aHB0TjNpZFJxakZVYUVsbk9wWHI5UDNJSEozYnRUWG5EUXZUOEM0VGNsOGNpeDVmYkp2ZzJGMzN5LTJ1TWZ4cnlma3hSajVWbVFqR1NFMtIB4wFBVV95cUxNZHh4X3RTTUlwRUxnU0lnRDFGS1JSenA3VmF4dDF6X05EdFRDa0I3V1kzbEMxNkJWM05NYlA3SzBsaVRFcHBtakEtSGRnRU5UYVJBNndFTk9oN2Y4R0V5OEpOQV9mZmpvQkVFX0YxODhhT2Rra1JFdlpsaTdoNHQ2MC1nSG54RXpwR3U0RGZWVDVXajRPcUF3eVh1UFQ2X182eGVtRU9WZjN1TUo4LWtrWXdwdFppdzEyOUJmSUQwMEFJdW9WSGlBM29jaTFlRXNtMjAxbFRoRDRsSWlrdVBMVEZCcw?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "16:21",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Laura Ballesteros responsabiliza al Gobierno de Querétaro por muerte de la cangura Paquita: exige sustituir pirotecnia por drones",
-     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxOZTRVLUlVWHlkeVliWHFVTVptcGtXTGlVLUtlZl9tMkZkSnJEaWJFdFkyYkJ4a2FUbTAyNE4yQ3JZWkNPdTlOakJhWE5vNHVxdjFzZUFiMzVfQXR1dmV0SGhyVkx1WlM1NkZoRGM2X053bWo1bXp2N2U0RGFqeDhidFpYcGtyOTNLSkJVQWlyWWlMbmlMRzJkR3EtenFZaGF3QWcxSXdWNWluX2pYNnB6R2VrNnpEUFExWmpfRXg2aVVQM0E4T1J4NFpfRXdYenVWcmRibEdiTXp5QWxZVUVMUkNYMjdMcEZpbXlYdXppTkVNT0ZUZ1NJN3hCWm5LODdw0gGbAkFVX3lxTE9VLVh6NTNUTEpZaV9RcnNzRzNRRlk4SGNuMzhRLXRsb2Q0NDdIUm40SDlrUFczRFJqampjdVdKNzVaOVRFZnprUU9FcUxGd2xNNzlvb3Z1TDBlU3NOQmI0OGJzRXRBN2VYUzVnLWh0R2ZPYmo2d3RmR19JNkxNNGhBdnRBT2Zib3czREl2THg0cy1uTlVxSExZRy1qdFpzN2Nkd2Z6dnRCbnhpS2p5LXRMNDFRaWVTSkRtczBSM1lBM2F0cmlIRzhwbl9SOTZzMXNQWDNweS1rZjNoWldKTnRNVV9ROFg2QkpzeXNXdnBGMTFRN3k2TkR1SUZSV1FRU2FTaW1mdEx5QmY3U1lCRWtQMTFodVR6NUd6ZUU?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "09:57",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Tres consolas chinas me llevaron de regreso a la época del PlayStation y el Nintendo 64",
-     "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOSzljbjhsVE9OOV9nb1NpQU1JSnpORV9qNjFIQ2Q0MVlydWtOeTlvUGh3NmFtMVhkdVh1SzVRLVViOFpZNmZET3JvUHkzUEM0TVkzODAtYk9lR1ZDYXVZcklqNGszQ0xvU2lxbmdkSnJGRW9GanBDUFZGbXpmaWYzRGpTTFBpdy1YdThqYTRmdlIxNVdy0gGiAUFVX3lxTE5aVGRfczA1VGFaTm1hX0paV0FMRVJ5V3pXc0Y4RjZRWEFubmZ0ZEhicm9fY2ZLYU1zeUtmUE8yaVNUUkpiUkk3dmRrTnFpZVBKWmxndEtVNnh3LS1FbWpuU2lqOFZFRUpqTTFZQ1pNM0tnTXV2d09xSjBxTGZnbFFxcGgyREVmWms4Y3R0LVdpTnJSNUxLV0N4dGdDeWpvcjktZw?oc=5",
-     "fuente": "Expansión",
-     "dominio": "expansion.mx",
-     "hora": "05:50",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Foreign gadget bans: all the news about the FCC’s clampdown on Chinese tech",
-     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZDFMVFViektDUE9KaXZoNkI0bVhtTFFQdktvNEwtdUZWcDhDRjRYR1NETUFmQ21CRF9QeXJlS0tlbjRqT016SDBBa25TeVJVbjhwX0RTUDVDSm9tOVhLN3N5QTE3UTZwLWFaRkY3Wk45ZWU3RmNRMEtaS2lOR0ZaRGpSZVpDbkFFcGlYNG02cC0zRmk4OU5fWQ?oc=5",
-     "fuente": "The Verge",
-     "dominio": "theverge.com",
-     "hora": "03:46",
-     "fecha": "2026-12-19",
-     "titulo_es": "Prohibiciones de dispositivos extranjeros: todas las noticias sobre la represión de la FCC contra la tecnología china"
-    }
-   ]
-  },
-  "finanzas": {
-   "piezas": [
-    {
-     "titulo": "Wall Street’s China Stock Bets Go Awry After 20% Market Rout",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOaERFY0hHeTdpVWUxczRBYW9CUklnTVJGOF9jYV9qYVE5T0xSZVVmemV1emRQb1pFbUc4RlRlRWEwRmc2ZFc1ZURjeXVwZURCU1ZiZjU5Rl92MHk4ZE9GazN5YWczSzZCeFU5MHdNazdibUdCcHEyaXdkUTFkMzJhUG1PZkNycExXLVR4cXByaktGSmR0N21kdHNvdzY2LXowbUZlUkxsWThGMkhsYUdJ?oc=5",
-     "fuente": "Bloomberg",
-     "dominio": "bloomberg.com",
-     "hora": "18:00",
-     "fecha": "2026-12-19",
-     "titulo_es": "Las apuestas de Wall Street sobre acciones chinas fracasan tras una caída del 20% en el mercado"
-    },
-    {
-     "titulo": "If the Fed Raises Interest Rates Again in 2027, History Says This Is the Best Move Investors Can Make",
-     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNLVF1NVBCVXFnZlI4cWRxVXk5Sm1nMVpiczhKUnhlOGIxUUFvVTZyclBsT29kVUFJcDhYTGJPWmJ0ME80NTJCX1dkbzhpRDM5aXhBWjB1TEhobmJSeEJMbXMzdHd4SWlHaWpIWHZsUC1CUC1WOGJKT2pIcEt1Vk42ZGxjVy1ZcFlpdVZoZkFpVVAtZXdJZlViaWo2d1A5aVNwNVdabFBaR3BQS2pkU3RpcVVyQngyNDJYS182VHBsMEhNWTlFczAwNXRRTFY3RVhoeG1lTnRCM0tPVms?oc=5",
-     "fuente": "The Motley Fool",
-     "dominio": "fool.com",
-     "hora": "13:15",
-     "fecha": "2026-12-19",
-     "titulo_es": "Si la Reserva Federal vuelve a subir las tasas de interés en 2027, la historia dice que esta es la mejor medida que pueden tomar los inversores"
-    },
-    {
-     "titulo": "¿Por qué importa Nvidia? Es un pilar de la IA, de Wall Street y de la economía de EEUU",
-     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQR29zVkFJWEFZdklJU2hqUUMxa2ZRTTJkU05iam1mZm4xRlZsXzhSQ3FWS1RYb2J3cEZYa3VBc0tQdWpybzBTSlNiNEttYmtSYnY1aWpKZF9oWDFpOWEtd19ieGVadF9heHJoclhXTmc0RHlFSDdxbEdRM2tCZ0pmNk5GZnRzTHhPYlBqd3NLVGtZZy1KVUxUMm5hcGN5ZmtyWk5QVA?oc=5",
-     "fuente": "AP News",
-     "dominio": "apnews.com",
-     "hora": "00:54",
-     "fecha": "2026-12-19"
-    }
-   ]
-  },
-  "economia": {
-   "piezas": [
-    {
-     "titulo": "New Zealand Economy Weaker Than Expected in Third Quarter",
-     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQTWVNTWNKOHVPZl95SkJzRnZTYkxnNUhuOGVKZ2E0UDgxd0tTbWN0WEZQZkU5bnVmMXJIejUyOVVUckhFdGFycWZFUkdUR2h3QlZpWmhScjhRd2RnUmFFU1lqbkczWVVXSVpNOTRGVGdvdG5NNS1nYUlXUFFGN0FuekJYY0NjcHcweFRiVmViaHB5bkc4NVlScTJ3?oc=5",
-     "fuente": "WSJ",
-     "dominio": "wsj.com",
-     "hora": "15:09",
-     "fecha": "2026-12-19",
-     "titulo_es": "La economía de Nueva Zelanda es más débil de lo esperado en el tercer trimestre"
-    },
-    {
-     "titulo": "Fed to Look Beyond Moderation in Preferred Inflation Gauge",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPcEhmNDlQY1pEd2xBelRNYkxqSmFuTE91ZU9fVFFlcTNYd3FrNlkxaXNSd0Z4MFpPU3B2ZWlWb1RCcUtFUDBWbklKOVYxNHluVGVQMlR1REowVkxVNEkwZXU5aUNFU0Z6MFF4SExMdERYWUpTNHpUUHd1cG1IbTVodmMyLWxvMVU5emlxSm1CMDFSY1JoajZvTGFJQWJTTHhQWld1c0pJNlZsZ0NXS1E?oc=5",
-     "fuente": "Bloomberg",
-     "dominio": "bloomberg.com",
-     "hora": "15:00",
-     "fecha": "2026-12-19",
-     "titulo_es": "La Fed mirará más allá de la moderación en su indicador de inflación preferido"
-    },
-    {
-     "titulo": "Fed’s Bowman: I Am More Focused on Upside Risks to Inflation",
-     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZkhaS2F2ajlRMGJ2YUZucU10X0tUaEwzenB6SHJieEJOLVhCYUNqUWdYeC1LeEM5NjcwZjBHN05MRHdCbFJ6cVBTeHh1Sk1CcW5RcUN5VmxWUnlybXljWVFCaXlDcEY0ZlFMbDhlRVU0X1BGb0hJS1UtX0NrVF9VeHpfYmFQNWZGQXZ0TzZCcUZNeHpLSHpNV1RsTjZjQ1dnbDVfZk9nRHV6eWdGQm5lbQ?oc=5",
-     "fuente": "WSJ",
-     "dominio": "wsj.com",
-     "hora": "14:04",
-     "fecha": "2026-12-19",
-     "titulo_es": "Bowman de la Reserva Federal: Estoy más centrado en los riesgos alcistas para la inflación"
-    },
-    {
-     "titulo": "The economy is beset by high inflation and an AI backlash. Will the new year be better?",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPMFFIOU9EUTZ5d28xMmJoNmhBSFVGSFIzLWk5RzNEdlIxYzV4NDhyNnRvRFF3bUJmOG1jM3VwbjYxc05IYndKbkNWdTlzYlpfOFg1NTdjRnNtRDJMc3Zra25aaEYxeUhaRG9xakNvT1RpeEFrMnhiUkhqVFNkUUYzcktpYXhNY1poVGRTdDNfUGF3WlA5dDB2VC16STR2UHZUYWIyM2pJRXQ1Y0xNdmdzMkhiaGYyUHVTeDBRWmp2LU43Q1V1clhr?oc=5",
-     "fuente": "MarketWatch",
-     "dominio": "marketwatch.com",
-     "hora": "08:00",
-     "fecha": "2026-12-19",
-     "titulo_es": "La economía se ve aquejada por una inflación elevada y un rechazo a la IA. ¿Será mejor el nuevo año?"
-    },
-    {
-     "titulo": "Charting the Global Economy: ECB, BOJ Raise Interest Rate",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdWEwMjRFNjFVUlVVWjNoZGxrVndiX2Q0YjJwZUFfVDN2QzNZbjJ1RzFDeXRGcUdROXVEbC05TUI2NkxidDN0SzhsUHdiN0hVRy1QRVNoNERSOFA0VTJTMlFLSXJUUmhBNUM4YUxFSnAtTWNvdzFiandCVGxJckFYYzZwaEhfRkdZT083cHducHlFUEJlcFV3Y1p1amFnQVJSZXNNaW1ZQjhYd0EwSVBWZU5TcFlvdw?oc=5",
-     "fuente": "Bloomberg",
-     "dominio": "bloomberg.com",
-     "hora": "04:00",
-     "fecha": "2026-12-19",
-     "titulo_es": "Trazando la economía global: BCE y BOJ aumentan la tasa de interés"
-    }
-   ]
-  },
-  "politica": {
-   "piezas": [
-    {
-     "titulo": "Año Nuevo con más aranceles: Trump amenaza con impuesto del 50% a autos canadienses",
-     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSW9KTFp3S3ZrbEVNbkpMSlhjVHg0RWEwbFVXQTBTVFdYbWFlSHEteHhCSlY1QXFGaEdjWmxmZTZISWt5aGJVLXZqOGRJcVNqOFF2Y1gxTk11OUctaXNOODlsa0NrTlo4aXBiVFZVTy11OWxNeHgwWTdWX2xfX04ydHBXOTlJa01QUE1uNEFab0s1UXJHWXRwNlZDcnZUQzVXeWdMRk1xUHRlVDNDN3RSeW5INmEwUVVxb0V4dVhKdmZHd2l0Tl9iTjltaDFvVnc?oc=5",
-     "fuente": "El Financiero",
-     "dominio": "elfinanciero.com.mx",
-     "hora": "18:10",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "El Gobierno de Trump da luz verde para comenzar a deportar a miles de refugiados somalíes",
-     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQem1PU0YxRS1lbldYOFYtSnBLWHN4bDRSUU9kS2JiZjdvMUtZMkRRWVZFcWR2MUJocThLZ0lrU3FHOTdJRjk2WlFRazBIbW9lVlZHak1udXhMeTNyZnFnUVNqaG9keHp1MjFvTnNDT1ZpSkw2VUNVV2k4WktWREZIMkdTX2xZbjFqbG5pTEE5UzVia0VEUjEtamJnWFQ3UUpLU3Fr?oc=5",
-     "fuente": "CNN en Español",
-     "dominio": "cnnespanol.cnn.com",
-     "hora": "15:49",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Trump says documents to be released in weeks, extends task force to Jan. 28",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQNzBkaEh2TWY1T1ZpWndzVk5RNXpMbWhpdjFGcXdXenByQklIYW1aeG41UW15ZnNIY3YtRnE3cnoxUEtJUnM1T0ZxLWx5U05EQjBxUlY2Q0xVV3V5UHdscE45UU9kc3U1VXB3djMtc09QZUpESDl4VEdHTEpyZ0ROM2NPOE1iNzdkOVF2cmhOdzhsQlZ5UGg5TDFtQjRDQnpsU3BSaG9zcW56elVHVnRQMk8zZ3RtMnpuNE5WQjljR1FPdVk?oc=5",
-     "fuente": "Investing.com",
-     "dominio": "investing.com",
-     "hora": "15:36",
-     "fecha": "2026-12-19",
-     "titulo_es": "Trump dice que los documentos se publicarán en unas semanas y extiende el grupo de trabajo hasta el 28 de enero"
-    },
-    {
-     "titulo": "‘No habrá piedad’: Zar antidrogas de Trump lanza amenaza a los cárteles y pone ejemplo al ‘Chapo Isidro’",
-     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNYVAwZDZzRHFNMVRhQmNmUl9oSmJqeUVVOUQ2amtlOHdCOC1jNWtvNDUzMDlvblE5b3c2eUp6Nl9RMXlnSEZ5YVRPeTJoZ21xOWZTY0JDbnRhX29UZTJkOWxzXzdQakJKTlJ5eHhyNldlQnh4SUk2SFE5WlJocjU4NUJKNXI5ZXZKOVVTT3lhRW5ibEM5b1Y5V3hJSEpuNm1kV1NSbE9zOWx1Nmc0anl4dlR1Mzg5a0gtUHZGTnNmMVdsX3RjcHN6MF9BZ2xnYWE1T2tEVWRuWFdydl9MSzl1Mm1ORQ?oc=5",
-     "fuente": "El Financiero",
-     "dominio": "elfinanciero.com.mx",
-     "hora": "15:34",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Cuba promete \"el infierno en la tierra\" ante eventual agresión; declaración de Díaz-Canel llega tras amenazas de Trump",
-     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPOHQwVHFqQlh4MWxSampiT1B0N2paeWdKUVpYM29ZcnJHRkhsWS0zVmFwOW5PR0dDNDI3UE5pLXJhQlh5cm5RVmlJekUxakxhUDVqN0FIWXJxNEs3NWV5LTJjSXFfZVhabS1zNldIN21Tb0ttSjVLRkVHSmliS3FkQlRhN1U1QzVMNHIydURicHJTYVhjcHM5VjZJUFg2cXVQcWlFVDNEX3VuZ0ZwcTU1OFN1ZVpQM3djWHEyY2l4aUJ2dkhGUnp6SkRscDhocmJyT3JseE9Jb00wVHNZeWpoeERzVWo3ZVhz0gH8AUFVX3lxTE4xODdYVmVRblFXUEs0TGJGd1I4RTFJbDFaY01DaXhzTTZ0eFU4My1LWXdIQ3I0QUhRdEU5Ukp6NU85WGdyci00bTFXd0lNYXB3NUlTSHpSX3pXT1RUSE8wWmE5QlNBZzl6Y18xbGpRbVgwamdGazJkNHVYWEFnUlJFZnY1R0VBdXdBMW9lZHZIaExSTk41bGl2MXNsYVRBVG1CN0xRenI2dVM1Q1QzYkJLNWRqNTFJSG1aZ1NHRHJ0RVpKVnZfa2I0SjdZaHhCcVU1clhqZkk3QVlkdmwwakFjdXVYNE5SSlBGaHVHOTFlMmMxNTExYVlHOElMVg?oc=5",
-     "fuente": "El Universal",
-     "dominio": "eluniversal.com.mx",
-     "hora": "15:21",
-     "fecha": "2026-12-19"
-    }
-   ]
-  },
-  "mundo": {
-   "piezas": [
-    {
-     "titulo": "Los 10 mejores destinos del mundo para pasar una Navidad diferente: de la nieve del Ártico a las playas del hemisferio sur",
-     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQYlc2Qk15eldKWmtMcnN0TWUzZXUxTDRoVnpBck1oYXJYakIxejFsZDBndGlLSG5yN1gySjBzNl9LSmptTS1xTzZ0MEhETHNsd1gyMWZPN2lDS1lHeFNSQU5BQUF2eUNCTTJCS2d4ZlhJMk9uSXlUdUg1eEt0U3VSRVo1QTZCX3Jkc0EyaEZwZEVaQVdjbWhNazh1SVVrMW4yUEN3Q20teXF1R3ppR2t6a0JtSDN6LUkxZm1PVWN6ZVdYeVg4cEQ5N21ycTN4MEZBT2prdWJoSHZvZXlBV0ZSMFFUQjFXX1ltZ3NHUFBNY3R1Qm9hcHZuMGw4c0_SAZcCQVVfeXFMT3BQUzl1VFhQb0Ryenp6a1VKQWN0OWJpTGU4VjF0V0Jka1VHUmJVYVpfRmpMTFl0R1B3eHpDS2d0M21oVTFpRUVqQVdfcThDUjRkUTFkdExfQzc5QzA2eEVpVDREWUoyMEJWSlNuU19zM2ZoLXZQVW5keVYyNi16VEZuRDZNcVl5UmtlQ2dRelpZYXFoeUFkNDNkUVhDWUNBVTlmSkhielBoUjRqZ2o2ZHRwYV9uMlZXR2c5REo3Z3BWY25hdUJVZFlaUkJsMjlZb1JFeTNTUUpXZEVnOU9teTRqLVc1R2lBQlFwMUJ2Mmk3aHdsMURUbkwxSHZSVUk5ZVpfODNlYWI1VHMxejQzdUMzekFjQ2gw?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "12:58",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Buscan a sus desaparecidos y ahora el mundo reconoce su lucha",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOVlNyWmtuZDNoQ3pHUzRmSmNPZTNFdzZ5SDQzZEtEV0NlQU9UbmRjQ3M4UWZUS1JaVm9rSzgzRkw0M3FFXzZVRThOXzAzOHpLUlVvZXZub18yZXJNQU9BUExpMy1CTVJGM3NXTVd1bUZYSmxSREVXeU1yRl9xTm1tNjY0a1ZGRWZZT21SQXNvZVVoVmQ4UVHSAZYBQVVfeXFMT1VUWWd6aWlKNmR2NWxXcWx3ejFjeF9UVTNnM3pCakg1NExHWk5TSDRjVkRCZHV1a2oyQWJ3YnVsLTl1STlGVEt4Y0ZGUUVKV2RvZVZhUzA4WTZEY1dJZmJPVDZCcTRqSk40UTEzR3E4ejQtdVZsQmFUVy1YMy1vOVc5TGcwSWxjVlJwVFJlRmdZclpzTmFB?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "11:36",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "China canceló el estreno de 'Duna: Parte 3' al conocerse que la túnica de Timothée Chalamet estuvo inspirada en el Dalái Lama",
-     "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQc2lUQk5UZEt0MThadkNTS1RwWVkwNWZUU3k3REY2UmNSRFpkMTJxenllcUQtQUEySE1iY1NCVktZUlM3eUNjXzViczhCLUpwRlc5cEE1SGNaS2lhYkZrTk55eHg5OUJ1MVJ0TnF6emVsODRkMVJVdTlzUWdNYnE4Z195YjFQRnphQ21jVFJnZjFZMndjaDRoaGVCUkw4UUU5RTB6MTBnTjk3ZDRmdWRhaVVBZTJYNEpiWVY0b0dpQWVheHhZOGxUNjJDakh5TktlaXZUcklzQkRNTG5uSEZ6RW5nUjU4Y25kOElGdzBUcVQ5N1JnTFVIRnNB0gGUAkFVX3lxTE96cmluTkx1dVh3cWRkd0tQUmZvYWwtdlVGS2d5REprdnZKVEF3TzI4MDlhUmVCTko4YUhmMkwxVVE0WDdYQzRjd0hFN2JOV0R3T3NWWXdnVEJHay1FSDBlLTVNNXJaVFBNQnIzWWNZXzJhWGYyRnFsQ0I4UVdVRnJtZmVhU2ppOXliUTVlUGZRd3NETFY2UkdWbGZyVzRoc18wUThBc19RTUZzQmNvVnpfRUJEanVic0xZR3BCTExWcEFUTnhuTFF4MDIxSmpzYkd0S0tZUjZhNXdBZjlRUTgxeHZ4NktMa3BIa3FNaW5UZGIyVEU2cnpXYWtMWlZiaW1WOGF0U1VoaktqajRMZUZUbHJiMA?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "10:41",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Alemania, Página 18 de 18 - BBC News Mundo",
-     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE5zNGU3YmZnYlpnSVY1TlQwTk5Va01GTEZKY2Rub3Ffcml6eVJtcjk1dDFVb2cteDZ2MUtYOGdDR3I4bHJlLU01RzlJWWI4OVkwTE5kdGpJYUNmcUVzSzdtYm51VQ?oc=5",
-     "fuente": "BBC",
-     "dominio": "bbc.com",
-     "hora": "09:40",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Tras pacto con Taiwán, China exige a Japón que \"deje de cruzar la línea\" y cese sus desafíos",
-     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOUmJZbEs1eE9MVDVqQ3pCLWRzNmwtUEZfQ0llQ0Z3b25DdXRZZm54cHJRZU41U2dTdW5DWFJQMDFRRUZjM3RfZTNqRjhVLW9HdTlaWWd5QnUyS2Nqc0lVV2ZUSXV1X1FRYkZTcUpQd1dKV2RNUFl1YzU4SF93LUd5T2o2YnBFRFhNaWFxOXhtSEdmM3NuYm80eTJlMHh3am1FckExUzN30gGmAUFVX3lxTE02NkJ6NjRlZmxyWTFpdjdlOHYtM2tKZERSSkpzME9fbFZVbXhHWUExcHppR2xKdUVLV3pyZ3pNVkVYVktaZTNvUW5jNmU2d2VPWmN0QW1HeFhWYnM3NXJ6UFJJdUVSUzhqRzU5dGxvZVREUlF5QXNTaDhPUm45djVkVTE5RHd2WVZiMG9xUllMVG9TNmtpNFE5RGFsUXptWnQ0eTlwN3c?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "09:29",
-     "fecha": "2026-12-19"
-    }
-   ]
-  },
-  "idolos": {
-   "piezas": [
-    {
-     "titulo": "¿Avengers: Doomsday tiene escenas postcréditos? Esto debes saber sin spoilers",
-     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRnc1aXVoOGZYeHBmS1BJbTFWVjZFSDcwTDBLQ2ZBV2NucEQyeUNIWThSUkUwaDRqdUlic05YazFSRFh6TXoxb09oOThRbEZ4RXpSS2xMTDFXTkl1VzNETkJGSWQ2eWFndnFLNnh5SUVjSTFMUGpXQUNEaVljZXRRdVNVX2VHN1h5V0thZ29wQXM1TXo4ZFctcHd0R3ktLWY2a0t0aUFWZDM5Vk52TG82UjVnSmVyYmVNM2REUzlnNTbSAcYBQVVfeXFMTXZ0enY5UjNaM2pGZlp0OWkzR3RRSHlBYnFfUlhkcnFWejlwU2RjRTVmQ2RZWWptY1BwX3V3SzlvSThPd2lvSTY4Z29nY21tamZWT2s4OFJwNGhPZ1FQeHlQMGdhaXZUWGVNRzNwY1ZodFh3VHdsM3oxRkw3b093Z1VPdWpqTTcxMGhsSE8zRTRpZFJVTTRCRWhHM0hWdFdlYy1ZUDZST2hhLTV6V09ZbE9BSVVIaGt3QjVzTGJzRkhyNU5abFRR?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "16:00",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Así llegó Lionel Messi al casamiento de Tini Stoessel y Rodrigo de Paul: el video",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPUWdPVmJlWjVjaXJ2X1pHRkcxWFFNeHYxczhGZmg0NFZJcU1OaEk1dGxLYTNxMDM2RF9nRzNkWVhOZXFhNV9UUUV5Qk9OVjZ2TlpaaUdLMTROVUFQRjYwbmpIdjVwZ1lKbzlXZFhjc0I1V01ZV1ExTnFEekE4NlU1ZVlCZ1M5XzJEcHRWcFktWHE1R3NsR2VINHdmY2JBU0FuVU9lRHIxRkZrU0xUeno0Vy00NldUYVRfUmJabDNkSEk4dlXSAd4BQVVfeXFMTjQ4ZGFwVGVWQkd6c0t4OVRnNGtTV1BwNG9lQ0RkNVhxTHgxc2c0TmZKR1diYjlReWdIMmJCR3hMcFk4LTlSU1N5Ym0wenUzS1l6WWlxU0JKbnpUOHdxckVVbGZkekFLQjdUZFF1Zk9LQWR6SkZLbnhEeTlvaXRNbkxOeHVOR1NzOTRmaUdLUkdwZlJQcUFSTG03VElsUzFLbVo0SkR3aThfWUJpUDZYNUt0bUl0dFoyclZZalNvX0pxMTBiOGNsZkdrT21uZS01UHlkQldYa3dHSGhjUU1B?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "15:09",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Raphinha logra lo que solo Messi y Cristiano han conseguido en este siglo",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVmZHNjBxQXdtZW5pZEdFMklHTFhRRGhLRjNaaWxMSWNMUUJRZURHaUJOYkNhd1F4RE5JLWU0bE84Rm05c2NVR2xkRm40UGh1QlRGVEVuS1htTlhpRUJZOUFKSkZSc0dsdGl1VGl6RkpOcGNlR2JOZmx0Ml83MXM1WER4X293QlRiaXVlMFV4YlBhY0gzNzJ3Z1NYeWZTcTROaHVTVnMxMWFJeE5QTHVfTkVrVlE5VjRr?oc=5",
-     "fuente": "ESPN Deportes",
-     "dominio": "espndeportes.espn.com",
-     "hora": "09:03",
-     "fecha": "2026-12-19"
-    },
-    {
-     "titulo": "Crítica de ‘Vengadores: Doomsday’: Marvel se traiciona a sí misma en un desfile de tramas inconexas, personajes irrelevantes e imágenes peligrosamente cercanas a la IA",
-     "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxQRFpHbUJ0QVVlLWN5R2dQZl9pakhVVHotbmFLRkcwTXdkYnlJQjJyb3UyUW5kTjdUekZSYlgwcXVIYUR5WUstOGpZakVwQkxaOFZaeldCVG9fSUt2a1loX1k5aUlia05qaVVjdmFVVW5vdjFpQktxYndOLVRheHpUQmpPTXkwOVFWLUY3aF9zV090Q0VyR0dtc0dIaDdydkpndE16MGI3UHNEQ0VZQXdCOWpCMzZKVWkydFpRT20yQWppQTNlTjg1cjZrX1BleF9PdGE1NjBnUlZ4T2NINVkxSFZGMEtfaXUxOERkeGR3MGlBVW9SbHRhZUJQRk1MVFQyUGd4dFY2c0xRVnlWZlZEcDdwWmpxYTk2ZlJVbjBBX3hkM0w2aFNmNk8xVmZjU0p4eGxwOGhsZXjSAdMCQVVfeXFMT01YRnI1bHVzMnZqMlVjb3E1ZkdvWkFCZURXSjM1Ym1vNGN3bjk1WHFUOFhVQkdhTkg2c3ZhT1hSVFNoTWdHU1Qzd1V3dWxSUVpzR3NtYUh3YjMxYmFCQ3dlYXFiMThwUTBrX0ZsLU1TMEhyUTF3V3A4X0ZRbm9RVjFMZWo5T25OSnZSMmh5cmpyV0c5S0Q3NnoxVllycUF4YTJpRFZMd1VKM2k2ODFzTkxER0Zfcm5iNmt3Z3VxNnEwZkVRcDFmaGFTZThQWEtSbGhVSUFKZDhjLXJyMERndE4tZ3Fqd0J1UnBLeFM1a2UxaFVMWFkybFd0WnJGVE5FZGlSQzg1TC1vbUUzQXhtNEllSzVwSENxemhXalVReDg5bXQ5b2g0VFpGQkVyLWJLTXpjYVNRYmpZSTd2ZllXQUNveUxoWl82alR4QUVZSTR6QW5B?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "00:00",
-     "fecha": "2026-12-19"
-    }
-   ]
-  },
   "finanzas-personales": {
    "piezas": [
     {
@@ -299,7 +12,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Tip del día · Banco evergreen de la casa",
      "dominio": "juanpaiprojects.com",
-     "hora": "19:36",
+     "hora": "21:01",
      "fecha": "2026-12-19",
      "resumen": "Busca apuestas donde lo que puedes perder está acotado y lo que puedes ganar no: acertar 4 de 10 puede ganarle a acertar 9 de 10 y perderlo todo en la décima."
     },
@@ -309,7 +22,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Banco evergreen de la casa",
      "dominio": "juanpaiprojects.com",
-     "hora": "19:36",
+     "hora": "21:01",
      "fecha": "2026-12-19",
      "resumen": "El dinero quieto pierde valor cada año. La primera meta de cualquier ahorro es ganarle a la inflación; si no, quedas tablas perdiendo."
     },
@@ -319,7 +32,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Banco evergreen de la casa",
      "dominio": "juanpaiprojects.com",
-     "hora": "19:36",
+     "hora": "21:01",
      "fecha": "2026-12-19",
      "resumen": "El mayor riesgo de tu dinero eres tú: miedo, euforia y prisa cobran más que las comisiones. Decide en frío, con reglas escritas antes."
     }
@@ -333,7 +46,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Principio del día · Los 20 lemas",
      "dominio": "juanpaiprojects.com",
-     "hora": "19:36",
+     "hora": "21:01",
      "fecha": "2026-12-19",
      "resumen": "La versión imperfecta que existe le gana a la perfecta que sigue en tu cabeza. Publica, luego pule."
     },
@@ -343,7 +56,7 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Los 20 lemas",
      "dominio": "juanpaiprojects.com",
-     "hora": "19:36",
+     "hora": "21:01",
      "fecha": "2026-12-19",
      "resumen": "Haz hoy una cosa incómoda a propósito. La incomodidad entrenada deja de mandar sobre tus decisiones."
     },
@@ -353,19 +66,305 @@
      "url": "https://juanpaiprojects.com/",
      "fuente": "Los 20 lemas",
      "dominio": "juanpaiprojects.com",
-     "hora": "19:36",
+     "hora": "21:01",
      "fecha": "2026-12-19",
      "resumen": "Cada problema trae escondida la lista de lo que hay que construir. Pregunta qué hace posible, no solo qué rompió."
     }
    ]
   }
  },
- "fallos": [],
+ "fallos": [
+  {
+   "tema": "ia",
+   "piezas_hoy": 2,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=%22inteligencia%20artificial%22%20OR%20OpenAI%20OR%20Anthropic%20OR%20Nvidia%20OR%20Gemini%20OR%20Claude%20IA%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22artificial%20intelligence%22%20OR%20OpenAI%20OR%20Anthropic%20OR%20Nvidia%20OR%20AI%20chips%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=inteligencia%20artificial%20OR%20OpenAI%20OR%20Nvidia%20OR%20Anthropic%20site%3Atechcrunch.com%20OR%20site%3Atheverge.com%20OR%20site%3Awired.com%20OR%20site%3Abloomberg.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 0,
+    "errores": [
+     "\"inteligencia artificial\" OR OpenAI OR A…: HTTP Error 429: Too Many Requests",
+     "\"artificial intelligence\" OR OpenAI OR A…: HTTP Error 503: Service Unavailable",
+     "inteligencia artificial OR OpenAI OR Nvi…: HTTP Error 503: Service Unavailable"
+    ],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 0,
+      "errores": [
+       "\"inteligencia artificial\" OR OpenAI OR A…: HTTP Error 429: Too Many Requests",
+       "\"artificial intelligence\" OR OpenAI OR A…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta32-dominio": {
+      "items_hoy": 0,
+      "errores": [
+       "inteligencia artificial OR OpenAI OR Nvi…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 2,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "tecnologia",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=gadgets%20OR%20smartphones%20OR%20ciberseguridad%20OR%20%22internet%22%20OR%20videojuegos%20OR%20%22realidad%20virtual%22%20tecnolog%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=gadgets%20OR%20smartphones%20OR%20cybersecurity%20OR%20space%20exploration%20OR%20consumer%20tech%20OR%20wearables%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=NASA%20OR%20SpaceX%20cohete%20OR%20sat%C3%A9lite%20OR%20%22exploraci%C3%B3n%20espacial%22%20OR%20ciencia%20aplicada%20OR%20rob%C3%B3tica%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=NASA%20OR%20rocket%20launch%20OR%20satellite%20OR%20quantum%20computing%20OR%20robotics%20OR%20electric%20vehicles%20technology%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=PlayStation%20OR%20Xbox%20OR%20Nintendo%20OR%20drones%20OR%20Starlink%20OR%20%22realidad%20aumentada%22%20OR%20%22computaci%C3%B3n%20cu%C3%A1ntica%22%20OR%20%22impresi%C3%B3n%203D%22%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=PlayStation%20OR%20Xbox%20OR%20Nintendo%20OR%20drones%20OR%20Starlink%20OR%20%22augmented%20reality%22%20OR%20%223D%20printing%22%20OR%20gaming%20technology%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=Apple%20OR%20Samsung%20OR%20%22Google%20Pixel%22%20OR%20Android%20OR%20iOS%20OR%20Microsoft%20Windows%20tecnolog%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=gadgets%20OR%20ciberseguridad%20OR%20NASA%20OR%20espacio%20OR%20smartphones%20site%3Atheverge.com%20OR%20site%3Awired.com%20OR%20site%3Atechcrunch.com%20OR%20site%3Atechrepublic.com%20OR%20site%3Acnbc.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 0,
+    "errores": [
+     "gadgets OR smartphones OR ciberseguridad…: HTTP Error 429: Too Many Requests",
+     "gadgets OR smartphones OR cybersecurity …: HTTP Error 429: Too Many Requests",
+     "NASA OR SpaceX cohete OR satélite OR \"ex…: HTTP Error 429: Too Many Requests",
+     "NASA OR rocket launch OR satellite OR qu…: HTTP Error 429: Too Many Requests",
+     "PlayStation OR Xbox OR Nintendo OR drone…: HTTP Error 503: Service Unavailable",
+     "PlayStation OR Xbox OR Nintendo OR drone…: HTTP Error 503: Service Unavailable",
+     "Apple OR Samsung OR \"Google Pixel\" OR An…: HTTP Error 429: Too Many Requests",
+     "gadgets OR ciberseguridad OR NASA OR esp…: HTTP Error 503: Service Unavailable"
+    ],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 0,
+      "errores": [
+       "gadgets OR smartphones OR ciberseguridad…: HTTP Error 429: Too Many Requests",
+       "gadgets OR smartphones OR cybersecurity …: HTTP Error 429: Too Many Requests",
+       "NASA OR SpaceX cohete OR satélite OR \"ex…: HTTP Error 429: Too Many Requests",
+       "NASA OR rocket launch OR satellite OR qu…: HTTP Error 429: Too Many Requests",
+       "PlayStation OR Xbox OR Nintendo OR drone…: HTTP Error 503: Service Unavailable",
+       "PlayStation OR Xbox OR Nintendo OR drone…: HTTP Error 503: Service Unavailable",
+       "Apple OR Samsung OR \"Google Pixel\" OR An…: HTTP Error 429: Too Many Requests"
+      ]
+     },
+     "ruta32-dominio": {
+      "items_hoy": 0,
+      "errores": [
+       "gadgets OR ciberseguridad OR NASA OR esp…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 0,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "finanzas",
+   "piezas_hoy": 1,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=Wall%20Street%20OR%20bolsa%20OR%20mercados%20OR%20acciones%20OR%20Nasdaq%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=stock%20market%20OR%20Wall%20Street%20OR%20Fed%20rates%20OR%20earnings%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=%22S%26P%20500%22%20OR%20%22Dow%20Jones%22%20OR%20dividendos%20OR%20rendimientos%20bolsa%20OR%20acciones%20para%202027%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22S%26P%20500%22%20outlook%20OR%20dividend%20stocks%20OR%20stock%20picks%20OR%20shares%20rise%20OR%20shares%20fall%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=Wall%20Street%20OR%20bolsa%20OR%20Nasdaq%20OR%20mercados%20site%3Abloomberg.com%20OR%20site%3Acnbc.com%20OR%20site%3Amarketwatch.com%20OR%20site%3Abarrons.com%20OR%20site%3Areuters.com%20OR%20site%3Aapnews.com%20OR%20site%3Awsj.com%20OR%20site%3Aft.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 0,
+    "errores": [
+     "Wall Street OR bolsa OR mercados OR acci…: HTTP Error 503: Service Unavailable",
+     "stock market OR Wall Street OR Fed rates…: HTTP Error 503: Service Unavailable",
+     "\"S&P 500\" OR \"Dow Jones\" OR dividendos O…: HTTP Error 503: Service Unavailable",
+     "\"S&P 500\" outlook OR dividend stocks OR …: HTTP Error 503: Service Unavailable",
+     "Wall Street OR bolsa OR Nasdaq OR mercad…: HTTP Error 503: Service Unavailable"
+    ],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 0,
+      "errores": [
+       "Wall Street OR bolsa OR mercados OR acci…: HTTP Error 503: Service Unavailable",
+       "stock market OR Wall Street OR Fed rates…: HTTP Error 503: Service Unavailable",
+       "\"S&P 500\" OR \"Dow Jones\" OR dividendos O…: HTTP Error 503: Service Unavailable",
+       "\"S&P 500\" outlook OR dividend stocks OR …: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta32-dominio": {
+      "items_hoy": 0,
+      "errores": [
+       "Wall Street OR bolsa OR Nasdaq OR mercad…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 1,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "economia",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=inflaci%C3%B3n%20OR%20%22Banco%20de%20M%C3%A9xico%22%20OR%20PIB%20OR%20empleo%20M%C3%A9xico%20OR%20econom%C3%ADa%20mexicana%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=inflation%20OR%20%22Federal%20Reserve%22%20OR%20%22jobs%20report%22%20OR%20GDP%20OR%20%22interest%20rates%22%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=Banxico%20OR%20peso%20mexicano%20OR%20d%C3%B3lar%20OR%20%22econom%C3%ADa%20mundial%22%20OR%20bancos%20centrales%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22global%20economy%22%20OR%20%22central%20banks%22%20OR%20ECB%20OR%20%22Bank%20of%20Japan%22%20OR%20%22interest%20rate%22%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=inflaci%C3%B3n%20OR%20econom%C3%ADa%20OR%20tasas%20OR%20empleo%20site%3Abloomberg.com%20OR%20site%3Areuters.com%20OR%20site%3Aft.com%20OR%20site%3Aelfinanciero.com.mx%20OR%20site%3Acnbc.com%20OR%20site%3Amarketwatch.com%20OR%20site%3Aeleconomista.com.mx%20OR%20site%3Aexpansion.mx%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 0,
+    "errores": [
+     "inflación OR \"Banco de México\" OR PIB OR…: HTTP Error 503: Service Unavailable",
+     "inflation OR \"Federal Reserve\" OR \"jobs …: HTTP Error 503: Service Unavailable",
+     "Banxico OR peso mexicano OR dólar OR \"ec…: HTTP Error 503: Service Unavailable",
+     "\"global economy\" OR \"central banks\" OR E…: HTTP Error 503: Service Unavailable",
+     "inflación OR economía OR tasas OR empleo…: HTTP Error 503: Service Unavailable"
+    ],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 0,
+      "errores": [
+       "inflación OR \"Banco de México\" OR PIB OR…: HTTP Error 503: Service Unavailable",
+       "inflation OR \"Federal Reserve\" OR \"jobs …: HTTP Error 503: Service Unavailable",
+       "Banxico OR peso mexicano OR dólar OR \"ec…: HTTP Error 503: Service Unavailable",
+       "\"global economy\" OR \"central banks\" OR E…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta32-dominio": {
+      "items_hoy": 0,
+      "errores": [
+       "inflación OR economía OR tasas OR empleo…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 0,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "politica",
+   "piezas_hoy": 1,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=aranceles%20OR%20Trump%20comercio%20OR%20gobierno%20mercados%20OR%20Congreso%20econom%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=tariffs%20OR%20Trump%20trade%20OR%20Congress%20economy%20OR%20sanctions%20markets%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=Trump%20OR%20%22Casa%20Blanca%22%20OR%20%22Kim%20Jong-un%22%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=Trump%20OR%20aranceles%20OR%20gobierno%20OR%20Congreso%20site%3Areuters.com%20OR%20site%3Aapnews.com%20OR%20site%3Abloomberg.com%20OR%20site%3Awsj.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 0,
+    "errores": [
+     "aranceles OR Trump comercio OR gobierno …: HTTP Error 503: Service Unavailable",
+     "tariffs OR Trump trade OR Congress econo…: HTTP Error 503: Service Unavailable",
+     "Trump OR \"Casa Blanca\" OR \"Kim Jong-un\"…: HTTP Error 503: Service Unavailable",
+     "Trump OR aranceles OR gobierno OR Congre…: HTTP Error 503: Service Unavailable"
+    ],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 0,
+      "errores": [
+       "aranceles OR Trump comercio OR gobierno …: HTTP Error 503: Service Unavailable",
+       "tariffs OR Trump trade OR Congress econo…: HTTP Error 503: Service Unavailable",
+       "Trump OR \"Casa Blanca\" OR \"Kim Jong-un\"…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta32-dominio": {
+      "items_hoy": 0,
+      "errores": [
+       "Trump OR aranceles OR gobierno OR Congre…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 1,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "mundo",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=mundo%20OR%20global%20OR%20China%20OR%20Europa%20OR%20guerra%20econom%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=world%20OR%20global%20markets%20OR%20China%20OR%20Europe%20economy%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=mundo%20econom%C3%ADa%20OR%20pol%C3%ADtica%20internacional%20site%3Adw.com%20OR%20site%3Aefe.com%20OR%20site%3Ainfobae.com%20OR%20site%3Abbc.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=mundo%20OR%20internacional%20OR%20econom%C3%ADa%20OR%20pol%C3%ADtica%20site%3Adw.com%20OR%20site%3Aefe.com%20OR%20site%3Ainfobae.com%20OR%20site%3Abbc.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 0,
+    "errores": [
+     "mundo OR global OR China OR Europa OR gu…: HTTP Error 503: Service Unavailable",
+     "world OR global markets OR China OR Euro…: HTTP Error 503: Service Unavailable",
+     "mundo economía OR política internacional…: HTTP Error 503: Service Unavailable",
+     "mundo OR internacional OR economía OR po…: HTTP Error 503: Service Unavailable"
+    ],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 0,
+      "errores": [
+       "mundo OR global OR China OR Europa OR gu…: HTTP Error 503: Service Unavailable",
+       "world OR global markets OR China OR Euro…: HTTP Error 503: Service Unavailable",
+       "mundo economía OR política internacional…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta32-dominio": {
+      "items_hoy": 0,
+      "errores": [
+       "mundo OR internacional OR economía OR po…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 1,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "idolos",
+   "piezas_hoy": 1,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20box%20office%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20site%3Aespn.com%20OR%20site%3Aespn.com.mx%20OR%20site%3Ainfobae.com%20OR%20site%3Abloomberg.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 0,
+    "errores": [
+     "\"Bad Bunny\" OR Messi OR Marvel OR Avenge…: HTTP Error 503: Service Unavailable",
+     "\"Bad Bunny\" OR Messi OR Marvel OR Avenge…: HTTP Error 503: Service Unavailable",
+     "\"Bad Bunny\" OR Messi OR Marvel OR Avenge…: HTTP Error 503: Service Unavailable"
+    ],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 0,
+      "errores": [
+       "\"Bad Bunny\" OR Messi OR Marvel OR Avenge…: HTTP Error 503: Service Unavailable",
+       "\"Bad Bunny\" OR Messi OR Marvel OR Avenge…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta32-dominio": {
+      "items_hoy": 0,
+      "errores": [
+       "\"Bad Bunny\" OR Messi OR Marvel OR Avenge…: HTTP Error 503: Service Unavailable"
+      ]
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 1,
+      "errores": []
+     }
+    }
+   }
+  }
+ ],
  "traduccion": {
-  "ok": 1,
-  "puerta_descartes": 7,
+  "ok": 2,
+  "puerta_descartes": 1,
   "errores": 0,
-  "desde_cache": 25,
+  "desde_cache": 2,
   "tope_por_corrida": 40
  },
  "cache_traducciones": {
@@ -394,6 +393,8 @@
   "feds bowman i am more focused on upside risks to inflation": "Bowman de la Reserva Federal: Estoy más centrado en los riesgos alcistas para la inflación",
   "trump says documents to be released in weeks extends task force to jan 28": "Trump dice que los documentos se publicarán en unas semanas y extiende el grupo de trabajo hasta el 28 de enero",
   "new zealand economy weaker than expected in third quarter": "La economía de Nueva Zelanda es más débil de lo esperado en el tercer trimestre",
-  "wall streets china stock bets go awry after 20 market rout": "Las apuestas de Wall Street sobre acciones chinas fracasan tras una caída del 20% en el mercado"
+  "wall streets china stock bets go awry after 20 market rout": "Las apuestas de Wall Street sobre acciones chinas fracasan tras una caída del 20% en el mercado",
+  "how a bootleg consoleonly version of gta vi got running on pcs thanks in part to": "Cómo se ejecutó en PC una versión pirata de GTA VI solo para consola, gracias en parte a la IA",
+  "congress could take another crack at improving the us retirement savings system ": "El Congreso podría intentar mejorar el sistema de ahorro para la jubilación de Estados Unidos a través del 'Secure 3.0'. Esto es lo que puede haber sobre la mesa"
  }
 }
