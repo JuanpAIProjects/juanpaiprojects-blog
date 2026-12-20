@@ -55,6 +55,15 @@ jobs:
       - name: Reconstruir el índice de PREGÚNTALE (archivo publicado)
         run: python3 .github/scripts/producir-preguntale.py
 
+      - name: Regenerar «Conoce JUANPAI» y la Guía desde su manifiesto
+        continue-on-error: true
+        run: |
+          set +e
+          python3 .github/scripts/producir-conoce.py . 2>&1 | tee /tmp/conoce.log
+          code=${PIPESTATUS[0]}
+          cat /tmp/conoce.log >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" != "0" ]; then echo "::warning::PUERTA CONOCE FALLÓ (código $code) — ver el log del paso"; fi
+          grep "HALLAZGO CONOCE" /tmp/conoce.log || true
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
@@ -75,7 +84,7 @@ jobs:
 
       - name: Commit de datos y del tablero (solo si hay diff)
         run: |
-          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json
+          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0
