@@ -79,11 +79,26 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-# Los índices JSON se actualizan a diario: caché corta
+# Los índices JSON se actualizan a diario: caché de BORDE separada
+# de la del NAVEGADOR (Omega 2.0 punto C10, 20 dic 2026).
+# - Navegador: max-age=0, must-revalidate — el teléfono NUNCA guarda
+#   una copia vieja: cada lectura revalida (adiós a la clase de bug
+#   «mi navegador trae el JSON de hace 5 minutos»).
+# - Borde (Netlify-CDN-Cache-Control, solo gobierna el CDN, no
+#   llega al navegador): max-age=60 + stale-while-revalidate=240 —
+#   el borde absorbe las lecturas repetidas y puede servir el sello
+#   anterior hasta 240 s mientras revalida. Total máximo en el
+#   borde: 300 s, la MISMA vara que la regla anterior daba al
+#   navegador. Un deploy nuevo invalida el borde como siempre:
+#   tras publicar, lo servido es lo nuevo (verificado en la
+#   activación). Los pintores de los JSON vivos (mercado, temas-hoy,
+#   previa-hoy…) leen raw.githubusercontent.com como fuente
+#   primaria: esta regla solo gobierna la copia del propio sitio.
 [[headers]]
   for = "/*.json"
   [headers.values]
-    Cache-Control = "public, max-age=300"
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Netlify-CDN-Cache-Control = "public, max-age=60, stale-while-revalidate=240"
 
 # ENDGAME (15 dic 2026): las rutas viejas de la Serie murieron SIN
 # redirecciones por decisión expresa de Juanpa — ningún 301 de

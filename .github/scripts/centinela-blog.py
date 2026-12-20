@@ -219,6 +219,40 @@ def main():
     if sin_declarar:
         avisos.append(f"Superficies sin declarar en el manifiesto de cadencias: {sin_declarar}")
 
+    # (2b) MERCADO EN FIN DE SEMANA (Omega 2.0, frente 3 — sellos
+    # ambiguos, 20 dic 2026): en día sin bolsa el sello
+    # «actualizado» de mercado.json no puede ser de hoy, y la
+    # frescura por cadencia no distingue «cerrado correcto» de
+    # «productor muerto». La distinción mecánica: la producción de
+    # fin de semana (§10.8 de canon-breaking) re-sella el archivo
+    # DESPUÉS del último cierre con mercadosCerrados=true y
+    # ultimoCierre=<última sesión>. Si el sello quedó en el propio
+    # cierre (o antes) o falta la marca, nadie selló el fin de
+    # semana: el tablero lo asienta como AVISO el mismo día.
+    try:
+        _mkf = json.loads((RAIZ / "mercado.json").read_text(encoding="utf-8"))
+        if datetime.strptime(hoy_mx, "%Y-%m-%d").weekday() >= 5:
+            _act = str(_mkf.get("actualizado", ""))[:10]
+            _uc = str(_mkf.get("ultimoCierre", ""))[:10]
+            _cerr = _mkf.get("mercadosCerrados") is True
+            if _cerr and _uc and _act > _uc:
+                _verd = "cerrado-correcto"
+            else:
+                _verd = "sin-sello-de-finde"
+                avisos.append(
+                    "Mercados en fin de semana: mercado.json sin sello "
+                    "posterior al último cierre (actualizado "
+                    f"{_act or '?'}, ultimoCierre {_uc or '?'}, "
+                    f"mercadosCerrados={_cerr}) — no se distingue "
+                    "«cerrado correcto» de «productor muerto»")
+            chequeos["mercado_finde"] = {
+                "actualizado": _act, "ultimoCierre": _uc,
+                "mercadosCerrados": _cerr, "veredicto": _verd}
+        else:
+            chequeos["mercado_finde"] = {"veredicto": "dia-de-sesion"}
+    except Exception as e:
+        avisos.append(f"Chequeo de mercado en fin de semana no corrió: {str(e)[:80]}")
+
     # (3) Rutas internas e imágenes locales
     ref_re = re.compile(r'(?:href|src)\s*=\s*"([^"#]+)"')
     muertas, img_muertas, externos = [], [], set()
