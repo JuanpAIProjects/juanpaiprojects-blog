@@ -1,6 +1,7 @@
 {
+ "productor": "Workflow Mercados vivos · refrescar-mercados.py (precio, vía tickers.json) + producir-terminal.py (gráfica y contraste)",
  "generado": "2026-12-20",
- "hora": "15:42",
+ "hora": "16:22",
  "zona": "America/Mexico_City",
  "retraso_es": "Precios de Yahoo Finance, la fuente pública de la casa: son el último cierre o la última lectura disponible, con su nivel de sesión y su hora a la vista. No son tiempo real.",
  "retraso_en": "Prices from Yahoo Finance, the house's public source: they are the latest close or latest available reading, with their session level and time shown. They are not real time.",
@@ -15,6 +16,13 @@
    "variacion_dia_pct": 2.5,
    "cierre_anterior": 137.77,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 141.22,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
@@ -545,6 +553,13 @@
    "variacion_dia_pct": 1.04,
    "cierre_anterior": 152.41,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 154.0,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2026-06-12",
@@ -832,6 +847,13 @@
    "variacion_dia_pct": 0.92,
    "cierre_anterior": 279.92,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 282.49,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
@@ -1358,6 +1380,13 @@
    "variacion_dia_pct": -0.56,
    "cierre_anterior": 357.07,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 355.06,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
@@ -1884,6 +1913,13 @@
    "variacion_dia_pct": 1.38,
    "cierre_anterior": 120.12,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 121.78,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
@@ -2410,6 +2446,13 @@
    "variacion_dia_pct": 1.95,
    "cierre_anterior": 131.44,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 134.0,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
@@ -2935,6 +2978,13 @@
    "variacion_dia_pct": 1.23,
    "cierre_anterior": 703.8,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 712.46,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
@@ -3465,6 +3515,13 @@
    "variacion_dia_pct": 9.25,
    "cierre_anterior": 450.08,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 491.71,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
@@ -3995,6 +4052,13 @@
    "variacion_dia_pct": -0.05,
    "cierre_anterior": 38.41,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 38.39,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
@@ -4520,6 +4584,13 @@
    "variacion_dia_pct": 4.27,
    "cierre_anterior": 111.6,
    "fuente_precio": "Yahoo Finance",
+   "contraste": {
+    "fuente": "Serie diaria de Yahoo (gráficos)",
+    "fecha": "2026-12-18",
+    "cierre": 116.36,
+    "coincide": true,
+    "diferencia": 0.0
+   },
    "historia": {
     "fechas": [
      "2025-12-19",
