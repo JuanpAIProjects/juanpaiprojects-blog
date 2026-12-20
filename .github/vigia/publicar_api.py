@@ -36,34 +36,87 @@ def req(method, path, data=None, ctype="application/json"):
     except urllib.error.HTTPError as e:
         raise RuntimeError(f"{method} {path} -> {e.code}: {e.read().decode('utf-8','replace')[:300]}")
 
+def validar_zip(nombre, data, fuente):
+    """PUERTA ANTI-SYMLINK (20 dic 2026, causa raíz de la caída PUSH-ENTREGA
+    del blog): el empaquetado viejo dejaba en cada zip un enlace simbólico
+    `node_modules -> <ruta local del runner/VM>`. En Lambda ese destino no
+    existe: @netlify/blobs y web-push no cargan, TODAS las funciones mueren
+    antes de responder y Netlify devuelve 502 «error decoding lambda
+    response» — push-avisar incluido, en silencio. Zip con symlinks o sin
+    las dependencias que la fuente importa = NO hay deploy."""
+    import io, zipfile
+    z = zipfile.ZipFile(io.BytesIO(data))
+    syms = [i.filename for i in z.infolist()
+            if (i.external_attr >> 16) & 0o170000 == 0o120000]
+    if syms:
+        raise RuntimeError(f"zip de {nombre} trae symlinks (roto en Lambda): {syms}")
+    # Funciones AUTOCONTENIDAS (esbuild): si la fuente importa una
+    # dependencia, el archivo principal del zip debe traerla dentro
+    # (>10 KB), no los ~5 KB de la fuente sola.
+    for dep in ("@netlify/blobs", "web-push"):
+        if dep in fuente:
+            principales = [i for i in z.infolist()
+                           if i.filename.endswith((".js", ".mjs", ".cjs"))
+                           and "bootstrap" not in i.filename and "telemetry" not in i.filename
+                           and "entry-point" not in i.filename]
+            if not any(i.file_size > 10000 for i in principales):
+                raise RuntimeError(f"zip de {nombre} NO trae {dep} empaquetada (archivo principal demasiado chico)")
+    return True
+
 def bundle_functions(fn_paths):
-    """{nombre: zip_bytes}, horarios — con zip-it-and-ship-it del runner."""
+    """{nombre: zip_bytes}, horarios — con zip-it-and-ship-it del runner.
+
+    CORRECCIÓN DE RAÍZ (20 dic 2026): las fuentes se escenifican DENTRO de
+    DEPS, junto a su node_modules REAL (el de `npm install` en .github/vigia).
+    Antes vivían en .vigia-work con un symlink a ese node_modules, y zip-it
+    guardaba el symlink TAL CUAL en el zip (ver validar_zip)."""
     if not fn_paths:
         return {}, []
-    work = os.path.join(SITE_DIR, ".vigia-work")
-    src_dir, out_dir = os.path.join(work, "fns-src"), os.path.join(work, "zisi")
-    os.makedirs(src_dir, exist_ok=True)
+    import shutil
+    src_dir = os.path.join(DEPS, ".fns-stage")
+    bundle_dir = os.path.join(DEPS, ".fns-bundle")
+    out_dir = os.path.join(DEPS, ".zisi-out")
+    for d in (src_dir, bundle_dir, out_dir):
+        shutil.rmtree(d, ignore_errors=True)
+        os.makedirs(d, exist_ok=True)
+    fuentes = {}
     for p in fn_paths:
         with open(os.path.join(SITE_DIR, p), "rb") as f:
             data = f.read()
+        fuentes[os.path.basename(p)[:-3]] = data.decode("utf-8", "replace")
         with open(os.path.join(src_dir, os.path.basename(p)), "wb") as f:
             f.write(data)
-    link = os.path.join(work, "node_modules")
-    if not os.path.exists(link):
-        os.symlink(os.path.join(DEPS, "node_modules"), link)
+    # AUTOCONTENIDAS (20 dic 2026): esbuild empaqueta cada función en UN
+    # solo archivo con sus dependencias dentro antes de zip-it; el zip
+    # final no lleva node_modules ni symlinks (la raíz de la caída).
+    esbuild = os.path.join(DEPS, "node_modules", "esbuild", "bin", "esbuild")
+    for p in fn_paths:
+        name = os.path.basename(p)
+        r = subprocess.run([esbuild, os.path.join(src_dir, name), "--bundle",
+                            "--platform=node", "--format=esm", "--target=node24",
+                            "--outfile=" + os.path.join(bundle_dir, name)],
+                           capture_output=True, text=True, cwd=DEPS)
+        if r.returncode != 0:
+            raise RuntimeError(f"esbuild falló en {name}: {r.stderr[-400:]}")
     zipit = os.path.join(DEPS, "node_modules", "@netlify", "zip-it-and-ship-it")
+    # El horario de push-barrido (función clásica v1 desde el 20 dic 2026)
+    # viaja en la config de zip-it: sin esto el manifiesto sale sin schedule.
+    sched_cfg = ", 'push-barrido': { schedule: '*/15 * * * *' }" if any(
+        os.path.basename(p) == "push-barrido.js" for p in fn_paths) else ""
     node_code = (
         f"const {{ zipFunctions }} = require('{zipit}');"
-        f"(async () => {{ await zipFunctions('{src_dir}', '{out_dir}', "
-        "{ config: { '*': { nodeBundler: 'esbuild' } } }); })()"
+        f"(async () => {{ await zipFunctions('{bundle_dir}', '{out_dir}', "
+        "{ config: { '*': { nodeBundler: 'esbuild' }" + sched_cfg + " } }); })()"
         ".catch(e => { console.error(e); process.exit(1); });"
     )
-    subprocess.run(["node", "-e", node_code], check=True, capture_output=True, text=True, cwd=work)
+    subprocess.run(["node", "-e", node_code], check=True, capture_output=True, text=True, cwd=DEPS)
     zips = {}
     for p in fn_paths:
         name = os.path.basename(p)[:-3]
         with open(os.path.join(out_dir, name + ".zip"), "rb") as f:
             zips[name] = f.read()
+        validar_zip(name, zips[name], fuentes.get(name, ""))
+    print("puerta anti-symlink: zips de funciones válidos (sin symlinks, deps reales)", flush=True)
     manifest = json.load(open(os.path.join(out_dir, "manifest.json")))
     horarios = [{"name": f["name"], "cron": f["schedule"]}
                 for f in manifest.get("functions", []) if f.get("schedule")]
@@ -119,6 +172,21 @@ def main():
         raise RuntimeError("el deploy no llegó a estado final en 10 min")
     print("estado final:", final.get("state"), "| error:", final.get("error_message"))
     print("function_schedules:", final.get("function_schedules"))
+    # PUERTA DE HUMO DE FUNCIONES (20 dic 2026, misma causa raíz): un deploy
+    # «ready» con las funciones muertas es la falla que nadie vio en 2 días.
+    # push-avisar sin llave debe responder 401: prueba que la función
+    # ARRANCA. Un 502 = función muerta: la corrida falla AQUÍ, en el acto.
+    if zips and final.get("state") == "ready" and "push-avisar" in zips:
+        url = final.get("deploy_ssl_url")
+        try:
+            with urllib.request.urlopen(url + "/.netlify/functions/push-avisar", timeout=60) as r:
+                humo = r.status
+        except urllib.error.HTTPError as e:
+            humo = e.code
+        print("puerta de humo: push-avisar sin llave ->", humo, "(esperado 401)")
+        if humo != 401:
+            print(f"::error::puerta de humo FALLÓ: push-avisar respondió {humo}, no 401 — funciones muertas en el deploy {dep_id}")
+            return 1
     print("RESULTADO_E3:", json.dumps({"draft": draft, "deploy_id": dep_id,
           "state": final.get("state"), "deploy_time": final.get("deploy_time"),
           "schedules": final.get("function_schedules")}, ensure_ascii=False))
