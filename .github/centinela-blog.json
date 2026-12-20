@@ -1,20 +1,21 @@
 {
- "actualizado": "2026-12-20T21:16:51Z",
- "hora_mx": "2026-12-20 15:16",
+ "actualizado": "2026-12-20T21:43:11Z",
+ "hora_mx": "2026-12-20 15:43",
  "resumen": {
   "criticos": [
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
-   "Páginas sin el color de su casa: ['posts/2026-12-19-paso-asi-victor-lustig.html', 'posts/2026-12-20-compound-effect.html', 'posts/2026-12-21-paso-asi-kodak.html']",
+   "Páginas sin el color de su casa: ['analisis/terminal.html', 'posts/2026-12-19-paso-asi-victor-lustig.html', 'posts/2026-12-20-compound-effect.html', 'posts/2026-12-21-paso-asi-kodak.html']",
    "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']",
-   "Sellos vivos vencidos: ['Bitácora del día (bitacora-hoy.json no es de hoy)'] (SUMA 7C)"
+   "Sellos vivos vencidos: ['Bitácora del día (bitacora-hoy.json no es de hoy)'] (SUMA 7C)",
+   "CABLEADO DE CASA: 1 páginas con controles muertos: ['analisis/terminal.html: menú de casas sin su script inline']"
   ],
   "avisos": [
-   "ultima-hora.json sin breaking nuevo hace 3 d (archivo por evento; el pintor solo lo pinta si es de hoy)"
+   "ultima-hora.json sin breaking nuevo hace 3 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
+   "Enlaces externos muertos: 2 de 40 revisados"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 160,
+   "total": 173,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -33,11 +34,12 @@
    "tiktok.json": "sin sello legible",
    "ultima-hora.json": "sello 2026-12-17 (3 d)",
    "x.json": "sin sello legible",
-   "youtube.json": "sin sello legible"
+   "youtube.json": "sin sello legible",
+   "terminal.json": "sello 2026-12-20 (0 d)"
   },
   "cadencias": {
    "fuente": "manifiesto",
-   "superficies": 16,
+   "superficies": 17,
    "hoy_en": {
     "min_piezas": 3,
     "exigible_desde_hora_mx": 8
@@ -58,7 +60,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 125,
+   "urls": 128,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -77,20 +79,21 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 3,
-   "muertos": [],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "revisados": 40,
+   "muertos": [
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404",
+    "https://juanpaiprojects.com/herramientas.html → 404"
+   ],
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 5,
-   "tecnologia": 0,
+   "tecnologia": 3,
    "finanzas": 5,
    "economia": 5,
-   "politica": 4,
+   "politica": 5,
    "mundo": 4,
-   "idolos": 3,
+   "idolos": 4,
    "finanzas-personales": 3,
    "motivacion": 3
   },
@@ -104,6 +107,7 @@
   },
   "casas_color": {
    "malas": [
+    "analisis/terminal.html",
     "posts/2026-12-19-paso-asi-victor-lustig.html",
     "posts/2026-12-20-compound-effect.html",
     "posts/2026-12-21-paso-asi-kodak.html"
@@ -140,11 +144,13 @@
    "salida": "RADAR OK: catálogo íntegro (113 lugares), archivos vivos frescos, sin duplicados de historia.\n"
   },
   "cableado_casa": {
-   "huerfanas": [],
-   "paginas": 145
+   "huerfanas": [
+    "analisis/terminal.html: menú de casas sin su script inline"
+   ],
+   "paginas": 151
   },
   "jerga_purga_automatica": {
-   "entradas_fuera": 1
+   "entradas_fuera": 0
   },
   "jerga_publica": {
    "ok": true,
