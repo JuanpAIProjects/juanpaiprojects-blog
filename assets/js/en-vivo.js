@@ -79,7 +79,13 @@
         mediaHTML(actual) +
         (actual.url ? '<p class="ev-accion"><a class="boton boton-solido" href="' +
           esc(actual.url) + '">' + esc(t("Abrir la pieza", "Open the piece")) +
-          "</a></p>" : "");
+          "</a></p>" : "") +
+        '<p class="ev-ctx"><span>' + esc(t("Casa", "House")) +
+        ': <a href="/">JUANPERIODICO</a></span>' +
+        (actual.serie ? '<span>' + esc(t("Serie", "Series")) + ": " +
+          esc(actual.serie) + "</span>" : "") +
+        '<span><a href="/universo">' + esc(t("Ver todo el ecosistema",
+          "See the whole ecosystem")) + "</a></span></p>";
     } else {
       elA.innerHTML =
         '<p class="ev-kicker"><span class="ev-punto" aria-hidden="true"></span>' +
