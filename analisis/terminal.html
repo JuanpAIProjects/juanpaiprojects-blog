@@ -46,7 +46,15 @@
 .term-relojes{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin:1rem 0}
 .term-reloj{border:1px solid var(--borde-suave);border-left:5px solid var(--tinta);padding:.7rem .8rem}
 .term-reloj strong{color:var(--tinta)}
-@media (max-width:620px){.term-relojes{grid-template-columns:1fr}.term-tabla{font-size:.85rem}}
+@media (max-width:620px){
+.term-relojes{grid-template-columns:1fr}
+.term-tabla-wrap{overflow-x:visible}
+.term-tabla,.term-tabla tbody,.term-tabla tr,.term-tabla td{display:block;width:100%}
+.term-tabla thead{display:none}
+.term-tabla tr{border:1px solid var(--borde-suave);border-left:5px solid var(--tinta);padding:.6rem .7rem;margin-bottom:.7rem}
+.term-tabla td{border-bottom:none;padding:.18rem 0}
+.term-spark{width:100%;height:auto}
+}
 </style>
 </head>
 <body>
@@ -277,9 +285,11 @@
     var color=oscuro?(sube?'#4CC38A':'#E0654A'):(sube?'#1E7A46':'#B3402A');
     return '<svg class="term-spark" width="180" height="44" viewBox="0 0 180 44" role="img" aria-label="Gráfica de un año"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6"/></svg>';
   }
+  var ultimoDato=null;
   function pintar(d){
+    ultimoDato=d;
     var tb=document.getElementById('term-cuerpo'); if(!tb) return;
-    var en=document.documentElement.getAttribute('data-lang')==='en';
+    var en=esEn();
     document.getElementById('term-sello').textContent=(en?'Latest reading: ':'Última lectura: ')+fmtFecha(d.generado)+' · '+d.hora+' (Mexico City) — '+(en?d.retraso_en:d.retraso_es)+(d.productor?' '+(en?'Producer: ':'Productor: ')+d.productor+'.':'');
     tb.innerHTML=d.residentes.map(function(r){
       var ex=r.examen||{};
@@ -305,6 +315,10 @@
   }
   fetch(RAW,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(pintar)
     .catch(function(){ fetch('../terminal.json').then(function(r){ return r.json(); }).then(pintar).catch(function(){}); });
+  if(window.MutationObserver){
+    var obs=new MutationObserver(function(){ if(ultimoDato) pintar(ultimoDato); });
+    obs.observe(document.documentElement,{attributes:true,attributeFilter:['data-lang','data-tema']});
+  }
 })();
 </script>
 </body>
