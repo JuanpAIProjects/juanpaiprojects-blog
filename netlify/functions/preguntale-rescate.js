@@ -404,13 +404,13 @@ async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
       let parsed;
       try { parsed = JSON.parse(texto); } catch {
         const i = texto.indexOf('{'); const j = texto.lastIndexOf('}');
-        if (i < 0 || j <= i) return { ok: false, motivo: 'groq-formato' };
+        if (i < 0 || j <= i) return { ok: false, motivo: 'groq-formato [' + texto.replace(/[^a-zA-Z0-9 .,;:_{}-]/g, '').slice(0, 150) + ']' };
         parsed = JSON.parse(texto.slice(i, j + 1));
       }
-      if (!parsed || typeof parsed.respuesta !== 'string' || !parsed.respuesta.trim()) return { ok: false, motivo: 'groq-formato' };
+      if (!parsed || typeof parsed.respuesta !== 'string' || !parsed.respuesta.trim()) return { ok: false, motivo: 'groq-formato [' + texto.replace(/[^a-zA-Z0-9 .,;:_{}-]/g, '').slice(0, 150) + ']' };
       return { ok: true, respuesta: parsed.respuesta.trim().slice(0, 700), cita_url: parsed.cita_url, cita_fragmento: parsed.cita_fragmento };
-    } catch {
-      return { ok: false, motivo: 'groq-error' };
+    } catch (e) {
+      return { ok: false, motivo: 'groq-error [' + String(e && e.message || '').slice(0, 120) + ']' };
     }
   }
   return { ok: false, motivo: ultimoMotivoGroq || ('groq-' + ultimoStatus) };
