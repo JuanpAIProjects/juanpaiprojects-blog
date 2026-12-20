@@ -24,3 +24,8 @@
   Cache-Control: public, max-age=2592000
 /assets/js/*
   Cache-Control: public, max-age=2592000
+
+# Datos abiertos v1 (20 dic 2026): lectura pública desde cualquier origen.
+/v1/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300

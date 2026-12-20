@@ -39,15 +39,23 @@ jobs:
       - name: Refrescar JSON de mercados (Yahoo público, sin llave)
         run: python3 .github/scripts/refrescar-mercados.py
 
+      # Datos abiertos v1 (20 dic 2026): se regeneran en la MISMA pasada
+      # desde las mismas fuentes — la API nunca dice algo más nuevo ni
+      # más viejo que el blog. La puerta de privacidad vive dentro del
+      # productor: un conjunto fuera de v1/manifiesto.json reprueba la
+      # corrida y el commit no corre.
+      - name: Regenerar datos abiertos v1 (misma fuente, mismo sello)
+        run: python3 .github/scripts/producir-datos-abiertos.py
+
       - name: Commit solo si el contenido cambió
         run: |
-          if git diff --quiet -- mercado.json tickers.json termometros.json termometro.json; then
+          if git diff --quiet -- mercado.json tickers.json termometros.json termometro.json v1/; then
             echo "Sin cambios reales: la corrida termina sin commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mercado.json tickers.json termometros.json termometro.json
+          git add mercado.json tickers.json termometros.json termometro.json v1/
           git commit -m "mercados vivos $(date -u +%Y-%m-%dT%H:%MZ): refresco Actions (sin build)"
           # Carrera con un push de la casa: un solo reintento con
           # pull --rebase dentro de la misma corrida.
