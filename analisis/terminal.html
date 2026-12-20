@@ -286,7 +286,7 @@
     var sube=cierres[cierres.length-1]>=cierres[0];
     var oscuro=document.documentElement.getAttribute('data-tema')==='oscuro';
     var color=oscuro?(sube?'#4CC38A':'#E0654A'):(sube?'#1E7A46':'#B3402A');
-    return '<svg class="term-spark" width="180" height="44" viewBox="0 0 180 44" role="img" aria-label="Gráfica de un año"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6"/></svg>';
+    return '<svg class="term-spark" width="180" height="44" viewBox="0 0 180 44" role="img" aria-label="'+(esEn()?'One-year chart':'Gráfica de un año')+'"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6"/></svg>';
   }
   var ultimoDato=null;
   function pintar(d){
@@ -302,13 +302,13 @@
       } else {
         examenHtml='<span class="term-meta">'+(en?(ex.motivo_en||'No current exam.'):(ex.motivo_es||'Sin examen vigente.'))+'</span>';
       }
-      if(ex.pieza){ piezaHtml='<a href="'+ex.pieza.url+'">'+ex.pieza.titulo+'</a><br><span class="term-meta">'+fmtFecha(ex.pieza.fecha)+'</span>'; }
+      if(ex.pieza){ piezaHtml='<a href="'+ex.pieza.url+'">'+((en&&ex.pieza.titulo_en)?ex.pieza.titulo_en:ex.pieza.titulo)+'</a><br><span class="term-meta">'+fmtFecha(ex.pieza.fecha)+'</span>'; }
       else { piezaHtml='<span class="term-meta">'+(en?'No exam piece published yet.':'Sin pieza del examen publicada todavía.')+'</span>'; }
       var varTxt=(r.variacion_dia_pct==null)?('<span class="term-meta">'+(en?'No daily change published in this reading.':'Sin variación del día publicada en esta lectura.')+'</span>'):((r.variacion_dia_pct>0?'+':'')+String(r.variacion_dia_pct).replace('-','−')+'%');
       var contrasteHtml='';
       if(r.contraste){ contrasteHtml='<br><span class="term-meta">'+(en?'Cross-check (Yahoo daily series): $':'Contraste (serie diaria de Yahoo): $')+Number(r.contraste.cierre).toFixed(2)+' · '+fmtFecha(r.contraste.fecha)+' · '+(r.contraste.coincide?(en?'matches':'coincide'):(en?'DIFFERS — under review':'DIFIERE — en revisión'))+'</span>'; }
       else { contrasteHtml='<br><span class="term-meta">'+(en?'No cross-check in this run: the chart did not load.':'Sin contraste en esta corrida: la gráfica no cargó.')+'</span>'; }
-      return '<tr><td><strong>'+r.simbolo+'</strong><br><span class="term-meta">'+r.nombre+'</span></td>'
+      return '<tr><td><strong>'+r.simbolo+'</strong><br><span class="term-meta">'+((en&&ex.nombre_en)?ex.nombre_en:r.nombre)+'</span></td>'
         +'<td><span class="term-precio">$'+Number(r.precio).toFixed(2)+'</span><br><span class="term-meta">'+nivelTxt(r.precio_nivel)+' · '+fmtFecha(r.precio_fecha)+' '+r.precio_hora+' · '+r.fuente_precio+'</span>'+contrasteHtml+'</td>'
         +'<td>'+varTxt+'</td>'
         +'<td>'+spark(r.historia?r.historia.cierres:[])+'</td>'
