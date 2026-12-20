@@ -72,14 +72,14 @@
    "nombre_en": "LIVE",
    "descripcion": "La parrilla viva del periódico: qué está saliendo ahora, qué sigue hoy, qué ya salió con su hora exacta y la frescura real de cada superficie, cada cosa con el sello de su propia fuente.",
    "descripcion_en": "The newspaper's live schedule: what is coming out now, what is next today, what already came out with its exact time and the real freshness of each surface, everything with its own source's stamp.",
-   "capacidad": "Entra y sabe en segundos qué hay nuevo, qué viene y qué tan fresco está cada dato — sin adivinar si la página está al día.",
-   "capacidad_en": "Come in and know in seconds what is new, what is coming and how fresh every number is — no guessing whether the page is up to date.",
+   "capacidad": "Entra y sabe en segundos qué hay nuevo, qué viene y qué tan fresco está cada dato — y cuántas personas están en el canal contigo en este momento.",
+   "capacidad_en": "Come in and know in seconds what is new, what is coming and how fresh every number is — and how many people are in the channel with you right now.",
    "pitch": "El periódico, en transmisión: siempre está pasando algo.",
    "pitch_en": "The newspaper, broadcasting: something is always happening.",
    "enlace": "https://juanpaiprojects.com/en-vivo",
    "boton": "Ver la parrilla en vivo",
    "boton_en": "See the live schedule",
-   "verificado": "2026-12-20: página servida con la parrilla del día y su archivo de sellos respondiendo (en-vivo.json).",
+   "verificado": "2026-12-20: página servida con la parrilla del día y su archivo de sellos respondiendo (en-vivo.json). El mismo día sumó lectores en vivo verificados sobre lo servido: la pastilla «N personas aquí ahora» cuenta los navegadores con la página abierta en ese momento (tres contextos de prueba marcaron 3; al cerrar uno, el conteo bajó solo al caducar su latido; recargar no duplica) y desaparece si la presencia no responde — nunca muestra un número congelado.",
    "guia": {
     "pasos": [
      "Entra a EN VIVO desde la portada o el menú.",
@@ -91,10 +91,10 @@
      "Read the schedule in order: what is coming out now, what is next today and what already came out, with its time.",
      "Check the live stamps if you want to know how fresh each number is."
     ],
-    "limites": "La parrilla muestra el plan y los sellos reales del día; si una superficie se retrasa, su sello lo dice — la página nunca maquilla una hora vieja como nueva.",
-    "limites_en": "The schedule shows the day's plan and its real stamps; if a surface runs late, its stamp says so — the page never dresses an old time up as new.",
-    "ejemplo": "Son las 9:00 y quieres saber si ya salió el briefing: EN VIVO te dice qué salió, a qué hora, y qué sigue.",
-    "ejemplo_en": "It is 9:00 and you want to know whether the briefing is out: LIVE tells you what came out, at what time, and what is next."
+    "limites": "La parrilla muestra el plan y los sellos reales del día; si una superficie se retrasa, su sello lo dice — la página nunca maquilla una hora vieja como nueva. El contador de lectores cuenta navegadores con la página abierta en ese momento, incluido el tuyo: si estás solo, dice 1; si la señal de presencia no responde, el contador desaparece en vez de quedarse congelado.",
+    "limites_en": "The schedule shows the day's plan and its real stamps; if a surface runs late, its stamp says so — the page never dresses an old time up as new. The reader counter counts browsers with the page open at that moment, including yours: if you are alone, it says 1; if the presence signal does not answer, the counter disappears instead of freezing.",
+    "ejemplo": "Son las 9:00 y quieres saber si ya salió el briefing: EN VIVO te dice qué salió, a qué hora, qué sigue — y que hay 4 personas leyéndolo contigo.",
+    "ejemplo_en": "It is 9:00 and you want to know whether the briefing is out: LIVE tells you what came out, at what time, what is next — and that 4 people are reading along with you."
    }
   },
   {
