@@ -18,12 +18,22 @@
 //
 // FORMATO CLÁSICO v1 (ver la nota en push-avisar.js): handler + esbuild.
 // Sin cuentas: no se guardan preguntas ni datos personales; solo conteos
-// agregados del día (medidor) y un contador por visitante con hash, del día.
+// agregados del día (medidor) y contadores por visitante con hash,
+// por hora y por día (blindaje anti-abuso, ver las constantes).
 import { getStore, connectLambda } from '@netlify/blobs';
 import { createHash } from 'node:crypto';
 
 const INDICE_RAW = 'https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/preguntale-indice.json';
 const TOPE_PREGUNTA = 300;
+// BLINDAJE ANTI-ABUSO (orden de Juanpa, 20 dic 2026, 16:01 — la regla
+// general: ninguna función pública sin límites por usuario). Cifras
+// para un blog personal, declaradas en el endpoint de salud:
+// · por visitante (hash de IP): 5 preguntas con IA por hora y 20 al día;
+// · global: 200 LLAMADAS a Gemini al día (cuentan los intentos, no solo
+//   los aciertos: una ráfaga de fallos también quema cupo y se frena).
+// Al rebasar cualquier tope, la caja baja a modo buscador con su rótulo
+// honesto — jamás un error feo ni una respuesta sin puerta de cita.
+const TOPE_VISITANTE_HORA = 5;
 const TOPE_POR_VISITANTE_DIA = 20;
 const TOPE_IA_DIA = Number(process.env.PREGUNTALE_TOPE_IA_DIA || 200);
 // Modelo verificado EN VIVO el 20 dic 2026 por el conector de la casa:
@@ -188,6 +198,13 @@ async function guardarClave(store, clave, valor, respaldo) {
 function diaMX() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
+function horaMX() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+}
+const CONTEO_BASE = { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0, intentosGemini: 0 };
+function normalizarConteo(c) {
+  return { ...CONTEO_BASE, ...(c || {}) };
+}
 
 // ---------- Gemini (solo-archivo) ----------
 
@@ -280,9 +297,13 @@ export async function handler(event) {
   const dia = diaMX();
 
   if (event.httpMethod === 'GET' && qs.modo === 'salud') {
-    const conteo = (await leerClave(store, 'conteo-' + dia, memoria.conteos)) || { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0 };
+    const conteo = normalizarConteo(await leerClave(store, 'conteo-' + dia, memoria.conteos));
     const indice = await traerIndice(base);
-    return json(200, { ok: true, fecha: dia, conteo, indice: indice ? { total: indice.total, generado: indice.generado } : null, topeIaDia: TOPE_IA_DIA });
+    return json(200, {
+      ok: true, fecha: dia, conteo,
+      indice: indice ? { total: indice.total, generado: indice.generado } : null,
+      topes: { porVisitanteHora: TOPE_VISITANTE_HORA, porVisitanteDia: TOPE_POR_VISITANTE_DIA, llamadasGeminiDia: TOPE_IA_DIA },
+    });
   }
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Método no permitido' };
 
@@ -298,18 +319,23 @@ export async function handler(event) {
   const idioma = detectarIdioma(pregunta);
   const t = TXT[idioma];
 
-  // Anti-abuso: contador del día por visitante (hash de IP, sin guardar la IP).
+  // Anti-abuso: contadores por visitante (hash de IP, sin guardar la IP
+  // ni la pregunta) — uno por HORA y uno por DÍA, en la misma pasada.
   const ip = (event.headers && (event.headers['x-nf-client-connection-ip'] || event.headers['client-ip'] || '')) || '';
   const visitante = createHash('sha256').update(ip + '|' + dia).digest('hex').slice(0, 24);
   const claveLimite = 'limite-' + dia;
   const limites = (await leerClave(store, claveLimite, memoria.limites)) || {};
   limites[visitante] = (limites[visitante] || 0) + 1;
   await guardarClave(store, claveLimite, limites, memoria.limites);
+  const claveLimiteHora = 'limite-hora-' + dia + '-' + horaMX();
+  const limitesHora = (await leerClave(store, claveLimiteHora, memoria.limites)) || {};
+  limitesHora[visitante] = (limitesHora[visitante] || 0) + 1;
+  await guardarClave(store, claveLimiteHora, limitesHora, memoria.limites);
 
   const indice = await traerIndice(base);
   if (!indice) return json(502, { ok: false, error: 'El archivo no respondió' });
 
-  const conteo = (await leerClave(store, 'conteo-' + dia, memoria.conteos)) || { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0 };
+  const conteo = normalizarConteo(await leerClave(store, 'conteo-' + dia, memoria.conteos));
   conteo.preguntas += 1;
 
   const candidatas = recuperar(indice, pregunta);
@@ -327,10 +353,16 @@ export async function handler(event) {
         fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
       })),
     };
-  } else if (limites[visitante] > TOPE_POR_VISITANTE_DIA || conteo.ia >= TOPE_IA_DIA) {
+  } else if (limitesHora[visitante] > TOPE_VISITANTE_HORA || limites[visitante] > TOPE_POR_VISITANTE_DIA || conteo.intentosGemini >= TOPE_IA_DIA) {
+    // Cualquier tope rebasado = degradado honesto a buscador, con el
+    // motivo exacto en la respuesta (el rótulo público es el mismo).
     conteo.buscador += 1;
-    salida = respuestaBuscador(conSustancia, idioma, limites[visitante] > TOPE_POR_VISITANTE_DIA ? 'limite-visitante' : 'cupo-dia');
+    const motivo = limitesHora[visitante] > TOPE_VISITANTE_HORA
+      ? 'limite-visitante-hora'
+      : limites[visitante] > TOPE_POR_VISITANTE_DIA ? 'limite-visitante' : 'cupo-dia';
+    salida = respuestaBuscador(conSustancia, idioma, motivo);
   } else {
+    conteo.intentosGemini += 1;
     let g = await preguntarGemini(pregunta, conSustancia, idioma);
     let cita = g.ok ? verificarCita(indice, g.cita_url, g.cita_fragmento) : null;
     if (g.ok && !cita) {
@@ -340,6 +372,7 @@ export async function handler(event) {
       const aviso = idioma === 'en'
         ? ' IMPORTANT: your previous fragment was NOT an exact copy from the text and was rejected. This time copy the first 80 characters of the Fragmento word for word.'
         : ' IMPORTANTE: tu fragmento anterior NO era copia exacta del texto y fue rechazado. Esta vez copia los primeros 80 caracteres del Fragmento palabra por palabra.';
+      conteo.intentosGemini += 1;
       g = await preguntarGemini(pregunta, conSustancia, idioma, aviso);
       cita = g.ok ? verificarCita(indice, g.cita_url, g.cita_fragmento) : null;
     }
