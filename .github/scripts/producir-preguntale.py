@@ -6,8 +6,9 @@ cada post ya publicado (respeta la puerta de estreno: un post con `estreno`
 futuro NO entra al índice, igual que en los listados y en el push) y escribe
 preguntale-indice.json en la raíz del repo:
 
-  {generado, total, entradas: [{titulo, fecha, url, tema, resumen,
-                                fragmentos: [texto plano en trozos]}]}
+  {generado, total, conTituloEn, sinTituloEn,
+   entradas: [{titulo, tituloEn, fecha, url, tema, resumen,
+               fragmentos: [texto plano en trozos]}]}
 
 La función de Netlify (netlify/functions/preguntale.js) lee ESTE índice
 (raw.githubusercontent como fuente primaria, copia del sitio como respaldo)
@@ -20,6 +21,9 @@ import html as htmllib
 import json
 import re
 import sys
+import time
+import urllib.parse
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -67,9 +71,95 @@ def trocear(texto: str) -> list:
     return trozos
 
 
+# ---------- titulo_en (corrección V3, 20 dic 2026) ----------
+# El índice nació sin titulo_en (76/76 en blanco): posts.json NO trae el
+# campo (el bilingüe del blog se pinta en el navegador) y la cara en
+# inglés citaba con el título en español. Ruta de la casa, la misma de
+# MI RADAR (producir-radar.py): primero el campo si posts.json lo trae;
+# donde falte, traducción gratuita sin llave (GTX, respaldo MyMemory)
+# con puerta mecánica (no vacía, distinta del original y con las CIFRAS
+# intactas); donde ni así, faltante declarado con conteo en la cabecera
+# del índice (sinTituloEn). Las traducciones se cachean en
+# preguntale-titulos-en.json (url → título) para no quemar la cuota
+# gratuita re-traduciendo el archivo entero cada 30 minutos.
+
+def _valores_numericos(texto: str) -> list:
+    """Valores numéricos del texto, insensible al formato ES/EN
+    (1,5 = 1.5; 19.100 = 19,100 = 19100)."""
+    vals = []
+    for tok in re.findall(r"\d{1,3}(?:[.,]\d{3})+(?:[.,]\d+)?|\d+[.,]\d+|\d+", texto or ""):
+        try:
+            if re.fullmatch(r"\d{1,3}([.,]\d{3})+", tok):
+                vals.append(float(re.sub(r"[.,]", "", tok)))
+            elif re.fullmatch(r"\d{1,3}([.,]\d{3})+[.,]\d+", tok):
+                vals.append(float(re.sub(r"[.,](?=\d{3})", "", tok).replace(",", ".")))
+            else:
+                vals.append(float(tok.replace(",", ".")))
+        except ValueError:
+            pass
+    return sorted(vals)
+
+
+def _traducir(titulo: str):
+    """UNA ruta de traducción gratuita sin llave (la cadena de MI RADAR,
+    verificada el 19 dic 2026). Devuelve el texto o None; nunca lanza."""
+    q = urllib.parse.quote(titulo)
+    for host in ("translate.googleapis.com", "translate.google.com"):
+        try:
+            req = urllib.request.Request(
+                f"https://{host}/translate_a/single?client=gtx&sl=es&tl=en&dt=t&q={q}",
+                headers={"User-Agent": "Mozilla/5.0 (preguntale mt)"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                d = json.loads(r.read())
+                t = "".join(x[0] for x in d[0] if x and x[0]).strip()
+                if t:
+                    return t
+        except Exception:
+            continue
+    try:
+        req = urllib.request.Request(
+            f"https://api.mymemory.translated.net/get?q={q}&langpair=es|en",
+            headers={"User-Agent": "Mozilla/5.0 (preguntale mt)"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            d = json.loads(r.read())
+            t = ((d.get("responseData") or {}).get("translatedText") or "").strip()
+            return t or None
+    except Exception:
+        return None
+
+
+def _titulo_en_pasa(original: str, traducido) -> bool:
+    """Puerta de cifras: cada valor del original debe aparecer en la
+    traducción, con UNA equivalencia de escala permitida — «$6,460
+    millones» → «$6.46 billion» es la MISMA cifra con otra escala y
+    palabra (los 6 primeros faltantes del 20 dic eran exactamente eso:
+    la puerta ingenua los reprobaba a todos)."""
+    if not traducido or traducido.strip().lower() == original.strip().lower():
+        return False
+    es = _valores_numericos(original)
+    en = _valores_numericos(traducido)
+    if len(es) != len(en):
+        return False
+    escala = "millones" in original.lower() and "billion" in traducido.lower()
+    restantes = list(en)
+    for v in es:
+        if v in restantes:
+            restantes.remove(v)
+        elif escala and v >= 1000 and (v / 1000) in restantes:
+            restantes.remove(v / 1000)
+        else:
+            return False
+    return True
+
+
 def main() -> int:
     posts = json.loads((RAIZ / "posts.json").read_text(encoding="utf-8"))
     hoy_mx = datetime.now(ZoneInfo("America/Mexico_City")).strftime("%Y-%m-%d %H:%M")
+    ruta_cache = RAIZ / "preguntale-titulos-en.json"
+    try:
+        cache_en = json.loads(ruta_cache.read_text(encoding="utf-8"))
+    except Exception:
+        cache_en = {}
     entradas, omitidos = [], []
     for p in posts:
         if not isinstance(p, dict) or not p.get("url") or not p.get("titulo"):
@@ -91,24 +181,39 @@ def main() -> int:
         if not trozos:
             omitidos.append(p["url"] + " (sin texto)")
             continue
+        # titulo_en: campo de posts.json si existe; si no, caché; si no,
+        # traducción de la casa con puerta; si ni así, faltante contado.
+        titulo_en = (p.get("titulo_en") or "").strip() or cache_en.get(p["url"])
+        if not titulo_en:
+            candidato = _traducir(p["titulo"])
+            if _titulo_en_pasa(p["titulo"], candidato):
+                titulo_en = candidato.strip()
+                cache_en[p["url"]] = titulo_en
+            time.sleep(0.3)
         entradas.append({
             "titulo": p["titulo"],
+            "tituloEn": titulo_en or None,
             "fecha": p.get("fecha") or "",
             "url": p["url"],
             "tema": p.get("tema") or "",
             "resumen": resumen,
             "fragmentos": trozos,
         })
+    con_en = sum(1 for e in entradas if e["tituloEn"])
     salida = {
         "generado": hoy_mx,
         "total": len(entradas),
+        "conTituloEn": con_en,
+        "sinTituloEn": len(entradas) - con_en,
         "entradas": entradas,
     }
     destino = RAIZ / "preguntale-indice.json"
     destino.write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
+    ruta_cache.write_text(json.dumps(cache_en, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"preguntale-indice.json: {len(entradas)} entradas, "
           f"{sum(len(e['fragmentos']) for e in entradas)} fragmentos, "
-          f"{destino.stat().st_size} bytes; omitidos: {omitidos}")
+          f"{destino.stat().st_size} bytes; titulo_en: {con_en}/{len(entradas)} "
+          f"(faltantes declarados: {len(entradas) - con_en}); omitidos: {omitidos}")
     return 0
 
 
