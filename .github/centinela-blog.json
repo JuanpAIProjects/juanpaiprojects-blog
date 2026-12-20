@@ -1,16 +1,15 @@
 {
- "actualizado": "2026-12-20T16:41:10Z",
- "hora_mx": "2026-12-20 10:41",
+ "actualizado": "2026-12-20T21:16:51Z",
+ "hora_mx": "2026-12-20 15:16",
  "resumen": {
   "criticos": [
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
+   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
+   "Páginas sin el color de su casa: ['posts/2026-12-19-paso-asi-victor-lustig.html', 'posts/2026-12-20-compound-effect.html', 'posts/2026-12-21-paso-asi-kodak.html']",
    "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']",
    "Sellos vivos vencidos: ['Bitácora del día (bitacora-hoy.json no es de hoy)'] (SUMA 7C)"
   ],
   "avisos": [
-   "en-desarrollo.json en su límite de cadencia (1 d)",
-   "ultima-hora.json sin breaking nuevo hace 3 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
-   "Enlaces externos muertos: 1 de 6 revisados"
+   "ultima-hora.json sin breaking nuevo hace 3 d (archivo por evento; el pintor solo lo pinta si es de hoy)"
   ]
  },
  "chequeos": {
@@ -20,7 +19,7 @@
   },
   "frescura_vivos": {
    "animo.json": "sello 2026-12-18 (2 d naturales, 0 de sesion)",
-   "en-desarrollo.json": "sello 2026-12-19 (1 d)",
+   "en-desarrollo.json": "sello 2026-12-20 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-20 (0 d)",
    "mercado.json": "sello 2026-12-19 (1 d)",
@@ -44,6 +43,12 @@
     "exigible_desde_hora_mx": 8
    }
   },
+  "mercado_finde": {
+   "actualizado": "2026-12-19",
+   "ultimoCierre": "2026-12-18",
+   "mercadosCerrados": true,
+   "veredicto": "cerrado-correcto"
+  },
   "rutas_internas": {
    "muertas": [],
    "total_muertas": 0
@@ -53,7 +58,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 133,
+   "urls": 125,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -72,22 +77,20 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 6,
-   "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
-   ],
+   "revisados": 3,
+   "muertos": [],
    "alto_por_429": [
     "https://ig.me/m/juanpaiprojects"
    ]
   },
   "hoy_en": {
-   "ia": 4,
-   "tecnologia": 3,
-   "finanzas": 3,
-   "economia": 3,
-   "politica": 3,
-   "mundo": 3,
-   "idolos": 0,
+   "ia": 5,
+   "tecnologia": 0,
+   "finanzas": 5,
+   "economia": 5,
+   "politica": 4,
+   "mundo": 4,
+   "idolos": 3,
    "finanzas-personales": 3,
    "motivacion": 3
   },
@@ -100,7 +103,11 @@
    "dias": 3
   },
   "casas_color": {
-   "malas": []
+   "malas": [
+    "posts/2026-12-19-paso-asi-victor-lustig.html",
+    "posts/2026-12-20-compound-effect.html",
+    "posts/2026-12-21-paso-asi-kodak.html"
+   ]
   },
   "movimientos_puerta": {
    "malas": [
@@ -117,10 +124,10 @@
    ]
   },
   "heroe_suma7": {
-   "ed_hoy": false,
+   "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 10
+   "hora_mx": 15
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -134,7 +141,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 144
+   "paginas": 145
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 1
