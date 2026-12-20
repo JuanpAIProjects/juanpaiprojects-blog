@@ -1,12 +1,32 @@
-/* CAPA DE MOVIMIENTO — SUPERFICIES NUEVAS (20 dic 2026)
+/* CAPA DE MOVIMIENTO — SUPERFICIES NUEVAS (20 dic 2026, v2)
    Sobre EN VIVO, Conoce, PREGÚNTALE, Datos abiertos, La Terminal y la
    banda EN VIVO de la portada. Reutiliza los tokens --mov-* de
-   estilos.css (sistema único de la casa, 14 dic 2026) y solo añade
-   --mov-paso (paso de cascada). SOLO transform/opacity: CLS = 0.
+   estilos.css (sistema único de la casa, 14 dic 2026) y añade solo
+   --mov-paso (cascada) y --mov-ease-resorte (física suave).
+   Lo último de la plataforma web NATIVA, sin librerías ni build:
+   View Transitions entre páginas, animación ligada al scroll
+   (barra de progreso de lectura), @starting-style (PREGÚNTALE),
+   container queries (amplitud en carriles angostos) y WAAPI (JS).
+   Cada técnica con fallback: sin soporte, la superficie queda
+   completa y digna. En @keyframes/transiciones solo transform y
+   opacity (CLS = 0); la única excepción estructural es la barra de
+   progreso (position:fixed, fuera de flujo, no empuja layout).
    Sin JS no hay estado oculto (todo vive bajo html.mov-js) y con
-   prefers-reduced-motion la capa entera se apaga. Sin colores nuevos:
-   el contraste WCAG medido de cada superficie queda intacto. */
-:root { --mov-paso: 60ms; }
+   prefers-reduced-motion la capa entera se apaga. Único color: el
+   vino #6B1F2A ya medido sobre crema (9.14:1) en la barra. */
+:root { --mov-paso: 60ms; --mov-ease-resorte: cubic-bezier(0.34, 1.3, 0.64, 1); }
+
+/* View Transitions API (navegación entre páginas del mismo sitio):
+   fundido con leve subida, con los tokens de la casa. Navegadores
+   sin soporte: navegación normal, sin pérdida. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) {
+  animation: movSale var(--mov-dur) var(--mov-ease-salida) both;
+}
+::view-transition-new(root) {
+  animation: movEntraSuperficie var(--mov-dur) var(--mov-ease-entrada) both;
+}
+@keyframes movSale { from { opacity: 1; } to { opacity: 0; } }
 
 /* Revelación al hacerse visible (la pone el JS, una sola vez) */
 html.mov-js .mov-revela {
@@ -18,7 +38,8 @@ html.mov-js .mov-revela.mov-visible {
               transform var(--mov-dur-entrada) var(--mov-ease-entrada);
   transition-delay: var(--mov-retraso, 0ms);
 }
-/* Revelación dramática: el cambio de AHORA en EN VIVO */
+/* Revelación dramática: el cambio de AHORA en EN VIVO (fallback CSS
+   de la ruta WAAPI del JS; si WAAPI existe, manda WAAPI) */
 html.mov-js .mov-revela-epica {
   opacity: 0; transform: translateY(18px) scale(.995);
 }
@@ -39,8 +60,8 @@ html.mov-js .mov-lista > * {
   to   { opacity: 1; transform: none; }
 }
 /* Dato que cambió de verdad (Terminal: precio/sello con texto nuevo):
-   pulso de escala, sin tocar color ni fondo. */
-.mov-cambia { animation: movPulsoDato var(--mov-dur-lenta) var(--mov-ease) 1; }
+   pulso de escala con easing de resorte, sin tocar color ni fondo. */
+.mov-cambia { animation: movPulsoDato var(--mov-dur-lenta) var(--mov-ease-resorte) 1; }
 @keyframes movPulsoDato {
   0% { transform: scale(1); } 35% { transform: scale(1.04); } 100% { transform: scale(1); }
 }
@@ -51,6 +72,40 @@ html.mov-js .mov-lista > * {
 html.mov-js .pg-salida.mov-entra {
   animation: movEntraSuperficie var(--mov-dur) var(--mov-ease-entrada) both;
 }
+/* @starting-style: la salida y cada cita de PREGÚNTALE nacen con
+   estado inicial declarado y transicionan al aparecer (al quitarse
+   el [hidden] o al pintarse). Sin soporte: manda la animación de
+   .mov-lista / .mov-entra de arriba, mismo resultado. */
+.pg-salida, .pg-cita {
+  transition: opacity var(--mov-dur) var(--mov-ease-entrada),
+              transform var(--mov-dur) var(--mov-ease-entrada);
+}
+@starting-style {
+  .pg-salida { opacity: 0; transform: translateY(10px); }
+  .pg-cita { opacity: 0; transform: translateY(10px); }
+}
+/* Barra de progreso de lectura (EN VIVO, Datos, Conoce): ligada al
+   scroll con animation-timeline donde existe; el JS la mueve con
+   rAF donde no. Fuera de flujo: no empuja nada. */
+.mov-progreso {
+  position: fixed; top: 0; left: 0; width: 100%; height: 3px;
+  background: #6B1F2A; transform: scaleX(0); transform-origin: 0 50%;
+  z-index: 300; pointer-events: none;
+}
+@supports (animation-timeline: scroll()) {
+  .mov-progreso {
+    animation: movProgreso linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+@keyframes movProgreso { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* Container queries: en carriles angostos la revelación viaja menos
+   (amplitud ad hoc al contenedor, no a la ventana). */
+.pf-grid.carril-h { container-type: inline-size; }
+@container (max-width: 480px) {
+  html.mov-js .carril-h .mov-revela { transform: translateY(8px); }
+  html.mov-js .carril-h .mov-revela.mov-visible { transform: none; }
+}
 /* Portada: la banda EN VIVO entra suave al hacerse visible */
 html.mov-js .banda-uh.mov-revela { transform: translateY(8px); }
 html.mov-js .banda-uh.mov-revela.mov-visible { transform: none; }
@@ -60,4 +115,6 @@ html.mov-js .banda-uh.mov-revela.mov-visible { transform: none; }
   html.mov-js .mov-revela.mov-visible, html.mov-js .mov-revela-epica.mov-visible { transition: none !important; }
   html.mov-js .mov-lista > * { animation: none !important; }
   .mov-cambia, .pg-boton[disabled], html.mov-js .pg-salida.mov-entra { animation: none !important; }
+  .mov-progreso { display: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }

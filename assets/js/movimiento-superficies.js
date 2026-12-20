@@ -1,17 +1,10 @@
-/* CAPA DE MOVIMIENTO — SUPERFICIES NUEVAS (20 dic 2026)
-   Compañero de movimiento-superficies.css. Sin librerías.
-   - Revela al hacerse visibles los bloques marcados por superficie
-     (IntersectionObserver, una sola vez, cascada con --mov-paso).
-   - EN VIVO: observa los repintados del pintor (sin tocarlo) y marca
-     AHORA con la revelación épica y las listas con llegada escalonada.
-   - PREGÚNTALE: marca la salida cuando deja de estar oculta y las
-     citas cuando se pintan. El pulso de espera es CSS puro sobre el
-     botón deshabilitado real: si no hay petición en vuelo, no existe.
-   - Terminal: pulsa (escala) el precio/sello cuyo TEXTO cambia.
-   Con prefers-reduced-motion no instala nada: la página queda
-   completa y quieta. Si algo falla, no se oculta nada: el estado
-   oculto solo existe bajo html.mov-js, que pone este mismo script
-   DESPUÉS de comprobar que puede trabajar. */
+/* CAPA DE MOVIMIENTO — SUPERFICIES NUEVAS (20 dic 2026, v2)
+   Sin librerías: IntersectionObserver (revelación en cascada),
+   WAAPI para el cambio de AHORA en EN VIVO (fallback: clases CSS),
+   barra de progreso con scroll-timeline CSS (fallback: rAF aquí),
+   pulso de Terminal solo cuando el TEXTO del dato cambia.
+   Reduced-motion: no instala nada. El estado oculto solo existe
+   bajo html.mov-js, puesto tras comprobar que puede trabajar. */
 (function () {
   "use strict";
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -27,14 +20,13 @@
     });
   }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
 
-  function revelar(sel, epica) {
+  function revelar(sel) {
     document.querySelectorAll(sel).forEach(function (el) {
-      el.classList.add(epica ? "mov-revela-epica" : "mov-revela");
+      el.classList.add("mov-revela");
       if (el.parentElement) retraso(el, Array.prototype.indexOf.call(el.parentElement.children, el));
       obs.observe(el);
     });
   }
-  /* Lectura (Premium): bloques y fichas por superficie */
   revelar(".ev-bloque, .ev-card");
   revelar(".conoce-casa, .conoce-card, .conoce-intro");
   revelar(".sobre-texto > h2, .sobre-texto > h3, .sobre-texto > p, .sobre-texto > pre");
@@ -45,8 +37,27 @@
     if (!cont) return;
     cont.classList.remove("mov-lista");
     Array.prototype.forEach.call(cont.children, function (h, i) { retraso(h, i); });
-    void cont.offsetWidth; /* reinicia la animación en cada repintado real */
+    void cont.offsetWidth;
     cont.classList.add("mov-lista");
+  }
+
+  /* Barra de progreso (fallback rAF del scroll-timeline CSS) */
+  if (document.querySelector(".ev-bloque, .sobre-texto, .conoce-card")) {
+    var barra = document.createElement("div");
+    barra.className = "mov-progreso"; barra.setAttribute("aria-hidden", "true");
+    document.body.appendChild(barra);
+    if (!(window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()"))) {
+      var tick = false;
+      function pintarBarra() {
+        var max = document.documentElement.scrollHeight - innerHeight;
+        barra.style.transform = "scaleX(" + (max > 0 ? Math.min(1, scrollY / max) : 0) + ")";
+        tick = false;
+      }
+      addEventListener("scroll", function () {
+        if (!tick) { tick = true; requestAnimationFrame(pintarBarra); }
+      }, { passive: true });
+      pintarBarra();
+    }
   }
 
   /* EN VIVO: el pintor repinta; nosotros solo observamos */
@@ -58,11 +69,20 @@
       var txt = t ? t.textContent : "";
       if (txt && txt !== tituloAntes) {
         tituloAntes = txt;
-        ahora.classList.remove("mov-revela-epica", "mov-visible");
-        ahora.classList.add("mov-revela-epica");
-        requestAnimationFrame(function () { requestAnimationFrame(function () {
-          ahora.classList.add("mov-visible");
-        }); });
+        var hijos = Array.prototype.slice.call(ahora.children);
+        if (ahora.animate) {
+          hijos.forEach(function (h, i) {
+            h.animate(
+              [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
+              { duration: 650, delay: Math.min(i, TOPE) * PASO, easing: "cubic-bezier(0.05, 0.7, 0.1, 1)", fill: "backwards" });
+          });
+        } else {
+          ahora.classList.remove("mov-revela-epica", "mov-visible");
+          ahora.classList.add("mov-revela-epica");
+          requestAnimationFrame(function () { requestAnimationFrame(function () {
+            ahora.classList.add("mov-visible");
+          }); });
+        }
       }
       cascada(document.getElementById("ev-yasalio"));
       cascada(document.getElementById("ev-sigue"));
