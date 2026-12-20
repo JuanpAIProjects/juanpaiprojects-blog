@@ -44,24 +44,18 @@ jobs:
       # más viejo que el blog. La puerta de privacidad vive dentro del
       # productor: un conjunto fuera de v1/manifiesto.json reprueba la
       # corrida y el commit no corre.
-      # La Terminal de JUANPANALISIS (20 dic 2026): terminal.json se
-      # arma en la MISMA pasada, desde el tickers.json que el paso
-      # anterior acaba de refrescar — una sola verdad por dato.
-      - name: Armar La Terminal (los 10 residentes, misma pasada)
-        run: python3 .github/scripts/producir-terminal.py
-
       - name: Regenerar datos abiertos v1 (misma fuente, mismo sello)
         run: python3 .github/scripts/producir-datos-abiertos.py
 
       - name: Commit solo si el contenido cambió
         run: |
-          if git diff --quiet -- mercado.json tickers.json termometros.json termometro.json terminal.json v1/; then
+          if git diff --quiet -- mercado.json tickers.json termometros.json termometro.json v1/; then
             echo "Sin cambios reales: la corrida termina sin commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mercado.json tickers.json termometros.json termometro.json terminal.json v1/
+          git add mercado.json tickers.json termometros.json termometro.json v1/ .github/datos-abiertos-titulos-en.json
           git commit -m "mercados vivos $(date -u +%Y-%m-%dT%H:%MZ): refresco Actions (sin build)"
           # Carrera con un push de la casa: un solo reintento con
           # pull --rebase dentro de la misma corrida.
