@@ -57,6 +57,9 @@ jobs:
       - name: Puerta «Hoy en…» antes de publicar (validar-temas-hoy)
         run: python3 validar-temas-hoy.py
 
+      - name: Purga de jerga en la ruta (entradas-log de en-desarrollo)
+        run: python3 check-jerga-publica.py --purga
+
       - name: Puerta de jerga publica antes de publicar
         run: python3 check-jerga-publica.py
 

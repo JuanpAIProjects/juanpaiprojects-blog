@@ -123,5 +123,35 @@ def main():
     return 0
 
 
+def purgar():
+    """PURGA EN LA RUTA (20 dic 2026): borra de en-desarrollo.json las
+    actualizaciones cuyo texto case con los patrones prohibidos — el
+    mismo barrido del Centinela (chequeo 13b), pero en el workflow
+    que va a publicar, para que una entrada-log de un escritor que
+    empuja directo por API no bloquee la producción de superficies:
+    se limpia y se sigue, y la puerta de después verifica el limpio.
+    Solo toca «actualizaciones» (entradas); titulo/resumen no se
+    purgan: si trajeran jerga, la puerta sigue tumbando la corrida."""
+    ruta = RAIZ / "en-desarrollo.json"
+    if not ruta.exists():
+        print("PURGA JERGA: sin en-desarrollo.json, nada que purgar")
+        return 0
+    d = json.loads(ruta.read_text(encoding="utf-8"))
+    antes = d.get("actualizaciones") or []
+    def mala(a):
+        f = []
+        revisar(a.get("texto"), "purga", f)
+        return bool(f)
+    quedan = [a for a in antes if not mala(a)]
+    n = len(antes) - len(quedan)
+    if n:
+        d["actualizaciones"] = quedan
+        ruta.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"PURGA JERGA: {n} entradas-log fuera de en-desarrollo ({len(quedan)} quedan)")
+    return 0
+
+
 if __name__ == "__main__":
+    if "--purga" in sys.argv:
+        sys.exit(purgar())
     sys.exit(main())
