@@ -1,66 +1,205 @@
 {
- "actualizado": "2026-12-19 18:19 CST",
+ "actualizado": "2026-12-19 23:04 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
-   "id": "baja-california",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 3
-  },
-  {
-   "id": "coahuila",
-   "hoy": 0,
-   "semana": 5,
-   "mes": 3
-  },
-  {
    "id": "zacatecas",
-   "hoy": 0,
+   "hoy": 2,
    "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "asia-pacifico",
-   "hoy": 2,
-   "semana": 4,
-   "mes": 3
-  },
-  {
-   "id": "africa",
-   "hoy": 2,
-   "semana": 4,
-   "mes": 5
-  },
-  {
-   "id": "oceania",
-   "hoy": 2,
-   "semana": 3,
    "mes": 5
   }
  ],
  "lugares": 113,
- "con_hoy": 111,
- "items_leidos": 9038,
+ "con_hoy": 113,
+ "items_leidos": 8891,
  "consultas_con_error": 0,
  "con_ventanas_en": 35,
- "fallos_traduccion": [],
+ "fallos_traduccion": [
+  {
+   "id": "aguascalientes",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "chihuahua",
+   "items": 13,
+   "sin_en": 2,
+   "fraccion": 0.15
+  },
+  {
+   "id": "ciudad-de-mexico",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "guanajuato",
+   "items": 13,
+   "sin_en": 2,
+   "fraccion": 0.15
+  },
+  {
+   "id": "guerrero",
+   "items": 14,
+   "sin_en": 2,
+   "fraccion": 0.14
+  },
+  {
+   "id": "estado-de-mexico",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "nayarit",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "oaxaca",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "puebla-estado",
+   "items": 15,
+   "sin_en": 5,
+   "fraccion": 0.33
+  },
+  {
+   "id": "sonora",
+   "items": 15,
+   "sin_en": 4,
+   "fraccion": 0.27
+  },
+  {
+   "id": "tabasco",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "veracruz",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "puebla",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "monterrey",
+   "items": 13,
+   "sin_en": 3,
+   "fraccion": 0.23
+  },
+  {
+   "id": "merida",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "cancun",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "morelia",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "hermosillo",
+   "items": 15,
+   "sin_en": 7,
+   "fraccion": 0.47
+  },
+  {
+   "id": "culiacan",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "xalapa",
+   "items": 15,
+   "sin_en": 3,
+   "fraccion": 0.2
+  },
+  {
+   "id": "durango-ciudad",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "pachuca",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "saltillo",
+   "items": 15,
+   "sin_en": 7,
+   "fraccion": 0.47
+  },
+  {
+   "id": "espana",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "argentina",
+   "items": 15,
+   "sin_en": 5,
+   "fraccion": 0.33
+  },
+  {
+   "id": "colombia",
+   "items": 15,
+   "sin_en": 5,
+   "fraccion": 0.33
+  },
+  {
+   "id": "peru",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  },
+  {
+   "id": "venezuela",
+   "items": 15,
+   "sin_en": 6,
+   "fraccion": 0.4
+  }
+ ],
  "mt": {
-  "intentados": 53,
-  "ok": 35,
+  "intentados": 262,
+  "ok": 158,
   "ok_gtx": 0,
-  "ok_mymemory": 35,
+  "ok_mymemory": 158,
   "ok_nombre_propio": 0,
-  "puerta_descartes": 18,
-  "errores": 0,
-  "errores_gtx": 53,
-  "errores_mymemory": 0,
-  "desde_cache": 1080,
-  "sin_traducir": 18,
-  "items_locales": 1135,
-  "con_titulo_en": 1116,
+  "puerta_descartes": 13,
+  "errores": 91,
+  "errores_gtx": 262,
+  "errores_mymemory": 91,
+  "desde_cache": 849,
+  "sin_traducir": 104,
+  "items_locales": 1141,
+  "con_titulo_en": 1035,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.983
+  "cobertura_local": 0.907
  }
 }
