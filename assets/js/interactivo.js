@@ -221,7 +221,17 @@
      ningún dato ni análisis se genera por visita. ---- */
   var wlTarjetas = document.getElementById("watchlist-tarjetas");
   if (wlTarjetas) {
-    fetch("/universo.json").then(function (r) { return r.json(); }).then(function (d) {
+    /* Fuente primaria: el repo público (raw) — universo.json es un JSON
+       vivo excluido de builds; la copia local del deploy es el respaldo.
+       Sello: lo calcula el productor (sello_es/sello_en en el JSON). */
+    fetch("https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/universo.json").then(function (r) { if (!r.ok) throw new Error("raw"); return r.json(); }).catch(function () { return fetch("/universo.json").then(function (r) { return r.json(); }); }).then(function (d) {
+      var selloEl = document.getElementById("watchlist-sello");
+      if (selloEl && d) {
+        var es = selloEl.querySelector(".lg-es"), en = selloEl.querySelector(".lg-en");
+        if (es && d.sello_es) es.textContent = d.sello_es;
+        if (en && d.sello_en) en.textContent = d.sello_en;
+        if (!d.sello_es && d.sesion_fecha) { if (es) es.textContent = "Precios de la sesión del " + d.sesion_fecha + "."; if (en) en.textContent = "Prices from the session of " + d.sesion_fecha + "."; }
+      }
       var universo = (d && d.universo) || [];
       var porTicker = {}; universo.forEach(function (u) { porTicker[u.ticker] = u; });
       var sel = leer("jp_watchlist", ["NVDA", "SPCX", "GOOGL"]);

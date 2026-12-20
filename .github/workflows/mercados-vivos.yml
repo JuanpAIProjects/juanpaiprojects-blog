@@ -39,6 +39,17 @@ jobs:
       - name: Refrescar JSON de mercados (Yahoo público, sin llave)
         run: python3 .github/scripts/refrescar-mercados.py
 
+      # Tus 10 / universo.json (20 dic 2026): su productor original
+      # vivía en un job de Muse que murió el 9 dic y nadie lo notó
+      # (no estaba en ningún workflow ni en cadencias.json). Ahora
+      # corre AQUÍ, en el flujo existente: el script trae auto-puerta
+      # de cadencia (solo toca la red cuando la última sesión cerrada
+      # aún no está en el archivo) y asienta su recibo en
+      # .github/universo-salud.json. El Centinela vigila su sello
+      # vía cadencias.json (calendario «sesion», cadencia 1).
+      - name: Refrescar universo.json de Tus 10 (Yahoo/Stooq, sin llave)
+        run: python3 .github/scripts/producir-universo.py
+
       # Datos abiertos v1 (20 dic 2026): se regeneran en la MISMA pasada
       # desde las mismas fuentes — la API nunca dice algo más nuevo ni
       # más viejo que el blog. La puerta de privacidad vive dentro del
@@ -49,13 +60,13 @@ jobs:
 
       - name: Commit solo si el contenido cambió
         run: |
-          if git diff --quiet -- mercado.json tickers.json termometros.json termometro.json v1/; then
+          if git diff --quiet -- mercado.json tickers.json termometros.json termometro.json universo.json .github/universo-salud.json v1/; then
             echo "Sin cambios reales: la corrida termina sin commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mercado.json tickers.json termometros.json termometro.json v1/ .github/datos-abiertos-titulos-en.json
+          git add mercado.json tickers.json termometros.json termometro.json universo.json .github/universo-salud.json v1/ .github/datos-abiertos-titulos-en.json
           git commit -m "mercados vivos $(date -u +%Y-%m-%dT%H:%MZ): refresco Actions (sin build)"
           # Carrera con un push de la casa: un solo reintento con
           # pull --rebase dentro de la misma corrida.

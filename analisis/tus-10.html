@@ -8,7 +8,7 @@
   <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mis 10 — tu watchlist — JuanpAI Projects</title>
-  <meta name="description" content="Arma tu propia lista de hasta 10 tickers del universo curado de la casa (50 símbolos) y mira su precio, su semáforo y los titulares del archivo propio.">
+  <meta name="description" content="Arma tu propia lista de hasta 10 tickers del universo curado de la casa (51 símbolos) y mira su precio, su semáforo y los titulares del archivo propio.">
   <link rel="canonical" href="https://juanpaiprojects.com/analisis/tus-10">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="JuanpAI Projects">
@@ -124,17 +124,18 @@
     <section class="hero seccion-marco acento-teal" style="padding-bottom: 2.4rem;">
       <p class="kicker"><span class="kicker-linea"></span>Mercados hoy · Mis 10</p>
       <h1>Tu lista, <em>con los datos de la casa.</em></h1>
-      <p class="lede">Elige tus 10 de estas 50 — los tickers de la casa, índices, ETFs y las acciones más seguidas — y míralos con precio, semáforo y titulares. Tu lista se guarda en este navegador, sin correo.</p>
+      <p class="lede">Elige tus 10 de estas 51 — los tickers de la casa, índices, ETFs y las acciones más seguidas — y míralos con precio, semáforo y titulares. Tu lista se guarda en este navegador, sin correo.</p>
     </section>
     <p style="margin:0 0 1.2rem"><a class="enlace-leer" href="/#mercado">← Volver a Mercados hoy</a></p>
     <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Mis 10">
       <p class="int-etq">Mis 10</p>
+      <p class="int-estado" id="watchlist-sello" role="status"><span class="lg-es">Cargando el sello de precios…</span><span class="lg-en">Loading the price stamp…</span></p>
       <div id="watchlist-tarjetas" class="carril-h"><p class="int-estado">Cargando el universo de la casa…</p></div>
     </section>
     <section class="seccion-marco acento-teal revelar" aria-label="Universo curado">
-      <h2>El universo curado (50 símbolos)</h2>
-      <p>Elige tus 10 de estas 50. Tu lista queda guardada en este navegador y se actualiza sola con cada refresco diario del blog.</p>
-      <p><label for="wl-buscador"><strong>Busca dentro de las 50</strong></label><br>
+      <h2>El universo curado (51 símbolos)</h2>
+      <p>Elige tus 10 de estas 51. Tu lista queda guardada en este navegador y se actualiza sola: el productor de mercados del blog la refresca tras cada cierre de bolsa.</p>
+      <p><label for="wl-buscador"><strong>Busca dentro de las 51</strong></label><br>
       <input type="search" id="wl-buscador" placeholder="Ej.: NVDA, Tesla, oro…" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"></p>
       <div id="watchlist-universo" class="int-opciones carril-h"></div>
       <p class="int-estado" id="watchlist-conteo"></p>
@@ -166,8 +167,8 @@
       <p class="int-estado" id="wl-recuperar-estado"></p>
     </section>
     <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Pide un ticker fuera del universo">
-      <p class="int-etq">¿Tu ticker no está en las 50?</p>
-      <p>Esta no está en el universo (todavía) — el buscador de arriba solo busca dentro de las 50, nunca fuera. Puedes pedirla: tu petición queda registrada como dato de demanda de la casa, y la ruta de hoy para analizarla es <a href='/analisis'>JUANPANALISIS a pedido</a>.</p>
+      <p class="int-etq">¿Tu ticker no está en las 51?</p>
+      <p>Esta no está en el universo (todavía) — el buscador de arriba solo busca dentro de las 51, nunca fuera. Puedes pedirla: tu petición queda registrada como dato de demanda de la casa, y la ruta de hoy para analizarla es <a href='/analisis'>JUANPANALISIS a pedido</a>.</p>
       <form action='/gracias' method='POST' name='watchlist-peticion'>
         <input type="hidden" name="form-name" value="watchlist-peticion">
         <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
