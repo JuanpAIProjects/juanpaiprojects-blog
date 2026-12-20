@@ -292,7 +292,7 @@ def _mt_ruta(titulo, ruta):
 
 # Acrónimos cuyo nombre EN es OTRO acrónimo asentado (PIB→GDP,
 # ONU→UN…): pasan si aparece el original o su forma inglesa.
-_ACR_EN = {"PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
+_ACR_EN = {"CPI": ("ICC",), "ONG": ("NGO", "NGOS"), "UE": ("EU",), "BID": ("IDB",), ""PIB": ("GDP",), "ONU": ("UN",), "OTAN": ("NATO",), "OEA": ("OAS",),
            "FMI": ("IMF",), "OCDE": ("OECD",), "OMS": ("WHO",), "OPS": ("PAHO",),
            "BCE": ("ECB",), "EEUU": ("US", "USA", "U.S."),
            "TDAH": ("ADHD",), "VIH": ("HIV",), "SIDA": ("AIDS",), "OVNI": ("UFO",),

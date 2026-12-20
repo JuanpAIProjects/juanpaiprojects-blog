@@ -57,6 +57,9 @@ jobs:
       - name: Puerta «Hoy en…» antes de publicar (validar-temas-hoy)
         run: python3 validar-temas-hoy.py
 
+      - name: Puerta de jerga publica antes de publicar
+        run: python3 check-jerga-publica.py
+
       - name: Commit de datos y del tablero (solo si hay diff)
         run: |
           git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md

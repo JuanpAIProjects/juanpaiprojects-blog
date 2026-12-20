@@ -46,6 +46,15 @@ MX = ZoneInfo("America/Mexico_City")
 UA = {"User-Agent": "Mozilla/5.0 (juanpaiprojects centinela; github-actions)"}
 SITIO = "https://juanpaiprojects.com"
 
+# Cadencias por naturaleza (correccion 20 dic 2026): movimientos/animo
+# nacen de la SESION de bolsa (lun-vie): su edad se mide en dias de
+# sesion, no naturales -- con cadencia natural, todo fin de semana era
+# un critico garantizado sin falla real. ultima-hora es POR EVENTO
+# (solo nace con un breaking verificado; el pintor solo lo muestra si
+# es de hoy): su vejez es aviso, nunca critico.
+SESION = {"movimientos.json", "animo.json"}
+POR_EVENTO = {"ultima-hora.json"}
+
 CADENCIAS = {"mercado.json": 3, "tickers.json": 3, "termometros.json": 3,
              "macro.json": 1, "en-desarrollo.json": 1, "ultima-hora.json": 1,
              "movimientos.json": 1, "animo.json": 1, "reto.json": 1,
@@ -136,6 +145,25 @@ def main():
         dias = (datetime.strptime(hoy_mx, "%Y-%m-%d")
                 - datetime.strptime(sello, "%Y-%m-%d")).days
         frescura[nombre] = f"sello {sello} ({dias} d)"
+        if nombre in POR_EVENTO:
+            if dias >= 1:
+                avisos.append(f"{nombre} sin breaking nuevo hace {dias} d (archivo por evento; el pintor solo lo pinta si es de hoy)")
+            continue
+        if nombre in SESION:
+            d0 = datetime.strptime(sello, "%Y-%m-%d")
+            d1 = datetime.strptime(hoy_mx, "%Y-%m-%d")
+            dses = 0
+            dd = d0
+            while dd < d1:
+                dd += timedelta(days=1)
+                if dd.weekday() < 5:
+                    dses += 1
+            frescura[nombre] = f"sello {sello} ({dias} d naturales, {dses} de sesion)"
+            if dses > 1:
+                criticos.append(f"{nombre} VENCIDO: {dses} dias de sesion sin refrescar (sello {sello})")
+            elif dses == 1:
+                avisos.append(f"{nombre} en su limite de sesion ({sello})")
+            continue
         cad = CADENCIAS.get(nombre, 1)
         if dias > cad:
             criticos.append(f"{nombre} VENCIDO: sello de hace {dias} días (cadencia {cad} d)")

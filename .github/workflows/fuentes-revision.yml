@@ -98,6 +98,9 @@ jobs:
         id: recibo
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
+      - name: Puerta de jerga publica antes de publicar
+        run: python3 check-jerga-publica.py
+
       - name: Commit de datos y del tablero (solo si hay diff)
         if: always()
         run: |

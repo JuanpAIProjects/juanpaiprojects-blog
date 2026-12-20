@@ -117,6 +117,12 @@ TEMAS = {
         ("PlayStation OR Xbox OR Nintendo OR drones OR Starlink OR \"realidad aumentada\" OR \"computación cuántica\" OR \"impresión 3D\"", "es"),
         ("PlayStation OR Xbox OR Nintendo OR drones OR Starlink OR \"augmented reality\" OR \"3D printing\" OR gaming technology", "en"),
         ("Apple OR Samsung OR \"Google Pixel\" OR Android OR iOS OR Microsoft Windows tecnología", "es"),
+        # Ronda amplia 3 (20 dic 2026): en dias delgados (domingo) el
+        # tema quedaba en 2/3 tras lista blanca + dedup entre temas;
+        # telecom, semiconductores de consumo y computo personal son
+        # tecnologia sin IA pura ni tickers (los filtros ya los separan).
+        ("telecomunicaciones OR 5G OR fibra óptica OR semiconductores consumo OR computadoras OR laptops tecnología", "es"),
+        ("telecom OR broadband OR consumer electronics OR personal computers OR chips technology", "en"),
     ],
     "finanzas": [
         ("Wall Street OR bolsa OR mercados OR acciones OR Nasdaq", "es"),
@@ -132,7 +138,11 @@ TEMAS = {
         ("inflation OR \"Federal Reserve\" OR \"jobs report\" OR GDP OR \"interest rates\"", "en"),
         ("Banxico OR peso mexicano OR dólar OR \"economía mundial\" OR bancos centrales", "es"),
         ("\"global economy\" OR \"central banks\" OR ECB OR \"Bank of Japan\" OR \"interest rate\"", "en"),
-    ],
+        # Ronda amplia 3 (20 dic 2026): la economia del domingo vive en
+        # remesas, comercio, energia y bolsillos concretos, no en el
+        # dato duro (que entre semana reclaman finanzas/mundo primero).
+        ("remesas OR T-MEC OR comercio exterior OR nearshoring OR precio gasolina OR canasta básica economía", "es"),
+        ("remittances OR trade deficit OR oil prices economy OR consumer prices OR wages economy", "en"),
     "politica": [
         ("aranceles OR Trump comercio OR gobierno mercados OR Congreso economía", "es"),
         ("tariffs OR Trump trade OR Congress economy OR sanctions markets", "en"),
@@ -155,7 +165,10 @@ TEMAS = {
     "idolos": [
         ("\"Bad Bunny\" OR Messi OR Marvel OR Avengers", "es"),
         ("\"Bad Bunny\" OR Messi OR Marvel OR Avengers box office", "en"),
-    ],
+        # Ronda amplia 3 (20 dic 2026): el angulo de negocio de los
+        # idolos (giras, derechos, taquilla, streaming) en domingo.
+        ("\"Bad Bunny\" gira OR Messi derechos OR Marvel taquilla OR Avengers streaming negocio", "es"),
+        ("\"Bad Bunny\" tour revenue OR Messi deal OR Marvel box office OR Avengers Disney business", "en"),
 }
 
 FILTROS = {
