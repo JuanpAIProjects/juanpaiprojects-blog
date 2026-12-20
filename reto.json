@@ -1,47 +1,47 @@
 {
- "actualizado": "2026-12-19T06:40:00-06:00",
+ "actualizado": "2026-12-20T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-18",
-  "pregunta_es": "Una acción vale $200. En un año sube 50% y al año siguiente baja 50%. Sin meter ni sacar un peso, ¿cuánto vale al final de los dos años?",
-  "pregunta_en": "A stock is worth $200. In one year it rises 50%, and the next year it falls 50%. Without adding or taking out a cent, what is it worth at the end of the two years?",
-  "tema_es": "Subir y bajar no se cancelan",
-  "tema_en": "Gains and losses do not cancel out",
+  "fecha": "2026-12-19",
+  "pregunta_es": "Si la inflación es de 4% anual durante 3 años seguidos, ¿cuánto poder de compra te queda de cada $100 que guardes hoy sin invertir?",
+  "pregunta_en": "If inflation runs at 4% a year for 3 straight years, how much purchasing power is left from every $100 you keep today without investing?",
+  "tema_es": "La inflación compone en silencio",
+  "tema_en": "Inflation compounds in silence",
   "opciones": [
    {
-    "es": "$200 — queda igual",
-    "en": "$200 — it ends flat"
+    "es": "$88.90 — perdió 11.1% de poder de compra",
+    "en": "$88.90 — it lost 11.1% of its purchasing power"
    },
    {
-    "es": "$150 — pierde 25%",
-    "en": "$150 — it loses 25%"
+    "es": "$88.00 — 4% por 3 años suma 12%",
+    "en": "$88.00 — 4% times 3 years adds up to 12%"
    },
    {
-    "es": "$250 — gana 25%",
-    "en": "$250 — it gains 25%"
+    "es": "$96.00 — solo pierde el primer año",
+    "en": "$96.00 — it only loses the first year"
    }
   ],
   "correcta": 1,
-  "explicacion_es": "$200 sube 50% y llega a $300; de ahí baja 50% y queda en $150. Subir y bajar el mismo porcentaje no se cancela: la bajada se calcula sobre el saldo ya crecido.",
-  "explicacion_en": "$200 rises 50% to $300; from there it falls 50% to $150. Rising and falling by the same percentage does not cancel out: the drop is computed on the already-grown balance."
+  "explicacion_es": "Con el fondo plano, cada año pierdes 2% del saldo: $100,000 × 0.98 diez veces seguidas deja $81,707. La comisión se comió 18.3% sin que el mercado se moviera: las comisiones también componen, en tu contra.",
+  "explicacion_en": "With the fund flat, you lose 2% of the balance every year: $100,000 × 0.98 ten times in a row leaves $81,707. The fee ate 18.3% without the market moving: fees compound too, against you."
  },
- "fecha": "2026-12-19",
+ "fecha": "2026-12-20",
  "hoy": {
-  "pregunta_es": "Inviertes $100,000 en un fondo que no se mueve en 10 años (rinde 0%), pero cobra una comisión de 2% anual sobre tu saldo. Sin meter ni sacar un peso, ¿cuánto te queda al final de los 10 años?",
-  "pregunta_en": "You invest $100,000 in a fund that does not move for 10 years (0% return), but charges a 2% annual fee on your balance. Without adding or taking out a cent, how much is left after 10 years?",
-  "tema_es": "La comisión también compone",
-  "tema_en": "Fees compound too",
+  "pregunta_es": "Si la inflación es de 4% anual durante 3 años seguidos, ¿cuánto poder de compra te queda de cada $100 que guardes hoy sin invertir?",
+  "pregunta_en": "If inflation runs at 4% a year for 3 straight years, how much purchasing power is left from every $100 you keep today without investing?",
+  "tema_es": "La inflación compone en silencio",
+  "tema_en": "Inflation compounds in silence",
   "opciones": [
    {
-    "es": "$100,000 — si el mercado no se mueve, tu dinero tampoco",
-    "en": "$100,000 — if the market does not move, neither does your money"
+    "es": "$88.90 — perdió 11.1% de poder de compra",
+    "en": "$88.90 — it lost 11.1% of its purchasing power"
    },
    {
-    "es": "$81,707 — la comisión se comió 18.3%",
-    "en": "$81,707 — the fee ate 18.3%"
+    "es": "$88.00 — 4% por 3 años suma 12%",
+    "en": "$88.00 — 4% times 3 years adds up to 12%"
    },
    {
-    "es": "$80,000 — pierdes exactamente 2% por 10 años",
-    "en": "$80,000 — you lose exactly 2% times 10 years"
+    "es": "$96.00 — solo pierde el primer año",
+    "en": "$96.00 — it only loses the first year"
    }
   ]
  },
