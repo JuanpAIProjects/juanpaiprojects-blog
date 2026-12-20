@@ -62,14 +62,38 @@ jobs:
         run: python3 .github/scripts/producir-terminal.py
       - name: Commit solo si el contenido cambió
         run: |
-          if git diff --quiet -- mercado.json tickers.json termometros.json termometro.json universo.json terminal.json .github/universo-salud.json v1/; then
-            echo "Sin cambios reales: la corrida termina sin commit."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mercado.json tickers.json termometros.json termometro.json universo.json terminal.json .github/universo-salud.json v1/ .github/datos-abiertos-titulos-en.json
-          git commit -m "mercados vivos $(date -u +%Y-%m-%dT%H:%MZ): refresco Actions (sin build)"
-          # Carrera con un push de la casa: un solo reintento con
-          # pull --rebase dentro de la misma corrida.
-          for i in 1 2 3; do git push && break || { git pull --rebase origin main; sleep 5; }; done
+          RUTAS="mercado.json tickers.json termometros.json termometro.json universo.json terminal.json .github/universo-salud.json v1/"
+          # MITIGACIÓN DE CONCURRENCIA v2 (20 dic 2026, el patrón de
+          # Superficies): el rebase de un commit de datos contra otra
+          # corrida que regeneró los MISMOS JSON cae en conflicto de
+          # contenido (la carrera tumbó las corridas de 22:44 y 22:50
+          # UTC). Ante push rechazado: base fresca del remoto y
+          # REGENERACIÓN completa dentro de la misma corrida (los
+          # productores son deterministas), re-commit y reintento —
+          # hasta 3 ciclos dentro de la misma corrida.
+          for ciclo in 1 2 3; do
+            if git diff --quiet -- $RUTAS; then
+              echo "Sin cambios reales: la corrida termina sin commit (ciclo $ciclo)."
+              exit 0
+            fi
+            git add $RUTAS .github/datos-abiertos-titulos-en.json
+            git commit -m "mercados vivos $(date -u +%Y-%m-%dT%H:%MZ): refresco Actions (sin build)"
+            if git push; then
+              echo "Push confirmado en el ciclo $ciclo."
+              exit 0
+            fi
+            if [ "$ciclo" = "3" ]; then
+              echo "Push rechazado tras 3 ciclos de regeneración."
+              exit 1
+            fi
+            echo "Push rechazado (ciclo $ciclo): base fresca + regeneración completa en la misma corrida."
+            git fetch origin main
+            git reset --hard origin/main
+            python3 .github/scripts/refrescar-mercados.py
+            python3 .github/scripts/producir-universo.py
+            python3 .github/scripts/producir-datos-abiertos.py
+            python3 .github/scripts/producir-terminal.py
+            sleep 5
+          done
