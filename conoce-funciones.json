@@ -960,6 +960,102 @@
     "ejemplo": "Descubres por esta página que el periódico se deja interrogar y que tus lugares tienen radar propio: dos botones después, ya los estás usando.",
     "ejemplo_en": "You discover on this page that the newspaper lets you question it and that your places have their own radar: two taps later, you are already using them."
    }
+  },
+  {
+   "id": "la-terminal",
+   "casa": "JUANPANALISIS",
+   "nombre": "La Terminal",
+   "nombre_en": "The Terminal",
+   "descripcion": "Los 10 residentes de la casa — las empresas y fondos que el examen sigue siempre — en una sola pantalla: precio con su retraso declarado, gráfica de un año, la calificación de su examen vigente con su fecha y su última pieza.",
+   "descripcion_en": "The house's 10 residents — the companies and funds the exam always follows — on one single screen: price with its delay declared, a one-year chart, their current exam grade with its date and their latest piece.",
+   "capacidad": "Ver a tus 10 empresas de un vistazo, con el precio, su historia y el juicio fechado de la casa lado a lado.",
+   "capacidad_en": "See your 10 companies at a glance, with the price, their history and the house's dated judgment side by side.",
+   "pitch": "Diez empresas, una pantalla, cero humo: precio fechado, gráfica y examen con su fecha.",
+   "pitch_en": "Ten companies, one screen, no smoke: dated price, chart and exam with its date.",
+   "enlace": "https://juanpaiprojects.com/analisis/terminal",
+   "boton": "Abrir La Terminal",
+   "boton_en": "Open The Terminal",
+   "verificado": "2026-12-20: página servida con los 10 residentes, precios con su sello y retraso declarado en la propia pantalla, gráficas de 1 año y examen vigente con fecha (los que no tienen examen lo declaran en su renglón, sin rellenar).",
+   "guia": {
+    "pasos": [
+     "Entra a La Terminal desde JUANPANALISIS.",
+     "Recorre los 10 renglones: precio con su fecha y hora, gráfica del año, examen con su fecha y última pieza.",
+     "Toca la pieza enlazada de un residente para leer su historia completa."
+    ],
+    "pasos_en": [
+     "Open The Terminal from JUANPANALISIS.",
+     "Walk the 10 rows: price with its date and time, the year's chart, exam with its date and latest piece.",
+     "Tap a resident's linked piece to read its full story."
+    ],
+    "limites": "Los precios llegan con retraso y la pantalla lo declara: nada aquí se disfraza de tiempo real. Un residente sin examen vigente lo dice en su renglón («sin examen vigente») en vez de heredar una calificación vieja — los fondos no reciben examen porque el examen califica empresas.",
+    "limites_en": "Prices arrive delayed and the screen declares it: nothing here dresses up as real time. A resident without a current exam says so in its row (“no current exam”) instead of inheriting an old grade — funds receive no exam because the exam grades companies.",
+    "ejemplo": "Quieres el pulso de tus empresas en un minuto: abres La Terminal y ves precio, tendencia del año y qué tan fresco está el juicio de la casa sobre cada una.",
+    "ejemplo_en": "You want the pulse of your companies in one minute: open The Terminal and see price, the year's trend and how fresh the house's judgment on each one is."
+   }
+  },
+  {
+   "id": "paginas-vivas",
+   "casa": "JUANPANALISIS",
+   "nombre": "Páginas vivas de empresa",
+   "nombre_en": "Live company pages",
+   "descripcion": "Cada empresa y fondo que la casa sigue tiene su página viva propia: su precio con su sello, su gráfica y el acceso directo a su examen y a «¿Está cara o barata?» con ella cargada.",
+   "descripcion_en": "Every company and fund the house follows has its own live page: its price with its stamp, its chart and direct access to its exam and to “Expensive or cheap?” with it loaded.",
+   "capacidad": "Llegar a todo lo de una sola empresa desde un solo enlace, sin buscarla entre listas.",
+   "capacidad_en": "Reach everything about a single company from one link, without hunting for it in lists.",
+   "pitch": "Una empresa, una página viva: precio, gráfica y examen a un toque.",
+   "pitch_en": "One company, one live page: price, chart and exam one tap away.",
+   "enlace": "https://juanpaiprojects.com/ticker-nvda",
+   "boton": "Ver una página viva",
+   "boton_en": "See a live page",
+   "verificado": "2026-12-20: las 12 páginas vivas (NVDA, SPCX, GOOGL, TSM, WMT, META, APP y los fondos QTUM, URNM, CIBR, BOTZ, IDNA) responden en el sitio con su título y su precio sellado.",
+   "guia": {
+    "pasos": [
+     "Abre la página viva de tu empresa (desde Los 10, La Terminal o su enlace directo).",
+     "Lee su precio con su sello y su gráfica.",
+     "Salta desde ahí a su examen o a «¿Está cara o barata?» con la empresa ya cargada."
+    ],
+    "pasos_en": [
+     "Open your company's live page (from The 10, The Terminal or its direct link).",
+     "Read its price with its stamp and its chart.",
+     "Jump from there to its exam or to “Expensive or cheap?” with the company already loaded."
+    ],
+    "limites": "Solo tienen página viva las empresas y fondos que la casa sigue: una empresa fuera de esa lista no tiene página, y pedirla va por el Centro de ayuda. El precio lleva su fecha: es la foto más reciente de la casa, no una cotización en vivo segundo a segundo.",
+    "limites_en": "Only the companies and funds the house follows have a live page: a company outside that list has none, and requesting it goes through the Help centre. The price carries its date: it is the house's most recent photo, not a second-by-second live quote.",
+    "ejemplo": "Alguien te comparte el enlace de la página viva de NVIDIA: en una pantalla tienes su precio de hoy, su año en gráfica y el camino a su examen.",
+    "ejemplo_en": "Someone shares NVIDIA's live-page link with you: on one screen you have its price today, its year in a chart and the path to its exam."
+   }
+  },
+  {
+   "id": "media-kit",
+   "casa": "JUANPOPERA",
+   "nombre": "Media kit",
+   "nombre_en": "Media kit",
+   "descripcion": "La página pública para marcas: qué es esta casa, su formato, su diferenciador, su audiencia declarada en la propia página y cómo se patrocina, con el contacto directo.",
+   "descripcion_en": "The public page for brands: what this house is, its format, its differentiator, its audience as declared on the page itself and how sponsorship works, with direct contact.",
+   "capacidad": "Si representas una marca, saber en una página si esta audiencia es la tuya y cómo hablar con la casa.",
+   "capacidad_en": "If you represent a brand, learn on one page whether this audience is yours and how to talk to the house.",
+   "pitch": "Para marcas: la casa, su audiencia y sus patrocinios, en una página y sin intermediarios.",
+   "pitch_en": "For brands: the house, its audience and its sponsorships, on one page with no middlemen.",
+   "enlace": "https://juanpaiprojects.com/mediakit",
+   "boton": "Ver el media kit",
+   "boton_en": "See the media kit",
+   "verificado": "2026-12-20: página servida con sus secciones (qué es, formato, diferenciador, audiencia, patrocinios y contacto).",
+   "guia": {
+    "pasos": [
+     "Entra al media kit desde su enlace directo.",
+     "Lee qué es la casa, su formato y su audiencia declarada.",
+     "Si encaja con tu marca, escribe desde el contacto de la propia página."
+    ],
+    "pasos_en": [
+     "Open the media kit from its direct link.",
+     "Read what the house is, its format and its declared audience.",
+     "If it fits your brand, write from the contact on the page itself."
+    ],
+    "limites": "La audiencia que declara la página es la que la casa puede sostener con sus propias superficies: no se venden cifras infladas ni formatos que la casa no opera. Un patrocinio nunca compra la línea editorial: eso también es parte del trato y va dicho aquí.",
+    "limites_en": "The audience the page declares is the one the house can back with its own surfaces: no inflated figures are sold, nor formats the house does not run. A sponsorship never buys the editorial line: that is part of the deal too, and it is stated here.",
+    "ejemplo": "Una marca de herramientas financieras quiere llegar a lectores que ya leen exámenes de empresas: el media kit le dice en una página si esta es su audiencia.",
+    "ejemplo_en": "A financial-tools brand wants to reach readers who already read company exams: the media kit tells it on one page whether this is its audience."
+   }
   }
  ],
  "que_es": "Manifiesto canónico de las funciones públicas vivas de JUANPAI PROJECTS. Cada ficha fue verificada como visitante contra la función viva el 2026-12-20. Regla: ninguna función se declara lanzada sin su ficha aquí, y la ficha se actualiza en la misma pasada en que la función cambia.",
@@ -968,5 +1064,75 @@
   "Se presumen capacidades y beneficios para el lector, nunca el método interno, umbrales ni cifras privadas.",
   "Nombres descriptivos: fuera de las cinco casas y la marca madre, ningún nombre lleva «Juanp»."
  ],
- "version": 1
+ "version": 1,
+ "cobertura": {
+  "exclusiones": [
+   {
+    "patron": "/posts/",
+    "motivo": "piezas de contenido, no funciones"
+   },
+   {
+    "patron": "/en",
+    "motivo": "espejos en inglés de las mismas funciones"
+   },
+   {
+    "patron": "exact:/",
+    "motivo": "la portada es la casa JUANPERIODICO en vivo, no una función"
+   },
+   {
+    "patron": "exact:/analisis",
+    "motivo": "portada de la casa JUANPANALISIS"
+   },
+   {
+    "patron": "exact:/ingenio",
+    "motivo": "portada de la casa JUANPINGENIO"
+   },
+   {
+    "patron": "exact:/opera",
+    "motivo": "portada de la casa JUANPOPERA"
+   },
+   {
+    "patron": "exact:/universo",
+    "motivo": "portada de la casa JUANPUNIVERSO"
+   },
+   {
+    "patron": "exact:/aviso-privacidad",
+    "motivo": "página legal"
+   },
+   {
+    "patron": "exact:/guia-trading-23-5",
+    "motivo": "pieza de contenido suelta"
+   },
+   {
+    "patron": "/voto-",
+    "motivo": "páginas de una dinámica pasada, sin enlace desde ninguna casa"
+   },
+   {
+    "patron": "exact:/universo/guia",
+    "motivo": "la guía misma: se genera desde el manifiesto, es la superficie de la auditoría"
+   }
+  ],
+  "cubiertas_por": [
+   {
+    "patron": "/analisis/interes-compuesto|/analisis/pago-tarjeta|/analisis/ponle-precio|/analisis/punto-equilibrio|/analisis/sal-de-la-carrera|/analisis/costo-desorden|/analisis/costo-empleado|/analisis/cuantos-meses-aguantas|/analisis/roi-automatizar|/analisis/valua-tu-empresa",
+    "ficha": "herramientas"
+   },
+   {
+    "patron": "/ingenio/ganga-o-trampa|/ingenio/quiz|/ingenio/quiz-corre-solo|/ingenio/sube-o-baja|/ingenio/sopa-de-letras",
+    "ficha": "juegos"
+   },
+   {
+    "patron": "/opera/automatico|/opera/como-opera|/opera/cotiza",
+    "ficha": "automatizacion-contenido"
+   },
+   {
+    "patron": "/analisis/herramientas",
+    "ficha": "herramientas"
+   },
+   {
+    "patron": "prefijo:/ticker-",
+    "ficha": "paginas-vivas"
+   }
+  ]
+ }
 }

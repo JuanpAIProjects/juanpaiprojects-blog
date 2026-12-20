@@ -177,6 +177,44 @@ def main():
         print(f"guia.html regenerada: {len(man['funciones'])} entradas")
     else:
         print("guia.html ya estaba al día")
+    # PUERTA POR LOTE (regla permanente, 20 dic 2026): toda superficie
+    # pública viva del sitemap sin ficha ni exclusión declarada se
+    # reporta como HALLAZGO en la corrida — nunca se esconde. La
+    # auditoría de Conoce la atiende en la misma pasada de su cierre.
+    sitemap = RAIZ / "sitemap.xml"
+    if sitemap.exists():
+        urls = re.findall(r"<loc>https://juanpaiprojects\.com([^<]*)</loc>",
+                          sitemap.read_text(encoding="utf-8"))
+        cubiertas = set()
+        for f in man["funciones"]:
+            cubiertas.add(f["enlace"].replace("https://juanpaiprojects.com", "").split("#")[0].rstrip("/") or "/")
+        cob = man.get("cobertura") or {}
+        prefijos = []
+        for regla in cob.get("cubiertas_por", []):
+            for patron in regla["patron"].split("|"):
+                if patron.startswith("prefijo:"):
+                    prefijos.append(patron[8:])
+                else:
+                    cubiertas.add(patron.rstrip("/"))
+        hallazgos = []
+        for u in urls:
+            ruta = (u.rstrip("/") or "/")
+            if ruta in cubiertas or any(ruta.startswith(px) for px in prefijos):
+                continue
+            excluida = False
+            for ex in cob.get("exclusiones", []):
+                patron = ex["patron"]
+                if patron.startswith("exact:"):
+                    if ruta == patron[6:]:
+                        excluida = True
+                elif ruta.startswith(patron):
+                    excluida = True
+            if not excluida:
+                hallazgos.append(ruta)
+        for h in sorted(set(hallazgos)):
+            print(f"HALLAZGO CONOCE: superficie viva sin ficha ni exclusión declarada: {h}")
+        if not hallazgos:
+            print("cobertura del sitemap: sin hallazgos (toda superficie viva tiene ficha o exclusión declarada)")
     # Sinergia: la página entra al índice de PREGÚNTALE como pieza citable.
     if INDICE.exists():
         idx = json.loads(INDICE.read_text(encoding="utf-8"))
