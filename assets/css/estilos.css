@@ -4269,3 +4269,33 @@ html[data-tema="oscuro"] input::placeholder,html[data-tema="oscuro"] textarea::p
   .carril-h::-webkit-scrollbar { display: none; }
   .carril-h > * { flex: 0 0 86%; scroll-snap-align: start; scroll-snap-stop: always; min-width: 0; }
 }
+
+/* ================================================================
+   ESCUCHAR ESTA PIEZA (20 dic 2026): reproductor propio de la casa.
+   Vive dentro de .post-banda (tinta) o suelto en EN VIVO (fondo
+   tinta propio). Contraste por fórmula: crema #EFE6D5 sobre tinta
+   #00343F = 10.84:1; sobre #0B3A45 (oscuro) = 9.94:1; tinta sobre
+   crema = 10.84:1; dorado #C9A227 sobre tinta = 5.55:1.
+   La interfaz propia (.esc-ui) solo se muestra con .esc-listo
+   (la pone escuchar.js): sin JS queda el <audio controls> nativo. */
+.escuchar{margin:0}
+.escuchar .esc-ui{display:none}
+.escuchar.esc-listo .esc-ui{display:flex;align-items:center;gap:14px}
+.esc-play{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #EFE6D5;background:#EFE6D5;color:#00343F;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.esc-play:hover{background:#C9A227;border-color:#C9A227}
+.esc-play:focus-visible,.esc-vel:focus-visible,.esc-progreso:focus-visible{outline:3px solid #C9A227;outline-offset:2px}
+.esc-main{flex:1;min-width:0}
+.esc-fila-titulo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
+.esc-titulo{font-family:var(--titular);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.92rem;color:#EFE6D5}
+.esc-tiempos{font-size:.85rem;color:#EFE6D5;font-variant-numeric:tabular-nums;white-space:nowrap}
+.esc-progreso{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;margin:0;display:block}
+.esc-progreso::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(to right,#C9A227 var(--esc-avance,0%),rgba(239,230,213,.35) var(--esc-avance,0%))}
+.esc-progreso::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#EFE6D5;border:2px solid #00343F;margin-top:-6px}
+.esc-progreso::-moz-range-track{height:6px;border-radius:3px;background:rgba(239,230,213,.35)}
+.esc-progreso::-moz-range-progress{height:6px;border-radius:3px;background:#C9A227}
+.esc-progreso::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#EFE6D5;border:2px solid #00343F}
+.esc-vel{flex:none;min-width:52px;min-height:44px;border-radius:10px;border:2px solid #EFE6D5;background:transparent;color:#EFE6D5;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;padding:6px 8px}
+.esc-vel:hover{background:#EFE6D5;color:#00343F}
+.ev-escuchar{background:#00343F;border-radius:14px;padding:14px 16px;margin:14px 0}
+html[data-tema="oscuro"] .ev-escuchar{background:#0B3A45}
+@media (max-width:620px){.escuchar.esc-listo .esc-ui{gap:10px}.esc-titulo{font-size:.85rem}}

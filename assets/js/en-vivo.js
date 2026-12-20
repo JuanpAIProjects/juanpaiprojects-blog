@@ -51,9 +51,14 @@
       h += '<video class="ev-media" controls preload="none"' +
         (item.videoCover ? ' poster="' + esc(item.videoCover) + '"' : "") +
         ' src="' + esc(item.video) + '"></video>';
-    } else if (item.audio) {
-      h += '<audio class="ev-media" controls preload="none" src="' +
-        esc(item.audio) + '"></audio>';
+    }
+    if (item.audio) {
+      /* ESCUCHAR ESTA PIEZA (20 dic 2026): el AHORA reproduce la narración
+         con el reproductor propio, ADEMÁS del video si lo trae — antes el
+         video tapaba el audio. escuchar.js lo cablea al aparecer. */
+      h += '<div class="ev-escuchar"><div class="escuchar">' +
+        '<audio controls preload="none" src="' + esc(item.audio) + '"></audio>' +
+        "</div></div>";
     }
     return h;
   }
