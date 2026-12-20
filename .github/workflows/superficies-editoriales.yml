@@ -64,6 +64,16 @@ jobs:
           cat /tmp/conoce.log >> "$GITHUB_STEP_SUMMARY"
           if [ "$code" != "0" ]; then echo "::warning::PUERTA CONOCE FALLÓ (código $code) — ver el log del paso"; fi
           grep "HALLAZGO CONOCE" /tmp/conoce.log || true
+      # EN VIVO (20 dic 2026, RESTAURADO: una reescritura posterior del
+      # workflow lo había borrado): la parrilla viva se reconstruye en
+      # ESTA misma corrida, sin job nuevo — determinista, sin IA y sin
+      # llaves; su commit va en el mismo add de abajo.
+      - name: Producir EN VIVO (parrilla del día)
+        run: python3 .github/scripts/producir-en-vivo.py
+
+      - name: Puerta EN VIVO antes de publicar (check-en-vivo)
+        run: python3 check-en-vivo.py
+
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
@@ -84,7 +94,7 @@ jobs:
 
       - name: Commit de datos y del tablero (solo si hay diff)
         run: |
-          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html
+          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0
@@ -92,9 +102,23 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "hoy-en: productor $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
-          for i in 1 2 3; do
-            git push && break
-            git pull --rebase origin main
+          # MITIGACIÓN DE CONCURRENCIA (20 dic 2026, patrón de la casa):
+          # en la lluvia de pushes el push puede ser rechazado (fetch
+          # first); el reintento va DENTRO de la misma corrida con
+          # rebase --autostash (los archivos generados sin asentar ya
+          # no bloquean el rebase, que era la causa de los rojos de
+          # hoy) y hasta 5 intentos antes de declarar el rojo.
+          for i in 1 2 3 4 5; do
+            if git push; then
+              echo "Push confirmado en el intento $i."
+              break
+            fi
+            if [ "$i" = "5" ]; then
+              echo "Push rechazado tras 5 intentos."
+              exit 1
+            fi
+            echo "Push rechazado (intento $i): rebase y reintento en la misma corrida."
+            git pull --rebase --autostash origin main || git rebase --abort
             sleep 5
           done
 
