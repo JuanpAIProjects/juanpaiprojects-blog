@@ -1,53 +1,48 @@
 {
- "actualizado": "2026-12-20T12:29:57Z",
- "hora_mx": "2026-12-20 06:29",
+ "actualizado": "2026-12-20T16:41:10Z",
+ "hora_mx": "2026-12-20 10:41",
  "resumen": {
   "criticos": [
-   "ultima-hora.json VENCIDO: sello de hace 3 días (cadencia 1 d)",
-   "movimientos.json VENCIDO: sello de hace 2 días (cadencia 1 d)",
-   "animo.json VENCIDO: sello de hace 2 días (cadencia 1 d)",
-   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
-   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
-   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
-   "Páginas sin el color de su casa: ['posts/2026-12-16-applovin-ofrece-comprar-criteo.html', 'posts/2026-12-16-la-previa.html', 'posts/2026-12-17-la-previa.html', 'posts/2026-12-17-micron-resultado-record.html', 'posts/2026-12-18-la-previa.html', 'posts/2026-12-18-micron-batio-todo-cae.html']",
    "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']",
-   "MI RADAR: check-radar.py reprobó —  - venezuela: 2/14 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
-   "JERGA PÚBLICA: lenguaje interno en textos del lector —   - en-desarrollo 2026-12-20 06:03: «vigilancia nombrada» — registro interno de vigilancia :: Actualización (06:03, domingo sin bolsa, ventana nocturna 20:00-08"
+   "Sellos vivos vencidos: ['Bitácora del día (bitacora-hoy.json no es de hoy)'] (SUMA 7C)"
   ],
   "avisos": [
-   "macro.json en su límite de cadencia (1 d)",
    "en-desarrollo.json en su límite de cadencia (1 d)",
-   "reto.json en su límite de cadencia (1 d)",
-   "previa-hoy.json en su límite de cadencia (1 d)",
-   "Enlaces externos muertos: 1 de 6 revisados",
-   "termometros.json con sello mixto: fed a las 00:57 vs archivo 06:40"
+   "ultima-hora.json sin breaking nuevo hace 3 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
+   "Enlaces externos muertos: 1 de 6 revisados"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 159,
+   "total": 160,
    "invalidos": []
   },
   "frescura_vivos": {
-   "mercado.json": "sello 2026-12-19 (1 d)",
-   "tickers.json": "sello 2026-12-18 (2 d)",
-   "termometros.json": "sello 2026-12-19 (1 d)",
-   "macro.json": "sello 2026-12-19 (1 d)",
+   "animo.json": "sello 2026-12-18 (2 d naturales, 0 de sesion)",
    "en-desarrollo.json": "sello 2026-12-19 (1 d)",
-   "ultima-hora.json": "sello 2026-12-17 (3 d)",
-   "movimientos.json": "sello 2026-12-18 (2 d)",
-   "animo.json": "sello 2026-12-18 (2 d)",
    "ig.json": "sin sello legible",
-   "x.json": "sin sello legible",
-   "threads.json": "sin sello legible",
-   "tiktok.json": "sin sello legible",
-   "youtube.json": "sin sello legible",
-   "reto.json": "sello 2026-12-19 (1 d)",
+   "macro.json": "sello 2026-12-20 (0 d)",
+   "mercado.json": "sello 2026-12-19 (1 d)",
+   "movimientos.json": "sello 2026-12-18 (2 d naturales, 0 de sesion)",
+   "previa-hoy.json": "sello 2026-12-20 (0 d)",
+   "reto.json": "sello 2026-12-20 (0 d)",
    "temas-hoy.json": "sello 2026-12-20 (0 d)",
-   "previa-hoy.json": "sello 2026-12-19 (1 d)"
+   "termometros.json": "sello 2026-12-20 (0 d)",
+   "threads.json": "sin sello legible",
+   "tickers.json": "sello 2026-12-18 (2 d)",
+   "tiktok.json": "sin sello legible",
+   "ultima-hora.json": "sello 2026-12-17 (3 d)",
+   "x.json": "sin sello legible",
+   "youtube.json": "sin sello legible"
+  },
+  "cadencias": {
+   "fuente": "manifiesto",
+   "superficies": 16,
+   "hoy_en": {
+    "min_piezas": 3,
+    "exigible_desde_hora_mx": 8
+   }
   },
   "rutas_internas": {
    "muertas": [],
@@ -58,7 +53,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 132,
+   "urls": 133,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -86,36 +81,26 @@
    ]
   },
   "hoy_en": {
-   "ia": 0,
-   "tecnologia": 0,
-   "finanzas": 0,
-   "economia": 0,
+   "ia": 4,
+   "tecnologia": 3,
+   "finanzas": 3,
+   "economia": 3,
    "politica": 3,
-   "mundo": 0,
+   "mundo": 3,
    "idolos": 0,
    "finanzas-personales": 3,
    "motivacion": 3
   },
+  "hoy_en_exigible": true,
   "termometros_sello": {
-   "mixtos": [
-    "fed a las 00:57 vs archivo 06:40"
-   ]
+   "mixtos": []
   },
   "seguimientos_actividad": {
    "ultima": "2026-12-17",
    "dias": 3
   },
   "casas_color": {
-   "malas": [
-    "posts/2026-12-16-applovin-ofrece-comprar-criteo.html",
-    "posts/2026-12-16-la-previa.html",
-    "posts/2026-12-17-la-previa.html",
-    "posts/2026-12-17-micron-resultado-record.html",
-    "posts/2026-12-18-la-previa.html",
-    "posts/2026-12-18-micron-batio-todo-cae.html",
-    "posts/2026-12-19-japon-sube-tasa-1-5.html",
-    "posts/2026-12-19-la-previa.html"
-   ]
+   "malas": []
   },
   "movimientos_puerta": {
    "malas": [
@@ -131,36 +116,33 @@
     "PRAX"
    ]
   },
-  "heroe_madrugada_7b": {
-   "anuncio_en_pintor": true
-  },
   "heroe_suma7": {
    "ed_hoy": false,
-   "previa_hoy": false,
+   "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 6
+   "hora_mx": 10
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
-   "vencidos": []
+   "vencidos": [
+    "Bitácora del día (bitacora-hoy.json no es de hoy)"
+   ]
   },
   "mi_radar": {
-   "codigo": 1,
-   "salida": "FALLA RADAR — 1 hallazgos:\n - venezuela: 2/14 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n"
+   "codigo": 0,
+   "salida": "RADAR OK: catálogo íntegro (113 lugares), archivos vivos frescos, sin duplicados de historia.\n"
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 141
+   "paginas": 144
+  },
+  "jerga_purga_automatica": {
+   "entradas_fuera": 1
   },
   "jerga_publica": {
-   "ok": false,
+   "ok": true,
    "salida": [
-    "JERGA PÚBLICA: FALLA — estos textos no pueden salir así:",
-    "  - en-desarrollo 2026-12-19 12:03: «barrido» — «barrido» es nombre interno de una pasada del sistema :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des",
-    "  - en-desarrollo 2026-12-19 12:03: «corrida de espejo» — «corrida de espejo» es jerga del sistema :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des",
-    "  - en-desarrollo 2026-12-19 12:03: «de espejo» — «de espejo» es jerga del sistema :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des",
-    "  - en-desarrollo 2026-12-19 12:03: «Franja» — «franja» es nombre interno de la cinta de mercados :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des",
-    "  - en-desarrollo 2026-12-19 12:03: «residentes» — «residentes» es el nombre interno de los tickers vigilados :: Actualización de espejo (12:03, sábado sin bolsa, fuera de ventana nocturna): historia des"
+    "JERGA PÚBLICA: OK — ningún texto público trae lenguaje interno."
    ]
   }
  }
