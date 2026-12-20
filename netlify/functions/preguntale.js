@@ -328,9 +328,11 @@ async function registrarUso(visitante, dia, hora) {
   };
 }
 
-const CONTEO_BASE = { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0, intentosGemini: 0, intentosGroq: 0, rescatesGroq: 0 };
+const CONTEO_BASE = { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0, intentosGemini: 0, intentosGroq: 0, rescatesGroq: 0 , ambitos: { general: 0, pieza: 0, hoy: 0, analisis: 0 } };
 function normalizarConteo(c) {
-  return { ...CONTEO_BASE, ...(c || {}) };
+  const base = { ...CONTEO_BASE, ...(c || {}) };
+  base.ambitos = { ...CONTEO_BASE.ambitos, ...((c && c.ambitos) || {}) };
+  return base;
 }
 
 // ---------- motores (solo-archivo): Gemini primero, Groq rescata ----------
@@ -452,32 +454,92 @@ async function preguntarGemini(pregunta, candidatas, idioma, correccion = '') {
   }
 }
 
+// ---------- ámbitos (la llave enciende todo, 20 dic 2026) ----------
+// UNA sola función, UNA sola puerta de cita, UN solo medidor global y
+// los mismos topes por visitante para TODAS las superficies:
+// · general  — PREGÚNTALE (/preguntale): todo el archivo publicado.
+// · pieza    — «Pregunta sobre esta pieza» en cada post: primero SOLO la
+//              pieza abierta; si la pieza no alcanza, el archivo (la
+//              salida declara el alcance: pieza o archivo).
+// · hoy      — «Interroga el día» en EN VIVO: SOLO piezas con fecha de
+//              HOY (México). Lo de ayer no entra ni como «lo cercano».
+// · analisis — buscador por significado en JUANPANALISIS: expansión
+//              DETERMINISTA de conceptos (sinónimos y alias de empresas)
+//              sobre el mismo índice; sin embeddings ni llaves nuevas
+//              en ningún otro sitio (la llave vive solo en Netlify).
+const AMBITOS = new Set(['general', 'pieza', 'hoy', 'analisis']);
+
+// Mapa de conceptos: término del lector -> términos que el archivo usa.
+// Determinista, en código, sin IA: es la «incrustación» barata de la
+// casa. Solo se expande cuando el término gatillo está en la pregunta.
+const CONCEPTOS = {
+  semiconductores: ['chips', 'gpu', 'nvidia'], semiconductor: ['chips', 'gpu', 'nvidia'],
+  graficas: ['gpu', 'chips', 'nvidia'], grafica: ['grafica', 'precio', 'base', 'retroceso'],
+  tarjetas: ['gpu', 'chips'], procesador: ['chips', 'gpu'], procesadores: ['chips', 'gpu'],
+  endeudamiento: ['deuda'], deudas: ['deuda'], apalancamiento: ['deuda'],
+  cara: ['precio', 'valuacion'], caro: ['precio', 'valuacion'], barata: ['precio', 'valuacion'],
+  barato: ['precio', 'valuacion'], sobrevalorada: ['precio', 'valuacion'], valuacion: ['precio', 'valuacion'],
+  ganancias: ['utilidad', 'resultados', 'ingresos'], beneficios: ['utilidad', 'ganancias'],
+  ventas: ['ingresos', 'ventas'], facturacion: ['ingresos', 'ventas'],
+  trabajo: ['empleo'], trabajadores: ['empleo'], contrataciones: ['empleo'],
+  inflacion: ['inflacion', 'precios', 'pce', 'ipp'], precios: ['inflacion', 'precios'],
+  tasas: ['tasa', 'fed'], intereses: ['tasa', 'fed'], banco: ['fed', 'tasa', 'central'],
+  petroleo: ['energia', 'crudo'], energia: ['petroleo', 'crudo', 'energia'],
+  nube: ['nube', 'centros', 'datos'], streaming: ['suscriptores', 'streaming'],
+  publicidad: ['publicidad', 'anuncios'], anuncios: ['publicidad'],
+  cuvantica: ['cuantica'], cuantica: ['cuantica', 'quant'],
+  uranio: ['uranio', 'nuclear'], nuclear: ['uranio'],
+  ciberseguridad: ['ciberseguridad', 'seguridad'], hackers: ['ciberseguridad', 'seguridad'],
+  vivienda: ['vivienda', 'casas'], satelites: ['satelites', 'espacio'], espacio: ['satelites', 'spacex'],
+  nvda: ['nvidia'], googl: ['google', 'alphabet'], goog: ['google', 'alphabet'],
+  tsm: ['tsmc', 'taiwan'], wmt: ['walmart'], spcx: ['spacex'],
+  cibr: ['ciberseguridad'], urnm: ['uranio'], qtum: ['cuantica'],
+  alphabet: ['google'], tsmc: ['taiwan', 'chips'], applovin: ['applovin'],
+  musk: ['musk', 'tesla', 'spacex'], buffet: ['buffett'], buffett: ['buffett', 'berkshire'],
+  benito: ['bad', 'bunny'], conejo: ['bad', 'bunny'],
+};
+export function expandirPregunta(pregunta) {
+  const terminos = tokenizar(pregunta);
+  const extra = [];
+  for (const t of terminos) {
+    const exp = CONCEPTOS[t];
+    if (exp) for (const e of exp) if (!terminos.includes(e) && !extra.includes(e)) extra.push(e);
+  }
+  return extra.length ? pregunta + ' ' + extra.join(' ') : pregunta;
+}
+
 // ---------- textos ----------
 
 const TXT = {
   es: {
     noPublicado: 'Eso no lo hemos publicado.',
+    noPublicadoHoy: 'Hoy no hemos publicado eso.',
     cercano: 'Lo más cercano que sí hemos publicado es esto:',
     buscadorNota: 'Ahora mismo respondo como buscador del archivo: estas son las piezas que coinciden con tu pregunta.',
+    buscadorSemantico: 'Buscador por significado: estas son las piezas del archivo que tratan ese tema, aunque el titular use otras palabras.',
     sinCoincidencia: 'Ninguna pieza del archivo coincide con esa pregunta.',
+    sinCoincidenciaHoy: 'Ninguna pieza de hoy coincide con esa pregunta.',
   },
   en: {
     noPublicado: 'We have not published that.',
+    noPublicadoHoy: 'We have not published that today.',
     cercano: 'The closest thing we have published is this:',
     buscadorNota: 'Right now I am answering as the archive search: these are the pieces that match your question.',
+    buscadorSemantico: 'Meaning search: these are the archive pieces that cover that topic, even if the headline uses other words.',
     sinCoincidencia: 'No piece in the archive matches that question.',
+    sinCoincidenciaHoy: 'No piece from today matches that question.',
   },
 };
 
-function respuestaBuscador(candidatas, idioma, motivo) {
+function respuestaBuscador(candidatas, idioma, motivo, ambito = 'general') {
   const t = TXT[idioma];
   if (!candidatas.length) {
-    return { modo: 'buscador', motivo, respuesta: t.sinCoincidencia, citas: [] };
+    return { modo: 'buscador', motivo, respuesta: ambito === 'hoy' ? t.sinCoincidenciaHoy : t.sinCoincidencia, citas: [] };
   }
   return {
     modo: 'buscador',
     motivo,
-    respuesta: t.buscadorNota,
+    respuesta: ambito === 'analisis' ? t.buscadorSemantico : t.buscadorNota,
     citas: candidatas.slice(0, 3).map((c) => ({
       titulo: c.entrada.titulo, fecha: c.entrada.fecha, url: c.entrada.url,
       fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
@@ -500,7 +562,11 @@ export async function handler(event) {
     return json(200, {
       ok: true, fecha: dia, conteo,
       indice: indice ? { total: indice.total, generado: indice.generado } : null,
-      topes: { porVisitanteHora: TOPE_VISITANTE_HORA, porVisitanteDia: TOPE_POR_VISITANTE_DIA, llamadasGeminiDia: TOPE_IA_DIA },
+      // UN solo medidor global de llamadas a Gemini, compartido por las
+      // cuatro superficies (general/pieza/hoy/analisis): el abuso en una
+      // caja se ve en este mismo conteo y frena a todas por igual.
+      topes: { porVisitanteHora: TOPE_VISITANTE_HORA, porVisitanteDia: TOPE_POR_VISITANTE_DIA, llamadasGeminiDia: TOPE_IA_DIA, compartidoEntreSuperficies: true },
+      superficies: ['general', 'pieza', 'hoy', 'analisis'],
       motores: {
         gemini: { modelo: MODELO, intentos: conteo.intentosGemini, ia: conteo.ia - conteo.rescatesGroq },
         groq: { modelo: MODELO_GROQ, intentos: conteo.intentosGroq, rescates: conteo.rescatesGroq, estado: process.env.GROQ_API_KEY ? 'activo' : 'esperando-llave' },
@@ -521,6 +587,10 @@ export async function handler(event) {
   if (pregunta.length > TOPE_PREGUNTA) return json(400, { ok: false, error: 'Pregunta demasiado larga' });
   const idioma = detectarIdioma(pregunta);
   const t = TXT[idioma];
+  // Ámbito de la superficie que pregunta (lista blanca; lo desconocido
+  // cae a general, jamás abre una ruta nueva).
+  const ambito = AMBITOS.has(String((body && body.ambito) || '')) ? String(body.ambito) : 'general';
+  const urlPieza = String((body && body.urlPieza) || '').replace(/^\//, '').slice(0, 200);
 
   // Anti-abuso: visitante = hash de IP del día (sin guardar la IP ni la
   // pregunta). Su conteo se registra tras saber si la pregunta tiene
@@ -533,8 +603,40 @@ export async function handler(event) {
 
   const conteo = normalizarConteo(await leerMaximos(store, 'conteo-' + dia, memoria.conteos, false));
   conteo.preguntas += 1;
+  conteo.ambitos[ambito] = (conteo.ambitos[ambito] || 0) + 1;
 
-  const candidatas = recuperar(indice, pregunta);
+  // Alcance por superficie: se filtra el índice ANTES de recuperar, y la
+  // puerta de cita verifica siempre contra el índice COMPLETO (la cita
+  // o existe en el archivo publicado o no hay respuesta de IA).
+  let indiceAlcance = indice;
+  let alcance = 'archivo';
+  let fechaAlcance = dia;
+  if (ambito === 'hoy') {
+    let entradasDia = indice.entradas.filter((e) => e.fecha === dia);
+    alcance = 'hoy';
+    if (!entradasDia.length) {
+      // Peor hora (orden transversal 20 dic): hoy aún no tiene piezas y
+      // ninguna caja nace vacía — se responde con el último día con
+      // piezas publicadas, ROTULADO con su fecha (alcance ultimo-dia y
+      // fechaAlcance en la salida), jamás disfrazado de hoy.
+      const ultima = indice.entradas.reduce((m, e) => (e.fecha > m ? e.fecha : m), '');
+      if (ultima) {
+        entradasDia = indice.entradas.filter((e) => e.fecha === ultima);
+        fechaAlcance = ultima;
+        alcance = 'ultimo-dia';
+      }
+    }
+    indiceAlcance = { ...indice, entradas: entradasDia };
+  } else if (ambito === 'pieza' && urlPieza) {
+    const entradaPieza = indice.entradas.find((e) => e.url === urlPieza);
+    if (entradaPieza) {
+      const soloPieza = { ...indice, entradas: [entradaPieza] };
+      const candPieza = recuperar(soloPieza, pregunta).filter(tieneSustancia);
+      if (candPieza.length) { indiceAlcance = soloPieza; alcance = 'pieza'; }
+    }
+  }
+  const preguntaEfectiva = ambito === 'analisis' ? expandirPregunta(pregunta) : pregunta;
+  const candidatas = recuperar(indiceAlcance, preguntaEfectiva);
   const conSustancia = candidatas.filter(tieneSustancia);
   // Registro de uso: solo cuenta la pregunta que podría gastar IA.
   const uso = conSustancia.length ? await registrarUso(visitante, dia, horaMX()) : { hora: 0, dia: 0 };
@@ -545,8 +647,9 @@ export async function handler(event) {
     conteo.sinArchivo += 1;
     salida = {
       modo: 'sin-archivo',
-      respuesta: t.noPublicado + (candidatas.length ? ' ' + t.cercano : ''),
-      citas: candidatas.slice(0, 1).map((c) => ({
+      ambito, alcance, fechaAlcance,
+      respuesta: (ambito === 'hoy' && alcance === 'hoy' ? t.noPublicadoHoy : t.noPublicado) + (candidatas.length && alcance !== 'hoy' ? ' ' + t.cercano : ''),
+      citas: (alcance === 'hoy' ? [] : candidatas.slice(0, 1)).map((c) => ({
         titulo: c.entrada.titulo, fecha: c.entrada.fecha, url: c.entrada.url,
         fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
       })),
@@ -558,7 +661,7 @@ export async function handler(event) {
     const motivo = uso.hora > TOPE_VISITANTE_HORA
       ? 'limite-visitante-hora'
       : uso.dia > TOPE_POR_VISITANTE_DIA ? 'limite-visitante' : 'cupo-dia';
-    salida = respuestaBuscador(conSustancia, idioma, motivo);
+    salida = { ...respuestaBuscador(conSustancia, idioma, motivo, ambito), ambito, alcance, fechaAlcance };
   } else {
     // MOTORES EN CADENA (los intentos cuentan solo cuando hay llave y
     // la llamada sale de verdad: sin llave no se quema cupo de nadie;
@@ -601,15 +704,15 @@ export async function handler(event) {
     if (g.ok && cita) {
       conteo.ia += 1;
       if (motorIA === 'groq') conteo.rescatesGroq += 1;
-      salida = { modo: 'ia', respuesta: g.respuesta, citas: [cita] };
+      salida = { modo: 'ia', ambito, alcance, fechaAlcance, respuesta: g.respuesta, citas: [cita] };
     } else {
       // Puerta de cita reprobada o AMBOS motores caídos: buscador honesto, rotulado.
       conteo.buscador += 1;
-      salida = respuestaBuscador(conSustancia, idioma, g.ok ? 'cita-no-verificada' : g.motivo);
+      salida = { ...respuestaBuscador(conSustancia, idioma, g.ok ? 'cita-no-verificada' : g.motivo, ambito), ambito, alcance, fechaAlcance };
     }
   }
   await guardarClave(store, 'conteo-' + dia, conteo, memoria.conteos);
   return json(200, { ok: true, idioma, ...salida });
 }
 
-export const _interno = { normalizar, tokenizar, recuperar, verificarCita, detectarIdioma, tieneSustancia };
+export const _interno = { normalizar, tokenizar, recuperar, verificarCita, detectarIdioma, tieneSustancia, expandirPregunta };

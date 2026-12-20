@@ -1,0 +1,39 @@
+/* CAJA DE PREGUNTAS — superficies de la función de PREGÚNTALE en cada
+   post, EN VIVO y JUANPANALISIS (la llave enciende todo, 20 dic 2026).
+   Mismos pares de color que preguntale.css, ya medidos por fórmula
+   WCAG: vino #6B1F2A sobre crema #EFE6D5 = 9.14:1 · crema #F8F3E6 sobre
+   vino (botón y sello) = 10.22:1 · oscuro: acento #E59FAD sobre fondo
+   #062A33 = 7.13:1 · sello buscador #F8F3E6 sobre #7C5A0B = 5.70:1 ·
+   tinta-tenue de la casa sobre crema ≥4.5:1. Todo texto ≥4.5:1. */
+.pc-caja{padding:1.6rem 0 .4rem;margin-top:1.6rem;border-top:2px solid #6B1F2A}
+html[data-tema="oscuro"] .pc-caja{border-top-color:#E59FAD}
+.pc-kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6B1F2A;margin:0 0 .5rem}
+html[data-tema="oscuro"] .pc-kicker{color:#E59FAD}
+.pc-titulo{font-family:var(--titular);font-weight:900;font-size:1.55rem;line-height:1.15;color:var(--tinta);margin:0 0 .4rem}
+.pc-nota{font-size:.98rem;line-height:1.55;color:var(--tinta-suave);max-width:44rem;margin:0 0 1.1rem}
+.pc-form{display:flex;gap:.6rem;max-width:44rem}
+.pc-input{flex:1 1 auto;min-width:0;min-height:52px;font:inherit;font-size:1rem;color:var(--tinta);background:var(--crema-2);border:1.5px solid var(--borde);border-radius:12px;padding:.7rem 1rem}
+.pc-input:focus-visible{outline:3px solid #6B1F2A;outline-offset:2px}
+html[data-tema="oscuro"] .pc-input:focus-visible{outline-color:#E59FAD}
+.pc-boton{flex:none;min-height:52px;font:inherit;font-weight:700;font-size:.95rem;color:#F8F3E6;background:#6B1F2A;border:1.5px solid #6B1F2A;border-radius:12px;padding:.7rem 1.4rem;cursor:pointer}
+.pc-boton:hover{background:#571826;border-color:#571826}
+.pc-boton[disabled]{opacity:.55;cursor:wait}
+.pc-salida{margin-top:1.4rem;max-width:44rem}
+.pc-salida[hidden]{display:none}
+.pc-modo{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#F8F3E6;background:#6B1F2A;border-radius:6px;padding:.3rem .6rem;margin-bottom:.7rem}
+.pc-modo-buscador{background:#7C5A0B}
+.pc-respuesta{font-size:1.05rem;line-height:1.6;color:var(--tinta);margin:0 0 1rem}
+.pc-cita{border-left:5px solid #6B1F2A;background:var(--crema-2);border-radius:0 12px 12px 0;padding:1rem 1.2rem;margin:0 0 .8rem}
+html[data-tema="oscuro"] .pc-cita{border-left-color:#E59FAD}
+.pc-cita blockquote{margin:0 0 .6rem;font-size:.98rem;line-height:1.55;color:var(--tinta-suave);font-style:italic}
+.pc-cita-dato{font-size:.9rem;margin:0}
+.pc-cita-dato a{font-weight:700;color:#6B1F2A;text-decoration:none}
+html[data-tema="oscuro"] .pc-cita-dato a{color:#E59FAD}
+.pc-cita-dato a:hover{text-decoration:underline;text-underline-offset:3px}
+.pc-cita-fecha{color:var(--tinta-tenue);font-weight:600}
+.pc-error{color:var(--coral);font-weight:600}
+@media (max-width:620px){
+  .pc-form{flex-direction:column}
+  .pc-boton{width:100%}
+  .pc-caja{padding:1.3rem 0 .3rem}
+}
