@@ -97,11 +97,45 @@ function coincide(textoNorm, termino) {
   return re.test(textoNorm);
 }
 
+// PUENTE EN→ES de recuperación (activación, 20 dic 2026): el archivo es
+// español y el bilingüe del blog se pinta en el navegador, así que no
+// existe corpus en inglés que indexar; una pregunta en inglés solo
+// cruzaba por nombres propios y cifras («What happened with the Bank of
+// Japan rate?» caía en sin-archivo teniendo la pieza). Puente
+// determinista y acotado: los términos en inglés se expanden con su
+// equivalente en español ANTES de puntuar. No traduce respuestas ni
+// toca la puerta: solo ayuda a ENCONTRAR la pieza; la cita sigue
+// saliendo del archivo, verificada como siempre.
+const PUENTE_EN_ES = {
+  japan: ['japon'], bank: ['banco'], banks: ['bancos'], rate: ['tasa'], rates: ['tasas'],
+  interest: ['interes', 'tasa'], stock: ['accion'], stocks: ['acciones'], market: ['mercado'],
+  markets: ['mercados'], money: ['dinero'], price: ['precio'], prices: ['precios'],
+  oil: ['petroleo'], gold: ['oro'], silver: ['plata'], inflation: ['inflacion'],
+  economy: ['economia'], economic: ['economia'], government: ['gobierno'],
+  president: ['presidente'], company: ['empresa'], companies: ['empresas'],
+  sales: ['ventas'], profit: ['utilidad'], profits: ['utilidades'], earnings: ['resultados'],
+  war: ['guerra'], tax: ['impuesto'], taxes: ['impuestos'], debt: ['deuda'],
+  loan: ['credito'], credit: ['credito'], house: ['casa'], housing: ['vivienda'],
+  car: ['auto'], cars: ['autos'], job: ['empleo'], jobs: ['empleos'], unemployment: ['desempleo'],
+  salary: ['salario'], wages: ['salarios'], trade: ['comercio'],
+  dollar: ['dolar'], bitcoin: ['bitcoin'], crypto: ['cripto'],
+  artificial: ['ia'], technology: ['tecnologia'], phone: ['telefono'],
+  health: ['salud'], food: ['comida'], travel: ['viaje'],
+  soccer: ['futbol'], football: ['futbol'], goal: ['gol'], team: ['equipo'],
+  movie: ['pelicula'], music: ['musica'], song: ['cancion'], book: ['libro'],
+  week: ['semana'], month: ['mes'], year: ['ano'], today: ['hoy'], yesterday: ['ayer'],
+  increase: ['sube', 'subio'], raised: ['subio'], rise: ['sube'], fell: ['cayo'], fall: ['cae'],
+  high: ['alto'], highest: ['alto'], billion: ['millones'], million: ['millones'],
+  percent: ['porcentaje'], world: ['mundo'], country: ['pais'],
+};
+
 // Puntúa cada entrada del índice contra la pregunta. Título pesa más que
 // resumen, resumen más que fragmentos. Devuelve candidatas ordenadas con
 // su mejor fragmento (el que más términos junta).
 export function recuperar(indice, pregunta, maximo = 4) {
-  const terminos = tokenizar(pregunta);
+  const base = tokenizar(pregunta);
+  const terminos = [...base];
+  for (const t of base) for (const eq of PUENTE_EN_ES[t] || []) if (!terminos.includes(eq)) terminos.push(eq);
   if (!terminos.length || !indice || !Array.isArray(indice.entradas)) return [];
   const salida = [];
   for (const e of indice.entradas) {
