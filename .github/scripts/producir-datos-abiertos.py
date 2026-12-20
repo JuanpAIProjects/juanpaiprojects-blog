@@ -154,6 +154,22 @@ def gen_piezas(_fuente):
             "lectura": p.get("lectura"),
             "enlace": (BASE + "/" + url.lstrip("/")) if url else None,
         })
+    # Conoce JUANPAI (20 dic 2026): la página viva del ecosistema entra
+    # a las piezas abiertas desde su manifiesto canónico, sin tocar
+    # posts.json (no es un post: no compite en los listados del blog).
+    try:
+        man = cargar("conoce-funciones.json")
+        piezas.append({
+            "titulo": "Conoce JUANPAI: todo lo que el ecosistema hace por ti",
+            "fecha": man.get("actualizado"),
+            "tema": "JUANPUNIVERSO",
+            "tipo": "pagina",
+            "resumen": "El mapa vivo de las funciones públicas de JUANPAI PROJECTS: qué hace cada una, qué puedes hacer con ella y el enlace exacto para usarla.",
+            "lectura": None,
+            "enlace": BASE + "/universo/conoce",
+        })
+    except Exception:
+        pass
     piezas.sort(key=lambda x: str(x.get("fecha") or ""), reverse=True)
     sello_piezas = piezas[0]["fecha"] if piezas else ""
     salida = envolver("piezas", "posts.json", {"fecha": sello_piezas}, {

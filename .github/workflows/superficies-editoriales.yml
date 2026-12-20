@@ -65,6 +65,14 @@ jobs:
       - name: Puerta EN VIVO antes de publicar (check-en-vivo)
         run: python3 check-en-vivo.py
 
+      # Conoce JUANPAI (20 dic 2026): la página viva del ecosistema se
+      # regenera desde su manifiesto canónico (conoce-funciones.json)
+      # en ESTA misma corrida, sin job nuevo — determinista, sin IA;
+      # su commit va en el mismo add de abajo. También suma la página
+      # al índice de PREGÚNTALE como pieza citable.
+      - name: Regenerar «Conoce JUANPAI» desde su manifiesto
+        run: python3 .github/scripts/producir-conoce.py
+
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
@@ -85,7 +93,7 @@ jobs:
 
       - name: Commit de datos y del tablero (solo si hay diff)
         run: |
-          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json preguntale-indice.json en-vivo.json .github/en-vivo-salud.json
+          git add temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json preguntale-indice.json en-vivo.json .github/en-vivo-salud.json universo/conoce.html
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0

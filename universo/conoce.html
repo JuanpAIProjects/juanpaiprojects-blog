@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- FONDO PRIMER BYTE (cura flash blanco, 13 dic 2026): el fondo de la casa va en html desde el primer byte, en claro y oscuro, antes de cualquier hoja externa. No quitar: puerta en canon-blog.md. -->
+  <script>(function(){try{var t=localStorage.getItem('jp-tema')||'sistema';if(['claro','oscuro','sistema'].indexOf(t)<0)t='sistema';var e=t;if(t==='sistema'){e=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'oscuro':'claro';}document.documentElement.setAttribute('data-tema',e);document.documentElement.setAttribute('data-tema-pref',t);}catch(err){document.documentElement.setAttribute('data-tema-pref','sistema');document.documentElement.setAttribute('data-tema',(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'oscuro':'claro');}})();</script>
+  <script>(function(){try{var l=localStorage.getItem('jp-lang');if(l!=='es'&&l!=='en')l=((navigator.language||'es').toLowerCase().indexOf('en')===0)?'en':'es';document.documentElement.setAttribute('data-lang',l);document.documentElement.setAttribute('lang',l);}catch(e){document.documentElement.setAttribute('data-lang','es');}})();</script>
+  <style>html{background:#EFE6D5}html[data-tema="oscuro"]{background:#062A33}@media (prefers-color-scheme:dark){html[data-tema="sistema"]{background:#062A33}}html[data-lang="en"] .lg-es{display:none!important}html:not([data-lang="en"]) .lg-en{display:none!important}</style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conoce JUANPAI: todo lo que el ecosistema hace por ti | JuanpAI Projects</title>
+  <meta name="description" content="Conoce JUANPAI: el mapa vivo de todo lo que el ecosistema JUANPAI PROJECTS hace por ti — cada función explicada en una línea, con lo que puedes hacer con ella y el botón exacto para usarla.">
+  <link rel="canonical" href="https://juanpaiprojects.com/universo/conoce">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JuanpAI Projects">
+  <meta property="og:title" content="Conoce JUANPAI — JuanpAI Projects">
+  <meta property="og:description" content="Todo lo que el ecosistema hace por ti, función por función, con el botón exacto para usar cada una.">
+  <meta property="og:url" content="https://juanpaiprojects.com/universo/conoce">
+  <meta property="og:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conoce JUANPAI — JuanpAI Projects">
+  <meta name="twitter:description" content="Todo lo que el ecosistema hace por ti, en una página: cada función con su botón para usarla.">
+  <meta name="twitter:image" content="https://juanpaiprojects.com/assets/img/logo.jpg">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
+  <script>document.documentElement.className += " con-js";</script>
+  <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
+  <link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=107">
+  <link rel="stylesheet" href="../assets/css/idioma.css?v=3">
+  <style>
+    .abanico { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: 1.8rem 0 2.6rem; }
+    .proyecto { background: var(--crema-2); border: 2px solid var(--tinta); border-radius: 16px; padding: 1.6rem 1.7rem; }
+    .proyecto-etiqueta { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--verde); margin-bottom: 0.45rem; }
+    .proyecto h3 { font-family: var(--titular); font-weight: 800; color: var(--tinta); line-height: 1.25; margin: 0 0 0.55rem; font-size: 1.12rem; }
+    .proyecto p { color: var(--tinta-suave); line-height: 1.55; margin: 0 0 1.1rem; }
+    .proyecto-img { display: block; width: 100%; height: 150px; object-fit: cover; border-radius: 10px; margin-bottom: 1rem; }
+    .proyecto-fecha { display: block; font-size: 0.8rem; font-weight: 600; color: var(--verde); margin-bottom: 0.5rem; }
+    .mapa-universo { max-width: 46rem; margin: 0 0 3rem; font-size: 1.05rem; line-height: 1.7; color: var(--tinta-suave); }
+    .mapa-universo a { color: var(--verde); font-weight: 700; text-decoration: none; }
+    .mapa-universo a:hover { text-decoration: underline; }
+    @media (max-width: 620px) {
+      .abanico { grid-template-columns: 1fr; }
+      .proyecto { padding: 1.35rem 1.25rem; }
+    }
+  </style>
+  <style>
+    .conoce-pitch { font-weight: 800; color: var(--tinta) !important; font-size: 1.05rem; }
+    .conoce-sello { font-size: .9rem; font-weight: 700; color: var(--dorado); margin: 0 0 .5rem; }
+    .conoce-casa { margin-top: 2.2rem; }
+    .conoce-intro { max-width: 46rem; font-size: 1.08rem; line-height: 1.65; color: var(--tinta-suave); }
+  </style>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#00343F">
+<style>
+    .pf-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.5rem 0 2.5rem; }
+    .pf-card { background: var(--crema-2); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: var(--sombra); padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; }
+    .pf-card h3 { margin-top: 0.35rem; }
+    .pf-card p { color: var(--tinta-suave); }
+    .pf-etiqueta { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--verde); margin-bottom: 0.45rem; }
+    .pf-estado { font-size: 0.88rem; font-weight: 600; color: var(--tinta-tenue); margin-top: auto; padding-top: 0.8rem; }
+    .pf-card .puertas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+    .pf-card .boton { align-self: flex-start; }
+    @media (max-width: 620px) {
+      .pf-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .pf-card { padding: 1.15rem 1.15rem 1.3rem; }
+      .pf-card .boton { align-self: stretch; text-align: center; }
+    }
+  </style>
+
+<style id="navjuanp-style">
+.nav-menu{position:relative;display:inline-block}
+.nav-menu-boton{font:inherit;font-size:.85rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta-suave);background:none;border:0;cursor:pointer;padding:.55rem 0;white-space:nowrap}
+.nav-menu-boton:hover{color:var(--verde)}
+.nav-menu-panel{position:fixed;z-index:200;width:min(92vw,360px);max-height:min(70vh,560px);overflow-y:auto;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);padding:.5rem}
+.nav-menu-panel[hidden]{display:none}
+.nav-menu-item{display:flex;flex-direction:column;gap:.1rem;padding:.65rem .8rem;border-radius:10px;text-decoration:none;text-transform:none;letter-spacing:normal}
+.nav-menu-item:hover{background:var(--hover)}
+.nav-menu-nombre{font-weight:700;font-size:1rem;color:var(--tinta)}
+.nav-menu-desc{font-size:.86rem;line-height:1.35;color:var(--tinta-suave)}
+.cabecera.compacto .nav-menu-boton{font-size:.8rem;white-space:nowrap}
+@media (max-width:620px){.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a,.nav-menu-boton{white-space:nowrap}.nav-menu-panel{left:12px!important;right:12px!important;width:auto}}
+</style>
+  <link rel="preload" as="style" href="../assets/css/buscador.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="../assets/css/buscador.css?v=3"></noscript>
+<style id="sm-visual">
+.sobre-mi-bloque{border:2px solid var(--tinta);border-radius:16px;background:var(--crema-2);padding:1.4rem 1.5rem;margin:1.6rem 0 2.2rem}
+.sm-cab{display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+.sm-cab img{width:84px;height:84px;border-radius:50%;object-fit:cover}
+.sm-cab h2{margin:.1rem 0 .3rem}
+.sm-cab p{margin:0;color:var(--tinta-suave);max-width:34rem}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.8rem;margin:1.1rem 0}
+.sm-dato{border:1px solid var(--borde);border-radius:12px;padding:.8rem .9rem}
+.sm-dato strong{display:block;margin-bottom:.2rem}
+.sm-dato span{color:var(--tinta-suave);font-size:.9rem;line-height:1.4;display:block}
+.sm-pitch{margin:.4rem 0 0}
+@media (max-width:620px){.sm-cab img{width:64px;height:64px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ico-periodico" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M7 3.5h7.5L19.5 8.5V19a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z"/>
+      <path d="M14.5 3.5v5h5"/>
+      <rect x="8.5" y="7.2" width="4" height="3.2" fill="currentColor" stroke="none"/>
+      <path d="M8.5 13.4h7.5"/>
+      <path d="M8.5 16.2h7.5"/>
+      <path d="M8.5 19h7.5"/>
+    </g>
+  </symbol>
+  <symbol id="ico-analisis" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 15.2v-2.9"/>
+      <path d="M11 15.2V9.9"/>
+      <path d="M14 15.2V7.7"/>
+      <circle cx="11" cy="11" r="6.8"/>
+      <path d="M16 16l4.5 4.5"/>
+    </g>
+  </symbol>
+  <symbol id="ico-ingenio" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 19V7h5.4a2.6 2.6 0 1 1 5.2 0H19v3.4a2.6 2.6 0 1 0 0 5.2V19Z"/>
+    </g>
+  </symbol>
+  <symbol id="ico-opera" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+      <path d="M21 3v5h-5"/>
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+      <path d="M8 16H3v5"/>
+      <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
+    </g>
+  </symbol>
+  <symbol id="ico-universo" viewBox="0 0 24 24">
+    <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 12 5.5 6"/>
+      <path d="M12 12l6.5-6.5"/>
+      <path d="M12 12l-6 6"/>
+      <path d="M12 12l6 5.5"/>
+    </g>
+    <g fill="currentColor">
+      <circle cx="12" cy="12" r="2.3"/>
+      <circle cx="5.5" cy="6" r="1.35"/>
+      <circle cx="18.5" cy="5.5" r="1.35"/>
+      <circle cx="6" cy="18" r="1.35"/>
+      <circle cx="18" cy="17.5" r="1.35"/>
+    </g>
+  </symbol></svg>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a aria-label='JuanpAI Projects — Inicio' class='marca' href='/'>
+        <span class="marca-completa"><img src="../assets/img/logo-sm.jpg" alt="" width="256" height="256"></span>
+        <span class="marca-foco" aria-hidden="true"><img src="../assets/img/logo-foco.jpg" alt="" width="480" height="390"></span>
+      </a>
+      
+      <span class="nav-menu">
+          <button type="button" class="nav-menu-boton orbita-btn" aria-expanded="false" aria-haspopup="true" aria-controls="nav-menu-panel" aria-label="Menú — las cinco casas"><svg class="orbita-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg></button>
+          <span class="nav-menu-panel panel-casas" id="nav-menu-panel" hidden>
+          <a class="nav-menu-item casa-a" href="/analisis"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-analisis"></use></svg>JUANPANALISIS</span><span class="nav-menu-desc"><span class="lg-es">analizar y decidir con datos</span><span class="lg-en">analyze and decide with data</span></span></a>
+          <a class="nav-menu-item casa-e" href="/"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-periodico"></use></svg>JUANPERIODICO</span><span class="nav-menu-desc"><span class="lg-es">leer el día</span><span class="lg-en">read the day</span></span></a>
+          <a class="nav-menu-item casa-i" href="/ingenio"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-ingenio"></use></svg>JUANPINGENIO</span><span class="nav-menu-desc"><span class="lg-es">jugar y entrenar el criterio</span><span class="lg-en">play and train your judgment</span></span></a>
+          <a class="nav-menu-item casa-o" href="/opera"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-opera"></use></svg>JUANPOPERA</span><span class="nav-menu-desc"><span class="lg-es">que tu proyecto opere solo</span><span class="lg-en">make your project run itself</span></span></a>
+          <a class="nav-menu-item casa-u" href="/universo"><span class="nav-menu-nombre"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-universo"></use></svg>JUANPUNIVERSO</span><span class="nav-menu-desc"><span class="lg-es">todo el mapa en un lugar</span><span class="lg-en">the whole map in one place</span></span></a>
+          </span>
+        </span>
+      <button type="button" class="buscador-lupa" aria-label="Buscar" title="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><line x1="16" y1="16" x2="21.5" y2="21.5"/></svg></button>
+      <span class="ajustes-control"><button type="button" class="ajustes-btn" data-ajustes-btn aria-haspopup="true" aria-expanded="false" aria-label="Ajustes: idioma y tema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button><span class="ajustes-panel" hidden><span class="lang-control" role="group" aria-label="Language / Idioma"><button type="button" class="lang-btn lang-bandera" data-lang-btn="es" aria-pressed="true" aria-label="Español"><svg class="bandera bandera-mx" viewBox="0 0 28 20" aria-hidden="true"><defs><clipPath id="bmclip"><rect width="28" height="20" rx="3"/></clipPath></defs><g clip-path="url(#bmclip)"><rect width="28" height="20" fill="#fff"/><rect width="9.4" height="20" fill="#006847"/><rect x="18.6" width="9.4" height="20" fill="#CE1126"/><circle cx="14" cy="10" r="2.3" fill="#A67C2E"/><path d="M12.2 11.6c1 .8 2.6.8 3.6 0" stroke="#006847" stroke-width="1.1" fill="none"/></g></svg></button><button type="button" class="lang-btn lang-bandera" data-lang-btn="en" aria-pressed="false" aria-label="English"><svg class="bandera bandera-eeuu" viewBox="0 0 28 20" aria-hidden="true"><defs><clipPath id="buclip"><rect width="28" height="20" rx="3"/></clipPath></defs><g clip-path="url(#buclip)"><rect width="28" height="20" fill="#fff"/><rect y="0.00" width="28" height="1.44" fill="#B22234"/><rect y="2.86" width="28" height="1.44" fill="#B22234"/><rect y="5.72" width="28" height="1.44" fill="#B22234"/><rect y="8.58" width="28" height="1.44" fill="#B22234"/><rect y="11.44" width="28" height="1.44" fill="#B22234"/><rect y="14.30" width="28" height="1.44" fill="#B22234"/><rect y="17.16" width="28" height="1.44" fill="#B22234"/><rect width="13" height="10" fill="#3C3B6E"/><circle cx="2.2" cy="2.0" r="0.75" fill="#fff"/><circle cx="5.1" cy="2.0" r="0.75" fill="#fff"/><circle cx="8.0" cy="2.0" r="0.75" fill="#fff"/><circle cx="10.9" cy="2.0" r="0.75" fill="#fff"/><circle cx="2.2" cy="4.6" r="0.75" fill="#fff"/><circle cx="5.1" cy="4.6" r="0.75" fill="#fff"/><circle cx="8.0" cy="4.6" r="0.75" fill="#fff"/><circle cx="10.9" cy="4.6" r="0.75" fill="#fff"/><circle cx="2.2" cy="7.2" r="0.75" fill="#fff"/><circle cx="5.1" cy="7.2" r="0.75" fill="#fff"/><circle cx="8.0" cy="7.2" r="0.75" fill="#fff"/><circle cx="10.9" cy="7.2" r="0.75" fill="#fff"/></g></svg></button></span><span class="tema-control" role="group" aria-label="Tema de la página"><button type="button" class="tema-btn" data-tema-btn="claro" aria-pressed="false" aria-label="Claro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button type="button" class="tema-btn" data-tema-btn="oscuro" aria-pressed="false" aria-label="Oscuro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg></button><button type="button" class="tema-btn" data-tema-btn="sistema" aria-pressed="true" aria-label="Sistema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button></span></span></span>
+      <a class="boton boton-solido nav-boton" href="#suscripcion">Suscribirme</a>
+      
+    </div>
+  </header>
+<script>
+(function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();var vw=window.innerWidth;p.style.top=(r.bottom+8)+'px';if(vw>620){var w=Math.min(360,vw-16);var l=Math.min(Math.max(8,r.left),Math.max(8,vw-w-8));p.style.left=l+'px';p.style.right='auto';p.style.width=w+'px';}else{p.style.left='8px';p.style.right='8px';p.style.width='auto';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
+</script>
+
+
+  <main class="contenedor">
+    <p class="conoce-sello" style="margin-top:1.6rem"><span class="lg-es">JUANPUNIVERSO · El ecosistema, presentado por sí mismo</span><span class="lg-en">JUANPUNIVERSO · The ecosystem, presented by itself</span></p>
+    <h1><span class="lg-es">Conoce JUANPAI</span><span class="lg-en">Meet JUANPAI</span></h1>
+    <p class="conoce-intro"><span class="lg-es">Esto no es solo un blog: es un ecosistema que trabaja para ti todos los días. Aquí está todo lo que hace — función por función, en lenguaje humano — con lo que tú puedes hacer con cada una y el botón exacto para usarla. Cada función de esta página se verificó en vivo antes de presumirse: lo que no se puede probar, no se anuncia.</span><span class="lg-en">This is not just a blog: it is an ecosystem that works for you every day. Here is everything it does — function by function, in human language — with what you can do with each one and the exact button to use it. Every function on this page was verified live before being claimed: what cannot be proven is not advertised.</span></p>
+<!--CONOCE:INICIO-->
+<p class="conoce-sello"><span class="lg-es">Mapa vivo · 30 funciones verificadas en vivo el 2026-12-20</span><span class="lg-en">Living map · 30 functions verified live on 2026-12-20</span></p>
+<h2 class="piso-titulo conoce-casa">JUANPERIODICO</h2>
+<div class="pf-grid carril-h">
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">Hoy en…</span><span class="lg-en">Today in…</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">El día entero, en siete temas, sin tener que cazarlo.</span><span class="lg-en">The whole day, in seven topics, with no hunting.</span></p>
+          <p><span class="lg-es">El día ordenado en temas — inteligencia artificial, tecnología, finanzas, economía, política, el mundo e ídolos — con piezas verificadas de hoy en cada tema y su fuente enlazada.</span><span class="lg-en">The day sorted by topic — artificial intelligence, technology, finance, economy, politics, the world and idols — with verified pieces from today in each topic and their sources linked.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Lee solo lo de hoy, tema por tema, y entra directo a la pieza que te importa sin cazarla entre todo lo publicado.</span><span class="lg-en">Read only today&#x27;s news, topic by topic, and jump straight to the piece you care about.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/#hojeo"><span class="lg-es">Leer el día</span><span class="lg-en">Read the day</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">PREGÚNTALE</span><span class="lg-en">ASK THE PAPER</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">El periódico que se deja interrogar — y solo responde con lo que ya publicó.</span><span class="lg-en">The newspaper you can question — and it only answers with what it already published.</span></p>
+          <p><span class="lg-es">Una caja donde preguntas lo que sea y la respuesta sale únicamente del archivo ya publicado, con su cita: la pieza, su fecha y su enlace. Si un tema no está en el archivo, te lo dice tal cual.</span><span class="lg-en">A box where you ask anything and the answer comes only from the published archive, with its citation: the piece, its date and its link. If a topic is not in the archive, it tells you so, plainly.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Pregunta en español o en inglés y llega en segundos a la pieza exacta que responde, sin leer el archivo entero.</span><span class="lg-en">Ask in Spanish or English and reach the exact piece that answers, without reading the whole archive.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/preguntale"><span class="lg-es">Preguntar</span><span class="lg-en">Ask a question</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">EN VIVO</span><span class="lg-en">LIVE</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">El periódico, en transmisión: siempre está pasando algo.</span><span class="lg-en">The newspaper, broadcasting: something is always happening.</span></p>
+          <p><span class="lg-es">La parrilla viva del periódico: qué está saliendo ahora, qué sigue hoy, qué ya salió con su hora exacta y la frescura real de cada superficie, cada cosa con el sello de su propia fuente.</span><span class="lg-en">The newspaper&#x27;s live schedule: what is coming out now, what is next today, what already came out with its exact time and the real freshness of each surface, everything with its own source&#x27;s stamp.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Entra y sabe en segundos qué hay nuevo, qué viene y qué tan fresco está cada dato — sin adivinar si la página está al día.</span><span class="lg-en">Come in and know in seconds what is new, what is coming and how fresh every number is — no guessing whether the page is up to date.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/en-vivo"><span class="lg-es">Ver la parrilla en vivo</span><span class="lg-en">See the live schedule</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">Sigue la historia</span><span class="lg-en">Follow the story</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Las noticias se vuelven series — y tú no te pierdes la siguiente vuelta.</span><span class="lg-en">News becomes series — and you never miss the next turn.</span></p>
+          <p><span class="lg-es">Las noticias importantes no terminan en una pieza: se vuelven series. Cada historia viva trae su botón de seguir, y cuando la historia avanza con una vuelta nueva, te llega la actualización por correo.</span><span class="lg-en">Important news does not end in one piece: it becomes a series. Every live story carries its follow button, and when the story moves forward with a new turn, the update reaches you by email.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Sigue las historias que te importan y recibe solo sus avances: un correo agrupado con la pieza nueva y su enlace, con baja en un toque.</span><span class="lg-en">Follow the stories you care about and receive only their next turns: one grouped email with the new piece and its link, with one-tap unsubscribe.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/posts/2026-12-20-compound-effect.html"><span class="lg-es">Ver una historia viva</span><span class="lg-en">See a live story</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">MI RADAR</span><span class="lg-en">MY RADAR</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Tu ciudad, tu estado y tu mundo, en un solo radar.</span><span class="lg-en">Your city, your state and your world, on one radar.</span></p>
+          <p><span class="lg-es">Eliges hasta tres lugares — una ciudad, un estado, un país, una zona, un continente o el mundo — y ves qué pasó ahí hoy, esta semana y este mes, solo con piezas verificadas.</span><span class="lg-en">You pick up to three places — a city, a state, a country, a region, a continent or the world — and see what happened there today, this week and this month, only with verified pieces.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Arma tu propio periódico local en un minuto: tus lugares quedan guardados en tu dispositivo, sin cuenta.</span><span class="lg-en">Build your own local paper in a minute: your places stay saved on your device, no account needed.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/mi-radar.html"><span class="lg-es">Armar mi radar</span><span class="lg-en">Build my radar</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">Tu radar por correo</span><span class="lg-en">Your radar by email</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Tu radar se lee solo: llega a tu correo cada mañana.</span><span class="lg-en">Your radar reads itself: it lands in your inbox every morning.</span></p>
+          <p><span class="lg-es">El radar también llega solo: dejas tu correo y tus lugares, y cada mañana recibes los titulares frescos de esos lugares, o el aviso honesto de que no hubo novedades.</span><span class="lg-en">The radar also comes to you: leave your email and your places, and every morning you receive the fresh headlines from those places, or the honest note that there was nothing new.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Suscríbete una vez y lee tu radar en el correo, sin entrar al sitio.</span><span class="lg-en">Subscribe once and read your radar in your inbox, without visiting the site.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/mi-radar.html"><span class="lg-es">Recibirlo por correo</span><span class="lg-en">Get it by email</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">EL RETO</span><span class="lg-en">THE CHALLENGE</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Una pregunta dura al día: tu criterio, a prueba.</span><span class="lg-en">One hard question a day: your judgment, tested.</span></p>
+          <p><span class="lg-es">Una pregunta dura al día con tres opciones y la predicción de la semana sobre el dato grande. La respuesta de hoy llega mañana, con su explicación; tus puntos y tu racha viven en tu dispositivo.</span><span class="lg-en">One hard question a day with three options, plus the week&#x27;s prediction on the big number. Today&#x27;s answer arrives tomorrow with its explanation; your points and streak live on your device.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Juega cada día, suma puntos por acertar y mide tu criterio contra el dato real cuando se publica.</span><span class="lg-en">Play every day, score points for being right and measure your judgment against the real number when it comes out.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/#reto"><span class="lg-es">Jugar el reto de hoy</span><span class="lg-en">Play today&#x27;s challenge</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">Termómetros</span><span class="lg-en">Thermometers</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">El clima de los mercados, en seis medidores.</span><span class="lg-en">The market weather, in six gauges.</span></p>
+          <p><span class="lg-es">Seis medidores que resumen el momento: qué espera el mercado de la próxima decisión de tasas, cuánto miedo hay, y los datos grandes de la economía — cada cifra con la fecha de su dato junto a ella.</span><span class="lg-en">Six gauges that sum up the moment: what the market expects from the next rate decision, how much fear is out there, and the economy&#x27;s big numbers — every figure with the date of its data beside it.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Entiende el clima de los mercados en diez segundos, sin leer diez notas.</span><span class="lg-en">Get the market weather in ten seconds, without reading ten stories.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/#termometros"><span class="lg-es">Ver los termómetros</span><span class="lg-en">See the thermometers</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">Los 10 que mueven el mercado</span><span class="lg-en">The 10 that move the market</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Las diez que movieron el mercado, cada una con su porqué.</span><span class="lg-en">The ten that moved the market, each with its reason.</span></p>
+          <p><span class="lg-es">Las diez acciones que más movieron la última sesión, recalculadas en cada corte: precio, variación, volumen y el porqué verificado de cada movimiento.</span><span class="lg-en">The ten stocks that moved the most in the last session, recalculated at every cut: price, change, volume and the verified reason behind each move.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Ve qué se movió, cuánto y por qué — y arma desde ahí tu propia lista de seguimiento.</span><span class="lg-en">See what moved, how much and why — and build your own watchlist from there.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/#mercados-hoy"><span class="lg-es">Ver Los 10</span><span class="lg-en">See The 10</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">La Previa</span><span class="lg-en">The Preview</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Antes de que abra el mercado, tú ya sabes qué importa.</span><span class="lg-en">Before the market opens, you already know what matters.</span></p>
+          <p><span class="lg-es">El briefing de cada mañana, antes de que abra el mercado: qué reporta hoy, qué se mueve, qué vigilar y las llamadas de la casa firmadas por adelantado.</span><span class="lg-en">The morning briefing, before the market opens: what reports today, what is moving, what to watch and the house&#x27;s calls signed in advance.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Llega a la apertura sabiendo qué importa hoy, en tres minutos de lectura — en el blog o en tu correo.</span><span class="lg-en">Reach the open knowing what matters today, in a three-minute read — on the blog or in your inbox.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/posts/2026-12-20-la-previa.html"><span class="lg-es">Leer la de hoy</span><span class="lg-en">Read today&#x27;s</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">La nota del día</span><span class="lg-en">The note of the day</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">El día, abierto en seis renglones.</span><span class="lg-en">The day, opened in six lines.</span></p>
+          <p><span class="lg-es">Seis renglones que abren el día: el dato, la palabra del día, un sabías que, un día como hoy, una frase y un tip — con archivo acumulativo que no repite.</span><span class="lg-en">Six lines that open the day: the number, the word of the day, a did-you-know, an on-this-day, a quote and a tip — with a cumulative archive that never repeats.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Aprende una palabra y un dato cada día, y búscalos después en el archivo cuando los necesites.</span><span class="lg-en">Learn one word and one number every day, and find them later in the archive when you need them.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/nota-del-dia"><span class="lg-es">Ver la nota</span><span class="lg-en">See the note</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">PASÓ ASÍ</span><span class="lg-en">THAT&#x27;S HOW IT HAPPENED</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Historias reales, reconstruidas paso a paso.</span><span class="lg-en">True stories, rebuilt step by step.</span></p>
+          <p><span class="lg-es">Historias reales reconstruidas paso a paso, con el mecanismo a la vista: el video arriba y el texto completo en cada episodio. Lunes, miércoles y domingo, 19:30.</span><span class="lg-en">True stories rebuilt step by step, with the mechanism in plain sight: the video on top and the full text in every episode. Monday, Wednesday and Sunday, 7:30 pm.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Mira o lee cada episodio cuando quieras: todos los estrenados viven en su página, en orden.</span><span class="lg-en">Watch or read each episode whenever you want: every released one lives on its page, in order.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/paso-asi"><span class="lg-es">Ver los episodios</span><span class="lg-en">See the episodes</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPERIODICO</span>
+          <h3><span class="lg-es">Buscador del archivo</span><span class="lg-en">Archive search</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Todo lo publicado, a una búsqueda de distancia.</span><span class="lg-en">Everything published, one search away.</span></p>
+          <p><span class="lg-es">Un solo buscador para todo lo publicado: por texto, por tema y por lo que necesitas solucionar, con la pieza correcta a un toque desde cualquier página.</span><span class="lg-en">One search box for everything published: by text, by topic and by what you need to solve, with the right piece one tap away from any page.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Escribe lo que buscas — una empresa, un tema, un problema — y llega directo a la pieza que lo trata.</span><span class="lg-en">Type what you are looking for — a company, a topic, a problem — and go straight to the piece that covers it.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/universo/archivo"><span class="lg-es">Buscar en el archivo</span><span class="lg-en">Search the archive</span></a></div>
+        </article>
+</div>
+<h2 class="piso-titulo conoce-casa">JUANPANALISIS</h2>
+<div class="pf-grid carril-h">
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPANALISIS</span>
+          <h3><span class="lg-es">Exámenes de empresas</span><span class="lg-en">Company exams</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">El reporte de una empresa, vuelto un examen que sí se entiende.</span><span class="lg-en">A company&#x27;s report, turned into an exam you can actually understand.</span></p>
+          <p><span class="lg-es">Cada empresa que cubre la casa pasa su examen con los documentos oficiales de su reporte: qué vendió, qué ganó, qué debe y qué sigue — contado en lenguaje humano, con la gráfica que lo resume.</span><span class="lg-en">Every company the house covers sits its exam with the official documents from its report: what it sold, what it earned, what it owes and what comes next — told in human language, with the chart that sums it up.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Lee el examen de tu empresa en minutos y pide uno a pedido si la tuya aún no está.</span><span class="lg-en">Read your company&#x27;s exam in minutes and request one if yours is not there yet.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/analisis"><span class="lg-es">Ver los exámenes</span><span class="lg-en">See the exams</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPANALISIS</span>
+          <h3><span class="lg-es">Registro de pronósticos</span><span class="lg-en">Forecast record</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Pronosticamos antes. Nos calificamos en público.</span><span class="lg-en">We forecast first. We grade ourselves in public.</span></p>
+          <p><span class="lg-es">La casa pronostica antes y se califica en público: cada afirmación queda asentada con su fecha y después se marca acierto, parcial o fallo, sin borrar nada.</span><span class="lg-en">The house forecasts first and grades itself in public: every call is recorded with its date and later marked hit, partial or miss, with nothing erased.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Revisa el historial completo antes de creernos la siguiente: aciertos y fallos, a la vista.</span><span class="lg-en">Check the full record before believing the next one: hits and misses, in plain sight.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/analisis/registro"><span class="lg-es">Ver el registro</span><span class="lg-en">See the record</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPANALISIS</span>
+          <h3><span class="lg-es">Tus 10</span><span class="lg-en">Your 10</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Tus empresas, en un solo panel.</span><span class="lg-en">Your companies, on one panel.</span></p>
+          <p><span class="lg-es">Tu propia lista de seguimiento: eliges tus empresas y el panel te las ordena con su precio, su movimiento y su examen a un toque.</span><span class="lg-en">Your own watchlist: you pick your companies and the panel sorts them with their price, their move and their exam one tap away.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Arma tu lista una vez y revísala en segundos cada día, sin hojas de cálculo.</span><span class="lg-en">Build your list once and check it in seconds every day, no spreadsheets.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/analisis/tus-10"><span class="lg-es">Armar mi lista</span><span class="lg-en">Build my list</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPANALISIS</span>
+          <h3><span class="lg-es">¿Está cara o barata?</span><span class="lg-en">Expensive or cheap?</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">¿Cara o barata? Los números responden.</span><span class="lg-en">Expensive or cheap? The numbers answer.</span></p>
+          <p><span class="lg-es">La pregunta que todos se hacen de una acción, respondida con sus números: cuánto cuesta contra lo que gana y lo que ha valido, explicado sin humo y sin recomendarte comprar ni vender.</span><span class="lg-en">The question everyone asks about a stock, answered with its numbers: what it costs against what it earns and what it has been worth, explained without hype and without telling you to buy or sell.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Carga cualquier empresa de la lista y entiende en un minuto si el precio se ve alto, justo o bajo contra su historia.</span><span class="lg-en">Load any listed company and understand in a minute whether its price looks high, fair or low against its history.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/analisis/cara-o-barata"><span class="lg-es">Probar con una empresa</span><span class="lg-en">Try a company</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPANALISIS</span>
+          <h3><span class="lg-es">Herramientas y calculadoras</span><span class="lg-en">Tools and calculators</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Calcula primero. Decide después.</span><span class="lg-en">Calculate first. Decide after.</span></p>
+          <p><span class="lg-es">Diez herramientas gratis — interés compuesto, deuda, punto de equilibrio, cuánto aguantas sin ingresos, el costo de un empleado, poner precio, valorar tu empresa y más — cada una con su explicación en humano.</span><span class="lg-en">Ten free tools — compound interest, debt, break-even, how long you can last without income, the cost of an employee, pricing, valuing your company and more — each with its plain-language explanation.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Calcula en tu navegador y decide con el número en la mano: nada de lo que escribas sale de tu dispositivo, sin correo y sin cuenta.</span><span class="lg-en">Calculate in your browser and decide with the number in hand: nothing you type leaves your device, no email and no account.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/analisis/herramientas"><span class="lg-es">Abrir las herramientas</span><span class="lg-en">Open the tools</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPANALISIS</span>
+          <h3><span class="lg-es">Aclara viva — calculadoras con datos de hoy</span><span class="lg-en">Live Clarifier — calculators with today&#x27;s data</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">La calculadora ya trae el dato de hoy puesto — con su fecha a la vista.</span><span class="lg-en">The calculator already carries today&#x27;s figure — with its date in plain sight.</span></p>
+          <p><span class="lg-es">Las calculadoras conectadas de la casa no abren con supuestos viejos: se alimentan solas de los datos públicos de mercado y abren con el dato vigente, sellado con su fecha y su fuente junto a la cifra. Si una fuente no responde, queda el último dato sellado, con su fecha visible.</span><span class="lg-en">The house&#x27;s connected calculators do not open with old assumptions: they feed themselves from public market data and open with the current figure, stamped with its date and source beside the number. If a source does not answer, the last stamped figure stays, with its date visible.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Abre la calculadora y el dato de mercado ya viene puesto y fechado: tú solo pones tus números.</span><span class="lg-en">Open the calculator and the market figure is already in and dated: you only add your own numbers.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/analisis/herramientas"><span class="lg-es">Usar una calculadora viva</span><span class="lg-en">Use a live calculator</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPANALISIS</span>
+          <h3><span class="lg-es">Ídolos, en dinero</span><span class="lg-en">Idols, in money</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">El fenómeno, contado por sus cifras.</span><span class="lg-en">The phenomenon, told through its numbers.</span></p>
+          <p><span class="lg-es">Los fenómenos que mueven multitudes — un estreno, un récord, un hito — contados siempre por sus números: el ángulo financiero o de negocios, nunca farándula suelta ni deporte puro.</span><span class="lg-en">The phenomena that move crowds — a premiere, a record, a milestone — always told through their numbers: the financial or business angle, never gossip or pure sports.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Entiende cuánto dinero hay detrás del fenómeno del que todos hablan esta semana.</span><span class="lg-en">Understand how much money sits behind the phenomenon everyone is talking about this week.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/analisis/idolos"><span class="lg-es">Ver los especiales</span><span class="lg-en">See the specials</span></a></div>
+        </article>
+</div>
+<h2 class="piso-titulo conoce-casa">JUANPINGENIO</h2>
+<div class="pf-grid carril-h">
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPINGENIO</span>
+          <h3><span class="lg-es">Juegos que entrenan el criterio</span><span class="lg-en">Games that train your judgment</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">El criterio también se entrena jugando.</span><span class="lg-en">Judgment trains by playing, too.</span></p>
+          <p><span class="lg-es">Ganga o Trampa, Toro u Oso, el quiz de criterio y la Sopa de letras diaria: juegos cortos con datos reales del mercado y las palabras de la casa, sin arriesgar un peso.</span><span class="lg-en">Bargain or Trap, Bull or Bear, the judgment quiz and the daily Word Search: short games with real market data and the house&#x27;s words, risking nothing.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Entrena el ojo que luego decide en serio: juega, suma experiencia y mantén tu racha, todo en tu dispositivo.</span><span class="lg-en">Train the eye that later decides for real: play, earn experience and keep your streak, all on your device.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/ingenio"><span class="lg-es">Jugar</span><span class="lg-en">Play</span></a></div>
+        </article>
+</div>
+<h2 class="piso-titulo conoce-casa">JUANPOPERA</h2>
+<div class="pf-grid carril-h">
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPOPERA</span>
+          <h3><span class="lg-es">Automatización de contenido</span><span class="lg-en">Content automation</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Tu contenido, publicándose solo. Tú, operando tu negocio.</span><span class="lg-en">Your content, publishing itself. You, running your business.</span></p>
+          <p><span class="lg-es">El servicio que opera esta casa, para tu proyecto: un sistema que investiga, verifica y publica tu contenido con tu voz y tu diseño, todos los días, mientras tú operas tu negocio.</span><span class="lg-en">The service that runs this house, for your project: a system that researches, verifies and publishes your content in your voice and your design, every day, while you run your business.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Cotiza tu proyecto en el catálogo completo — aquí en español o en la plataforma con su protección — y recibe cada entrega con la evidencia de que está bien hecha.</span><span class="lg-en">Get a quote from the full catalogue — here in Spanish or on the platform with its protection — and receive every delivery with the evidence that it is done right.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/opera/servicios"><span class="lg-es">Ver el catálogo</span><span class="lg-en">See the catalogue</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPOPERA</span>
+          <h3><span class="lg-es">Centro de ayuda y pedidos a medida</span><span class="lg-en">Help centre and custom orders</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Si no está en el catálogo, pídelo a medida.</span><span class="lg-en">Not in the catalogue? Order it custom-made.</span></p>
+          <p><span class="lg-es">¿Lo que necesitas no está en el catálogo? Este es el canal directo: una corrección, un tema que deberíamos cubrir, una duda o un pedido hecho a tu medida, leído por una persona.</span><span class="lg-en">What you need is not in the catalogue? This is the direct channel: a correction, a topic we should cover, a question or a custom-made order, read by a person.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Escribe tu mensaje y te respondemos a tu correo: sin equipo de soporte ni respuestas automáticas con tu nombre pegado.</span><span class="lg-en">Write your message and we reply to your email: no support team and no automatic replies with your name pasted in.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/contacto"><span class="lg-es">Escribir un mensaje</span><span class="lg-en">Write a message</span></a></div>
+        </article>
+</div>
+<h2 class="piso-titulo conoce-casa">JUANPUNIVERSO</h2>
+<div class="pf-grid carril-h">
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPUNIVERSO</span>
+          <h3><span class="lg-es">El archivo</span><span class="lg-en">The archive</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Todo lo publicado, en un solo archivo.</span><span class="lg-en">Everything published, in one archive.</span></p>
+          <p><span class="lg-es">Todo lo publicado por la casa, en un solo lugar: el río completo de piezas, buscable por texto y filtrable por serie, tema y mes.</span><span class="lg-en">Everything the house has published, in one place: the full river of pieces, searchable by text and filterable by series, topic and month.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Encuentra cualquier pieza publicada en segundos, aunque tenga semanas.</span><span class="lg-en">Find any published piece in seconds, even if it is weeks old.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/universo/archivo"><span class="lg-es">Abrir el archivo</span><span class="lg-en">Open the archive</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPUNIVERSO</span>
+          <h3><span class="lg-es">Todas las ediciones</span><span class="lg-en">All the editions</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Cinco correos, una sola suscripción: tú eliges el ritmo.</span><span class="lg-en">Five emails, one subscription: you choose the rhythm.</span></p>
+          <p><span class="lg-es">Los cinco correos de la casa en un solo lugar — la edición diaria, el briefing de las 7:00, el resumen del lunes, las alertas mayores y el examen semanal — cada uno explicado en una línea y con su archivo.</span><span class="lg-en">The house&#x27;s five emails in one place — the daily edition, the 7:00 briefing, Monday&#x27;s roundup, the major alerts and the weekly exam — each explained in one line and with its archive.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Una sola suscripción y tú eliges qué ritmos quieres recibir: el día, la semana o solo lo grande.</span><span class="lg-en">One single subscription and you choose which rhythms you want: the day, the week or only the big things.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/universo/ediciones"><span class="lg-es">Elegir mis correos</span><span class="lg-en">Choose my emails</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPUNIVERSO</span>
+          <h3><span class="lg-es">Empieza aquí</span><span class="lg-en">Start here</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">¿Primera vez? El mapa completo, en dos minutos.</span><span class="lg-en">First time? The whole map, in two minutes.</span></p>
+          <p><span class="lg-es">La puerta para quien llega por primera vez: qué es esta casa, cómo se lee y por dónde empezar según lo que buscas, en una sola página corta.</span><span class="lg-en">The door for first-timers: what this house is, how to read it and where to start depending on what you are looking for, on one short page.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">En dos minutos entiendes el mapa completo y llegas a tu primera pieza útil.</span><span class="lg-en">In two minutes you understand the whole map and reach your first useful piece.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/universo/empieza-aqui"><span class="lg-es">Empezar</span><span class="lg-en">Start</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPUNIVERSO</span>
+          <h3><span class="lg-es">Así verificamos</span><span class="lg-en">How we verify</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Antes de creernos, lee cómo verificamos.</span><span class="lg-en">Before believing us, read how we verify.</span></p>
+          <p><span class="lg-es">La página que explica, en lenguaje humano, cómo se verifica cada dato antes de publicarse y qué hacemos cuando algo sale mal: corregir en el mismo enlace, con su nota visible.</span><span class="lg-en">The page that explains, in human language, how every number is verified before publishing and what we do when something goes wrong: correct it at the same link, with a visible note.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Lee la regla de la casa antes de creernos: sabes exactamente qué esperar de cada cifra que ves aquí.</span><span class="lg-en">Read the house rule before believing us: you know exactly what to expect from every figure you see here.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/asi-verificamos"><span class="lg-es">Leer la regla</span><span class="lg-en">Read the rule</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPUNIVERSO</span>
+          <h3><span class="lg-es">Datos abiertos</span><span class="lg-en">Open data</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Nuestros datos, abiertos: construye sobre ellos.</span><span class="lg-en">Our data, open: build on it.</span></p>
+          <p><span class="lg-es">Los datos públicos del blog, servidos como archivos abiertos que cualquiera puede leer y reutilizar citando la fuente: los termómetros con la fecha de su dato, las diez movedoras con su porqué, el índice de piezas y el registro de historias.</span><span class="lg-en">The blog&#x27;s public data, served as open files anyone can read and reuse by citing the source: the thermometers with the date of their data, the ten movers with their reason, the index of pieces and the story record.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Construye sobre estos datos — tu tablero, tu análisis, tu proyecto — con la misma cifra y el mismo sello que ve el blog.</span><span class="lg-en">Build on this data — your dashboard, your analysis, your project — with the same figure and the same stamp the blog shows.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/datos-abiertos"><span class="lg-es">Ver los datos abiertos</span><span class="lg-en">See the open data</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPUNIVERSO</span>
+          <h3><span class="lg-es">Novedades y avisos</span><span class="lg-en">News and alerts</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Lo grande te avisa solo.</span><span class="lg-en">The big things alert you by themselves.</span></p>
+          <p><span class="lg-es">La campana del sitio guarda las novedades de la casa y, si activas los avisos, lo importante te llega aunque no estés en la página: sin cuentas y con baja cuando quieras.</span><span class="lg-en">The site&#x27;s bell keeps the house&#x27;s news and, if you turn alerts on, the important things reach you even when you are not on the page: no accounts and unsubscribe whenever you want.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Activa los avisos una vez y entérate de lo grande en el momento, no cuando vuelvas a entrar.</span><span class="lg-en">Turn alerts on once and hear about the big things the moment they happen, not when you come back.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/"><span class="lg-es">Activar los avisos</span><span class="lg-en">Turn on alerts</span></a></div>
+        </article>
+        <article class="pf-card conoce-card">
+          <span class="pf-etiqueta">JUANPUNIVERSO</span>
+          <h3><span class="lg-es">Conoce JUANPAI</span><span class="lg-en">Meet JUANPAI</span></h3>
+          <p class="conoce-pitch"><span class="lg-es">Todo lo que esta casa hace por ti, en una página.</span><span class="lg-en">Everything this house does for you, on one page.</span></p>
+          <p><span class="lg-es">Esta misma página: el mapa vivo de todo lo que el ecosistema hace por ti, función por función, con el botón exacto para usar cada una. Se actualiza en la misma pasada en que nace o cambia una función.</span><span class="lg-en">This very page: the living map of everything the ecosystem does for you, function by function, with the exact button to use each one. It updates in the same pass in which a function is born or changes.</span></p>
+          <p><strong><span class="lg-es">Lo que puedes hacer:</span><span class="lg-en">What you can do:</span></strong> <span class="lg-es">Recorre el mapa, elige una función y úsala en el mismo toque: ninguna capacidad de la casa queda escondida.</span><span class="lg-en">Walk the map, pick a function and use it in the same tap: no capability of the house stays hidden.</span></p>
+          <div class="puertas"><a class="boton boton-solido" href="https://juanpaiprojects.com/universo/conoce"><span class="lg-es">Recorrer el mapa</span><span class="lg-en">Walk the map</span></a></div>
+        </article>
+</div>
+<!--CONOCE:FIN-->
+    <div><p class="sig-paso"><span class="sig-etq"><span class="lg-es">Siguiente paso</span><span class="lg-en">Next step</span></span><span class="lg-es">¿No sabes por dónde empezar? La puerta corta está en </span><span class="lg-en">Not sure where to start? The short door is at </span><a class="sig-casa sig-casa-u" href="/universo/empieza-aqui">Empieza aquí</a></p></div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-grid pie-grid--dos">
+      <div>
+        <a aria-label='JuanpAI Projects — Inicio' class='pie-logo' href='/'>
+          <img src="../assets/img/logo-sm.jpg" alt="Logotipo de JuanpAI Projects" width="256" height="256">
+        </a>
+        <p class="pie-tag">Noticias verificadas e IA aplicada a negocios y proyectos personales, más finanzas personales y motivación: todo es un sistema. Un dato, una herramienta y el paso a paso para aplicarla, cada día. Sin anestesia.</p>
+      </div>
+      <div>
+        <p class="pie-titulo">El blog</p>
+        <nav class="pie-nav" aria-label="Enlaces del pie">
+          <a class="casa-a" href='/analisis'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-analisis"></use></svg>JUANPANALISIS</a>
+          <a class="casa-e" href='/'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-periodico"></use></svg>JUANPERIODICO</a>
+          <a class="casa-i" href='/ingenio'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-ingenio"></use></svg>JUANPINGENIO</a>
+          <a class="casa-o" href='/opera'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-opera"></use></svg>JUANPOPERA</a>
+          <a class="casa-u" href='/universo'><svg class="icono-casa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-universo"></use></svg>JUANPUNIVERSO</a>
+          <a href='/universo/archivo'>El archivo</a>
+          <a href='/universo/empieza-aqui'>Empieza aquí</a>
+          <a href='/universo/ediciones'>Todas las ediciones</a>
+          <a href='/nota-del-dia'>La nota del día</a>
+          <a href='/analisis/herramientas'>Herramientas</a>
+          <a href='/opera/cotiza'>Cotiza tu proyecto</a>
+          <a href='/contacto'>Contacto</a>
+          <a href='/asi-verificamos'>Así verificamos</a>
+          <a href='/aviso-privacidad'>Aviso de privacidad</a>
+        </nav>
+      </div>
+      <!-- La botonera de redes salió del pie (3 dic 2026): vive en
+           la tarjeta de JUANPUNIVERSO de la vitrina de la portada,
+           que es la sección que enseña lo último de cada red. -->
+    </div>
+    <div class="contenedor pie-base">
+      <p>© <span id="anio">2026</span> JuanpAI Projects. Todos los derechos reservados.</p>
+      <p>Escrito desde proyectos reales, no desde un escritorio de consultoría.</p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=79"></script>
+  <script src="../assets/js/novedades.js?v=10" defer></script>
+  <script>
+    // JUANPUNIVERSO en vivo: cada tarjeta se pinta desde el mismo JSON
+    // que los jobs del día mantienen (ig/x/threads/tiktok/youtube/posts).
+    // La tarjeta trae siempre la entrada más reciente de su archivo;
+    // si un JSON no carga, la tarjeta conserva su enlace al perfil.
+    (function () {
+      var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+      function fechaCorta(iso) {
+        var p = String(iso || "").split("-");
+        if (p.length !== 3) return String(iso || "");
+        return Number(p[2]) + " " + (MESES[Number(p[1]) - 1] || "") + " " + p[0];
+      }
+      function esImagen(ruta) { return /\.(jpe?g|png|webp)$/i.test(String(ruta || "")); }
+      function pintar(id, datos) {
+        var card = document.getElementById(id);
+        if (!card || !datos) return;
+        var h = card.querySelector("h3");
+        var p = card.querySelector("p");
+        var a = card.querySelector("a.boton");
+        if (datos.imagen && esImagen(datos.imagen) && !card.querySelector("img")) {
+          var img = document.createElement("img");
+          img.className = "proyecto-img";
+          img.src = datos.imagen;
+          img.alt = "";
+          img.loading = "lazy";
+          img.onerror = function () { img.remove(); };
+          var et = card.querySelector(".proyecto-etiqueta");
+          et.parentNode.insertBefore(img, et.nextSibling);
+        }
+        if (h && datos.titulo) h.textContent = datos.titulo;
+        if (p) {
+          p.textContent = "";
+          if (datos.fecha) {
+            var f = document.createElement("span");
+            f.className = "proyecto-fecha";
+            f.textContent = fechaCorta(datos.fecha);
+            p.appendChild(f);
+          }
+          if (datos.texto) p.appendChild(document.createTextNode(datos.texto));
+        }
+        if (a && datos.url) { a.href = datos.url; if (/^https?:/.test(datos.url)) { a.target = "_blank"; a.rel = "noopener"; } if (datos.cta) a.textContent = datos.cta; }
+      }
+      function sinDatos(id) {
+        var card = document.getElementById(id);
+        if (!card) return;
+        var h = card.querySelector("h3");
+        if (h && /Cargando/.test(h.textContent)) h.textContent = "La última, en su perfil";
+      }
+      function cargar(url) {
+        return fetch(url, { cache: "no-cache" }).then(function (r) {
+          if (!r.ok) throw new Error("sin datos");
+          return r.json();
+        });
+      }
+      cargar("/ig.json").then(function (d) {
+        var e = (d.publicaciones || [])[0];
+        if (e) pintar("red-ig", { titulo: e.titulo, texto: (e.tipo ? e.tipo + " · " : "") + (e.resumen || ""), fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver la última" });
+      }).catch(function () { sinDatos("red-ig"); });
+      cargar("/x.json").then(function (d) {
+        var e = (d.entradas || [])[0];
+        if (e) pintar("red-x", { titulo: "El post del día en X", texto: e.texto || "", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el post" });
+      }).catch(function () { sinDatos("red-x"); });
+      cargar("/threads.json").then(function (d) {
+        var e = (d.entradas || [])[0];
+        if (e) pintar("red-threads", { titulo: "La pieza del día en Threads", texto: e.texto || "", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver la última" });
+      }).catch(function () { sinDatos("red-threads"); });
+      cargar("/tiktok.json").then(function (d) {
+        var e = (d.videos || [])[0];
+        if (e) pintar("red-tiktok", { titulo: e.titulo, texto: "El corte en video del día, en TikTok.", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el video" });
+      }).catch(function () { sinDatos("red-tiktok"); });
+      cargar("/youtube.json").then(function (d) {
+        var e = (d.videos || [])[0];
+        if (e) pintar("red-youtube", { titulo: e.titulo, texto: "El video del día, en YouTube.", fecha: e.fecha, url: e.url, imagen: e.imagen, cta: "Ver el video" });
+      }).catch(function () { sinDatos("red-youtube"); });
+      cargar("/posts.json").then(function (d) {
+        var posts = Array.isArray(d) ? d : [];
+        var diario = posts.filter(function (x) { return x.tipo !== "previa"; })[0];
+        var previa = posts.filter(function (x) { return x.tipo === "previa"; })[0];
+        if (diario) pintar("nl-diario", { titulo: diario.titulo, texto: diario.resumen || "", fecha: diario.fecha, url: diario.url, cta: "Leer la de hoy" });
+        if (previa) pintar("nl-previa", { titulo: previa.titulo, texto: previa.resumen || "", fecha: previa.fecha, url: previa.url, cta: "Leer la última" });
+       }).catch(function () { sinDatos("nl-diario"); sinDatos("nl-previa"); });
+    })();
+  </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script><!-- End Cloudflare Web Analytics -->
+<script defer src="../assets/js/prefetch.js?v=1"></script>
+  <script src="../assets/js/buscador.js?v=2" defer></script>
+<script src="../assets/js/tema.js?v=7" defer></script>
+<script src="../assets/js/idioma.js?v=7" defer></script>
+<script>
+    window.REQUIRED_CODE_ERROR_MESSAGE = 'Elige un código de país';
+    window.LOCALE = 'es';
+    window.EMAIL_INVALID_MESSAGE = window.SMS_INVALID_MESSAGE = "La información que has proporcionado no es válida. Compruebe el formato del campo e inténtalo de nuevo.";
+    window.REQUIRED_ERROR_MESSAGE = "Este campo no puede quedarse vacío. ";
+    window.GENERIC_INVALID_MESSAGE = "La información que has proporcionado no es válida. Compruebe el formato del campo e inténtalo de nuevo.";
+    window.INVALID_NUMBER = "La información que has proporcionado no es válida. Compruebe el formato del campo e inténtalo de nuevo.";
+    window.INVALID_DATE = "Introduce una fecha válida";
+    window.REQUIRED_MULTISELECT_MESSAGE = 'Selecciona al menos una opción';
+    window.translation = {
+      common: {
+        selectedList: '{quantity} lista seleccionada',
+        selectedLists: '{quantity} listas seleccionadas',
+        selectedOption: '{quantity} seleccionado',
+        selectedOptions: '{quantity} seleccionados'
+      }
+    };
+    var AUTOHIDE = Boolean(0);
+  </script>
+<!-- Brevo PEREZOSO (12 dic 2026, 4a pasada de rendimiento; extendido a las casas el 16 dic 2026 con el orden de cierre único):
+       el main.js de sibforms (117.7 KiB de transferencia, 94.5 KiB
+       marcados sin usar en la portada) ya NO baja con la pagina:
+       competia en ancho de banda y en hilo con el pintado de la
+       historia principal (el elemento LCP). Se carga cuando la
+       seccion de suscripcion (#suscripcion) entra a 600px del
+       viewport o a la primera interaccion con el formulario, lo
+       primero que ocurra; sin IntersectionObserver, respaldo a los
+       4 s. El HTML del formulario y su CSS diferido NO se tocan, y
+       sin este JS el formulario sigue enviando por su action
+       nativo. Los globales de validacion (script anterior) quedan
+       definidos desde el inicio y main.js los lee al cargar.
+       Puerta permanente en canon-blog.md. Alcance: portada y las casas; los posts conservan su carga actual de Brevo. -->
+  <script>
+  (function () {
+    var cargado = false;
+    function cargarBrevo() {
+      if (cargado) return; cargado = true;
+      var s = document.createElement("script");
+      s.src = "https://sibforms.com/forms/end-form/build/main.js";
+      document.body.appendChild(s);
+    }
+    var form = document.getElementById("sib-form");
+    if (form) {
+      ["pointerdown", "focusin", "click"].forEach(function (ev) {
+        form.addEventListener(ev, cargarBrevo, { once: true });
+      });
+    }
+    var seccion = document.getElementById("suscripcion");
+    if (seccion && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) {
+          if (e.isIntersecting) { cargarBrevo(); io.disconnect(); }
+        });
+      }, { rootMargin: "600px" });
+      io.observe(seccion);
+    } else {
+      setTimeout(cargarBrevo, 4000);
+    }
+  })();
+  </script>
+</body>
+</html><p style="margin-top:1rem;">Los cinco, explicados en una línea y con su archivo, viven en <a href="/universo/ediciones">Todas las ediciones</a>.</p>
+    
