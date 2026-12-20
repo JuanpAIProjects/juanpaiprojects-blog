@@ -180,18 +180,22 @@ async function blobs() {
     return null;
   }
 }
-// LECTURA POR MÁXIMOS para límites y conteo (corrección del 20 dic 2026,
-// medida en producción): Blobs en funciones clásicas es de consistencia
-// eventual — la escritura tarda ~3–6 s en ser legible entre instancias
-// (medido: preguntas +1 visible a los ~6 s) y la lectura fuerte no está
-// disponible con connectLambda (BlobsConsistencyError, el caso conocido
-// de push-avisar). Una ráfaga rápida se pisaba los contadores y el freno
-// no se veía. La lectura correcta aquí es el MÁXIMO entre lo que esta
-// instancia lleva en memoria (inmediato: frena la ráfaga que pega en la
-// misma instancia caliente) y lo guardado en Blobs (global: frena en
-// cuanto la propagación alcanza, y el tope global del día converge
-// siempre). Un límite que una ráfaga evade por completo no es límite;
-// este diseño lo acota a la ventana de propagación entre instancias.
+// LÍMITES POR REGISTRO ÚNICO (corrección del 20 dic 2026, dos mediciones
+// en producción): los contadores de leer-modificar-escribir en Blobs NO
+// frenan una ráfaga — Blobs en funciones clásicas es de consistencia
+// eventual (la escritura tarda ~3–6 s en leerse entre instancias, medido)
+// y las instancias rotan por llamada, así que cada llamada leía un mapa
+// viejo y lo sobrescribía (8 llamadas sumaron 4; el freno saltó una vez
+// y se soltó). El diseño que sí frena: cada pregunta con sustancia deja
+// su propio registro con llave ÚNICA (v1/<visitante>/<día>/<hora>/<nonce>)
+// en el almacén preguntale-uso — nadie sobrescribe a nadie — y el conteo
+// es el LISTADO por prefijo. La única ventana que queda es la de
+// visibilidad del listado (~segundos), igual para toda instancia; el
+// tope global del día converge siempre, y tras él manda el cupo duro
+// de Google (su 429 también degrada a buscador). El conteo agregado del
+// medidor (preguntas/ia/buscador) sigue en leer-modificar-escribir con
+// lectura por máximos contra la memoria de la instancia: es un medidor,
+// no un freno, y su precisión de ±pocas unidades al día es aceptable.
 async function leerMaximos(store, clave, respaldo, esMapa) {
   let mejor = respaldo[clave] || null;
   if (store) {
@@ -233,6 +237,38 @@ function diaMX() {
 function horaMX() {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
 }
+// Registro de uso por visitante: una llave única por pregunta con
+// sustancia; el conteo es el listado por prefijo (ver la nota de diseño).
+const memoriaUso = [];
+async function registrarUso(visitante, dia, hora) {
+  const clave = `v1/${visitante}/${dia}/${hora}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  memoriaUso.push(clave);
+  let storeU = null;
+  try { storeU = getStore('preguntale-uso'); } catch { /* memoria basta en local */ }
+  if (storeU) {
+    try { await storeU.setJSON(clave, { n: 1 }); } catch { /* el listado cae a memoria */ }
+  }
+  const contar = async (prefijo) => {
+    let n = memoriaUso.filter((k) => k.startsWith(prefijo)).length;
+    if (storeU) {
+      try {
+        let vistos = 0, cursor;
+        do {
+          const r = await storeU.list({ prefix: prefijo, cursor });
+          vistos += r.blobs.length;
+          cursor = r.cursor;
+        } while (cursor && vistos <= 2000);
+        n = Math.max(n, vistos);
+      } catch { /* se queda el conteo de memoria */ }
+    }
+    return n;
+  };
+  return {
+    hora: await contar(`v1/${visitante}/${dia}/${hora}/`),
+    dia: await contar(`v1/${visitante}/${dia}/`),
+  };
+}
+
 const CONTEO_BASE = { preguntas: 0, ia: 0, buscador: 0, sinArchivo: 0, intentosGemini: 0 };
 function normalizarConteo(c) {
   return { ...CONTEO_BASE, ...(c || {}) };
@@ -351,18 +387,11 @@ export async function handler(event) {
   const idioma = detectarIdioma(pregunta);
   const t = TXT[idioma];
 
-  // Anti-abuso: contadores por visitante (hash de IP, sin guardar la IP
-  // ni la pregunta) — uno por HORA y uno por DÍA, en la misma pasada.
+  // Anti-abuso: visitante = hash de IP del día (sin guardar la IP ni la
+  // pregunta). Su conteo se registra tras saber si la pregunta tiene
+  // sustancia (solo las preguntas que gastarían IA cuentan al límite).
   const ip = (event.headers && (event.headers['x-nf-client-connection-ip'] || event.headers['client-ip'] || '')) || '';
   const visitante = createHash('sha256').update(ip + '|' + dia).digest('hex').slice(0, 24);
-  const claveLimite = 'limite-' + dia;
-  const limites = (await leerMaximos(store, claveLimite, memoria.limites, true)) || {};
-  limites[visitante] = (limites[visitante] || 0) + 1;
-  await guardarClave(store, claveLimite, limites, memoria.limites);
-  const claveLimiteHora = 'limite-hora-' + dia + '-' + horaMX();
-  const limitesHora = (await leerMaximos(store, claveLimiteHora, memoria.limites, true)) || {};
-  limitesHora[visitante] = (limitesHora[visitante] || 0) + 1;
-  await guardarClave(store, claveLimiteHora, limitesHora, memoria.limites);
 
   const indice = await traerIndice(base);
   if (!indice) return json(502, { ok: false, error: 'El archivo no respondió' });
@@ -372,6 +401,8 @@ export async function handler(event) {
 
   const candidatas = recuperar(indice, pregunta);
   const conSustancia = candidatas.filter(tieneSustancia);
+  // Registro de uso: solo cuenta la pregunta que podría gastar IA.
+  const uso = conSustancia.length ? await registrarUso(visitante, dia, horaMX()) : { hora: 0, dia: 0 };
 
   let salida;
   if (!conSustancia.length) {
@@ -385,13 +416,13 @@ export async function handler(event) {
         fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
       })),
     };
-  } else if (limitesHora[visitante] > TOPE_VISITANTE_HORA || limites[visitante] > TOPE_POR_VISITANTE_DIA || conteo.intentosGemini >= TOPE_IA_DIA) {
+  } else if (uso.hora > TOPE_VISITANTE_HORA || uso.dia > TOPE_POR_VISITANTE_DIA || conteo.intentosGemini >= TOPE_IA_DIA) {
     // Cualquier tope rebasado = degradado honesto a buscador, con el
     // motivo exacto en la respuesta (el rótulo público es el mismo).
     conteo.buscador += 1;
-    const motivo = limitesHora[visitante] > TOPE_VISITANTE_HORA
+    const motivo = uso.hora > TOPE_VISITANTE_HORA
       ? 'limite-visitante-hora'
-      : limites[visitante] > TOPE_POR_VISITANTE_DIA ? 'limite-visitante' : 'cupo-dia';
+      : uso.dia > TOPE_POR_VISITANTE_DIA ? 'limite-visitante' : 'cupo-dia';
     salida = respuestaBuscador(conSustancia, idioma, motivo);
   } else {
     // Los intentos cuentan solo cuando hay llave y la llamada sale de
