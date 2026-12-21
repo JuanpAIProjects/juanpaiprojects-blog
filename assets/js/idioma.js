@@ -969,7 +969,10 @@
     "Tema de la página": "Page theme",
     "Caja de preguntas": "Question box",
     "Tu cuestionario para copiar": "Your questionnaire, ready to copy",
-    "Novedades — lo nuevo del blog": "News — what's new on the blog"
+    "Novedades — lo nuevo del blog": "News — what's new on the blog",
+    "Claro": "Light",
+    "Oscuro": "Dark",
+    "Sistema": "System"
   };
   function aplicarAtributos(lang) {
     document.querySelectorAll("[aria-label], [title]").forEach(function (el) {
