@@ -1,48 +1,175 @@
 {
- "actualizado": "2026-12-20 23:43 CST",
+ "actualizado": "2026-12-21 07:27 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
-   "id": "aguascalientes",
-   "hoy": 5,
-   "semana": 4,
-   "mes": 2
+   "id": "baja-california",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
   },
   {
-   "id": "san-pedro-cholula",
-   "hoy": 3,
+   "id": "chiapas",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "chihuahua",
+   "hoy": 0,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "coahuila",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 3
+  },
+  {
+   "id": "colima",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "durango",
+   "hoy": 0,
+   "semana": 5,
+   "mes": 3
+  },
+  {
+   "id": "guanajuato",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "hidalgo",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "michoacan",
+   "hoy": 1,
    "semana": 4,
-   "mes": 2
+   "mes": 5
+  },
+  {
+   "id": "morelos",
+   "hoy": 0,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "nayarit",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "nuevo-leon",
+   "hoy": 2,
+   "semana": 4,
+   "mes": 3
+  },
+  {
+   "id": "queretaro-estado",
+   "hoy": 0,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "san-luis-potosi-estado",
+   "hoy": 0,
+   "semana": 5,
+   "mes": 4
+  },
+  {
+   "id": "sinaloa",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "zacatecas",
+   "hoy": 0,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "alemania",
+   "hoy": 2,
+   "semana": 5,
+   "mes": 3
   },
   {
    "id": "corea-del-sur",
+   "hoy": 1,
+   "semana": 3,
+   "mes": 5
+  },
+  {
+   "id": "caribe",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 4
+  },
+  {
+   "id": "medio-oriente",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 4
+  },
+  {
+   "id": "africa",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "oceania",
    "hoy": 1,
    "semana": 4,
    "mes": 5
   }
  ],
  "lugares": 113,
- "con_hoy": 113,
- "items_leidos": 10481,
+ "con_hoy": 100,
+ "items_leidos": 10879,
  "consultas_con_error": 0,
  "con_ventanas_en": 35,
- "fallos_traduccion": [],
+ "fallos_traduccion": [
+  {
+   "id": "chiapas",
+   "items": 12,
+   "sin_en": 2,
+   "fraccion": 0.17
+  },
+  {
+   "id": "ciudad-de-mexico",
+   "items": 15,
+   "sin_en": 2,
+   "fraccion": 0.13
+  }
+ ],
  "mt": {
-  "intentados": 491,
-  "ok": 478,
-  "ok_gtx": 476,
-  "ok_mymemory": 2,
-  "ok_nombre_propio": 0,
-  "puerta_descartes": 28,
+  "intentados": 467,
+  "ok": 454,
+  "ok_gtx": 450,
+  "ok_mymemory": 0,
+  "ok_nombre_propio": 4,
+  "puerta_descartes": 26,
   "errores": 0,
   "errores_gtx": 0,
   "errores_mymemory": 0,
-  "desde_cache": 605,
+  "desde_cache": 508,
   "sin_traducir": 13,
-  "items_locales": 1138,
-  "con_titulo_en": 1124,
+  "items_locales": 1013,
+  "con_titulo_en": 998,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.988
+  "cobertura_local": 0.985
  }
 }
