@@ -131,32 +131,66 @@
         : '<span class="ev-fila">' + inner + "</span>") + "</li>";
     }).join("");
 
-    /* HOY YA SALIÓ */
-    var elY = document.getElementById("ev-yasalio");
-    if (ya.length) {
-      elY.innerHTML = ya.slice().reverse().map(function (i) {
+    /* LÍNEA DE TIEMPO (20 dic 2026, frente 7): una sola línea con
+       cada movimiento real del día y su hora exacta — la parrilla ya
+       publicada más última hora, «Hoy en…» y mercados cuando son de
+       hoy. Una línea corta + enlace a donde vive; JAMÁS el contenido
+       completo de otra sección (anti-redundancia dura). Lo de otro
+       día no entra: la línea dice la verdad o no dice. */
+    var lineas = ya.map(function (i) {
+      return { hora: i.hora, titulo: i.titulo, url: i.url || "", fuente: "" };
+    });
+    function pintarTimeline() {
+      var elY = document.getElementById("ev-yasalio");
+      if (!elY) return;
+      var vistas = {}, unicas = [];
+      lineas.forEach(function (l) {
+        var k = (l.url || "") + "|" + l.titulo;
+        if (vistas[k]) return; vistas[k] = 1; unicas.push(l);
+      });
+      unicas.sort(function (a, b) { return a.hora < b.hora ? 1 : -1; });
+      unicas = unicas.slice(0, 12);
+      if (!unicas.length) {
+        elY.innerHTML = '<li><span class="ev-fila"><span class="ev-slot">' +
+          esc(t("Todavía no sale la primera pieza de hoy.",
+            "Today's first piece is not out yet.")) + "</span></span></li>";
+        return;
+      }
+      elY.innerHTML = unicas.map(function (i) {
         return "<li>" + (i.url
           ? '<a class="ev-fila" href="' + esc(i.url) + '">'
           : '<span class="ev-fila">') +
           '<span class="ev-hora">' + esc(i.hora) + "</span>" +
           '<span class="ev-slot"><strong>' + esc(i.titulo) + "</strong></span>" +
+          (i.fuente ? '<span class="ev-sello">' + esc(i.fuente) + "</span>" : "") +
           (i.url ? "</a>" : "</span>") + "</li>";
       }).join("");
-    } else {
-      elY.innerHTML = '<li><span class="ev-fila"><span class="ev-slot">' +
-        esc(t("Todavía no sale la primera pieza de hoy.",
-          "Today's first piece is not out yet.")) + "</span></span></li>";
     }
-
-    /* SELLOS VIVOS */
-    var elSe = document.getElementById("ev-sellos");
-    elSe.innerHTML = (d.sellos || []).map(function (s) {
-      var nombre = lang() === "en" && s.superficie_en ? s.superficie_en : s.superficie;
-      return "<li>" + (s.url ? '<a class="ev-fila" href="' + esc(s.url) + '">' : '<span class="ev-fila">') +
-        '<span class="ev-slot"><strong>' + esc(nombre) + "</strong></span>" +
-        '<span class="ev-sello">' + esc(t("Actualizado", "Updated")) + " · " +
-        esc(s.sello) + "</span>" + (s.url ? "</a>" : "</span>") + "</li>";
-    }).join("");
+    pintarTimeline();
+    function sumarLinea(l) { lineas.push(l); pintarTimeline(); }
+    function cargarVivo(nombre) {
+      return cargar(RAW.replace("en-vivo.json", nombre))
+        .catch(function () { return cargar(nombre); });
+    }
+    cargarVivo("ultima-hora.json").then(function (u) {
+      if (u && u.fecha === d.fecha && u.hora && u.titulo) {
+        sumarLinea({ hora: u.hora, titulo: u.titulo, url: u.url || "", fuente: t("Última hora", "Breaking") });
+      }
+    }).catch(function () {});
+    cargarVivo("temas-hoy.json").then(function (th) {
+      if (!th || th.fecha !== d.fecha || !th.temas) return;
+      Object.keys(th.temas).forEach(function (k) {
+        var ps = (th.temas[k].piezas || []).filter(function (p) { return p.hora; });
+        if (!ps.length) return;
+        ps.sort(function (a, b) { return a.hora < b.hora ? 1 : -1; });
+        sumarLinea({ hora: ps[0].hora, titulo: ps[0].titulo, url: "/#mosaico", fuente: t("Hoy en…", "Today in…") });
+      });
+    }).catch(function () {});
+    cargarVivo("mercado.json").then(function (m) {
+      if (!m || m.actualizado !== d.fecha || !m.items || !m.items.length) return;
+      var txt = m.items.slice(0, 3).map(function (i) { return i.etiqueta + " " + i.valor; }).join(" · ");
+      sumarLinea({ hora: m.hora || "", titulo: t("Mercados: ", "Markets: ") + txt, url: "/#mercados-hoy", fuente: t("Mercados", "Markets") });
+    }).catch(function () {});
 
     var gen = document.getElementById("ev-generado");
     if (gen && d.generado) {
