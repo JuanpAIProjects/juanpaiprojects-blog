@@ -287,9 +287,9 @@ if "hojeo-ind" in (leer("index.html") or ""):
     # (round(scrollLeft/ancho)); la derivación por offsetLeft está
     # prohibida: mentía con los toques interiores.
     _mj = leer("assets/js/main.js") or ""
-    _zona = _mj[_mj.find("function contarAlAsentar"):_mj.find("function contarAlAsentar") + 1400] if "function contarAlAsentar" in _mj else ""
-    if "offsetLeft ||" in _zona or "Math.round(sl / w)" not in _zona:
-        critico("portada", "hojeo-contador", "contarAlAsentar no deriva de round(scrollLeft/ancho): el contador puede discrepar de la página visible")
+    _ira = _mj[_mj.find("function irA(i)"):_mj.find("function irA(i)") + 700] if "function irA(i)" in _mj else ""
+    if "activa = i;" not in _ira or "contarAlAsentar" in _mj or "Math.round(sl / w)" in _mj:
+        critico("portada", "hojeo-contador", "el contador no vive solo en irA (activa = i): un toque interior podría moverlo")
 
 # (8) SUSCRIPCIÓN SIN SALIR DE LA PÁGINA (21 dic 2026, definición
 # del chat principal sobre E8): toda página que enlaza a
@@ -318,3 +318,20 @@ print(f"check-movil: {len(SUPERFICIES)} superficies · {len(fallos)} fallos")
 for sup, clase, msg in fallos:
     print(f"  CRÍTICO [{sup} · {clase}]: {msg}")
 sys.exit(1 if fallos else 0)
+
+
+# ---- clase 9: hojas vivas (P5, 21 dic 2026) — una hoja enlazada
+# SOLO dentro de <noscript> no carga para ningún visitante con
+# JavaScript: paso-asi.css vivió así en la portada y el módulo se
+# pintó sin su hoja entera (sin panel, sin pastilla, en columna)
+# mientras el enlace «existía». Solo cuentan referencias en
+# etiquetas <link> reales (una mención en un comentario no carga
+# nada). Toda hoja enlazada en una página debe tener al menos
+# una referencia <link> fuera de noscript.
+import re as _re9
+def _hojas_link(_h):
+    return set(_re9.findall(r"<link[^>]+href=\"[^\"]*assets/css/([a-z0-9-]+\.css)", _h))
+for _p9, _h9 in sorted(_PAGINAS.items()):
+    _sin_ns = _re9.sub(r"<noscript>.*?</noscript>", "", _h9, flags=_re9.S)
+    for _css9 in sorted(_hojas_link(_h9) - _hojas_link(_sin_ns)):
+        critico(_p9, "hoja-noscript", f"{_css9} solo se enlaza dentro de <noscript>: no carga con JavaScript activo")

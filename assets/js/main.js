@@ -135,7 +135,20 @@
     // y puntos navegan con scroll suave a la página pedida.
     function irA(i) {
       if (i < 0) i = 0; if (i > paginas.length - 1) i = paginas.length - 1;
+      // D12, tercera vuelta (21 dic 2026): la página activa y el
+      // contador SOLO se mueven aquí — irA es el único camino del
+      // hojeo deliberado (flechas, puntos y el cierre de cada
+      // gesto). Ningún toque interior llama a irA: ningún toque
+      // interior puede mover el número, por construcción.
+      activa = i;
+      pintarContador();
+      ajustarAlto();
       hojeo.scrollTo({ left: i * hojeo.clientWidth, behavior: "smooth" });
+    }
+    function pintarContador() {
+      var n = activa + 1;
+      if (x) x.textContent = n; if (xen) xen.textContent = n;
+      for (var i = 0; i < puntos.length; i++) puntos[i].classList.toggle("activo", i === activa);
     }
     // SWIPE UNA POR UNA (15 dic 2026, iPhone de Juanpa): el scroll
     // nativo con momentum aventaba hasta la última página. El gesto
@@ -289,30 +302,12 @@
         });
       })(k);
     }
-    // CONTADOR AL ASENTAR (20 dic 2026, D12): ver la nota completa
-    // en el commit a0fa5d8a — el contador se lee solo al asentar el
-    // scroll, por el offsetLeft real de cada página.
-    var asentTimer = null;
-    function contarAlAsentar() {
-      // D12, segunda vuelta (21 dic 2026, re-verificación en
-      // dispositivo): la derivación por offsetLeft mentía — los
-      // toques interiores (abrir un Detalle, una pestaña) saltaban
-      // el contador sin cambio de página. El contador ahora es
-      // función PURA de la posición real del scroll: la página
-      // visible ES round(scrollLeft / ancho) por construcción, y
-      // el contador no puede discrepar de la pantalla.
-      var sl = hojeo.scrollLeft, w = hojeo.clientWidth || 1;
-      var mejor = Math.max(0, Math.min(paginas.length - 1, Math.round(sl / w)));
-      var n = mejor + 1;
-      if (mejor !== activa) { activa = mejor; ajustarAlto(); }
-      if (x) x.textContent = n; if (xen) xen.textContent = n;
-      for (var i = 0; i < puntos.length; i++) puntos[i].classList.toggle("activo", i === mejor);
-    }
-    hojeo.addEventListener("scroll", function () {
-      if (asentTimer) clearTimeout(asentTimer);
-      asentTimer = setTimeout(contarAlAsentar, 120);
-    }, { passive: true });
-    if ("onscrollend" in window) hojeo.addEventListener("scrollend", contarAlAsentar);
+    // D12, tercera vuelta: el contador ya no se deriva del
+    // scroll en ninguna forma (ni offsetLeft ni round): los
+    // toques interiores mueven scrolls internos y el número
+    // saltaba sin hojear. Vive en irA/pintarContador y en
+    // ningún otro sitio; esta línea lo sincroniza al nacer.
+    pintarContador();
   })();
 
   // CAPÍTULOS HOJEABLES (16 dic 2026, filosofía anti-muros: un

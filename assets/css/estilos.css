@@ -4359,3 +4359,14 @@ html[data-tema="oscuro"] .ev-escuchar{background:#0B3A45}
   .datos-tabla tbody td.dt-val, .datos-tabla tbody td.dt-var { padding-left: .45rem; }
   #mancheta-fecha, #mancheta-fecha-en { display: block; white-space: nowrap; margin-top: .15rem; }
 }
+
+/* D9, resto (21 dic 2026, re-verificación en dispositivo): con
+   layout automático las celdas nowrap empujaban la tabla más
+   allá del borde y el botón Detalle quedaba medio fuera,
+   tapando la variación. Con table-layout:fixed los % mandan
+   de verdad y ningún contenido puede desbordar la retícula. */
+@media (max-width: 620px) {
+  .datos-tabla { table-layout: fixed; width: 100%; }
+  .datos-tabla td.dt-val { overflow-wrap: anywhere; }
+  .datos-tabla td.dt-hora { white-space: nowrap; font-size: .82rem; }
+}

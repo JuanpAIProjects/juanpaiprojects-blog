@@ -370,7 +370,7 @@
   // check-en-vivo valida además el archivo entero.
   function urlSana(u) {
     u = String(u || "");
-    if (u === "del-dia.html" || u === "/del-dia.html") return "/nota-del-dia";
+    if (u === "del-dia.html" || u === "/del-dia.html") return "nota-del-dia";
     return u;
   }
 
@@ -451,8 +451,16 @@
     }
     btnAvisos.addEventListener("click", function () {
       if (esIOS() && !instalada()) {
+        // D31, tercera vuelta: la nota ya traía ese texto de
+        // fábrica en iPhone y el toque «no hacía nada» visible;
+        // ahora el toque ABRE los pasos y los TRAE a la vista,
+        // igual que el botón de instalar.
         mostrarNota("En iPhone los avisos se activan desde el blog ya instalado: primero agrégalo a tu pantalla de inicio con los pasos de arriba y ábrelo desde ahí.");
-        if (pasos) pasos.hidden = false;
+        if (pasos) {
+          pasos.hidden = false;
+          pasos.open = true;
+          pasos.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
         return;
       }
       if (Notification.permission === "denied") {
@@ -461,13 +469,26 @@
       }
       btnAvisos.disabled = true;
       btnAvisos.textContent = "Activando…";
+      // Vigilante D31: si la activación no asienta en 6 s (un
+      // navegador in-app puede colgar la promesa sin resolver ni
+      // rechazar), el botón se libera y la nota lo dice a la vista:
+      // ningún toque queda mudo.
+      var vigilante = setTimeout(function () {
+        if (btnAvisos.textContent === "Activando…") {
+          btnAvisos.disabled = false;
+          btnAvisos.textContent = "No se pudo activar; toca para intentarlo de nuevo";
+          mostrarNota("La activación no respondió en este navegador. Toca el botón de nuevo; si sigue sin responder, abre el blog en tu navegador principal.");
+        }
+      }, 6000);
       registroSW().then(function (reg) {
         if (!reg) throw new Error("sin-sw");
         return suscribir(reg);
       }).then(function () {
+        clearTimeout(vigilante);
         btnAvisos.textContent = "Listo: avisos activados";
         mostrarNota("Te llegará un aviso con cada post nuevo. Sin spam: solo publicaciones del blog.");
       }).catch(function (e) {
+        clearTimeout(vigilante);
         btnAvisos.disabled = false;
         btnAvisos.textContent = "No se pudo activar; toca para intentarlo de nuevo";
         if (e && e.message === "permiso-denegado") {
