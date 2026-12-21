@@ -851,7 +851,21 @@
     [/^\s*Descargos\s*$/g, "Disclaimers"],
     [/^\s*Términos del examen de pago\s*$/g, "Terms of the paid exam"],
     [/^\s*Publicado\s*$/g, "Published"],
-    [/^\s*Conoce JUANPAI\s*$/g, "Meet JUANPAI"]
+    [/^\s*Conoce JUANPAI\s*$/g, "Meet JUANPAI"],
+    // A4-e (21 dic 2026, tanda 6): la lista corta de la firma —
+    // el <em> del h1 parte el titular y «negocio» quedaba solo,
+    // capítulos, voto, tabla semanal y el formulario de examen.
+    [/^\s*negocio\s*$/g, "business"],
+    [/^\s*Tus 10\s*$/g, "Your 10"],
+    [/^\s*Capítulo anterior\s*$/g, "Previous chapter"],
+    [/^\s*Capítulo siguiente\s*$/g, "Next chapter"],
+    [/^\s*Tu voto antes de la tesis\s*$/g, "Your vote before the thesis"],
+    [/^\s*Paso\s*$/g, "Pass"],
+    [/^\s*Tu convicción:\s*$/g, "Your conviction:"],
+    [/^\s*Fecha\s*$/g, "Date"],
+    [/^\s*Empresa\s*$/g, "Company"],
+    [/^\s*Reporte\s*$/g, "Report"],
+    [/^\s*Empresa o ticker\s*$/g, "Company or ticker"]
   ];
   function actual() {
     try {
@@ -911,7 +925,8 @@
     "Enlaces del pie": "Footer links",
     "Seguimiento a 30 y 90 días": "Follow-up at 30 and 90 days",
     "Busca por significado en el archivo": "Search the archive by meaning",
-    "Buscar": "Search"
+    "Buscar": "Search",
+    "Términos del examen de pago": "Paid exam terms"
   };
   function aplicarAtributos(lang) {
     document.querySelectorAll("[aria-label], [title]").forEach(function (el) {
@@ -943,7 +958,7 @@
       pendiente = true;
       setTimeout(function () {
         pendiente = false;
-        if (actual() === "en") aIngles();
+        if (actual() === "en") { aIngles(); aplicarAtributos("en"); }
       }, 120);
     });
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
