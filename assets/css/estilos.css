@@ -4405,3 +4405,20 @@ pre code { overflow-wrap: normal; }
   .hojeo-punto { width: 16px; }
 }
 .pie { padding-bottom: 1.6rem; }
+
+/* DÉCIMA VUELTA (21 dic 2026, firma de dispositivo): la
+   columna de la hora NO puede ir en % — su contenido (hora +
+   botón Detalle de 1.65rem) tiene un mínimo físico (~4.9rem,
+   como mandaba el diseño original) y al 14% (~48 px) el botón
+   nacía cortado por el borde en TODAS las filas. Y la
+   variación iba en nowrap: «+0.2% en el mes» se desbordaba de
+   su columna y el botón la tapaba. Ahora la hora va en rem
+   fijo, la variación envuelve dentro de su columna, y el
+   resto se reparte entre indicador, valor y variación. */
+@media (max-width: 620px) {
+  .datos-tabla thead th:nth-child(1) { width: auto; }
+  .datos-tabla thead th:nth-child(2) { width: 24%; }
+  .datos-tabla thead th:nth-child(3) { width: 22%; }
+  .datos-tabla thead th:nth-child(4) { width: 5.2rem; }
+  .datos-tabla td.dt-var { white-space: normal; overflow-wrap: anywhere; }
+}

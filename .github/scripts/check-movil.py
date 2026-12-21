@@ -281,8 +281,9 @@ if "hojeo-ind" in (leer("index.html") or ""):
     _pos_ellipsis = _css_est.find("text-overflow: ellipsis", _css_est.find(".dt-etq { display: block"))
     _cola = _css_est[_pos_ellipsis:] if _pos_ellipsis >= 0 else ""
     if not (re.search(r"\.dt-etq\s*\{[^}]*white-space:\s*normal", _cola)
-            and re.search(r"\.datos-tabla thead th:nth-child\(2\)\s*\{[^}]*width:\s*\d+%", _cola)):
-        critico("portada", "tabla", "la regla efectiva (última) de .datos-tabla/.dt-etq no envuelve la etiqueta ni da columnas en %: se trunca y las cifras se pegan")
+            and re.search(r"\.datos-tabla thead th:nth-child\(4\)\s*\{[^}]*width:\s*[5-9](?:\.\d+)?rem", _cola)
+            and re.search(r"\.dt-var\s*\{[^}]*white-space:\s*normal", _cola)):
+        critico("portada", "tabla", "la regla efectiva (última) de la tabla no cumple D9: etiqueta que envuelve, columna de hora en rem >=5 (su botón tiene mínimo físico; en % nace cortado) y variación que envuelve (en nowrap se desborda y el botón la tapa)")
     # D12: el contador del hojeo es función pura del scroll
     # (round(scrollLeft/ancho)); la derivación por offsetLeft está
     # prohibida: mentía con los toques interiores.
