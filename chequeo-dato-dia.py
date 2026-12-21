@@ -9,10 +9,16 @@ la apertura, En desarrollo, Hoy en…, la pieza principal, el breaking).
 Si el dato es «quién reportó y cuánto», es noticia: va en Mercados o no va.
 
 Uso:
-  python3 chequeo-dato-dia.py [fecha] [--dato-json ruta]
+  python3 chequeo-dato-dia.py [fecha] [--archivo]
 Sin fecha usa la de del-dia.json. Sale 0 si APRUEBA, 1 si REPRUEBA.
 Cruza las entidades del dato contra: posts.json del día, en-desarrollo.json,
 ultima-hora.json, temas-hoy.json, mercado.json y termometros.json.
+
+ESTÁNDAR WOW (21 dic 2026): la puerta cubre Dato Y ¿Sabías? — prohíbe el
+movimiento de mercados de la sesión (índice + puntos/%), el dato de
+calendario genérico (solsticio, «día más corto», «hoy es el día de…»),
+la repetición de tema entre Dato y ¿Sabías? del mismo día y el reciclaje
+contra el día anterior del archivo.
 """
 import json, re, sys, unicodedata
 from pathlib import Path
@@ -26,6 +32,7 @@ STOP = {
     "También", "Según", "No", "Ya", "Lo", "Le", "Se", "Es", "Son", "Fue", "Han",
     "Dato", "Día", "Año", "Años", "Mes", "Semana", "Viernes", "Sábado", "Domingo",
     "Lunes", "Martes", "Miércoles", "Jueves", "Estados", "Nueva", "York",
+    "Cada", "Sabías", "Fue", "Era", "Son", "Hay", "Esa", "Ese", "Esto", "Eso",
 }
 
 # Escenarios genéricos: aparecen en cualquier superficie sin ser protagonista.
@@ -94,16 +101,18 @@ def superficies(fecha):
         out["ultima-hora.json (breaking)"] = uh.get("titulo", "")
     th = cargar("temas-hoy.json") or {}
     piezas = []
-    for tema, arr in (th.get("temas") or {}).items():
-        # Formato vigente: {temas:{id:{piezas:[…]}}} — contrato del pintor
-        # pintarDesdeTemasHoy; se tolera el viejo {temas:{id:[…]}}.
-        # Mismo patrón que validar-temas-hoy.py. Puerta de no-regresión:
-        # `python3 chequeo-dato-dia.py` contra el temas-hoy.json vigente
-        # debe dar veredicto (APRUEBA/REPRUEBA), nunca AttributeError.
-        lista = (arr.get("piezas") or []) if isinstance(arr, dict) else (arr or [])
-        for it in lista:
+    # Contrato «Hoy en…» vigente: {temas:{id:{piezas:[{titulo,…}]}}};
+    # se acepta también el formato viejo {temas:{id:[{titulo,…}]}}.
+    # (El lector viejo reventaba con AttributeError sobre este formato los
+    # días 19–21 dic 2026: la puerta quedaba muerta y el dato se verificaba
+    # a mano. Corregido el 21 dic 2026.)
+    for tema, val in (th.get("temas") or {}).items():
+        arr = val.get("piezas", []) if isinstance(val, dict) else val
+        for it in arr or []:
             if isinstance(it, dict):
                 piezas.append(it.get("titulo", ""))
+            elif isinstance(it, str):
+                piezas.append(it)
     if piezas:
         out["temas-hoy.json (Hoy en…)"] = " · ".join(piezas)
     mer = cargar("mercado.json") or {}
@@ -119,18 +128,106 @@ def superficies(fecha):
     return {k: norm(v) for k, v in out.items() if v.strip()}
 
 
-def evaluar(dato, fecha):
-    texto_dato = f"{dato.get('tema','')} — {dato.get('texto','')}"
+# PUERTA WOW (21 dic 2026, orden de Juanpa tras el Dato del Nasdaq en puntos
+# y el ¿Sabías? del solsticio): el Dato y el ¿Sabías? son curiosidades WOW
+# verificadas — jamás la noticia/movimiento de mercados del día ni el dato
+# de calendario genérico.
+PATRON_MERCADO_SESION = re.compile(
+    r"(nasdaq|s&p|dow jones|\bipc\b|composite|índice|indice)[^.;]{0,120}?"
+    r"(\d[\d.,]*\s*(puntos|%|por ciento)|puntos|sesion|sesión|al cierre|"
+    r"sum[óo]|gan[óo]|perdi[óo]|subi[óo]|baj[óo]|cerr[óo])|"
+    r"(\d[\d.,]*\s*(puntos|%|por ciento))[^.;]{0,120}?"
+    r"(nasdaq|s&p|dow jones|\bipc\b|composite|índice|indice)",
+    re.IGNORECASE,
+)
+PATRON_CALENDARIO_CHAFA = re.compile(
+    r"(solsticio|equinoccio|d[íi]a m[áa]s corto|d[íi]a m[áa]s largo|"
+    r"hoy es el d[íi]a (mundial|internacional|de|del)\b|"
+    r"primer d[íi]a de (primavera|verano|oto[ñn]o|invierno)|"
+    r"menos horas de luz|m[áa]s horas de luz)",
+    re.IGNORECASE,
+)
+
+PALABRAS_VACIAS = {
+    "sobre", "entre", "desde", "hasta", "donde", "cuando", "porque", "tambien",
+    "también", "segun", "según", "contra", "durante", "primer", "primera",
+    "primero", "mundo", "empresa", "historia", "propia", "mismo", "misma",
+    "antes", "despues", "después", "cada", "cada día", "años", "ano", "año",
+    "hace", "hecho", "parte", "forma", "todos", "todas", "otros", "otras",
+}
+
+
+def palabras_contenido(texto):
+    out = set()
+    for w in re.findall(r"[a-záéíóúñ]{5,}", norm(texto)):
+        if w not in PALABRAS_VACIAS:
+            out.add(w)
+    return out
+
+
+def evaluar_bloque(bloque, etiqueta, fecha, superficies_txt):
+    texto = f"{bloque.get('tema','')} — {bloque.get('texto','')}"
     motivos = []
-    if PATRON_NOTICIA.search(texto_dato):
-        motivos.append("patrón-noticia: el dato narra un reporte/consenso («quién reportó y cuánto») — eso es noticia, va en Mercados o no va")
-    ents = entidades(texto_dato)
-    for fuente, texto_sup in superficies(fecha).items():
+    if PATRON_NOTICIA.search(texto):
+        motivos.append(f"{etiqueta}: patrón-noticia: narra un reporte/consenso («quién reportó y cuánto») — eso es noticia, va en Mercados o no va")
+    if PATRON_MERCADO_SESION.search(texto):
+        motivos.append(f"{etiqueta}: movimiento de mercados de la sesión (índice con puntos/%/sesiones) — eso ya lo cubren La Previa y el breaking; el Dato/¿Sabías? es una curiosidad WOW, no la nota de mercados del día")
+    if PATRON_CALENDARIO_CHAFA.search(texto):
+        motivos.append(f"{etiqueta}: dato de calendario genérico (solsticio, «día más corto», «hoy es el día de…») sin giro real — prohibido por el estándar WOW del 21 dic 2026")
+    ents = entidades(texto)
+    for fuente, texto_sup in superficies_txt.items():
         for e in sorted(ents):
             if e in GENERICOS:
                 continue
             if norm(e) in texto_sup:
-                motivos.append(f"protagonista duplicado: «{e}» ya es protagonista/tema en {fuente}")
+                motivos.append(f"{etiqueta}: protagonista duplicado: «{e}» ya es protagonista/tema en {fuente}")
+    return motivos
+
+
+def evaluar(dato, fecha):
+    return evaluar_bloque(dato, "dato", fecha, superficies(fecha))
+
+
+def evaluar_nota(deldia):
+    """Puerta completa de La Nota: Dato + ¿Sabías?, entre sí y contra ayer."""
+    fecha = deldia.get("fecha", "")
+    sup = superficies(fecha)
+    motivos = []
+    dato = deldia.get("dato", {}) or {}
+    sabias = deldia.get("sabias", {}) or {}
+    if dato:
+        motivos += evaluar_bloque(dato, "dato", fecha, sup)
+    if sabias:
+        motivos += evaluar_bloque(sabias, "sabías", fecha, sup)
+    if dato and sabias:
+        t_dato = f"{dato.get('tema','')} {dato.get('texto','')}"
+        t_sab = f"{sabias.get('tema','')} {sabias.get('texto','')}"
+        ents_comunes = (entidades(t_dato) & entidades(t_sab)) - GENERICOS
+        if ents_comunes:
+            motivos.append(f"dato y ¿sabías? comparten protagonista/tema: {sorted(ents_comunes)} — territorios distintos el mismo día")
+        comunes = palabras_contenido(t_dato) & palabras_contenido(t_sab)
+        if len(comunes) >= 4:
+            motivos.append(f"dato y ¿sabías? comparten tema (palabras comunes: {sorted(comunes)[:6]}) — deben ser curiosidades distintas")
+    # Contra ayer (del-dia-archivo.json): mismo hecho/entidad = reciclaje.
+    arch = cargar("del-dia-archivo.json") or {}
+    dias = sorted((d for d in arch.get("dias", []) if d.get("fecha", "") < fecha),
+                  key=lambda d: d.get("fecha", ""))
+    if dias:
+        ayer = dias[-1]
+        for clave, bloque in (("dato", dato), ("sabias", sabias)):
+            if not bloque:
+                continue
+            previo = ayer.get(clave, {}) or {}
+            if not previo:
+                continue
+            t_hoy = f"{bloque.get('tema','')} {bloque.get('texto','')}"
+            t_ayer = f"{previo.get('tema','')} {previo.get('texto','')}"
+            ents_comunes = (entidades(t_hoy) & entidades(t_ayer)) - GENERICOS
+            if ents_comunes:
+                motivos.append(f"{clave}: repite protagonista de ayer ({ayer.get('fecha')}): {sorted(ents_comunes)}")
+            comunes = palabras_contenido(t_hoy) & palabras_contenido(t_ayer)
+            if len(comunes) >= 5:
+                motivos.append(f"{clave}: demasiado parecido al de ayer ({ayer.get('fecha')}): palabras comunes {sorted(comunes)[:6]}")
     return motivos
 
 
@@ -144,17 +241,19 @@ def main():
         if not dia:
             print(f"SIN ENTRADA en del-dia-archivo.json para {fecha}")
             return 2
-        dato = dia["dato"]
-    else:
-        dato = deldia.get("dato", {})
-    motivos = evaluar(dato, fecha)
+        deldia = dia
+    dato = deldia.get("dato", {})
+    sabias = deldia.get("sabias", {})
+    motivos = evaluar_nota(deldia)
     print(f"Dato del día {fecha}: «{dato.get('tema','')}»")
+    if sabias:
+        print(f"¿Sabías? {fecha}: «{sabias.get('tema','')}»")
     if motivos:
         print("REPRUEBA:")
         for m in motivos:
             print(f"  - {m}")
         return 1
-    print("APRUEBA: sin duplicación con las superficies del día y sin patrón-noticia.")
+    print("APRUEBA: curiosidad WOW sin duplicación, sin movimiento de mercados de la sesión, sin calendario chafa y sin repetir ayer.")
     return 0
 
 
