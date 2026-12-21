@@ -1019,6 +1019,24 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .recibo-tabla { border-collapse: collapse; width: 100%; overflow-wrap: break-word; }
 .recibo-tabla th, .recibo-tabla td { overflow-wrap: break-word; }
 @media (max-width: 620px) {
+  /* D9 + D29 resto (21 dic 2026, re-verificación en dispositivo):
+     (a) la pastilla del hojeo no cabe a 390 (flechas + texto + 8
+     puntos ≈ 474px): los puntos salen en móvil — quedan la flecha
+     y el contador, que es lo que se toca — y el texto va flex:none
+     con su nowrap: «Page 1 / of 8» ya no se parte.
+     (b) la tabla de datos: sus columnas fijas (9+7.5+4.9rem) suman
+     más que el ancho útil y la etiqueta caía a una rendija (se
+     truncaba) con valor y variación pegados; a ≤620 las columnas
+     van en % que sí caben, la etiqueta envuelve por espacios y las
+     cifras llevan aire a la izquierda. */
+  .hojeo-puntos { display: none; }
+  .hojeo-txt { flex: none; }
+  .datos-tabla thead th:nth-child(1) { width: 38%; }
+  .datos-tabla thead th:nth-child(2) { width: 28%; }
+  .datos-tabla thead th:nth-child(3) { width: 20%; }
+  .datos-tabla thead th:nth-child(4) { width: 14%; }
+  .dt-etq { overflow-wrap: normal; }
+  .datos-tabla tbody td.dt-val, .datos-tabla tbody td.dt-var { padding-left: .45rem; }
   .hero { padding: 2.2rem 0 1.6rem; }
   /* D29 (20 dic 2026): el indicador del hojeo no se parte en dos
      líneas («Page 1 / OF 8») y los Detalle no desbordan su tarjeta. */

@@ -257,6 +257,26 @@ for ruta in sorted(_glob.glob(os.path.join(ROOT, "**/*.html"), recursive=True)):
     if "<header" in h and "buscador-lupa" not in h:
         critico(rel, "cromo", "cabecera sin la lupa Buscar")
 
+# (7) PASTILLA DEL HOJEO Y TABLA DE DATOS (21 dic 2026, D9/D29 en
+# re-verificación de dispositivo): a ≤620 la pastilla esconde los
+# puntos o el texto no cabe (se partía en dos líneas), y las
+# columnas de .datos-tabla van en % — en rem sumaban más que el
+# ancho útil y la etiqueta se truncaba con las cifras pegadas.
+_css_est = ""
+for _c in ("assets/css/estilos.css",):
+    _t = leer(_c)
+    if _t:
+        _css_est += _t
+_m620 = " ".join(re.findall(r"@media \(max-width: ?620px\) \{(.*?)\n\}", _css_est, re.S)) + " " + \
+        " ".join(re.findall(r"@media \(max-width: ?620px\) \{(.*?)\}\s*\}", _css_est, re.S))
+_bloque620 = _css_est[_css_est.find("@media (max-width: 620px)"):]
+_bloque620 = _bloque620[:_bloque620.find("@media (min-width")] if "@media (min-width" in _bloque620 else _bloque620
+if "hojeo-ind" in (leer("index.html") or ""):
+    if not re.search(r"\.hojeo-puntos\s*\{[^}]*display:\s*none", _bloque620):
+        critico("portada", "hojeo", "la pastilla del hojeo no esconde los puntos a ≤620: no cabe y el contador se parte")
+    if not re.search(r"\.datos-tabla thead th:nth-child\(2\)\s*\{[^}]*width:\s*\d+%", _bloque620):
+        critico("portada", "tabla", "las columnas de .datos-tabla no van en % a ≤620: la etiqueta se trunca y las cifras se pegan")
+
 print(f"check-movil: {len(SUPERFICIES)} superficies · {len(fallos)} fallos")
 for sup, clase, msg in fallos:
     print(f"  CRÍTICO [{sup} · {clase}]: {msg}")
