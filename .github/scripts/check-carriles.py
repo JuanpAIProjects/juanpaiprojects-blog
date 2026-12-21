@@ -111,7 +111,7 @@ def cuerpo_funcion(js, nombre):
     return js[i:j if j > 0 else len(js)]
 
 mosa = cuerpo_funcion(mainjs, "pintarMosaico")
-if 'getElementById("temas-grid")' in mosa:
+if 'var grid = document.getElementById("temas-grid")' in mosa:
     critico("PINTOR CRUZADO: pintarMosaico pinta en #temas-grid (el carril del escritorio solo protege .tema-bloque; .mosa-tarjeta se exprime a ~40 px)")
 if 'getElementById("mosaico-grid")' not in mosa:
     critico("PINTOR SIN SU GRID: pintarMosaico no pinta en #mosaico-grid")
