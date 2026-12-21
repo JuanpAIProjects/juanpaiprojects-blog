@@ -113,9 +113,9 @@ for l in d.get("linea", []):
     # y la corrida entera cayó por un falso positivo. Además de la
     # lista, cuenta como verbo un infinitivo (-ar/-er/-ir) o una
     # 3.ª persona plural (-an/-en) de 6+ letras en el titular.
-    _flex = any(re.search(r"(ar|er|ir)$", w) or
-                (len(w) >= 6 and re.search(r"(an|en)$", w))
-                for w in re.findall(r"[a-záéíóúñ]+", _tl))
+    _flex = any(_re.search(r"(ar|er|ir)$", w) or
+                (len(w) >= 6 and _re.search(r"(an|en)$", w))
+                for w in _re.findall(r"[a-záéíóúñ]+", _tl))
     if not any(v in _tl for v in _VERBOS) and not _flex:
         errores.append(f"línea con titular-fragmento (sin verbo): {l.get('titulo')!r}")
 for l in d.get("linea", []):
