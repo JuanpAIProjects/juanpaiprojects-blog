@@ -1,282 +1,283 @@
 {
- "generado": "2026-12-20",
- "hora": "16:57",
- "sesion": "2026-12-18",
+ "generado": "2026-12-21",
+ "hora": "16:15",
+ "sesion": "2026-12-21",
  "mercadosCerrados": true,
- "rotulo": "Última sesión cerrada: 2026-12-18",
+ "rotulo": "Última sesión cerrada: 2026-12-21",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 43 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 39 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "MOS",
-   "nombre": "Mosaic Co",
-   "precio": 21.41,
-   "variacion_dia_pct": 3.83,
-   "volumen": 106586200,
-   "volumen_promedio_20d": 7951375,
-   "volumen_relativo": 13.4,
+   "simbolo": "VKTX",
+   "nombre": "Viking Therapeutics, Inc.",
+   "precio": 28.03,
+   "variacion_dia_pct": -27.72,
+   "volumen": 18871788,
+   "volumen_promedio_20d": 5166642,
+   "volumen_relativo": 3.65,
    "sparkline": [
-    20.87,
-    20.84,
-    20.88,
-    20.62,
-    21.41
+    40.13,
+    39.15,
+    39.84,
+    38.78,
+    28.03
    ],
-   "score": 63.04,
+   "score": 90.7,
    "listas": [
-    "most_actives"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.83% en la sesión, con volumen de 13.4× su promedio de 20 días.",
-    "fuente": "marketscreener.com",
-    "url": "https://news.google.com/rss/articles/CBMiowJBVV95cUxNT0pIREY5cjRVUXNDbGlDRDQyc3JLSk1JanN0bU5ObzRIUlU0cWtNX240Z0Y3QmJDMzVaNm5xM1M2UjBwMTFjYlFCc1JLa20wNnYxRFZUeTIwV3RUb2dEc0ZtdEtNVE1sVXpnUTVOVUNMQmpaV3FMS2VIczEwbm9IYi10M3V6LVNTSjBKeHVJdmVkWTVGcU00eWFfZHJLaXlpSlNQUWVrVWcxVTRIdGxwOWlpdXdjRHY4NldRZWxBNWpUc1pqMXg2b3VoVU9rY0lqYzJ4TDdTSVMzV3duZkZ2T3pyRkVNNy1DY1U3QTg2MVcycHJsSjVDMzkzMkVmYUFIZDF6T01mLVV6bGg2bUtzdHhmR1g1NHkwU0p4ZEV1NWZBelE?oc=5"
+    "texto": "CERO: CERo Therapeutics Holdings Inc. filed SEC Form 8-K: Leadership Update - Quantisnow",
+    "fuente": "Quantisnow",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPX3JEVmtnRUREM2ltc2dQamtCdVVpSUMxX1R6Q2l6aXpvcmNQQmdOWGRLcVBVUWFZRGdKbnptbFlISG5TWTItUnlSUkpncWdLd3pFWVFHQTZ1WEw1SDh5S1FwWU04MTZsemdEVGZCUzZMSzdRZXVUeVZ1T18zMEh4ejViVGhXQWx2Y01ZRUFoLTNnWEppaTRPRzh2aG9mYm14czJ1dFF2NUliNlZmb2dJ?oc=5"
    },
-   "que_hace": "Mosaic Co: empresa del sector de industria química que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Biotecnológica que desarrolla tratamientos contra la obesidad y enfermedades metabólicas."
   },
   {
    "rango": 2,
-   "simbolo": "BB",
-   "nombre": "BlackBerry Ltd",
-   "precio": 12.72,
-   "variacion_dia_pct": 8.63,
-   "volumen": 66746100,
-   "volumen_promedio_20d": 13309875,
-   "volumen_relativo": 5.01,
+   "simbolo": "XE",
+   "nombre": "X-Energy, Inc.",
+   "precio": 10.39,
+   "variacion_dia_pct": 9.25,
+   "volumen": 24689883,
+   "volumen_promedio_20d": 8522663,
+   "volumen_relativo": 2.9,
    "sparkline": [
-    10.66,
-    11.16,
-    11.44,
-    11.71,
-    12.72
+    8.64,
+    8.3,
+    8.78,
+    9.51,
+    10.39
    ],
-   "score": 57.79,
+   "score": 63.84,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 8.63% en la sesión, con volumen de 5.0× su promedio de 20 días.",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQV190aUotWnI5bEV1UUw0TnNkNkZfbktXenFNOG5wRDk0Y2x4aExEX216aTUwUjZfR2lOZ2ZGbVhNbWxkSG1POTdRUlhJMy1sdzctQkdkX2dMMmhhWHZzQWRXM0RwUnU0M242dDNpLWNnTEh0SlFkcUlBQVF0dkotdEhRcGpIV2tTc25OY3VSR2hfaDBZcFNVU3E0VUhMck8wQlVqSFUxanZEa01DV3ZQN3JSSExwZEVKazRqeFJyN09YLVZyc0VLTHY1WXhPQnlDSWVWMG56bGw?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 9.25% en la sesión, con volumen de 2.9× su promedio de 20 días.",
+    "fuente": "StreetInsider",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZ3hCdDlhUEJhWm9aRDB1ZDNVSFd3cWNnbmlBa0syUzV1VGUtbEFlVXRwZEZvOVBHR2JVaG5abGw1R0FyRFBjX0s2eUZVbDhVbUZzYjBRY0d5OXNYaWFiMllwSU9tUjcxTFdfYjFkM01hMkYwa1RKZFhiaHVUUHlHVzlBOWlETnVzeS1hc1kzbnJEQUtNbWxmTmIycDZMZktCbU5CRHBxMWhneTl1SWM5WHBGam9PcTF3bjdYV2J3?oc=5"
    },
-   "que_hace": "BlackBerry Ltd: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
+   "que_hace": "X-Energy, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 3,
-   "simbolo": "GM",
-   "nombre": "General Motors Co",
-   "precio": 85.1,
-   "variacion_dia_pct": 2.08,
-   "volumen": 75829700,
-   "volumen_promedio_20d": 6682265,
-   "volumen_relativo": 11.35,
+   "simbolo": "BBWI",
+   "nombre": "Bath & Body Works, Inc.",
+   "precio": 13.92,
+   "variacion_dia_pct": -7.32,
+   "volumen": 11979161,
+   "volumen_promedio_20d": 7377747,
+   "volumen_relativo": 1.62,
    "sparkline": [
-    83.2,
-    80.89,
-    82.55,
-    83.37,
-    85.1
+    14.95,
+    14.77,
+    14.37,
+    15.02,
+    13.92
    ],
-   "score": 57.41,
+   "score": 47.59,
    "listas": [
-    "most_actives"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 2.08% en la sesión, con volumen de 11.3× su promedio de 20 días.",
-    "fuente": "Kotak Neo",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1aS2p2NzIwb1RQTzFFVS16WUUtcXhkTVhQYWNkMWxIT0g2Nk5wTEtXRjlzTzdrZTVVNU1sSDVxOTN3ZXJWTUtBcmNZMER0QmRiQUkzWno5NERsRGVsdGZtRnhTRk5XanlsQ1ZzN3UwQ004Um5hOXdwYQ?oc=5"
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 7.32% en la sesión, con volumen de 1.6× su promedio de 20 días.",
+    "fuente": "Quiver Quantitative",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnVjR0MwbTdFRThubDV3U1AtYXk3Q2dvZTlBZ3NBV29xRUVJUTJCMHVydnNoMzhSSTM5WEtyYTc1cUx0YVRERmNyUEh3LU9UX0h5ZlNaSk9aMTFkUk5xQzFzUEQydVRTblhjdU9QWHNaQi1iSElsQnlkSlpMUFRJVkgzN3hVT2R6bVZRYmxTOGZHWlVEak1VNWJOd3hGWEw1N2dCRlpUR0J3SXVBQkFtTmFJejlwZjA?oc=5"
    },
-   "que_hace": "General Motors Co: empresa del sector de industria automotriz que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Bath & Body Works, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 4,
-   "simbolo": "AAPL",
-   "nombre": "Apple Inc.",
-   "precio": 337.76,
-   "variacion_dia_pct": 2.75,
-   "volumen": 146100300,
-   "volumen_promedio_20d": 44195555,
-   "volumen_relativo": 3.31,
+   "simbolo": "CHWY",
+   "nombre": "Chewy, Inc.",
+   "precio": 28.1,
+   "variacion_dia_pct": 6.8,
+   "volumen": 13575146,
+   "volumen_promedio_20d": 12370416,
+   "volumen_relativo": 1.1,
    "sparkline": [
-    332.67,
-    327.68,
-    326.57,
-    328.73,
-    337.76
+    26.1,
+    25.53,
+    25.69,
+    26.31,
+    28.1
    ],
-   "score": 45.5,
+   "score": 39.99,
    "listas": [
-    "most_actives"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 2.75% en la sesión, con volumen de 3.3× su promedio de 20 días.",
-    "fuente": "The Motley Fool",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPV3ZPS1BrbDRuNWxsczRWaTNDNzF4V1lWdEUzQXRLaXlkMXI4SWVIZjU5YjF4MGhHMmFIQTVHRGFHQVpPdVN0YlBjaEc3eTd0aE1qOXBaYndYaVF4eGlaM0xydVdjMWJMdDRZcVZ6M21VUmJ2SXRzajlfeXJiSXZWQmlTUkhHeFBjZVZwSFZpWmptNFQ2eTVEZWpPckI1NGs3NmxjY2V0ZTJ5UkJMYjNRQlRqSV9UOVpBVWVTSFZLYTgwdnlFemVYaQ?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 6.80% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "fuente": "kalkine.com",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPS1I1VFJpRjR5ZG56X2t2UXQtSUhYYW9EcFc5cHFpR0lXQlV6RmEtNHQyeWhoMmxtR19KMnpNNnp0d1JSRm9wMlBMM21oYWhYc2lwLXAydVpoM0tUOXAwbjRYclF1cmQ1YzJfSnJjWkFuYXV2UnptbnlicF9lVzRINWJ1QjRIeTR2SUNIMWtXdkdtT29VbjZCanB2Wll5UFczY2J2dV9aVW5iUEtTQ2szbG9JenN1M2p0ZVIzbWFkOXVQQ3I3LXFRQUsyU190V2ExWHJYenU2OA?oc=5"
    },
-   "que_hace": "Vende el iPhone y un ecosistema de servicios (App Store, iCloud, Apple Music) a más de dos mil millones de dispositivos."
+   "que_hace": "Chewy, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 5,
-   "simbolo": "RHP",
-   "nombre": "Ryman Hospitality Properties Inc",
-   "precio": 125.45,
-   "variacion_dia_pct": -6.2,
-   "volumen": 1943300,
-   "volumen_promedio_20d": 594635,
-   "volumen_relativo": 3.27,
+   "simbolo": "WULF",
+   "nombre": "TeraWulf Inc.",
+   "precio": 10.38,
+   "variacion_dia_pct": -7.65,
+   "volumen": 37966564,
+   "volumen_promedio_20d": 50158089,
+   "volumen_relativo": 0.76,
    "sparkline": [
-    135.65,
-    133.04,
-    128.38,
-    133.74,
-    125.45
+    9.21,
+    10.06,
+    10.31,
+    11.24,
+    10.38
    ],
-   "score": 39.79,
+   "score": 37.8,
    "listas": [
+    "most_actives",
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 6.20% en la sesión, con volumen de 3.3× su promedio de 20 días.",
-    "fuente": "extraETF",
-    "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBySDZfbURMRWpBempZX1JiTzNQUERFMmRSS0Z1ZkdxZUxabjhjU0VkZzhaZTQ2LW5OUjYwVG9yRTBBU0pWQ0pZYml6SE12YjJXeUtkb2VDRW5PWHNBbzk0?oc=5"
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 7.65% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "MarketBeat",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPOHpIeHhUb2lKcE9VS3hqUzlDZktoX0RhWWgxXzdPVUtVUkpoeTNPelZqaHVOY0pSSFc3TThHckhzdFBoeWVwTHNjUUVvSjdFbm8zcTZSdkdHVmVCTTRVaVlLSFhvV3ptUXMybU9JRHBjZEtaLVRfaDdTSmU3aGlZamZqY3k3VE94ck9XaHpjUWFndGJ5bEs4TTNKNTVqLThraTNhQ0twOFVPaGFVTVg2OHF2aHJ3NlpqeGhaR0kxNlZPYzdGQVE?oc=5"
    },
-   "que_hace": "Ryman Hospitality Properties Inc: empresa del sector de bienes raíces que cotiza en bolsa en Estados Unidos."
+   "que_hace": "TeraWulf Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 6,
-   "simbolo": "CORZ",
-   "nombre": "Core Scientific Inc",
-   "precio": 11.96,
-   "variacion_dia_pct": 8.24,
-   "volumen": 22757400,
-   "volumen_promedio_20d": 16272765,
-   "volumen_relativo": 1.4,
+   "simbolo": "PFE",
+   "nombre": "Pfizer Inc.",
+   "precio": 26.11,
+   "variacion_dia_pct": 1.24,
+   "volumen": 41407192,
+   "volumen_promedio_20d": 38778889,
+   "volumen_relativo": 1.07,
    "sparkline": [
-    10.26,
-    10.41,
-    10.71,
-    11.05,
-    11.96
+    26.59,
+    25.5,
+    26.01,
+    25.79,
+    26.11
    ],
-   "score": 39.25,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 8.24% en la sesión, con volumen de 1.4× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcmdmWWUxVk9ZTk05dUtlZGV5Rk1MdU1EdmtWeGxpMER3dU1oby04N2o2ZExFMmVzRTVwNDEzeDhaMk8yUElXc0s2ZnFQSy14Y1BKcG9UUG5tenlhNkpWaEJZQ2dyVUd0ckxoSlBaNkFrNWxUWmVDRHJXUUE2cWYyV1FZTDhubWpsaU9QcTVWbDliaV9X?oc=5"
-   },
-   "que_hace": "Core Scientific Inc: empresa del sector de tecnología que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
-   "simbolo": "BRVE",
-   "nombre": "Braveheart Bio, Inc.",
-   "precio": 37.07,
-   "variacion_dia_pct": -7.14,
-   "volumen": 1841100,
-   "volumen_promedio_20d": 757275,
-   "volumen_relativo": 2.43,
-   "sparkline": [
-    34.26,
-    31.93,
-    35.24,
-    39.92,
-    37.07
-   ],
-   "score": 37.61,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Braveheart Bio Share News - Latest Updates, Live News & More - scanx.trade",
-    "fuente": "scanx.trade",
-    "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1TZnhNUlp5d3YxeDdkdTFGeTJpLUMyWEhfRGYzZU81QWRpMzhoOVI1empfN1piandDU1lIdUVNRDhyYml1TTBTN3VkLXFzWUFiZ3lNMjk2ZDhWWWpzWE9uR25IOE44LUJo?oc=5"
-   },
-   "que_hace": "Braveheart Bio, Inc.: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 8,
-   "simbolo": "IREN",
-   "nombre": "IREN Limited",
-   "precio": 14.18,
-   "variacion_dia_pct": 7.51,
-   "volumen": 83307800,
-   "volumen_promedio_20d": 84042220,
-   "volumen_relativo": 0.99,
-   "sparkline": [
-    11.54,
-    11.84,
-    12.29,
-    13.19,
-    14.18
-   ],
-   "score": 37.3,
+   "score": 36.52,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 7.51% en la sesión, con volumen de 1.0× su promedio de 20 días.",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQV190aUotWnI5bEV1UUw0TnNkNkZfbktXenFNOG5wRDk0Y2x4aExEX216aTUwUjZfR2lOZ2ZGbVhNbWxkSG1POTdRUlhJMy1sdzctQkdkX2dMMmhhWHZzQWRXM0RwUnU0M242dDNpLWNnTEh0SlFkcUlBQVF0dkotdEhRcGpIV2tTc25OY3VSR2hfaDBZcFNVU3E0VUhMck8wQlVqSFUxanZEa01DV3ZQN3JSSExwZEVKazRqeFJyN09YLVZyc0VLTHY1WXhPQnlDSWVWMG56bGw?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 1.24% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUm14c1B2Vlp0Nm9oZEF0M2FOTEVpU2d2ZkExMm9janBYVk9wOFVKSHMtTndtM0JlREJYVktZcVV2OWkyQWVvV25OTmo2ZjAyOS1EajZQZjZwaTIxUEJjRFRrQks2bEFpc28wcmpiQWRBSkVfc1BEaVpsdmJRUVNFZzd6czg2c2szVGRGenJB?oc=5"
    },
-   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
+   "que_hace": "Pfizer Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 9,
-   "simbolo": "ASTS",
-   "nombre": "AST SpaceMobile, Inc.",
-   "precio": 28.12,
-   "variacion_dia_pct": 8.32,
-   "volumen": 18589800,
-   "volumen_promedio_20d": 15686040,
-   "volumen_relativo": 1.19,
+   "rango": 7,
+   "simbolo": "SPCX",
+   "nombre": "Space Exploration Technologies Corp.",
+   "precio": 151.77,
+   "variacion_dia_pct": -1.45,
+   "volumen": 96590512,
+   "volumen_promedio_20d": 116531411,
+   "volumen_relativo": 0.83,
    "sparkline": [
-    23.43,
-    22.98,
-    23.02,
-    25.96,
-    28.12
+    149.25,
+    147.21,
+    152.41,
+    154.0,
+    151.77
    ],
-   "score": 36.93,
+   "score": 35.06,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 1.45% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZklJa0YxYmd1aDNMbmVCTmViVl9jMHN2em9vTTU5M3JPWlNkRU1JamNlVE52aVctaHU4WG1PZ1YzVFF5NFhJTFUwOGRWSXZfMElkcGw3YUNUckZSbjB0eGlmb1paYjBHd3E2cEV0WDI2c1BpNVUwb3JkZVA2NXlGWTdFV1JuRG5aZXhOOXlURm41MDBMaVVPeGNhV2pVRFE4QzRlNUZ1MXFfcUhwUW9VdnM4TUdQb3FBM2g0UA?oc=5"
+   },
+   "que_hace": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink)."
+  },
+  {
+   "rango": 8,
+   "simbolo": "PBLS",
+   "nombre": "Parabilis Medicines, Inc.",
+   "precio": 38.73,
+   "variacion_dia_pct": 9.38,
+   "volumen": 1704455,
+   "volumen_promedio_20d": 1648584,
+   "volumen_relativo": 1.03,
+   "sparkline": [
+    33.77,
+    34.7,
+    35.54,
+    35.41,
+    38.73
+   ],
+   "score": 34.35,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "ASTS: AST SpaceMobile Inc. filed SEC Form 8-K: Leadership Update - Quantisnow",
-    "fuente": "Quantisnow",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOMXAxb1FsN3dTMDRrbmVrWURDM3haT3NBV0Y0dS1kTnRWUDBKeXFSeVFpTUtSeG5lM0QyS29oQ3U5YURQTzBCb1l3cWt2ZXl0Q21GRVlfWndRMXF4T3FjV2pDSi1RSUs1TE8yeVdReUdGb0RNLWwtUC1Uak1waXRXak1YaDZrRUdON3R5RUdfRkQtTnFuY1FlQzZnS3ZZeWdy?oc=5"
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 9.38% en la sesión, con volumen de 1.0× su promedio de 20 días.",
+    "fuente": "International Business Times Australia",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUkNhUGMzcVJ3WS1jSHNLUm5sXzllZjZLME8wVUdqeXBGYUM4eThQM1NJVmRKN2FoQTdjREotU1FNVkowZ0FYRzF5VnNKeHZTdTdLTVZsTUlOemZkTnNoYmdFMjU1NDUtRHd1QUlnQzBLWVRMVTFsOGJSXzNJS3FjczhleVQ3N1NPaU90NjV0eThmeW1D?oc=5"
    },
-   "que_hace": "Busca dar internet satelital directo a celulares comunes desde el espacio."
+   "que_hace": "Parabilis Medicines, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 9,
+   "simbolo": "PS",
+   "nombre": "Pershing Square Inc.",
+   "precio": 37.56,
+   "variacion_dia_pct": 8.18,
+   "volumen": 1305247,
+   "volumen_promedio_20d": 1158295,
+   "volumen_relativo": 1.13,
+   "sparkline": [
+    31.25,
+    31.02,
+    34.46,
+    34.72,
+    37.56
+   ],
+   "score": 33.61,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 8.18% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "fuente": "marketscreener.com",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNdW8zLUx1a1V0XzZab0ZEZm52UXg5M2pmVS1yVDh1TkU2dkl4a2o2NnBaNnVaeFNzMVIwbFc4bndsbWtIS0NxeEszLVlLUzhmNU52ZFgxY0ROeG4xZ21Xd1RLRGZ2QktwZnlJdFJwcTdiTjloY21rdEdpVDRpa2x4MF94ZXROYi02R0I2MnE1SklQZG1UU3RqaFJYTmxac0tzM08zX2ZVMA?oc=5"
+   },
+   "que_hace": "Pershing Square Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 10,
-   "simbolo": "NVO",
-   "nombre": "Novo Nordisk A/S",
-   "precio": 38.49,
-   "variacion_dia_pct": -4.28,
-   "volumen": 20087600,
-   "volumen_promedio_20d": 10498625,
-   "volumen_relativo": 1.91,
+   "simbolo": "PRAX",
+   "nombre": "Praxis Precision Medicines, Inc.",
+   "precio": 339.62,
+   "variacion_dia_pct": 8.09,
+   "volumen": 960746,
+   "volumen_promedio_20d": 809474,
+   "volumen_relativo": 1.19,
    "sparkline": [
-    39.51,
-    39.89,
-    39.61,
-    40.21,
-    38.49
+    388.65,
+    355.35,
+    361.55,
+    314.19,
+    339.62
    ],
-   "score": 36.32,
+   "score": 33.36,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Cae 4.28% en la sesión, con volumen de 1.9× su promedio de 20 días.",
-    "fuente": "Nasdaq",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSE5vYUNCQWkxSU9SN3ItUVdZUHRZTURIVnVuOF9xQVROTmtvczA3S2d5QlNmR2RWYUdQc084eHpUUVRVbmVraVNqaGNFQ3I4Z1R3d2dKU2RCMEI2d1lhVHY0WlNsQU9tX254N0pOcUxnNGg3Zl96U1ZhalAxZ1UwWFBHbTh2S3lRb2tySjZSUjhIcEZUS2dac1oxdnFLVzd2YWlEZV9NUXNLVW05dmFsUEdCalVfU0p2cEE?oc=5"
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 8.09% en la sesión, con volumen de 1.2× su promedio de 20 días.",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYzVhLTAwRERkNHVwdm5oUTdhU1IxMk53dEpQWE1kbFBIT2psbFJ6c0ZxczIyN0dmcTBfSzVUcm9KLUZwR0tsYzc2VnA5QjFRYXBYdnFJak1yMThYOFpiZ1JHRkNQVUpibDdBQkV5TVZPZGlUMTRjeUFYS3lVQnVVN1dYbkN0aW5MU0pSdDJTbXlqNV9hYlE?oc=5"
    },
-   "que_hace": "Novo Nordisk A/S: empresa del sector de industria farmacéutica que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Praxis Precision Medicines, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
