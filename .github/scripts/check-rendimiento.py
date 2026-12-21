@@ -32,6 +32,11 @@ if ".casa-nombre" not in estilos:
     fallos.append("BARRIDO estilos.css: falta la regla .casa-nombre del masthead sin h1")
 if "productor de mercados" in read("analisis/tus-10.html"):
     fallos.append("BARRIDO tus-10: lenguaje interno («productor de mercados») en texto público")
+prod = read(".github/scripts/producir-en-vivo.py"); quiz = read("ingenio/quiz.html")
+if "titulo_editorial_es" not in prod or "linea_rechazadas" not in prod:
+    fallos.append("EN VIVO: el productor no filtra títulos editoriales ES en la línea")
+if "index.html#ultimo" in quiz or "/#del-dia" not in quiz:
+    fallos.append("ENLACES: el quiz no aterriza en el dato de hoy (/#del-dia)")
 for f in fallos: print("FALLÓ:", f)
 print("PUERTA RENDIMIENTO/TIMELINE/BARRIDO:", "REPRUEBA" if fallos else "PASA")
 sys.exit(1 if fallos else 0)
