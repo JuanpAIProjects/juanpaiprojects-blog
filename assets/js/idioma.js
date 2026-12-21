@@ -564,6 +564,21 @@
     [/\:\s+(\d+)\s+calificaciones\s+publicadas\s+—\s+(\d+)\s+aciertos,\s+(\d+)\s+parciales\s+y\s+(\d+)\s+fallos\s+—\s+y\s+(\d+)\s+pronósticos\s+en\s+espera\./g, function (m, a, b, c, d, e) { return ": " + a + " published grades — " + b + " hits, " + c + " partials and " + d + " misses — and " + e + " forecasts on hold."; }],
     [/(\d+)\s+predicciones\s+de\s+eventos\s+publicadas\s+·\s+(\d+)\s+aciertos\s+·\s+(\d+)\s+parcial\s+·\s+(\d+)\s+en\s+espera\./g, function (m, a, b, c, d) { return a + " event predictions published · " + b + " hits · " + c + " partial · " + d + " on hold."; }],
     [/(\d+)\s+pronósticos\s+en\s+espera/g, function (m, n) { return n + " forecasts on hold"; }],
+        // Z1 (21 dic 2026): las etiquetas del pie compartido no tenían
+    // gemelo ni regla — en modo EN (y en las páginas /en, que no
+    // cargan este archivo y van corregidas en su fuente) el pie
+    // entero quedaba en español. Nodos completos del pie:
+    [/^El archivo$/, "The archive"],
+    [/^Empieza aquí$/, "Start here"],
+    [/^Todas las ediciones$/, "All the editions"],
+    [/^La nota del día$/, "The note of the day"],
+    [/^Herramientas$/, "Tools"],
+    [/^Cotiza tu proyecto$/, "Quote your project"],
+    [/^Contacto$/, "Contact"],
+    [/^Guía del ecosistema$/, "Ecosystem guide"],
+    [/^Datos abiertos$/, "Open data"],
+    [/^Aviso de privacidad$/, "Privacy notice"],
+    [/JuanpAI Projects\. Todos los derechos reservados\./g, "JuanpAI Projects. All rights reserved."],
     [/Última hora/g, "Breaking"],
     [/Por qué hoy/g, "Why today"],
     [/Cerrar el detalle/g, "Close details"],

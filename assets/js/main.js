@@ -2737,7 +2737,8 @@
     var tipo = params.get("tipo");
     var basePosts = posts.slice();
     if (tema) basePosts = basePosts.filter(function (p) { return p.tema === tema; });
-    if (tipo) basePosts = basePosts.filter(function (p) { return p.tipo === tipo; });
+    if (tipo === "noticia") basePosts = basePosts.filter(function (p) { return p.tipo === "noticia" || p.tipo === "previa"; });
+    else if (tipo) basePosts = basePosts.filter(function (p) { return p.tipo === tipo; });
     archivoBase = basePosts;
     if (!archivoBase.length) {
       el.innerHTML = vacioArchivo(tema, tipo);
