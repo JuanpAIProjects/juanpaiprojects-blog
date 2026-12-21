@@ -89,7 +89,7 @@
   <noscript><link rel="stylesheet" href="https://sibforms.com/forms/end-form/build/sib-styles.css"></noscript>
   <style>
   /* CSS CRITICO DE PORTADA (12 dic 2026, 2a pasada de rendimiento):
-     lo above-the-fold de estilos.css?v=109 en linea (variables y base,
+     lo above-the-fold de estilos.css?v=110 en linea (variables y base,
      cabecera, masthead, mapa Juanp, cinta, historia principal y
      su reserva anti-CLS, en claro y en oscuro) para pintar sin esperar
      la hoja completa, que carga diferida justo despues. Las reglas son
@@ -320,9 +320,9 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
    ================================================================ */
 .deck-pila{ position: relative; margin-bottom: 1.15rem; }.deck-carta{ position: absolute; inset: 0; border-radius: calc(var(--radio) + 6px); background: var(--crema-2); border: 1px solid var(--borde); }.deck-carta-1{ transform: translateY(9px) scale(0.982); opacity: 0.75; }.deck-carta-2{ transform: translateY(18px) scale(0.964); opacity: 0.45; }.deck-frente{ position: relative; z-index: 2; transition: border-color 0.3s ease, box-shadow 0.3s ease; }.deck-frente.deck-verde{ border-color: var(--verde); box-shadow: 0 0 0 2px var(--verde), var(--sombra); }.deck-siguiente{ font-size: 0.85rem; color: var(--tinta-tenue); margin-top: 0.3rem; }#del-dia.anota-compacta{ padding-top: 1.3rem; padding-bottom: 1.3rem; }#del-dia.anota-compacta .dd-rejilla{ gap: 0.7rem; margin-top: 0.8rem; }@media (max-width:430px){section[aria-label="Historia principal"]:has(> .principal[hidden]):not(.sin-reserva){min-height:28rem}}
 /* R3 CLS (14 dic): controles de cabecera (copia exacta de estilos.css y buscador.css: antes solo vivian en hojas diferidas y la cabecera nacia ~110px mas alta hasta que llegaban) y reserva del masthead con la racha pintada, por idioma y banda, para que #racha no mueva el heroe. */.ajustes-control{position:relative;display:inline-flex;align-items:center;order:4;flex:none}.ajustes-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid color-mix(in srgb,var(--dorado) 50%,transparent);border-radius:12px;background:color-mix(in srgb,var(--dorado) 13%,transparent);color:var(--dorado);cursor:pointer}.ajustes-btn svg{width:20px;height:20px;display:block}.ajustes-panel{position:fixed;z-index:220;display:flex;align-items:center;gap:1rem;padding:.45rem .7rem;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra)}.ajustes-panel[hidden]{display:none}.ajustes-panel .tema-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);cursor:pointer}.ajustes-panel .tema-btn svg{width:18px;height:18px}.ajustes-panel .tema-btn[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}.buscador-lupa{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;margin-left:0;border:1px solid color-mix(in srgb,var(--verde) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--verde) 12%,transparent);cursor:pointer;color:var(--verde);vertical-align:middle;order:3;flex:none}.buscador-lupa:hover,.buscador-lupa:focus-visible{background:var(--hover,#F4EDDB);color:var(--verde-oscuro,#144E35);outline:2px solid var(--verde,#1D6A4A);outline-offset:1px}.buscador-lupa svg{width:20px;height:20px;display:block}@media (max-width:620px){.cabecera .ajustes-control{margin-left:0}.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}}.masthead-tag{min-height:4.75rem}html[data-lang="en"] .masthead-tag{min-height:7.2rem}@media (max-width:920px){.masthead-tag{min-height:6.35rem}html[data-lang="en"] .masthead-tag{min-height:8.8rem}}@media (max-width:620px){.masthead-tag{min-height:7.85rem}html[data-lang="en"] .masthead-tag{min-height:11.75rem}}@media (max-width:430px){.masthead-tag{min-height:9.55rem}html[data-lang="en"] .masthead-tag{min-height:13.25rem}}.lang-control{display:inline-flex;align-items:center;gap:.45rem;flex:none}.lang-btn{border:0;background:transparent;border-radius:10px;padding:.3rem;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}.lang-bandera svg{width:30px;height:22px;display:block;border-radius:4px;box-shadow:0 0 0 1px var(--borde)}.lang-btn[aria-pressed="false"]{opacity:.45}.lang-btn[aria-pressed="true"]{opacity:1}.ajustes-panel .lang-btn[aria-pressed="true"] svg{box-shadow:0 0 0 2px var(--verde)}@media (max-width:620px){.nav{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;row-gap:.45rem;padding-right:0;-webkit-mask-image:none;mask-image:none}.nav a{display:inline-flex;align-items:center;min-height:44px}.nav-menu-boton{display:inline-flex;align-items:center;min-height:44px}.cabecera .tema-control{order:2;margin-left:0}.cabecera .lang-control{flex-direction:row;flex-wrap:nowrap}.cabecera .lang-btn{display:inline-flex;align-items:center;min-height:44px}.cabecera .buscador-lupa{width:44px;height:44px;margin-left:0}.nav .nov-campana{width:44px;height:44px}.cabecera.compacto .cabecera-interna{flex-wrap:nowrap}.cabecera.compacto .tema-control{order:2;margin-left:auto}.cabecera.compacto .nav{order:4;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-right:0;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}.cabecera.compacto .nav::-webkit-scrollbar{display:none}.cabecera.compacto .nav-boton{order:6;margin-left:auto}html{scroll-padding-top:10rem}}</style><style>.ed-lista li,.ed-tambien-lista li{gap:0}.ed-hora{flex:none;min-width:3.6rem;margin-right:0.9rem}</style>
-  <link rel="preload" as="style" href="assets/css/estilos.css?v=109" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="assets/css/estilos.css?v=110" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" as="style" href="assets/css/idioma.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=109">
+  <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=110">
   <link rel="stylesheet" href="assets/css/paso-asi.css?v=7">
   <link rel="stylesheet" href="assets/css/preguntale.css?v=1">
   <link rel="stylesheet" href="assets/css/pregunta-caja.css?v=2">
@@ -1092,20 +1092,20 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
       <div class="suscripcion">
         <div class="suscripcion-texto">
           <h2><span class="lg-es">Los newsletters de la casa, en tu correo</span><span class="lg-en">The house newsletters, in your inbox</span></h2>
-          <p><span class="lg-es">Cinco modalidades, un solo formulario: eliges el ritmo y las extras, y entras a las listas que marques. Sin spam y sin vender tu correo; date de baja cuando quieras.</span><span class="lg-en">Five newsletters, one form: pick your pace and the extras, and join the lists you check. No spam, and your email is never sold; unsubscribe anytime.</span></p>
-                <p style="margin-top: 1rem;"><span class="lg-es">¿Primera vez? <a href="/nota-del-dia">Lee la nota del día →</a></span><span class="lg-en">New here? <a href="/nota-del-dia">Read the note of the day →</a></span></p>
+          <p>Cinco modalidades, un solo formulario: eliges el ritmo y las extras, y entras a las listas que marques. Sin spam y sin vender tu correo; date de baja cuando quieras.</p>
+                <p style="margin-top: 1rem;">¿Primera vez? <a href="/nota-del-dia">Lee la edición de hoy →</a></p>
         </div>
         <!-- Formulario de Brevo (lista "Blog — Suscriptores"); se viste con estilos.css -->
         <div class="brevo">
           <div class="sib-form">
-            <p class="form-nota"><span class="lg-es">Al suscribirte aceptas el <a href='/aviso-privacidad'>aviso de privacidad</a>.</span><span class="lg-en">By subscribing you accept the <a href='/aviso-privacidad'>privacy notice</a>.</span></p>
+            <p class="form-nota">Al suscribirte aceptas el <a href='/aviso-privacidad'>aviso de privacidad</a>.</p>
             <div id="sib-form-container" class="sib-form-container">
               <div id="error-message" class="sib-form-message-panel">
                 <div class="sib-form-message-panel__text sib-form-message-panel__text--center">
                   <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon">
                     <path d="M256 40c118.621 0 216 96.075 216 216 0 119.291-96.61 216-216 216-119.244 0-216-96.562-216-216 0-119.203 96.602-216 216-216m0-32C119.043 8 8 119.083 8 256c0 136.997 111.043 248 248 248s248-111.003 248-248C504 119.083 392.957 8 256 8zm-11.49 120h22.979c6.823 0 12.274 5.682 11.99 12.5l-7 168c-.268 6.428-5.556 11.5-11.99 11.5h-8.979c-6.433 0-11.722-5.073-11.99-11.5l-7-168c-.283-6.818 5.167-12.5 11.99-12.5zM256 340c-15.464 0-28 12.536-28 28s12.536 28 28 28 28-12.536 28-28-12.536-28-28-28z"/>
                   </svg>
-                  <span class="sib-form-message-panel__inner-text"><span class="lg-es">No hemos podido validar tu suscripción.</span><span class="lg-en">We could not validate your subscription.</span></span>
+                  <span class="sib-form-message-panel__inner-text">No hemos podido validar tu suscripción.</span>
                 </div>
               </div>
               <div></div>
@@ -1114,7 +1114,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
                   <svg viewBox="0 0 512 512" class="sib-icon sib-notification__icon">
                     <path d="M256 8C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 464c-118.664 0-216-96.055-216-216 0-118.663 96.055-216 216-216 118.664 0 216 96.055 216 216 0 118.663-96.055 216-216 216zm141.63-274.961L217.15 376.071c-4.705 4.667-12.303 4.637-16.97-.068l-85.878-86.572c-4.667-4.705-4.637-12.303.068-16.97l8.52-8.451c4.705-4.667 12.303-4.637 16.97.068l68.976 69.533 163.441-162.13c4.705-4.667 12.303-4.637 16.97.068l8.451 8.52c4.668 4.705 4.637 12.303-.068 16.97z"/>
                   </svg>
-                  <span class="sib-form-message-panel__inner-text"><span class="lg-es">Se ha realizado tu suscripción.</span><span class="lg-en">Your subscription is complete.</span></span>
+                  <span class="sib-form-message-panel__inner-text">Se ha realizado tu suscripción.</span>
                 </div>
               </div>
               <div></div>
@@ -1128,13 +1128,13 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
                           <div class="entry__choice">
                             <label>
                               <input type="radio" name="FRECUENCIA" class="input_replaced" value="1" required checked>
-                              <span class="radio-button"></span><span class="lg-es">Edición diaria</span><span class="lg-en">Daily edition</span>
+                              <span class="radio-button"></span><span>Edición diaria</span>
                             </label>
                           </div>
                           <div class="entry__choice">
                             <label>
                               <input type="radio" name="FRECUENCIA" class="input_replaced" value="2" required>
-                              <span class="radio-button"></span><span class="lg-es">Edición semanal</span><span class="lg-en">Weekly edition</span>
+                              <span class="radio-button"></span><span>Edición semanal</span>
                             </label>
                           </div>
                         </div>
@@ -1145,11 +1145,11 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
                   <div class="sib-optin sib-form-block">
                     <div class="form__entry entry_mcq">
                       <div class="form__label-row">
-                        <label class="entry__label" for="ULTIMAHORA"><span class="lg-es">Las noticias mayores</span><span class="lg-en">The biggest news</span></label>
+                        <label class="entry__label" for="ULTIMAHORA">Las noticias mayores</label>
                         <div class="entry__choice">
                           <label>
                             <input type="checkbox" class="input_replaced" value="1" id="ULTIMAHORA" name="ULTIMAHORA">
-                            <span class="checkbox checkbox_tick_positive"></span><span class="lg-es">Quiero también Última hora (solo noticias de verdad grandes, verificadas)</span><span class="lg-en">I also want Breaking news (only truly big, verified news)</span>
+                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también Última hora (solo noticias de verdad grandes, verificadas)</span>
                           </label>
                         </div>
                       </div>
@@ -1159,11 +1159,11 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
                   <div class="sib-optin sib-form-block">
                     <div class="form__entry entry_mcq">
                       <div class="form__label-row">
-                        <label class="entry__label" for="LAPREVIA"><span class="lg-es">Antes de la apertura</span><span class="lg-en">Before the open</span></label>
+                        <label class="entry__label" for="LAPREVIA">Antes de la apertura</label>
                         <div class="entry__choice">
                           <label>
                             <input type="checkbox" class="input_replaced" value="1" id="LAPREVIA" name="LAPREVIA">
-                            <span class="checkbox checkbox_tick_positive"></span><span class="lg-es">Quiero también Antes de la apertura: el briefing de mercados de las 7:00 am, de lunes a sábado</span><span class="lg-en">I also want Before the open: the 7:00 am market briefing, Monday to Saturday</span>
+                            <span class="checkbox checkbox_tick_positive"></span><span>Quiero también Antes de la apertura: el briefing de mercados de las 7:00 am, de lunes a sábado</span>
                           </label>
                         </div>
                       </div>
@@ -1187,7 +1187,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
                       <svg class="icon clickable__icon progress-indicator__icon sib-hide-loader-icon" viewBox="0 0 512 512">
                         <path d="M460.116 373.846l-20.823-12.022c-5.541-3.199-7.54-10.159-4.663-15.874 30.137-59.886 28.343-131.652-5.386-189.946-33.641-58.394-94.896-95.833-161.827-99.676C261.028 55.961 256 50.751 256 44.352V20.309c0-6.904 5.808-12.337 12.703-11.982 83.556 4.306 160.163 50.864 202.11 123.677 42.063 72.696 44.079 162.316 6.031 236.832-3.14 6.148-10.75 8.461-16.728 5.01z"/>
                       </svg>
-                      <span class=\"lg-es\">Suscribirme</span><span class=\"lg-en\">Subscribe</span>
+                      Suscribirme
                     </button>
                   </div>
                   <input type="text" name="email_address_check" value="" class="input--hidden">

@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="../assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="../assets/css/estilos.css?v=109">
+  <link rel="stylesheet" href="../assets/css/estilos.css?v=110">
   <link rel="preload" as="style" href="../assets/css/buscador.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="stylesheet" href="../assets/css/idioma.css?v=3">
   <link rel="stylesheet" href="../assets/css/interactivo.css?v=7">
@@ -132,11 +132,10 @@
     <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Mis 10">
       <p class="int-etq">Mis 10</p>
       <p class="int-estado" id="watchlist-sello" role="status"><span class="lg-es">Cargando el sello de precios…</span><span class="lg-en">Loading the price stamp…</span></p>
-      <div id="watchlist-tarjetas" class="carril-h"><p class="int-estado">Cargando el universo de la casa…</p></div>
+      <div id="watchlist-tarjetas"><p class="int-estado">Cargando el universo de la casa…</p></div>
     </section>
     <section class="seccion-marco acento-teal revelar" aria-label="Universo curado">
       <h2>El universo curado (51 símbolos)</h2>
-      <p class="int-estado"><span class="lg-es">Las calificaciones de esta lista son las del examen del 2 de diciembre de 2026. El examen vigente es el del 13 de diciembre — ya con 10 pruebas — y vive en <a href='/analisis/terminal'>La Terminal</a> y en <a href='/analisis'>JUANPANALISIS</a>: si un número difiere entre esta lista y aquellas páginas, manda el del examen más reciente.</span><span class="lg-en">The grades in this list are from the December 2, 2026 exam. The current exam is December 13's — now with 10 tests — and lives in <a href='/analisis/terminal'>The Terminal</a> and <a href='/analisis'>JUANPANALISIS</a>: if a number differs between this list and those pages, the most recent exam wins.</span></p>
       <p>Elige tus 10 de estas 51. Tu lista queda guardada en este navegador y se refresca sola tras cada cierre de bolsa.</p>
       <p><label for="wl-buscador"><strong>Busca dentro de las 51</strong></label><br>
       <input type="search" id="wl-buscador" placeholder="Ej.: NVDA, Tesla, oro…" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;"></p>
@@ -171,7 +170,7 @@
     </section>
     <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Pide un ticker fuera del universo">
       <p class="int-etq">¿Tu ticker no está en las 51?</p>
-      <p>Esta no está en el universo (todavía) — el buscador de arriba solo busca dentro de las 51, nunca fuera. Puedes pedirla: tu petición queda registrada como dato de demanda de la casa, y la ruta de hoy para analizarla es <a href='/analisis'>JUANPANALISIS a pedido</a>.</p>
+      <p>Esta no está en el universo (todavía) — el buscador de arriba solo busca dentro de las 51, nunca fuera. Puedes pedirla: tu petición queda registrada como dato de demanda de la casa, y la ruta de hoy para analizarla es <a href='/analisis/#pedir'>JUANPANALISIS a pedido</a>.</p>
       <form action='/gracias' method='POST' name='watchlist-peticion'>
         <input type="hidden" name="form-name" value="watchlist-peticion">
         <p hidden><label>No llenes este campo: <input name="bot-field"></label></p>
@@ -179,7 +178,7 @@
         <input type="text" id="wl-pide-ticker" name="ticker" required maxlength="10" placeholder="Ej.: XYZ" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:14rem;text-transform:uppercase;">
         <label for="wl-pide-email" style="display:block;margin-top:.6rem;"><strong>Tu correo (opcional, si quieres que te avisemos)</strong></label>
         <input type="email" id="wl-pide-email" name="email" autocomplete="email" placeholder="tu@correo.com" style="font:inherit;padding:.55rem .8rem;border:1.5px solid var(--tinta);border-radius:8px;width:100%;max-width:22rem;">
-        <p><button class="boton boton-contorno" type="submit">Pídela</button> <a class='boton boton-solido' href='/analisis'>Pedir su JUANPANALISIS hoy</a></p>
+        <p><button class="boton boton-contorno" type="submit">Pídela</button> <a class='boton boton-solido' href='/analisis/#pedir'>Pedir su JUANPANALISIS hoy</a></p>
       </form>
     </section>
     <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Las páginas vivas de los tickers de la casa">
@@ -202,7 +201,7 @@
     </section>
     <section class="int-bloque seccion-acento acento-teal revelar" aria-label="Fuera del universo">
       <p class="int-etq">¿Tu ticker no está en el universo?</p>
-      <p>No inventamos su dato: fuera del universo curado no hay precio ni semáforo aquí. Para ese caso está el canal de siempre: <a href='/analisis'>pide su JUANPANALISIS</a> — el examen de calidad de negocio, gratis por correo en 24 a 48 horas.</p>
+      <p>No inventamos su dato: fuera del universo curado no hay precio ni semáforo aquí. Para ese caso está el canal de siempre: <a href='/analisis/#pedir'>pide su JUANPANALISIS</a> — el examen de calidad de negocio, gratis por correo en 24 a 48 horas.</p>
     </section>
     <aside class="int-bloque" data-constancia aria-label="Tu constancia lectora"></aside>
   </main>

@@ -146,7 +146,7 @@ def main():
         print(f"ERROR: solo {len(residentes)}/10 residentes; no se escribe nada.")
         return 1
     salida = {
-        "productor": "Workflow Mercados vivos · refrescar-mercados.py (precio, vía tickers.json) + producir-terminal.py (gráfica y contraste)",
+        "productor": "la Terminal de JUANPANALISIS, con datos de mercado del día y su gráfica propia",
         "generado": ahora.strftime("%Y-%m-%d"),
         "hora": ahora.strftime("%H:%M"),
         "zona": "America/Mexico_City",
