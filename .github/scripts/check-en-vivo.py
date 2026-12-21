@@ -107,7 +107,16 @@ for l in d.get("linea", []):
                "pone", "trae", "lleva", "cambia", "mueve", "queda", "sigue",
                "vuelve", "pasa", "cobra", "paga", "vende", "compra", "suma")
     _tl = " " + (l.get("titulo") or "").lower() + " "
-    if not any(v in _tl for v in _VERBOS):
+    # Flexión verbal (20 dic 22:46): la lista sola dejó fuera un
+    # titular legítimo («…demandan a Trump por renombrar…»: ni
+    # «demandan» ni el infinitivo «renombrar» estaban en la lista)
+    # y la corrida entera cayó por un falso positivo. Además de la
+    # lista, cuenta como verbo un infinitivo (-ar/-er/-ir) o una
+    # 3.ª persona plural (-an/-en) de 6+ letras en el titular.
+    _flex = any(re.search(r"(ar|er|ir)$", w) or
+                (len(w) >= 6 and re.search(r"(an|en)$", w))
+                for w in re.findall(r"[a-záéíóúñ]+", _tl))
+    if not any(v in _tl for v in _VERBOS) and not _flex:
         errores.append(f"línea con titular-fragmento (sin verbo): {l.get('titulo')!r}")
 for l in d.get("linea", []):
     if not _es_editorial(l.get("titulo")):
