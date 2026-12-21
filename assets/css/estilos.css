@@ -4299,3 +4299,9 @@ html[data-tema="oscuro"] input::placeholder,html[data-tema="oscuro"] textarea::p
 .ev-escuchar{background:#00343F;border-radius:14px;padding:14px 16px;margin:14px 0}
 html[data-tema="oscuro"] .ev-escuchar{background:#0B3A45}
 @media (max-width:620px){.escuchar.esc-listo .esc-ui{gap:10px}.esc-titulo{font-size:.85rem}}
+
+/* Masthead de casa sin h1 (barrido 20 dic 2026): el nombre de la casa en
+   las portadas de casa es un rótulo, no el titular — la página conserva
+   UN solo h1, el de su contenido. Mismos valores que .casa-hero h1. */
+.casa-hero .casa-nombre{font-family:var(--titular);font-weight:900;font-size:clamp(2rem,5.4vw,3rem);line-height:1.05;color:var(--casa-txt,var(--tinta))}
+.casa-hero .casa-nombre .icono-casa{width:.78em;height:.78em;vertical-align:-.08em;margin-right:.18em}
