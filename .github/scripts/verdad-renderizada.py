@@ -120,6 +120,16 @@ if posts is not None and html_pa is not None:
         criticos.append("PASÓ ASÍ: ningún episodio estrenado en posts.json — la página pintaría vacía")
     if "paso-asi" not in html_pa and "PASÓ ASÍ" not in html_pa:
         criticos.append("PASÓ ASÍ: la página servida no se reconoce (sin su marca)")
+if html_pa is not None:
+    # El respaldo falso no vuelve (20 dic 2026): el aviso «sin
+    # episodios» de /paso-asi debe nacer OCULTO y solo lo destapa el
+    # pintor con datos que confirman cero estrenados; visible por
+    # defecto = afirmación falsa pintada mientras carga.
+    m_vacio = re.search(r'id="paso-asi-vacio"[^>]*>', html_pa)
+    if m_vacio and "hidden" not in m_vacio.group(0):
+        criticos.append("PASÓ ASÍ: el aviso «sin episodios» nace VISIBLE en el HTML — destella una afirmación falsa en cada visita")
+    if 'id="paso-asi-cargando"' not in html_pa:
+        criticos.append("PASÓ ASÍ: falta el estado neutro de carga (paso-asi-cargando)")
 html_pq = leer("preguntale.html")
 if html_pq is not None and ("preguntale" not in html_pq.lower()):
     criticos.append("Pregúntale: la página servida no se reconoce")

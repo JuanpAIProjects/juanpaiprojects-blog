@@ -1322,7 +1322,16 @@
   function pintarPasoAsiArchivo(posts) {
     var lista = document.getElementById("paso-asi-archivo-lista");
     var vacio = document.getElementById("paso-asi-vacio");
+    var cargando = document.getElementById("paso-asi-cargando");
+    // SIN AFIRMAR SIN DATOS (20 dic 2026): el texto «todavía no hay
+    // episodios» venía visible por defecto en el HTML y destellaba
+    // unos segundos en cada visita aunque SÍ hay episodios — una
+    // afirmación falsa pintada. Ahora el vacío nace oculto, la
+    // página muestra un estado neutro de carga, y el «sin
+    // episodios» SOLO aparece cuando los datos cargados confirman
+    // que no hay ninguno. Si la carga falla, queda el estado neutro.
     if (!lista || !Array.isArray(posts)) return;
+    if (cargando) cargando.hidden = true;
     var ahora = new Date();
     var eps = posts.filter(function (p) { return p && p.serie === "PASÓ ASÍ" && episodioEstrenado(p, ahora); });
     eps.sort(function (a, b) { return String(b.estreno || b.fecha || "").localeCompare(String(a.estreno || a.fecha || "")); });
@@ -3145,7 +3154,7 @@
         }
         if (hayArchivo) pintarArchivo(posts);
         if (hayPasoAsi) pintarPasoAsiArchivo(posts);
-      }).catch(function () { /* si falla, las secciones quedan con su texto base */ });
+      }).catch(function () { /* si falla, las secciones quedan en su estado neutro de carga, sin afirmar nada */ });
     }
 
     if (document.getElementById("sigue-leyendo")) {
