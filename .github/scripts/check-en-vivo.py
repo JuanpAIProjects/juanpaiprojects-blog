@@ -85,6 +85,30 @@ def _fecha_futura_en(titulo, fecha):
         if 1 <= dd <= 31 and 1 <= mm <= 12 and (aa, mm, dd) > hoy:
             return f"{aa:04d}-{mm:02d}-{dd:02d}"
     return None
+# P3 — COHERENCIA DE TIEMPO Y HECHO (20 dic 2026): la línea solo
+# lleva ítems de hoy con hora <= hora de generación; un slot de
+# «sigue» marcado «publicado» sin recibo en ya_salio es un estado
+# sin fuente: FALLA. Los estados nacen de recibos, no de la parrilla.
+_urls_ya = {(i.get("url") or "") for i in d.get("ya_salio", [])}
+for s in d.get("sigue", []):
+    if s.get("estado") == "publicado" and s.get("url") and s["url"] not in _urls_ya:
+        errores.append(f"sigue marcado publicado sin recibo en ya_salio: {s!r}")
+for l in d.get("linea", []):
+    if l.get("hora", "99:99") > gen_hora:
+        errores.append(f"línea con hora futura: {l.get('hora')} "
+                       f"{l.get('titulo')!r} (generado {gen_hora})")
+    # P1g: titular-fragmento en la línea: sin verbo no es titular.
+    _VERBOS = ("ó", "aron", "ieron", "es ", "son ", "está", "están", "entra",
+               "sale", "salen", "sube", "baja", "llega", "anuncia", "decide",
+               "presenta", "gana", "pierde", "abre", "cierra", "dice",
+               "planea", "prepara", "busca", "quiere", "puede", "tiene", "hace",
+               "lanza", "muestra", "revela", "confirma", "descarta", "mantiene",
+               "apuesta", "apunta", "crece", "cae", "rompe", "marca", "deja",
+               "pone", "trae", "lleva", "cambia", "mueve", "queda", "sigue",
+               "vuelve", "pasa", "cobra", "paga", "vende", "compra", "suma")
+    _tl = " " + (l.get("titulo") or "").lower() + " "
+    if not any(v in _tl for v in _VERBOS):
+        errores.append(f"línea con titular-fragmento (sin verbo): {l.get('titulo')!r}")
 for l in d.get("linea", []):
     if not _es_editorial(l.get("titulo")):
         errores.append(f"línea con titular crudo o fragmento: {l.get('titulo')!r}")

@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""VERDAD RENDERIZADA (20 dic 2026, parámetros P2/P3/P4/P5).
+
+Lo que los guardianes de archivos no veían: lo que el LECTOR ve.
+Este chequeo trabaja con los mismos insumos que recibe el navegador
+del visitante — la página servida y los JSON que sus pintores
+consumen — y afirma que cada módulo ancla PINTE contenido real:
+
+  P2  Portada, EN VIVO, las casas, PASÓ ASÍ y Pregúntale: héroe con
+      su línea, línea de tiempo con >= 1 entrada de hoy, agenda
+      presente, caja de Pregúntale presente, episodios estrenados
+      presentes. Módulo vacío = CRÍTICO con nombre.
+  P3  Coherencia de tiempo sobre lo servido (modo --live): la línea
+      solo trae ítems de hoy con hora <= ahora de México; ningún
+      titular con fecha futura como pasado (la clase del 27/12).
+  P4  Cerca de rotación EN PRODUCCIÓN: ninguna pieza de consejo de
+      «Hoy en…» (motivación / finanzas personales) puede estar en el
+      temas-hoy servido sin estar publicada (posts.json/novedades) —
+      la misma cerca de los productores, verificada contra lo que
+      el lector recibe, en la pasada recurrente.
+  P5  Humo de Pregúntale (modo --live): batería fija de preguntas
+      contra la función real; «sin publicar» o respuesta sin cita
+      para algo publicado = CRÍTICO con nombre. El modo buscador
+      con piezas citadas se asienta como AVISO degradado, no como
+      crítico ni como OK silencioso.
+
+Modos:
+  --repo   contra los archivos del repo (puerta previa a publicar,
+           dentro de Superficies editoriales vivas; sin P5).
+  --live   contra https://juanpaiprojects.com (dentro del
+           Centinela, la pasada que ya vigila el sitio vivo).
+
+Exit 1 si hay críticos. Sin llaves; la función de Pregúntale es la
+pública del sitio.
+"""
+import json, re, sys, unicodedata, urllib.request
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+MODO = "--live" if "--live" in sys.argv else "--repo"
+RAIZ = Path(__file__).resolve().parents[2]
+BASE = "https://juanpaiprojects.com"
+MX = ZoneInfo("America/Mexico_City")
+UA = {"User-Agent": "Mozilla/5.0 (verdad-renderizada; pasada de la casa)"}
+criticos, avisos = [], []
+
+def leer(nombre):
+    if MODO == "--live":
+        try:
+            with urllib.request.urlopen(urllib.request.Request(
+                    f"{BASE}/{nombre}", headers=UA), timeout=30) as r:
+                data = r.read().decode("utf-8", "replace")
+        except Exception as e:
+            criticos.append(f"no se pudo leer lo servido: {nombre} ({e})")
+            return None
+        return json.loads(data) if nombre.endswith(".json") else data
+    p = RAIZ / nombre
+    if not p.exists():
+        criticos.append(f"falta el archivo {nombre}")
+        return None
+    t = p.read_text(encoding="utf-8", errors="replace")
+    return json.loads(t) if nombre.endswith(".json") else t
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", (s or "").lower())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9 ]+", " ", s).strip()
+
+def fecha_futura(titulo, hoy):
+    hoy_t = tuple(int(x) for x in hoy.split("-"))
+    for m in re.finditer(r"(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?", titulo or ""):
+        d, mes = int(m.group(1)), int(m.group(2))
+        a = int(m.group(3)) if m.group(3) else hoy_t[0]
+        if a < 100: a += 2000
+        if 1 <= d <= 31 and 1 <= mes <= 12 and (a, mes, d) > hoy_t:
+            return f"{a:04d}-{mes:02d}-{d:02d}"
+    return None
+
+ahora = datetime.now(MX)
+hoy = ahora.strftime("%Y-%m-%d")
+hora = ahora.strftime("%H:%M")
+
+# ---------- P2/P3: EN VIVO ----------
+ev = leer("en-vivo.json")
+html_ev = leer("en-vivo.html")
+if html_ev is not None:
+    if 'id="ev-yasalio"' not in html_ev:
+        criticos.append("EN VIVO: la página no trae el módulo de línea de tiempo (ev-yasalio)")
+    if "data-pregunta-caja" not in html_ev:
+        criticos.append("EN VIVO: falta la caja de Pregúntale (data-pregunta-caja)")
+    m = re.search(r'<p class="lede">(.*?)</p>', html_ev, re.S)
+    if not m or len(re.sub(r"<[^>]+>", "", m.group(1)).strip()) < 10:
+        criticos.append("EN VIVO: el héroe no trae su línea (lede vacío o ausente)")
+if ev is not None:
+    if ev.get("fecha") != hoy and MODO == "--live":
+        criticos.append(f"EN VIVO: el archivo servido es de {ev.get('fecha')}, no de hoy ({hoy})")
+    linea = ev.get("linea") or []
+    visibles = [l for l in linea if l.get("hora", "99:99") <= hora] if MODO == "--live" else linea
+    if not visibles:
+        criticos.append("EN VIVO: la línea de tiempo pinta VACÍA en la visita (0 entradas visibles de hoy)")
+    for l in linea:
+        if MODO == "--live" and l.get("hora", "99:99") > hora:
+            criticos.append(f"EN VIVO: ítem de la línea con hora futura ({l.get('hora')} > {hora}): {l.get('titulo')!r}")
+        f = fecha_futura(l.get("titulo"), hoy)
+        if f:
+            criticos.append(f"EN VIVO: titular con evento futuro ({f}) en la línea de hoy: {l.get('titulo')!r}")
+    if not (ev.get("sigue") or []):
+        avisos.append("EN VIVO: la agenda «sigue» viene vacía en el archivo")
+
+# ---------- P2: PASÓ ASÍ y Pregúntale ----------
+posts = leer("posts.json")
+html_pa = leer("paso-asi.html")
+if posts is not None and html_pa is not None:
+    hoy_str = f"{hoy} {hora}"
+    estrenados = [p for p in posts if isinstance(p, dict)
+                  and p.get("serie") == "PASÓ ASÍ"
+                  and (not p.get("estreno") or f"{p['estreno']}" <= hoy_str)]
+    if not estrenados:
+        criticos.append("PASÓ ASÍ: ningún episodio estrenado en posts.json — la página pintaría vacía")
+    if "paso-asi" not in html_pa and "PASÓ ASÍ" not in html_pa:
+        criticos.append("PASÓ ASÍ: la página servida no se reconoce (sin su marca)")
+html_pq = leer("preguntale.html")
+if html_pq is not None and ("preguntale" not in html_pq.lower()):
+    criticos.append("Pregúntale: la página servida no se reconoce")
+
+# ---------- P4: cerca de rotación en producción ----------
+temas = leer("temas-hoy.json")
+bancos = leer("bancos-hoy-en.json")
+novedades = leer("novedades.json")
+if temas is not None and posts is not None:
+    publicados = {norm(p.get("titulo")) for p in posts if isinstance(p, dict) and p.get("titulo")}
+    if novedades:
+        publicados |= {norm(e.get("titulo")) for e in novedades.get("entradas", []) if e.get("titulo")}
+    for tema in ("motivacion", "finanzas-personales"):
+        datos = (temas.get("temas") or {}).get(tema) or {}
+        for pieza in datos.get("piezas", []):
+            cands = [norm(pieza.get("titulo")), norm(pieza.get("titulo_es"))]
+            ok = any(c and len(c) >= 8 and any(c in p or p in c for p in publicados) for c in cands)
+            if not ok:
+                criticos.append(
+                    f"CERCA DE ROTACIÓN: pieza de consejo sin publicar en «Hoy en {tema}»: {pieza.get('titulo')!r}")
+
+# ---------- P5: humo de Pregúntale (solo --live) ----------
+if MODO == "--live":
+    BATERIA = [
+        "¿Qué es La Previa?",
+        "¿Qué es PASÓ ASÍ?",
+        "¿Qué salió hoy?",
+        "¿Qué es el examen de JUANPANALISIS?",
+        "¿Qué es Toro u Oso?",
+        "¿Qué es Conoce JUANPAI?",
+        "¿Qué es Tu proyecto en automático?",
+    ]
+    for q in BATERIA:
+        try:
+            req = urllib.request.Request(
+                f"{BASE}/.netlify/functions/preguntale",
+                data=json.dumps({"pregunta": q}).encode(),
+                headers={"Content-Type": "application/json", **UA}, method="POST")
+            with urllib.request.urlopen(req, timeout=60) as r:
+                d = json.loads(r.read().decode("utf-8", "replace"))
+        except Exception as e:
+            criticos.append(f"PREGÚNTALE: la función no respondió para «{q}» ({e})")
+            continue
+        modo = d.get("modo", "")
+        citas = d.get("citas") or []
+        if modo == "sin-archivo" or not citas:
+            criticos.append(f"PREGÚNTALE: «{q}» respondió modo={modo!r} sin cita, y SÍ está publicado")
+        elif modo != "ia":
+            avisos.append(f"PREGÚNTALE: «{q}» respondió en modo degradado ({modo}) con cita — no es el modo pleno")
+
+for a in avisos:
+    print("AVISO:", a)
+if criticos:
+    print("verdad-renderizada: CRÍTICOS")
+    for c in criticos:
+        print(" - CRÍTICO:", c)
+    sys.exit(1)
+print(f"verdad-renderizada: OK ({MODO}; línea EN VIVO con {len(visibles) if ev else 0} entradas visibles; "
+      f"cerca de rotación sin fugas; {'humo Pregúntale en verde' if MODO == '--live' else 'modo repo, sin P5'})")

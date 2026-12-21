@@ -34,6 +34,16 @@ jobs:
         continue-on-error: true
         run: python3 .github/scripts/centinela-blog.py
 
+      # VERDAD RENDERIZADA (20 dic 2026, parámetros P2/P3/P4/P5):
+      # lo que el lector VE — módulos que pintan, coherencia de
+      # tiempo sobre lo servido, cerca de rotación en producción y
+      # humo de Pregúntale contra la función real. Misma pasada del
+      # Centinela, sin job nuevo; crítico = corrida en rojo.
+      - name: Verdad renderizada (P2/P3/P4/P5, en vivo)
+        id: verdad
+        continue-on-error: true
+        run: python3 .github/scripts/verdad-renderizada.py --live
+
       - name: Commit del tablero (siempre)
         if: always()
         run: |
@@ -48,7 +58,7 @@ jobs:
           git push || (git pull --rebase origin main && git push)
 
       - name: Falla visible si hubo críticos
-        if: steps.centinela.outcome == 'failure'
+        if: steps.centinela.outcome == 'failure' || steps.verdad.outcome == 'failure'
         run: |
           echo "::error::El centinela encontró críticos — ver .github/centinela-blog.json"
           exit 1

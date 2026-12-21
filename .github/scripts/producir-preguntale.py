@@ -226,6 +226,62 @@ def main() -> int:
             "resumen": definicion,
             "fragmentos": [definicion],
         })
+    # PASÓ ASÍ, DEFINIDA (20 dic 2026, humo de Pregúntale): la serie
+    # tampoco traía entrada de definición: a «¿qué es PASÓ ASÍ?» el
+    # matcher respondía «sin publicar» aunque el episodio 1 está
+    # publicado desde el 19 dic. Misma cura que La Previa: entrada de
+    # definición citando el episodio publicado más reciente (la puerta
+    # de estreno de arriba ya dejó fuera los no estrenados).
+    paso = [e for e in entradas if e.get("serie") == "PASÓ ASÍ"]
+    if paso:
+        ultima_pa = max(paso, key=lambda e: e["fecha"])
+        definicion_pa = (
+            "PASÓ ASÍ es la serie de historias animadas de "
+            "JUANPERIODICO: historias reales reconstruidas paso a "
+            "paso, en video y en texto. Sale los lunes, miércoles y "
+            "domingos a las 19:30. Cada episodio cuenta un caso "
+            "completo — qué pasó, cómo se hizo y qué lo delató — con "
+            "sus fuentes a la vista.")
+        entradas.insert(0, {
+            "serie": "PASÓ ASÍ",
+            "titulo": "PASÓ ASÍ",
+            "tituloEn": "THAT'S HOW IT HAPPENED",
+            "fecha": ultima_pa["fecha"],
+            "url": ultima_pa["url"],
+            "tema": "Series del periódico",
+            "resumen": definicion_pa,
+            "fragmentos": [definicion_pa],
+        })
+    # DEFINICIONES DE SUPERFICIES NOMBRADAS (20 dic 2026, humo de
+    # Pregúntale en vivo): el índice solo traía posts; las preguntas
+    # por productos y juegos con nombre propio («¿qué es Toro u
+    # Oso?», «¿qué es Tu proyecto en automático?») respondían «sin
+    # publicar» aunque sus páginas están vivas. Entradas de
+    # definición que citan la página real de cada una.
+    _fecha_def = max((e["fecha"] for e in entradas if e.get("fecha")), default="")
+    for _tit, _tit_en, _url, _serie, _def in (
+        ("Toro u Oso", "Bull or Bear", "ingenio/sube-o-baja.html",
+         "Juegos y retos",
+         "Toro u Oso es el juego de JUANPINGENIO con gráficas "
+         "reales anonimizadas de empresas que la casa sigue: eliges "
+         "si las 5 sesiones siguientes fueron de toro (subió) o de "
+         "oso (bajó) y apuestas 10, 25 o 50 puntos según tu "
+         "seguridad; al cerrar la sesión ves tu calibración, tu "
+         "acierto real contra lo que tus apuestas decían de ti."),
+        ("Tu proyecto en automático", "Your project on autopilot",
+         "opera/automatico.html", "JUANPOPERA",
+         "Tu proyecto en automático es el servicio de JUANPOPERA "
+         "que monta un sistema de contenido que publica solo: "
+         "redes, blog y newsletter saliendo a diario, montados en "
+         "una semana, con tus propias cuentas y verificando antes "
+         "de publicar. Se pide por mensaje directo."),
+    ):
+        if (RAIZ / _url).exists():
+            entradas.insert(0, {
+                "serie": _serie, "titulo": _tit, "tituloEn": _tit_en,
+                "fecha": _fecha_def, "url": _url, "tema": "Superficies de la casa",
+                "resumen": _def, "fragmentos": [_def],
+            })
     con_en = sum(1 for e in entradas if e["tituloEn"])
     salida = {
         "generado": hoy_mx,

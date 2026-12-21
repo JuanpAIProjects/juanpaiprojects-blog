@@ -103,6 +103,12 @@ jobs:
       - name: Puerta de redacción antes de publicar (puerta-redaccion)
         run: python3 .github/scripts/puerta-redaccion.py
 
+      # VERDAD RENDERIZADA en modo repo (P2/P4, puerta previa): los
+      # módulos ancla pintan con los datos de ESTA corrida y la cerca
+      # de rotación no fuga nada sin publicar a «Hoy en…».
+      - name: Verdad renderizada previa (P2/P4, repo)
+        run: python3 .github/scripts/verdad-renderizada.py --repo
+
       # BUSCADOR TOTAL (20 dic 2026): el índice de texto completo
       # (Pagefind, MIT) se regenera en ESTA misma corrida, sin job
       # nuevo — determinista, sin IA y sin llaves; solo corre si la
