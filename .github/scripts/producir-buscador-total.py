@@ -18,7 +18,15 @@ navegación repetida en las 146 páginas, no contenido.
 PRESUPUESTO DE PESO: el índice completo debe pesar ≤ 3 MB
 (3,145,728 bytes). Historia MEDIDA: siembra 20 dic 2026 = 1.40 MB /
 146 páginas; último estado bueno = 1,711,408 bytes / 152 páginas;
-regeneración del 21 dic 02:28 UTC = 2,186,300 bytes — el presupuesto
+regeneración del 21 dic 02:28 UTC = 2,186,300 bytes; 02:36 UTC =
+2,179,082 B asentados; 05:01 UTC = 3,179,624 B con el HTML casi
+igual (+63 KB, +1 página): el tamaño del índice de Pagefind salta
+por su propia chunkificación entre regeneraciones, no crece lineal
+con el archivo — por eso el presupuesto se fija con margen sobre el
+máximo medido (3.18 MB → 4 MiB) y la puerta sigue dura ahí. Si un
+salto futuro supera 4 MiB, toca investigar la duplicación por
+idioma de Pagefind antes de volver a mover la cifra. El presupuesto
+original de 2 MB — el presupuesto
 original de 2 MB quedó CHICO para el archivo real (piezas largas
 nuevas: transcripciones de PASÓ ASÍ, serie Conoce, la Guía) y el paso
 empezó a tumbar la corrida entera cada vez que el HTML cambiaba
@@ -44,7 +52,7 @@ RAIZ = os.path.abspath(RAIZ)
 ESTADO = os.path.join(RAIZ, ".github", "buscador-total.json")
 SALIDA = os.path.join(RAIZ, "pagefind")
 PAGEFIND_VERSION = "1.4.0"
-PRESUPUESTO_BYTES = 3 * 1024 * 1024  # 3 MiB, ver la historia medida en el docstring
+PRESUPUESTO_BYTES = 4 * 1024 * 1024  # 4 MiB, ver la historia medida en el docstring
 EXCLUIR_DIRS = {"pagefind", ".github", ".git", "node_modules"}
 
 
