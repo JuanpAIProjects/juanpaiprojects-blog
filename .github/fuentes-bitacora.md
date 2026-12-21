@@ -149,3 +149,12 @@ PUERTA UNIVERSAL DE FUENTES (17 dic 2026): toda fuente debida cierra LEÍDA, LE�
 | 2026-12-20 16:50 | hoy-en | idolos | LEÍDA | google-news: ok (15 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-20 16:50 | hoy-en | finanzas-personales | LEÍDA | banco de la casa: rotación día ordinal 739970, piezas [0, 3, 6] de 10 (sin repetir en el ciclo) |
 | 2026-12-20 16:50 | hoy-en | motivacion | LEÍDA | banco de la casa: rotación día ordinal 739970, piezas [10, 16, 3] de 20 (sin repetir en el ciclo) |
+| 2026-12-20 19:05 | hoy-en | ia | LEÍDA | google-news: ok (26 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-20 19:05 | hoy-en | tecnologia | LEÍDA | google-news: ok (20 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-20 19:05 | hoy-en | finanzas | LEÍDA | google-news: ok (12 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-20 19:05 | hoy-en | economia | LEÍDA | google-news: ok (21 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-20 19:05 | hoy-en | politica | LEÍDA | google-news: ok (12 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-20 19:05 | hoy-en | mundo | LEÍDA | google-news: ok (65 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-20 19:05 | hoy-en | idolos | LEÍDA | google-news: ok (22 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-20 19:05 | hoy-en | finanzas-personales | LEÍDA | banco de la casa: rotación día ordinal 739970, piezas [0, 3, 6] de 10 (sin repetir en el ciclo) |
+| 2026-12-20 19:05 | hoy-en | motivacion | LEÍDA | banco de la casa: rotación día ordinal 739970, piezas [10, 16, 3] de 20 (sin repetir en el ciclo) |
