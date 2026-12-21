@@ -366,3 +366,11 @@ for _p13, _h13 in sorted(_PAGINAS.items()):
 _m13 = leer("assets/js/main.js") or ""
 if "lista-posts carril-h" in _m13:
     critico("portada", "rejilla-carril", "el pintor del archivo emite la lista de mes como carril")
+
+
+# ---- clase 14: bloques <pre> que nacen desplazados (X3-c) —
+# a ancho de teléfono todo <pre> envuelve (pre-wrap): sin
+# desborde horizontal no hay posición de scroll en la que
+# nacer cortado a media palabra.
+if not re.search(r"@media \(max-width: ?620px\)[^@]*pre\s*\{[^}]*white-space:\s*pre-wrap", _css_est, re.S):
+    critico("portada", "pre-desplazado", "ninguna regla <=620 envuelve los <pre>: pueden nacer desplazados y cortados a media palabra (X3-c)")

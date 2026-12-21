@@ -4422,3 +4422,15 @@ pre code { overflow-wrap: normal; }
   .datos-tabla thead th:nth-child(4) { width: 5.2rem; }
   .datos-tabla td.dt-var { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* X3-c (21 dic 2026, cazado por Juanpa en su iPhone): los
+   bloques <pre> de datos abiertos (los únicos del sitio)
+   NACÍAN desplazados — la vista inicial mostraba las líneas
+   cortadas por la izquierda, a media palabra, como un
+   volcado de error. Un bloque con scroll horizontal puede
+   nacer en cualquier posición; uno que envuelve, no: a
+   ancho de teléfono los ejemplos se envuelven y nacen
+   mostrando el inicio de cada línea, siempre. */
+@media (max-width: 620px) {
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+}
