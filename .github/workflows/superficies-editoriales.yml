@@ -141,7 +141,7 @@ jobs:
       - name: Puerta de jerga publica antes de publicar
         run: python3 check-jerga-publica.py
 
-      - name: Puerta de carriles (check-carriles: ningún carril sin desplazamiento ni hijos sin ancho protegido)
+      - name: "Puerta de carriles (check-carriles: ningún carril sin desplazamiento ni hijos sin ancho protegido)"
         run: python3 .github/scripts/check-carriles.py
       - name: "Puerta del sitemap (check-sitemap: auto-canónico, sin noindex, sin redirección)"
         run: python3 check-sitemap.py
