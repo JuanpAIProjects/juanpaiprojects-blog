@@ -37,6 +37,32 @@ RAIZ = Path(__file__).resolve().parents[2]
 MX = ZoneInfo("America/Mexico_City")
 HORA_ESTRENO_PASO_ASI = "19:30"
 
+# Línea de tiempo (ampliación 20 dic 19:57, defecto (a)): la línea solo
+# admite el TÍTULO EDITORIAL EN ESPAÑOL de la pieza. Un titular crudo en
+# inglés o un fragmento («Tax structures») NO entra: queda nombrado en
+# linea_rechazadas del tablero de salud, jamás de relleno.
+PALABRAS_ES = {"el", "la", "los", "las", "de", "del", "en", "y", "que",
+               "con", "por", "para", "una", "un", "su", "al", "es", "se",
+               "tras", "ante", "como", "más", "sin", "sobre"}
+PALABRAS_EN = {"the", "and", "of", "to", "for", "with", "your", "you",
+               "how", "why", "what", "when", "from", "that", "this", "on"}
+
+
+def titulo_editorial_es(titulo):
+    s = (titulo or "").strip()
+    if len(s) < 28:
+        return False
+    if re.search(r"[áéíóúñ¿¡]", s):
+        return True
+    palabras = re.findall(r"[a-záéíóúñ]+", s.lower())
+    es = sum(1 for p in palabras if p in PALABRAS_ES)
+    en = sum(1 for p in palabras if p in PALABRAS_EN)
+    return es >= 2 and en < 2
+
+
+MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun",
+            "jul", "ago", "sep", "oct", "nov", "dic"]
+
 # Parrilla canónica (canon de parrilla de la casa, 20 dic 2026).
 # dias: 0=lunes … 6=domingo. «hora» es la hora de México de la parrilla.
 PARRILLA = [
@@ -74,15 +100,18 @@ PARRILLA = [
 
 
 def normalizar_sello(valor):
-    """Todo sello de la lista sale en UN solo formato humano de la casa:
-    «YYYY-MM-DD HH:MM CST». Acepta ISO con T y desfase, con o sin zona
-    ya escrita; lo que no se puede fechar se devuelve tal cual y la
-    puerta check-en-vivo lo reprueba (no se pinta formato crudo)."""
+    """Sello PÚBLICO en formato humano de la casa (defecto (b), 20 dic):
+    «hoy, 19:07» si es de hoy; «20 dic, 19:07» si es de otro día. JAMÁS
+    el formato ISO crudo (AAAA-MM-DD) frente al lector; lo que no se
+    puede fechar se devuelve tal cual y la puerta lo reprueba."""
     s = str(valor or "").strip()
-    m = re.match(r"^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2})", s)
-    if m:
-        return f"{m.group(1)} {m.group(2)} CST"
-    return s
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}:\d{2})", s)
+    if not m:
+        return s
+    fecha = f"{m.group(1)}-{m.group(2)}-{m.group(3)}"
+    if fecha == datetime.now(MX).strftime("%Y-%m-%d"):
+        return f"hoy, {m.group(4)}"
+    return f"{int(m.group(3))} {MESES_ES[int(m.group(2)) - 1]}, {m.group(4)}"
 
 
 def leer(nombre):
@@ -166,6 +195,51 @@ def main():
     ahora_item = pasadas[-1] if pasadas else None
     salud["recibos"]["ahora"] = ahora_item["titulo"] if ahora_item else None
 
+    # --- LÍNEA DE TIEMPO: parrilla + última hora + Hoy en… + mercados,
+    # solo de hoy, una línea por movimiento, títulos editoriales ES ---
+    linea = [{"hora": i["hora"], "titulo": i["titulo"],
+              "url": i.get("url", ""), "fuente": "", "fuente_en": ""}
+             for i in ya]
+    rechazadas = []
+    uh = leer("ultima-hora.json") or {}
+    if uh.get("fecha") == hoy and uh.get("hora") and uh.get("titulo"):
+        linea.append({"hora": uh["hora"], "titulo": uh["titulo"],
+                      "url": uh.get("url", ""), "fuente": "Última hora",
+                      "fuente_en": "Breaking"})
+    temas_l = leer("temas-hoy.json") or {}
+    if temas_l.get("fecha") == hoy:
+        for tema, datos in (temas_l.get("temas") or {}).items():
+            piezas = [p for p in datos.get("piezas", []) if p.get("hora")]
+            if not piezas:
+                continue
+            piezas.sort(key=lambda p: p["hora"], reverse=True)
+            cand = piezas[0]
+            if titulo_editorial_es(cand.get("titulo")):
+                linea.append({"hora": cand["hora"],
+                              "titulo": cand["titulo"], "url": "/#mosaico",
+                              "fuente": "Hoy en…", "fuente_en": "Today in…"})
+            else:
+                rechazadas.append(
+                    {"titulo": cand.get("titulo"), "tema": tema,
+                     "motivo": "sin título editorial en español o fragmento"})
+    merc_l = leer("mercado.json") or {}
+    if merc_l.get("actualizado") == hoy and merc_l.get("items"):
+        txt = " · ".join(f"{i['etiqueta']} {i['valor']}"
+                         for i in merc_l["items"][:3])
+        linea.append({"hora": merc_l.get("hora", ""),
+                      "titulo": f"Mercados: {txt}", "url": "/#mercados-hoy",
+                      "fuente": "Mercados", "fuente_en": "Markets"})
+    vistas, linea_ok = set(), []
+    for l in sorted(linea, key=lambda x: x["hora"], reverse=True):
+        k = (l["url"], l["titulo"])
+        if k in vistas:
+            continue
+        vistas.add(k)
+        linea_ok.append(l)
+    linea = linea_ok[:12]
+    salud["recibos"]["linea"] = len(linea)
+    salud["linea_rechazadas"] = rechazadas
+
     # --- SELLOS VIVOS: el sello propio de cada superficie ---
     sellos = []
     temas = leer("temas-hoy.json") or {}
@@ -210,6 +284,7 @@ def main():
         "sigue": sigue,
         "ya_salio": ya,
         "sellos": sellos,
+        "linea": linea,
         "preguntale": {"url": "/preguntale.html"},
     }
     (RAIZ / "en-vivo.json").write_text(

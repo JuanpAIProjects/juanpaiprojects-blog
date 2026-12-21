@@ -72,43 +72,19 @@
     });
     ya.sort(function (a, b) { return a.hora < b.hora ? -1 : 1; });
 
-    /* AHORA */
-    var elA = document.getElementById("ev-ahora");
-    var actual = ya.length ? ya[ya.length - 1] : null;
-    if (actual) {
-      var sig = (d.sigue || []).filter(function (s) {
-        return s.hora > ahora && !(s.url && ya.some(function (i) { return i.url === s.url; }));
-      }).sort(function (a, b) { return a.hora < b.hora ? -1 : 1; })[0];
-      var sigTxt = sig
-        ? t("Lo siguiente hoy: ", "Next today: ") + (lang() === "en" && sig.titulo_en ? sig.titulo_en : sig.titulo) + " · " + sig.hora
-        : t("Lo siguiente: mañana 7:00, La Previa", "Next: tomorrow 7:00, The Preview");
-      elA.innerHTML =
-        '<p class="ev-kicker"><span class="ev-punto" aria-hidden="true"></span>' +
-        esc(t("Lo último", "The latest")) + " · " + esc(actual.hora) + "</p>" +
-        '<h2 class="ev-titulo">' + esc(actual.titulo) + "</h2>" +
-        (actual.texto ? '<p class="ev-texto">' + esc(actual.texto) + "</p>" : "") +
-        mediaHTML(actual) +
-        (actual.url ? '<p class="ev-accion"><a class="boton boton-solido" href="' +
-          esc(actual.url) + '">' + esc(t("Abrir la pieza", "Open the piece")) +
-          "</a></p>" : "") +
-        '<p class="ev-ctx"><span>' + esc(t("Casa", "House")) +
-        ': <a href="/">JUANPERIODICO</a></span>' +
-        (actual.serie ? '<span>' + esc(t("Serie", "Series")) + ": " +
-          esc(actual.serie) + "</span>" : "") +
-        '<span><a href="/universo">' + esc(t("Ver todo el ecosistema",
-          "See the whole ecosystem")) + "</a></span></p>" +
-        '<p class="ev-texto">' + esc(sigTxt) + "</p>";
-    } else {
-      elA.innerHTML =
-        '<p class="ev-kicker"><span class="ev-punto" aria-hidden="true"></span>' +
-        esc(t("Ahora", "Now")) + "</p>" +
-        '<h2 class="ev-titulo">' + esc(t("El día está por abrir",
-          "The day is about to open")) + "</h2>" +
-        '<p class="ev-texto">' + esc(t(
-          "La primera pieza de hoy es La Previa, a más tardar a las 7:00. Aquí aparecerá en cuanto salga.",
-          "Today's first piece is The Preview, by 7:00 at the latest. It will appear here as soon as it is out.")) +
-        "</p>";
-    }
+    /* LO ÚLTIMO (defecto (d), 20 dic 19:57): ya NO hay tarjeta
+       completa aquí — lo último es la PRIMERA línea de la línea de
+       tiempo, con su chip. La tarjeta vive en la página del post. Lo
+       que este bloque calcula es solo «lo siguiente», que se pinta
+       bajo la agenda. */
+    var sig = (d.sigue || []).filter(function (s) {
+      return s.hora > ahora && !(s.url && ya.some(function (i) { return i.url === s.url; }));
+    }).sort(function (a, b) { return a.hora < b.hora ? -1 : 1; })[0];
+    var sigTxt = sig
+      ? t("Lo siguiente hoy: ", "Next today: ") + (lang() === "en" && sig.titulo_en ? sig.titulo_en : sig.titulo) + " · " + sig.hora
+      : t("Lo siguiente: mañana 7:00, La Previa", "Next: tomorrow 7:00, The Preview");
+    var elSig = document.getElementById("ev-siguiente");
+    if (elSig) elSig.textContent = sigTxt;
 
     /* SIGUE */
     var elS = document.getElementById("ev-sigue");
@@ -116,9 +92,12 @@
     ya.forEach(function (i) { if (i.url) urlsYa[i.url] = true; });
     elS.innerHTML = (d.sigue || []).map(function (s) {
       var publicado = s.estado === "publicado" || (s.url && urlsYa[s.url]);
+      /* Estado SIN contradicción (defecto (c)): sin recibo no se
+         afirma nada en curso — el slot es «Programado» hasta que el
+         recibo lo vuelve «Ya salió», sea la hora que sea. */
       var estado = publicado
         ? t("Ya salió", "Out now")
-        : (s.hora <= ahora ? t("En su hora", "Due now") : t("Sigue", "Up next"));
+        : t("Programado", "Scheduled");
       var titulo = lang() === "en" && s.titulo_en ? s.titulo_en : s.titulo;
       var detalle = lang() === "en" && s.detalle_en ? s.detalle_en : s.detalle;
       var inner = '<span class="ev-hora">' + esc(s.hora) + "</span>" +
@@ -137,9 +116,25 @@
        hoy. Una línea corta + enlace a donde vive; JAMÁS el contenido
        completo de otra sección (anti-redundancia dura). Lo de otro
        día no entra: la línea dice la verdad o no dice. */
-    var lineas = ya.map(function (i) {
-      return { hora: i.hora, titulo: i.titulo, url: i.url || "", fuente: "" };
-    });
+    var ES_STOP = {el:1,la:1,los:1,las:1,de:1,del:1,en:1,y:1,que:1,con:1,por:1,para:1,una:1,un:1,su:1,al:1,es:1,se:1,tras:1};
+    var EN_STOP = {the:1,and:1,of:1,to:1,for:1,with:1,your:1,you:1,how:1,why:1,what:1,when:1,from:1,that:1,this:1,on:1};
+    function esValido(titulo) {
+      var s = (titulo || "").trim();
+      if (s.length < 28) return false;
+      if (/[áéíóúñ¿¡]/i.test(s)) return true;
+      var pal = s.toLowerCase().match(/[a-záéíóúñ]+/g) || [];
+      var es = 0, en = 0;
+      pal.forEach(function (p) { if (ES_STOP[p]) es++; if (EN_STOP[p]) en++; });
+      return es >= 2 && en < 2;
+    }
+    var lineas = (d.linea && d.linea.length)
+      ? d.linea.map(function (i) {
+          return { hora: i.hora, titulo: i.titulo, url: i.url || "",
+                   fuente: lang() === "en" && i.fuente_en ? i.fuente_en : (i.fuente || "") };
+        })
+      : ya.map(function (i) {
+          return { hora: i.hora, titulo: i.titulo, url: i.url || "", fuente: "" };
+        });
     function pintarTimeline() {
       var elY = document.getElementById("ev-yasalio");
       if (!elY) return;
@@ -156,12 +151,13 @@
             "Today's first piece is not out yet.")) + "</span></span></li>";
         return;
       }
-      elY.innerHTML = unicas.map(function (i) {
+      elY.innerHTML = unicas.map(function (i, ix) {
         return "<li>" + (i.url
           ? '<a class="ev-fila" href="' + esc(i.url) + '">'
           : '<span class="ev-fila">') +
           '<span class="ev-hora">' + esc(i.hora) + "</span>" +
           '<span class="ev-slot"><strong>' + esc(i.titulo) + "</strong></span>" +
+          (ix === 0 ? '<span class="ev-sello">' + esc(t("Lo último", "The latest")) + "</span>" : "") +
           (i.fuente ? '<span class="ev-sello">' + esc(i.fuente) + "</span>" : "") +
           (i.url ? "</a>" : "</span>") + "</li>";
       }).join("");
@@ -183,7 +179,9 @@
         var ps = (th.temas[k].piezas || []).filter(function (p) { return p.hora; });
         if (!ps.length) return;
         ps.sort(function (a, b) { return a.hora < b.hora ? 1 : -1; });
-        sumarLinea({ hora: ps[0].hora, titulo: ps[0].titulo, url: "/#mosaico", fuente: t("Hoy en…", "Today in…") });
+        if (esValido(ps[0].titulo)) {
+          sumarLinea({ hora: ps[0].hora, titulo: ps[0].titulo, url: "/#mosaico", fuente: t("Hoy en…", "Today in…") });
+        }
       });
     }).catch(function () {});
     cargarVivo("mercado.json").then(function (m) {
@@ -194,7 +192,27 @@
 
     var gen = document.getElementById("ev-generado");
     if (gen && d.generado) {
-      gen.textContent = t("Parrilla actualizada", "Schedule updated") + " · " + d.generado;
+      /* Sello HUMANO (defecto (b)): «hoy, 19:07 · hace 12 min» —
+         jamás el ISO crudo frente al lector. */
+      var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(d.generado);
+      if (m) {
+        var hoyMX = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Mexico_City" }));
+        var esHoy = Number(m[1]) === hoyMX.getFullYear() && Number(m[2]) === hoyMX.getMonth() + 1 && Number(m[3]) === hoyMX.getDate();
+        var cuando = esHoy ? t("hoy", "today") : m[3] + "/" + m[2];
+        var texto = t("Parrilla actualizada", "Schedule updated") + " · " + cuando + ", " + m[4] + ":" + m[5];
+        if (esHoy) {
+          var genMin = Number(m[4]) * 60 + Number(m[5]);
+          var nowMin = hoyMX.getHours() * 60 + hoyMX.getMinutes();
+          var dif = nowMin - genMin;
+          if (dif >= 0 && dif < 180) {
+            texto += dif <= 1 ? t(" · ahora mismo", " · just now")
+              : " · " + t("hace ", "") + dif + (lang() === "en" ? " min ago" : " min");
+          }
+        }
+        gen.textContent = texto;
+      } else {
+        gen.textContent = t("Parrilla actualizada", "Schedule updated");
+      }
     }
   }
 
@@ -209,7 +227,7 @@
     cargar(RAW).catch(function () { return cargar("en-vivo.json"); })
       .then(pintar)
       .catch(function () {
-        var el = document.getElementById("ev-ahora");
+        var el = document.getElementById("ev-yasalio");
         if (el) el.innerHTML = '<p class="ev-texto">' +
           esc(t("La parrilla no cargó. Vuelve a intentarlo en un momento.",
             "The schedule did not load. Try again in a moment.")) + "</p>";

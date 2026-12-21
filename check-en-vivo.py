@@ -46,12 +46,38 @@ for s in d.get("sigue", []):
         errores.append(f"slot de sigue inválido: {s!r}")
 
 import re as _re
-FORMATO_SELLO = _re.compile(r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2} CST$")
+# Sello público HUMANO (defecto (b), 20 dic 19:57): «hoy, 19:07» o
+# «20 dic, 19:07». El formato ISO (AAAA-MM-DD…) está PROHIBIDO en público.
+FORMATO_SELLO = _re.compile(r"^(hoy|\d{1,2} [a-z]{3}), \d{2}:\d{2}$")
+ISO_PUBLICO = _re.compile(r"\d{4}-\d{2}-\d{2}")
 for s in d.get("sellos", []):
     if not FORMATO_SELLO.match(str(s.get("sello") or "")):
         errores.append(f"sello fuera del formato humano de la casa: {s!r}")
-    if s.get("superficie") == "Hoy en…" and not str(s.get("sello") or "").startswith(str(d.get("fecha"))):
+    if s.get("superficie") == "Hoy en…" and d.get("fecha") and not str(s.get("sello") or "").startswith("hoy,"):
         errores.append(f"sello de Hoy en… vencido: {s.get('sello')} contra fecha {d.get('fecha')}")
+    if ISO_PUBLICO.search(str(s.get("sello") or "")):
+        errores.append(f"sello ISO crudo en público: {s!r}")
+
+# LÍNEA DE TIEMPO (defecto (a)): cada título, editorial en español y
+# completo — nada de crudos en inglés ni fragmentos.
+_PAL_ES = {"el", "la", "los", "las", "de", "del", "en", "y", "que", "con",
+           "por", "para", "una", "un", "su", "al", "es", "se", "tras"}
+_PAL_EN = {"the", "and", "of", "to", "for", "with", "your", "you", "how",
+           "why", "what", "when", "from", "that", "this", "on"}
+def _es_editorial(titulo):
+    s = (titulo or "").strip()
+    if len(s) < 28:
+        return False
+    if _re.search(r"[áéíóúñ¿¡]", s):
+        return True
+    pal = _re.findall(r"[a-záéíóúñ]+", s.lower())
+    return sum(1 for p in pal if p in _PAL_ES) >= 2 and \
+        sum(1 for p in pal if p in _PAL_EN) < 2
+for l in d.get("linea", []):
+    if not _es_editorial(l.get("titulo")):
+        errores.append(f"línea con titular crudo o fragmento: {l.get('titulo')!r}")
+if "linea" not in d:
+    errores.append("falta la clave linea")
 
 if errores:
     print("check-en-vivo: FALLA")
