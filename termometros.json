@@ -3,11 +3,13 @@
  "hora": "06:40",
  "fed": {
   "evento": "Decisión de la Fed, 27 ene 2027: alza de 25 puntos base",
-  "kalshi": 85,
-  "polymarket": 85,
-  "divergencia": 0,
-  "hora": "06:40",
-  "fuente": "Kalshi y Polymarket, leídos por Antes de la apertura de hoy"
+  "kalshi": 81,
+  "polymarket": 83,
+  "divergencia": 2,
+  "hora": "09:56",
+  "fuente": "Kalshi y Polymarket, lectura automática cada 10 minutos",
+  "kalshi_crudo": 85,
+  "polymarket_crudo": 85
  },
  "miedo": {
   "vix": 20.38,
