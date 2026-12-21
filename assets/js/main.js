@@ -694,8 +694,13 @@
           // publicado hoy, su casa es su propia tarjeta de post —
           // no se duplica como hilo.
           if (deHoy.some(function (p) { return String(p.url || "") === String(h.url || "").replace(/^\//, ""); })) return;
+          // FECHA DEL HILO A LA VISTA (D10 resto, 20 dic 2026): el
+          // kicker solo llevaba la HORA — un hilo del 19 a las 10:35
+          // se leía como de hoy y su cifra (Polymarket 82.5%) chocaba
+          // con el termómetro de hoy (84%) en la misma portada. Si el
+          // hilo no es de hoy, su fecha va en el kicker.
           tarjetas.push({ hilo: true, titulo: h.titulo, url: h.url || "",
-            kicker: "En seguimiento" + (h.hora ? " · " + h.hora : ""),
+            kicker: "En seguimiento" + (h.fecha && h.fecha !== hoyMX ? " · " + fechaDatoCorta(h.fecha) : "") + (h.hora ? " · " + h.hora : ""),
             linea: corta(h.estado, 190), cuando: "" });
         });
       }

@@ -31,7 +31,7 @@
       analisisTitulo: 'Busca por significado',
       analisisNota: 'Pregunta por un tema y te traigo las piezas del archivo que lo tratan, aunque el titular use otras palabras. Siempre con su cita y su enlace.',
       analisisPh: '¿Qué tema buscas en el archivo?',
-      preguntar: 'Preguntar', pensando: 'Buscando en el archivo…', falta: 'Escribe tu pregunta primero: con la caja vacía no hay nada que buscar en el archivo.',
+      preguntar: 'Preguntar', pensando: 'Buscando en el archivo…', falta: 'Escribe tu pregunta primero: con la caja vacía no hay nada que buscar en el archivo.', sigue: 'Sigue buscando… dame unos segundos más.', tardanza: 'Tardó demasiado y corté la espera. Pregúntame otra vez, por favor.',
       ia: 'Respuesta desde el archivo · cita verificada',
       iaPieza: 'Respuesta desde esta pieza · cita verificada',
       iaHoy: 'Respuesta desde lo de hoy · cita verificada',
@@ -57,7 +57,7 @@
       analisisTitulo: 'Search by meaning',
       analisisNota: 'Ask about a topic and I bring you the archive pieces that cover it, even if the headline uses other words. Always with citation and link.',
       analisisPh: 'What topic are you looking for in the archive?',
-      preguntar: 'Ask', pensando: 'Searching the archive…', falta: 'Type your question first: with an empty box there is nothing to look up in the archive.',
+      preguntar: 'Ask', pensando: 'Searching the archive…', falta: 'Type your question first: with an empty box there is nothing to look up in the archive.', sigue: 'Still searching… give me a few more seconds.', tardanza: 'It took too long and I cut the wait. Please ask me again.',
       ia: 'Answer from the archive · verified citation',
       iaPieza: 'Answer from this piece · verified citation',
       iaHoy: 'Answer from today · verified citation',
@@ -172,28 +172,36 @@
       salida.hidden = true;
       var cuerpo = { pregunta: q, ambito: ambito };
       if (ambito === 'pieza' && urlPieza) cuerpo.urlPieza = urlPieza;
+      // ESPERA CON PROGRESO Y TOPE (Q2, 20 dic 2026): igual que en
+      // la página de Pregúntale — aviso a los 12 s y corte honesto
+      // a los 60 s; ninguna espera infinita en silencio.
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var avisoTarde = setTimeout(function () { boton.textContent = t.sigue; }, 12000);
+      var corteEspera = setTimeout(function () { if (ctrl) ctrl.abort(); }, 60000);
       fetch('/.netlify/functions/preguntale', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(cuerpo),
+        signal: ctrl ? ctrl.signal : undefined,
       })
         .then(function (r) { return r.json(); })
         .then(function (datos) {
           if (!datos || datos.ok === false) throw new Error('sin-respuesta');
           pintar(datos);
         })
-        .catch(function () {
+        .catch(function (err) {
           salida.hidden = false;
           modo.className = 'pc-modo pc-modo-buscador';
           modo.textContent = T[lang()].buscador;
           respuesta.innerHTML = '';
           var s = document.createElement('span');
           s.className = 'pc-error';
-          s.textContent = T[lang()].error;
+          s.textContent = (err && err.name === 'AbortError') ? T[lang()].tardanza : T[lang()].error;
           respuesta.appendChild(s);
           citas.innerHTML = '';
         })
         .finally(function () {
+          clearTimeout(avisoTarde); clearTimeout(corteEspera);
           boton.disabled = false;
           boton.textContent = T[lang()].preguntar;
         });
