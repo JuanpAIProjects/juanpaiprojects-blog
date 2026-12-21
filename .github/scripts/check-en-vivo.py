@@ -133,6 +133,21 @@ def _resuelve(u):
     return any((raiz / c).is_file() for c in
                (ruta, ruta + ".html", ruta.rstrip("/") + "/index.html",
                 ruta.rstrip("/") + ".html"))
+# E2, segunda vuelta (21 dic 2026): la URL rota volvió por
+# novedades.json — la entrada del reto de un job externo nació otra
+# vez con «del-dia.html» y ninguna puerta miraba ESE archivo. Toda
+# URL interna de novedades.json resuelve a un archivo del repo.
+_nov_p = Path(__file__).resolve().parents[2] / "novedades.json"
+try:
+    import json as _json_nov
+    _nov = _json_nov.loads(_nov_p.read_text(encoding="utf-8"))
+    _entradas = _nov if isinstance(_nov, list) else _nov.get("entradas", [])
+    for _e in _entradas:
+        if isinstance(_e, dict) and not _resuelve(_e.get("url")):
+            errores.append(f"novedades con URL interna que no resuelve (404): {_e.get('url')!r} en {_e.get('titulo')!r}")
+except Exception as _ex:
+    errores.append(f"novedades.json ilegible para la puerta E2: {_ex}")
+
 for _sec in ("linea", "ya_salio", "sellos"):
     for _i in d.get(_sec, []):
         if not _resuelve(_i.get("url")):

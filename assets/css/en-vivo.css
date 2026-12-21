@@ -129,3 +129,13 @@ html[data-tema="oscuro"] .ev-card-flecha { color: #E8A0A8; }
 @media (prefers-reduced-motion: reduce) {
   .ev-punto { animation: none; }
 }
+
+/* E4, segunda vuelta (21 dic 2026, re-verificación en dispositivo):
+   el héroe seguía en ~325px en el iPhone — el marco y el héroe
+   sumaban sus dos rellenos. A ≤620 el conjunto se aprieta. */
+@media (max-width: 620px) {
+  .hero.ev-franja { padding: .55rem 0 .5rem; }
+  .ev-franja.seccion-marco { padding-top: .65rem; padding-bottom: .65rem; }
+  .hero.ev-franja h1 { font-size: 1.35rem; margin: .3rem 0 .25rem; }
+  .hero.ev-franja .lede { margin-top: .15rem; }
+}

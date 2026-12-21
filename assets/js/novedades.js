@@ -149,8 +149,9 @@
       var v = leidas();
       lista.innerHTML = entradas.map(function (e) {
         var nueva = v.indexOf(e.id) < 0;
-        return '<a class="nov-item' + (nueva ? " nov-item-nueva" : "") + '" href="' + esc(BASE + e.url) + '">' +
-          '<span class="nov-tipo nov-tipo-' + esc(e.tipo || "post") + '">' + iconoCasa(e.url) + esc(ETIQUETAS[e.tipo] || "Novedad") + "</span>" +
+        var urlE = urlSana(e.url);
+        return '<a class="nov-item' + (nueva ? " nov-item-nueva" : "") + '" href="' + esc(BASE + urlE) + '">' +
+          '<span class="nov-tipo nov-tipo-' + esc(e.tipo || "post") + '">' + iconoCasa(urlE) + esc(ETIQUETAS[e.tipo] || "Novedad") + "</span>" +
           '<span class="nov-item-titulo">' + esc(e.titulo) + "</span>" +
           (e.texto ? '<span class="nov-item-texto">' + esc(e.texto) + "</span>" : "") +
           '<span class="nov-item-fecha">' + esc(fechaHumana(e.fecha || "")) + (e.hora ? " · " + esc(e.hora) : "") + "</span></a>";
@@ -359,6 +360,18 @@
         return ex || reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: llaveBytes(LLAVE_PUSH) });
       });
     }).then(function (sub) { return enviarAlServidor(sub); });
+  }
+
+  // E2, segunda vuelta (21 dic 2026): el dato de novedades lo
+  // escriben jobs externos y la URL del reto volvió a nacer rota
+  // («del-dia.html», un 404) tras haberse saneado el archivo. El
+  // pintor sanea al vuelo: esa URL jamás llega al lector; la
+  // canónica del reto es /nota-del-dia. La puerta de
+  // check-en-vivo valida además el archivo entero.
+  function urlSana(u) {
+    u = String(u || "");
+    if (u === "del-dia.html" || u === "/del-dia.html") return "/nota-del-dia";
+    return u;
   }
 
   function pintarTarjeta() {

@@ -84,3 +84,10 @@ html[data-tema="oscuro"] .pa-ver-todos { color:#E79AAB; }
 /* P5 (20 dic 2026): la tarjeta ES un video y se anuncia — pastilla de reproducir sobre la miniatura. Crema sobre vino 9.14:1. */
 .pa-play { position:absolute; left:64px; top:50%; transform:translate(-50%,-50%); width:36px; height:36px; border-radius:999px; background:#6B1F2A; color:#EFE6D5; display:flex; align-items:center; justify-content:center; font-size:.8rem; pointer-events:none; box-shadow:0 2px 8px rgba(0,0,0,.35); }
 @media (max-width:620px){ .pa-tarjeta img { width:112px; flex-basis:112px; } .pa-play { left:56px; } }
+
+/* P3 menor (21 dic 2026): el panel de la serie respiraba de más
+   en móvil; se aprieta el relleno y el título a ≤620. */
+@media (max-width: 620px) {
+  .paso-asi { padding: .95rem .85rem .7rem; }
+  .paso-asi h1 { font-size: 1.85rem; line-height: 1.08; }
+}
