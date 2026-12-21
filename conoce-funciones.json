@@ -70,29 +70,29 @@
    "casa": "JUANPERIODICO",
    "nombre": "EN VIVO",
    "nombre_en": "LIVE",
-   "descripcion": "La parrilla viva del periódico: qué está saliendo ahora, qué sigue hoy, qué ya salió con su hora exacta y la frescura real de cada superficie, cada cosa con el sello de su propia fuente.",
-   "descripcion_en": "The newspaper's live schedule: what is coming out now, what is next today, what already came out with its exact time and the real freshness of each surface, everything with its own source's stamp.",
+   "descripcion": "El periódico en directo: cada salida de hoy con su hora, lo que sigue, y la hora en que se actualizó cada sección.",
+   "descripcion_en": "The newspaper, live: everything published today with its time, what comes next, and when each section was last updated.",
    "capacidad": "Entra y sabe en segundos qué hay nuevo, qué viene y qué tan fresco está cada dato — sin adivinar si la página está al día.",
    "capacidad_en": "Come in and know in seconds what is new, what is coming and how fresh every number is — no guessing whether the page is up to date.",
    "pitch": "El periódico, en transmisión: siempre está pasando algo.",
    "pitch_en": "The newspaper, broadcasting: something is always happening.",
    "enlace": "https://juanpaiprojects.com/en-vivo",
-   "boton": "Ver la parrilla en vivo",
-   "boton_en": "See the live schedule",
-   "verificado": "2026-12-20: página servida con la parrilla del día y su archivo de sellos respondiendo (en-vivo.json).",
+   "boton": "Ver EN VIVO",
+   "boton_en": "See it live",
+   "verificado": "2026-12-20: página servida con la línea del día y su archivo de actualizaciones respondiendo (en-vivo.json).",
    "guia": {
     "pasos": [
      "Entra a EN VIVO desde la portada o el menú.",
-     "Lee la parrilla en orden: lo que está saliendo ahora, lo que sigue hoy y lo que ya salió con su hora.",
-     "Revisa los sellos vivos si quieres saber qué tan fresco está cada dato."
+     "Lee la línea del día en orden: cada salida con su hora, y lo que sigue.",
+     "Revisa la hora de actualización de cada sección si quieres saber qué tan fresco está cada dato."
     ],
     "pasos_en": [
      "Open LIVE from the front page or the menu.",
-     "Read the schedule in order: what is coming out now, what is next today and what already came out, with its time.",
-     "Check the live stamps if you want to know how fresh each number is."
+     "Read the day's timeline in order: each piece with its time, and what comes next.",
+     "Check when each section was last updated if you want to know how fresh each number is."
     ],
-    "limites": "La parrilla muestra el plan y los sellos reales del día; si una superficie se retrasa, su sello lo dice — la página nunca maquilla una hora vieja como nueva.",
-    "limites_en": "The schedule shows the day's plan and its real stamps; if a surface runs late, its stamp says so — the page never dresses an old time up as new.",
+    "limites": "La página muestra el plan del día y la hora real de actualización de cada sección; si una se retrasa, su hora lo dice — nunca se maquilla una hora vieja como nueva.",
+    "limites_en": "The page shows the day's plan and each section's real update time; if one runs late, its time says so — an old time is never dressed up as new.",
     "ejemplo": "Son las 9:00 y quieres saber si ya salió el briefing: EN VIVO te dice qué salió, a qué hora, y qué sigue.",
     "ejemplo_en": "It is 9:00 and you want to know whether the briefing is out: LIVE tells you what came out, at what time, and what is next."
    }
@@ -935,8 +935,8 @@
    "capacidad": "Recorre el mapa, elige una función y úsala en el mismo toque: ninguna capacidad de la casa queda escondida.",
    "capacidad_en": "Walk the map, pick a function and use it in the same tap: no capability of the house stays hidden.",
    "casa": "JUANPUNIVERSO",
-   "descripcion": "Esta misma página: el mapa vivo de todo lo que el ecosistema hace por ti, función por función, con el botón exacto para usar cada una. Se actualiza en la misma pasada en que nace o cambia una función.",
-   "descripcion_en": "This very page: the living map of everything the ecosystem does for you, function by function, with the exact button to use each one. It updates in the same pass in which a function is born or changes.",
+   "descripcion": "Esta misma página: el mapa vivo de todo lo que el ecosistema hace por ti, función por función, con el enlace exacto para usar cada una. Se actualiza en cuanto nace o cambia una función.",
+   "descripcion_en": "This very page: the living map of everything the ecosystem does for you, function by function, with the exact link to use each one. It updates as soon as a function is added or changes.",
    "enlace": "https://juanpaiprojects.com/universo/conoce",
    "id": "conoce",
    "nombre": "Conoce JUANPAI",
@@ -955,8 +955,8 @@
      "Walk the cards by house: every function carries its pitch, its explanation and its button.",
      "Tap the button of the function you want and use it right away."
     ],
-    "limites": "Esta página solo presume lo que se verificó en vivo como visitante: una función que aún no se puede probar no aparece aquí, aunque esté en construcción. Y se actualiza en la misma pasada en que una función nace o cambia — si algo aquí no coincide con lo que ves al usarlo, repórtalo en Contacto.",
-    "limites_en": "This page only claims what was verified live as a visitor: a function that cannot be tried yet does not appear here, even if it is under construction. And it updates in the same pass in which a function is born or changes — if anything here does not match what you see when using it, report it in Contact.",
+    "limites": "Esta página solo presume lo que se verificó en vivo como visitante: una función que aún no se puede probar no aparece aquí, aunque esté en construcción. Y se actualiza en cuanto una función nace o cambia — si algo aquí no coincide con lo que ves al usarlo, repórtalo en Contacto.",
+    "limites_en": "This page only claims what was verified live as a visitor: a function that cannot be tried yet does not appear here, even if it is under construction. And it updates as soon as a function is added or changes — if anything here does not match what you see when using it, report it in Contact.",
     "ejemplo": "Descubres por esta página que el periódico se deja interrogar y que tus lugares tienen radar propio: dos botones después, ya los estás usando.",
     "ejemplo_en": "You discover on this page that the newspaper lets you question it and that your places have their own radar: two taps later, you are already using them."
    }
@@ -1186,7 +1186,7 @@
    }
   }
  ],
- "que_es": "Manifiesto canónico de las funciones públicas vivas de JUANPAI PROJECTS. Cada ficha fue verificada como visitante contra la función viva el 2026-12-20. Regla: ninguna función se declara lanzada sin su ficha aquí, y la ficha se actualiza en la misma pasada en que la función cambia.",
+ "que_es": "Manifiesto canónico de las funciones públicas vivas de JUANPAI PROJECTS. Cada ficha se verificó como visitante contra la función viva el 20 dic 2026. Regla: ninguna función se declara lanzada sin su ficha aquí, y la ficha se actualiza en cuanto la función cambia.",
  "reglas": [
   "Solo se presumen capacidades comprobables en vivo (puerta WYSIWYG): lo que no se puede probar como visitante no lleva ficha.",
   "Se presumen capacidades y beneficios para el lector, nunca el método interno, umbrales ni cifras privadas.",

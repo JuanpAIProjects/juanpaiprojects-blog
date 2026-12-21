@@ -29,6 +29,17 @@ from pathlib import Path
 
 RAIZ = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 MANIFIESTO = RAIZ / "conoce-funciones.json"
+MESES_ES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"]
+MESES_EN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+def fecha_humana(iso, en=False):
+    """2026-12-20 -> '20 dic 2026' / 'Dec 20, 2026'. Nunca ISO en público."""
+    try:
+        a, m, d = str(iso).split("-")
+        meses = MESES_EN if en else MESES_ES
+        return f"{int(d)} {meses[int(m)-1]} {a}" if not en else f"{meses[int(m)-1]} {int(d)}, {a}"
+    except Exception:
+        return str(iso)
+
 PAGINA = RAIZ / "universo" / "conoce.html"
 GUIA_PAGINA = RAIZ / "universo" / "guia.html"
 INDICE = RAIZ / "preguntale-indice.json"
@@ -100,7 +111,7 @@ def tarjeta(f):
 def bloque(man):
     fns = man["funciones"]
     partes = [f"<!--CONOCE:INICIO-->",
-              f'<p class="conoce-sello"><span class="lg-es">Mapa vivo · {len(fns)} funciones verificadas en vivo el {man["actualizado"]}</span><span class="lg-en">Living map · {len(fns)} functions verified live on {man["actualizado"]}</span></p>']
+              f'<p class="conoce-sello"><span class="lg-es">Mapa vivo · {len(fns)} funciones verificadas en vivo el {fecha_humana(man["actualizado"])}</span><span class="lg-en">Living map · {len(fns)} functions verified live on {fecha_humana(man["actualizado"], en=True)}</span></p>']
     for casa in CASAS:
         grupo = [f for f in fns if f["casa"] == casa]
         if not grupo:
@@ -132,7 +143,7 @@ def entrada_guia(f):
 def bloque_guia(man):
     fns = man["funciones"]
     partes = ["<!--GUIA:INICIO-->",
-              f'<p class="conoce-sello"><span class="lg-es">Guía viva · {len(fns)} funciones explicadas por completo · actualizada el {man["actualizado"]}</span><span class="lg-en">Living guide · {len(fns)} functions explained in full · updated on {man["actualizado"]}</span></p>']
+              f'<p class="conoce-sello"><span class="lg-es">Guía viva · {len(fns)} funciones explicadas por completo · actualizada el {fecha_humana(man["actualizado"])}</span><span class="lg-en">Living guide · {len(fns)} functions explained in full · updated on {fecha_humana(man["actualizado"], en=True)}</span></p>']
     for casa in CASAS:
         grupo = [f for f in fns if f["casa"] == casa]
         if not grupo:

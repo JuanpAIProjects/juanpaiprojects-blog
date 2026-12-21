@@ -73,9 +73,25 @@ def _es_editorial(titulo):
     pal = _re.findall(r"[a-záéíóúñ]+", s.lower())
     return sum(1 for p in pal if p in _PAL_ES) >= 2 and \
         sum(1 for p in pal if p in _PAL_EN) < 2
+def _fecha_futura_en(titulo, fecha):
+    try:
+        hoy = tuple(int(x) for x in str(fecha).split("-"))
+    except Exception:
+        return None
+    for m in _re.finditer(r"(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?", titulo or ""):
+        dd, mm = int(m.group(1)), int(m.group(2))
+        aa = int(m.group(3)) if m.group(3) else hoy[0]
+        if aa < 100: aa += 2000
+        if 1 <= dd <= 31 and 1 <= mm <= 12 and (aa, mm, dd) > hoy:
+            return f"{aa:04d}-{mm:02d}-{dd:02d}"
+    return None
 for l in d.get("linea", []):
     if not _es_editorial(l.get("titulo")):
         errores.append(f"línea con titular crudo o fragmento: {l.get('titulo')!r}")
+    _f = _fecha_futura_en(l.get("titulo"), d.get("fecha"))
+    if _f:
+        errores.append(f"línea con evento futuro ({_f}) en el día de hoy: "
+                       f"{l.get('titulo')!r} — lo futuro vive en la agenda")
 if "linea" not in d:
     errores.append("falta la clave linea")
 

@@ -97,6 +97,12 @@ jobs:
       - name: Puerta EN VIVO antes de publicar (check-en-vivo)
         run: python3 check-en-vivo.py
 
+      # PUERTA DE REDACCIÓN (20 dic 2026, redacción total): metas
+      # truncadas o cruzadas entre páginas, h2 = h1, idioma crudo en
+      # lg-en/lg-es, ISO en sellos y jerga interna no vuelven a salir.
+      - name: Puerta de redacción antes de publicar (puerta-redaccion)
+        run: python3 .github/scripts/puerta-redaccion.py
+
       # BUSCADOR TOTAL (20 dic 2026): el índice de texto completo
       # (Pagefind, MIT) se regenera en ESTA misma corrida, sin job
       # nuevo — determinista, sin IA y sin llaves; solo corre si la

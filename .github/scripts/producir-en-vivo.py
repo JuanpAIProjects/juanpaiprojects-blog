@@ -48,6 +48,23 @@ PALABRAS_EN = {"the", "and", "of", "to", "for", "with", "your", "you",
                "how", "why", "what", "when", "from", "that", "this", "on"}
 
 
+# PUERTA TEMPORAL (redacción total, 20 dic 2026): la línea de hoy solo
+# lleva lo que YA pasó hoy. Un titular que anuncia un evento con fecha
+# FUTURA (p. ej. «Stream en vivo (27/12/26)») no es un hecho de hoy:
+# lo futuro vive en la agenda, no en la línea. Se rechaza con motivo.
+import re as _re_fut
+def anuncia_evento_futuro(titulo, hoy):
+    """hoy: 'AAAA-MM-DD'. Devuelve la fecha futura detectada o None."""
+    hoy_t = tuple(int(x) for x in hoy.split("-"))  # (año, mes, día)
+    for m in _re_fut.finditer(r"(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?", titulo or ""):
+        d, mes = int(m.group(1)), int(m.group(2))
+        a = int(m.group(3)) if m.group(3) else hoy_t[0]
+        if a < 100: a += 2000
+        if 1 <= d <= 31 and 1 <= mes <= 12 and (a, mes, d) > hoy_t:
+            return f"{a:04d}-{mes:02d}-{d:02d}"
+    return None
+
+
 def titulo_editorial_es(titulo):
     s = (titulo or "").strip()
     if len(s) < 28:
@@ -202,7 +219,8 @@ def main():
              for i in ya]
     rechazadas = []
     uh = leer("ultima-hora.json") or {}
-    if uh.get("fecha") == hoy and uh.get("hora") and uh.get("titulo"):
+    if uh.get("fecha") == hoy and uh.get("hora") and uh.get("titulo") \
+            and not anuncia_evento_futuro(uh.get("titulo"), hoy):
         linea.append({"hora": uh["hora"], "titulo": uh["titulo"],
                       "url": uh.get("url", ""), "fuente": "Última hora",
                       "fuente_en": "Breaking"})
@@ -238,7 +256,12 @@ def main():
                         {"titulo": cand.get("titulo"), "tema": tema,
                          "motivo": "consejo de serie sin publicar (cerca de rotación)"})
                     continue
-            if titulo_editorial_es(cand.get("titulo")):
+            _fut = anuncia_evento_futuro(cand.get("titulo"), hoy)
+            if _fut:
+                rechazadas.append(
+                    {"titulo": cand.get("titulo"), "tema": tema,
+                     "motivo": f"anuncia un evento futuro ({_fut}): vive en la agenda, no en la línea de hoy"})
+            elif titulo_editorial_es(cand.get("titulo")):
                 linea.append({"hora": cand["hora"],
                               "titulo": cand["titulo"], "url": "/#mosaico",
                               "fuente": "Hoy en…", "fuente_en": "Today in…"})
