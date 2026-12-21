@@ -144,7 +144,7 @@ def main():
                   "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
         fecha_humana = f"{_dias[_f.weekday()]} {_f.day} de {_meses[_f.month - 1]} de {_f.year}"
 
-        y = 300
+        y = 250
         y = centro("LA NOTA DEL DÍA", y, F(FB, 54), TEAL)
         y = centro(fecha_humana, y + 4, F(FR, 30), GREEN)
         y += 26
@@ -152,9 +152,13 @@ def main():
             y = centro(titulo, y, F(FB, 30), GOLD)
             y = bloque_centrado(texto, y, F(FR, cuerpo), TEAL)
             y += 20
-        y = centro("La nota completa de hoy,", y + 6, F(FR, 30), TEAL)
-        y = centro("en el enlace de aquí abajo.", y, F(FR, 30), TEAL)
-        if y <= 1700:
+        # Sin línea de cierre impresa: el cierre es el sticker de enlace que
+        # la publicación fija en y≈0.92, en la zona libre bajo el último
+        # bloque (la v3 del 21 dic lo traía impreso y el sticker en 0.84
+        # tapaba el Tip y la Palabra — verificado en el borrador del editor).
+        # El contenido debe terminar a más tardar en y=1620 (0.84 de la
+        # tarjeta): el sticker ocupa 0.886–0.954 y no puede tapar texto.
+        if y <= 1620:
             break
 
     salida = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(
@@ -165,7 +169,7 @@ def main():
     lineas = [f"LA NOTA DEL DÍA · {fecha}"]
     for titulo, texto in secciones:
         lineas.append(f"{titulo}\n{texto}")
-    lineas.append("La nota completa de hoy, en el enlace de aquí abajo.")
+    lineas.append("Cierre: sticker de enlace «LA NOTA COMPLETA DE HOY» a /nota-del-dia, fijado al publicar en y≈0.92.")
     sidecar.write_text("\n\n".join(lineas), encoding="utf-8")
     print(f"OK historia completa ({len(secciones)} bloques: {', '.join(t for t, _ in secciones)}) -> {salida}")
     print(f"OK sidecar -> {sidecar}")
