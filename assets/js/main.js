@@ -2588,6 +2588,7 @@
           fd.hidden = !abrir;
           btn.setAttribute("aria-expanded", String(abrir));
           btn.classList.toggle("dt-chev-abierto", abrir);
+          if (abrir) btn.scrollIntoView({ block: "nearest", behavior: "smooth" });
         });
       });
       caja.hidden = false;

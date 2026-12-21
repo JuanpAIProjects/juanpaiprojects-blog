@@ -88,6 +88,8 @@
     $("gt-reloj-txt").className = restante <= 8 ? "piso-negativo" : "";
   }
   function arrancarReloj() {
+    var barraReloj2 = $("gt-reloj-barra");
+    if (barraReloj2) barraReloj2.style.transition = "";
     detenerReloj();
     restante = segundosRonda(); pintarReloj();
     temporizador = setInterval(function () {
@@ -112,6 +114,13 @@
     if (resuelta) return;
     resuelta = true;
     detenerReloj();
+    // G3 (21 dic 2026): la barra del reloj se mueve por una
+    // transición CSS de 1 s y seguía drenando tras responder
+    // aunque el intervalo ya estaba detenido — el jugador veía
+    // el temporizador «corriendo». Al resolver, la barra se
+    // congela sin transición; la ronda siguiente la restaura.
+    var barraReloj = $("gt-reloj-barra");
+    if (barraReloj) barraReloj.style.transition = "none";
     var r = rondas[actual];
     var pts = puntosRonda(elegida, r.categoria);
     var bonusVel = 0;

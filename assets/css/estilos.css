@@ -4434,3 +4434,14 @@ pre code { overflow-wrap: normal; }
 @media (max-width: 620px) {
   pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 }
+
+/* D9-resto-2 (21 dic 2026, firma de dispositivo): el Detalle
+   que se abre en la tabla aterrizaba BAJO la cabecera fija y
+   la fila quedaba rebanada, sin forma de destaparla a mano.
+   Las filas, su detalle y su botón llevan margen de scroll
+   contra el cromo fijo: todo aterrizaje deja la fila
+   completa bajo la cabecera. */
+.datos-tabla tbody tr, .dt-det-fila, .dt-chev { scroll-margin-top: 5rem; }
+@media (max-width: 620px) {
+  .datos-tabla tbody tr, .dt-det-fila, .dt-chev { scroll-margin-top: 6.5rem; }
+}

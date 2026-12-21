@@ -298,6 +298,20 @@ def main():
     d["sello_en"] = sello_en(sesion) if sesion else None
     d["fuente"] = f"Precios de Yahoo Finance (con respaldo Stooq) para los {len(universo)} símbolos; semáforo y titulares del archivo de la casa."
     d["sin_precio"] = sin_precio
+    def _urls_absolutas(x):
+        # Las URL de titulares nacen absolutas (21 dic 2026):
+        # en relativo se resolvían contra la página que pinta
+        # el universo (desde /analisis/tus-10 daban 404).
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k == "url" and isinstance(v, str) and v.startswith("posts/"):
+                    x[k] = "/" + v
+                else:
+                    _urls_absolutas(v)
+        elif isinstance(x, list):
+            for v in x:
+                _urls_absolutas(v)
+    _urls_absolutas(d)
     ruta.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
 
     estado = "OK" if sesion and sesion >= esperada else "FALLÓ"
