@@ -838,7 +838,20 @@
     [/— los (Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) —/g, "— on $1s —"],
     [/Contenido · /g, "Content · "],
     [/\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})\b/g, function (m, mes, anio) { return ({enero:"January",febrero:"February",marzo:"March",abril:"April",mayo:"May",junio:"June",julio:"July",agosto:"August",septiembre:"September",octubre:"October",noviembre:"November",diciembre:"December"})[mes] + " " + anio; }],
-    [/de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/g, function (m, mes, anio) { return ({enero:"January",febrero:"February",marzo:"March",abril:"April",mayo:"May",junio:"June",julio:"July",agosto:"August",septiembre:"September",octubre:"October",noviembre:"November",diciembre:"December"})[mes] + " " + anio; }]
+    [/de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/g, function (m, mes, anio) { return ({enero:"January",febrero:"February",marzo:"March",abril:"April",mayo:"May",junio:"June",julio:"July",agosto:"August",septiembre:"September",octubre:"October",noviembre:"November",diciembre:"December"})[mes] + " " + anio; }],
+    // A4-d (21 dic 2026, tanda 5): lo que la firma cazó en la ruta
+    // del interruptor — tarjetas de casa, la tabla de seguimiento,
+    // los términos del examen de pago y el pie dinámico.
+    [/^\s*Entrar →\s*$/g, "Enter →"],
+    [/^\s*Ídolos\s*$/g, "Idols"],
+    [/^\s*Giro o sector\s*$/g, "Industry or sector"],
+    [/^\s*Armar mi pedido privado\s*$/g, "Build my private order"],
+    [/^\s*Pago y comprobante\.\s*$/g, "Payment and receipt."],
+    [/^\s*Entrega\.\s*$/g, "Delivery."],
+    [/^\s*Descargos\s*$/g, "Disclaimers"],
+    [/^\s*Términos del examen de pago\s*$/g, "Terms of the paid exam"],
+    [/^\s*Publicado\s*$/g, "Published"],
+    [/^\s*Conoce JUANPAI\s*$/g, "Meet JUANPAI"]
   ];
   function actual() {
     try {
@@ -889,6 +902,31 @@
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang-btn") === lang));
     });
     if (lang === "en") aIngles(); else aEspanol();
+    aplicarAtributos(lang);
+  }
+  // A4-d: los atributos no son nodos de texto — el lector de
+  // pantalla leía «Enlaces del pie» con la página en inglés.
+  // Mapa cerrado, con el original guardado para volver a ES.
+  var ATRIBUTOS_EN = {
+    "Enlaces del pie": "Footer links",
+    "Seguimiento a 30 y 90 días": "Follow-up at 30 and 90 days",
+    "Busca por significado en el archivo": "Search the archive by meaning",
+    "Buscar": "Search"
+  };
+  function aplicarAtributos(lang) {
+    document.querySelectorAll("[aria-label], [title]").forEach(function (el) {
+      ["aria-label", "title"].forEach(function (at) {
+        var v = el.getAttribute(at);
+        if (!v) return;
+        var clave = "data-orig-" + at;
+        if (lang === "en" && ATRIBUTOS_EN[v]) {
+          if (!el.getAttribute(clave)) el.setAttribute(clave, v);
+          el.setAttribute(at, ATRIBUTOS_EN[v]);
+        } else if (lang !== "en" && el.getAttribute(clave)) {
+          el.setAttribute(at, el.getAttribute(clave));
+        }
+      });
+    });
   }
   document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
     b.addEventListener("click", function () {
