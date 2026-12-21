@@ -153,28 +153,53 @@ for nombre, rel in SUPERFICIES.items():
         elif not hijos_protegidos(cubierta):
             critico(nombre, "carril", f".{cubierta} sin hijos con ancho protegido (flex:0 0 …) en su CSS")
 
-    # (1b) HÉROE SIN COMPACTAR: si el markup trae un héroe (.hero),
-    # debe existir regla ≤620 que lo compacte (padding vertical
-    # total ≤ 3.2rem en .hero o en .hero.<modificador>). La clase
-    # del héroe gigante de EN VIVO (20 dic 22:46): tres líneas de
-    # contenido flotando en métricas de escritorio.
-    clases_hero = [c for m in re.finditer(r'class="([^"]+)"', cuerpo)
-                   for c in m.group(1).split() if c == "hero" or c.startswith("hero-") or c.endswith("-franja")]
-    if any("hero" in (m.group(1)) for m in re.finditer(r'class="([^"]+)"', cuerpo)):
+    # (1b) HÉROE-PASTILLA SIN COMPACTAR (20 dic 22:46): un héroe
+    # cuyo h1 trae SOLO una pastilla corta (≤12 caracteres, p. ej.
+    # «EN VIVO») es una franja, no un titular: con las métricas de
+    # escritorio del .hero (h1 con clamp ≥2.6rem y margen 1.4rem)
+    # flota en media pantalla de huecos. Para ese héroe debe
+    # existir regla ≤620 que lo compacte (padding vertical total
+    # ≤ 3.2rem en un selector que lo nombre). Los héroes con
+    # titular real (las casas) no son esta clase y no se juzgan.
+    for mh in re.finditer(r'<section[^>]*class="([^"]*)"[^>]*>(.*?)</section>', cuerpo, re.S):
+        clases_sec = mh.group(1).split()
+        if "hero" not in clases_sec:
+            continue
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", mh.group(2), re.S)
+        if not h1:
+            continue
+        texto_h1 = re.sub(r"<[^>]+>", "", h1.group(1)).strip()
+        # La clase es el h1-pastilla: TODO su contenido es una
+        # pastilla (span con clase de insignia). Un titular corto
+        # real («NVDA NVIDIA») no es esta clase y no se juzga.
+        es_pastilla = re.search(r'<span[^>]*class="[^"]*(?:vivo|pill|chip|pastilla|badge)[^"]*"', h1.group(1))
+        if not es_pastilla:
+            continue
         def pad_vertical(decl):
-            m = re.search(r"padding:\s*([\d.]+)rem\s+[^;]*?(?:;\s*|$)", decl)
-            if not m: return None
-            vals = re.findall(r"([\d.]+)rem", decl.split("padding:")[1].split(";")[0])
-            if len(vals) == 1: return 2 * float(vals[0])
-            if len(vals) >= 2: return float(vals[0]) + (float(vals[0]) if len(vals) == 2 else float(vals[2]))
-            return None
+            crudo = decl.split("padding:")[1].split(";")[0]
+            toks = re.findall(r"([\d.]+)(rem|px)?", crudo)
+            nums = []
+            for v, u in toks:
+                f = float(v)
+                nums.append(f / 16 if u == "px" else f)
+            if not nums: return None
+            if len(nums) <= 2: return 2 * nums[0]
+            return nums[0] + nums[2]
+        # Lo que exprimía la caja era el H1: clamp de escritorio
+        # (≥2.6rem) y margin-bottom 1.4rem para una pastilla de
+        # 0.74rem. La regla que lo compacta debe nombrar al h1 del
+        # héroe a ≤620 con font-size ≤2rem o margen ≤0.6rem (el
+        # padding de .seccion-marco ya era chico y no bastó).
         compacto = False
         for sel, decl, en620 in regs:
-            if en620 and ".hero" in sel and "padding" in decl:
-                pv = pad_vertical(decl)
-                if pv is not None and pv <= 3.2: compacto = True
+            if not (en620 and "h1" in sel and ".hero" in sel):
+                continue
+            fs = re.search(r"font-size:\s*([\d.]+)rem", decl)
+            mb = re.search(r"margin(?:-bottom)?:\s*(?:[\d.]+rem\s+[\d.]+rem\s+)?([\d.]+)rem", decl)
+            if (fs and float(fs.group(1)) <= 2.0) or (mb and float(mb.group(1)) <= 0.6):
+                compacto = True
         if not compacto:
-            critico(nombre, "heroe", "hay .hero en el markup sin regla ≤620 que lo compacte (padding vertical ≤ 3.2rem)")
+            critico(nombre, "heroe", f"héroe-pastilla «{texto_h1}» sin regla ≤620 que compacte su h1 (font-size ≤2rem o margen ≤0.6rem)")
 
     # (2) ANCHOS FIJOS y 100vw
     for sel, decl, en620 in regs:
