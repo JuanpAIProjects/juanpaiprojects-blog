@@ -23,3 +23,12 @@ html:not([data-lang="en"]) .lg-en { display: none !important; }
 /* Línea de honestidad EN: discreta, visible, en modo EN y en /en/ */
 .lang-honestidad { font-size: 0.82rem; color: var(--tinta-tenue); margin-top: 0.5rem; }
 .lang-honestidad a { color: var(--verde); font-weight: 600; }
+
+/* Y1 (21 dic 2026): la cabecera inglesa no trae botón de menú y
+   su fila no envolvía: a ancho de teléfono la nav desbordaba y
+   «Tools» nacía fuera de pantalla. En inglés la fila envuelve y
+   la nav baja a su propia hilera, como la cabecera compacta. */
+@media (max-width: 620px) {
+  html[data-lang="en"] .cabecera-interna { flex-wrap: wrap; }
+  html[data-lang="en"] .cabecera .nav { order: 5; flex: 1 1 100%; flex-wrap: wrap; overflow-x: visible; }
+}

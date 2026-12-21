@@ -911,11 +911,9 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 /* Barra de suscripción de los posts: la crea main.js tras ~45 % de
    scroll; fina, descartable y solo en /posts/. */
 .barra-correo {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 0.9rem;
-  z-index: 60;
+  position: static;
+  transform: none;
+  margin: 1.4rem auto;
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -1584,7 +1582,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
   margin-top: 3rem;
   /* Zona segura: las píldoras flotantes de abajo (aviso de posts nuevos
      y la de Netlify) nunca tapan el último renglón del pie. */
-  padding-bottom: 7rem;
+  padding-bottom: 3.5rem;
 }
 
 .pie-grid {
@@ -4386,3 +4384,7 @@ html[data-tema="oscuro"] .ev-escuchar{background:#0B3A45}
    scroll horizontal. */
 code { overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
+
+/* Y8b (21 dic 2026): la interfaz del reproductor de audio nunca
+   toca el borde de la pantalla, ni cuando su banda va suelta. */
+.esc-ui { margin-inline: .35rem; }

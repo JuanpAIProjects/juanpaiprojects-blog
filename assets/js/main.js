@@ -2660,6 +2660,7 @@
   // todos — no se inventa ningún dato. Los filtros ?tema=/?tipo=
   // de los enlaces del pie siguen aplicando como base.
   var archivoBase = [];
+  var archivoTodos = [];
   var archivoControlesListos = false;
 
   function serieDe(post) { return post.serie || post.tema || ""; }
@@ -2698,7 +2699,7 @@
       var g = grupos[clave];
       return (
         '<div class="archivo-grupo' + (gi > 0 && !buscando ? ' archivo-cerrado' : '') + '"><h2 class="archivo-mes"' + (gi > 0 && !buscando ? ' data-archivo-toggle="1" role="button" tabindex="0"' : '') + '>' + esc(g.titulo) + (gi > 0 && !buscando ? ' <span class="archivo-flecha" aria-hidden="true">▾</span>' : '') + "</h2>" +
-        '<div class="lista-posts carril-h">' + g.posts.map(filaPost).join("") + "</div></div>"
+        '<div class="lista-posts">' + g.posts.map(filaPost).join("") + "</div></div>"
       );
     }).join("");
   }
@@ -2725,6 +2726,25 @@
     var serie = document.getElementById("archivo-serie");
     if (buscar) buscar.value = "";
     if (serie) serie.value = "";
+    // Y5 (21 dic 2026): limpiar también limpia el filtro de
+    // TIPO/TEMA que llega por la URL (?tipo=noticia): antes la
+    // base ya venía filtrada y «limpiar» solo borraba el texto,
+    // con la URL y la lista todavía filtradas. Ahora la URL
+    // queda limpia y la base se reconstruye con todo el archivo.
+    try { window.history.replaceState(null, "", window.location.pathname); } catch (e) {}
+    if (archivoTodos.length) {
+      archivoBase = archivoTodos.slice();
+      if (serie) {
+        while (serie.options.length > 1) serie.remove(1);
+        var vistas = {};
+        archivoBase.forEach(function (p) { var s = serieDe(p); if (s) vistas[s] = true; });
+        Object.keys(vistas).sort().forEach(function (s) {
+          var op = document.createElement("option");
+          op.value = s; op.textContent = s;
+          serie.appendChild(op);
+        });
+      }
+    }
     aplicarFiltrosArchivo();
     if (buscar) buscar.focus();
   }
@@ -2736,6 +2756,7 @@
     var tema = params.get("tema");
     var tipo = params.get("tipo");
     var basePosts = posts.slice();
+    archivoTodos = posts.slice();
     if (tema) basePosts = basePosts.filter(function (p) { return p.tema === tema; });
     if (tipo === "noticia") basePosts = basePosts.filter(function (p) { return p.tipo === "noticia" || p.tipo === "previa"; });
     else if (tipo) basePosts = basePosts.filter(function (p) { return p.tipo === tipo; });
@@ -2901,24 +2922,18 @@
       '<span class="barra-correo-texto">Recíbelo mañana en tu correo — gratis</span>' +
       '<a class="barra-correo-boton" href="#sib-form">Suscribirme</a>' +
       '<button class="barra-correo-cerrar" type="button" aria-label="Cerrar aviso">×</button>';
-    document.body.appendChild(barra);
-    var visible = false;
-    var formVisible = false;
-    function actualizar() {
-      if (descartada) { barra.hidden = true; return; }
-      var doc = document.documentElement;
-      var alto = doc.scrollHeight - window.innerHeight;
-      var avance = alto > 0 ? window.scrollY / alto : 0;
-      var debe = avance >= 0.45 && !formVisible;
-      if (debe !== visible) { visible = debe; barra.hidden = !debe; }
-    }
-    window.addEventListener("scroll", actualizar, { passive: true });
-    window.addEventListener("resize", actualizar);
-    var observador = null;
-    if ("IntersectionObserver" in window) {
-      observador = new IntersectionObserver(function (entradas) {
-        formVisible = entradas[0].isIntersecting;
-        actualizar();
+    // Y8 (21 dic 2026): la barra ya no FLOTA sobre el texto —
+    // vive en el flujo, al final del artículo, antes del
+    // «siguiente paso». Nada se encima al contenido, nunca.
+    var destino = document.querySelector(".sig-paso");
+    var contenedor = destino ? destino.parentNode : (document.querySelector("article") || document.querySelector("main") || document.body);
+    if (destino) contenedor.insertBefore(barra, destino); else contenedor.appendChild(barra);
+    barra.hidden = false;
+    barra.querySelector(".barra-correo-cerrar").addEventListener("click", function () {
+      barra.hidden = true;
+      try { window.sessionStorage.setItem("barraCorreoCerrada", "1"); } catch (e) {}
+    });
+
       }, { threshold: 0.05 });
       observador.observe(form);
     }

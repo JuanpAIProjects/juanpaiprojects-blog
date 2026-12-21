@@ -348,3 +348,20 @@ if ".sib-hide-loader-icon" not in _e10:
 for _p11, _h11 in sorted(_PAGINAS.items()):
     if _h11.count("Ver las 10 herramientas") > 1:
         critico(_p11, "cta-duplicado", "«Ver las 10 herramientas» aparece más de una vez en la página")
+
+
+# ---- clase 12: la insignia de la plataforma (Y7) — el script
+# del HUD de Netlify no vive en ninguna página: es marca de la
+# plataforma flotando sobre el contenido.
+for _p12, _h12 in sorted(_PAGINAS.items()):
+    if "/.netlify/scripts/hud" in _h12:
+        critico(_p12, "hud-netlify", "la página carga el HUD de Netlify: insignia de la plataforma sobre el contenido")
+# ---- clase 13: rejillas disfrazadas de carril (Y3/Y4, patrón
+# S1/X4) — pf-grid y la lista del archivo son rejillas/listas
+# verticales; con carril-h recortan tarjetas en el borde.
+for _p13, _h13 in sorted(_PAGINAS.items()):
+    if "pf-grid carril-h" in _h13 or "herr-rejilla carril-h" in _h13:
+        critico(_p13, "rejilla-carril", "una rejilla lleva carril-h: recorta tarjetas en el borde")
+_m13 = leer("assets/js/main.js") or ""
+if "lista-posts carril-h" in _m13:
+    critico("portada", "rejilla-carril", "el pintor del archivo emite la lista de mes como carril")
