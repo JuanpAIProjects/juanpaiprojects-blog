@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""PUERTA DE PATRONES MÓVILES (20 dic 2026, ampliación de Juanpa:
+«y como eso en cualquier cosa» — el barrido de carriles se extiende
+a TODAS las superficies públicas).
+
+Sin render real a 390 px en esta máquina, la puerta afirma solo lo
+mecánicamente afirmable por PATRÓN sobre el markup y las reglas
+≤620 px de cada superficie:
+
+  (1) CARRILES: todo contenedor de carril presente en el markup
+      (clases *carril*, *rejilla*, *carrusel*, hojeo, capitulos)
+      declara display:flex + overflow-x:auto y cada clase de hijo
+      que el markup/pintores meten ahí tiene ancho protegido
+      (flex:0 0 …). [La clase del muro del 20 dic 22:26.]
+  (2) ANCHOS FIJOS: ninguna regla (base o ≤620) fija width/min-width
+      en px por encima del viewport de teléfono (400 base / 380 en
+      ≤620) sin ser un carril protegido; 100vw solo pasa con el
+      candado global overflow-x:clip en html,body.
+  (4) DESBORDE: tablas con envoltura desplazable o regla que las
+      haga desplazables; medios (img/video/iframe) con max-width
+      en el CSS de la superficie; <pre> con overflow-x; cadenas
+      visibles sin corte >42 caracteres.
+
+La clase (3) — fondos inset dentro de .contenedor contra vecinos a
+todo ancho — NO es afirmable por patrón sin render: esta puerta no
+la juzga y el cierre lo declara por superficie. Tampoco juzga
+contraste (puerta propia), ni fluidez/CLS (firma de Juanpa).
+
+Uso: python3 check-movil.py [raíz-del-repo]
+Exit 1 con CRÍTICO por superficie y clase si algo reprueba.
+"""
+import re, sys, os
+
+ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+SUPERFICIES = {
+    "portada": "index.html",
+    "casa-analisis": "analisis/index.html",
+    "casa-ingenio": "ingenio/index.html",
+    "casa-opera": "opera/index.html",
+    "casa-universo": "universo/index.html",
+    "post-previa": "posts/2026-12-20-la-previa.html",
+    "post-paso-asi": "posts/2026-12-19-paso-asi-victor-lustig.html",
+    "post-nota": "posts/2026-12-15-ipp-baja-subyacente-sube.html",
+    "paso-asi": "paso-asi.html",
+    "en-vivo": "en-vivo.html",
+    "preguntale": "preguntale.html",
+    "terminal": "analisis/terminal.html",
+    "ticker": "ticker-nvda.html",
+    "conoce": "universo/conoce.html",
+    "guia": "universo/guia.html",
+    "herramientas": "analisis/herramientas.html",
+    "servicios": "opera/servicios.html",
+    "mi-radar": "mi-radar.html",
+    "nota-del-dia": "nota-del-dia.html",
+    "datos-abiertos": "datos-abiertos.html",
+    "archivo-universo": "universo/archivo.html",
+    "tus-10": "analisis/tus-10.html",
+}
+
+def leer(rel):
+    p = os.path.join(ROOT, rel)
+    return open(p, encoding="utf-8", errors="ignore").read() if os.path.exists(p) else None
+
+def sin_comentarios(css):
+    return re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+
+def reglas_de(css):
+    css = sin_comentarios(css)
+    zonas = []
+    for m in re.finditer(r"@media[^{]*max-width:\s*620px[^{]*\{", css):
+        ini = m.end(); prof = 1; i = ini
+        while i < len(css) and prof:
+            prof += {"{": 1, "}": -1}.get(css[i], 0); i += 1
+        zonas.append((m.start(), i))
+    out = []
+    for m in re.finditer(r"([^{}@]+)\{([^{}]*)\}", css):
+        en620 = any(a <= m.start() < b for a, b in zonas)
+        for parte in m.group(1).split(","):
+            sel = " ".join(parte.split())
+            if sel: out.append((sel, m.group(2), en620))
+    return out
+
+def css_de_superficie(html):
+    partes = []
+    for m in re.finditer(r"<style[^>]*>(.*?)</style>", html, re.S):
+        partes.append(m.group(1))
+    base = os.path.dirname(os.path.abspath(__file__))
+    for href in re.findall(r'href="([^"]+\.css)(?:\?[^"]*)?"', html):
+        ruta = href
+        while ruta.startswith("../"): ruta = ruta[3:]
+        if ruta.startswith("/"): ruta = ruta[1:]
+        txt = leer(ruta)
+        if txt: partes.append(txt)
+    estilos = leer("assets/css/estilos.css")
+    if estilos: partes.append(estilos)  # la hoja madre viaja en casi todas
+    return "\n".join(partes)
+
+fallos = []
+def critico(sup, clase, msg): fallos.append((sup, clase, msg))
+
+for nombre, rel in SUPERFICIES.items():
+    html = leer(rel)
+    if html is None:
+        critico(nombre, "superficie", f"no se encontró {rel} en el repo")
+        continue
+    css = css_de_superficie(html)
+    regs = reglas_de(css)
+    cuerpo = re.sub(r"<script.*?</script>|<style.*?</style>", "", html, flags=re.S)
+
+    # (1) CARRILES presentes en el markup: por ELEMENTO — el patrón
+    # lo puede cumplir cualquiera de sus clases (p. ej. .herr-rejilla
+    # es rejilla en escritorio y carril por su clase .carril-h).
+    js_todo = ""
+    jsdir = os.path.join(ROOT, "assets", "js")
+    if os.path.isdir(jsdir):
+        for f in os.listdir(jsdir):
+            if f.endswith(".js"):
+                js_todo += leer(os.path.join("assets", "js", f)) or ""
+    def patron_contenedor(cls):
+        for s, d, e in regs:
+            if not ("overflow-x" in d and "auto" in d and "flex" in d):
+                continue
+            if s.split() and s.split()[-1] == "." + cls:
+                return True
+            # Compuesta .cls.otra con la segunda clase puesta por un
+            # pintor (mv-rejilla + mv-carrusel vía classList.add).
+            m = re.match(r"^\." + re.escape(cls) + r"\.([a-z0-9\-]+)$", s)
+            if m and f'classList.add("{m.group(1)}")' in js_todo:
+                return True
+        return False
+    def hijos_protegidos(cls):
+        tallo = cls.split("-")[0].rstrip("s")
+        for s, d, e in regs:
+            if not re.search(r"flex:\s*0\s+0\s", d):
+                continue
+            if cls in s:  # .cls > * o .cls .hijo
+                return True
+            ultimo = s.split()[-1] if s.split() else ""
+            if ultimo.startswith("."):
+                t2 = ultimo[1:].split("-")[0].rstrip("s")
+                if cls != ultimo[1:] and (t2 == tallo or (len(tallo) >= 5 and (t2.startswith(tallo) or tallo.startswith(t2)))):
+                    return True  # .pa-carril -> .pa-tarjeta, .capitulos -> .capitulo-pag
+        return False
+    for m in re.finditer(r'class="([^"]+)"', cuerpo):
+        clases = m.group(1).split()
+        carriles = [c for c in clases if re.search(r"carril|carrusel|rejilla", c) or c in ("hojeo", "capitulos")]
+        if not carriles:
+            continue
+        cubierta = next((c for c in clases if patron_contenedor(c)), None)
+        if not cubierta:
+            critico(nombre, "carril", f"elemento con clases {carriles} sin contenedor con desplazamiento horizontal en su CSS")
+        elif not hijos_protegidos(cubierta):
+            critico(nombre, "carril", f".{cubierta} sin hijos con ancho protegido (flex:0 0 …) en su CSS")
+
+    # (2) ANCHOS FIJOS y 100vw
+    for sel, decl, en620 in regs:
+        for m in re.finditer(r"(?:^|;)\s*(min-)?width:\s*(\d+(?:\.\d+)?)px", decl):
+            n = float(m.group(2)); tope = 380 if en620 else 400
+            if n > tope and "pagefind" not in sel:
+                critico(nombre, "ancho-fijo", f"{sel} fija {'min-' if m.group(1) else ''}width:{n:.0f}px > {tope}px{' (en ≤620)' if en620 else ''}")
+    if "100vw" in css:
+        candado = any(s in ("html", "body", "html, body") or "html" in s and "body" in s for s, d, e in regs if "overflow-x" in d and "clip" in d)
+        if not candado:
+            critico(nombre, "100vw", "usa 100vw sin candado global overflow-x:clip en html,body")
+
+    # (4) DESBORDE
+    if "<table" in cuerpo:
+        envuelta = "tabla" in cuerpo.lower() and re.search(r"overflow-x", css)
+        regla_tabla = any("table" in s and "overflow-x" in d for s, d, e in regs)
+        if not (envuelta or regla_tabla):
+            critico(nombre, "desborde", "hay <table> sin envoltura desplazable ni regla overflow-x para tablas")
+    if re.search(r"<(img|video|iframe)[\s>]", cuerpo):
+        hay_max = any(("img" in s or "video" in s or "iframe" in s or s in ("*",)) and "max-width" in d for s, d, e in regs)
+        if not hay_max:
+            critico(nombre, "desborde", "medios sin ninguna regla max-width en el CSS de la superficie")
+    if "<pre" in cuerpo:
+        if not any("pre" in s and "overflow-x" in d for s, d, e in regs):
+            critico(nombre, "desborde", "hay <pre> sin regla overflow-x en el CSS")
+    texto = re.sub(r"<[^>]+>", " ", cuerpo)
+    texto = re.sub(r"&[a-z]+;", " ", texto)
+    largas = [t for t in texto.split() if len(t) > 42 and not t.startswith(("http", "www."))]
+    if largas:
+        critico(nombre, "desborde", f"cadenas visibles sin corte >42 caracteres: {largas[:3]}")
+
+print(f"check-movil: {len(SUPERFICIES)} superficies · {len(fallos)} fallos")
+for sup, clase, msg in fallos:
+    print(f"  CRÍTICO [{sup} · {clase}]: {msg}")
+sys.exit(1 if fallos else 0)

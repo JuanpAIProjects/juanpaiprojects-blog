@@ -3119,6 +3119,11 @@ section[aria-label="Historia principal"].sin-reserva { min-height: 0; }
    si pasa de 90 caracteres, tras disclosure (.fila-detalle <details>).
    Puerta permanente en qc-visible.py (check_filas_overflow). */
 html, body { overflow-x: clip; }
+
+/* PRE DESPLAZABLE (20 dic 2026, barrido móvil): todo bloque <pre>
+   (ejemplos de datos abiertos y de la guía) se desplaza por dentro
+   en vez de empujar la página — puerta check-movil, clase desborde. */
+pre { overflow-x: auto; max-width: 100%; }
 .datos-tabla { table-layout: fixed; }
 .datos-tabla thead th:nth-child(2) { width: 9rem; }
 .datos-tabla thead th:nth-child(3) { width: 7.5rem; }

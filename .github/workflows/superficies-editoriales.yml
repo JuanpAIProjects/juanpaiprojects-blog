@@ -143,6 +143,8 @@ jobs:
 
       - name: "Puerta de carriles (check-carriles: ningún carril sin desplazamiento ni hijos sin ancho protegido)"
         run: python3 .github/scripts/check-carriles.py
+      - name: "Puerta de patrones móviles (check-movil: carriles, anchos fijos, 100vw y desborde en las 22 superficies)"
+        run: python3 .github/scripts/check-movil.py
       - name: "Puerta del sitemap (check-sitemap: auto-canónico, sin noindex, sin redirección)"
         run: python3 check-sitemap.py
 
