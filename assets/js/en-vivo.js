@@ -166,7 +166,36 @@
       }).join("");
     }
     pintarTimeline();
-    function sumarLinea(l) { lineas.push(l); pintarTimeline(); }
+    /* ÚLTIMA LÍNEA DE DEFENSA — FECHA FUTURA (20 dic 2026, 22:27):
+       la línea volvió a mostrar «Messi: La Cinta Olvidada (27/12/26)»
+       como «Lo último» aunque en-vivo.json venía limpio: este pintor
+       FUSIONA en cliente la pieza más reciente de cada tema de
+       temas-hoy.json (y ultima-hora.json) sin pasar por la puerta del
+       productor. El rechazo vive aquí, en el punto único por el que
+       entra TODA línea (sumarLinea) y en la carga inicial: ningún
+       ítem cuyo título anuncie una fecha futura se pinta como de hoy,
+       venga de donde venga. La referencia de «hoy» es la fecha del
+       propio archivo (d.fecha), no el reloj del visitante. */
+    function anunciaFuturo(titulo) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d.fecha || "");
+      if (!m) return false;
+      var hoy = [Number(m[1]), Number(m[2]), Number(m[3])];
+      var re = /(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?/g, f;
+      while ((f = re.exec(titulo || "")) !== null) {
+        var dd = Number(f[1]), mm = Number(f[2]);
+        var aa = f[3] ? Number(f[3]) : hoy[0];
+        if (aa < 100) aa += 2000;
+        if (dd >= 1 && dd <= 31 && mm >= 1 && mm <= 12 &&
+            (aa > hoy[0] || (aa === hoy[0] && (mm > hoy[1] || (mm === hoy[1] && dd > hoy[2]))))) return true;
+      }
+      return false;
+    }
+    lineas = lineas.filter(function (l) { return !anunciaFuturo(l.titulo); });
+    pintarTimeline();
+    function sumarLinea(l) {
+      if (anunciaFuturo(l.titulo)) return;
+      lineas.push(l); pintarTimeline();
+    }
     function cargarVivo(nombre) {
       return cargar(RAW.replace("en-vivo.json", nombre))
         .catch(function () { return cargar(nombre); });

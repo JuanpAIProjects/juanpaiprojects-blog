@@ -108,6 +108,32 @@ if ev is not None:
     if not (ev.get("sigue") or []):
         avisos.append("EN VIVO: la agenda «sigue» viene vacía en el archivo")
 
+# ---------- P3b: la fusión del pintor (ruta del 27/12, 22:27) ----------
+# El pintor de EN VIVO no pinta solo en-vivo.json: fusiona en cliente
+# la pieza más reciente de cada tema de temas-hoy.json y el titular
+# de ultima-hora.json. Esas rutas NO pasan por la puerta del
+# productor de en-vivo: aquí se escanea TODO lo que la línea servida
+# puede llegar a mostrar, venga de donde venga. Un titular que
+# anuncia fecha futura en cualquiera de esas fuentes = CRÍTICO.
+th = leer("temas-hoy.json")
+if th is not None and ev is not None and th.get("fecha") == ev.get("fecha"):
+    for k, datos in (th.get("temas") or {}).items():
+        ps = [p for p in (datos.get("piezas") or []) if p.get("hora")]
+        if not ps:
+            continue
+        ps.sort(key=lambda p: p["hora"], reverse=True)
+        f = fecha_futura(ps[0].get("titulo"), hoy)
+        if f:
+            criticos.append(
+                f"EN VIVO (fusión del pintor): la pieza más reciente de temas-hoy[{k}] anuncia "
+                f"un evento futuro ({f}) y el pintor la sumaría a la línea como de hoy: {ps[0].get('titulo')!r}")
+uh = leer("ultima-hora.json")
+if uh is not None and ev is not None and uh.get("fecha") == ev.get("fecha"):
+    f = fecha_futura(uh.get("titulo"), hoy)
+    if f:
+        criticos.append(
+            f"EN VIVO (fusión del pintor): ultima-hora anuncia un evento futuro ({f}): {uh.get('titulo')!r}")
+
 # ---------- P2: PASÓ ASÍ y Pregúntale ----------
 posts = leer("posts.json")
 html_pa = leer("paso-asi.html")
