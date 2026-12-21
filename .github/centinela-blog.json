@@ -1,19 +1,20 @@
 {
- "actualizado": "2026-12-20T23:00:42Z",
- "hora_mx": "2026-12-20 17:00",
+ "actualizado": "2026-12-21T05:50:11Z",
+ "hora_mx": "2026-12-20 23:50",
  "resumen": {
   "criticos": [
-   "Páginas sin el color de su casa: ['posts/2026-12-20-conoce-preguntale.html', 'universo/conoce.html', 'universo/guia.html']",
-   "Movedoras sin porqué verificado: ['ROIV', 'ANT', 'LBTYB', 'BB', 'GM', 'RGTI']"
+   "Hoy en… incompleto: finanzas-personales con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
+   "Hoy en… incompleto: motivacion con 0/3 piezas de hoy (sello temas-hoy: 2026-12-20)",
+   "Páginas sin el color de su casa: ['posts/2026-12-20-ocho-bucles-apps.html']"
   ],
   "avisos": [
    "ultima-hora.json sin breaking nuevo hace 3 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
-   "Enlaces externos muertos: 1 de 6 revisados"
+   "Enlaces externos muertos: 2 de 40 revisados"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 180,
+   "total": 181,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -22,7 +23,7 @@
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-20 (0 d)",
    "mercado.json": "sello 2026-12-19 (1 d)",
-   "movimientos.json": "sello 2026-12-18 (2 d naturales, 0 de sesion)",
+   "movimientos.json": "sello 2026-12-20 (0 d naturales, 0 de sesion)",
    "previa-hoy.json": "sello 2026-12-20 (0 d)",
    "reto.json": "sello 2026-12-20 (0 d)",
    "temas-hoy.json": "sello 2026-12-20 (0 d)",
@@ -59,7 +60,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 131,
+   "urls": 134,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -78,24 +79,23 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 6,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 5,
-   "tecnologia": 3,
+   "tecnologia": 5,
    "finanzas": 5,
    "economia": 5,
-   "politica": 4,
-   "mundo": 5,
+   "politica": 5,
+   "mundo": 4,
    "idolos": 5,
-   "finanzas-personales": 3,
-   "motivacion": 3
+   "finanzas-personales": 0,
+   "motivacion": 0
   },
   "hoy_en_exigible": true,
   "termometros_sello": {
@@ -107,30 +107,17 @@
   },
   "casas_color": {
    "malas": [
-    "posts/2026-12-20-conoce-preguntale.html",
-    "universo/conoce.html",
-    "universo/guia.html"
+    "posts/2026-12-20-ocho-bucles-apps.html"
    ]
   },
   "movimientos_puerta": {
-   "malas": [
-    "ROIV",
-    "ANT",
-    "LBTYB",
-    "BB",
-    "GM",
-    "RGTI",
-    "KMB",
-    "DAN",
-    "CCL",
-    "PRAX"
-   ]
+   "malas": []
   },
   "heroe_suma7": {
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 17
+   "hora_mx": 23
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -142,7 +129,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 154
+   "paginas": 155
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
