@@ -147,3 +147,8 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
+
+[[headers]]
+  for = "/v1/*"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"

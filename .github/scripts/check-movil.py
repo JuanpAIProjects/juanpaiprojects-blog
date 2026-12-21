@@ -335,3 +335,16 @@ for _p9, _h9 in sorted(_PAGINAS.items()):
     _sin_ns = _re9.sub(r"<noscript>.*?</noscript>", "", _h9, flags=_re9.S)
     for _css9 in sorted(_hojas_link(_h9) - _hojas_link(_sin_ns)):
         critico(_p9, "hoja-noscript", f"{_css9} solo se enlaza dentro de <noscript>: no carga con JavaScript activo")
+
+
+# ---- clase 10: el formulario de Brevo sin su hoja (X2) — el
+# cargador del botón solo lo oculta sib-styles.css, que no carga
+# en las páginas donde suscripcion.js inyecta el formulario; la
+# regla de la casa en estilos.css es la única defensa.
+_e10 = leer("assets/css/estilos.css") or ""
+if ".sib-hide-loader-icon" not in _e10:
+    critico("global", "brevo-loader", "estilos.css no oculta el cargador de Brevo: el botón sale como disco gigante fuera de la portada")
+# ---- clase 11: CTA duplicado en páginas de herramienta (X5)
+for _p11, _h11 in sorted(_PAGINAS.items()):
+    if _h11.count("Ver las 10 herramientas") > 1:
+        critico(_p11, "cta-duplicado", "«Ver las 10 herramientas» aparece más de una vez en la página")

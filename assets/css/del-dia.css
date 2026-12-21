@@ -133,3 +133,8 @@ html[data-tema="oscuro"] .dd-palabra-extra strong{color:#E79AAB}
  .dd-palabra-enlace a{color:#6FD3E7}
 }
 html[data-tema="oscuro"] .dd-palabra-enlace a{color:#6FD3E7}
+
+/* X4 (21 dic 2026): en el carril del archivo la tarjeta de hoy
+   se cortaba en el borde sin asomo de la siguiente — sin pista
+   de que se desliza. Base del 82%: siempre asoma la que sigue. */
+#dd-archivo > * { flex-basis: 82%; scroll-snap-align: start; }

@@ -4370,3 +4370,19 @@ html[data-tema="oscuro"] .ev-escuchar{background:#0B3A45}
   .datos-tabla td.dt-val { overflow-wrap: anywhere; }
   .datos-tabla td.dt-hora { white-space: nowrap; font-size: .82rem; }
 }
+
+/* X2 (21 dic 2026): el botón de Brevo trae un SVG cargador
+   (sib-hide-loader-icon) que SOLO oculta sib-styles.css — y esa
+   hoja únicamente carga en la portada. En todas las demás
+   páginas, donde suscripcion.js inyecta el formulario sin ella,
+   el arco se pintaba a tamaño natural (~400 px) dentro del
+   botón verde: un disco gigante vacío. La casa lo oculta. */
+.brevo .sib-hide-loader-icon { display: none !important; }
+.brevo .sib-form-block__button svg { display: none; }
+/* X3 (21 dic 2026): las líneas de ejemplo con URL larga en
+   <code> dentro de un párrafo no se podían partir y desbordaban
+   el borde en móvil (datos abiertos). El código en línea se
+   parte donde haga falta; el de bloque (<pre>) conserva su
+   scroll horizontal. */
+code { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
