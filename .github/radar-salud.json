@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-21 07:27 CST",
+ "actualizado": "2026-12-21 07:44 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
    "id": "baja-california",
    "hoy": 1,
-   "semana": 5,
+   "semana": 3,
    "mes": 5
   },
   {
@@ -64,21 +64,21 @@
   },
   {
    "id": "nayarit",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   },
   {
    "id": "nuevo-leon",
    "hoy": 2,
-   "semana": 4,
+   "semana": 5,
    "mes": 3
   },
   {
    "id": "queretaro-estado",
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
-   "mes": 5
+   "mes": 4
   },
   {
    "id": "san-luis-potosi-estado",
@@ -99,12 +99,6 @@
    "mes": 5
   },
   {
-   "id": "alemania",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 3
-  },
-  {
    "id": "corea-del-sur",
    "hoy": 1,
    "semana": 3,
@@ -118,7 +112,7 @@
   },
   {
    "id": "medio-oriente",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 5,
    "mes": 4
   },
@@ -136,40 +130,27 @@
   }
  ],
  "lugares": 113,
- "con_hoy": 100,
- "items_leidos": 10879,
- "consultas_con_error": 0,
+ "con_hoy": 101,
+ "items_leidos": 10805,
+ "consultas_con_error": 1,
  "con_ventanas_en": 35,
- "fallos_traduccion": [
-  {
-   "id": "chiapas",
-   "items": 12,
-   "sin_en": 2,
-   "fraccion": 0.17
-  },
-  {
-   "id": "ciudad-de-mexico",
-   "items": 15,
-   "sin_en": 2,
-   "fraccion": 0.13
-  }
- ],
+ "fallos_traduccion": [],
  "mt": {
-  "intentados": 467,
-  "ok": 454,
-  "ok_gtx": 450,
+  "intentados": 79,
+  "ok": 73,
+  "ok_gtx": 73,
   "ok_mymemory": 0,
-  "ok_nombre_propio": 4,
-  "puerta_descartes": 26,
+  "ok_nombre_propio": 0,
+  "puerta_descartes": 12,
   "errores": 0,
   "errores_gtx": 0,
   "errores_mymemory": 0,
-  "desde_cache": 508,
-  "sin_traducir": 13,
-  "items_locales": 1013,
-  "con_titulo_en": 998,
+  "desde_cache": 933,
+  "sin_traducir": 6,
+  "items_locales": 1018,
+  "con_titulo_en": 1012,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.985
+  "cobertura_local": 0.994
  }
 }
