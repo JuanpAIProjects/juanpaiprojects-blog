@@ -21,7 +21,7 @@
 .pa-carril { display:flex; gap:1rem; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; padding:.9rem .1rem .6rem; scrollbar-width:thin; }
 .pa-tarjeta { flex:0 0 340px; max-width:340px; scroll-snap-align:start; background:#F8F3E6; color:#00343F; border-radius:14px; overflow:hidden; text-decoration:none; display:flex; flex-direction:row; align-items:stretch; }
 .pa-tarjeta:focus-visible { outline:3px solid #EFE6D5; outline-offset:3px; }
-.pa-tarjeta img { width:104px; flex:0 0 104px; height:auto; aspect-ratio:auto; object-fit:cover; object-position:top center; display:block; background:#6B1F2A; }
+.pa-tarjeta img { display:block; background:#6B1F2A; } /* tamaño y recorte: regla v5 al final + estilo en línea del pintor (D13) */
 .pa-tarjeta-cuerpo { padding:.75rem .9rem .8rem; display:flex; flex-direction:column; gap:.35rem; justify-content:center; min-width:0; }
 .pa-chip { align-self:flex-start; background:#6B1F2A; color:#EFE6D5; font-family:"Archivo",sans-serif; font-size:.72rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; border-radius:999px; padding:.28rem .6rem; }
 .pa-tarjeta h3 { margin:0; font-size:1rem; line-height:1.28; color:#00343F; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }

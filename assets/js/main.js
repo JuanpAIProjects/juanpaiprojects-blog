@@ -289,19 +289,33 @@
         });
       })(k);
     }
-    var raf = false;
+    // CONTADOR AL ASENTAR (20 dic 2026, D12 del frente de
+    // dispositivo): el contador seguía CADA evento de scroll,
+    // incluidos los micro-desplazamientos que un toque interior
+    // (radar, Detalle, el reto) provoca al enfocar el control —
+    // el número saltaba (2, 4, 6, 8) sin que la página cambiara.
+    // Ahora el número se lee SOLO cuando el scroll se asienta
+    // (120 ms sin eventos, o el evento scrollend) y la página se
+    // deriva del offsetLeft REAL de cada página, no de dividir
+    // entre el ancho: el contador cuenta la página que el snap
+    // dejó puesta, jamás una intermedia.
+    var asentTimer = null;
+    function contarAlAsentar() {
+      var sl = hojeo.scrollLeft, mejor = 0, mejorD = Infinity;
+      for (var j = 0; j < paginas.length; j++) {
+        var d = Math.abs((paginas[j].offsetLeft || 0) - sl);
+        if (d < mejorD) { mejorD = d; mejor = j; }
+      }
+      var n = mejor + 1;
+      if (mejor !== activa) { activa = mejor; ajustarAlto(); }
+      if (x) x.textContent = n; if (xen) xen.textContent = n;
+      for (var i = 0; i < puntos.length; i++) puntos[i].classList.toggle("activo", i === mejor);
+    }
     hojeo.addEventListener("scroll", function () {
-      if (raf) return; raf = true;
-      requestAnimationFrame(function () {
-        raf = false;
-        var w = hojeo.clientWidth || 1;
-        var n = Math.round(hojeo.scrollLeft / w) + 1;
-        if (n < 1) n = 1; if (n > paginas.length) n = paginas.length;
-        if (n - 1 !== activa) { activa = n - 1; ajustarAlto(); }
-        if (x) x.textContent = n; if (xen) xen.textContent = n;
-        for (var i = 0; i < puntos.length; i++) puntos[i].classList.toggle("activo", i === n - 1);
-      });
+      if (asentTimer) clearTimeout(asentTimer);
+      asentTimer = setTimeout(contarAlAsentar, 120);
     }, { passive: true });
+    if ("onscrollend" in window) hojeo.addEventListener("scrollend", contarAlAsentar);
   })();
 
   // CAPÍTULOS HOJEABLES (16 dic 2026, filosofía anti-muros: un
@@ -1306,7 +1320,7 @@
       var fp = partirFecha(p.estreno || p.fecha);
       var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
       return '<a class="pa-tarjeta" href="' + esc(p.url || "#") + '">' +
-        (p.videoCover ? '<img loading="lazy" src="' + esc(p.videoCover) + '" alt="">' : "") +
+        (p.videoCover ? '<img loading="lazy" width="160" height="90" style="aspect-ratio:16/9;object-fit:cover" src="' + esc(p.videoCover) + '" alt="">' : "") +
         '<span class="pa-tarjeta-cuerpo">' +
         '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
         "<h3>" + esc(p.titulo || "") + "</h3>" +
@@ -1358,7 +1372,7 @@
       var fp = partirFecha(p.estreno || p.fecha);
       var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
       return '<a class="pa-tarjeta" href="/' + esc(p.url || "#") + '">' +
-        (p.videoCover ? '<img loading="lazy" src="/' + esc(p.videoCover) + '" alt="">' : "") +
+        (p.videoCover ? '<img loading="lazy" width="160" height="90" style="aspect-ratio:16/9;object-fit:cover" src="/' + esc(p.videoCover) + '" alt="">' : "") +
         '<span class="pa-tarjeta-cuerpo">' +
         '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
         "<h3>" + esc(p.titulo || "") + "</h3>" +

@@ -390,6 +390,10 @@
         pasos.setAttribute("tabindex", "-1");
         pasos.focus({ preventScroll: false });
       }
+      // D31 (20 dic 2026): el efecto del toque se TRAE a la vista —
+      // antes la nota cambiaba fuera de pantalla y el toque parecía
+      // no hacer nada.
+      if (nota) nota.scrollIntoView({ block: "nearest", behavior: "smooth" });
     });
 
     if (!btnAvisos) return;
@@ -412,7 +416,7 @@
       }).catch(function () { /* sin lectura de suscripción, el botón queda ofrecido */ });
       btnAvisos.addEventListener("click", function () {
         if (esIOS() && !instalada()) {
-          if (nota) nota.textContent = "En iPhone los avisos se activan desde el blog ya instalado: primero agrégalo a tu pantalla de inicio con los pasos de arriba y ábrelo desde ahí.";
+          if (nota) { nota.textContent = "En iPhone los avisos se activan desde el blog ya instalado: primero agrégalo a tu pantalla de inicio con los pasos de arriba y ábrelo desde ahí."; nota.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
           if (pasos) pasos.hidden = false;
           return;
         }

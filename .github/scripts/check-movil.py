@@ -231,6 +231,32 @@ for nombre, rel in SUPERFICIES.items():
     if largas:
         critico(nombre, "desborde", f"cadenas visibles sin corte >42 caracteres: {largas[:3]}")
 
+# (6) CROMO CANÓNICO (20 dic 2026, catálogo D del frente de
+# dispositivo): todo HTML público con pie trae el MISMO juego de
+# enlaces del pie (19, con JUANPERIODICO -> /en-vivo) y toda
+# cabecera trae la lupa Buscar — D21/D24/D25/D26 no vuelven.
+import glob as _glob
+PIE_CANON = ["/", "/analisis", "/en-vivo", "/ingenio", "/opera", "/universo",
+             "/universo/archivo", "/universo/empieza-aqui", "/universo/ediciones",
+             "/nota-del-dia", "/paso-asi", "/analisis/herramientas", "/opera/cotiza",
+             "/contacto", "/asi-verificamos", "/universo/conoce", "/universo/guia",
+             "/datos-abiertos", "/aviso-privacidad"]
+for ruta in sorted(_glob.glob(os.path.join(ROOT, "**/*.html"), recursive=True)):
+    rel = os.path.relpath(ruta, ROOT)
+    if rel.startswith(("pagefind", "google")) or os.path.basename(rel).startswith("voto-"):
+        continue
+    h = leer(rel) or ""
+    mf = re.search(r"<footer.*?</footer>", h, re.S)
+    if mf:
+        hrefs = re.findall(r"href=['\"]([^'\"]+)['\"]", mf.group(0))
+        enlaces = [u for u in hrefs if not u.startswith("#ico")]
+        # El primer enlace es el logotipo (su href es la portada);
+        # el juego canónico cuenta los 19 destinos con nombre.
+        if sorted(enlaces) != sorted(PIE_CANON):
+            critico(rel, "cromo", f"el pie no trae el juego canónico de 19 enlaces (trae {len(enlaces)})")
+    if "<header" in h and "buscador-lupa" not in h:
+        critico(rel, "cromo", "cabecera sin la lupa Buscar")
+
 print(f"check-movil: {len(SUPERFICIES)} superficies · {len(fallos)} fallos")
 for sup, clase, msg in fallos:
     print(f"  CRÍTICO [{sup} · {clase}]: {msg}")

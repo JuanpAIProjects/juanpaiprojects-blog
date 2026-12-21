@@ -1016,6 +1016,12 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .recibo-tabla { border-collapse: collapse; width: 100%; overflow-wrap: break-word; }
 .recibo-tabla th, .recibo-tabla td { overflow-wrap: break-word; }
 @media (max-width: 620px) {
+  /* D29 (20 dic 2026): el indicador del hojeo no se parte en dos
+     líneas («Page 1 / OF 8») y los Detalle no desbordan su tarjeta. */
+  .hojeo-txt { white-space: nowrap; }
+  .tema-detalle p { overflow-wrap: anywhere; }
+  .dt-etq { min-width: 0; overflow-wrap: anywhere; }
+  .dt-chev { flex: none; }
   /* MANCHETA (20 dic 2026, D20): la fecha va en su PROPIA línea —
      la línea única se partía con la coma colgante y el año solo. */
   #mancheta-fecha, #mancheta-fecha-en { display: block; margin-top: .15rem; }
