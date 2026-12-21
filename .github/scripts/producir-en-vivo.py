@@ -263,7 +263,7 @@ def main():
                      "motivo": f"anuncia un evento futuro ({_fut}): vive en la agenda, no en la línea de hoy"})
             elif titulo_editorial_es(cand.get("titulo")):
                 linea.append({"hora": cand["hora"],
-                              "titulo": cand["titulo"], "url": "/#mosaico",
+                              "titulo": cand["titulo"], "url": cand.get("url") or "/#mosaico",
                               "fuente": "Hoy en…", "fuente_en": "Today in…"})
             else:
                 rechazadas.append(

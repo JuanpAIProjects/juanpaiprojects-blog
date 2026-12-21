@@ -153,6 +153,29 @@ for nombre, rel in SUPERFICIES.items():
         elif not hijos_protegidos(cubierta):
             critico(nombre, "carril", f".{cubierta} sin hijos con ancho protegido (flex:0 0 …) en su CSS")
 
+    # (1b) HÉROE SIN COMPACTAR: si el markup trae un héroe (.hero),
+    # debe existir regla ≤620 que lo compacte (padding vertical
+    # total ≤ 3.2rem en .hero o en .hero.<modificador>). La clase
+    # del héroe gigante de EN VIVO (20 dic 22:46): tres líneas de
+    # contenido flotando en métricas de escritorio.
+    clases_hero = [c for m in re.finditer(r'class="([^"]+)"', cuerpo)
+                   for c in m.group(1).split() if c == "hero" or c.startswith("hero-") or c.endswith("-franja")]
+    if any("hero" in (m.group(1)) for m in re.finditer(r'class="([^"]+)"', cuerpo)):
+        def pad_vertical(decl):
+            m = re.search(r"padding:\s*([\d.]+)rem\s+[^;]*?(?:;\s*|$)", decl)
+            if not m: return None
+            vals = re.findall(r"([\d.]+)rem", decl.split("padding:")[1].split(";")[0])
+            if len(vals) == 1: return 2 * float(vals[0])
+            if len(vals) >= 2: return float(vals[0]) + (float(vals[0]) if len(vals) == 2 else float(vals[2]))
+            return None
+        compacto = False
+        for sel, decl, en620 in regs:
+            if en620 and ".hero" in sel and "padding" in decl:
+                pv = pad_vertical(decl)
+                if pv is not None and pv <= 3.2: compacto = True
+        if not compacto:
+            critico(nombre, "heroe", "hay .hero en el markup sin regla ≤620 que lo compacte (padding vertical ≤ 3.2rem)")
+
     # (2) ANCHOS FIJOS y 100vw
     for sel, decl, en620 in regs:
         for m in re.finditer(r"(?:^|;)\s*(min-)?width:\s*(\d+(?:\.\d+)?)px", decl):

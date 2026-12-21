@@ -105,6 +105,17 @@ html[data-tema="oscuro"] .ev-card-k { color: #E8A0A8; }
 .ev-card-flecha { margin-top: auto; color: #6B1F2A; font-weight: 800; }
 html[data-tema="oscuro"] .ev-card-flecha { color: #E8A0A8; }
 @media (max-width: 620px) {
+  /* HÉROE COMPACTO (20 dic 22:46, captura de Juanpa): la caja trae
+     kicker, la pastilla EN VIVO dentro del h1 y una línea de lede;
+     con las métricas de escritorio (.hero h1 con clamp mínimo de
+     2.6rem y margin-bottom 1.4rem, lede 1.16/1.7, sello a 1rem)
+     ocupaba media pantalla de huecos. A su contenido, con el
+     criterio del módulo compacto de PASÓ ASÍ. La especificidad
+     .hero.ev-franja gana a .hero y a .seccion-marco a todo ancho. */
+  .hero.ev-franja { padding: .95rem 0 .85rem; }
+  .hero.ev-franja h1 { font-size: 1.5rem; line-height: 1.1; margin: .4rem 0 .3rem; max-width: none; }
+  .hero.ev-franja .lede { font-size: 1.02rem; line-height: 1.45; margin-top: .2rem; }
+  .hero.ev-franja .ev-generado { margin-top: .5rem; }
   .ev-fila { flex-wrap: wrap; gap: .3rem .7rem; }
   .ev-sello { white-space: normal; }
   .ev-titulo { font-size: 1.65rem; }
