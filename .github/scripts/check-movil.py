@@ -277,6 +277,29 @@ if "hojeo-ind" in (leer("index.html") or ""):
     if not re.search(r"\.datos-tabla thead th:nth-child\(2\)\s*\{[^}]*width:\s*\d+%", _bloque620):
         critico("portada", "tabla", "las columnas de .datos-tabla no van en % a ≤620: la etiqueta se trunca y las cifras se pegan")
 
+# (8) SUSCRIPCIÓN SIN SALIR DE LA PÁGINA (21 dic 2026, definición
+# del chat principal sobre E8): toda página que enlaza a
+# #suscripcion trae la sección propia en su HTML o carga
+# suscripcion.js, que la inyecta desde su única fuente. Un enlace
+# a /#suscripcion sin ninguna de las dos es un viaje silencioso a
+# la portada: promesa rota.
+for _dirpath, _dirs, _archivos in os.walk(ROOT):
+    _dirs[:] = [d for d in _dirs if d not in ("pagefind", ".git")]
+    for _a in _archivos:
+        if not _a.endswith(".html") or _a.startswith("google"):
+            continue
+        _ruta = os.path.join(_dirpath, _a)
+        _rel = os.path.relpath(_ruta, ROOT)
+        if _rel in ("voto-a.html", "voto-b.html", "voto-c.html"):
+            continue
+        _h = leer(_rel)
+        if not _h or 'href="#suscripcion"' not in _h and 'href="/#suscripcion"' not in _h:
+            continue
+        if 'id="suscripcion"' in _h or "suscripcion.js" in _h:
+            continue
+        critico(_rel, "suscripcion",
+                "enlaza a #suscripcion sin sección propia ni suscripcion.js: el lector sale a la portada")
+
 print(f"check-movil: {len(SUPERFICIES)} superficies · {len(fallos)} fallos")
 for sup, clase, msg in fallos:
     print(f"  CRÍTICO [{sup} · {clase}]: {msg}")
