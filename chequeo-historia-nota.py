@@ -6,7 +6,10 @@ generar-historia-nota.py lleva TODOS los bloques que el del-dia.json del
 día trae: por cada bloque presente en el JSON, su encabezado debe estar
 en el sidecar .txt que el productor escribió con el texto renderizado,
 y la imagen debe existir en 1080×1920. Si falta un bloque, sale 1 y la
-historia NO se publica.
+historia NO se publica. Exige además el bloque de cierre EL RETO
+(obligatorio por canon desde el 21 dic 2026): su encabezado y la pregunta
+del día de reto.json deben estar en el sidecar, y reto.json debe ser de
+la misma fecha que del-dia.json — nota sin EL RETO no cierra.
 
 Uso: python3 chequeo-historia-nota.py <historia.png>
 """
@@ -46,12 +49,25 @@ def main():
     deldia = json.loads((ROOT / "del-dia.json").read_text(encoding="utf-8"))
     faltan = [f"{clave} ({enc})" for clave, enc in ENCABEZADOS.items()
               if clave in deldia and enc not in texto]
+    # EL RETO: cierre obligatorio, con la pregunta del día de reto.json.
+    try:
+        reto = json.loads((ROOT / "reto.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"REPRUEBA: no se pudo leer reto.json ({e}) — nota sin EL RETO no cierra.")
+        return 1
+    pregunta = ((reto.get("hoy") or {}).get("pregunta_es") or "").strip()
+    if reto.get("fecha") != deldia.get("fecha"):
+        faltan.append(f"reto (reto.json es de {reto.get('fecha')!r}, la nota de {deldia.get('fecha')!r})")
+    if "EL RETO" not in texto:
+        faltan.append("reto (EL RETO)")
+    elif pregunta and pregunta not in texto:
+        faltan.append("reto (la pregunta del día de reto.json no está en la historia)")
     if faltan:
-        print("REPRUEBA: la historia no lleva estos bloques que del-dia.json sí trae:")
+        print("REPRUEBA: la historia no lleva estos bloques que la nota del día exige:")
         for f in faltan:
             print(f"  - {f}")
         return 1
-    presentes = [ENCABEZADOS[k] for k in ENCABEZADOS if k in deldia]
+    presentes = [ENCABEZADOS[k] for k in ENCABEZADOS if k in deldia] + ["EL RETO"]
     print(f"APRUEBA: historia completa con {len(presentes)} bloques: {', '.join(presentes)}")
     return 0
 

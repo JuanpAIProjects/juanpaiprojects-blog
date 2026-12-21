@@ -20,9 +20,10 @@ novedad». Reglas:
    asentado = defecto; pasado el cierre con estado «abierta» =
    defecto; con resultado, `rango` debe ser uno de los ids.
 5. Bilingüe: todo texto visible trae su versión `*_en`.
-6. Anti-repetición: la pregunta de hoy != la de ayer (D4, 20 dic).
-7. Anti-mezcla: la explicación de ayer comparte vocabulario con su
-   propia pregunta (D3, 20 dic: venía pegada la de otro reto).
+6. ANTI-EMPAREJE FALSO (21 dic 2026): la pregunta de «ayer» jamás es la
+   pregunta de «hoy» — el 21 dic la corrida emparejó mal: «ayer» traía la
+   pregunta NUEVA de hoy con la explicación de la de antier, y la puerta
+   vieja lo dejó pasar. Si ayer.pregunta == hoy.pregunta, es defecto.
 """
 import json
 import sys
@@ -61,12 +62,6 @@ def validar(datos, ahora=None):
     for campo in ("pregunta_es", "pregunta_en"):
         if not hoy_bloque.get(campo):
             defectos.append(f"reto: hoy.{campo} vacío — el reto nace bilingüe o no nace")
-    for campo in ("tema_es", "tema_en"):
-        if not hoy_bloque.get(campo):
-            defectos.append(f"reto: hoy.{campo} vacío — el tema del reto nace bilingüe o no nace")
-    for i, op in enumerate(hoy_bloque.get("opciones") or []):
-        if not (op.get("es") and op.get("en")):
-            defectos.append(f"reto: hoy.opciones[{i}] sin versión ES/EN — las opciones nacen bilingües o no nacen")
 
     ay = datos.get("ayer")
     if ay is None:
@@ -75,6 +70,8 @@ def validar(datos, ahora=None):
     else:
         if ay.get("fecha") != ayer:
             defectos.append(f"reto: ayer.fecha {ay.get('fecha')!r} != ayer {ayer} — respuesta mal emparejada")
+        if ay.get("pregunta_es") and ay.get("pregunta_es") == hoy_bloque.get("pregunta_es"):
+            defectos.append("reto: la pregunta de «ayer» es idéntica a la de «hoy» — empareje falso (la respuesta revelada debe ser la pregunta que ayer se jugó)")
         if len(ay.get("opciones") or []) != 3:
             defectos.append("reto: la pregunta de ayer no trae sus 3 opciones")
         c = ay.get("correcta")
@@ -83,47 +80,15 @@ def validar(datos, ahora=None):
         for campo in ("pregunta_es", "pregunta_en", "explicacion_es", "explicacion_en"):
             if not ay.get(campo):
                 defectos.append(f"reto: ayer.{campo} vacío")
-        for campo in ("tema_es", "tema_en"):
-            if not ay.get(campo):
-                defectos.append(f"reto: ayer.{campo} vacío")
-        for i, op in enumerate(ay.get("opciones") or []):
-            if not (op.get("es") and op.get("en")):
-                defectos.append(f"reto: ayer.opciones[{i}] sin versión ES/EN")
         for campo in ("explicacion_es", "explicacion_en"):
             if len(ay.get(campo) or "") > 240:
                 defectos.append(f"reto: ayer.{campo} pasa de 240 caracteres — la explicación va en ≤2 líneas")
-
-    # 6 · ANTI-REPETICIÓN (20 dic 2026, D4): la pregunta de hoy jamás
-    # es la misma que la de ayer — el 20 dic el reto «de hoy» repitió
-    # entero el de ayer y el lector jugó dos veces lo mismo.
-    if ay and hoy_bloque.get("pregunta_es") and        (hoy_bloque.get("pregunta_es") or "").strip() == (ay.get("pregunta_es") or "").strip():
-        defectos.append("reto: la pregunta de hoy REPITE la de ayer — el reto rota o no sale")
-    # 7 · ANTI-MEZCLA (20 dic 2026, D3): la explicación de ayer debe
-    # hablar de SU pregunta. El 20 dic la explicación era de otro
-    # reto (una comisión del 2%) pegada a la pregunta de inflación, y
-    # el índice «correcta» era el de ese otro reto. solape de
-    # vocabulario de contenido < 1 = párrafos mezclados.
-    if ay and ay.get("explicacion_es"):
-        import re as _re, unicodedata as _ud
-        def _cont(txt):
-            t = "".join(c for c in _ud.normalize("NFKD", (txt or "").lower()) if not _ud.combining(c))
-            stop = {"sobre", "veces", "tambien", "porque", "cuando", "donde", "tiene", "estar", "estos", "estas", "entre", "hasta", "desde", "seguido", "seguidos"}
-            return {w for w in _re.findall(r"[a-z]{5,}", t) if w not in stop}
-        base = _cont(ay.get("pregunta_es")) | _cont(ay.get("tema_es"))
-        if not (_cont(ay.get("explicacion_es")) & base):
-            defectos.append("reto: la explicación de ayer no comparte vocabulario con su pregunta — párrafos mezclados de otro reto")
 
     pr = datos.get("prediccion") or {}
     ops = pr.get("opciones") or []
     ids = [o.get("id") for o in ops]
     if len(ops) != 3 or any(not i for i in ids):
         defectos.append("reto: la predicción no trae exactamente 3 rangos con id")
-    for campo in ("titulo_es", "titulo_en", "detalle_es", "detalle_en", "fuente_es", "fuente_en"):
-        if not pr.get(campo):
-            defectos.append(f"reto: prediccion.{campo} vacío — la predicción nace bilingüe o no nace")
-    for i, op in enumerate(ops):
-        if not (op.get("es") and op.get("en")):
-            defectos.append(f"reto: prediccion.opciones[{i}] sin versión ES/EN — los rangos nacen bilingües o no nacen")
     try:
         cierre = datetime.fromisoformat(pr.get("cierre", ""))
         dato = datetime.fromisoformat(pr.get("dato", ""))

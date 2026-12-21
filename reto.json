@@ -2,27 +2,27 @@
  "actualizado": "2026-12-21T06:40:00-06:00",
  "ayer": {
   "fecha": "2026-12-20",
-  "pregunta_es": "Si inviertes $10,000 a un rendimiento de 8% anual durante 2 años, reinvirtiendo lo ganado, ¿cuánto tienes al final?",
-  "pregunta_en": "If you invest $10,000 at an 8% annual return for 2 years, reinvesting the gains, how much do you have at the end?",
-  "tema_es": "El interés compuesto, a tu favor",
-  "tema_en": "Compound interest, working for you",
+  "pregunta_es": "Si inviertes $1,000 al 8% anual y no lo tocas, ¿cuánto tienes en 10 años?",
+  "pregunta_en": "If you invest $1,000 at 8% a year and never touch it, how much do you have in 10 years?",
+  "tema_es": "El interés compuesto premia al que espera",
+  "tema_en": "Compound interest rewards those who wait",
   "opciones": [
    {
-    "es": "$11,600 — 8% por 2 años suma 16%",
-    "en": "$11,600 — 8% times 2 years adds up to 16%"
+    "es": "$2,159 — el 8% se suma sobre un saldo que ya creció",
+    "en": "$2,159 — the 8% lands on a balance that already grew"
    },
    {
-    "es": "$11,664 — el segundo año también rinde sobre lo ganado",
-    "en": "$11,664 — the second year also earns on the gains"
+    "es": "$1,800 — 8% por 10 años suma 80%",
+    "en": "$1,800 — 8% times 10 years adds up to 80%"
    },
    {
-    "es": "$10,800 — solo rinde el primer año",
-    "en": "$10,800 — only the first year earns"
+    "es": "$1,080 — solo gana el primer año",
+    "en": "$1,080 — it only earns the first year"
    }
   ],
   "correcta": 0,
-  "explicacion_es": "Cada año, $100 compran 4% menos: $100 ÷ 1.04 tres veces seguidas deja $88.90 de poder de compra. No es 12% plano (eso daría $88.00): la inflación compone sobre lo que ya perdió, igual que el interés, pero en tu contra.",
-  "explicacion_en": "Each year, $100 buys 4% less: $100 ÷ 1.04 three times in a row leaves $88.90 of purchasing power. It is not a flat 12% (that would give $88.00): inflation compounds on what was already lost, just like interest, but against you."
+  "explicacion_es": "El 8% no se suma diez veces sobre los mismos $1,000: cada año rinde sobre un saldo que ya creció. $1,000 multiplicado por 1.08 diez veces seguidas deja $2,159: más del doble sin mover un dedo.",
+  "explicacion_en": "The 8% does not land ten times on the same $1,000: each year it earns on a balance that already grew. $1,000 times 1.08 ten times in a row leaves $2,159: more than double without lifting a finger."
  },
  "fecha": "2026-12-21",
  "hoy": {

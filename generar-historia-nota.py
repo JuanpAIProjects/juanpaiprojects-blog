@@ -6,7 +6,14 @@ salió solo con El Dato, el ¿Sabías? y la Palabra — la plantilla se comió
 la efeméride («Un día como hoy») que el blog sí traía.
 
 REGLA: la historia lleva TODOS los bloques que traiga el del-dia.json del
-día (dato, sabías, efeméride, frase, tip y palabra, según existan). Este
+día (dato, sabías, efeméride, frase, tip y palabra, según existan) Y
+CIERRA CON EL RETO (21 dic 2026, hallazgo del frente de dispositivo: por
+canon EL RETO cierra La Nota del día — decisión de Juanpa del 19 dic — y
+la historia salió sin él). El bloque EL RETO se lee de reto.json del mismo
+día: solo la pregunta verificada del día, JAMÁS su respuesta (la respuesta
+de hoy no viaja hoy; llega mañana como «respuesta de ayer»). Sin
+reto.json fresco de hoy, la historia NO se genera: nota sin EL RETO no
+cierra. Este
 script ES el productor y la puerta: lee del-dia.json, exige que ningún
 bloque presente venga vacío, corre la PUERTA WOW de chequeo-dato-dia.py
 (Dato/¿Sabías? sin movimiento de mercados de la sesión, sin calendario
@@ -42,7 +49,7 @@ BLOQUES = [
 ]
 
 # Recortes por bloque para que los seis apartados quepan legibles.
-CAPS = {"dato": 430, "sabias": 440, "efemeride": 280, "frase": 170, "tip": 210, "palabra": 210}
+CAPS = {"dato": 360, "sabias": 370, "efemeride": 280, "frase": 170, "tip": 210, "palabra": 210}
 
 
 def recortar(texto, cap):
@@ -93,6 +100,21 @@ def main():
             print(f"  - {m}")
         return 1
 
+    # EL RETO — bloque de cierre obligatorio (canon: EL RETO cierra la Nota).
+    try:
+        reto = json.loads((ROOT / "reto.json").read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"REPRUEBA: no se pudo leer reto.json ({e}) — nota sin EL RETO no cierra.")
+        return 1
+    pregunta_reto = ((reto.get("hoy") or {}).get("pregunta_es") or "").strip()
+    if reto.get("fecha") != fecha or not pregunta_reto:
+        print(f"REPRUEBA: reto.json no es de hoy ({reto.get('fecha')!r} != {fecha!r}) o trae la pregunta vacía — nota sin EL RETO no cierra.")
+        return 1
+    if "correcta" in (reto.get("hoy") or {}) or "respuesta" in (reto.get("hoy") or {}):
+        print("REPRUEBA: la respuesta del reto de hoy viaja en reto.json — jamás sale en la historia.")
+        return 1
+    texto_reto = f"{pregunta_reto} Respóndelo en el blog — la respuesta sale mañana."
+
     from PIL import Image, ImageDraw, ImageFont
 
     W, H = 1080, 1920
@@ -107,9 +129,10 @@ def main():
     for clave, titulo in BLOQUES:
         if clave in deldia:
             secciones.append((titulo, texto_bloque(clave, deldia[clave])))
+    secciones.append(("EL RETO", texto_reto))
 
-    # Auto-ajuste: baja el cuerpo hasta que todo quepa entre y=430 e y=1560.
-    for cuerpo in (33, 31, 29, 27, 25):
+    # Auto-ajuste: baja el cuerpo hasta que todo quepa sobre y=1620.
+    for cuerpo in (33, 31, 29, 27, 25, 23):
         img = Image.new("RGB", (W, H), CREAM)
         d = ImageDraw.Draw(img)
         d.rectangle([36, 36, W - 36, H - 36], outline=TEAL, width=4)
@@ -144,14 +167,14 @@ def main():
                   "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
         fecha_humana = f"{_dias[_f.weekday()]} {_f.day} de {_meses[_f.month - 1]} de {_f.year}"
 
-        y = 250
+        y = 215
         y = centro("LA NOTA DEL DÍA", y, F(FB, 54), TEAL)
         y = centro(fecha_humana, y + 4, F(FR, 30), GREEN)
-        y += 26
+        y += 22
         for titulo, texto in secciones:
             y = centro(titulo, y, F(FB, 30), GOLD)
             y = bloque_centrado(texto, y, F(FR, cuerpo), TEAL)
-            y += 20
+            y += 14
         # Sin línea de cierre impresa: el cierre es el sticker de enlace que
         # la publicación fija en y≈0.92, en la zona libre bajo el último
         # bloque (la v3 del 21 dic lo traía impreso y el sticker en 0.84
