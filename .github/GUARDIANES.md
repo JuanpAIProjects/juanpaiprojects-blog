@@ -1,0 +1,26 @@
+# GUARDIANES DEL BLOG — LA CUENTA HONESTA (20 dic 2026)
+
+Qué vigila DE VERDAD cada guardián, asentado aquí — donde las
+pasadas viven — para que ningún «sin críticos» vuelva a salir sobre
+una página que un lector ve rota. Si un guardián cambia de alcance,
+esta tabla se actualiza en la misma pasada.
+
+| Guardián | Pasada y cadencia | Qué mide de verdad | Qué NO ve |
+|---|---|---|---|
+| centinela-blog.py | Actions, cada 6 h | Archivo + HTTP: JSON que parsea, frescura por sello contra `.github/cadencias.json`, rutas e imágenes que existen, sitemap contra el árbol, fugas internas (netlify.app, etiquetas [JP]/[GSR]), las 5 casas en mayúsculas en la portada, contraste WCAG de pares color/fondo declarados en el mismo CSS, disponibilidad y encabezados de seguridad, enlaces externos (muestra) | No renderiza; no lee el texto editorial; no pregunta a las funciones; no sabe si un módulo pinta vacío |
+| Pulso de la casa (job de Muse) | Diario | Medidores (Netlify, GitHub Actions, tokens) y salud de jobs/fuentes con recibo | Nada de texto público ni de render |
+| validar-temas-hoy.py | Superficies editoriales | Formato y contrato del JSON de «Hoy en…» (archivo) | El texto renderizado ni su redundancia |
+| check-en-vivo.py | Superficies editoriales | Contrato de en-vivo.json: claves, horas contra la generación, formato de sellos, titular editorial en español; desde el 20 dic: fecha futura en el título (P3), «sigue» publicado sin recibo, línea con hora futura, titular-fragmento sin verbo (P1g) | La página pintada; las demás superficies |
+| check-portada-envivo.py, check-rendimiento.py, check-sitemap.py, puerta-movedoras.py | Superficies editoriales | Clases puntuales de archivo: portada/EN VIVO, presupuestos de peso y activos, sitemap contra archivos, noticia verificada en movedoras | Texto editorial general; la visita renderizada |
+| puerta-redaccion.py | Superficies editoriales | El TEXTO en su fuente (P1): metas truncadas/cruzadas/repetidas, h2 = h1, descripción = lede, título contenido en el lede, redundancia literal en líneas de héroe, topes (duros en héroe/subtítulo; nombrados en ledes y botones), idioma crudo en spans y en titulares/cuerpos cortos ES y /en/, fecha ISO en sellos y héroes, jerga interna de lista viva, «runway» en ES, duplicación «tu Tu…», y paridad ES↔EN por marcadores de reescritura (P6) | No renderiza: ve la fuente, no la visita |
+| verdad-renderizada.py | Centinela (modo --live, cada 6 h) y Superficies (modo --repo, puerta previa) | Lo que el lector RECIBE (P2): sobre el HTML y los JSON servidos — los mismos insumos del navegador — afirma que cada módulo ancla pinta (línea de EN VIVO con ≥1 entrada visible de hoy, héroe con su línea, caja de Pregúntale, episodios de PASÓ ASÍ estrenados); coherencia de tiempo en vivo (P3); cerca de rotación verificada en producción (P4); humo de Pregúntale contra la función real con batería fija de 7 preguntas, una por casa (P5) | No es un navegador: simula al pintor con los insumos servidos. Píxeles, layout y 390 px siguen siendo la firma de Juanpa en su iPhone |
+
+## La lección que deja esta tabla (20 dic 2026)
+
+Hasta hoy, todos los guardianes medían archivos o sintaxis; ninguno
+medía lo que el lector ve. Por eso el iPhone de Juanpa fue el auditor
+real: héroe redundante, titular crudo, fuga del lema N.º 4, «Sigue
+hoy» con pasado, EN VIVO vacío en visita real y La Previa invisible
+pasaron con todos los tableros en verde. La capa nueva (texto en la
+fuente + verdad sobre lo servido + humo de funciones) existe para
+que la próxima falla la nombre un guardián antes que su pantalla.

@@ -30,7 +30,9 @@ vivo: disponibilidad y encabezados de seguridad públicos;
 (9) enlaces externos referenciados (muestra acotada).
 
 Sin llaves, sin Netlify, sin Supabase, sin escribir fuera del
-repo. Un 429 detiene esa sonda en la pasada.
+repo. Un 429 detiene esa sonda en la pasada. El alcance honesto
+de cada guardián vive en .github/GUARDIANES.md (actualizar ahí
+cuando un guardián cambie de alcance).
 """
 import json
 import re

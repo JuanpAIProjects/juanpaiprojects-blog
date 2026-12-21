@@ -31,7 +31,7 @@ Modos:
            Centinela, la pasada que ya vigila el sitio vivo).
 
 Exit 1 si hay críticos. Sin llaves; la función de Pregúntale es la
-pública del sitio.
+pública del sitio. Alcance honesto de cada guardián: .github/GUARDIANES.md.
 """
 import json, re, sys, unicodedata, urllib.request
 from datetime import datetime
