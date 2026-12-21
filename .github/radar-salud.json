@@ -1,22 +1,16 @@
 {
- "actualizado": "2026-12-21 07:44 CST",
+ "actualizado": "2026-12-21 09:28 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
    "id": "baja-california",
    "hoy": 1,
-   "semana": 3,
-   "mes": 5
-  },
-  {
-   "id": "chiapas",
-   "hoy": 2,
    "semana": 5,
    "mes": 5
   },
   {
    "id": "chihuahua",
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   },
@@ -39,62 +33,38 @@
    "mes": 3
   },
   {
-   "id": "guanajuato",
-   "hoy": 1,
-   "semana": 5,
-   "mes": 5
-  },
-  {
    "id": "hidalgo",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   },
   {
    "id": "michoacan",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 4,
    "mes": 5
   },
   {
    "id": "morelos",
+   "hoy": 1,
+   "semana": 5,
+   "mes": 5
+  },
+  {
+   "id": "queretaro-estado",
    "hoy": 0,
    "semana": 5,
    "mes": 5
   },
   {
-   "id": "nayarit",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "nuevo-leon",
-   "hoy": 2,
+   "id": "san-luis-potosi-estado",
+   "hoy": 1,
    "semana": 5,
    "mes": 3
   },
   {
-   "id": "queretaro-estado",
-   "hoy": 1,
-   "semana": 5,
-   "mes": 4
-  },
-  {
-   "id": "san-luis-potosi-estado",
-   "hoy": 0,
-   "semana": 5,
-   "mes": 4
-  },
-  {
-   "id": "sinaloa",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
    "id": "zacatecas",
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   },
@@ -111,14 +81,8 @@
    "mes": 4
   },
   {
-   "id": "medio-oriente",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 4
-  },
-  {
    "id": "africa",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   },
@@ -130,25 +94,25 @@
   }
  ],
  "lugares": 113,
- "con_hoy": 101,
- "items_leidos": 10805,
- "consultas_con_error": 1,
+ "con_hoy": 108,
+ "items_leidos": 10445,
+ "consultas_con_error": 0,
  "con_ventanas_en": 35,
  "fallos_traduccion": [],
  "mt": {
-  "intentados": 79,
-  "ok": 73,
-  "ok_gtx": 73,
+  "intentados": 240,
+  "ok": 234,
+  "ok_gtx": 233,
   "ok_mymemory": 0,
-  "ok_nombre_propio": 0,
+  "ok_nombre_propio": 1,
   "puerta_descartes": 12,
   "errores": 0,
   "errores_gtx": 0,
   "errores_mymemory": 0,
-  "desde_cache": 933,
+  "desde_cache": 797,
   "sin_traducir": 6,
-  "items_locales": 1018,
-  "con_titulo_en": 1012,
+  "items_locales": 1059,
+  "con_titulo_en": 1053,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
   "cobertura_local": 0.994
