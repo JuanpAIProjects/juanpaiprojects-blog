@@ -1,12 +1,25 @@
 {
  "fecha": "2026-12-20",
- "generado": "2026-12-20 19:07",
+ "generado": "2026-12-20 20:38",
  "estado": "OK",
  "recibos": {
   "ya_salio": 3,
   "sigue": 3,
   "ahora": "Compound Effect: mejorar 1% al día te deja casi 38 veces mejor, no 1%",
+  "linea": 8,
   "sellos": 6
  },
- "excluidas_anti_teaser": []
+ "excluidas_anti_teaser": [],
+ "linea_rechazadas": [
+  {
+   "titulo": "US Senate passes export-control legislation amid Nvidia concerns",
+   "tema": "ia",
+   "motivo": "sin título editorial en español o fragmento"
+  },
+  {
+   "titulo": "Shares rise in Asia, inflation and Nvidia remain a risk",
+   "tema": "finanzas",
+   "motivo": "sin título editorial en español o fragmento"
+  }
+ ]
 }
