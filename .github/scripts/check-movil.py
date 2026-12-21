@@ -360,7 +360,7 @@ for _p12, _h12 in sorted(_PAGINAS.items()):
 # S1/X4) — pf-grid y la lista del archivo son rejillas/listas
 # verticales; con carril-h recortan tarjetas en el borde.
 for _p13, _h13 in sorted(_PAGINAS.items()):
-    if "pf-grid carril-h" in _h13 or "herr-rejilla carril-h" in _h13:
+    if "pf-grid carril-h" in _h13 or "herr-rejilla carril-h" in _h13 or "abanico carril-h" in _h13:
         critico(_p13, "rejilla-carril", "una rejilla lleva carril-h: recorta tarjetas en el borde")
 _m13 = leer("assets/js/main.js") or ""
 if "lista-posts carril-h" in _m13:
