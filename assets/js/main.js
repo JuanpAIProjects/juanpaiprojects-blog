@@ -603,12 +603,15 @@
   // queda oculta.
   function pintarMosaico(posts) {
     var seccion = document.getElementById("mosaico");
-    /* GRID PROPIO (20 dic 20:22): las tarjetas (la grande, La Previa de
-       hoy, los hilos) van a #temas-grid. Antes este pintor escribía en
-       #mosaico-grid, el MISMO grid del escritorio «Hoy en…», y los dos
-       pintores se pisaban según quién resolviera último: la tarjeta de
-       La Previa de hoy desaparecía de la portada. */
-    var grid = document.getElementById("temas-grid");
+    /* SU GRID, EL DE SIEMPRE (20 dic 22:26, corrección de la de las
+       20:22): las tarjetas van a #mosaico-grid. Volcarlas en
+       #temas-grid fue el error: el carril ≤620 del escritorio solo
+       protege .tema-bloque (flex:0 0 86%) y las .mosa-tarjeta, con
+       flex encogible, se exprimieron a columnas de ~40 px en el
+       teléfono de Juanpa (muro vertical, registro de carriles).
+       Cada pintor a su contenedor; la puerta check-carriles vigila
+       esta liga. */
+    var grid = document.getElementById("mosaico-grid");
     if (!seccion || !grid || !Array.isArray(posts)) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     var fAyer = partirFecha(hoyMX);
@@ -738,7 +741,7 @@
       // teléfono mostró «15 dic · 10:21» sobre un escritorio de
       // hoy — según qué promesa resolviera última. Puerta:
       // check_temas_hoy (e): un solo escritor del sello.
-      if (!tarjetas.length) { var tg0 = document.getElementById("temas-grid"); if (!tg0 || !tg0.children.length) seccion.hidden = true; return; }
+      if (!tarjetas.length) { var tg0 = document.getElementById("temas-grid"); if ((!tg0 || !tg0.children.length) && !grid.children.length) seccion.hidden = true; return; }
       // COMPACTO SIN HUECOS (10 dic 2026): con 1–2 tarjetas la
       // cuadrícula se compacta a una columna contenida; jamás una
       // tarjeta sola flotando en una fila de tres con hueco al lado.
@@ -883,8 +886,10 @@
     }).join("");
     if (!html) { pintarEscritorioLegado(null); return; }
     grid.innerHTML = html;
-    var mosaGrid = document.getElementById("mosaico-grid");
-    if (mosaGrid) mosaGrid.hidden = true;
+    // SIN OCULTOS CRUZADOS (20 dic 22:26): el escritorio ya NO oculta
+    // #mosaico-grid — las tarjetas del día (incl. La Previa de hoy)
+    // y el escritorio conviven en la sección; ocultarlo fue lo que
+    // dejó a La Previa fuera de la portada. check-carriles vigila.
     if (seccion) seccion.hidden = false;
   }
   function pintarEscritorioLegado(posts) {
@@ -1012,8 +1017,8 @@
       }).join("");
       if (!html) return;
       grid.innerHTML = html;
-      var mosaGrid = document.getElementById("mosaico-grid");
-      if (mosaGrid) mosaGrid.hidden = true; // el escritorio por temas ES ahora el contenido de la seccion
+      // SIN OCULTOS CRUZADOS (20 dic 22:26): tampoco el legado oculta
+      // #mosaico-grid; convive con las tarjetas del día.
       if (seccion) seccion.hidden = false;
     }).catch(function () { /* sin datos: queda el mosaico clasico */ });
   }
