@@ -141,6 +141,37 @@ def leer(nombre):
         return None
 
 
+def url_resoluble(u):
+    """URL interna que resuelve a un archivo del repo (E2, 20 dic
+    2026): el recibo del reto traía «del-dia.html», una página que
+    NO existe (404 al tocarla desde la línea). Toda URL interna que
+    este productor copia a la línea, a ya_salio o a los sellos se
+    valida contra el árbol; la que no resuelve se sanea aquí y la
+    puerta check-en-vivo la reprueba si alguna se escapa."""
+    u = (u or "").strip()
+    if not u or u.startswith(("http://", "https://", "mailto:")):
+        return True
+    ruta = u.split("#")[0].split("?")[0].lstrip("/")
+    if not ruta:
+        return True
+    for cand in (ruta, ruta + ".html", ruta.rstrip("/") + "/index.html",
+                 ruta.rstrip("/") + ".html"):
+        if (RAIZ / cand).is_file():
+            return True
+    return False
+
+
+def sanear_url(item, salud):
+    u = item.get("url") or ""
+    if url_resoluble(u):
+        return item
+    salud.setdefault("urls_saneadas", []).append(
+        {"titulo": item.get("titulo"), "url_rota": u})
+    item = dict(item)
+    item["url"] = "/nota-del-dia" if item.get("tipo") == "reto" else ""
+    return item
+
+
 def es_paso_asi(entrada):
     u = (entrada.get("url") or "").lower()
     t = (entrada.get("titulo") or "").lower()
@@ -346,9 +377,13 @@ def main():
     reto = leer("reto.json") or {}
     if reto.get("actualizado"):
         sellos.append({"superficie": "El reto", "superficie_en": "The challenge",
-                       "sello": normalizar_sello(reto["actualizado"]), "url": "/del-dia.html"})
+                       "sello": normalizar_sello(reto["actualizado"]), "url": "/nota-del-dia"})
     salud["recibos"]["sellos"] = len(sellos)
 
+    # SANEO FINAL (E2): ninguna URL interna rota sale de aquí.
+    ya = [sanear_url(i, salud) for i in ya]
+    linea = [sanear_url(i, salud) for i in linea]
+    sellos = [sanear_url(i, salud) for i in sellos]
     salida = {
         "version": "1",
         "fecha": hoy,

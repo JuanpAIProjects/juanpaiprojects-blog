@@ -65,7 +65,8 @@ html[data-tema="oscuro"] .pa-ver-todos { color:#E79AAB; }
 @media (prefers-color-scheme:dark){ html[data-tema="sistema"] .pa-ver-todos { color:#E79AAB; } }
 .paso-asi h1 { margin:0; color:#EFE6D5; }
 .pa-archivo { display:flex; flex-wrap:wrap; gap:1rem; padding:.9rem .1rem .6rem; }
-.pa-archivo .pa-tarjeta { flex:1 1 340px; max-width:520px; }
+/* P3 (20 dic 2026): con un solo episodio la tarjeta llenaba media fila y la banda quedaba con la derecha vacía — la tarjeta del archivo crece a la fila completa; con más episodios se reparten. */
+.pa-archivo .pa-tarjeta { flex:1 1 340px; max-width:none; }
 .pa-archivo-vacio { margin:.9rem 0 .4rem; color:#EFE6D5; font-size:.98rem; line-height:1.5; }
 @media (max-width:620px){
   .pa-archivo { gap:.8rem; }
@@ -78,5 +79,8 @@ html[data-tema="oscuro"] .pa-ver-todos { color:#E79AAB; }
    duplicado «Ver el episodio»). Pares ya medidos: crema sobre vino
    9.14:1, tinta sobre crema-2 12.13:1. */
 .paso-asi { box-shadow:0 10px 28px rgba(0,52,63,.18); border:1px solid #571826; }
-.pa-tarjeta img { width:128px; flex:0 0 128px; aspect-ratio:16/9; height:100%; object-fit:cover; object-position:center; }
-@media (max-width:620px){ .pa-tarjeta img { width:112px; flex-basis:112px; } }
+.pa-tarjeta { position:relative; }
+.pa-tarjeta img { width:128px; flex:0 0 128px; aspect-ratio:16/9; height:100%; object-fit:cover; object-position:top center; }
+/* P5 (20 dic 2026): la tarjeta ES un video y se anuncia — pastilla de reproducir sobre la miniatura. Crema sobre vino 9.14:1. */
+.pa-play { position:absolute; left:64px; top:50%; transform:translate(-50%,-50%); width:36px; height:36px; border-radius:999px; background:#6B1F2A; color:#EFE6D5; display:flex; align-items:center; justify-content:center; font-size:.8rem; pointer-events:none; box-shadow:0 2px 8px rgba(0,0,0,.35); }
+@media (max-width:620px){ .pa-tarjeta img { width:112px; flex-basis:112px; } .pa-play { left:56px; } }

@@ -119,6 +119,25 @@ for l in d.get("linea", []):
 if "linea" not in d:
     errores.append("falta la clave linea")
 
+# E2 (20 dic 2026): toda URL interna de la línea, los recibos y los
+# sellos resuelve a un archivo del repo — «del-dia.html» era un 404
+# con cara de enlace bueno y ninguna puerta lo miraba.
+def _resuelve(u):
+    u = (u or "").strip()
+    if not u or u.startswith(("http://", "https://", "mailto:")):
+        return True
+    ruta = u.split("#")[0].split("?")[0].lstrip("/")
+    if not ruta:
+        return True
+    raiz = Path(__file__).resolve().parents[2]
+    return any((raiz / c).is_file() for c in
+               (ruta, ruta + ".html", ruta.rstrip("/") + "/index.html",
+                ruta.rstrip("/") + ".html"))
+for _sec in ("linea", "ya_salio", "sellos"):
+    for _i in d.get(_sec, []):
+        if not _resuelve(_i.get("url")):
+            errores.append(f"{_sec} con URL interna que no resuelve (404): {_i.get('url')!r} en {_i.get('titulo') or _i.get('superficie')!r}")
+
 # E3 — LA HORA DEL POST DEL DÍA ES LA DE SU BITÁCORA (20 dic 2026):
 # la línea firmó el post del día a las 16:35 cuando su Bitácora
 # dice 11:35. Si bitacora-hoy.json trae el post del día con su

@@ -60,6 +60,15 @@
       panel.hidden = !v;
       toggle.setAttribute("aria-expanded", String(v));
       if (v) {
+        /* FUERA DE LA CABECERA (E10, 20 dic 2026): .cabecera trae
+           backdrop-filter y eso la vuelve el bloque contenedor del
+           panel «fixed» — el panel se anclaba a la CABECERA y al
+           bajar la página quedaba cortado en el borde superior.
+           Al primer abrir, el panel se muda a <body>: fixed vuelve
+           a significar viewport, como su clamp siempre supuso. */
+        if (panel.parentNode && panel.parentNode.tagName !== "BODY") {
+          document.body.appendChild(panel);
+        }
         /* CLAMP AL VIEWPORT (14 dic 2026, noche 4 — la misma causa
            raíz del panel de la campana): el engrane vive a dos
            controles del borde, así que anclar el panel por su
@@ -79,6 +88,14 @@
       }
     }
     toggle.addEventListener("click", function (e) { e.stopPropagation(); abrir(panel.hidden); });
+    /* Con el panel abierto, un scroll lo recoloca junto al botón
+       (la cabecera se compacta al bajar y el ancla se mueve). */
+    var recolocando = false;
+    window.addEventListener("scroll", function () {
+      if (panel.hidden || recolocando) return;
+      recolocando = true;
+      requestAnimationFrame(function () { recolocando = false; if (!panel.hidden) abrir(true); });
+    }, { passive: true });
     panel.querySelectorAll("[data-tema-btn], [data-lang-btn]").forEach(function (b) {
       b.addEventListener("click", function () { abrir(false); });
     });
