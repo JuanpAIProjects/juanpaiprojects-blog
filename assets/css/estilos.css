@@ -1016,6 +1016,9 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .recibo-tabla { border-collapse: collapse; width: 100%; overflow-wrap: break-word; }
 .recibo-tabla th, .recibo-tabla td { overflow-wrap: break-word; }
 @media (max-width: 620px) {
+  /* MANCHETA (20 dic 2026, D20): la fecha va en su PROPIA línea —
+     la línea única se partía con la coma colgante y el año solo. */
+  #mancheta-fecha, #mancheta-fecha-en { display: block; margin-top: .15rem; }
   .recibo-tabla, .recibo-tabla tbody, .recibo-tabla tr, .recibo-tabla td { display: block; width: 100%; box-sizing: border-box; }
   .recibo-tabla thead { display: none; }
   .recibo-tabla tr { margin-bottom: 0.6rem; }
