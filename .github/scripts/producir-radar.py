@@ -316,11 +316,11 @@ def _valores(t, idioma):
     «2,900» también). Diagnóstico 19 dic sobre 38 descartes
     reales: 15 eran este falso positivo."""
     plano = " " + _sin_acentos(t.lower()) + " "
-    crudos = [(m.group(0), m.end()) for m in re.finditer(r"\d+(?:[.,]\d+)*", plano)]
+    crudos = [(m.group(0), m.start(), m.end()) for m in re.finditer(r"\d+(?:[.,]\d+)*", plano)]
     valores = []
     i = 0
     while i < len(crudos):
-        s, fin = crudos[i]
+        s, ini, fin = crudos[i]
         v = _numero_crudo(s)
         resto = plano[fin:fin + 16].strip()
         escala = None
@@ -328,10 +328,18 @@ def _valores(t, idioma):
             if resto.startswith(palabra):
                 escala = mult
                 break
+        if escala is None and idioma == "es" and v < 1000 and re.search(r"\bmil\s*$", plano[:ini]):
+            # «mil 583» (corrección 21 dic 2026): la escala ANTES de
+            # la cifra, estilo de la prensa mexicana. La v3 solo
+            # componía «2 mil 900» (escala después) y leía 583 contra
+            # el «1,583» correcto del inglés: descarte por cifras de
+            # una traducción buena (caso EZLN del 21 dic, radar en
+            # rojo con la traducción correcta en la mano).
+            v = 1000 + v
         if escala == 1e3 and i + 1 < len(crudos):
             # Compuesto tipo «2 mil 900» = 2900: el siguiente número
             # pelado (<1000, sin escala propia) se suma.
-            s2, fin2 = crudos[i + 1]
+            s2, _ini2, fin2 = crudos[i + 1]
             resto2 = plano[fin2:fin2 + 16].strip()
             if _numero_crudo(s2) < 1000 and not any(
                     resto2.startswith(p) for p, _ in _ESCALAS[idioma]):
@@ -376,7 +384,11 @@ _ACR_VIGILADOS = {"IMSS", "ISSSTE", "CFE", "INE", "SAT", "SHCP", "FGR",
                   "SCJN", "INEGI", "PEMEX", "CJNG", "FBI", "CDMX", "GN",
                   "CONAGUA", "CONAPESCA", "CONAFOR", "SEMARNAT", "SEDENA",
                   "SEMAR", "SEGOB", "PROFECO", "CONDUSEF", "INFONAVIT",
-                  "SGIRPC", "SSPC", "SGG", "SICT"}
+                  "SGIRPC", "SSPC", "SGG", "SICT", "CONADE", "COFEPRIS",
+                  "CONACYT", "CONEVAL", "SECTUR", "BANOBRAS", "FONATUR",
+                  "PROFEPA", "EZLN", "PRI", "PVEM", "SRE", "SEP", "SSA",
+                  "INAI", "TEPJF", "DIF", "FOVISSSTE", "BANXICO",
+                  "SEDATU", "CONAPO"}
 
 
 def _acronimos_exigibles(titulo):
@@ -385,12 +397,23 @@ def _acronimos_exigibles(titulo):
     de gobierno, que vienen ENTEROS en mayúsculas, «MÉXICO»,
     «CIUDAD» o «SECRETARÍA» reprobaban traducciones correctas
     (22 de 38 descartes diagnosticados el 19 dic). Regla v3: es
-    exigible si está vigilada, si no trae vocales (IMSS, SGG…) o
-    si el titular NO viene gritado (ahí la mayúscula sostenida sí
-    distingue). La comparación es sin acentos: MÉXICO = MEXICO."""
+    exigible si está vigilada o si no trae vocales (IMSS, SGG…).
+    La comparación es sin acentos: MÉXICO = MEXICO.
+
+    Corrección v4 (21 dic 2026): la v3 además exigía TODA palabra
+    en mayúsculas de un titular NO gritado («ahí la mayúscula sí
+    distingue») — falso en la prensa real: el énfasis tipográfico
+    cae sobre palabras comunes («se ESTRELLA contra un autobús»,
+    «¿Qué HORARIO tendrá el Metro…?») y la traducción correcta las
+    traduce («CRASHES», «SCHEDULE»), así que la puerta descartaba
+    por «acronimo» las DOS rutas con la traducción buena en la
+    mano y el radar cerraba en rojo (chiapas y ciudad-de-mexico,
+    corrida 50810606779). Una palabra común con vocales que no
+    está vigilada es ÉNFASIS, no sigla: fuera de la exigencia.
+    Las siglas institucionales con vocales se cubren sumándolas a
+    _ACR_VIGILADOS (lista finita y curada), no exigiendo todo el
+    diccionario en mayúsculas."""
     toks = set(re.findall(r"\b[A-ZÁÉÍÓÚ]{3,}\b", titulo))
-    letras = [c for c in titulo if c.isalpha()]
-    gritado = (sum(1 for c in letras if c.isupper()) / len(letras) > 0.5) if letras else False
     out = set()
     for a in toks:
         if a in _ENFASIS or _sin_acentos(a) in _ENFASIS:
@@ -398,8 +421,6 @@ def _acronimos_exigibles(titulo):
         if a in _ACR_VIGILADOS or _sin_acentos(a) in _ACR_VIGILADOS:
             out.add(a)
         elif not re.search(r"[AEIOUÁÉÍÓÚ]", a):
-            out.add(a)
-        elif not gritado:
             out.add(a)
     return out
 
