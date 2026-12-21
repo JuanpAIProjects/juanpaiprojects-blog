@@ -191,6 +191,8 @@ def main() -> int:
                 cache_en[p["url"]] = titulo_en
             time.sleep(0.3)
         entradas.append({
+            "serie": ("La Previa" if p.get("tipo") == "previa"
+                      else (p.get("serie") or "")),
             "titulo": p["titulo"],
             "tituloEn": titulo_en or None,
             "fecha": p.get("fecha") or "",
@@ -198,6 +200,31 @@ def main() -> int:
             "tema": p.get("tema") or "",
             "resumen": resumen,
             "fragmentos": trozos,
+        })
+    # LA PREVIA, DEFINIDA (20 dic 20:22): la serie se indexa con su
+    # nombre PÚBLICO. Sus piezas se titulan «Antes de la apertura: …» y
+    # el índice no traía ninguna entrada llamada «La Previa»: a «¿qué
+    # es La Previa?» el matcher respondía «sin publicar». Entrada de
+    # definición de la serie, citando su pieza más reciente.
+    previas = [e for e in entradas if e.get("serie") == "La Previa"]
+    if previas:
+        ultima = max(previas, key=lambda e: e["fecha"])
+        definicion = (
+            "La Previa es la apertura del día de JUANPERIODICO: la serie "
+            "que sale cada mañana, a las 7:00, antes de que abra el "
+            "mercado. Trae lo que se mueve y lo que viene: el dato del "
+            "día, los reportes que salen y los precios que hay que "
+            "vigilar. En el archivo sus piezas se titulan «Antes de la "
+            "apertura»; La Previa es su nombre público.")
+        entradas.insert(0, {
+            "serie": "La Previa",
+            "titulo": "La Previa",
+            "tituloEn": "The Preview",
+            "fecha": ultima["fecha"],
+            "url": ultima["url"],
+            "tema": "Series del periódico",
+            "resumen": definicion,
+            "fragmentos": [definicion],
         })
     con_en = sum(1 for e in entradas if e["tituloEn"])
     salida = {

@@ -384,7 +384,14 @@ _EN_PALABRAS = {"the", "of", "and", "to", "in", "for", "with", "as", "at", "on",
                 "charting", "favorite", "semiconductor", "scenario",
                 "central", "carefully", "treading", "shadow", "fears", "outlook",
                 "cast", "long", "fall", "falls", "tech", "end",
-                "precedent", "flip", "amid", "ahead", "ahead"}
+                "precedent", "flip", "amid", "ahead", "ahead",
+                # Refuerzo 20 dic 20:22: «Opinion | A Federal Reserve
+                # for Main Street» (WSJ) pasó por traer una sola
+                # palabra del set viejo. Set de contenido EN ampliado.
+                "federal", "reserve", "street", "opinion", "main",
+                "watch", "chief", "says", "said", "higher", "lower",
+                "rises", "gains", "cuts", "hike", "hikes", "amidst",
+                "despite", "toward", "towards", "among", "within"}
 
 def parece_ingles(titulo):
     t = " " + titulo.lower() + " "
@@ -393,7 +400,9 @@ def parece_ingles(titulo):
     palabras = set(re.findall(r"[a-záéíóúñ]+", t))
     es = len(palabras & _ES_PALABRAS)
     en = len(palabras & _EN_PALABRAS)
-    return en >= 2 and en > es
+    # Sin UNA palabra española y con 2+ inglesas, es inglés aunque las
+    # españolas no sobren (el caso WSJ de arriba: es=0).
+    return en >= 2 and en > es or (es == 0 and en >= 2)
 
 def _cifras(t):
     # Secuencias de DÍGITOS, sin separadores ni moneda: la traducción
@@ -583,6 +592,16 @@ def main():
         for _p in sel:
             traducir_es(_p)
         return [p for p in sel if publicable_es(p)][:tope]
+    # DEDUP RADAR ↔ HOY EN (20 dic 20:22): la misma historia no vive
+    # en Mi Radar Mundo y en «Hoy en el mundo». Las historias del radar
+    # de hoy entran a las excluidas del tema mundo.
+    radar_mundo = []
+    try:
+        _rm = json.loads((RAIZ / "radar" / "datos" / "mundo.json").read_text(encoding="utf-8"))
+        radar_mundo = [p["titulo"] for p in
+                       (_rm.get("ventanas") or {}).get("hoy", []) if p.get("titulo")]
+    except Exception:
+        radar_mundo = []
     for tema, consultas in TEMAS.items():
         vistas, intento = {}, {"consultas": [], "items_hoy": 0, "errores": [],
                                "rutas": {}}
@@ -612,11 +631,12 @@ def main():
 
         # Ruta principal: rondas ES/EN de Google News.
         correr_ronda("google-news", consultas)
-        elegidas = elegir(vistas, tema, 3, historias_globales)
+        excl_tema = historias_globales + (radar_mundo if tema == "mundo" else [])
+        elegidas = elegir(vistas, tema, 3, excl_tema)
         # Ruta 32 (Cable Mundial por Dominio) si la principal quedó corta.
         if len(elegidas) < 3:
             correr_ronda("ruta32-dominio", consultas_ruta32(tema))
-            elegidas = elegir(vistas, tema, 3, historias_globales)
+            elegidas = elegir(vistas, tema, 3, excl_tema)
         else:
             recibos["ruta32-dominio"] = "no necesaria (la principal juntó ≥3)"
         # Ruta 33 (CNBC RSS directo) si aún falta.
@@ -633,7 +653,7 @@ def main():
             recibos["ruta33-cnbc"] = (f"error de transporte: {(cnbc_errores or [''])[0][:80]}"
                                       if cnbc_errores and not cnbc_pool else
                                       f"ok ({n33} piezas del tema en el feed de hoy)")
-            elegidas = elegir(vistas, tema, 3, historias_globales)
+            elegidas = elegir(vistas, tema, 3, excl_tema)
         else:
             recibos["ruta33-cnbc"] = "no necesaria (rutas previas juntaron ≥3)"
         recibos_ruta[tema] = recibos
@@ -653,6 +673,8 @@ def main():
     for tema_b, (vistas_b, base_b) in pendientes.items():
         propias = [p["titulo"] for p in base_b]
         ajenas = [t for t in historias_globales if t not in propias]
+        if tema_b == "mundo":
+            ajenas = ajenas + radar_mundo
         completas = elegir(vistas_b, tema_b, 5, ajenas)
         for p in completas:
             if p["titulo"] not in historias_globales:

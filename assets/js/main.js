@@ -603,7 +603,12 @@
   // queda oculta.
   function pintarMosaico(posts) {
     var seccion = document.getElementById("mosaico");
-    var grid = document.getElementById("mosaico-grid");
+    /* GRID PROPIO (20 dic 20:22): las tarjetas (la grande, La Previa de
+       hoy, los hilos) van a #temas-grid. Antes este pintor escribía en
+       #mosaico-grid, el MISMO grid del escritorio «Hoy en…», y los dos
+       pintores se pisaban según quién resolviera último: la tarjeta de
+       La Previa de hoy desaparecía de la portada. */
+    var grid = document.getElementById("temas-grid");
     if (!seccion || !grid || !Array.isArray(posts)) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     var fAyer = partirFecha(hoyMX);
