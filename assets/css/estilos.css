@@ -4341,3 +4341,20 @@ html[data-tema="oscuro"] .ev-escuchar{background:#0B3A45}
    UN solo h1, el de su contenido. Mismos valores que .casa-hero h1. */
 .casa-hero .casa-nombre{font-family:var(--titular);font-weight:900;font-size:clamp(2rem,5.4vw,3rem);line-height:1.05;color:var(--casa-txt,var(--tinta))}
 .casa-hero .casa-nombre .icono-casa{width:.78em;height:.78em;vertical-align:-.08em;margin-right:.18em}
+
+/* === CIERRE DE CASCADA (21 dic 2026, re-verificación en dispositivo):
+   las reglas de D9/D20 vivían ANTES que las reglas con las que
+   compiten (las columnas rem de la tabla al final del archivo y el
+   .dt-etq con nowrap+ellipsis de la línea 3196) y perdían por
+   orden de fuente con la misma especificidad — la pantalla mandó:
+   la etiqueta se truncaba y las cifras se pegaban. Estas reglas
+   van AL FINAL del archivo para gobernar a ≤620 de verdad. */
+@media (max-width: 620px) {
+  .datos-tabla thead th:nth-child(1) { width: 38%; }
+  .datos-tabla thead th:nth-child(2) { width: 28%; }
+  .datos-tabla thead th:nth-child(3) { width: 20%; }
+  .datos-tabla thead th:nth-child(4) { width: 14%; }
+  .dt-etq { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: normal; }
+  .datos-tabla tbody td.dt-val, .datos-tabla tbody td.dt-var { padding-left: .45rem; }
+  #mancheta-fecha, #mancheta-fecha-en { display: block; white-space: nowrap; margin-top: .15rem; }
+}

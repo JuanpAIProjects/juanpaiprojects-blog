@@ -294,11 +294,15 @@
     // scroll, por el offsetLeft real de cada página.
     var asentTimer = null;
     function contarAlAsentar() {
-      var sl = hojeo.scrollLeft, mejor = 0, mejorD = Infinity;
-      for (var j = 0; j < paginas.length; j++) {
-        var d = Math.abs((paginas[j].offsetLeft || 0) - sl);
-        if (d < mejorD) { mejorD = d; mejor = j; }
-      }
+      // D12, segunda vuelta (21 dic 2026, re-verificación en
+      // dispositivo): la derivación por offsetLeft mentía — los
+      // toques interiores (abrir un Detalle, una pestaña) saltaban
+      // el contador sin cambio de página. El contador ahora es
+      // función PURA de la posición real del scroll: la página
+      // visible ES round(scrollLeft / ancho) por construcción, y
+      // el contador no puede discrepar de la pantalla.
+      var sl = hojeo.scrollLeft, w = hojeo.clientWidth || 1;
+      var mejor = Math.max(0, Math.min(paginas.length - 1, Math.round(sl / w)));
       var n = mejor + 1;
       if (mejor !== activa) { activa = mejor; ajustarAlto(); }
       if (x) x.textContent = n; if (xen) xen.textContent = n;

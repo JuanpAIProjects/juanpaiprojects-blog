@@ -274,8 +274,22 @@ _bloque620 = _bloque620[:_bloque620.find("@media (min-width")] if "@media (min-w
 if "hojeo-ind" in (leer("index.html") or ""):
     if not re.search(r"\.hojeo-puntos\s*\{[^}]*display:\s*none", _bloque620):
         critico("portada", "hojeo", "la pastilla del hojeo no esconde los puntos a ≤620: no cabe y el contador se parte")
-    if not re.search(r"\.datos-tabla thead th:nth-child\(2\)\s*\{[^}]*width:\s*\d+%", _bloque620):
-        critico("portada", "tabla", "las columnas de .datos-tabla no van en % a ≤620: la etiqueta se trunca y las cifras se pegan")
+    # La regla que GOBIERNA es la ÚLTIMA del archivo (la cascada se
+    # perdió una vez por medir la primera): se exige que tras la
+    # regla .dt-etq con ellipsis exista una regla ≤620 posterior
+    # que la apague y dé las columnas en %.
+    _pos_ellipsis = _css_est.find("text-overflow: ellipsis", _css_est.find(".dt-etq { display: block"))
+    _cola = _css_est[_pos_ellipsis:] if _pos_ellipsis >= 0 else ""
+    if not (re.search(r"\.dt-etq\s*\{[^}]*white-space:\s*normal", _cola)
+            and re.search(r"\.datos-tabla thead th:nth-child\(2\)\s*\{[^}]*width:\s*\d+%", _cola)):
+        critico("portada", "tabla", "la regla efectiva (última) de .datos-tabla/.dt-etq no envuelve la etiqueta ni da columnas en %: se trunca y las cifras se pegan")
+    # D12: el contador del hojeo es función pura del scroll
+    # (round(scrollLeft/ancho)); la derivación por offsetLeft está
+    # prohibida: mentía con los toques interiores.
+    _mj = leer("assets/js/main.js") or ""
+    _zona = _mj[_mj.find("function contarAlAsentar"):_mj.find("function contarAlAsentar") + 1400] if "function contarAlAsentar" in _mj else ""
+    if "offsetLeft ||" in _zona or "Math.round(sl / w)" not in _zona:
+        critico("portada", "hojeo-contador", "contarAlAsentar no deriva de round(scrollLeft/ancho): el contador puede discrepar de la página visible")
 
 # (8) SUSCRIPCIÓN SIN SALIR DE LA PÁGINA (21 dic 2026, definición
 # del chat principal sobre E8): toda página que enlaza a

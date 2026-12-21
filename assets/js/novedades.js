@@ -423,30 +423,47 @@
           btnAvisos.disabled = false;
         }
       }).catch(function () { /* sin lectura de suscripción, el botón queda ofrecido */ });
-      btnAvisos.addEventListener("click", function () {
-        if (esIOS() && !instalada()) {
-          if (nota) { nota.textContent = "En iPhone los avisos se activan desde el blog ya instalado: primero agrégalo a tu pantalla de inicio con los pasos de arriba y ábrelo desde ahí."; nota.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
-          if (pasos) pasos.hidden = false;
-          return;
+    }).catch(function () { /* sin service worker, el botón queda ofrecido y el toque lo reintenta */ });
+    // D31, segunda vuelta (21 dic 2026, re-verificación en
+    // dispositivo): el manejador del botón vivía DENTRO de la
+    // promesa del service worker — si el registro tardaba o fallaba
+    // en el dispositivo, el toque no hacía NADA visible. Ahora el
+    // manejador se adjunta de inmediato, el registro se resuelve
+    // dentro del toque, y TODA rama deja su nota a la vista con
+    // mostrarNota (texto + scrollIntoView), sin excepción.
+    function mostrarNota(texto) {
+      if (!nota) return;
+      if (texto) nota.textContent = texto;
+      nota.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    btnAvisos.addEventListener("click", function () {
+      if (esIOS() && !instalada()) {
+        mostrarNota("En iPhone los avisos se activan desde el blog ya instalado: primero agrégalo a tu pantalla de inicio con los pasos de arriba y ábrelo desde ahí.");
+        if (pasos) pasos.hidden = false;
+        return;
+      }
+      if (Notification.permission === "denied") {
+        mostrarNota("Los avisos están bloqueados en este dispositivo. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí y toca el botón de nuevo.");
+        return;
+      }
+      btnAvisos.disabled = true;
+      btnAvisos.textContent = "Activando…";
+      registroSW().then(function (reg) {
+        if (!reg) throw new Error("sin-sw");
+        return suscribir(reg);
+      }).then(function () {
+        btnAvisos.textContent = "Listo: avisos activados";
+        mostrarNota("Te llegará un aviso con cada post nuevo. Sin spam: solo publicaciones del blog.");
+      }).catch(function (e) {
+        btnAvisos.disabled = false;
+        btnAvisos.textContent = "No se pudo activar; toca para intentarlo de nuevo";
+        if (e && e.message === "permiso-denegado") {
+          mostrarNota("El permiso quedó bloqueado. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí.");
+        } else {
+          mostrarNota("No se pudo activar en este dispositivo. Revisa tu conexión y toca el botón de nuevo.");
         }
-        if (Notification.permission === "denied") {
-          if (nota) nota.textContent = "Los avisos están bloqueados en este dispositivo. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí y toca el botón de nuevo.";
-          return;
-        }
-        btnAvisos.disabled = true;
-        btnAvisos.textContent = "Activando…";
-        suscribir(reg).then(function () {
-          btnAvisos.textContent = "Listo: avisos activados";
-          if (nota) nota.textContent = "Te llegará un aviso con cada post nuevo. Sin spam: solo publicaciones del blog.";
-        }).catch(function (e) {
-          btnAvisos.disabled = false;
-          btnAvisos.textContent = "No se pudo activar; toca para intentarlo de nuevo";
-          if (nota && e && e.message === "permiso-denegado") {
-            nota.textContent = "El permiso quedó bloqueado. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí.";
-          }
-        });
       });
-    }).catch(function () { /* sin service worker, la tarjeta sigue explicando la instalación */ });
+    });
   }
 
   function iniciar() {
