@@ -690,6 +690,40 @@ def main():
     for tema_c, fuente_dia in (("finanzas-personales", "Tip del día · Banco de la casa"),
                                ("motivacion", "Principio del día · Los 20 lemas")):
         banco = bancos.get(tema_c) or []
+        # CERCA DE ROTACIÓN (20 dic 20:03, defecto (e)): el banco de
+        # consejo SOLO puede servir piezas YA PUBLICADAS de cualquier
+        # serie con rotación («Tus lemas, en serio», finanzas de la
+        # casa). Publicado = su título (EN o ES) casa con el de un post
+        # vivo (posts.json) o un recibo (novedades.json). La pieza no
+        # publicada NO EXISTE para «Hoy en…»: se excluye y se NOMBRA
+        # en la bitácora de la corrida. Sin cerca, la rotación por día
+        # ordinal fugó el lema N.º 4 sin publicar y en crudo.
+        def _norm_cerca(s):
+            import unicodedata as _ud
+            s = _ud.normalize("NFKD", (s or "").lower())
+            s = "".join(c for c in s if not _ud.combining(c))
+            return re.sub(r"[^a-z0-9 ]+", " ", s).strip()
+        _publicados = set()
+        try:
+            for _p in json.loads((RAIZ / "posts.json").read_text(encoding="utf-8")):
+                if isinstance(_p, dict) and _p.get("titulo"):
+                    _publicados.add(_norm_cerca(_p["titulo"]))
+            _nv = json.loads((RAIZ / "novedades.json").read_text(encoding="utf-8"))
+            for _e in _nv.get("entradas", []):
+                if _e.get("titulo"):
+                    _publicados.add(_norm_cerca(_e["titulo"]))
+        except Exception:
+            _publicados = set()
+        def _publicada(b):
+            for c in (_norm_cerca(b.get("titulo")), _norm_cerca(b.get("titulo_es"))):
+                if c and len(c) >= 8 and any(c in p or p in c for p in _publicados):
+                    return True
+            return False
+        _excluidas = [b["titulo"] for b in banco if not _publicada(b)]
+        if _excluidas:
+            lineas_consejo.append(
+                f"| {sello} | hoy-en | {tema_c} | CERCA DE ROTACIÓN | excluidas {len(_excluidas)} sin publicar: {', '.join(_excluidas)} |")
+        banco = [b for b in banco if _publicada(b)]
         if len(banco) >= 3:
             n = len(banco)
             pasos = (0, max(1, n // 3), max(2, 2 * n // 3))

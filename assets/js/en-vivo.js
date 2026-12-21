@@ -86,29 +86,32 @@
     var elSig = document.getElementById("ev-siguiente");
     if (elSig) elSig.textContent = sigTxt;
 
-    /* SIGUE */
+    /* SIGUE HOY (defecto (f), 20 dic 20:03): SOLO lo que falta por
+       salir hoy, con su hora. Lo que ya salió vive únicamente en la
+       línea de tiempo como pasado — a las 8 pm nada de las 7 am se
+       llama «sigue». Si no queda nada, el bloque desaparece y queda
+       solo el renglón «Lo siguiente: mañana 7:00, La Previa». */
     var elS = document.getElementById("ev-sigue");
     var urlsYa = {};
     ya.forEach(function (i) { if (i.url) urlsYa[i.url] = true; });
-    elS.innerHTML = (d.sigue || []).map(function (s) {
-      var publicado = s.estado === "publicado" || (s.url && urlsYa[s.url]);
-      /* Estado SIN contradicción (defecto (c)): sin recibo no se
-         afirma nada en curso — el slot es «Programado» hasta que el
-         recibo lo vuelve «Ya salió», sea la hora que sea. */
-      var estado = publicado
-        ? t("Ya salió", "Out now")
-        : t("Programado", "Scheduled");
-      var titulo = lang() === "en" && s.titulo_en ? s.titulo_en : s.titulo;
-      var detalle = lang() === "en" && s.detalle_en ? s.detalle_en : s.detalle;
-      var inner = '<span class="ev-hora">' + esc(s.hora) + "</span>" +
-        '<span class="ev-slot"><strong>' + esc(titulo) + "</strong>" +
-        '<span class="ev-slot-det">' + esc(detalle) + "</span></span>" +
-        '<span class="ev-estado' + (publicado ? " ev-estado-ok" : "") + '">' +
-        esc(estado) + "</span>";
-      return "<li>" + (publicado && s.url
-        ? '<a class="ev-fila" href="' + esc(s.url) + '">' + inner + "</a>"
-        : '<span class="ev-fila">' + inner + "</span>") + "</li>";
-    }).join("");
+    var futuros = (d.sigue || []).filter(function (s) {
+      return s.hora > ahora && s.estado !== "publicado" && !(s.url && urlsYa[s.url]);
+    }).sort(function (a, b) { return a.hora < b.hora ? -1 : 1; });
+    if (!futuros.length) {
+      elS.innerHTML = "";
+      if (elS.previousElementSibling) elS.previousElementSibling.style.display = "none";
+      elS.style.display = "none";
+    } else {
+      elS.innerHTML = futuros.map(function (s) {
+        var titulo = lang() === "en" && s.titulo_en ? s.titulo_en : s.titulo;
+        var detalle = lang() === "en" && s.detalle_en ? s.detalle_en : s.detalle;
+        var inner = '<span class="ev-hora">' + esc(s.hora) + "</span>" +
+          '<span class="ev-slot"><strong>' + esc(titulo) + "</strong>" +
+          '<span class="ev-slot-det">' + esc(detalle) + "</span></span>" +
+          '<span class="ev-estado">' + esc(t("Programado", "Scheduled")) + "</span>";
+        return "<li>" + '<span class="ev-fila">' + inner + "</span>" + "</li>";
+      }).join("");
+    }
 
     /* LÍNEA DE TIEMPO (20 dic 2026, frente 7): una sola línea con
        cada movimiento real del día y su hora exacta — la parrilla ya

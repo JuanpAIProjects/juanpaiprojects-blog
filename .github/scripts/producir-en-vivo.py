@@ -214,6 +214,30 @@ def main():
                 continue
             piezas.sort(key=lambda p: p["hora"], reverse=True)
             cand = piezas[0]
+            # CERCA DE ROTACIÓN (defecto (e)): los temas de consejo
+            # (motivación / finanzas-personales) solo entran a la
+            # línea si la pieza YA ESTÁ PUBLICADA (posts/novedades);
+            # la de una serie con rotación sin publicar no existe.
+            if tema in ("motivacion", "finanzas-personales"):
+                import unicodedata as _ud
+                def _n(s):
+                    s = _ud.normalize("NFKD", (s or "").lower())
+                    s = "".join(c for c in s if not _ud.combining(c))
+                    return re.sub(r"[^a-z0-9 ]+", " ", s).strip()
+                _pubs = {_n(p.get("titulo")) for p in posts
+                         if isinstance(p, dict) and p.get("titulo")}
+                _pubs |= {_n(e.get("titulo")) for e in
+                          novedades.get("entradas", []) if e.get("titulo")}
+                _c = _n(cand.get("titulo"))
+                _ce = _n(cand.get("titulo_es"))
+                _ok = any(c and len(c) >= 8 and
+                          any(c in p or p in c for p in _pubs)
+                          for c in (_c, _ce))
+                if not _ok:
+                    rechazadas.append(
+                        {"titulo": cand.get("titulo"), "tema": tema,
+                         "motivo": "consejo de serie sin publicar (cerca de rotación)"})
+                    continue
             if titulo_editorial_es(cand.get("titulo")):
                 linea.append({"hora": cand["hora"],
                               "titulo": cand["titulo"], "url": "/#mosaico",
