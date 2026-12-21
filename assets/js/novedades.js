@@ -243,7 +243,7 @@
         btnPush.hidden = true;
         return;
       }
-      if (Notification.permission === "denied") {
+      if (window.Notification && Notification.permission === "denied") {
         textoPush.textContent = "Los avisos están bloqueados en este dispositivo. Un solo paso: Ajustes → Notificaciones → JuanpAI Projects → activa «Permitir notificaciones». Luego vuelve aquí.";
         btnPush.textContent = "Ya lo activé — revisar de nuevo";
         return;
@@ -419,11 +419,14 @@
     });
 
     if (!btnAvisos) return;
-    if (!("PushManager" in window) || !("Notification" in window) || !("serviceWorker" in navigator)) {
-      btnAvisos.hidden = true;
-      return;
-    }
-    registroSW().then(function (reg) {
+    // D31, cuarta vuelta (21 dic 2026): la puerta de capacidad
+    // ya no esconde el botón ni corta el cableado — en un
+    // navegador sin PushManager/Notification (in-app, viejos)
+    // el botón sigue vivo y su toque enseña los pasos, que es
+    // la única acción útil ahí. Ningún entorno se queda con
+    // un botón mudo.
+    var puedePush = ("PushManager" in window) && ("Notification" in window) && ("serviceWorker" in navigator);
+    if (puedePush) registroSW().then(function (reg) {
       if (!reg) return;
       reg.pushManager.getSubscription().then(function (sub) {
         if (sub) {
@@ -450,12 +453,12 @@
       nota.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
     btnAvisos.addEventListener("click", function () {
-      if (esIOS() && !instalada()) {
+      if (!puedePush || (esIOS() && !instalada())) {
         // D31, tercera vuelta: la nota ya traía ese texto de
         // fábrica en iPhone y el toque «no hacía nada» visible;
         // ahora el toque ABRE los pasos y los TRAE a la vista,
         // igual que el botón de instalar.
-        mostrarNota("En iPhone los avisos se activan desde el blog ya instalado: primero agrégalo a tu pantalla de inicio con los pasos de arriba y ábrelo desde ahí.");
+        mostrarNota(!puedePush && !esIOS() ? "En este navegador los avisos no se activan con un toque: abre el blog en tu navegador principal y actívalos desde ahí." : "En iPhone los avisos se activan desde el blog ya instalado: primero agrégalo a tu pantalla de inicio con los pasos de arriba y ábrelo desde ahí.");
         if (pasos) {
           pasos.hidden = false;
           pasos.open = true;

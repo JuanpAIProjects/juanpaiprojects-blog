@@ -47,6 +47,24 @@
     var total = ui.querySelector(".esc-total");
     var idxVel = 0;
     var buscando = false;
+    // Y6b (21 dic 2026): iOS no precarga los metadatos del
+    // audio hasta reproducir, así que la duración total se
+    // pinta desde el registro de duraciones de la casa en
+    // cuanto se conoce el archivo; cuando el navegador
+    // entrega la duración real, manda la real.
+    try {
+      var srcAudio = audio.getAttribute("src") || "";
+      var nombreAudio = srcAudio.split("/").pop().split("?")[0];
+      if (nombreAudio && window.fetch) {
+        fetch(srcAudio.replace(/[^/]*$/, "") + "duraciones.json", { credentials: "same-origin" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (reg) {
+            var d = reg && reg[nombreAudio];
+            if (d && !(audio.duration && isFinite(audio.duration))) total.textContent = fmt(d);
+          })
+          .catch(function () {});
+      }
+    } catch (e) {}
 
     audio.removeAttribute("controls");
     cont.classList.add("esc-listo");

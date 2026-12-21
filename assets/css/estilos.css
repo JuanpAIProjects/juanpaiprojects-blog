@@ -4388,3 +4388,20 @@ pre code { overflow-wrap: normal; }
 /* Y8b (21 dic 2026): la interfaz del reproductor de audio nunca
    toca el borde de la pantalla, ni cuando su banda va suelta. */
 .esc-ui { margin-inline: .35rem; }
+
+/* NOVENA VUELTA (21 dic 2026, pasada en dispositivo): tres
+   cierres medidos en pantalla. (1) El h2 de sección ya no va
+   en nowrap a ancho de teléfono: «LOS CINCO CORREOS, EN UNA
+   LÍNEA CADA UNO» se cortaba en el borde; ahora envuelve.
+   (2) La fila del hojeo (flechas + puntos + contador) no
+   cabía a 390 px y las flechas nacían medio fuera: envuelve
+   y los puntos se acortan. (3) El pie: la zona segura baja —
+   con la píldora de Netlify fuera (Y7) quedan la base del
+   pie (1.8rem) y este colchón: ~54 px bajo el último texto,
+   sin el bloque muerto de /en/. */
+@media (max-width: 620px) {
+  .seccion-encabezado h2 { white-space: normal; }
+  .hojeo-ind { flex-wrap: wrap; justify-content: center; row-gap: .45rem; }
+  .hojeo-punto { width: 16px; }
+}
+.pie { padding-bottom: 1.6rem; }
