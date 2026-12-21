@@ -13,6 +13,7 @@
 (function () {
   "use strict";
   var originales = new WeakMap();
+  var tituloOriginal = null;
   var MESES = { enero: "January", febrero: "February", marzo: "March", abril: "April", mayo: "May", junio: "June", julio: "July", agosto: "August", septiembre: "September", octubre: "October", noviembre: "November", diciembre: "December" };
   var REGLAS = [
     // Sello de fecha de dato (puerta final, 14 dic 2026): «dato del 11 de diciembre» -> «data as of December 11».
@@ -865,7 +866,28 @@
     [/^\s*Fecha\s*$/g, "Date"],
     [/^\s*Empresa\s*$/g, "Company"],
     [/^\s*Reporte\s*$/g, "Report"],
-    [/^\s*Empresa o ticker\s*$/g, "Company or ticker"]
+    [/^\s*Empresa o ticker\s*$/g, "Company or ticker"],
+    // A4-f (21 dic 2026, tanda 7): fragmentos sueltos dentro de
+    // frases ya en inglés (nodos partidos por <strong> y <em>),
+    // glosas de sector, y el título del documento.
+    [/^\s*sí juzga\s*$/g, " does judge"],
+    [/^\s*no dice\s*$/g, " does not say"],
+    [/^\s*y una\s*$/g, " and a "],
+    [/^\s*deuda baja\s*$/g, " low debt"],
+    [/^\s*en casa\s*$/g, " in-house"],
+    [/^\s*precio\s*$/g, " price"],
+    [/^\s*la tuya\s*$/g, " yours"],
+    [/^\s*alias o nombre corto\s*$/g, " alias or short name"],
+    [/^\s*Esto\s*$/g, "This"],
+    [/^\s*cuando quieras\.\s*$/g, " whenever you want."],
+    [/Cada persona tiene hasta/g, "Each person gets up to"],
+    [/^\s*Siguiente paso\s*$/g, "Next step"],
+    [/^\s*Lee la nota del día →\s*$/g, "Read the note of the day →"],
+    [/chips e inteligencia artificial/g, "chips and artificial intelligence"],
+    [/la empresa de Google/g, "the company behind Google"],
+    [/la cadena de tiendas/g, "the store chain"],
+    [/^\s*JUANPANALISIS a pedido\s*$/g, "JUANPANALISIS on request"],
+    [/^JUANPANALISIS — el examen de empresas, a pedido \| JuanpAI Projects$/g, "JUANPANALISIS — the company exam, on request | JuanpAI Projects"]
   ];
   function actual() {
     try {
@@ -917,6 +939,16 @@
     });
     if (lang === "en") aIngles(); else aEspanol();
     aplicarAtributos(lang);
+    // A4-f: el título del documento también es copy visible
+    // (pestaña, buscador, al compartir): se traduce con las
+    // mismas reglas y se restaura el original al volver a ES.
+    if (lang === "en") {
+      if (tituloOriginal === null) tituloOriginal = document.title;
+      var tTit = traducirTexto(tituloOriginal);
+      if (tTit !== document.title) document.title = tTit;
+    } else if (tituloOriginal !== null) {
+      document.title = tituloOriginal;
+    }
   }
   // A4-d: los atributos no son nodos de texto — el lector de
   // pantalla leía «Enlaces del pie» con la página en inglés.
@@ -926,7 +958,15 @@
     "Seguimiento a 30 y 90 días": "Follow-up at 30 and 90 days",
     "Busca por significado en el archivo": "Search the archive by meaning",
     "Buscar": "Search",
-    "Términos del examen de pago": "Paid exam terms"
+    "Términos del examen de pago": "Paid exam terms",
+    "Capítulo anterior": "Previous chapter",
+    "Capítulo siguiente": "Next chapter",
+    "Tu voto antes de la tesis": "Your vote, before the thesis",
+    "Menú — las cinco casas": "Menu — the five houses",
+    "Tema de la página": "Page theme",
+    "Caja de preguntas": "Question box",
+    "Tu cuestionario para copiar": "Your questionnaire, ready to copy",
+    "Novedades — lo nuevo del blog": "News — what's new on the blog"
   };
   function aplicarAtributos(lang) {
     document.querySelectorAll("[aria-label], [title]").forEach(function (el) {
