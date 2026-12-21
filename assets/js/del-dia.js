@@ -11,6 +11,7 @@
   var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   function fechaBonita(iso) { var p = String(iso).split("-"); return p.length === 3 ? parseInt(p[2], 10) + " " + MESES[parseInt(p[1], 10) - 1] + " " + p[0] : iso; }
   var datos = [], tipo = "todos", q = "";
+  var retoHoy = null; // EL RETO de hoy (reto.json), si su fecha casa con un día del archivo
   function tarjeta(clase, tipoLbl, tema, texto, autor) {
     var icono = (window.JPPalabra && window.JPPalabra.iconoParaTipo) ? window.JPPalabra.iconoParaTipo(tipoLbl) : "";
     return '<article class="dd-tarjeta ' + clase + '"><p class="dd-tipo">' + icono + esc(tipoLbl) + "</p>" +
@@ -45,7 +46,15 @@
       var w = palabraDe(d);
       if (w && (tipo === "todos" || tipo === "palabra")) {
         var todoW = w.palabra + " " + w.categoria + " " + w.definicion + " " + w.ejemplo + " " + w.porque;
-        if (!q || todoW.toLowerCase().indexOf(q) >= 0) tarjetas.push(window.JPPalabra.tarjetaHTML(w));
+        if (!q || todoW.toLowerCase().indexOf(q) >= 0) tarjetas.push(window.JPPalabra.tarjetaHTML(w, datos.length && d.fecha === datos[0].fecha));
+      }
+      if (retoHoy && d.fecha === retoHoy.fecha && tipo === "todos") {
+        var enR = document.documentElement.getAttribute("data-lang") === "en";
+        var hR = retoHoy.hoy || {};
+        var pregR = (enR ? hR.pregunta_en : hR.pregunta_es) || hR.pregunta_es || "";
+        if (pregR) tarjetas.push(tarjeta("dd-reto", enR ? "The challenge" : "El reto del día",
+          (enR ? hR.tema_en : hR.tema_es) || hR.tema_es || null,
+          pregR + (enR ? " Answer it on the homepage — the answer comes out tomorrow." : " Respóndelo en la portada — la respuesta sale mañana."), null));
       }
       if (!tarjetas.length) return;
       alguno = true;
@@ -66,8 +75,9 @@
         }
         pintar();
       };
-      if (window.JPPalabra) { window.JPPalabra.cargar("").then(listo).catch(listo); }
-      else listo();
+      var conReto = fetch("reto.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (rj) { retoHoy = rj; }).catch(function () { retoHoy = null; });
+      if (window.JPPalabra) { window.JPPalabra.cargar("").then(function () { return conReto; }).then(listo).catch(listo); }
+      else conReto.then(listo).catch(listo);
     }).catch(function () {
       if (quedan > 0) { setTimeout(function () { cargar(quedan - 1); }, 1200); return; }
       var v = document.getElementById("dd-vacio");

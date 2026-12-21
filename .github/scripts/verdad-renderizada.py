@@ -192,6 +192,20 @@ if html_pa is not None:
         criticos.append("PASÓ ASÍ: el aviso «sin episodios» nace VISIBLE en el HTML — destella una afirmación falsa en cada visita")
     if 'id="paso-asi-cargando"' not in html_pa:
         criticos.append("PASÓ ASÍ: falta el estado neutro de carga (paso-asi-cargando)")
+# ---------- N1: la Nota del día cierra con EL RETO ----------
+# La regla de la casa: EL RETO cierra la Nota del día (la historia
+# ya lo exige vía generar-historia-nota.py; la WEB lo perdió: el
+# pintor del archivo no pintaba ningún bloque de reto). El pintor
+# debe leer reto.json y cerrar el día cuya fecha casa con la del
+# reto; sin ese mecanismo en el código servido, la nota de hoy
+# sale sin cierre aunque reto.json esté fresco.
+dd_js = leer("assets/js/del-dia.js")
+if isinstance(dd_js, str):
+    if "reto.json" not in dd_js or "El reto del día" not in dd_js:
+        criticos.append("NOTA DEL DÍA: el pintor (del-dia.js) no cierra con EL RETO — falta la lectura de reto.json o el bloque del reto")
+    if "tarjetaHTML(w, datos.length" not in dd_js:
+        criticos.append("NOTA DEL DÍA: el teaser de la sopa se repite en cada Palabra del archivo — debe ir solo en la del día más reciente")
+
 html_pq = leer("preguntale.html")
 if html_pq is not None and ("preguntale" not in html_pq.lower()):
     criticos.append("Pregúntale: la página servida no se reconoce")

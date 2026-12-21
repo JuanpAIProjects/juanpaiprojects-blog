@@ -38,7 +38,7 @@
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   function fechaCorta(iso) { var p = String(iso).split("-"); return p.length === 3 ? parseInt(p[2], 10) + " " + MESES[parseInt(p[1], 10) - 1] + " " + p[0] : iso; }
-  function tarjetaHTML(w) {
+  function tarjetaHTML(w, conTeaser) {
     return '<article class="dd-tarjeta dd-palabra">' +
       '<p class="dd-tipo">' + iconoCategoria(w.categoria) + "Palabra del día</p>" +
       '<p class="dd-palabra-nombre">' + esc(w.palabra) + "</p>" +
@@ -46,7 +46,7 @@
       '<p class="dd-texto">' + esc(w.definicion) + "</p>" +
       '<p class="dd-palabra-extra"><strong>En una línea:</strong> ' + esc(w.ejemplo) + "</p>" +
       '<p class="dd-palabra-extra"><strong>Por qué importa:</strong> ' + esc(w.porque) + "</p>" +
-      '<p class="dd-palabra-enlace"><a href="/ingenio/sopa-de-letras">Y ahora, a cazarla: esta palabra se esconde en la sopa de letras de JUANPINGENIO →</a></p>' +
+      (conTeaser === false ? "" : '<p class="dd-palabra-enlace"><a href="/ingenio/sopa-de-letras">Y ahora, a cazarla: esta palabra se esconde en la sopa de letras de JUANPINGENIO →</a></p>') +
       "</article>";
   }
 

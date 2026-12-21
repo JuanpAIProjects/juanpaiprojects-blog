@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icono-app.png">
   <script>document.documentElement.className += " con-js";</script>
   <link rel="stylesheet" href="assets/css/fuentes.css?v=1">
-  <link rel="stylesheet" href="assets/css/estilos.css?v=111">
+  <link rel="stylesheet" href="assets/css/estilos.css?v=110">
   <link rel="preload" as="style" href="assets/css/buscador.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="stylesheet" href="assets/css/idioma.css?v=3">
   <link rel="manifest" href="/manifest.webmanifest">
@@ -128,7 +128,7 @@
     <section class="hero seccion-marco acento-teal" style="padding-bottom: 2.4rem;">
       <p class="kicker"><span class="kicker-linea"></span>Datos abiertos</p>
       <h1>Los datos del blog, <em>abiertos</em> en JSON.</h1>
-      <p class="lede"><span class="lg-es">Lo que ya es público en estas páginas también se sirve como datos abiertos y versionados, para que cualquiera pueda construir sobre ellos: un tablero, una app, una investigación o una automatización. Sin registro, sin llave y sin costo.</span><span class="lg-en">What is already public on these pages is also served as open, versioned data, so anyone can build on it: a dashboard, an app, research or an automation. No signup, no key, no cost.</span></p>
+      <p class="lede"><span class="lg-es">Lo que ya es público en estas páginas también se sirve como datos abiertos y versionados, para que cualquiera pueda construir sobre ellos: un tablero, una app, una investigación o una automatización.</span><span class="lg-en">What is already public on these pages is also served as open, versioned data, so anyone can build on it: a dashboard, an app, research or an automation.</span></p>
     </section>
 
     <div class="sobre-texto" style="max-width: 46rem; padding-bottom: 1rem;">
@@ -139,7 +139,7 @@
       <h3>Termómetros</h3>
       <p>Los termómetros del blog — la decisión de la Fed según los mercados de predicción, el miedo (VIX), la recesión, la valuación y el crédito — cada uno con la fecha de su dato y su fuente.</p>
       <p><code>GET https://juanpaiprojects.com/v1/termometros.json</code></p>
-      <pre><code>{
+      <pre data-conjunto="termometros"><code>{
   "version": "v1",
   "conjunto": "termometros",
   "actualizado": "2026-12-20 06:40",
@@ -150,10 +150,10 @@
       <h3>Las movedoras del día</h3>
       <p>Las 10 acciones que más se movieron en la última sesión, con su precio, su variación y el porqué de cada movimiento, con el mismo método con el que se arma la sección de Mercados del blog.</p>
       <p><code>GET https://juanpaiprojects.com/v1/movedoras.json</code></p>
-      <pre><code>{
+      <pre data-conjunto="movedoras"><code>{
   "version": "v1",
   "conjunto": "movedoras",
-  "actualizado": "2026-12-18 21:32",
+  "actualizado": "2026-12-20 16:57",
   "datos": { "total": 10,
              "movedoras": [ { "simbolo": "ROIV",
                               "variacion_dia_pct": -1.47,
@@ -242,13 +242,27 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=109"></script><script src="/assets/js/suscripcion.js?v=1" defer></script>
-  <script src="assets/js/novedades.js?v=15" defer></script>
+  <script src="assets/js/main.js?v=108"></script><script src="/assets/js/suscripcion.js?v=1" defer></script>
+  <script src="assets/js/novedades.js?v=14" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "47a4b73be7de482ab7e21205ac3724c5"}'></script><!-- End Cloudflare Web Analytics -->
 <script defer src="assets/js/prefetch.js?v=1"></script>
 <script src="assets/js/tema.js?v=8" defer></script>
 <script src="assets/js/idioma.js?v=7" defer></script>
   <script src="assets/js/movimiento-superficies.js?v=2" defer></script>
   <script src="assets/js/buscador.js?v=5" defer></script>
+  <script>
+  // Los ejemplos de esta página traen el sello «actualizado» del
+  // conjunto: se refresca desde /v1/index.json al cargar, para que
+  // el ejemplo nunca contradiga al índice vivo (N3, 21 dic 2026).
+  fetch("/v1/index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (idx) {
+    if (!idx || !idx.conjuntos) return;
+    var sellos = {};
+    idx.conjuntos.forEach(function (c) { sellos[c.nombre] = c.actualizado; });
+    document.querySelectorAll("pre[data-conjunto]").forEach(function (pre) {
+      var s = sellos[pre.getAttribute("data-conjunto")];
+      if (s) pre.textContent = pre.textContent.replace(/"actualizado": "[^"]*"/, '"actualizado": "' + s + '"');
+    });
+  }).catch(function () {});
+  </script>
 </body>
 </html>
