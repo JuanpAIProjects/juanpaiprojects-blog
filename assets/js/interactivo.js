@@ -103,9 +103,28 @@
         btn.setAttribute("aria-pressed", "true"); elegido = btn.getAttribute("data-voto-opcion");
       });
     });
+    // FECHA DE RESULTADO VENCIDA (A2, 20 dic 2026): el bloque de
+    // NVDA prometía «el resultado se publica el lunes 14 de
+    // diciembre» una semana después de esa fecha. Si la fecha del
+    // bloque ya pasó, el mensaje nace en pasado: el voto ya cerró
+    // y la comparación vive en el propio bloque y en el registro.
+    function resultadoVencido() {
+      var f = bloque.getAttribute("data-resultado-fecha") || "";
+      var MESES_V = { enero: 0, febrero: 1, marzo: 2, abril: 3, mayo: 4, junio: 5, julio: 6, agosto: 7, septiembre: 8, octubre: 9, noviembre: 10, diciembre: 11 };
+      var m = /(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/.exec(f);
+      if (!m) return false;
+      var fecha = new Date(+m[3], MESES_V[m[2]], +m[1], 23, 59, 59);
+      return fecha.getTime() < Date.now();
+    }
+    function fraseResultado() {
+      var f = bloque.getAttribute("data-resultado-fecha");
+      return resultadoVencido()
+        ? "Este voto ya cerró: su resultado se anunció el " + f + " — compáralo contra tu voto aquí mismo y contra el registro público."
+        : "El resultado se publica el " + f + " y aquí podrás compararlo contra tu voto.";
+    }
     var previo = leer(clave, null);
     if (previo && estado) {
-      estado.innerHTML = "Tu voto ya quedó guardado en este navegador: <strong>" + previo.opcion + "</strong>, con convicción de <strong>" + previo.conviccion + "%</strong>. El resultado se publica el " + bloque.getAttribute("data-resultado-fecha") + " y aquí podrás compararlo contra tu voto.";
+      estado.innerHTML = "Tu voto ya quedó guardado en este navegador: <strong>" + previo.opcion + "</strong>, con convicción de <strong>" + previo.conviccion + "%</strong>. " + fraseResultado();
       if (correo) correo.hidden = false;
     }
     var btnGuardar = bloque.querySelector("[data-voto-guardar]");
@@ -114,7 +133,7 @@
       var v = { opcion: elegido, conviccion: slider ? +slider.value : null, fecha: new Date().toISOString().slice(0, 10), semana: hoySemana };
       guardar(clave, v);
       var votos = leer("jp_votos", []); votos = votos.filter(function (x) { return x.clave !== clave; }); votos.push({ clave: clave, semana: hoySemana }); guardar("jp_votos", votos);
-      if (estado) estado.innerHTML = "Voto guardado: <strong>" + v.opcion + "</strong>, convicción <strong>" + v.conviccion + "%</strong>. El resultado se publica el " + bloque.getAttribute("data-resultado-fecha") + ": vuelve ese día y compáralo contra tu voto y contra el registro público.";
+      if (estado) estado.innerHTML = "Voto guardado: <strong>" + v.opcion + "</strong>, convicción <strong>" + v.conviccion + "%</strong>. " + fraseResultado();
       if (correo) { correo.hidden = false; var hv = correo.querySelector("[name='voto']"); if (hv) hv.value = v.opcion; var hc = correo.querySelector("[name='conviccion']"); if (hc) hc.value = v.conviccion; }
       var revelar = bloque.querySelector("[data-voto-revelar]");
       if (revelar) revelar.hidden = false;

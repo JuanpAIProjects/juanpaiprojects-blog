@@ -35,7 +35,14 @@
     [/Última actualización:/g, "Last updated:"],
     [/Última revisión/g, "Last checked"],
     [/Última sesión:/g, "Last session:"],
-    [/(\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/g, function (m, d, mes) { return d + " " + ({ene:"Jan",feb:"Feb",mar:"Mar",abr:"Apr",may:"May",jun:"Jun",jul:"Jul",ago:"Aug",sep:"Sep",oct:"Oct",nov:"Nov",dic:"Dec"})[mes]; }],
+    // UN SOLO FORMATO DE FECHA EN INGLÉS (A4, 20 dic 2026): la
+    // fecha corta salía «2 Dec» (mes abreviado) junto a la larga
+    // «13 December 2026» (mes completo) en la misma superficie.
+    // La corta ahora sale igual que la larga de esta misma
+    // tabla: día, mes completo y año — «2 dic 2026» -> «2
+    // December 2026»; sin año, «18 dic» -> «18 December».
+    [/(\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b(?: de)? (\d{4})/g, function (m, d, mes, y) { return d + " " + ({ene:"January",feb:"February",mar:"March",abr:"April",may:"May",jun:"June",jul:"July",ago:"August",sep:"September",oct:"October",nov:"November",dic:"December"})[mes] + " " + y; }],
+    [/(\d{1,2}) (ene|feb|mar|abr|may|jun|jul|ago|sep|oct|nov|dic)\b/g, function (m, d, mes) { return d + " " + ({ene:"January",feb:"February",mar:"March",abr:"April",may:"May",jun:"June",jul:"July",ago:"August",sep:"September",oct:"October",nov:"November",dic:"December"})[mes]; }],
     [/Actualizado a las/g, "Updated at"],
     [/Actualizado hoy/g, "Updated today"],
     [/actualizado a las/g, "updated at"],

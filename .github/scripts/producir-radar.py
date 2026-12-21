@@ -87,16 +87,161 @@ def leer_rss(url):
             raise
 
 
-def misma_historia(a, b):
+def _toks_historia(t):
     stop = {"de", "la", "el", "en", "a", "los", "las", "un", "una", "y", "o", "que", "su", "se", "es", "del", "con", "por", "para", "contra", "tras", "ya", "hoy", "wall", "street"}
-    def toks(t):
-        return set(w for w in re.findall(r"[a-záéíóúñ0-9]+", t.lower()) if w not in stop and len(w) > 2)
-    A, B = toks(a), toks(b)
-    if A and B and len(A & B) / len(A | B) >= 0.22:
-        return True
+    return set(w for w in re.findall(r"[a-z0-9%]+", _sin_acentos(t.lower())) if w not in stop and len(w) > 2)
+
+
+def _comunes_historia(A, B):
+    """Tokens comunes contando la coincidencia por PREFIJO entre
+    formas de la misma palabra (reducir/reducirá, eliminar/
+    eliminará, explosión/explosiones): la v1 comparaba tokens
+    exactos y dos medios que contaban la misma historia con
+    tiempos verbales distintos no se reconocían (R2, 20 dic 2026:
+    el acuerdo Canadá-India salió dos veces en el «mes» de India
+    porque «reducir o eliminar» y «eliminará o reducirá» no
+    compartían ni un token)."""
+    comunes = set()
+    for x in A:
+        for y in B:
+            if x == y:
+                comunes.add(x)
+            elif len(x) >= 4 and len(y) >= 4 and (x.startswith(y) or y.startswith(x)):
+                comunes.add(x if len(x) <= len(y) else y)
+    return comunes
+
+
+def misma_historia(a, b):
+    A, B = _toks_historia(a), _toks_historia(b)
+    if A and B:
+        comunes = _comunes_historia(A, B)
+        if len(comunes) / max(1, len(A) + len(B) - len(comunes)) >= 0.22:
+            return True
     pa = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+\b", a)) | set(re.findall(r"\b[A-Z][a-z]+\b", a))
     pb = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+\b", b)) | set(re.findall(r"\b[A-Z][a-z]+\b", b))
     return len(pa & pb) >= 2
+
+
+# SEÑAL DE LUGAR (R1, 20 dic 2026): las ventanas de una CIUDAD
+# aceptaban lo que Google News asociara a la consulta, y entraban
+# piezas de la capital o del país entero («Reabre El Paseo Bravo»
+# y el Ecobús de Puebla capital en Cholula; una nota nacional de
+# migrantes en el «mes» de San Pedro Cholula). La ronda de sitios
+# ya exigía la señal; ahora la exigen TODAS las rondas para
+# ciudades: el título debe nombrar el lugar — su nombre completo,
+# su token distintivo (Cholula en «San Pedro Cholula») o una
+# palabra de su familia (cholulteca) — o no es pieza de ese lugar.
+_NOMBRES_TODOS = set()
+
+
+def _senales_lugar(lugar):
+    base = lugar["nombre"].split(" (")[0]
+    norm = _sin_acentos(base.lower())
+    senales = [norm]
+    for a in lugar.get("alias") or []:
+        senales.append(_sin_acentos(str(a).lower()))
+    toks = norm.split()
+    if len(toks) >= 2:
+        ultimo = toks[-1]
+        if (toks[0] in ("san", "santa") or len(toks) >= 3) \
+                and ultimo not in _NOMBRES_TODOS and len(ultimo) >= 5:
+            senales.append(ultimo)
+            if len(ultimo) >= 6:
+                senales.append(ultimo[:-2])
+    return senales
+
+
+def _pasa_senal(titulo, senales):
+    t = _sin_acentos(titulo.lower())
+    return any(sen and sen in t for sen in senales)
+
+
+def _puerta_senal_activa(lugar):
+    """ALCANCE DE LA PUERTA (afinado el 20 dic contra el dato
+    real): la señal dura solo protege a la ciudad chica vecina de
+    una capital — el caso Cholula — donde «lo de tu lugar» es la
+    promesa entera y el feed de la capital la inunda. En las
+    metrópolis (Guadalajara, Monterrey, Zapopan) el titular usa
+    el estado, el estadio o el alcalde y casi nunca el nombre:
+    ahí la puerta vaciaría las ventanas sin ganar verdad. Ciudad
+    de menos de 250 mil habitantes con token distintivo o alias
+    en el catálogo: puerta activa; el resto, la disciplina de
+    siempre (consulta citada, dominios y dedup)."""
+    if lugar.get("tipo") != "ciudad":
+        return False
+    if (lugar.get("poblacion") or 0) >= 250000:
+        return False
+    senales = _senales_lugar(lugar)
+    base = _sin_acentos(lugar["nombre"].split(" (")[0].lower())
+    return len(senales) > 1 or bool(lugar.get("alias"))
+
+
+_MESES_TITULO = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4,
+                 "mayo": 5, "junio": 6, "julio": 7, "agosto": 8,
+                 "septiembre": 9, "octubre": 10, "noviembre": 11,
+                 "diciembre": 12}
+
+
+def _fecha_titulo_ok(p, estricto=False):
+    """FECHA DEL TITULAR CONTRA FECHA DEL ÍTEM (R3, 20 dic 2026,
+    con su alcance afinado el mismo día): la pieza de la gasolina
+    decía «este sábado 19 de diciembre» y el RSS la fechó el
+    domingo 20 — entró en el «hoy» de México con la fecha cruzada.
+    Pero la regla ingenua (toda fecha del titular != fecha del
+    ítem) resultó falsa en masa al probarla contra el dato real:
+    el pronóstico del clima de mañana se publica hoy (fecha del
+    titular hacia ADELANTE) y los plazos («hasta el 31 de enero»)
+    no fechan la pieza. La puerta fina: solo en modo estricto (la
+    ventana «hoy») y solo cuando la fecha del titular, en su año
+    más cercano, quedó 1 a 3 días ATRÁS de la fecha del ítem —
+    una pieza diaria re-fechada por el feed. Hacia adelante, o en
+    semana/mes (donde mirar atrás es periodismo normal), pasa."""
+    if not estricto:
+        return True
+    m = re.search(r"(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)",
+                  _sin_acentos(p["titulo"].lower()))
+    if not m:
+        return True
+    try:
+        base = datetime.strptime(p["fecha"], "%Y-%m-%d").date()
+    except ValueError:
+        return True
+    dia, mes = int(m.group(1)), _MESES_TITULO[m.group(2)]
+    candidatos = []
+    for anio in (base.year - 1, base.year, base.year + 1):
+        try:
+            candidatos.append(datetime(anio, mes, dia).date())
+        except ValueError:
+            pass
+    if not candidatos:
+        return True
+    cercana = min(candidatos, key=lambda f: abs((f - base).days))
+    return not (1 <= (base - cercana).days <= 3)
+
+
+def _df_pool(pool):
+    """Frecuencia de cada token de contenido en los títulos del
+    pool: la rareza con la que el racimo reconoce una historia."""
+    df = {}
+    for p in pool:
+        for t in _toks_historia(p["titulo"]):
+            if len(t) >= 4:
+                df[t] = df.get(t, 0) + 1
+    return df
+
+
+def _mismo_racimo(titulo_a, titulo_b, df):
+    """RACIMO DE HISTORIA (R2, 20 dic 2026): la explosión de la
+    mina de India salió TRES veces en su «semana» con titulares
+    que no comparten casi tokens (detenciones / rescate / la
+    explosión misma): son la misma historia contada por su
+    desarrollo. Dos titulares que comparten 2+ tokens de
+    contenido y al menos uno RARO en la ventana (df <= 3) se
+    tratan como la misma historia."""
+    comunes = _comunes_historia(_toks_historia(titulo_a),
+                                _toks_historia(titulo_b))
+    fuertes = [t for t in comunes if len(t) >= 4]
+    return len(fuertes) >= 2 and any(df.get(t, 99) <= 3 for t in fuertes)
 
 
 def piezas_de(xml_bytes, permitidos):
@@ -499,8 +644,12 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
             intento["errores"].append(str(e)[:120])
             return []
 
+    senales = _senales_lugar(lugar) if _puerta_senal_activa(lugar) else None
+
     def elegir(pool, ventana, elegidas):
         desde, hasta = RANGOS[ventana]
+        en_rango = [p for p in pool if desde <= p["fecha"] <= hasta]
+        df = _df_pool(en_rango)
         salida = []
         for p in sorted(pool, key=lambda p: (p["fecha"], p["hora"]), reverse=True):
             if not (desde <= p["fecha"] <= hasta):
@@ -509,7 +658,13 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
                 continue
             if ventana == "mes" and p["fecha"] >= d_semana:
                 continue
-            if any(misma_historia(p["titulo"], q["titulo"]) for q in elegidas + salida):
+            if senales is not None and not _pasa_senal(p["titulo"], senales):
+                continue
+            if not _fecha_titulo_ok(p, estricto=(ventana == "hoy")):
+                continue
+            if any(misma_historia(p["titulo"], q["titulo"])
+                   or _mismo_racimo(p["titulo"], q["titulo"], df)
+                   for q in elegidas + salida):
                 continue
             salida.append(p)
             if len(salida) >= TOPE:
@@ -581,6 +736,12 @@ def main():
     d_mes = (ahora - timedelta(days=29)).strftime("%Y-%m-%d")
     catalogo = json.loads(CATALOGO.read_text(encoding="utf-8"))
     lugares = catalogo["lugares"]
+    # Señales de lugar (R1): el token distintivo de una ciudad no
+    # puede ser el nombre de OTRO lugar del catálogo («México» no
+    # distingue a Ciudad de México de México país).
+    global _NOMBRES_TODOS
+    _NOMBRES_TODOS = {_sin_acentos(l["nombre"].split(" (")[0].lower())
+                      for l in lugares}
     with ThreadPoolExecutor(max_workers=4) as ex:
         resultados = list(ex.map(lambda l: producir_lugar(l, hoy, d_semana, d_mes), lugares))
     # compat: resultados de 4-tuplas (lugar, ventanas, intento, ventanas_en)

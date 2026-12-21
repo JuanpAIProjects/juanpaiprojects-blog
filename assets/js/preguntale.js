@@ -20,7 +20,7 @@
   }
   var T = {
     es: {
-      pensando: 'Buscando en el archivo…',
+      pensando: 'Buscando en el archivo…', sigue: 'Sigue buscando… dame unos segundos más.', tardanza: 'Tardó demasiado y corté la espera. Pregúntame otra vez, por favor.',
       ia: 'Respuesta desde el archivo · cita verificada',
       buscador: 'Buscador del archivo',
       sinArchivo: 'Sin publicar',
@@ -29,7 +29,7 @@
       preguntar: 'Preguntar',
     },
     en: {
-      pensando: 'Searching the archive…',
+      pensando: 'Searching the archive…', sigue: 'Still searching… give me a few more seconds.', tardanza: 'It took too long and I cut the wait. Please ask me again.',
       ia: 'Answer from the archive · verified citation',
       buscador: 'Archive search',
       sinArchivo: 'Not published',
@@ -84,28 +84,38 @@
     boton.disabled = true;
     boton.textContent = t.pensando;
     salida.hidden = true;
+    // ESPERA CON PROGRESO Y TOPE (Q2, 20 dic 2026): la espera no
+    // tenía señal ni límite — una pregunta tardó minutos en
+    // «Buscando en el archivo…» sin progreso ni error. A los 12 s
+    // el botón avisa que sigue buscando; a los 60 s la espera se
+    // corta con mensaje honesto y salida limpia.
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var avisoTarde = setTimeout(function () { boton.textContent = t.sigue; }, 12000);
+    var corteEspera = setTimeout(function () { if (ctrl) ctrl.abort(); }, 60000);
     fetch('/.netlify/functions/preguntale', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ pregunta: q }),
+      signal: ctrl ? ctrl.signal : undefined,
     })
       .then(function (r) { return r.json(); })
       .then(function (datos) {
         if (!datos || datos.ok === false) throw new Error('sin-respuesta');
         pintar(datos);
       })
-      .catch(function () {
+      .catch(function (err) {
         salida.hidden = false;
         modo.className = 'pg-modo pg-modo-buscador';
         modo.textContent = T[lang()].buscador;
         respuesta.innerHTML = '';
         var p = document.createElement('span');
         p.className = 'pg-error';
-        p.textContent = T[lang()].error;
+        p.textContent = (err && err.name === 'AbortError') ? T[lang()].tardanza : T[lang()].error;
         respuesta.appendChild(p);
         citas.innerHTML = '';
       })
       .finally(function () {
+        clearTimeout(avisoTarde); clearTimeout(corteEspera);
         boton.disabled = false;
         boton.textContent = T[lang()].preguntar;
       });

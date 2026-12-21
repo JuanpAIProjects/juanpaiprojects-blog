@@ -198,6 +198,21 @@ export function tieneSustancia(c) {
   return (c.tituloHits >= 1 && c.puntos >= 8) || c.aciertos >= 3 || (c.puntos >= 13 && c.aciertos >= 2);
 }
 
+// CORTE DE CITA EN PALABRA COMPLETA (Q1, 20 dic 2026): las citas
+// salían cortadas a media palabra con su comilla de cierre («…Pi»,
+// «usa cad», «608 likes En») porque el fragmento se rebanaba a 400
+// caracteres exactos. El corte ahora retrocede a la última palabra
+// completa y cierra con «…»: la cita se lee como extracto, no como
+// tijeretazo.
+export function cortarCita(texto, maximo = 400) {
+  const t = String(texto || '');
+  if (t.length <= maximo) return t;
+  let corte = t.slice(0, maximo);
+  const ultimoEspacio = corte.lastIndexOf(' ');
+  if (ultimoEspacio > maximo * 0.6) corte = corte.slice(0, ultimoEspacio);
+  return corte.replace(/[\s,;:.]+$/, '') + '…';
+}
+
 // PUERTA DE CITA: la url existe en el índice Y el fragmento citado es,
 // normalizado, un subtexto real de alguno de los fragmentos (o el resumen)
 // de ESA pieza. Sin las dos cosas, no hay respuesta de IA.
@@ -210,7 +225,7 @@ export function verificarCita(indice, url, fragmento) {
   const fuentes = [entrada.resumen || '', ...(entrada.fragmentos || [])];
   for (const f of fuentes) {
     if (normalizar(f).includes(buscado)) {
-      return { titulo: entrada.titulo, tituloEn: entrada.tituloEn || null, fecha: entrada.fecha, url: entrada.url, fragmento: String(f).slice(0, 400) };
+      return { titulo: entrada.titulo, tituloEn: entrada.tituloEn || null, fecha: entrada.fecha, url: entrada.url, fragmento: cortarCita(f) };
     }
   }
   return null;
@@ -615,7 +630,7 @@ function respuestaBuscador(candidatas, idioma, motivo, ambito = 'general') {
     respuesta: ambito === 'analisis' ? t.buscadorSemantico : t.buscadorNota,
     citas: candidatas.slice(0, 3).map((c) => ({
       titulo: tituloVisible(c.entrada, idioma), fecha: c.entrada.fecha, url: c.entrada.url,
-      fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
+      fragmento: cortarCita(c.fragmento || c.entrada.resumen || ''),
     })),
   };
 }
@@ -741,7 +756,7 @@ export async function handler(event) {
       respuesta: (ambito === 'hoy' && alcance === 'hoy' ? t.noPublicadoHoy : t.noPublicado) + (candidatas.length && alcance !== 'hoy' ? ' ' + t.cercano : ''),
       citas: (alcance === 'hoy' ? [] : candidatas.slice(0, 1)).map((c) => ({
         titulo: c.entrada.titulo, fecha: c.entrada.fecha, url: c.entrada.url,
-        fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 400),
+        fragmento: cortarCita(c.fragmento || c.entrada.resumen || ''),
       })),
     };
   } else if (uso.hora > TOPE_VISITANTE_HORA || uso.dia > TOPE_POR_VISITANTE_DIA || (conteo.intentosGemini + conteo.intentosGroq) >= TOPE_IA_DIA) {

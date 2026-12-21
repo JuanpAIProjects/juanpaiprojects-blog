@@ -29,21 +29,20 @@ _spec_g = _ilu_g.spec_from_file_location(
 _mod_g = _ilu_g.module_from_spec(_spec_g)
 _spec_g.loader.exec_module(_mod_g)
 _sin_acentos = _mod_g._sin_acentos
+_misma_historia_prod = _mod_g.misma_historia
+_senales_lugar = _mod_g._senales_lugar
+_pasa_senal = _mod_g._pasa_senal
+_fecha_titulo_ok = _mod_g._fecha_titulo_ok
+_puerta_senal_activa = _mod_g._puerta_senal_activa
 _cifras_pasan = _mod_g._cifras_pasan
 _acronimos_exigibles = _mod_g._acronimos_exigibles
 _acronimo_pasa = _mod_g._acronimo_pasa
 
 
 def misma_historia(a, b):
-    stop = {"de", "la", "el", "en", "a", "los", "las", "un", "una", "y", "o", "que", "su", "se", "es", "del", "con", "por", "para", "contra", "tras", "ya", "hoy"}
-    def toks(t):
-        return set(w for w in re.findall(r"[a-záéíóúñ0-9]+", t.lower()) if w not in stop and len(w) > 2)
-    A, B = toks(a), toks(b)
-    if A and B and len(A & B) / len(A | B) >= 0.22:
-        return True
-    pa = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+\b", a)) | set(re.findall(r"\b[A-Z][a-z]+\b", a))
-    pb = set(re.findall(r"\b[A-ZÁÉÍÓÚ][a-záéíóúñ]+\b", b)) | set(re.findall(r"\b[A-Z][a-z]+\b", b))
-    return len(pa & pb) >= 2
+    # FUENTE ÚNICA (20 dic 2026): la copia espejo de esta función ya
+    # divergió una vez de la del productor; manda la importada.
+    return _misma_historia_prod(a, b)
 
 
 def main():
@@ -78,6 +77,8 @@ def main():
             fallas.append(f"índice vencido: generado {gen} (hace {edad_h:.1f} h; cadencia 2 h)")
     except Exception:
         fallas.append(f"índice sin sello legible: {gen!r}")
+    _mod_g._NOMBRES_TODOS = {_sin_acentos(x["nombre"].split(" (")[0].lower())
+                             for x in lugares}
     for l in lugares:
         ruta = RAIZ / "radar" / "datos" / f"{l['id']}.json"
         if not ruta.exists():
@@ -107,6 +108,15 @@ def main():
                         fallas.append(f"{l['id']}/{ventana}: titulo_en pierde una sigla de «{p['titulo'][:50]}»")
                 if any(misma_historia(p["titulo"], q["titulo"]) for q in vistas):
                     fallas.append(f"{l['id']}: historia duplicada entre ventanas: «{p['titulo'][:60]}»")
+                # SEÑAL DE LUGAR Y FECHA DEL TITULAR (R1/R3, 20 dic
+                # 2026): lo que el productor ya filtra también se
+                # exige sobre el dato servido — una pieza de ciudad
+                # sin su lugar en el titular, o con la fecha del
+                # titular distinta de su fecha, es FALLA nombrada.
+                if _puerta_senal_activa(l) and not _pasa_senal(p["titulo"], _senales_lugar(l)):
+                    fallas.append(f"{l['id']}/{ventana}: pieza de ciudad sin señal del lugar: «{p['titulo'][:60]}»")
+                if ventana == "hoy" and not _fecha_titulo_ok(p, estricto=True):
+                    fallas.append(f"{l['id']}/{ventana}: pieza de hoy con la fecha del titular 1-3 días atrás de su fecha: «{p['titulo'][:60]}» ({p.get('fecha')})")
                 vistas.append(p)
     # PUERTA DE MÍNIMOS (regla de Juanpa, 18 dic): semana y mes
     # con 3 piezas en TODOS los lugares; hoy con 3 en países,
