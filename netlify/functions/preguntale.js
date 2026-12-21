@@ -67,6 +67,25 @@ const MODELO_RESPALDO = 'gemini-3-flash-preview';
 // sigue con Gemini como hasta hoy — jamás se finge el rescate.
 const MODELO_GROQ = process.env.GROQ_MODEL || 'openai/gpt-oss-120b';
 const MODELO_GROQ_RESPALDO = 'openai/gpt-oss-20b';
+// LÍMITES GROQ VIGENTES (ajuste del 21 dic 2026): Groq degradó su nivel
+// gratuito el 18 dic 2026 — verificado hoy en la fuente oficial
+// (console.groq.com/docs/rate-limits): openai/gpt-oss-120b y
+// openai/gpt-oss-20b bajaron de 30 RPM / 1,000 RPD a 10 RPM / 100 RPD
+// por modelo; TPM 8,000 y TPD 200,000 quedan igual. El rescate se
+// ajusta a esa realidad sin tocar los topes de la casa (5/h y 20/día
+// por visitante; 200 llamadas/día COMPARTIDAS entre Gemini y Groq):
+// · TOPE_GROQ_DIA: el rescate solo quema hasta 80 intentos/día en
+//   total (margen bajo los 100 RPD del modelo principal; el 20b
+//   comparte este contador conservador, no suma un cupo aparte).
+//   Al llegar, Groq ni se llama y la caja baja a buscador rotulado.
+// · Ante un 429 de Groq NO se quema el segundo modelo en la misma
+//   pregunta: el cupo (por minuto o por día) está agotado y reintentar
+//   solo gasta; el respaldo 20b corre ante errores no-429 del 120b.
+// · TPM 8K: el contexto del rescate se acota a las 3 mejores
+//   candidatas con el fragmento recortado a 600 caracteres (la cita
+//   pide los primeros 80: el recorte no toca la puerta).
+const TOPE_GROQ_DIA = Number(process.env.PREGUNTALE_TOPE_GROQ_DIA || 80);
+const LIMITES_GROQ = { rpm: 10, rpdPorModelo: 100, tpm: 8000, tpd: 200000, fuente: 'console.groq.com/docs/rate-limits', leidos: '2026-12-21' };
 
 const json = (statusCode, obj) => ({
   statusCode,
@@ -385,7 +404,10 @@ function construirPrompt(pregunta, candidatas, idioma, correccion = '') {
 async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
   const llave = process.env.GROQ_API_KEY;
   if (!llave) return { ok: false, motivo: 'sin-llave-groq' };
-  const { contexto, instruccion } = construirPrompt(pregunta, candidatas, idioma, correccion);
+  const candidatasGroq = candidatas.slice(0, 3).map((c) => ({
+    ...c, fragmento: String(c.fragmento || c.entrada.resumen || '').slice(0, 600),
+  }));
+  const { contexto, instruccion } = construirPrompt(pregunta, candidatasGroq, idioma, correccion = '');
   let ultimoStatus = 0;
   for (const modelo of [MODELO_GROQ, MODELO_GROQ_RESPALDO]) {
     let r;
@@ -413,7 +435,11 @@ async function preguntarGroq(pregunta, candidatas, idioma, correccion = '') {
     } catch {
       return { ok: false, motivo: 'groq-error' };
     }
-    if (!r.ok) { ultimoStatus = r.status; continue; }
+    if (!r.ok) {
+      ultimoStatus = r.status;
+      if (r.status === 429) return { ok: false, motivo: 'groq-429' };
+      continue;
+    }
     try {
       const datos = await r.json();
       let texto = String((((datos.choices || [])[0] || {}).message || {}).content || '').trim()
@@ -653,11 +679,11 @@ export async function handler(event) {
       // UN solo medidor global de llamadas a Gemini, compartido por las
       // cuatro superficies (general/pieza/hoy/analisis): el abuso en una
       // caja se ve en este mismo conteo y frena a todas por igual.
-      topes: { porVisitanteHora: TOPE_VISITANTE_HORA, porVisitanteDia: TOPE_POR_VISITANTE_DIA, llamadasGeminiDia: TOPE_IA_DIA, compartidoEntreSuperficies: true },
+      topes: { porVisitanteHora: TOPE_VISITANTE_HORA, porVisitanteDia: TOPE_POR_VISITANTE_DIA, llamadasGeminiDia: TOPE_IA_DIA, llamadasGroqDia: TOPE_GROQ_DIA, compartidoEntreSuperficies: true },
       superficies: ['general', 'pieza', 'hoy', 'analisis'],
       motores: {
         gemini: { modelo: MODELO, intentos: conteo.intentosGemini, ia: conteo.ia - conteo.rescatesGroq },
-        groq: { modelo: MODELO_GROQ, intentos: conteo.intentosGroq, rescates: conteo.rescatesGroq, estado: process.env.GROQ_API_KEY ? 'activo' : 'esperando-llave' },
+        groq: { modelo: MODELO_GROQ, modeloRespaldo: MODELO_GROQ_RESPALDO, intentos: conteo.intentosGroq, rescates: conteo.rescatesGroq, estado: process.env.GROQ_API_KEY ? 'activo' : 'esperando-llave', limites: LIMITES_GROQ },
       },
       segundoMotor: process.env.GROQ_API_KEY ? 'groq-activo' : 'esperando-llave',
     });
@@ -782,7 +808,7 @@ export async function handler(event) {
         if (gg.ok) return { g: gg, motor: 'gemini' };
         g = gg;
       }
-      if (process.env.GROQ_API_KEY && conteo.intentosGemini + conteo.intentosGroq < TOPE_IA_DIA) {
+      if (process.env.GROQ_API_KEY && conteo.intentosGemini + conteo.intentosGroq < TOPE_IA_DIA && conteo.intentosGroq < TOPE_GROQ_DIA) {
         conteo.intentosGroq += 1;
         const gq = await preguntarGroq(pregunta, conSustancia, idioma, correccion);
         if (gq.ok) return { g: gq, motor: 'groq' };
