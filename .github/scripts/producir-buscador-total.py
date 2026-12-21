@@ -15,10 +15,19 @@ viaja en el mismo commit). Chrome de la casa (.cabecera, .pie) y la
 propia caja (.buscador) quedan fuera del índice por selector: es
 navegación repetida en las 146 páginas, no contenido.
 
-PRESUPUESTO DE PESO: el índice completo debe pesar ≤ 2 MB
-(2,097,152 bytes). Medido en la siembra (20 dic 2026): 1.4 MB para
-146 páginas en 2 idiomas. Si el índice supera el presupuesto, la
-corrida FALLA aquí y no se commitea un índice gordo en silencio.
+PRESUPUESTO DE PESO: el índice completo debe pesar ≤ 3 MB
+(3,145,728 bytes). Historia MEDIDA: siembra 20 dic 2026 = 1.40 MB /
+146 páginas; último estado bueno = 1,711,408 bytes / 152 páginas;
+regeneración del 21 dic 02:28 UTC = 2,186,300 bytes — el presupuesto
+original de 2 MB quedó CHICO para el archivo real (piezas largas
+nuevas: transcripciones de PASÓ ASÍ, serie Conoce, la Guía) y el paso
+empezó a tumbar la corrida entera cada vez que el HTML cambiaba
+(solo pasaban las corridas sin regeneración). NO es un límite de
+Actions: Pagefind termina en ~2.4 s; la falla era esta puerta con
+una cifra vencida. Presupuesto nuevo: 3 MB ≈ +60 piezas largas de
+margen; la puerta sigue aquí y sigue fallando la corrida si el
+índice lo supera — lo que cambió es la cifra, a la medida medida
+del archivo, no la doctrina.
 
 Puertas: entry presente, ≥100 páginas indexadas, peso dentro del
 presupuesto. Cualquier falla = exit != 0 = la maquinaria rota sí es
@@ -35,7 +44,7 @@ RAIZ = os.path.abspath(RAIZ)
 ESTADO = os.path.join(RAIZ, ".github", "buscador-total.json")
 SALIDA = os.path.join(RAIZ, "pagefind")
 PAGEFIND_VERSION = "1.4.0"
-PRESUPUESTO_BYTES = 2 * 1024 * 1024
+PRESUPUESTO_BYTES = 3 * 1024 * 1024  # 3 MiB, ver la historia medida en el docstring
 EXCLUIR_DIRS = {"pagefind", ".github", ".git", "node_modules"}
 
 
