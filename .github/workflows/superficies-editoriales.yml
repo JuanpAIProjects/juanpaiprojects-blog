@@ -129,7 +129,7 @@ jobs:
       - name: Puerta de jerga publica antes de publicar
         run: python3 check-jerga-publica.py
 
-      - name: Puerta del sitemap (check-sitemap: auto-canónico, sin noindex, sin redirección)
+      - name: "Puerta del sitemap (check-sitemap: auto-canónico, sin noindex, sin redirección)"
         run: python3 check-sitemap.py
 
       - name: Commit de datos y del tablero (solo si hay diff)
