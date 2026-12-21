@@ -1290,6 +1290,8 @@
     var eps = posts.filter(function (p) { return p && p.serie === "PASÓ ASÍ" && episodioEstrenado(p, ahora); });
     if (!eps.length) { carril.innerHTML = ""; carril.style.display = "none"; return; }
     carril.style.display = "";
+    eps.sort(function (a, b) { return String(b.estreno || b.fecha || "").localeCompare(String(a.estreno || a.fecha || "")); });
+    eps = eps.slice(0, 1);
     carril.innerHTML = eps.map(function (p) {
       var fp = partirFecha(p.estreno || p.fecha);
       var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
@@ -1299,7 +1301,6 @@
         '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
         "<h3>" + esc(p.titulo || "") + "</h3>" +
         '<p class="pa-meta">' + esc(fecha) + (p.lectura ? " · " + esc(p.lectura) + " de lectura" : "") + "</p>" +
-        '<p class="pa-ver">Ver el episodio →</p>' +
         "</span></a>";
     }).join("");
     sec.hidden = false;
@@ -1331,7 +1332,6 @@
         '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
         "<h3>" + esc(p.titulo || "") + "</h3>" +
         '<p class="pa-meta">' + esc(fecha) + (p.lectura ? " · " + esc(p.lectura) + " de lectura" : "") + "</p>" +
-        '<p class="pa-ver">Ver el episodio →</p>' +
         "</span></a>";
     }).join("");
   }

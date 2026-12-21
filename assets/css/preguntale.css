@@ -49,3 +49,12 @@ html[data-tema="oscuro"] .pg-cita-dato a{color:#E59FAD}
   .pg-boton{width:100%}
   .preguntale{padding:1.4rem 0 .6rem}
 }
+
+/* Portada (20 dic 2026): la banda de PREGÚNTALE ya no manda fuera —
+   aloja la caja que pregunta y responde en el lugar; el enlace a la
+   página completa va como línea secundaria, sin subrayado de volcado. */
+.pg-completa{margin:.9rem 0 0;font-size:.92rem}
+.pg-completa a{font-weight:700;color:#6B1F2A;text-decoration:none}
+.pg-completa a:hover{text-decoration:underline;text-underline-offset:3px}
+html[data-tema="oscuro"] .pg-completa a{color:#E59FAD}
+.buscador-kicker{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1D6A4A;margin:0 0 .5rem}

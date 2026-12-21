@@ -76,9 +76,15 @@
     var elA = document.getElementById("ev-ahora");
     var actual = ya.length ? ya[ya.length - 1] : null;
     if (actual) {
+      var sig = (d.sigue || []).filter(function (s) {
+        return s.hora > ahora && !(s.url && ya.some(function (i) { return i.url === s.url; }));
+      }).sort(function (a, b) { return a.hora < b.hora ? -1 : 1; })[0];
+      var sigTxt = sig
+        ? t("Lo siguiente hoy: ", "Next today: ") + (lang() === "en" && sig.titulo_en ? sig.titulo_en : sig.titulo) + " · " + sig.hora
+        : t("Lo siguiente: mañana 7:00, La Previa", "Next: tomorrow 7:00, The Preview");
       elA.innerHTML =
         '<p class="ev-kicker"><span class="ev-punto" aria-hidden="true"></span>' +
-        esc(t("Ahora", "Now")) + " · " + esc(actual.hora) + "</p>" +
+        esc(t("Lo último", "The latest")) + " · " + esc(actual.hora) + "</p>" +
         '<h2 class="ev-titulo">' + esc(actual.titulo) + "</h2>" +
         (actual.texto ? '<p class="ev-texto">' + esc(actual.texto) + "</p>" : "") +
         mediaHTML(actual) +
@@ -90,7 +96,8 @@
         (actual.serie ? '<span>' + esc(t("Serie", "Series")) + ": " +
           esc(actual.serie) + "</span>" : "") +
         '<span><a href="/universo">' + esc(t("Ver todo el ecosistema",
-          "See the whole ecosystem")) + "</a></span></p>";
+          "See the whole ecosystem")) + "</a></span></p>" +
+        '<p class="ev-texto">' + esc(sigTxt) + "</p>";
     } else {
       elA.innerHTML =
         '<p class="ev-kicker"><span class="ev-punto" aria-hidden="true"></span>' +
@@ -226,16 +233,16 @@
     var caja = document.getElementById("ev-presencia");
     var num = document.getElementById("ev-presencia-num");
     var sub = document.getElementById("ev-presencia-sub");
-    if (!caja || !num || !sub) return;
-    if (!ultimoN || ultimoN < 1) { caja.hidden = true; return; }
+    if (!caja || !num) return;
+    if (!ultimoN || ultimoN < 5) { caja.hidden = true; return; }
     if (lang() === "en") {
       num.textContent = ultimoN === 1
         ? "1 person here now" : ultimoN + " people here now";
-      sub.textContent = "Browsers with this page open right now — including yours.";
+      if (sub) sub.textContent = "";
     } else {
       num.textContent = ultimoN === 1
         ? "1 persona aquí ahora" : ultimoN + " personas aquí ahora";
-      sub.textContent = "Navegadores con esta página abierta en este momento — incluido el tuyo.";
+      if (sub) sub.textContent = "";
     }
     caja.hidden = false;
   }

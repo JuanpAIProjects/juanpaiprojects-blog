@@ -71,3 +71,12 @@ html[data-tema="oscuro"] .pa-ver-todos { color:#E79AAB; }
   .pa-archivo { gap:.8rem; }
   .pa-archivo .pa-tarjeta { flex-basis:100%; max-width:100%; }
 }
+
+/* v5 (20 dic 2026, auditoría de Juanpa): módulo COMPACTO y enmarcado en
+   portada — miniatura 16:9 recortada, jamás el póster vertical completo;
+   la tarjeta entera es el único toque al episodio (fuera el enlace
+   duplicado «Ver el episodio»). Pares ya medidos: crema sobre vino
+   9.14:1, tinta sobre crema-2 12.13:1. */
+.paso-asi { box-shadow:0 10px 28px rgba(0,52,63,.18); border:1px solid #571826; }
+.pa-tarjeta img { width:128px; flex:0 0 128px; aspect-ratio:16/9; height:100%; object-fit:cover; object-position:center; }
+@media (max-width:620px){ .pa-tarjeta img { width:112px; flex-basis:112px; } }

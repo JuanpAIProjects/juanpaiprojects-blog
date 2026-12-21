@@ -15,6 +15,10 @@
 (function () {
   var T = {
     es: {
+      generalKicker: 'JUANPERIODICO · Pregúntale',
+      generalTitulo: 'Pregúntale al periódico',
+      generalNota: 'Pregunta aquí mismo: la respuesta sale únicamente de lo que ya publicamos, con su cita — la pieza, su fecha y su enlace. Si un tema no está en el archivo, te lo decimos tal cual.',
+      generalPh: '¿Qué quieres saber del archivo?',
       piezaKicker: 'JUANPERIODICO · Pregunta sobre esta pieza',
       piezaTitulo: 'Pregunta sobre esta pieza',
       piezaNota: 'Responde desde esta pieza; si la pieza no alcanza, busca en el archivo publicado. Siempre con su cita: la pieza, su fecha y su enlace.',
@@ -37,6 +41,10 @@
       fuente: 'Fuente', error: 'No respondió. Revisa tu conexión e inténtalo de nuevo.',
     },
     en: {
+      generalKicker: 'JUANPERIODICO · Ask the Paper',
+      generalTitulo: 'Ask the paper',
+      generalNota: 'Ask right here: the answer comes only from what we have already published, with its citation — the piece, its date and its link. If a topic is not in the archive, we tell you so.',
+      generalPh: 'What do you want to know from the archive?',
       piezaKicker: 'JUANPERIODICO · Ask about this piece',
       piezaTitulo: 'Ask about this piece',
       piezaNota: 'It answers from this piece; if the piece is not enough, it searches the published archive. Always with its citation: the piece, its date and its link.',

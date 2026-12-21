@@ -322,8 +322,9 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   <link rel="preload" as="style" href="assets/css/estilos.css?v=107" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" as="style" href="assets/css/idioma.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=107">
-  <link rel="stylesheet" href="assets/css/paso-asi.css?v=4">
+  <link rel="stylesheet" href="assets/css/paso-asi.css?v=5">
   <link rel="stylesheet" href="assets/css/preguntale.css?v=1">
+  <link rel="stylesheet" href="assets/css/pregunta-caja.css?v=2">
   <link rel="stylesheet" href="assets/css/idioma.css?v=3"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=9" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=9"></noscript>
@@ -482,7 +483,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 (function(){var b=document.querySelector('.nav-menu-boton'),p=document.getElementById('nav-menu-panel');if(!b||!p)return;if(p.dataset.jpNavV2)return;p.dataset.jpNavV2='1';document.body.appendChild(p);function pos(){var r=b.getBoundingClientRect();var vw=window.innerWidth;p.style.top=(r.bottom+8)+'px';if(vw>620){var w=Math.min(360,vw-16);var l=Math.min(Math.max(8,r.left),Math.max(8,vw-w-8));p.style.left=l+'px';p.style.right='auto';p.style.width=w+'px';}else{p.style.left='8px';p.style.right='8px';p.style.width='auto';}}function abrir(){pos();p.hidden=false;b.setAttribute('aria-expanded','true');}function cerrar(){p.hidden=true;b.setAttribute('aria-expanded','false');}b.addEventListener('click',function(e){e.stopPropagation();p.hidden?abrir():cerrar();});document.addEventListener('click',function(e){if(!p.hidden&&!p.contains(e.target)&&e.target!==b)cerrar();});document.addEventListener('keydown',function(e){if(e.key==='Escape')cerrar();});p.addEventListener('click',function(e){if(e.target.closest('a'))cerrar();});window.addEventListener('resize',function(){if(!p.hidden)pos();});window.addEventListener('scroll',function(){if(!p.hidden)pos();},{passive:true});})();
 </script>
 
-  <div class="contenedor"><a class="banda-uh" href="/en-vivo.html"><span class="banda-uh-sello">● EN VIVO</span><span class="banda-uh-titulo">La parrilla de hoy: lo que está saliendo ahora, lo que sigue y lo que ya salió</span><span class="banda-uh-flecha">→</span></a></div>
+  <div class="contenedor"><a class="banda-uh" href="/en-vivo.html"><span class="banda-uh-sello">● EN VIVO</span><span class="banda-uh-titulo">La parrilla de hoy</span><span class="banda-uh-flecha">→</span></a></div>
 <main>
     <div class="mancheta" aria-label="JUANPERIODICO">
       <p class="mancheta-nombre">JUANPERIODICO</p>
@@ -951,21 +952,20 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     <section class="paso-asi contenedor revelar" id="paso-asi" aria-label="PASÓ ASÍ, la serie de historias de JUANPERIODICO" hidden>
       <p class="pa-kicker"><span class="lg-es">JUANPERIODICO · Historias que no caducan · lunes, miércoles y domingo, 19:30</span><span class="lg-en">JUANPERIODICO · Stories that never expire · Mon, Wed &amp; Sun, 7:30 pm</span></p>
       <h2><span class="lg-es">PASÓ ASÍ</span><span class="lg-en">THAT'S HOW IT HAPPENED</span></h2>
-      <p class="pa-sub"><span class="lg-es">Historias reales reconstruidas paso a paso, con el mecanismo a la vista: el video arriba y el texto completo en cada post, para que la historia se quede.</span><span class="lg-en">True stories rebuilt step by step, mechanism in plain sight: the video up top and the full text in every post.</span></p>
+      <p class="pa-sub"><span class="lg-es">Historias reales, paso a paso, en video y texto.</span><span class="lg-en">True stories, step by step, on video and in text.</span></p>
       <div class="pa-carril" id="paso-asi-carril"></div>
       <p style="margin:0;"><a class="pa-ver-todos" href="/paso-asi"><span class="lg-es">Ver todos los episodios →</span><span class="lg-en">See all episodes →</span></a></p>
     </section>
 
     <section class="pg-banda contenedor revelar" id="preguntale-banda" aria-label="PREGÚNTALE, el periódico que se deja interrogar">
-      <p class="pg-kicker"><span class="lg-es">JUANPERIODICO · Nuevo</span><span class="lg-en">JUANPERIODICO · New</span></p>
-      <h2><span class="lg-es">Pregúntale al periódico</span><span class="lg-en">Ask the paper</span></h2>
-      <p><span class="lg-es">Pregunta lo que sea y la respuesta sale únicamente de lo que ya publicamos, con su cita: la pieza, su fecha y su enlace. Si un tema no está en el archivo, te lo decimos tal cual.</span><span class="lg-en">Ask anything and the answer comes only from what we have already published, with its citation: the piece, its date and its link. If a topic is not in the archive, we tell you so.</span></p>
-      <a class="pg-enlace" href="/preguntale"><span class="lg-es">Preguntar al archivo →</span><span class="lg-en">Ask the archive →</span></a>
+      <div data-pregunta-caja="general"></div>
+      <p class="pg-completa"><a href="/preguntale"><span class="lg-es">Abrir Pregúntale en su página completa →</span><span class="lg-en">Open Ask the Paper on its full page →</span></a></p>
     </section>
 
     <section class="buscador buscador-compacto seccion-acento acento-verde revelar" data-buscador data-modo="soluciones" data-compacto="1" aria-label="Buscador de soluciones">
+      <p class="buscador-kicker"><span class="lg-es">JUANPOPERA · Servicios y herramientas</span><span class="lg-en">JUANPOPERA · Services and tools</span></p>
       <h2><span class="lg-es">¿Qué necesitas solucionar?</span><span class="lg-en">What do you need to solve?</span></h2>
-      <p class="buscador-sub">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
+      <p class="buscador-sub">Esto no es el archivo del periódico: aquí buscas la herramienta o el servicio que resuelve tu problema. Escribe el problema o toca una etiqueta y te llevo exacto a eso.</p>
       <div class="buscador-campo">
         <label class="sr-solo" for="buscador-input-compacto" style="position:absolute;left:-9999px;">¿Qué necesitas solucionar?</label>
         <input class="buscador-input" id="buscador-input-compacto" type="search" autocomplete="off"
@@ -1320,5 +1320,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 <script src="assets/js/idioma.js?v=9" defer></script>
 <!-- omega-api-check 2026-12-19 -->
   <script src="assets/js/movimiento-superficies.js?v=2" defer></script>
+  <script src="assets/js/pregunta-caja.js?v=3" defer></script>
 </body>
 </html>
