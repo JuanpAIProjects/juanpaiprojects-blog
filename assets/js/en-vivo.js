@@ -227,7 +227,14 @@
   }
 
   function iniciar() {
-    cargar(RAW).catch(function () { return cargar("en-vivo.json"); })
+    /* FUENTE PRIMARIA = LA COPIA DEL SITIO (corrección 20 dic 2026,
+       verificador independiente): la ruta raw.githubusercontent.com
+       se colgó en visita real sin resolver ni rechazar — la parrilla
+       quedó vacía y ni el mensaje de error salió, porque la promesa
+       nunca se asentó. La copia local es el mismo archivo publicado
+       (byte a byte idéntica a la del repo) y viaja por el mismo
+       origen: manda ella; el crudo del repo queda de respaldo. */
+    cargar("en-vivo.json").catch(function () { return cargar(RAW); })
       .then(pintar)
       .catch(function () {
         var el = document.getElementById("ev-yasalio");
