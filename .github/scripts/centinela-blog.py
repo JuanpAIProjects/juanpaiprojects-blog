@@ -79,7 +79,8 @@ _RESPALDO_SUPERFICIES = {
     "threads.json": {"calendario": "natural", "cadencia_dias": 2},
     "tiktok.json": {"calendario": "natural", "cadencia_dias": 2},
     "youtube.json": {"calendario": "natural", "cadencia_dias": 2}}
-_RESPALDO_HOY_EN = {"min_piezas": 3, "exigible_desde_hora_mx": 8}
+_RESPALDO_HOY_EN = {"min_piezas": 3, "exigible_desde_hora_mx": 8,
+                    "temas_consejo": ["finanzas-personales", "motivacion"]}
 
 
 def _cargar_manifiesto():
@@ -92,7 +93,9 @@ def _cargar_manifiesto():
             raise ValueError("manifiesto sin superficies")
         he = doc.get("hoy_en") or {}
         cfg = {"min_piezas": int(he.get("min_piezas", 3)),
-               "exigible_desde_hora_mx": int(he.get("exigible_desde_hora_mx", 8))}
+               "exigible_desde_hora_mx": int(he.get("exigible_desde_hora_mx", 8)),
+               "temas_consejo": list(he.get("temas_consejo") or
+                                     ["finanzas-personales", "motivacion"])}
         return sup, cfg, "manifiesto"
     except Exception:
         return dict(_RESPALDO_SUPERFICIES), dict(_RESPALDO_HOY_EN), "respaldo"
@@ -425,16 +428,43 @@ def main():
     th = RAIZ / "temas-hoy.json"
     _min_he = HOY_EN_CFG["min_piezas"]
     _exigible = ahora.astimezone(MX).hour >= HOY_EN_CFG["exigible_desde_hora_mx"]
+    # TEMAS DE CONSEJO (21 dic 2026, reparación del falso crítico
+    # estructural): finanzas-personales y motivacion NO son temas de
+    # noticias — su materia prima es el banco de la casa filtrado por
+    # la CERCA DE ROTACIÓN del productor (solo piezas ya publicadas;
+    # sin cerca, «Hoy en…» fugó un lema sin estrenar). Mientras el
+    # banco publicado no junta el mínimo, el productor cierra el tema
+    # SIN SEÑAL CON PRUEBA: lo omite de «temas» y deja su fallo con
+    # recibo (intento) en temas-hoy.json, y el pintor no lo pinta
+    # (puerta en el pintor: tema con <3 piezas no sale). Ese cierre
+    # documentado es AVISO, no crítico — convertirlo en crítico era
+    # un falso positivo permanente, matemáticamente imposible de
+    # cerrar hasta que la serie publique ≥3 piezas de cada banco.
+    # Lo que SÍ es crítico: un tema de consejo ausente SIN fallo con
+    # recibo (hueco silencioso) o con sello de otro día.
+    _consejo = set(HOY_EN_CFG.get("temas_consejo") or [])
+    _sin_senal = []
     if th.exists():
         try:
             thd = json.loads(th.read_text(encoding="utf-8"))
+            _fallos = {}
+            for _f in thd.get("fallos") or []:
+                if isinstance(_f, dict) and _f.get("tema"):
+                    _fallos[_f["tema"]] = _f
             for tema in ("ia", "tecnologia", "finanzas", "economia", "politica", "mundo", "idolos", "finanzas-personales", "motivacion"):
                 items = ((thd.get("temas") or {}).get(tema) or {}).get("piezas") or []
                 n_hoy = len(items) if thd.get("fecha") == hoy_mx else 0
                 he[tema] = n_hoy
                 if thd.get("fecha") != hoy_mx or n_hoy < _min_he:
                     msg_he = f"Hoy en… incompleto: {tema} con {n_hoy}/{_min_he} piezas de hoy (sello temas-hoy: {thd.get('fecha')})"
-                    if _exigible:
+                    _fallo = _fallos.get(tema) or {}
+                    _con_recibo = bool(_fallo.get("intento")) and thd.get("fecha") == hoy_mx
+                    if tema in _consejo and _con_recibo and n_hoy < _min_he:
+                        _sin_senal.append(tema)
+                        avisos.append(f"Hoy en… consejo: {tema} cerró SIN SEÑAL CON PRUEBA "
+                                      f"({_fallo.get('piezas_hoy', n_hoy)}/{_min_he} piezas del banco publicado; "
+                                      f"recibo en temas-hoy.json) — cierre documentado, el tema no se pinta")
+                    elif _exigible:
                         criticos.append(msg_he)
                     else:
                         avisos.append(msg_he + " — en ventana del productor (aún no exigible)")
@@ -444,6 +474,7 @@ def main():
         criticos.append("temas-hoy.json AUSENTE: «Hoy en…» sin productor")
     chequeos["hoy_en"] = he
     chequeos["hoy_en_exigible"] = _exigible
+    chequeos["hoy_en_consejo_sin_senal"] = _sin_senal
 
     # (2c) termometros.json: sello mixto entre bloques
     tp = RAIZ / "termometros.json"
