@@ -289,33 +289,19 @@
         });
       })(k);
     }
-    // CONTADOR AL ASENTAR (20 dic 2026, D12 del frente de
-    // dispositivo): el contador seguía CADA evento de scroll,
-    // incluidos los micro-desplazamientos que un toque interior
-    // (radar, Detalle, el reto) provoca al enfocar el control —
-    // el número saltaba (2, 4, 6, 8) sin que la página cambiara.
-    // Ahora el número se lee SOLO cuando el scroll se asienta
-    // (120 ms sin eventos, o el evento scrollend) y la página se
-    // deriva del offsetLeft REAL de cada página, no de dividir
-    // entre el ancho: el contador cuenta la página que el snap
-    // dejó puesta, jamás una intermedia.
-    var asentTimer = null;
-    function contarAlAsentar() {
-      var sl = hojeo.scrollLeft, mejor = 0, mejorD = Infinity;
-      for (var j = 0; j < paginas.length; j++) {
-        var d = Math.abs((paginas[j].offsetLeft || 0) - sl);
-        if (d < mejorD) { mejorD = d; mejor = j; }
-      }
-      var n = mejor + 1;
-      if (mejor !== activa) { activa = mejor; ajustarAlto(); }
-      if (x) x.textContent = n; if (xen) xen.textContent = n;
-      for (var i = 0; i < puntos.length; i++) puntos[i].classList.toggle("activo", i === mejor);
-    }
+    var raf = false;
     hojeo.addEventListener("scroll", function () {
-      if (asentTimer) clearTimeout(asentTimer);
-      asentTimer = setTimeout(contarAlAsentar, 120);
+      if (raf) return; raf = true;
+      requestAnimationFrame(function () {
+        raf = false;
+        var w = hojeo.clientWidth || 1;
+        var n = Math.round(hojeo.scrollLeft / w) + 1;
+        if (n < 1) n = 1; if (n > paginas.length) n = paginas.length;
+        if (n - 1 !== activa) { activa = n - 1; ajustarAlto(); }
+        if (x) x.textContent = n; if (xen) xen.textContent = n;
+        for (var i = 0; i < puntos.length; i++) puntos[i].classList.toggle("activo", i === n - 1);
+      });
     }, { passive: true });
-    if ("onscrollend" in window) hojeo.addEventListener("scrollend", contarAlAsentar);
   })();
 
   // CAPÍTULOS HOJEABLES (16 dic 2026, filosofía anti-muros: un
@@ -1325,7 +1311,7 @@
       var fp = partirFecha(p.estreno || p.fecha);
       var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
       return '<a class="pa-tarjeta" href="' + esc(p.url || "#") + '">' +
-        (p.videoCover ? '<img loading="lazy" width="160" height="90" style="aspect-ratio:16/9;object-fit:cover;object-position:top center" src="' + esc(p.videoCover) + '" alt=""><span class="pa-play" aria-hidden="true">▶</span>' : "") +
+        (p.videoCover ? '<img loading="lazy" src="' + esc(p.videoCover) + '" alt="">' : "") +
         '<span class="pa-tarjeta-cuerpo">' +
         '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
         "<h3>" + esc(p.titulo || "") + "</h3>" +
@@ -1377,7 +1363,7 @@
       var fp = partirFecha(p.estreno || p.fecha);
       var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
       return '<a class="pa-tarjeta" href="/' + esc(p.url || "#") + '">' +
-        (p.videoCover ? '<img loading="lazy" width="160" height="90" style="aspect-ratio:16/9;object-fit:cover;object-position:top center" src="/' + esc(p.videoCover) + '" alt=""><span class="pa-play" aria-hidden="true">▶</span>' : "") +
+        (p.videoCover ? '<img loading="lazy" src="/' + esc(p.videoCover) + '" alt="">' : "") +
         '<span class="pa-tarjeta-cuerpo">' +
         '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
         "<h3>" + esc(p.titulo || "") + "</h3>" +
@@ -1436,6 +1422,20 @@
           '<span class="pulso-val">' + esc(i.valor) + '</span>' +
           '<span class="pulso-fecha">' + esc(fechaDatoCorta(i.fecha)) + "</span></li>";
       }).join("");
+      // FIRMA DONDE SE PINTA (D5/D6, 20 dic 2026): el panel Macro
+      // pintaba cada serie con su fecha y sin su fuente, aunque
+      // macro.json la declara. La fuente del archivo se firma al
+      // pie del panel, una sola vez.
+      if (d.fuente) {
+        var pf = document.getElementById("macro-fuente");
+        if (!pf) {
+          pf = document.createElement("p");
+          pf.id = "macro-fuente";
+          pf.className = "ed-revision";
+          lista.after(pf);
+        }
+        pf.textContent = "Fuente: " + d.fuente;
+      }
       if (!lista.children.length) return;
       // PINTADO VALIDADO (pase v2, 9 dic 2026 — puerta de canon-blog):
       // el «vix» de macro.json es { serie: [{fecha, valor}, …] } —
@@ -2537,6 +2537,14 @@
         var detalleTxt = esc(queEs) + "<br><strong>" + esc(i.etiqueta) + ": " + esc(String(i.valor)) + "</strong>" +
           (i.hora ? " · lectura de las " + esc(i.hora) : "") +
           (ctx ? "<br>" + esc(ctx) : "");
+        // FIRMA DONDE SE PINTA (D5/D6, re-verificación 20 dic 2026):
+        // cuando la cifra se compara «contra el cierre anterior»,
+        // ese cierre es el dato oficial de FRED — el mismo que
+        // firman los termómetros (VIXCLS, DGS10) — y el detalle lo
+        // nombra: ninguna cifra queda sin fuente donde se presenta.
+        if (/contra el cierre anterior/.test(String(i.valor))) {
+          detalleTxt += "<br>El cierre anterior de la comparación es el dato oficial de FRED.";
+        }
         // REGLA DURA DE LA PROTAGONISTA, VERSIÓN EDITORIAL (15 dic
         // 2026, ronda 2): su detalle trae (i) el nombre de la
         // empresa y qué hace en una línea, bajo el ticker; (ii) el

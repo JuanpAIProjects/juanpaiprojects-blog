@@ -81,7 +81,7 @@
     panel.setAttribute("role", "dialog");
     panel.setAttribute("aria-label", "Novedades — lo nuevo del blog");
     panel.innerHTML =
-      '<p class="nov-panel-titulo">Novedades <span class="nov-panel-sello"></span></p>' +
+      '<p class="nov-panel-titulo">Novedades <span class="nov-panel-conteo"></span> <span class="nov-panel-sello"></span></p>' +
       '<div class="nov-lista"><p class="nov-vacio">Cargando…</p></div>' +
       '<p class="nov-panel-pie">Se actualiza con cada ola del blog. Lo que ya viste se guarda solo en este dispositivo.</p>' +
       '<div class="nov-push nov-pie" hidden><p class="nov-push-texto nov-pie-texto"></p>' +
@@ -137,6 +137,15 @@
         return;
       }
       if (entradas[0] && entradas[0].__actualizado) sello.textContent = "· al " + fechaHumana(entradas[0].__actualizado);
+      // CONTEO ÚNICO Y SIEMPRE VISIBLE (D18, re-verificación 20 dic
+      // 2026): con todo leído el globo se oculta (0 sin leer) y el
+      // panel quedaba SIN ningún conteo. El título del panel lleva
+      // ahora el total de la lista — el mismo número que el lector
+      // puede contar en pantalla — y el globo sigue siendo solo el
+      // de sin leer, con su etiqueta. Un conteo por medida, cada
+      // uno nombrado.
+      var conteo = panel.querySelector(".nov-panel-conteo");
+      if (conteo) conteo.textContent = "· " + entradas.length + (entradas.length === 1 ? " aviso" : " avisos");
       var v = leidas();
       lista.innerHTML = entradas.map(function (e) {
         var nueva = v.indexOf(e.id) < 0;

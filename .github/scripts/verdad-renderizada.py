@@ -144,19 +144,42 @@ if posts is not None and html_pa is not None:
                   and (not p.get("estreno") or f"{p['estreno']}" <= hoy_str)]
     if not estrenados:
         criticos.append("PASÓ ASÍ: ningún episodio estrenado en posts.json — la página pintaría vacía")
-# P2 — ESTRENO = FECHA DEL POST (20 dic 2026): la tarjeta del
-# episodio de Victor Lustig decía 20 dic porque su campo «estreno»
-# (20) no era su fecha (19, la del slug y la del propio post): la
-# tarjeta imprime «estreno» y el lector ve otra fecha que la del
-# episodio. En esta serie el estreno ES el día de publicación
-# (19:30 de su fecha): estreno != fecha en un episodio = CRÍTICO.
+# P2 — ESTRENO = ESTRENO PÚBLICO (DEFINICIÓN ÚNICA del chat
+# principal, 20 dic 2026, desempate contra Auditoría): «estreno»
+# es el día y la hora del estreno público según el horario
+# publicado de la serie (lunes, miércoles y domingo, 19:30, con
+# su recibo de estreno); «fecha» es la fecha del archivo
+# (producción) y NUNCA posa como estreno en la tarjeta. El
+# episodio de Lustig se produjo el sábado 19 y estrenó el
+# domingo 20 a las 19:30 (recibo 8/8): la tarjeta pinta el 20.
+# La puerta juzga el estreno contra el horario de la serie:
+# (a) ningún estreno antes de la fecha del archivo; (b) el
+# estreno cae en día de la serie (lun/mié/dom); (c) la hora de
+# estreno, cuando el dato la trae, es la del horario (19:30).
 if isinstance(posts, list):
+    from datetime import date as _fdate
+    _DIAS_SERIE = {0, 2, 6}  # lunes, miércoles, domingo
     for _p in posts:
-        if _p.get("serie") == "PASÓ ASÍ" and _p.get("estreno") and _p.get("fecha") \
-                and _p["estreno"] != _p["fecha"]:
+        if _p.get("serie") != "PASÓ ASÍ" or not _p.get("estreno"):
+            continue
+        _e = str(_p["estreno"])[:10]
+        try:
+            _d = _fdate.fromisoformat(_e)
+        except ValueError:
+            criticos.append(f"PASÓ ASÍ: estreno ilegible ({_p['estreno']!r}) en {_p.get('url')!r}")
+            continue
+        if _p.get("fecha") and _e < str(_p["fecha"])[:10]:
             criticos.append(
-                f"PASÓ ASÍ: estreno ({_p['estreno']}) != fecha ({_p['fecha']}) "
-                f"en {_p.get('url')!r} — la tarjeta fecharía mal el episodio")
+                f"PASÓ ASÍ: estreno ({_e}) ANTES de la fecha del archivo ({_p['fecha']}) "
+                f"en {_p.get('url')!r} — un estreno no precede a su producción")
+        if _d.weekday() not in _DIAS_SERIE:
+            criticos.append(
+                f"PASÓ ASÍ: estreno ({_e}) no cae en día de la serie (lunes, miércoles "
+                f"y domingo) en {_p.get('url')!r} — fuera del horario publicado")
+        if _p.get("horaEstreno") and str(_p["horaEstreno"]) != "19:30":
+            criticos.append(
+                f"PASÓ ASÍ: horaEstreno ({_p['horaEstreno']}) != 19:30, la del horario "
+                f"publicado, en {_p.get('url')!r}")
     if "paso-asi" not in html_pa and "PASÓ ASÍ" not in html_pa:
         criticos.append("PASÓ ASÍ: la página servida no se reconoce (sin su marca)")
 if html_pa is not None:
