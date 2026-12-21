@@ -2900,13 +2900,12 @@
     });
   }
 
-  // Barra de suscripción de los posts: fina y descartable, aparece
-  // tras leer ~45 % del post y enlaza al formulario del propio post
-  // (#sib-form). Se crea desde JS para que aplique también a los
-  // posts ya publicados, sin remontarlos. Al cerrarla no vuelve en
-  // la misma sesión (sessionStorage). Es el único elemento
-  // persistente de la página y se oculta mientras el formulario
-  // está a la vista.
+  // Barra de suscripción de los posts (Y8, 21 dic 2026): fina y
+  // descartable, vive EN EL FLUJO al final del artículo — antes
+  // flotaba sobre el texto tras el 45 % de scroll — y enlaza al
+  // formulario del propio post (#sib-form). Se crea desde JS
+  // para que aplique también a los posts ya publicados, sin
+  // remontarlos. Al cerrarla no vuelve en la misma sesión.
   function activarBarraCorreo() {
     if (window.location.pathname.indexOf("/posts/") === -1) return;
     var form = document.getElementById("sib-form");
@@ -2933,18 +2932,6 @@
       barra.hidden = true;
       try { window.sessionStorage.setItem("barraCorreoCerrada", "1"); } catch (e) {}
     });
-
-      }, { threshold: 0.05 });
-      observador.observe(form);
-    }
-    barra.querySelector(".barra-correo-cerrar").addEventListener("click", function () {
-      descartada = true;
-      visible = false;
-      barra.hidden = true;
-      try { window.sessionStorage.setItem("barraCorreoCerrada", "1"); } catch (e) {}
-      if (observador) observador.disconnect();
-    });
-    actualizar();
   }
 
   function activarCopiar() {
