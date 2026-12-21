@@ -887,7 +887,10 @@
     [/la empresa de Google/g, "the company behind Google"],
     [/la cadena de tiendas/g, "the store chain"],
     [/^\s*JUANPANALISIS a pedido\s*$/g, "JUANPANALISIS on request"],
-    [/^JUANPANALISIS — el examen de empresas, a pedido \| JuanpAI Projects$/g, "JUANPANALISIS — the company exam, on request | JuanpAI Projects"]
+    [/^JUANPANALISIS — el examen de empresas, a pedido \| JuanpAI Projects$/g, "JUANPANALISIS — the company exam, on request | JuanpAI Projects"],
+    // A4-g (21 dic 2026, tanda 7): la cola de la frase del
+    // «no dice» quedó fuera de A4-f: nodo completo.
+    [/^:\s*mide la calidad del negocio, no si la acción está barata o cara\. Una empresa excelente puede cotizar cara, y eso lo decides tú con el precio en la mano\.\s*$/g, ": it measures the quality of the business, not whether the stock is cheap or expensive. An excellent company can trade expensive, and that is your call, with the price in hand."]
   ];
   function actual() {
     try {
