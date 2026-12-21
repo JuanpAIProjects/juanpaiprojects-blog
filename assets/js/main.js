@@ -2351,7 +2351,18 @@
       // las»: el último cierre se enseña como lo que es, jamás como
       // una sesión viva ni como un refresco de hoy.
       var sesAhora = sesionActual(new Date()).nombre;
-      if (d.actualizado !== hoy) {
+      if (d.mercadosCerrados && d.ultimoCierre) {
+        // CIERRE REAL MANDA (D7, 20 dic 2026): con mercados cerrados,
+        // la fecha del cierre es «ultimoCierre», jamás «actualizado»
+        // (la fecha en que se generó el archivo). El sábado 19 dic el
+        // archivo se generó ese día con la sesión del viernes 18 y la
+        // cabecera firmó «ÚLTIMO CIERRE 19 DIC»: un cierre que nunca
+        // existió. Esta rama va PRIMERO que la guarda de frescura.
+        var fc0 = partirFecha(d.ultimoCierre);
+        document.getElementById("mercado-fecha").textContent =
+          "Mercados cerrados · último cierre · " + fc0.dia + " " + MESES_CORTOS[fc0.mes] +
+          (d.hora ? " · actualizado a las " + d.hora : "");
+      } else if (d.actualizado !== hoy) {
         // GUARDA DE FRESCURA (10 dic 2026, bug -> puerta): si el JSON
         // no es de hoy, la cabecera NO dice «Datos de hoy» ni firma
         // una sesión vieja: dice ÚLTIMO CIERRE en grande, con fecha.

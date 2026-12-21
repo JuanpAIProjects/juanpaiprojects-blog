@@ -107,7 +107,7 @@
       '<p class="mv-precio">' + fmtPrecio(m.precio) +
       ' · <span class="mv-var ' + clase + '">' + varTxt + "</span></p>" +
       sparkline(m.sparkline, (m.variacion_dia_pct || 0) >= 0) +
-      (score !== null ? '<p class="mv-score">Relevancia ' + score + '/100 · score de la casa</p>' : "") +
+      (score !== null ? '<p class="mv-score">Relevancia ' + score + '/100 · el score de la casa: volumen relativo, movimiento del día y volumen total en una sola cifra (la fórmula completa, en Así verificamos)</p>' : "") +
       '<p class="mv-vol">' + vol + "</p>" +
       '<button type="button" class="mv-detalle-btn" aria-expanded="false">Por qué hoy ▾</button>' +
       '<div class="mv-detalle" hidden>' + sparkline(m.sparkline, (m.variacion_dia_pct || 0) >= 0, true) + porque +

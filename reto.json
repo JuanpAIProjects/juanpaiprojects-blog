@@ -20,28 +20,28 @@
     "en": "$96.00 — it only loses the first year"
    }
   ],
-  "correcta": 1,
-  "explicacion_es": "Con el fondo plano, cada año pierdes 2% del saldo: $100,000 × 0.98 diez veces seguidas deja $81,707. La comisión se comió 18.3% sin que el mercado se moviera: las comisiones también componen, en tu contra.",
-  "explicacion_en": "With the fund flat, you lose 2% of the balance every year: $100,000 × 0.98 ten times in a row leaves $81,707. The fee ate 18.3% without the market moving: fees compound too, against you."
+  "correcta": 0,
+  "explicacion_es": "Cada año divides entre 1.04: $100 ÷ 1.04 tres veces seguidas deja $88.90. Perdiste 11.1% de poder de compra sin gastar un peso: la inflación también compone, en tu contra.",
+  "explicacion_en": "Each year you divide by 1.04: $100 ÷ 1.04 three times in a row leaves $88.90. You lost 11.1% of your purchasing power without spending a cent: inflation compounds too, against you."
  },
  "fecha": "2026-12-20",
  "hoy": {
-  "pregunta_es": "Si la inflación es de 4% anual durante 3 años seguidos, ¿cuánto poder de compra te queda de cada $100 que guardes hoy sin invertir?",
-  "pregunta_en": "If inflation runs at 4% a year for 3 straight years, how much purchasing power is left from every $100 you keep today without investing?",
-  "tema_es": "La inflación compone en silencio",
-  "tema_en": "Inflation compounds in silence",
+  "pregunta_es": "Si inviertes $1,000 al 8% anual y no lo tocas, ¿cuánto tienes en 10 años?",
+  "pregunta_en": "If you invest $1,000 at 8% a year and never touch it, how much do you have in 10 years?",
+  "tema_es": "El interés compuesto premia al que espera",
+  "tema_en": "Compound interest rewards those who wait",
   "opciones": [
    {
-    "es": "$88.90 — perdió 11.1% de poder de compra",
-    "en": "$88.90 — it lost 11.1% of its purchasing power"
+    "es": "$2,159 — el 8% se suma sobre un saldo que ya creció",
+    "en": "$2,159 — the 8% lands on a balance that already grew"
    },
    {
-    "es": "$88.00 — 4% por 3 años suma 12%",
-    "en": "$88.00 — 4% times 3 years adds up to 12%"
+    "es": "$1,800 — 8% por 10 años suma 80%",
+    "en": "$1,800 — 8% times 10 years adds up to 80%"
    },
    {
-    "es": "$96.00 — solo pierde el primer año",
-    "en": "$96.00 — it only loses the first year"
+    "es": "$1,080 — solo gana el primer año",
+    "en": "$1,080 — it only earns the first year"
    }
   ]
  },

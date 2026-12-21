@@ -20,6 +20,9 @@ novedad». Reglas:
    asentado = defecto; pasado el cierre con estado «abierta» =
    defecto; con resultado, `rango` debe ser uno de los ids.
 5. Bilingüe: todo texto visible trae su versión `*_en`.
+6. Anti-repetición: la pregunta de hoy != la de ayer (D4, 20 dic).
+7. Anti-mezcla: la explicación de ayer comparte vocabulario con su
+   propia pregunta (D3, 20 dic: venía pegada la de otro reto).
 """
 import json
 import sys
@@ -89,6 +92,26 @@ def validar(datos, ahora=None):
         for campo in ("explicacion_es", "explicacion_en"):
             if len(ay.get(campo) or "") > 240:
                 defectos.append(f"reto: ayer.{campo} pasa de 240 caracteres — la explicación va en ≤2 líneas")
+
+    # 6 · ANTI-REPETICIÓN (20 dic 2026, D4): la pregunta de hoy jamás
+    # es la misma que la de ayer — el 20 dic el reto «de hoy» repitió
+    # entero el de ayer y el lector jugó dos veces lo mismo.
+    if ay and hoy_bloque.get("pregunta_es") and        (hoy_bloque.get("pregunta_es") or "").strip() == (ay.get("pregunta_es") or "").strip():
+        defectos.append("reto: la pregunta de hoy REPITE la de ayer — el reto rota o no sale")
+    # 7 · ANTI-MEZCLA (20 dic 2026, D3): la explicación de ayer debe
+    # hablar de SU pregunta. El 20 dic la explicación era de otro
+    # reto (una comisión del 2%) pegada a la pregunta de inflación, y
+    # el índice «correcta» era el de ese otro reto. solape de
+    # vocabulario de contenido < 1 = párrafos mezclados.
+    if ay and ay.get("explicacion_es"):
+        import re as _re, unicodedata as _ud
+        def _cont(txt):
+            t = "".join(c for c in _ud.normalize("NFKD", (txt or "").lower()) if not _ud.combining(c))
+            stop = {"sobre", "veces", "tambien", "porque", "cuando", "donde", "tiene", "estar", "estos", "estas", "entre", "hasta", "desde", "seguido", "seguidos"}
+            return {w for w in _re.findall(r"[a-z]{5,}", t) if w not in stop}
+        base = _cont(ay.get("pregunta_es")) | _cont(ay.get("tema_es"))
+        if not (_cont(ay.get("explicacion_es")) & base):
+            defectos.append("reto: la explicación de ayer no comparte vocabulario con su pregunta — párrafos mezclados de otro reto")
 
     pr = datos.get("prediccion") or {}
     ops = pr.get("opciones") or []

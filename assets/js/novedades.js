@@ -104,7 +104,7 @@
     function pintarGlobo() {
       var n = noLeidas();
       globo.hidden = n === 0;
-      globo.textContent = n > 9 ? "9+" : String(n);
+      globo.textContent = String(n); // el globo dice el número exacto: «9+» contra «12 sin leer» era dos cuentas distintas en la misma campana (D18, 20 dic)
       btn.setAttribute("aria-label", n > 0 ? "Novedades: " + n + " sin leer" : "Novedades — lo nuevo del blog");
     }
     var ICONOS_CASA = { a: "ico-analisis", e: "ico-periodico", i: "ico-ingenio", o: "ico-opera", u: "ico-universo" };

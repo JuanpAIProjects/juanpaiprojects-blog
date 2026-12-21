@@ -128,6 +128,24 @@ def _traducir(titulo: str):
         return None
 
 
+def _traducir_es(titulo: str):
+    """Ruta inversa (EN->ES) por las mismas rutas gratuitas sin llave."""
+    q = urllib.parse.quote(titulo)
+    for host in ("translate.googleapis.com", "translate.google.com"):
+        try:
+            req = urllib.request.Request(
+                f"https://{host}/translate_a/single?client=gtx&sl=en&tl=es&dt=t&q={q}",
+                headers={"User-Agent": "Mozilla/5.0 (preguntale mt es)"})
+            with urllib.request.urlopen(req, timeout=15) as r:
+                d = json.loads(r.read())
+                t = "".join(x[0] for x in d[0] if x and x[0]).strip()
+                if t:
+                    return t
+        except Exception:
+            continue
+    return None
+
+
 def _titulo_en_pasa(original: str, traducido) -> bool:
     """Puerta de cifras: cada valor del original debe aparecer en la
     traducción, con UNA equivalencia de escala permitida — «$6,460
@@ -160,6 +178,11 @@ def main() -> int:
         cache_en = json.loads(ruta_cache.read_text(encoding="utf-8"))
     except Exception:
         cache_en = {}
+    ruta_cache_es = RAIZ / "preguntale-titulos-es.json"
+    try:
+        cache_es = json.loads(ruta_cache_es.read_text(encoding="utf-8"))
+    except Exception:
+        cache_es = {}
     entradas, omitidos = [], []
     for p in posts:
         if not isinstance(p, dict) or not p.get("url") or not p.get("titulo"):
@@ -190,7 +213,30 @@ def main() -> int:
                 titulo_en = candidato.strip()
                 cache_en[p["url"]] = titulo_en
             time.sleep(0.3)
+        # tituloEs (D14): si el título es inglés (sin palabras de
+        # función en español y con alguna en inglés), se genera su
+        # versión en español con caché, para que el matcher lo
+        # encuentre desde preguntas en español.
+        titulo_es = (p.get("titulo_es") or "").strip() or cache_es.get(p["url"])
+        if not titulo_es:
+            _lista = re.findall(r"[a-záéíóúñ]+", p["titulo"].lower())
+            _pal = set(_lista)
+            _es_stop = {"el", "la", "los", "las", "de", "del", "en", "y", "que", "con", "por", "para", "una", "un", "su", "al", "es", "se", "tras", "día", "hoy"}
+            _en_stop = {"the", "and", "of", "to", "for", "with", "your", "you", "how", "why", "what", "when", "from", "that", "this", "on", "effect", "compound"}
+            # Titulares mixtos («Compound Effect: mejorar 1%…»): la
+            # cabeza en inglés manda — si una de las 2 primeras
+            # palabras es inglesa y ninguna de las 3 primeras es de
+            # función en español, el título se indexa también en ES.
+            _cabeza_en = any(w in _en_stop for w in _lista[:2])
+            _cabeza_es = any(w in _es_stop for w in _lista[:3])
+            if (not (_pal & _es_stop) and (_pal & _en_stop)) or (_cabeza_en and not _cabeza_es):
+                cand_es = _traducir_es(p["titulo"])
+                if cand_es and cand_es.strip().lower() != p["titulo"].strip().lower():
+                    titulo_es = cand_es.strip()
+                    cache_es[p["url"]] = titulo_es
+                time.sleep(0.3)
         entradas.append({
+            "tituloEs": titulo_es or None,
             "serie": ("La Previa" if p.get("tipo") == "previa"
                       else (p.get("serie") or "")),
             "titulo": p["titulo"],
@@ -293,6 +339,7 @@ def main() -> int:
     destino = RAIZ / "preguntale-indice.json"
     destino.write_text(json.dumps(salida, ensure_ascii=False, indent=1), encoding="utf-8")
     ruta_cache.write_text(json.dumps(cache_en, ensure_ascii=False, indent=1), encoding="utf-8")
+    ruta_cache_es.write_text(json.dumps(cache_es, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"preguntale-indice.json: {len(entradas)} entradas, "
           f"{sum(len(e['fragmentos']) for e in entradas)} fragmentos, "
           f"{destino.stat().st_size} bytes; titulo_en: {con_en}/{len(entradas)} "

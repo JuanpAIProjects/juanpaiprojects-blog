@@ -19,6 +19,15 @@
     [/dato del (\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)/g, function (m, d, mes) { return "data as of " + MESES[mes] + " " + d; }],
     [/desde el (\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/g, function (m, d, mes, y) { return "since " + d + " " + MESES[mes] + " " + y; }],
     [/(\d{1,2}) de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de (\d{4})/g, function (m, d, mes, y) { return d + " " + MESES[mes] + " " + y; }],
+    // MEZCLA DE IDIOMA EN FECHAS (D19, 20 dic 2026): el día de la
+    // semana quedaba en español junto al mes ya traducido («sábado
+    // 19 December 2026») y el artículo quedaba colgando («El 20
+    // December 1990»). Día de semana completo y fecha con artículo
+    // se traducen como una sola pieza.
+    [/(lunes|martes|miércoles|jueves|viernes|sábado|domingo)(,)? (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/g, function (m, dia, coma, d, mes, y) { var DIAS = {lunes: "Monday", martes: "Tuesday", "miércoles": "Wednesday", jueves: "Thursday", viernes: "Friday", "sábado": "Saturday", domingo: "Sunday"}; return DIAS[dia] + ", " + mes + " " + d + ", " + y; }],
+    [/\bEl (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})/g, function (m, d, mes, y) { return mes + " " + d + ", " + y; }],
+    [/\b(lunes|martes|miércoles|jueves|viernes|sábado|domingo)\b/g, function (m, dia) { var DIAS = {lunes: "Monday", martes: "Tuesday", "miércoles": "Wednesday", jueves: "Thursday", viernes: "Friday", "sábado": "Saturday", domingo: "Sunday"}; return DIAS[dia]; }],
+    [/\b(Lunes|Martes|Miércoles|Jueves|Viernes|Sábado|Domingo)\b/g, function (m, dia) { var DIAS = {Lunes: "Monday", Martes: "Tuesday", "Miércoles": "Wednesday", Jueves: "Thursday", Viernes: "Friday", "Sábado": "Saturday", Domingo: "Sunday"}; return DIAS[dia]; }],
     [/cada medidor trae su propia hora y fuente/g, "each gauge carries its own time and source"],
     [/Ahora:/g, "Now:"],
     [/Nueva York/g, "New York"],

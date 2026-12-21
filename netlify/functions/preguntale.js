@@ -162,7 +162,12 @@ export function recuperar(indice, pregunta, maximo = 4) {
   if (!terminos.length || !indice || !Array.isArray(indice.entradas)) return [];
   const salida = [];
   for (const e of indice.entradas) {
-    const titulo = normalizar(e.titulo);
+    // tituloEs (D14, 20 dic 2026): los posts con título en inglés
+    // («Compound Effect: …») eran inencontrables en español: la
+    // pregunta «¿qué es el efecto compuesto?» no cruzaba ningún
+    // término del título y caía en «sin publicar» citando ese mismo
+    // post. El índice trae el título en español y se puntúa igual.
+    const titulo = normalizar(e.titulo + ' ' + (e.tituloEs || ''));
     const resumen = normalizar(e.resumen);
     let puntos = 0;
     let tituloHits = 0;

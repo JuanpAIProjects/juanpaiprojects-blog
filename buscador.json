@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-20",
- "total": 100,
+ "generado": "2026-12-21",
+ "total": 116,
  "entradas": [
   {
    "tipo": "Servicio",
@@ -207,6 +207,42 @@
   },
   {
    "tipo": "Sección",
+   "titulo": "JUANPERIODICO · EN VIVO: la parrilla del día en transmisión",
+   "resumen": "Lo que está saliendo ahora, lo que sigue hoy y lo que ya salió con su hora exacta, con los sellos vivos de cada superficie.",
+   "url": "en-vivo",
+   "problemas": [],
+   "palabras": "en vivo ahora sigue parrilla transmision horario salio hoy directo canal",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "JUANPERIODICO · Pregúntale: el periódico se deja interrogar",
+   "resumen": "Pregunta lo que sea: responde solo con lo que el periódico ya publicó, con su cita.",
+   "url": "preguntale",
+   "problemas": [],
+   "palabras": "preguntale pregunta interrogar archivo publicado cita respuesta",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "JUANPERIODICO · Datos abiertos: el blog en JSON",
+   "resumen": "Los datos públicos del blog como datos abiertos versionados: termómetros, movedoras, piezas e historias.",
+   "url": "datos-abiertos",
+   "problemas": [],
+   "palabras": "datos abiertos json api v1 termometros movedoras piezas historias",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
+   "titulo": "JUANPANALISIS · La Terminal: las 10 vigiladas en una pantalla",
+   "resumen": "Las 10 empresas vigiladas en una sola pantalla, con su precio, su variación y su examen.",
+   "url": "analisis/terminal",
+   "problemas": [],
+   "palabras": "terminal tickers empresas vigiladas precio examen pantalla",
+   "orden": 4
+  },
+  {
+   "tipo": "Sección",
    "titulo": "JUANPUNIVERSO · Todas las ediciones: los newsletters de la casa",
    "resumen": "Los cinco correos de la casa en un solo lugar: el diario, el de antes de la apertura, el semanal, el de noticias mayores y el análisis de la semana, cada uno con su archivo de ediciones.",
    "url": "universo/ediciones",
@@ -325,7 +361,7 @@
   {
    "tipo": "Herramienta",
    "titulo": "¿Cuántos meses aguantas?",
-   "resumen": "Tu runway: cuántos meses cubre tu efectivo con tu gasto neto, en tu casa o en tu negocio.",
+   "resumen": "Cuántos meses aguantas: cuánto tiempo cubre tu efectivo tu gasto neto, en tu casa o en tu negocio.",
    "url": "analisis/cuantos-meses-aguantas",
    "problemas": [],
    "palabras": " ¿cuantos meses aguantas?",
@@ -348,6 +384,204 @@
    "problemas": [],
    "palabras": " ¿esta cara o barata esta accion?",
    "orden": 2
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Duolingo, TikTok y Netflix: los 8 bucles que te hacen volver, diagramados",
+   "resumen": "Ocho aplicaciones, ocho diagramas propios: Duolingo sube un solo número, TikTok pesa tu tiempo de vista, Netflix elige por ti en el 80% de las horas y Candy Crush vende el casi. Qué mecanismo usa cada una y qué sí puede robar un negocio sin manipular.",
+   "url": "posts/2026-12-20-ocho-bucles-apps.html",
+   "problemas": [],
+   "palabras": "duolingo, tiktok netflix: bucles hacen volver, diagramados ocho aplicaciones, diagramas propios: duolingo sube solo numero, pesa tiempo vista, netflix elige horas candy crush vende casi. mecanismo cada puede robar negocio manipular. tecnologia",
+   "orden": 5,
+   "fecha": "2026-12-20",
+   "tema": "Tecnología"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Pregúntale al periódico: el archivo completo, respondiendo con citas",
+   "resumen": "Conoce JUANPAI, pieza 01 — PREGÚNTALE: pregunta lo que sea y la respuesta sale únicamente de lo ya publicado, con la pieza, su fecha y su enlace. Si un tema no está en el archivo, te lo dice tal cual. Con el recibo de dos preguntas reales hechas hoy.",
+   "url": "posts/2026-12-20-conoce-preguntale.html",
+   "problemas": [],
+   "palabras": "preguntale periodico: archivo completo, respondiendo citas conoce juanpai, pieza preguntale: pregunta respuesta sale unicamente publicado, pieza, fecha enlace. tema archivo, dice cual. recibo preguntas reales hechas hoy. ecosistema",
+   "orden": 5,
+   "fecha": "2026-12-20",
+   "tema": "El ecosistema"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Compound Effect: mejorar 1% al día te deja casi 38 veces mejor, no 1%",
+   "resumen": "El efecto compuesto explicado con su matemática: 1.01 elevado a 365 da 37.78, y 0.99 elevado a 365 deja 0.026. Qué significa, por qué funciona, cómo se ve aplicado y una sola acción para hoy. Pieza 01 de 20 de la serie de los lemas.",
+   "url": "posts/2026-12-20-compound-effect.html",
+   "problemas": [],
+   "palabras": "compound effect: mejorar deja casi veces mejor, efecto compuesto explicado matematica: 1.01 elevado 37.78, 0.99 0.026. significa, funciona, aplicado sola accion hoy. pieza serie lemas. motivacion",
+   "orden": 5,
+   "fecha": "2026-12-20",
+   "tema": "Motivación"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "7 lentes para leer una gráfica: AppLovin, de la base al retroceso",
+   "resumen": "Un solo precio, siete lecturas. AppLovin (APP) del 1 de mayo de 2025 al 13 de marzo de 2026: base plana de 8 semanas, ruptura de +12.0% el día de sus resultados, pico de $733.60 y retroceso de −50.0% — leídos con los mismos 7 lentes, con los números reales de esa gráfica.",
+   "url": "posts/2026-12-20-7-lentes-leer-una-grafica.html",
+   "problemas": [],
+   "palabras": "lentes leer grafica: applovin, base retroceso solo precio, siete lecturas. applovin (app) mayo 2025 marzo 2026: plana semanas, ruptura +12.0% resultados, pico $733.60 −50.0% leidos mismos lentes, numeros reales grafica. empresas mercados",
+   "orden": 5,
+   "fecha": "2026-12-20",
+   "tema": "Empresas y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Antes de la apertura: el PCE de noviembre sale el miércoles 23 y Anthropic entra mañana al Nasdaq-100",
+   "resumen": "Semana corta de Navidad: Anthropic entra mañana al Nasdaq-100, el PCE de noviembre sale el miércoles 23 a las 7:30 (octubre marcó 3.8% anual), Williams-Sonoma reporta ese día y la bolsa cierra el viernes 25.",
+   "url": "posts/2026-12-20-la-previa.html",
+   "problemas": [],
+   "palabras": "antes apertura: noviembre sale miercoles anthropic entra manana nasdaq-100 semana corta navidad: nasdaq-100, 7:30 (octubre marco 3.8% anual), williams-sonoma reporta bolsa cierra viernes economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-20",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Kodak inventó la cámara digital en 1975… y la escondió en un cajón",
+   "resumen": "Diciembre de 1975: Steven Sasson, de 25 años, construyó en Kodak la primera cámara digital — 3,6 kilos, 0,01 megapíxeles, 23 segundos por foto. Kodak la patentó en 1978 y la guardó: su negocio era el rollo. PASÓ ASÍ, episodio 2: el mecanismo caníbal, paso a paso.",
+   "url": "posts/2026-12-21-paso-asi-kodak.html",
+   "problemas": [],
+   "palabras": "kodak invento camara digital 1975… escondio cajon diciembre 1975: steven sasson, anos, construyo primera kilos, 0,01 megapixeles, segundos foto. patento 1978 guardo: negocio rollo. paso asi, episodio mecanismo canibal, paso. historias",
+   "orden": 5,
+   "fecha": "2026-12-21",
+   "tema": "Historias"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Victor Lustig, el hombre que «vendió» la Torre Eiffel… una sola vez",
+   "resumen": "París, 1925: un impostor se hizo pasar por funcionario, reunió en secreto a los chatarreros de la ciudad y le vendió a André Poisson 7,000 toneladas de metal que no eran suyas. PASÓ ASÍ, episodio 1: la historia completa paso a paso — y la corrección del mito de que la vendió dos veces.",
+   "url": "posts/2026-12-19-paso-asi-victor-lustig.html",
+   "problemas": [],
+   "palabras": "victor lustig, hombre «vendio» torre eiffel… sola paris, 1925: impostor hizo pasar funcionario, reunio secreto chatarreros ciudad vendio andre poisson 7,000 toneladas metal eran suyas. paso asi, episodio historia completa correccion mito veces. historias",
+   "orden": 5,
+   "fecha": "2026-12-19",
+   "tema": "Historias"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Japón sube su tasa a 1.5%, su nivel más alto en 31 años: el mapa del dinero se partió en tres",
+   "resumen": "El Banco de Japón subió su tasa 25 puntos base, a 1.5%, con votación de 7 a 2: es su tercera alza del año y su nivel más alto desde 1995. En la misma semana Europa se dividió (su banco central subió y el de Inglaterra mantuvo) y el mercado ya puso precio a la decisión de la Reserva Federal del 27 de enero.",
+   "url": "posts/2026-12-19-japon-sube-tasa-1-5.html",
+   "problemas": [],
+   "palabras": "japon sube tasa 1.5%, nivel alto anos: mapa dinero partio tres banco subio puntos base, votacion tercera alza 1995. misma semana europa dividio central inglaterra mantuvo) mercado puso precio decision reserva federal enero. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-19",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Antes de la apertura: la inflación PCE de noviembre sale el miércoles 23 y Williams-Sonoma reporta ese día",
+   "resumen": "Semana corta de Navidad: el PCE de noviembre sale el miércoles 23 a las 7:30 (octubre marcó 3.8% anual), Williams-Sonoma reporta ese día con $3,030 millones esperados y la bolsa cierra el viernes 25.",
+   "url": "posts/2026-12-19-la-previa.html",
+   "problemas": [],
+   "palabras": "antes apertura: inflacion noviembre sale miercoles williams-sonoma reporta semana corta navidad: 7:30 (octubre marco 3.8% anual), $3,030 millones esperados bolsa cierra viernes economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-19",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Micron batió todo y cae −9%: el mercado ya no paga el récord, paga el ritmo",
+   "resumen": "Micron reportó ingresos récord de US$63,613 millones (+366% anual), US$39.93 por acción contra US$39.39 esperados y guía de US$68,000 millones, sobre el consenso — y hoy cae −9.15%. El veredicto con la tabla de ayer ya llena: guía por poco, ritmo a la mitad y el piso del rango bajo lo esperado.",
+   "url": "posts/2026-12-18-micron-batio-todo-cae.html",
+   "problemas": [],
+   "palabras": "micron batio −9%: mercado paga record, ritmo reporto ingresos record us$63,613 millones (+366% anual), us$39.93 accion us$39.39 esperados guia us$68,000 millones, consenso −9.15%. veredicto tabla ayer llena: poco, mitad piso rango bajo esperado. empresas mercados",
+   "orden": 5,
+   "fecha": "2026-12-18",
+   "tema": "Empresas y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Antes de la apertura: Carnival reporta hoy antes de la apertura con $6,460 millones esperados en ingresos",
+   "resumen": "Carnival reporta hoy antes de la apertura con $6,460 millones esperados en ingresos (consenso de Finnhub); Darden — la dueña de Olive Garden —: utilidad 3.2% bajo el consenso, pero ventas sobre lo esperado y guía al alza; Micron superó su consenso anoche.",
+   "url": "posts/2026-12-18-la-previa.html",
+   "problemas": [],
+   "palabras": "antes apertura: carnival reporta apertura $6,460 millones esperados ingresos (consenso finnhub); darden duena olive garden utilidad 3.2% bajo consenso, ventas esperado guia alza; micron supero consenso anoche. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-18",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Micron reporta esta noche: la memoria de la IA pasa su examen",
+   "resumen": "Micron reporta hoy tras el cierre regular (15:00, hora de México): el consenso espera US$39.39 por acción e ingresos de US$63,849 millones. La guía de esta noche es el examen físico de la IA: mandan la guía del próximo trimestre, los precios de la HBM y los planes de compra de los centros de datos.",
+   "url": "posts/2026-12-17-micron-reporta-esta-noche.html",
+   "problemas": [],
+   "palabras": "micron reporta noche: memoria pasa examen cierre regular (15:00, hora mexico): consenso espera us$39.39 accion ingresos us$63,849 millones. guia noche fisico mandan proximo trimestre, precios planes compra centros datos. empresas mercados",
+   "orden": 5,
+   "fecha": "2026-12-17",
+   "tema": "Empresas y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Micron reportó récord: $63,610 millones… y cayó 7.7% tras el cierre",
+   "resumen": "Micron reportó ingresos récord de $63,610 millones, arriba de su propia guía y del consenso, con ganancia ajustada de $39.93 por acción y guía de $68,000 millones; aun así cayó 7.7% tras el cierre, porque la vara optimista era de ~$70,000 millones. Qué pasó, por qué importa y qué vigilar.",
+   "url": "posts/2026-12-17-micron-resultado-record.html",
+   "problemas": [],
+   "palabras": "micron reporto record: $63,610 millones… cayo 7.7% cierre ingresos record millones, arriba propia guia consenso, ganancia ajustada $39.93 accion $68,000 millones; cierre, porque vara optimista ~$70,000 millones. paso, importa vigilar. empresas mercados",
+   "orden": 5,
+   "fecha": "2026-12-17",
+   "tema": "Empresas y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Antes de la apertura: Micron reporta hoy tras el cierre regular con $63,849 millones esperados en ingresos",
+   "resumen": "Micron reporta hoy tras el cierre regular (15:00, hora de México): el mercado espera $63,849 millones en ingresos y 39.39 por acción. Accenture ya superó su consenso antes de la apertura y el termómetro de la Fed de enero cotiza 79% en Kalshi y 78.5% en Polymarket a otra alza.",
+   "url": "posts/2026-12-17-la-previa.html",
+   "problemas": [],
+   "palabras": "antes apertura: micron reporta cierre regular $63,849 millones esperados ingresos (15:00, hora mexico): mercado espera 39.39 accion. accenture supero consenso apertura termometro enero cotiza kalshi 78.5% polymarket otra alza. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-17",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Ventas minoristas de EE. UU.: el 0.0% que esconde un consumidor que sigue gastando",
+   "resumen": "Ventas minoristas de Estados Unidos noviembre: el titular salió en 0.0% (US$748,700 millones), pero el grupo de control — el que alimenta el PIB — subió 0.7%, el doble de lo esperado. El freno fue uno solo: la gasolina, −5.3%.",
+   "url": "posts/2026-12-16-ventas-minoristas-0-cero.html",
+   "problemas": [],
+   "palabras": "ventas minoristas uu.: 0.0% esconde consumidor sigue gastando estados unidos noviembre: titular salio (us$748,700 millones), grupo control alimenta subio 0.7%, doble esperado. freno solo: gasolina, −5.3%. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-16",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Cómo leer los resultados trimestrales de una empresa sin ser analista",
+   "resumen": "Cómo leer resultados trimestrales de una empresa: qué se esperaba, qué salió y qué dijo la guía. La plantilla de tres líneas aplicada al reporte de Micron de mañana, sin ser analista.",
+   "url": "posts/2026-12-16-como-leer-resultados-trimestrales.html",
+   "problemas": [],
+   "palabras": "leer resultados trimestrales empresa analista empresa: esperaba, salio dijo guia. plantilla tres lineas aplicada reporte micron manana, analista. empresas mercados",
+   "orden": 5,
+   "fecha": "2026-12-16",
+   "tema": "Empresas y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "Antes de la apertura: Las ventas minoristas de noviembre salen hoy a las 7:30 de la mañana; Nike reporta tras el cierre regular con 0.39 por acción esperados",
+   "resumen": "Las ventas minoristas de noviembre salen hoy a las 7:30 am con consenso plano; Nike reporta tras el cierre regular (0.39 por acción esperados) y el termómetro de la Fed de enero cotiza 79% en Kalshi y 76.5% en Polymarket a otra alza.",
+   "url": "posts/2026-12-16-la-previa.html",
+   "problemas": [],
+   "palabras": "antes apertura: ventas minoristas noviembre salen 7:30 manana; nike reporta cierre regular 0.39 accion esperados consenso plano; (0.39 esperados) termometro enero cotiza kalshi 76.5% polymarket otra alza. economia mercados",
+   "orden": 5,
+   "fecha": "2026-12-16",
+   "tema": "Economía y mercados"
+  },
+  {
+   "tipo": "Artículo",
+   "titulo": "AppLovin ofrece comprar Criteo por US$27.50 por acción, en efectivo",
+   "resumen": "AppLovin presentó hoy una oferta vinculante para comprar Criteo por US$27.50 por acción en efectivo: unos US$1,500 millones en total, pagados con su propia caja. Todavía no es una compra cerrada: Criteo decide si acepta. Qué pasó, por qué importa y qué vigilar.",
+   "url": "posts/2026-12-16-applovin-ofrece-comprar-criteo.html",
+   "problemas": [],
+   "palabras": "applovin ofrece comprar criteo us$27.50 accion, efectivo presento oferta vinculante accion efectivo: unos us$1,500 millones total, pagados propia caja. todavia compra cerrada: decide acepta. paso, importa vigilar. empresas mercados",
+   "orden": 5,
+   "fecha": "2026-12-16",
+   "tema": "Empresas y mercados"
   },
   {
    "tipo": "Artículo",
@@ -1007,66 +1241,6 @@
    "palabras": "jueves sale bolsa. contestador todavia suena 1998 anthropic, empresa detras claude, hace salida bolsa grande historia. negocio puede sonar 2026 cinco minutos, gratis: buzon hecho google studio prompt exacto escribir guion. aplicada",
    "orden": 5,
    "fecha": "2026-11-15",
-   "tema": "IA aplicada"
-  },
-  {
-   "tipo": "Sección",
-   "orden": 4,
-   "url": "en-vivo",
-   "titulo": "JUANPERIODICO · EN VIVO: la parrilla del día en transmisión",
-   "resumen": "Lo que está saliendo ahora, lo que sigue hoy y lo que ya salió con su hora exacta, con los sellos vivos de cada superficie.",
-   "problemas": [],
-   "palabras": "en vivo ahora sigue parrilla transmision horario salio hoy directo canal"
-  },
-  {
-   "tipo": "Sección",
-   "orden": 4,
-   "url": "preguntale",
-   "titulo": "JUANPERIODICO · Pregúntale: el periódico se deja interrogar",
-   "resumen": "Pregunta lo que sea: responde solo con lo que el periódico ya publicó, con su cita.",
-   "problemas": [],
-   "palabras": "preguntale pregunta interrogar archivo publicado cita respuesta"
-  },
-  {
-   "tipo": "Sección",
-   "orden": 4,
-   "url": "datos-abiertos",
-   "titulo": "JUANPERIODICO · Datos abiertos: el blog en JSON",
-   "resumen": "Los datos públicos del blog como datos abiertos versionados: termómetros, movedoras, piezas e historias.",
-   "problemas": [],
-   "palabras": "datos abiertos json api v1 termometros movedoras piezas historias"
-  },
-  {
-   "tipo": "Sección",
-   "orden": 4,
-   "url": "analisis/terminal",
-   "titulo": "JUANPANALISIS · La Terminal: las 10 vigiladas en una pantalla",
-   "resumen": "Las 10 empresas vigiladas en una sola pantalla, con su precio, su variación y su examen.",
-   "problemas": [],
-   "palabras": "terminal tickers empresas vigiladas precio examen pantalla"
-  },
-  {
-   "tipo": "Guía",
-   "titulo": "Guía del trading 23/5: el nuevo horario de la bolsa de EE. UU.",
-   "resumen": "El mapa completo y permanente del trading 23/5: la sesión nocturna, la fecha de operación que cambia a las 21:00 ET, las bandas de la noche y lo que no cambia.",
-   "url": "guia-trading-23-5",
-   "problemas": [],
-   "palabras": "guia trading 23/5 horario bolsa estados unidos sesion nocturna nyse arca bandas noche operar mientras duermes",
-   "orden": 5,
-   "fecha": "2026-12-07",
-   "tema": "Economía y mercados"
-  },
-  {
-   "tipo": "Quiz",
-   "titulo": "¿Tu proyecto podría marchar solo?",
-   "resumen": "El quiz de JUANPINGENIO que mide, pieza por pieza, qué tan cerca está tu proyecto de operar sin ti.",
-   "url": "ingenio/quiz-corre-solo",
-   "problemas": [
-    "quiero que mi proyecto opere solo"
-   ],
-   "palabras": "quiz proyecto marchar solo automatizar operar sin ti ingenio",
-   "orden": 5,
-   "fecha": "2026-11-20",
    "tema": "IA aplicada"
   }
  ]
