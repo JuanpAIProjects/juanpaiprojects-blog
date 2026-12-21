@@ -144,6 +144,19 @@ if posts is not None and html_pa is not None:
                   and (not p.get("estreno") or f"{p['estreno']}" <= hoy_str)]
     if not estrenados:
         criticos.append("PASÓ ASÍ: ningún episodio estrenado en posts.json — la página pintaría vacía")
+# P2 — ESTRENO = FECHA DEL POST (20 dic 2026): la tarjeta del
+# episodio de Victor Lustig decía 20 dic porque su campo «estreno»
+# (20) no era su fecha (19, la del slug y la del propio post): la
+# tarjeta imprime «estreno» y el lector ve otra fecha que la del
+# episodio. En esta serie el estreno ES el día de publicación
+# (19:30 de su fecha): estreno != fecha en un episodio = CRÍTICO.
+if isinstance(posts, list):
+    for _p in posts:
+        if _p.get("serie") == "PASÓ ASÍ" and _p.get("estreno") and _p.get("fecha") \
+                and _p["estreno"] != _p["fecha"]:
+            criticos.append(
+                f"PASÓ ASÍ: estreno ({_p['estreno']}) != fecha ({_p['fecha']}) "
+                f"en {_p.get('url')!r} — la tarjeta fecharía mal el episodio")
     if "paso-asi" not in html_pa and "PASÓ ASÍ" not in html_pa:
         criticos.append("PASÓ ASÍ: la página servida no se reconoce (sin su marca)")
 if html_pa is not None:

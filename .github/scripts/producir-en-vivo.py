@@ -182,6 +182,27 @@ def main():
                 if post.get(campo):
                     item[campo] = post[campo]
         ya.append(item)
+    # HORA DEL POST DEL DÍA = SU BITÁCORA (E3, 20 dic 2026): la
+    # línea llegó a firmar el post del día a las 16:35 cuando su
+    # Bitácora — el registro de publicación de la casa — dice
+    # 11:35. La hora de novedades.json es una captura a mano y ya
+    # demostró que puede venir corrida; la Bitácora del post
+    # (bitacora-hoy.json, con su entrada «Se publicó…») manda:
+    # si difieren, entra la de la Bitácora y la corrección queda
+    # asentada en el recibo de salud de esta corrida.
+    bit = leer("bitacora-hoy.json") or {}
+    if bit.get("fecha") == hoy and bit.get("post_url"):
+        hora_bit = None
+        for be in bit.get("entradas", []):
+            if str(be.get("texto", "")).startswith("Se publicó"):
+                hora_bit = be.get("hora")
+        if hora_bit:
+            for item in ya:
+                if (item.get("url") or "").lstrip("/") == \
+                        bit["post_url"].lstrip("/") and item["hora"] != hora_bit:
+                    salud["recibos"]["hora_corregida_bitacora"] = \
+                        f"{item['titulo'][:40]}: {item['hora']} -> {hora_bit}"
+                    item["hora"] = hora_bit
     ya.sort(key=lambda x: x["hora"])
     salud["recibos"]["ya_salio"] = len(ya)
 
@@ -262,9 +283,15 @@ def main():
                     {"titulo": cand.get("titulo"), "tema": tema,
                      "motivo": f"anuncia un evento futuro ({_fut}): vive en la agenda, no en la línea de hoy"})
             elif titulo_editorial_es(cand.get("titulo")):
+                # ETIQUETA CON EL MEDIO (E5, 20 dic 2026): la pieza
+                # trae su fuente («fuente»: El Financiero, BBC…) y la
+                # línea la nombra — «Hoy en…» a secas no dice de dónde
+                # salió la pieza y el lector no puede ponderarla.
+                _med = (cand.get("fuente") or "").strip()
                 linea.append({"hora": cand["hora"],
                               "titulo": cand["titulo"], "url": cand.get("url") or "/#mosaico",
-                              "fuente": "Hoy en…", "fuente_en": "Today in…"})
+                              "fuente": ("Hoy en… · " + _med) if _med else "Hoy en…",
+                              "fuente_en": ("Today in… · " + _med) if _med else "Today in…"})
             else:
                 rechazadas.append(
                     {"titulo": cand.get("titulo"), "tema": tema,

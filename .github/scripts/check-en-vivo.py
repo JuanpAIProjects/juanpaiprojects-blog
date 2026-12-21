@@ -107,16 +107,7 @@ for l in d.get("linea", []):
                "pone", "trae", "lleva", "cambia", "mueve", "queda", "sigue",
                "vuelve", "pasa", "cobra", "paga", "vende", "compra", "suma")
     _tl = " " + (l.get("titulo") or "").lower() + " "
-    # Flexión verbal (20 dic 22:46): la lista sola dejó fuera un
-    # titular legítimo («…demandan a Trump por renombrar…»: ni
-    # «demandan» ni el infinitivo «renombrar» estaban en la lista)
-    # y la corrida entera cayó por un falso positivo. Además de la
-    # lista, cuenta como verbo un infinitivo (-ar/-er/-ir) o una
-    # 3.ª persona plural (-an/-en) de 6+ letras en el titular.
-    _flex = any(_re.search(r"(ar|er|ir)$", w) or
-                (len(w) >= 6 and _re.search(r"(an|en)$", w))
-                for w in _re.findall(r"[a-záéíóúñ]+", _tl))
-    if not any(v in _tl for v in _VERBOS) and not _flex:
+    if not any(v in _tl for v in _VERBOS):
         errores.append(f"línea con titular-fragmento (sin verbo): {l.get('titulo')!r}")
 for l in d.get("linea", []):
     if not _es_editorial(l.get("titulo")):
@@ -127,6 +118,34 @@ for l in d.get("linea", []):
                        f"{l.get('titulo')!r} — lo futuro vive en la agenda")
 if "linea" not in d:
     errores.append("falta la clave linea")
+
+# E3 — LA HORA DEL POST DEL DÍA ES LA DE SU BITÁCORA (20 dic 2026):
+# la línea firmó el post del día a las 16:35 cuando su Bitácora
+# dice 11:35. Si bitacora-hoy.json trae el post del día con su
+# entrada «Se publicó…», toda aparición de ese post en en-vivo.json
+# (ahora, ya_salio y linea) lleva ESA hora; otra = FALLA.
+import json as _json, pathlib as _pl
+_bit_p = _pl.Path(__file__).resolve().parents[2] / "bitacora-hoy.json"
+try:
+    _bit = _json.loads(_bit_p.read_text(encoding="utf-8"))
+except Exception:
+    _bit = {}
+if _bit.get("fecha") == d.get("fecha") and _bit.get("post_url"):
+    _hb = None
+    for _be in _bit.get("entradas", []):
+        if str(_be.get("texto", "")).startswith("Se publicó"):
+            _hb = _be.get("hora")
+    if _hb:
+        _url_bit = _bit["post_url"].lstrip("/")
+        _focos = []
+        if d.get("ahora"):
+            _focos.append(d["ahora"])
+        _focos += d.get("ya_salio", []) + d.get("linea", [])
+        for _it in _focos:
+            if (_it.get("url") or "").lstrip("/") == _url_bit and _it.get("hora") != _hb:
+                errores.append(
+                    f"hora del post del día distinta de su Bitácora: "
+                    f"{_it.get('hora')} != {_hb} ({_it.get('titulo')!r})")
 
 if errores:
     print("check-en-vivo: FALLA")

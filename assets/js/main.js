@@ -1342,6 +1342,18 @@
     eps.sort(function (a, b) { return String(b.estreno || b.fecha || "").localeCompare(String(a.estreno || a.fecha || "")); });
     if (!eps.length) { lista.innerHTML = ""; if (vacio) vacio.hidden = false; return; }
     if (vacio) vacio.hidden = true;
+    // CONTEO A LA VISTA (P1, 20 dic 2026): la página se titula
+    // «todos los episodios» y con UN solo episodio estrenado eso
+    // promete un archivo que no existe. La cuenta real va arriba
+    // de la lista, en los dos idiomas: «1 episodio estrenado» —
+    // el archivo se nombra cuando la cuenta lo sostiene.
+    var conteo = document.getElementById("paso-asi-conteo");
+    if (conteo) {
+      conteo.innerHTML = eps.length === 1
+        ? '<span class="lg-es">1 episodio estrenado</span><span class="lg-en">1 episode released</span>'
+        : '<span class="lg-es">' + eps.length + ' episodios estrenados</span><span class="lg-en">' + eps.length + ' episodes released</span>';
+      conteo.hidden = false;
+    }
     lista.innerHTML = eps.map(function (p) {
       var fp = partirFecha(p.estreno || p.fecha);
       var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");

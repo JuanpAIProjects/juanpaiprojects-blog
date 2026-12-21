@@ -64,6 +64,7 @@
   }
 
   function pintar(d) {
+    ultimoD = d;
     var ahora = horaMX();
     var ya = (d.ya_salio || []).filter(function (i) {
       if (i.hora > ahora) return false;
@@ -197,9 +198,22 @@
       lineas.push(l); pintarTimeline();
     }
     function cargarVivo(nombre) {
-      return cargar(RAW.replace("en-vivo.json", nombre))
-        .catch(function () { return cargar(nombre); });
+      // MISMO ORDEN QUE EL DOCUMENTO BASE (E3, 20 dic 2026): la
+      // copia del sitio primero y el crudo del repo de respaldo.
+      // Antes las fusiones iban crudo-primero y la base local:
+      // dos orígenes con cachés distintos componían líneas
+      // distintas entre visitas cercanas (entradas que aparecían
+      // y desaparecían sin que el dato cambiara).
+      return cargar(nombre)
+        .catch(function () { return cargar(RAW.replace("en-vivo.json", nombre)); });
     }
+    // FUENTE ÚNICA (E3): si el productor ya armó la línea
+    // (d.linea), el cliente NO vuelve a fusionar las mismas
+    // fuentes por su cuenta — esa doble fusión era la que metía
+    // duplicados y versiones encontradas de la misma pieza. La
+    // fusión en cliente queda solo como respaldo, para cuando
+    // en-vivo.json llegue sin línea.
+    if (!d.linea || !d.linea.length) {
     cargarVivo("ultima-hora.json").then(function (u) {
       if (u && u.fecha === d.fecha && u.hora && u.titulo) {
         sumarLinea({ hora: u.hora, titulo: u.titulo, url: u.url || "", fuente: t("Última hora", "Breaking") });
@@ -212,7 +226,9 @@
         if (!ps.length) return;
         ps.sort(function (a, b) { return a.hora < b.hora ? 1 : -1; });
         if (esValido(ps[0].titulo)) {
-          sumarLinea({ hora: ps[0].hora, titulo: ps[0].titulo, url: "/#mosaico", fuente: t("Hoy en…", "Today in…") });
+          var med = (ps[0].fuente || "").trim();
+          sumarLinea({ hora: ps[0].hora, titulo: ps[0].titulo, url: "/#mosaico",
+            fuente: med ? t("Hoy en… · ", "Today in… · ") + med : t("Hoy en…", "Today in…") });
         }
       });
     }).catch(function () {});
@@ -221,12 +237,15 @@
       var txt = m.items.slice(0, 3).map(function (i) { return i.etiqueta + " " + i.valor; }).join(" · ");
       sumarLinea({ hora: m.hora || "", titulo: t("Mercados: ", "Markets: ") + txt, url: "/#mercados-hoy", fuente: t("Mercados", "Markets") });
     }).catch(function () {});
+    }
 
     var gen = document.getElementById("ev-generado");
-    if (gen && d.generado) {
+    function pintarSello() {
+    var genD = (ultimoD && ultimoD.generado) ? ultimoD : d;
+    if (gen && genD.generado) {
       /* Sello HUMANO (defecto (b)): «hoy, 19:07 · hace 12 min» —
          jamás el ISO crudo frente al lector. */
-      var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(d.generado);
+      var m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(genD.generado);
       if (m) {
         var hoyMX = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Mexico_City" }));
         var esHoy = Number(m[1]) === hoyMX.getFullYear() && Number(m[2]) === hoyMX.getMonth() + 1 && Number(m[3]) === hoyMX.getDate();
@@ -246,6 +265,14 @@
         gen.textContent = t("Parrilla actualizada", "Schedule updated");
       }
     }
+    }
+    pintarSello();
+    // EL SELLO AVANZA (E6, 20 dic 2026): «hace 2 min» quedaba
+    // congelado en pantalla abierta porque se calculaba una sola
+    // vez al pintar. Se recalcula cada minuto, sin recargar nada.
+    if (!pintar._selloTimer) {
+      pintar._selloTimer = setInterval(pintarSello, 60000);
+    }
   }
 
   function cargar(url) {
@@ -253,6 +280,20 @@
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
     });
+  }
+
+  var ultimoGenerado = null;
+  var ultimoD = null;
+  function refrescar() {
+    // RELECTURA SUAVE (E6): con la página abierta, la parrilla se
+    // relee cada 5 minutos y solo se repinta si el productor ya
+    // generó una versión nueva — EN VIVO deja de ser una foto.
+    cargar("en-vivo.json").then(function (d2) {
+      if (d2 && d2.generado && d2.generado !== ultimoGenerado) {
+        ultimoGenerado = d2.generado;
+        pintar(d2);
+      }
+    }).catch(function () {});
   }
 
   function iniciar() {
@@ -264,7 +305,11 @@
        (byte a byte idéntica a la del repo) y viaja por el mismo
        origen: manda ella; el crudo del repo queda de respaldo. */
     cargar("en-vivo.json").catch(function () { return cargar(RAW); })
-      .then(pintar)
+      .then(function (d) {
+        ultimoGenerado = d && d.generado;
+        pintar(d);
+        setInterval(refrescar, 300000);
+      })
       .catch(function () {
         var el = document.getElementById("ev-yasalio");
         if (el) el.innerHTML = '<p class="ev-texto">' +

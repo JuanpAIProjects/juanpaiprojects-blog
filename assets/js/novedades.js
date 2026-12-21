@@ -120,6 +120,15 @@
       var c = casaDeUrl(url);
       return '<svg class="icono-casa" style="--casa-txt:var(--casa-' + c + '-txt)" aria-hidden="true" focusable="false"><use href="#' + ICONOS_CASA[c] + '"></use></svg>';
     }
+    // SELLO HUMANO (E7, 20 dic 2026): el panel firmaba en ISO
+    // crudo («al 2026-12-20 11:35», y cada entrada «2026-12-18»)
+    // frente al lector. La casa firma en humano: «20 dic 2026».
+    var MESES_NOV = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+    function fechaHumana(iso) {
+      var m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}:\d{2}))?/.exec(String(iso || ""));
+      if (!m) return String(iso || "");
+      return Number(m[3]) + " " + MESES_NOV[Number(m[2]) - 1] + " " + m[1] + (m[4] ? " · " + m[4] : "");
+    }
     function pintarLista() {
       var lista = panel.querySelector(".nov-lista");
       var sello = panel.querySelector(".nov-panel-sello");
@@ -127,7 +136,7 @@
         lista.innerHTML = '<p class="nov-vacio">Todavía no hay novedades por aquí.</p>';
         return;
       }
-      if (entradas[0] && entradas[0].__actualizado) sello.textContent = "· al " + entradas[0].__actualizado;
+      if (entradas[0] && entradas[0].__actualizado) sello.textContent = "· al " + fechaHumana(entradas[0].__actualizado);
       var v = leidas();
       lista.innerHTML = entradas.map(function (e) {
         var nueva = v.indexOf(e.id) < 0;
@@ -135,7 +144,7 @@
           '<span class="nov-tipo nov-tipo-' + esc(e.tipo || "post") + '">' + iconoCasa(e.url) + esc(ETIQUETAS[e.tipo] || "Novedad") + "</span>" +
           '<span class="nov-item-titulo">' + esc(e.titulo) + "</span>" +
           (e.texto ? '<span class="nov-item-texto">' + esc(e.texto) + "</span>" : "") +
-          '<span class="nov-item-fecha">' + esc(e.fecha || "") + (e.hora ? " · " + esc(e.hora) : "") + "</span></a>";
+          '<span class="nov-item-fecha">' + esc(fechaHumana(e.fecha || "")) + (e.hora ? " · " + esc(e.hora) : "") + "</span></a>";
       }).join("");
     }
     function marcarLeidas() {
