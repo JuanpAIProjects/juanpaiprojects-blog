@@ -2440,6 +2440,15 @@
             // Valor = fila deformada (fila única, 13 dic 2026).
             var mn = nivelTxt.match(/^([+−-]?\d+(?:[.,]\d+)?\s*(?:%|pp))\s*(.*)$/);
             if (mn) { variacion = mn[1]; if (mn[2]) resto.push(mn[2]); }
+            else {
+              // El «nivel» es un nivel pelado con sufijo («$748,220 M»
+              // de Ventas minoristas): no trae variación propia, así
+              // que ÉL es el Valor y la variación ya capturada se
+              // queda sola en su columna. Sin esta rama, Valor y
+              // Variación pintaban la misma cifra («+0.2% en el mes»
+              // dos veces) y el nivel jamás se veía (D8, 20 dic 2026).
+              val = nivelTxt;
+            }
           } else { var mf = String(i.fuente || "").match(/(\$?[\d.,]+)\s+contra/); val = mf ? mf[1] : "—"; }
         }
         var ctx = resto.join(" · ");
