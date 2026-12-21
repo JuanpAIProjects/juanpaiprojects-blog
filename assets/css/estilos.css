@@ -366,7 +366,10 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 /* ---------- Hero ---------- */
 
 .hero {
-  padding: 5rem 0 3.6rem;
+  /* A3/O5 (20 dic 2026): los héroes cortos de las casas quedaban
+     con el tercio inferior vacío — el aire vertical baja en todo
+     el sitio (la regla ≤900 ya vivía en estos valores). */
+  padding: 3.4rem 0 2.2rem;
   /* Fondo ÚNICO y plano: la crema de la casa, sin ninguna capa
      decorativa detrás del texto. Corrección del 2 dic 2026: los
      dos velos radial-gradient que vivían aquí (verde 10% y coral
@@ -1016,6 +1019,7 @@ p:has(> .boton) { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: cent
 .recibo-tabla { border-collapse: collapse; width: 100%; overflow-wrap: break-word; }
 .recibo-tabla th, .recibo-tabla td { overflow-wrap: break-word; }
 @media (max-width: 620px) {
+  .hero { padding: 2.2rem 0 1.6rem; }
   /* D29 (20 dic 2026): el indicador del hojeo no se parte en dos
      líneas («Page 1 / OF 8») y los Detalle no desbordan su tarjeta. */
   .hojeo-txt { white-space: nowrap; }
