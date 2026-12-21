@@ -321,6 +321,15 @@
     [/Última hora/g, "Breaking"],
     [/Por qué hoy/g, "Why today"],
     [/Cerrar el detalle/g, "Close details"],
+    // D33 ESPEJO EN (21 dic 2026): la regla corta de abajo quedó
+    // escrita para la línea vieja del score («· score de la
+    // casa») y la línea nueva con gloss («· el score de la casa:
+    // volumen relativo…») ya no le hacía match: en EN la línea
+    // entera quedaba en español o, con el pintor viejo en caché,
+    // se veía cortada sin gloss. La frase completa va primero
+    // (las completas ganan a las parciales) y traduce el gloss
+    // entero; la corta queda de respaldo para la forma vieja.
+    [/Relevancia (\d+)\/100 · el score de la casa: volumen relativo, movimiento del día y volumen total en una sola cifra \(la fórmula completa, en Así verificamos\)/g, function (m, n) { return "Relevance " + n + "/100 · the house score: relative volume, the day's move and total volume in a single figure (the full formula, in How we verify)"; }],
     [/Relevancia (\d+)\/100 · score de la casa/g, function (m, n) { return "Relevance " + n + "/100 · house score"; }],
     [/Volumen de la sesión:/g, "Session volume:"],
     [/× su promedio de 20 días/g, "× its 20-day average"],
