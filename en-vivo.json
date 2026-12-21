@@ -1,20 +1,9 @@
 {
  "version": "1",
- "fecha": "2026-12-20",
- "generado": "2026-12-20 23:54",
+ "fecha": "2026-12-21",
+ "generado": "2026-12-21 06:33",
  "zona": "America/Mexico_City",
- "ahora": {
-  "hora": "11:35",
-  "titulo": "Compound Effect: mejorar 1% al día te deja casi 38 veces mejor, no 1%",
-  "texto": "Estrena la serie de los 20 lemas: mejorar 1% al día por un año es ×37.78, no +1%. La matemática completa, la tabla día por día y una sola acción para hoy.",
-  "url": "posts/2026-12-20-compound-effect.html",
-  "tipo": "post",
-  "audio": "assets/audio/2026-12-20-compound-effect.mp3",
-  "video": "assets/video/2026-12-20-compound-effect.mp4",
-  "videoCover": "assets/video/2026-12-20-compound-effect-cover.jpg",
-  "serie": "Tus lemas, en serio",
-  "tema": "Motivación"
- },
+ "ahora": null,
  "sigue": [
   {
    "id": "previa",
@@ -23,8 +12,7 @@
    "titulo_en": "The Preview",
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
-   "estado": "publicado",
-   "url": "posts/2026-12-20-la-previa.html"
+   "estado": "proximo"
   },
   {
    "id": "post",
@@ -33,6 +21,15 @@
    "titulo_en": "The post of the day",
    "detalle": "La historia principal del día, a fondo.",
    "detalle_en": "The day's main story, in depth.",
+   "estado": "proximo"
+  },
+  {
+   "id": "cierre",
+   "hora": "18:00",
+   "titulo": "El cierre",
+   "titulo_en": "The Close",
+   "detalle": "El marcador de La Previa y las cifras del cierre.",
+   "detalle_en": "The Preview's scorecard and the closing numbers.",
    "estado": "proximo"
   },
   {
@@ -45,47 +42,18 @@
    "estado": "proximo"
   }
  ],
- "ya_salio": [
-  {
-   "hora": "06:40",
-   "titulo": "Antes de la apertura: Anthropic entra mañana al Nasdaq-100 y el PCE decide la semana",
-   "texto": "Edición sin bolsa del domingo: la semana corta de Navidad se decide el miércoles 23 con el PCE de noviembre, y mañana la reconstitución del Nasdaq-100 entra en vigor.",
-   "url": "posts/2026-12-20-la-previa.html",
-   "tipo": "post",
-   "serie": "Antes de la apertura",
-   "tema": "Economía y mercados"
-  },
-  {
-   "hora": "06:40",
-   "titulo": "El reto de hoy: la inflación compone en silencio",
-   "texto": "El acertijo diario al cierre de La nota del día: con inflación de 4% anual por 3 años, ¿cuánto poder de compra queda de cada $100 guardados?",
-   "url": "/nota-del-dia",
-   "tipo": "reto"
-  },
-  {
-   "hora": "11:35",
-   "titulo": "Compound Effect: mejorar 1% al día te deja casi 38 veces mejor, no 1%",
-   "texto": "Estrena la serie de los 20 lemas: mejorar 1% al día por un año es ×37.78, no +1%. La matemática completa, la tabla día por día y una sola acción para hoy.",
-   "url": "posts/2026-12-20-compound-effect.html",
-   "tipo": "post",
-   "audio": "assets/audio/2026-12-20-compound-effect.mp3",
-   "video": "assets/video/2026-12-20-compound-effect.mp4",
-   "videoCover": "assets/video/2026-12-20-compound-effect-cover.jpg",
-   "serie": "Tus lemas, en serio",
-   "tema": "Motivación"
-  }
- ],
+ "ya_salio": [],
  "sellos": [
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 23:53",
+   "sello": "hoy, 06:32",
    "url": "/#hoy-en"
   },
   {
    "superficie": "Termómetros",
    "superficie_en": "Thermometers",
-   "sello": "hoy, 06:40",
+   "sello": "20 dic, 06:40",
    "url": "/#termometros"
   },
   {
@@ -97,78 +65,43 @@
   {
    "superficie": "Mi Radar",
    "superficie_en": "My Radar",
-   "sello": "hoy, 23:43",
+   "sello": "20 dic, 23:43",
    "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
-   "sello": "hoy, 11:35",
+   "sello": "20 dic, 11:35",
    "url": "/#novedades"
   },
   {
    "superficie": "El reto",
    "superficie_en": "The challenge",
-   "sello": "hoy, 06:40",
+   "sello": "20 dic, 06:40",
    "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
-   "hora": "22:30",
-   "titulo": "‘Avengers: Doomsday’ derrota las malas críticas: Es la película más taquillera del año, por encima de ‘Spider-Man’",
-   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPS3VJTmx3R1dQeGN6aXZOU2dGYWtRbHE5V1JqUFVISTFjWFF1Ykl1NUI3MTU3QnJjM3VJclpTQnZGb3prWGRBdUdLbFZJVG9YN1A2YW4zdUsxaGZRSDU2NUVXcFFUZHVfX0pHWHA1MHFfaEpZQjBHcDdNZmN5OU5lMGRiY0NCYlYwa1d5OEdQM05YdV84RFJ0cUtvQnhqTnp0TG1STmp3MjRrb3czVXdZczlVWGlSN1ZqZTRFLWdEdEliRjI4Z2JOOTZzRlowQkJ3RFEzT0M2UDNfUWZMNTZ3a3pNTUVQZw?oc=5",
-   "fuente": "Hoy en… · El Financiero",
-   "fuente_en": "Today in… · El Financiero"
+   "hora": "06:02",
+   "titulo": "Bruselas revisará la compra de Hugging Face por Nvidia a petición de la propia compañía",
+   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQUkl5b1pCbmFMS25QVkxIRVJfdFhVTTh3ZTMyOWNNZGY1em45dmZKM1ZTT0tEeFhoaUM3YmpGT0hZMHB0V0ZuQy1LTkxfR1lqMk9MWnVhS1AtNHVyWkM4MXZXQ3N6LVcyaWd4Vkxaa1lfMkFDZXlzTVh4NUlVQmplS1lTM1FHQndGX2o3ZVhyQ1RnV2ZiNkNXYWJpbVdPU1FLckJMWU5XVU5iaGJxWWVoYnhSNVp6dTIzLXdHOHprYS1iVVZubnJTaEFQRDhmZlg0RS0yZkIxWdIB8gFBVV95cUxNSHpXWVNpRGliSE1peDlBcTFmRWR3WXFpNHdhNU1WTWNHNDBtLU9kTzhyTFZhdTItNDk3WVNYenN0enQzOGxBMTczWjNEaGFzMkRYazg3VWZzcWlhYUd4Q2JtNjVHOWVtYmQ4ZVlUTUJadWdBN2ZyaGJCU0dpZGo1cGcwREFNSnQ2TGthdVRENFM1OU5RenVKNXNSdGQ1eUkwN09KNThrVzN1UmF1em5CRU5KUmo3ckprTFh6Wk5PaVBtWlpWa3FZQm9ldy1UcThzTFdpQ2prYm9DTlFPQkNQanA0c3NJQXBRa3RoYkZFUDB4QQ?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "18:39",
-   "titulo": "Videojuegos gratis en Navidad 2026: estos son los juegos para Xbox, PlayStation y Nintendo Switch",
-   "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNU0pMcDBPTlBBZDR1SWlTQnhZMjZyel84N2VfRzIzV1pPN0dCTGVaN1ZBUE5vOGd1NEVyZkYyeTJjU3g5WUNGOXRQMWN4U2xJMk1UT0Jpbl94c1Q0Z2REUlNVTjcxcmtWWnZNN3o1M3dneG9Oc1A4dVh3QWxsX183Ynd5XzZueGhWQkxCSDNOSU5fQ0RXY19oM2JMYjVVbHRIVUdnVDlPOERsci02T2pmQ3FGbGlBSEtEeVJIejlUVEF2U29CcDdyTUc5MEs3TGZKZkNKOEphM2JTNUljb3pVZm04Z3R5bi1LRzB4MWI2aG8zcEU?oc=5",
-   "fuente": "Hoy en… · El Heraldo de México",
-   "fuente_en": "Today in… · El Heraldo de México"
+   "hora": "05:27",
+   "titulo": "La familia que lleva usando el mismo árbol Navidad por 116 años",
+   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBfYWdxaFRaOTJpZkFnWmdxSWZlSDVsenBRSEIzZkVaeVRVMkQ0Y3JGdi1LYmNoSDVfTE1HWVpwTGNocFVqenZTTWNOWDN3SnY3SVVpVzkyUmM1V3VBeGdBb05n0gFiQVVfeXFMUF9hZ3FoVFo5MmlmQWdaZ3FJZmVINWx6cFFIQjNmRVp5VFUyRDRjckZ2LUtiY2hINV9MTUdZWnBMY2hwVWp6dlNNY05YM3dKdjdJVWlXOTJSYzVXdUF4Z0FvTmc?oc=5",
+   "fuente": "Hoy en… · BBC",
+   "fuente_en": "Today in… · BBC"
   },
   {
-   "hora": "18:32",
-   "titulo": "Futuros de Wall St estables ante IA y perspectivas de la Fed",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaUk5MHNUOEZTaEo4XzUtVFlvazZYVnBSME1WSmlNbElfaFJLRlZpOHlBbGNtdWtEczk0NW5Ud1dWNl84SFVGOHRVeFRiQlNpSzRlN0dxN3g4bS1vejBBeGw0LTVjWEFWVVZOOWxpQmJZcXpxX1BkcEo1YXlJb0tPU1JyOVB3RWxjWkRDbE9ndzRTMWVXdDBjd19hLS1qSTNPTXF3WUdoWEJKRHlSb1otN1M0WlFvU0E?oc=5",
-   "fuente": "Hoy en… · Investing.com México - Finanzas, Bolsa y Forex",
-   "fuente_en": "Today in… · Investing.com México - Finanzas, Bolsa y Forex"
-  },
-  {
-   "hora": "18:22",
-   "titulo": "China planea adoptar una política fiscal más proactiva en 2027",
-   "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWjJvMEJ2VktndmNDRk15UWhpUXE4VEo5RHBHaUxVZnA0dXpmc1MwbzZRZndVTEUzX2dta1BJNGU0aXQ5blZ5c3JPb1J5bUVWZExlVUQzdDY2QmpaVEZxR29OMTg4cklZblFTeHdsZU1FNnIwMzhRRGtmMWhmaGVnZ0tKSFFQOGxJX3lfUVhRdTJNWmVMWVh0cHpfNE80UmpFcEdKUVotMA?oc=5",
-   "fuente": "Hoy en… · FXStreet",
-   "fuente_en": "Today in… · FXStreet"
-  },
-  {
-   "hora": "16:56",
-   "titulo": "Trump debe consultar al Congreso antes de cualquier acción militar en Cuba, dice el senador Jack Reed",
-   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWDVzX1hueGF3RkpuVTZwT1NKNzdSN0JDLW1vM0hBSUlvYU1RMWJ1WGVUaGxtNlA3Z2NYV1FoYlI1QjVSWnJBa2pCTlpfRm16b3BfOFFodTRpNFBpVGluOUp4TjN6UVl5cGZUcm9wOG5oRktSSEV3b01FT1l3Z05mV2NuRmI?oc=5",
-   "fuente": "Hoy en… · CNN en Español",
-   "fuente_en": "Today in… · CNN en Español"
-  },
-  {
-   "hora": "11:35",
-   "titulo": "Compound Effect: mejorar 1% al día te deja casi 38 veces mejor, no 1%",
-   "url": "posts/2026-12-20-compound-effect.html",
-   "fuente": "",
-   "fuente_en": ""
-  },
-  {
-   "hora": "06:40",
-   "titulo": "Antes de la apertura: Anthropic entra mañana al Nasdaq-100 y el PCE decide la semana",
-   "url": "posts/2026-12-20-la-previa.html",
-   "fuente": "",
-   "fuente_en": ""
-  },
-  {
-   "hora": "06:40",
-   "titulo": "El reto de hoy: la inflación compone en silencio",
-   "url": "/nota-del-dia",
-   "fuente": "",
-   "fuente_en": ""
+   "hora": "04:42",
+   "titulo": "Trump condiciona fondos a detención de narcopolíticos",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdXpjaklCTlctZmJCQ1ZvOGpVZWpkR2dJR0k1NWtlRnEzSFl3MjFaQlp3QU9YSGJLODRlSDY2SWR4WjU4RUtwTGw1bHdXS1lfNnAzalNwbjR1U0VTY0ZUT0tKbWpCWmo5SEJmYUVKX1FxLTQxeEZHTzJORFRCYnl4NWw4UU5UYzdmV2pBd1JVRFkzcmhzZHo2U2lhVHdtWkNWeGh0S2hMaWNiQVhCQXhWNHVyODc1VW5T0gHMAUFVX3lxTE5paVFBcU8xWXFxSXlyR0QycE1JN1lyOXFvZUx6ZEhXTGZra2lvakMtZS16WW9NMURZdVU5OVd4Wm1pYWVicmZGOEhSWDNYeG9MSTBzOFZYZTkxc3ZSa3lGVWhQZGR4NEV0LU5qTkRwS0dRWDhJd0RpdFI5eUF0N0lNOWlSMDFhSWV4cXpHZmtmdkR4SG9tdEd6R1FHNEJLTkM2blZCcFYxWHlBb3dVSFJLVG5SdmRYSmZrRmpjYUVGUDZJdmdnVE1nM2VkLQ?oc=5",
+   "fuente": "Hoy en… · El Universal",
+   "fuente_en": "Today in… · El Universal"
   }
  ],
  "preguntale": {
