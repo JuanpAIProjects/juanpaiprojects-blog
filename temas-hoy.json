@@ -1,327 +1,252 @@
 {
- "fecha": "2026-12-20",
- "generado": "2026-12-20 23:53 CST",
+ "fecha": "2026-12-21",
+ "generado": "2026-12-21 02:17 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "temas": {
   "ia": {
    "piezas": [
     {
-     "titulo": "Legisladores proponen Ley General de IA",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNcVhSbTdGVkJWMk5aajhOWlNuV0YwNnhTdGptVlRRMEd6M0oyRE54R2Y3ajdXZmZmZXJnOFU5RHBCSWtySHBTVW8yTlV3Nnc3cTdCaFM5LWRmUmhmOVdnc2d0cG9WQUFLUEllUERQWUJIbVZpSVRuTHJ4czhnWWgtMi1rR2EtTkhRNXg5VzZOZlQ3YWJYbUVPV0Rjb080VnPSAaQBQVVfeXFMUEx6SzRlamFfZW9KWkh6MFgzRXI0LWh6TE51eXRqRS1JOVJKdGVCc0F2d1hrMXk2aHktR19CN0k0YlZvMm0tdldMcGV3a3dIS3paeDBJS0kyNWowcjdRMGxZU3pJNTV3cU1ucHFMUFZnTU82blN6Z2hzY1lnbXJFR2thVmZha05famNtN1JLMVFTamZhd1lGZ1AzYVJpajJvLWRRRGk?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "23:24",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "OpenAI suspendió un experimento de IA después de que sus agentes desarrollaran objetivos propios y organizaran una boda virtual",
-     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNVjdwRTN2SzgwbU9xVVJVV3o4X21OemtCY1lQMmYwaW1FbUkzNVQ0NHJpMkNhRDFoTGF5WjVFenJEeU9ZbXM1Q2hwckZBaEZzenFhTGFSY1AzcU53N1VWZ2FVVFlzU1UwRW5iS1JVcE5fbC1OVTVEZFJ4ZjJJa21wdllIMjBvcUFtV0VlUkdnRlA1XzFIdERJLUp4Q0FIc0lpTm9rTGhIZDJCQWNyNmdNdDlWeHRXdDJNeXE4cXRUYWRiWjlZNTVNWGlWRjBsam9yVzBYNWpudzh3RnI5czVmRVpJeW40SEE3RjNsYWNFbEFUdkduNjN1d2lkWkVuUdIBmAJBVV95cUxNYzVTTGdQX2ZfQm9VMFdsSmRLbW9JYjVjMkUtNFJhMW9vNE5uZnVPbmRTREtiUmcwcHhINDA5ZktvUUlZamtvZFhZWHdsZXZSejQyYkdFZmJRWjJFU3kzTWtoVkdYT09CNlNhRWgyRlMzSWNJSUpKQmVPU0IwYWZlWW53eV9rZXl6NlVnN0Z4REVMVS04UXdZVXJ4SHpiVHNKZExnUTlYWFpxcFBqLWFnRTVUUGNmZElBTnhvV0hmaE1ZWWhCaXFEa2NLVmNJXzRCcWl2X3dGbHY0eW5ObDRwLTF4RnhXUnktcHFTbU9Dc1Q5a21GZ3lyQzNSbjJuV0ZqLVlpZm9qN2QzTzJlckoxMmRYQ1ozUEw5?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "22:53",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "OpenAI pausa modelo de IA experimental interno",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOblNSRkhRc3lJeW9iV3NMX3dzQUh2b1JMTXpFcFVuaU9YVzR0a0JVY2xjU2dHMkNUa1g3MEJDZDc4bEdkb1JTNXFuVmhOMHN3MXp5ck4tc1hXbnFjVVJSUk1keUFUSk1ybDY2eExrTVBCR0RKYlJISEpsd0xCS2pfcFhScWtBb1JsUjhlRVZ5Q05EVVRoZ3hIb0I5d0FJT0RaZHdnc0Jqdk1OaC1VdnRTM1ZDWHhGSDdpcS1mQnNOclRxZm1kRE1B0gHbAUFVX3lxTE9DV3pxVkw1cXBCRlNmb2FGbW0zaFVjSmxYMWhUSjJjYktNMUVmT0VKQV9hM2hBaXZ1WVZ2N3hPQkg5OWl0Y1htRVpWYjJMd1NlM1NLYzhaMGhJX0hNamQxaXNHckVnNTRIcV9Ha2xrQ3pZdWNWRkJ4Y2FLcWpNZGFTSjdia1M3TUxDcFBnQ29PeHJLRUNBbzNhOVpGOFc0UDI0VnlPLTJuU0Z2c0l5UGJQaG9ZUS1JdHFMVzVVajVvYXhkbnkwSVpzYWhjY2lYOGpvZUw4Q0l5eUZPdw?oc=5",
-     "fuente": "El Universal",
-     "dominio": "eluniversal.com.mx",
-     "hora": "20:57",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Nvidia customer Megaspeed could face further action in Singapore",
-     "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE94b21oTU43QkhZUjF3SGZ6akJEekZJM3FkaHVHNTJOVjBZT2QyYnZhZDg2TEtpeXZwcU1jUGthQWZRLWV5U29yQlhnUUFmMzRITkpYeG12MDJuamRHMUFwWThaUXQ2SEZGR1pkLWoyb1hsUFpZV0hUNVZ30gF_QVVfeXFMUFhjVHRzQzJ3SjFlcVdXeW5NaG9YTDFnQjRlYkFySC1OV3VIZ3Y5cHMxY2YyMmpvTGxkMzAtbnp2eWlBZm5CQkZ5eHZ1elJUcjN0cXpERmpidm5Md1Q5MS1Sa1F0OHZia1ZUenBpRE03SlRFS0ZBMjhBLS10RFk3RQ?oc=5",
-     "fuente": "CNBC",
-     "dominio": "cnbc.com",
-     "hora": "20:02",
-     "fecha": "2026-12-20",
-     "titulo_es": "Megaspeed, cliente de Nvidia, podría enfrentarse a nuevas medidas en Singapur"
-    },
-    {
      "titulo": "US Senate passes export-control legislation amid Nvidia concerns",
      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONG93STZKakpfLXJJbVdVZTJUYnRCbXQ2WnUzQTFnSjVITnhqLVNFYWRyejBxQnVTNnl2cDJMRl9DT0x1SEE2djRVVFVRZldMa2VXQlRrS0VSY3hFN0Z4cW53YXdNa0Faazl2dWFCUHFkWE9FS2NaYXkzc1QtR2JMZnlZZ2lkaWhTS09uOHA4R1BjQ1RscFZyRzlVZlF2aWlSQTdaaHVQUlgta0lhOWpFYlFVMFBxVnoz?oc=5",
      "fuente": "Reuters",
      "dominio": "reuters.com",
-     "hora": "19:55",
-     "fecha": "2026-12-20"
-    }
-   ]
-  },
-  "tecnologia": {
-   "piezas": [
-    {
-     "titulo": "Videojuegos gratis en Navidad 2026: estos son los juegos para Xbox, PlayStation y Nintendo Switch",
-     "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNU0pMcDBPTlBBZDR1SWlTQnhZMjZyel84N2VfRzIzV1pPN0dCTGVaN1ZBUE5vOGd1NEVyZkYyeTJjU3g5WUNGOXRQMWN4U2xJMk1UT0Jpbl94c1Q0Z2REUlNVTjcxcmtWWnZNN3o1M3dneG9Oc1A4dVh3QWxsX183Ynd5XzZueGhWQkxCSDNOSU5fQ0RXY19oM2JMYjVVbHRIVUdnVDlPOERsci02T2pmQ3FGbGlBSEtEeVJIejlUVEF2U29CcDdyTUc5MEs3TGZKZkNKOEphM2JTNUljb3pVZm04Z3R5bi1LRzB4MWI2aG8zcEU?oc=5",
-     "fuente": "El Heraldo de México",
-     "dominio": "heraldodemexico.com.mx",
-     "hora": "18:39",
-     "fecha": "2026-12-20"
+     "hora": "01:48",
+     "fecha": "2026-12-21"
     },
     {
-     "titulo": "Punjab: Drug-carrying drones leave Indian state in a grip of fear and addiction",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1TUFota2V2dHUxVVR5dTRpNWpGRVJUVjhrd3dqZHNEd005cy1pcDc2YS1YbEVGSHdaaXRDOUdFMHROLVUyYVd1eTZHYXZzczJ4VWsyT0ltS0pIbWs?oc=5",
-     "fuente": "BBC",
-     "dominio": "bbc.com",
-     "hora": "18:12",
-     "fecha": "2026-12-20",
-     "titulo_es": "Punjab: Los drones que transportan drogas dejan al estado indio sumido en el miedo y la adicción"
+     "titulo": "Nvidia Struck Gold in China With Compliance Shortcuts and Workarounds",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0tOW92NzhORENSUVhCNHEzSXF0Z1RmYlZjYnlubVJpbTB3d1NiWmYwYzZyWjI2N2hlTklhQ2JtbXBiUWh3QXVNcHpUeFNwZFFmNFRQUzBOLXNPY0NfcWlwX1F4b1BEM2cwTEE?oc=5",
+     "fuente": "WSJ",
+     "dominio": "wsj.com",
+     "hora": "01:45",
+     "fecha": "2026-12-21",
+     "titulo_es": "Nvidia alcanzó el oro en China con atajos de cumplimiento y soluciones alternativas"
     },
     {
-     "titulo": "Una misión de la NASA volará sobre la luna más grande de Saturno para analizar su superficie",
-     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX05qZG1COEd2S1pmWjR0VW9TWmNiWklMZEQzZWRJQ3Yyc1FhMDdjZFZwRjRHREdRYWtnMUdWR09HMXNfNXE5Y2ZsWGtiOHJXcG10NkZQYjF5SzZTY2R4bzA4eU9fd1ZuQzNqZGVvakhyR3RUUVhWUkYwS2NEWm14MXp4dXlvMFh1RDZObi11VlJkbGpoWW02ckxDbTNzanVEMmtXMWtwaUVoZnpfN1RlUU1senk5NGJGdEJ5MzY4Yk80OW43cVRBNVprSFRWY1d6anJCY1p3V0JTaWR2dndaTG1NWnBCNGPSAYICQVVfeXFMTld5M0hyLThZOHlSZzVKWEVmRVQxTGZieHFlM3Y3V2tqUEhXX1F3blpjWjNqWGQ3TXE2Y1pZUjM5cDBRX0VCS3VrTmFQc3hMZHk5dm52WHlBcVZrY0JIRkxoaHUxMmtYVUk2ZU5qYmpaR0lTZmZJSWJERXpHSHlmY3dHeUJNVmI0ZFhZVmVxNUdDVG11UXdHR0dMUlRjb3VhNjdteHQ1eF9WbVVsWVN0ekNuR2RWTVRzbzJ0TGh1cUVPWWg0N0tjcXJvTlhRYU5nVUxJVWd6NHV1YWwybnl3VUI5VzlXajRraHcyVnlSejExWW1qYmlfUmV4cklrYW5kQ0dR?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "15:11",
-     "fecha": "2026-12-20"
+     "titulo": "OpenAI desactiva un modelo experimental de IA después de que sus agentes celebraran una boda virtual",
+     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOQlFGY1VqQkRRdDhBT2ZYdmtuUUdoSXBsMG5GSmV4QzhIeDN1T093OEtmWXg0YTNYbmV4REZjS3VvNUZvdUZJeTlWOWdWUUtGV1NoYS1oZlJybko5Wjg2aTladWx1Z1huMEhKYnFBZTJnQWg1YnItcXZyMkMtVm1qUEp3ckxqU2NNenpyLUg2andzQQ?oc=5",
+     "fuente": "CNN en Español",
+     "dominio": "cnnespanol.cnn.com",
+     "hora": "01:20",
+     "fecha": "2026-12-21"
     },
     {
-     "titulo": "Dos petroleros fueron alcanzados por un dron de origen desconocido en aguas iraquíes del golfo Pérsico",
-     "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNd3B4QXRjVVZDZnNlVGNGd0NKMl9RcVJ0S1lFUldBeENja0lpQ3MzclVfelFUUzE1YzFaWjNnWkkzWkF1VERlQnpFTVZsN0xVbEctQzI3bXNPNVBCVnJBSEdzLWQzcXJnLXdoMHZjbVhrNG5CMkZhNVBrLXVpSmh1Tmc0UU42VHJHSTA5RDRHNlNoVExhdlZraGNGcnZOVEVJMWdCWmtTNnlOSFJYa1Z2cjRqa2dmTlA0ZGNUNU0wekZHdmVRYWNQR1hGSnBzb3JBaWdpZFRIQlh3OUNnT3FIX1hnR2ktQTjSAYICQVVfeXFMT2VyTWg1emJoYmktT29WUThrck8tNmVSM3NRMnVINFFQdExmZnBhVGJKdFo5X09YRG5KUkJkZEJ6ZlpJNUlHSF8zYjVYcTdPemlpNE90eWdJTFM4YUhlVFdxeDZ2UTYwVWVFVWNqOUhEdl92Z2daX28tUk9WdlhBa0Q5NjBYdDZZUHlKVGMwejloZ1Y3aDRUNnZVUGVwWDh6dzBuQkYybzl2OWRHUGlqdVEwUEt3TVhONmFYcUpqbHpnbG1hUlNqRjZtdDV4clhPdWUxQjhiS0dXS29Sb3RoTElpQUpJTlRocUJUVkZodzgzSEZxaTRNU1RaUmlHVkVkRDhR?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "12:40",
-     "fecha": "2026-12-20"
+     "titulo": "Singapore Appoints Inspector To Probe Megaspeed In Nvidia Chip Scandal",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNOVJPNlNJX2Q1MDV0Wno0N3d4MXllQXRVTzhfdXpLcGNhTjJUc1B2NXpoOExGdVhYOEVsVHBENzNraVE3dGJMeEcyRGhWc3FrX3UzQkN4QWhiUURkU2ZQZ1RWUjJPY2Izbk9jSlJDUkhzdTExckU2U2NJd3VjY0pEbWpjSi1fWFdhZzdKRTBFRFpDU2QyTXdpUWhZSXZtc2tsQVdrbVpiS2gwRExQQzVWY2RFSjlZUnRuZ0dRVHAzRm1tTFNCRTZwcVJiTQ?oc=5",
+     "fuente": "Barron's",
+     "dominio": "barrons.com",
+     "hora": "01:07",
+     "fecha": "2026-12-21",
+     "titulo_es": "Singapur nombra inspector para investigar Megaspeed en el escándalo del chip Nvidia"
     },
     {
-     "titulo": "Rumania culpa a Rusia de atacar con drones a tres buques cerca de Sulina",
-     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbldXMHRCME1nRTB6dFNWSFpSZHdoQlgxWWpTNGpRMmI4RjV2eFlwVkNxSk1SWGtIZVlFa1ZQNElVR3pabVJ4S3Mtb2l0Um9rQzBPODNONnhTdmtyanZMaWQ5ZW9FYTRDbW9SODM1MHpFcDdWbVdpcFhUYmVtakVUQlkyTGdvdkNxNlc5RDFlUEZQQ1VfbEJ4TEd0UdIBmwFBVV95cUxOSFdPNWlfc04weEkxM1hBZ0JtRDltby1ES1ZaTjc0RHZlbUhZai1EZi1qN295ZWY2c0tLTGhmUDF1Qm1UMGdwRzNyME1TLXFrbVNvcExUVF9BLUxuaThKSUZ2WUtUazYydE1qVy1qZE8zZXo1Zm5KMnFXaHNJQS1ReVRHMXdqQ2NzVDlvbWJXY0c3SkNOdkFjeEJ4MA?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "02:12",
-     "fecha": "2026-12-20"
-    }
-   ]
-  },
-  "finanzas": {
-   "piezas": [
-    {
-     "titulo": "Futuros de Wall St estables ante IA y perspectivas de la Fed",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaUk5MHNUOEZTaEo4XzUtVFlvazZYVnBSME1WSmlNbElfaFJLRlZpOHlBbGNtdWtEczk0NW5Ud1dWNl84SFVGOHRVeFRiQlNpSzRlN0dxN3g4bS1vejBBeGw0LTVjWEFWVVZOOWxpQmJZcXpxX1BkcEo1YXlJb0tPU1JyOVB3RWxjWkRDbE9ndzRTMWVXdDBjd19hLS1qSTNPTXF3WUdoWEJKRHlSb1otN1M0WlFvU0E?oc=5",
-     "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
-     "dominio": "mx.investing.com",
-     "hora": "18:32",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "A Damning New Inflation Report Spells Disaster for President Donald Trump's Economy and Wall Street's AI-Fueled Stock Market",
-     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPSDJvajc0UV9TXy1YclpQSGtfMmV2VjNLQnBwakNnREZNbFBOSGN0b1dvSW5TcTNYUXRmY0F5TmhSZzdqQ2lObTRQaE9ZNEFTbl85YnpvbnRxRnJKUkM5V2FKbVJIcTJhV0pUQUxDRVp1YXJ2MU5Lc2tJUi1sbXptRzNjQnlpaEx4aVhyX1lrUEVnNEZPN0E4WHJ0dzZxNGgwMzNpZlJxajVLWVY0VFU2U3VWTUozZlFKSFNFM1Jpc29XUXNidmw2MjktSXF1dllaazdRZ3JtQmRDS0Y5NGRwOUp0eXZJdw?oc=5",
-     "fuente": "The Motley Fool",
-     "dominio": "fool.com",
-     "hora": "10:01",
-     "fecha": "2026-12-20",
-     "titulo_es": "Un nuevo informe condenatorio sobre inflación significa un desastre para la economía del presidente Donald Trump y el mercado de valores impulsado por la inteligencia artificial de Wall Street"
-    },
-    {
-     "titulo": "JP Morgan, el magnate que encerró toda una noche a los banqueros más poderosos de Nueva York para salvar a Wall Street",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwVmVidFE4SU9TTkhFX0RYQkdCTXNDQkptWHQyaFRJMlVESzU3bkFrbkhQY2RzcWZfRG1WQW9ZaTVNc3dnMDY5dDMxRFZ3VTYwYWV5eF9UQjJaTlXSAWBBVV95cUxQb25zTElIQTRldHFWcGlFZ25DcGZsazZJTnhBM0pJcUxUdE5HQ1BzS3F6alFoUmU2ZUlkX2J3U09WZ1RWTlJnT3VFeVhJNWZjeVNjVzRlR2VFdG9RbGhGMXE?oc=5",
-     "fuente": "BBC",
-     "dominio": "bbc.com",
-     "hora": "08:14",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "¿Es Wall Street demasiado optimista para 2027?",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNOEhHcGVRYzRWYmZnNEhsTk5NZHJaRk1JaDJNaDB6WjZQcHhFeFlOcjhpRTc3bEh3MkhuWFY0WHBUNmhURnRJRVVRNnRhbmFWQjZ3b3dFWHlNVWt6WVdTTG9qMjk0QU5fWE0xbTVSTW94LWlmLWxxMmhuVUpYalZCTFFqLTZ6VG1WVlhHMkJyWDBNOWlWUmpCQWhiNlQ4Y1JYZFE?oc=5",
-     "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
-     "dominio": "mx.investing.com",
-     "hora": "08:09",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Chastened Stock Watchers Sees Rocky Path to Eventual Gains in 2027",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZjRGNWxOUDNIOXoyUTEtazZoajlUajBlekp4dGNUYndiUlVsWmhIU09jTDdfS2JlTi1DQ1hYVjV5Ynpoa2FnWEUySXJROFM3U2dVREw3UjRZeWM2OEstUW05NG04aXBOVG9CTTRwczJiZ1hqWkZPUTN4cGtraUdWbE1icHRVZnRMOWUtUGtWVTczcTVBRnFOeE43em03RUdSeUtfSjVORjRVbmMySk03Z0NfUTJxWHRF?oc=5",
-     "fuente": "Bloomberg.com",
-     "dominio": "bloomberg.com",
-     "hora": "08:00",
-     "fecha": "2026-12-20",
-     "titulo_es": "Los observadores de acciones castigados ven un camino difícil hacia ganancias finales en 2027"
+     "titulo": "Falsos amigos, voces clonadas y premios virtuales: estos son los peligros de la IA para los menores",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaU9wTkx0QkIzaGM5UGl0R2ZqMF8zUE5HaVZqNWtpYlg2Y1JEWjRLU2xnb295TUh2WGtfODc4cVVMT1gyRXhHd21OeTQ5RzgxUTlIUU1uOTVwcVNKWUczRUQwNG5OQ0JNNnlvZ29tZzVKcTFGZ1M3QTBBRjV4TXFfcUtKOE1ObWQ4bVI0SmhRTjc3SmtfV2wybHNR0gGaAUFVX3lxTE9YX1ItSW8xc0xVcHcwb0FIckptZXpCczZQZ2JIeHFFQVRqWGdybnk3U2pxcmNQTDdFNjdtVlhaLURoRUlFVmpval9GU0FWb245NTY1dVBxdzZJTEpRTktHMDNmRUY5SU5BOXBPeVRxNTViMmRsb0dVbTlVYm41eDVhZmtmSDZKRlU0QmRVQ2x3em9ENzFucUF2YlE?oc=5",
+     "fuente": "MILENIO",
+     "dominio": "milenio.com",
+     "hora": "00:31",
+     "fecha": "2026-12-21"
     }
    ]
   },
   "economia": {
    "piezas": [
     {
-     "titulo": "Gold steadies as dollar weakens ahead of US inflation data",
-     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQSFBxT3ZnWXk4N3lxUk5qbGJreGs2S25NYTRlS2FSUDc3SzNXYllIdEtsM0dXYThUc25HVmw0ZUJ2OFZIUk1IM2w4VG81ajBYMHlvOFF3SUxleC1kbnRrbnMwS1ZESzBQR1d1S1FKRWxRaGNnZTZHSjhOQ21LTEZxdXlLN3c5RHJuc2tLRElDVTlJZ0d3M0FFdTlRckJxbVdDWkE5YVQ4Xy1xNHYxUDZ4ejV2SjZYX2xUZmVZNUpkYWVSdFY2eV800gHOAUFVX3lxTFB1S0kyNlhuYU1MUVM2ZGNTdFM3YzlQbTVQMlR4ZnFVRUU0NlA5WmNhd2YtWkNsVnhSa2dzZUVQQmwxQnZkLTFoYjJFM3BMd2ZrZzdhQ185ajBkMWt2OWZIZy01UWsyMW5ucDhKellEbEU5OWhMcS03LXJBT3ZtSVdGbGQ3SWxpWmNhMTMzZDdicHAydDZ5MzkzZ3d1cndSbWVtVFdxdFZrN1o5NDJvNGdndm9pbFVRdGl4dDJyVXpJQXljLXNFd0xSVXFKTUFn?oc=5",
-     "fuente": "BusinessLine",
-     "dominio": "thehindubusinessline.com",
-     "hora": "23:21",
-     "fecha": "2026-12-20",
-     "titulo_es": "El oro se estabiliza mientras el dólar se debilita antes de los datos de inflación de EE.UU."
+     "titulo": "Banxico no tiene un piso para el diferencial de tasas con EU",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOamthcWN2WVVvQzI1bkd3XzE5UE1NR2xFVzlncFJDQzNqVXpVamxhQUJwYXRqa1NEODdRUmNLOXhfOFRqSUt3WDI4cEw2LW54bXlBeWd2UHZwMlNtQVNJc3Fqa3ZTUkRSUFdwY1dBTXEtNVhqY3F2NkJ4ZmNrdXMwUHFGaHNtTGpWdTlqeXNZOWNuRGR4SlJTTko3U0pXbVUtMnk0NnRYRV9zUW8xeVIyTDRmOA?oc=5",
+     "fuente": "El Financiero",
+     "dominio": "elfinanciero.com.mx",
+     "hora": "02:08",
+     "fecha": "2026-12-21"
     },
     {
-     "titulo": "Shares climb in Asia, traders wary on Nvidia, inflation",
-     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOaEs4ajAyYThWM3d2VUlLWng0NlA2WGFYT1cwRzVGcUdhci1Xd2plbWNLYmE5X3NWRFdxTGE5aGw5Q1BudTFKLUY3UFZwaktuZkZCSU40cGwwSE5Rb3FBYzJMTF9KektwRTE2cFZ5NVNmMUl5ZTVwSmtFZUVTMzJVdTlwSQ?oc=5",
-     "fuente": "Reuters",
-     "dominio": "reuters.com",
-     "hora": "23:14",
-     "fecha": "2026-12-20",
-     "titulo_es": "Las acciones suben en Asia, los operadores desconfían de Nvidia y la inflación"
+     "titulo": "¿Podría Banxico volver a bajar tasas en 2027 tras pausa al cierre de 2026?",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQSlVCN29WWnJOZDdSdXlxY3ZSbVNHY0FhLTNqY0dGdGNqcTBfM0lJbjRMN1dGZDZVc0JNb0lNN0Jjb29hVDNlVUtQTHRvUzVoTEttWjlyS05SZ0hHcUJ2eG9Sbm40SDROMl9sR01JVjlERFRZRVVzWWl2NkhGdkF5N2pDc0k3OTVLakpWSzVqb3czTUR2N01YQTk4ckk2VHgzeHRZdGEwWExQRWIzVXVQNkplV1gxaGlNRUN6VEtIcGo?oc=5",
+     "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
+     "dominio": "mx.investing.com",
+     "hora": "01:53",
+     "fecha": "2026-12-21"
     },
     {
-     "titulo": "US Dollar Index softens below 106.50 as traders await US PCE inflation release",
-     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNSl9aWUh0eEFvT21lWjY0OWxvYXRZdkI3RnAwaHk1MldRdGxKRE9MVmphcVVNNUZubEFFQnpGZHNzZE94eG9LV0tUOHA4aWFqYmFISzFIUFJ3eDJWVGJ1SVNHdXd2VE1RZm5QVVF1M29IYzN4ODI2eHRvV1JNckRqeXV3aW55RFN0WmRsN2dMOVdPRnlhOUJpbUhFWVZnNW5PSUZEY25ZRmxLRU5wNDhEaXF1VzRoZmVUV3RaMw?oc=5",
-     "fuente": "FXStreet",
-     "dominio": "fxstreet.com",
-     "hora": "20:58",
-     "fecha": "2026-12-20"
+     "titulo": "Rice Futures Surge to Highest Since 2008 in Fresh Inflation Risk",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNN25FUURiY2VkYlJFSV9SQ2x4amkyenJMQTFMQVJoU1U0bjlSUmxVbzRQd1A0REMxcjFZc01WdndxNkZrdU1YUDhNNDFsRFpyS25nc3plaGtkV1RlS3l0dWZnSDZNWnlEb3NFa09OT1ktMGJBdjFEdVhlNHZBWHJkQ1JyWWp4T1V5YkhQZnRwRmtwUEdBLTlzYXg5ZjZrM3NySlNRdnl5d2NKdFRaZi1JYXluTk84UQ?oc=5",
+     "fuente": "Bloomberg.com",
+     "dominio": "bloomberg.com",
+     "hora": "01:32",
+     "fecha": "2026-12-21",
+     "titulo_es": "Los futuros del arroz alcanzan su nivel más alto desde 2008 ante un nuevo riesgo de inflación"
     },
     {
-     "titulo": "Opinion | A Federal Reserve for Main Street",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQUnQ1T1VjUVctMlpKRnRmc2R2d05pVzB2eUFjSEhQNThUbG1hdWhLc1BWZzk1UjJjSmxJMDI5bGZxbmt6akhfV2R2OUdBSW9sN3NUQTJSc0FQN1QyQUtWb0VCcFlEcVpjRDh6VlBYa29rX2ZOMlpPQ2liaGpVSFFLWVhEV2ZkSEFUVFZETg?oc=5",
-     "fuente": "WSJ",
-     "dominio": "wsj.com",
-     "hora": "15:44",
-     "fecha": "2026-12-20",
-     "titulo_es": "Opinión | Una Reserva Federal para la calle principal"
-    },
-    {
-     "titulo": "Economía mexicana se contrajo levemente en noviembre: IOAE",
-     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPaXU2dmxsYkQ1NlVEbmdYYW9vMmJiR0JvWVV1X1ViYkUwNXZDMDZMc0tXWDdjdTAyZnMwLXpXWC1rVWlYTUVVVHN5VXhrS1JYdGdWNTNjeGFRa3ZaS0ZxRGpBblB0cHBMMG84Q1JleExRWWRyd1pjVGFnR01qMWJhdk9Cb29iY0pGV2twcUxFdWxYeG1zV3E1R1Q0LUlfOW96Y25Na2IyUmhBeTMxMkRMVDlDWdIBuAFBVV95cUxPenRfdUVTc3YyMlpQSWhIeUtMQWh5Qm1rcjN3eGZoRzBBZWlYNkFfU1YxanlHQVhKQURiSWt6TE1Kam9vY0dLYzBZRllFRFNLWVExR2JvajFNeXZfb2F6dEU0Ri1fRFhSanRvN0JSOGRoTTVYMGtIenZNMnhTdlFjdFJEVEtfQnVuSzVfWXA3RWNEaXF5TU1hOVRYYkozN1VUOUE1YnhVWW0zbDlFMGdsRnR3LXhLMkJU?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "13:04",
-     "fecha": "2026-12-20"
-    }
-   ]
-  },
-  "politica": {
-   "piezas": [
-    {
-     "titulo": "Trump debe consultar al Congreso antes de cualquier acción militar en Cuba, dice el senador Jack Reed",
-     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWDVzX1hueGF3RkpuVTZwT1NKNzdSN0JDLW1vM0hBSUlvYU1RMWJ1WGVUaGxtNlA3Z2NYV1FoYlI1QjVSWnJBa2pCTlpfRm16b3BfOFFodTRpNFBpVGluOUp4TjN6UVl5cGZUcm9wOG5oRktSSEV3b01FT1l3Z05mV2NuRmI?oc=5",
-     "fuente": "CNN en Español",
-     "dominio": "cnnespanol.cnn.com",
-     "hora": "16:56",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Lilly Téllez acusa fracaso de Sheinbaum en el G20 tras no concretar reunión bilateral con Donald Trump",
-     "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQSUxKNVIzek1rTWRYeGgybmx1Q0RzUEdQR0RBNzRUN2hQeWdlc29xY3dqOGNwYndfdDFsR3hEbEt6TUNpUVRteUlwakhCeUVqOW1jUUJPbmd3UDl3dy1ibXhZQkxXVVBZMHk1RnotdWhoNm8wV0o4endRTUpydFhjZUoyaFVtZV94VGFQbHJjMmwxblM1MDc2VEdKcGhxYXZUOHMtZlBwaFNRallPSWJoU2JjZW9malhGVDh5SGtFSVJtamtUN3V3QWxwOHhjVXJJek1zOU82SlZjMGl5cFHSAfgBQVVfeXFMT1NRQVJhUW81UEpUZnM3NjFfaHEtMy1tM2x6YTNRM0wzX1ZwaThmMjZhZTNlOVJ1V0xnNm9MVU50QlpNT1V5TzFkdWFIalZrUF84UVdRRElMLW1BSGI0cVBncUV0aUNqbUtPc1NTM0pocV9lZTBLcGtJSzlqUkNQWThFX0d5a20tUEhtNVp4MDBER054V2RNbUdTZzhURi11S0pmVzhIcUJnemJiejJSbUVEWjYwTGxpZ0ZWZ013VWZuSFVSRHBDbFcxOTd6azNQRWxwQi0xUWNLS3Y1T3N5V054V3N2NVVUbWFySXkzc3A2U2ZPNkl4Uzg?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "14:35",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "US Senate rejects Trump’s FTC pick as departing Republicans join Democrats By Reuters",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQOUlQSV9GY25FeXhfcWRYbV81YmNZYjNGR3lHVWhOZXdhZjNDbEhIRXFjU19nRVVONmgzTU9xd0JJeVVmWTViTk9jaU1pdmNHRVVDZkltWVVDd1d6aUlKOWdoOXBwVHF0R2o2VHo5Zjdtb3Nya0Z5MGZzNHJMUHlfTEdXeDZxWU1KMVdLVXpZZmxPV05aSXZwQ0R0T1cwNWhZYS0tR0lqUmFOUnFNUG5XQnRsYlBSUjVHbGs4MmdR?oc=5",
+     "titulo": "Economic Week Ahead: PCE Inflation, GDP and Durable Goods in Focus",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNjQwNXFsS0RBcHBtSnkxUmRPdEh1RUMtSzZodW42NXVMOWRCZ3ZnZzM4SFlvb0kyZlRwS080Q0ZLU3FiZ3NCVkM5Ylh2RVlhdnJ2dFNpR1NzaHNtbm9XVEFIaEtueGFBd19BaFozVzRlblFacEVKaFFaUGU5MW5pd05uZ01KcXR1SEhrNlpwTVRna3pkNUoyU1I5aXpEdldjWlA2dVVKaXdGRHZMTzdadw?oc=5",
      "fuente": "Investing.com",
      "dominio": "investing.com",
-     "hora": "13:17",
-     "fecha": "2026-12-20",
-     "titulo_es": "El Senado de EE. UU. rechaza al candidato de Trump para la FTC, ya que los republicanos salientes se unen a los demócratas Por Reuters"
+     "hora": "01:18",
+     "fecha": "2026-12-21",
+     "titulo_es": "Semana económica por delante: la inflación PCE, el PIB y los bienes duraderos en el punto de mira"
     },
     {
-     "titulo": "Noruega responde a Trump luciendo sus baños",
-     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUlVuMlhFY09zUTgzSEJha1BwZHRlNVk2VEZYNmtUTlNzWDVtbGU0amdBQ3J3SlBxRTNWYkFOSWdSRmNYM0QyelpGOWplMlpKWGRuV1lSQWdqMi1vSjhONHh5a1RSLXlvLUJqOVhmNkhlZjB5Z2RzVVlGUjVWQzFkX0kwVW40cFdTNFJ5X3ZmWEFRempJNmxTX1JXX0RoZ9IBowFBVV95cUxQZGI0SEZ2SGJQVTU0MFlSMXN6SjI1OHJRNE1Ja0wyQjIzTC1ieVdhTmFaX1EzMFdRVFlDeE0zRW9Fc0JzMFBvdVNjYk1BZWhxVGZvVXF5aVE3blVkSGVwaG5FLXBHa0p6MHE4XzJBMXN4d2FiQ2p4X1NrVUtiTDhWREU2bTVKSzZNS1NRenhQcjMtcUF1QXFIU2ZOZkFjSEZrLXFj?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "11:36",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Trump anunció que desclasificará un informe sobre un presunto fraude e injerencia en las elecciones legislativas de EEUU",
-     "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNUGE3cjBLUF9tQjJKUmVSM1hyZWJLVk5oeWZLQkdpUmxneUVKOGRISGJ0N1ZYU3dFLVh5WkdTcVotTl9XTzVzRE5jbG9oaTF3dExEVWhOU3Y2R0RLSk1TMklEN01IRExQVkxOcklmU1NPQjVfb0t6TDFBOFlMekg0MFc4Q2Mtd0Y3QlhzUDVWY1daUWFnWmNKamJydE1BZ3pLWTFDbEJ6TDJYZGNwWnlKMnRYMkZnc21IbFc5Sk1nY2JYOTd3Rm1hd3JKV05CdUl2OEVOZ0JlM29OZXNxWkZYWnBMNGNOOXRaZFE1TnFUQVpnWUZQeEhLVGNOY0JlNzJ50gGbAkFVX3lxTE5abXdHU3RhWDJyTmkwTjVudzlYMnJmdWpoUFdHeVBRVmZlQkFSMkxCRElET1V6amhLTHNoYy1Tb2dfeTkxb2hrTWhmdDFNTHY2eW1TY3I1SkNpUjR5dUZPOE5UaHBqRWRuUHdtMXZ6RzYySGVDMkFlcU5ndGNKdFgzNDQyaW4zYUlkQXpFQVVKMmhtcjJwWnJrSWdhSjh5ZEVuaGh2eTMxd1NhV1hGSEZRRmF3Y0pHVE9PZjZzNy1jeEY0blk5UTVPYXYzOEMtUUdkTVZMMFlzVWw4QmVTOUJaeUZJMG5VSmlSN2dwSlFXMkdTTFhLUGZPXzdZQU4yVnRPbC00QTRRNGl0RnVaOEZOS3VVVWptSlh6TG8?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "10:43",
-     "fecha": "2026-12-20"
+     "titulo": "BOJ to raise rates to 2.0% next year then pause, ex-central bank policymaker says",
+     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOa2swVTlheE9YM3NzamlobVN0TVkzZTBwSEhRaEZUcU5OTHU3ajNweDdvVlViclZFV0F0MFpuWk1WYnhNMmttMVhkRXNpVU1HRF9xRkF5N1gtVEZlVk0zLUIyTXBZQnNzVTF2SUJ6Rm1kLW1jUFlhYngtVWZMQVdiM24zczJJZ1BjZGkxUVFQcm1iRGotX3Jsa21RdEpDUm13cHZtcDc5SlpPZXlGVjlsWUY0c2dMMnRmMU04Ums5Z0VjV0F0a3c?oc=5",
+     "fuente": "Reuters",
+     "dominio": "reuters.com",
+     "hora": "01:15",
+     "fecha": "2026-12-21",
+     "titulo_es": "El BOJ aumentará las tasas al 2,0% el próximo año y luego hará una pausa, dice ex responsable de políticas del banco central"
     }
    ]
   },
   "mundo": {
    "piezas": [
     {
-     "titulo": "China planea adoptar una política fiscal más proactiva en 2027",
-     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWjJvMEJ2VktndmNDRk15UWhpUXE4VEo5RHBHaUxVZnA0dXpmc1MwbzZRZndVTEUzX2dta1BJNGU0aXQ5blZ5c3JPb1J5bUVWZExlVUQzdDY2QmpaVEZxR29OMTg4cklZblFTeHdsZU1FNnIwMzhRRGtmMWhmaGVnZ0tKSFFQOGxJX3lfUVhRdTJNWmVMWVh0cHpfNE80UmpFcEdKUVotMA?oc=5",
-     "fuente": "FXStreet",
-     "dominio": "fxstreet.es",
-     "hora": "18:22",
-     "fecha": "2026-12-20"
+     "titulo": "Muere a los 92 años el legendario cantante estadounidense Frankie Valli",
+     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQ1UxdTVHQ3pVZGxPTEloZVlmRUQxcTA0TWU2QTg4QV9hWnllQTdEQzZhOERaMDh2ZDVMX2hDM1dVUXNiYkVlaGF0Ulo2VmVISWF1Z1NNaEs4ZEdKWFN1OGtEQVJGUGNUWDdSNFhVN2RuaHNBX1VSemNRX1RuLTZiU2xxU0RTZw?oc=5",
+     "fuente": "EFE - Agencia de noticias",
+     "dominio": "efe.com",
+     "hora": "01:15",
+     "fecha": "2026-12-21"
     },
     {
-     "titulo": "Cerrarán temporalmente uno de los principales pasos fronterizos entre Argentina y Paraguay por las inundaciones provocadas por El Niño",
-     "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQZEtxN3A0TTYxQjRKSFVORjRFUTJzTXh4enBnNjI1SFJSbm05T2ljaGlnZUw5M1VlQnpqZ3BETDVMZUxFV0xzWmx1SGFrX2ZFejNvU1NpTWFZNTZEeUIxcjVtMmxJWUxmZjBYbEdGMzdsbGJmdXByM3FWWEJaZVNKdWRZWEx1cmgyakxsY21JNGlrR3JNX0tmWG4wVkE3aThEY0VucnlucnNhU1dncTFtRTlscHY5cVlNdEpSc0l5dWc1Yll0X29iUl91TmhnYkltTzE1M0x3d2ozWm51WFF2MmxXSUF6aTNtbmJKMFFwVVJBcXRTanh1N1R0alpUNVVwQjFGcERzd2tDQXUwQVRHSlJlZU8xbm_SAbICQVVfeXFMT2I0OHNCZWUzNm1lQzhPVzZqVzJyaDRqRVJZVzdwRUtQbjZDam5WMlBuVFlVbHZJaE9zYVJmQ2JvU0JQTEs4MHVIb01YYUZqa2lqM19NVUxVS1ZjWVdzQUw5NmJ5ekNoVXI5dmdld1NXUld5ckY5OUdxdTZyRFM3V2JxVzVfUUFJQlltUkVBci1EWndCRDhGcmlqTEtNQTJzZVZ4d0NBTTRtM0pmNEpsOWE4dzVwNUs2aU92dG44dUE0S0E0R1NhTGt4a0RSLUxOdDhIRS1CMFpBSWU2NDE5SU9JNUFma0tObnZvbWFpcUZCU0xWYUJZRXR5T0dZamtfcEZXMVpkMVVqSHJuTmszNnBHQmVIOUp1ZHdhWW14NEpsdnJFcXE3Q0hQa1Atei11dW13?oc=5",
+     "titulo": "Autos con cámaras a 300 km/h y Fangio como actor: la historia de Grand Prix, la película de F1 más grande de todos los tiempos",
+     "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNdkFkVmo0Y0dEWERqU0JpYnUxRGJqejR5bVkzRHljVFZwMFRjVzBlSWswZUNOSHNyaUxQRTZTejgtc3EydWhRU2pYSU82NkRrell1SGtZZmhXUFlydGJqUkpTX2ROUlhKcEphN0JEaTNSZFpfMXdqQ1Q2VHJqVDFDWjJ6VlJ5THNjLUFJYWxsZFdpUTQ4TnJMM0ZjVWwzaW9sd2dFeEw1XzNUa0ZsR3FiTUlacW9EUE5Fd25jWUlHeFBYeVQyb1JQNmFyVkJSalNFT3lwN0l2SVR5OXhWNlVZYnVNVXhZalVIRWhEdUwwTVpHV0l3QUlJT1g2MTDSAZcCQVVfeXFMTW5OVFUxSEhMbkVsam9GRE00S3ZPVkFCdDJxeEZjVUQyVWh5c2RGbEFwUVVScHJYNk9adzJKY0lDSTMwODBWRFZ0aVR0TmZJZ3JwZVh3bjRDYi04X0V2V2lTdl91V2tyakFPSzVzLWEyeFNBend0X2dJVk1keGx3b1FwcFhqZWVzVDRYcEFKX1RHNFM1eHVxZVdLVVkxRjZ2cVoyU0RUU0hTNTBaVE44SkdBaE1ndjc3MHdMTWljZmpKWlFFSjZZVGtrM0hBeEVPOXpkc1RQM05kbjNLNE52U3pRTEMxUXZuODJ1bWM4OTBwYlpORVAwbllXTGYwUkRjNVJabkhGc29QZkd1T0haa3JTb2NjZElv?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "17:38",
-     "fecha": "2026-12-20"
+     "hora": "00:48",
+     "fecha": "2026-12-21"
     },
     {
-     "titulo": "Según un Nobel de economía y un execonomista jefe del FMI, la IA aún no se ve en la productividad y puede provocar una recesión global",
-     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOU2lndXdmSm5TanZyZmV4d3p6TmRhM2pEeFRMMW1XZmRMWVc5a1p2LV9qampZVFlEbFFTbGJZYWQyOEVvSk50aGJ0UXV1MDlRUDc5ZlNIV3JiSVI0ZHBBcHpYMlpxc19WVExLamdSUl9YTFVMNFZQcEVUT2gzOFlJZC1BZ0FwYWpMYjNuRy1MeFd0emRTaTBlZnE1NG9hd1VTYmw4TkgtSmNXWlJnMzBDRVlaZmJBN05kbDgwYlNBZDdPLTlnRnlSLVNuUzRfTDluNDVxY2NZT2NkSEdOcFFCWWVZVWNlNVAxYzhRLW9SRjNMV2dJRlVYbFVpeHFPTXh0RFdVNW04Qlp2d9IBpAJBVV95cUxNUE92YkNOcHBnWDBFT3NvSlRCa3hNbEdWcWlpX3k3NGp1WWNJNUQyUlhUWHZGNXp6WDFLalpFVkVGSDlDNWNCdzZKNGhJcFF5QUxuc001bG93UkdFZHFRWkl0ZURxWkIxMllIWlp3MUpwQXduTGFlb1U1eFAzRUdNZ1MxVlRuT2JRUW5GX3RiS0FwMEY2ZmFVdGF6dmJ1ZmFaUXd3dWFFS1E0cXNXMWJjUVZTY0s3S2lueWJaaWRQclFncThQOEtzMFdKMHo1cjE1OXFmZjduZ0FtNWhhbUhudlJMd3pUU29xSUNlUlRaRmN0RXIxUEhrcHNOUVJfUDJSZGFSMGQ5bzlMbTBhaFVrS1Y3NldJY1pOY2o3UWlOR3VpUU9q?oc=5",
+     "titulo": "Caputo confirmó la intención del Gobierno de hacer operaciones de deuda: “Si podemos recomprar a 65, lo vamos a hacer”",
+     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPWHZKRnVMbWtaM3BhLUJfTmRlbVVXTl9wMUVOTFdTTVNybk81dmRFTnVsekp2WXBnSF95Yi1vcjRtRzlEUndqQTlvMTVzTHByMVEzRjFzSXluMVhoc0Ryb0ExZF9mcmxvZ1BRTGlfdFFLQTFKQ19odXVxdDRCQW43QXYxUE1jUHJyQ0FJSWRIN2N3b01KOXl3ZHRRa2FTNVUxeFlUdnA4Rl9acGdyZGNGN2NpT2dJNU9TMFZJeDItTWJzN0dCalZPcnE3YnhBeGJkT2ttZU1JbVdVU0NQN0RuSF9YeU9SSWZXZ1F2TE5SOWbSAYsCQVVfeXFMUEFkaHhna2tSQlAzWFpJSGdHbi0tVDhZSmpvczJFWU9NcUtfczV1MEQtZW9vV3ZoNm9jVTZGM2M2LXlsWVJRRlF3Q3d6TDNhcnNScGJqN09xZXNtV09xQ2JUWjR5dS1FZ25VQjJSN1hWRDZGaExxbzBhQjU2Zk1MaURLelRuTm5YQ1ZCRWIyMDE3azFTNU55MlFPMEVsVDVldVZ5VkJ6NGN1M2czblN3YXF6YWxPeEo3WjYxb1hCY2N6WnZQUk1xdUxrdUpseC1jbFNRZTNoa3NTUE1jeEI5ZUV1TmhZOGE4NVFLLVhzdTFYYk12Vjh2TzBwUXU4UC1TVk1pZi1KTHY4blZR?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "17:27",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Protestas en Israel I Escalada de violencia en protestas contra el nuevo gobierno de Israel",
-     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5NVFA0UENxSVNwbnd1VG42NjgwWXVGZUtvNHVxc2RhYV8tLUQ5bFBySmpfcDNPYlk1MnVyUldfSl9XM1A3R3Q0d2ZTVHV6bkJJaHRraVZHZUbSAV5BVV95cUxNZWM5RnVfb043QnZxajBQRlprTUtXNnV1UjBSN0VUY0NnRHhzWWJPTEl6NkUtY1JsU1pOVlB1WkpkV0F4b0NkX2F0MWNiVVZlVXBiLXhwcFpDRmFMdkRB?oc=5",
-     "fuente": "BBC",
-     "dominio": "bbc.com",
-     "hora": "17:18",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Nepal y Siria exigen a la ONU investigar el ataque israelí que mató a cuatro cascos azules",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNRkdjNUMtekNtYXNCemd5OUxLYllidklQRmlRbENWXzZtWmtVTHBHWFVCcTk1U2FGLUNZdEJOVWlnSklTbDdqaHpzdjZDSG1EUDRWYWxsQWIxaUFZOWVuOGpodm9rb2VIV2NCckR0RWtCUkRqd1FyUmlDajhXQ2tGeU9lMGh1Z0tlRFpEUDlPdVFDM0RoZHdCbDkyeVZWcG1jcllsdFJKYTFJYWMxcVpN0gGvAUFVX3lxTE5rUUVNeFc0S1pQbEdTYTgyMDNudlplZ2RWZEFDUGdUWDFyM1Uwai0zZXVfS01fQlhQSFZNRDZNZ0tZV05FbHFBS2lMUFdKN3ZXMnJvOUt1d2h4QTQ0RVBkTTl0Z0MxRzcwWEhEdm5WZnhnX2lhNFJMWl9qRnZDVldnZ0dGRXJkc0VuSkNUdHN6QkhFb1piNnlKN0k3RUlWNzdtOHliTmNSb053ZTZwUGc?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "01:20",
-     "fecha": "2026-12-20"
-    }
-   ]
-  },
-  "idolos": {
-   "piezas": [
-    {
-     "titulo": "‘Avengers: Doomsday’ derrota las malas críticas: Es la película más taquillera del año, por encima de ‘Spider-Man’",
-     "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPS3VJTmx3R1dQeGN6aXZOU2dGYWtRbHE5V1JqUFVISTFjWFF1Ykl1NUI3MTU3QnJjM3VJclpTQnZGb3prWGRBdUdLbFZJVG9YN1A2YW4zdUsxaGZRSDU2NUVXcFFUZHVfX0pHWHA1MHFfaEpZQjBHcDdNZmN5OU5lMGRiY0NCYlYwa1d5OEdQM05YdV84RFJ0cUtvQnhqTnp0TG1STmp3MjRrb3czVXdZczlVWGlSN1ZqZTRFLWdEdEliRjI4Z2JOOTZzRlowQkJ3RFEzT0M2UDNfUWZMNTZ3a3pNTUVQZw?oc=5",
-     "fuente": "El Financiero",
-     "dominio": "elfinanciero.com.mx",
-     "hora": "22:30",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Jodie Foster recuerda cómo fue dirigir a Robert Downey Jr. en una película antes de su éxito en Marvel: “Era magnético”",
-     "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPWENyQ0lnWTBhU3F4a0RPVC1QeFVpVkZJSFA0X1JTVW56T1QzUE9UdWVLdkNSUWhibmI0enBKdDBzS1JycGI4ZTQ4UnZnTEtNa0NGcHNqX0xqU0dnMWN2aTFiQXVPdG5vV095SVJBOGk1R1lISTJ1NzNoeUJtMDNXNVhhVV9oT21CUjJ6UFhrM3FnZzlBRE41UVZXWWFFLXpidm1zVWlSMFk0YklybC1qMHdUN1NTSkVpODFNRFc2NjBKcktXSV9DNWZFczdRbjhVZWhzR1BSbzJrSG44bGNNN3hIY3lZNVpzekxjYUJNSmpXQnZNRXVIdEdFb9IBlgJBVV95cUxOUGJlVERLNjhlQ0tkM3pCY3pFUHcwM2hmOHR2SE9GQmRxUFdyUDh3ZjVJT1ZLbkN2Zmx6aEZXaVgtM2YzR3EzeU5yWTdpdHJNS1BCN3VfQ2FtWDJnS1Q0RGpGS2RRdXVGSG9PeElPZndmdXgtQWtWXy1BOUk1Z1NTZVJ4YUp0Zm1tVl9rMUVMd1JrbjAtMmFvNUNmRmpMa1NvRHdoS0hqVW5EeXlXRFJqOG1LUW12eXQ5VVM3Ylo3azhJYVVYYVktVDFGWTI1TFRUUUJtYjBPNTZlbGRMQS1aWG8wSUdHeW9CaFJFWWxfRUFxeFFSZktMd2hqR0tHUzRPd0NiYU5FTlM3aGg0aFFOVW1FX1Exdw?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "21:58",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Messi dio indicios de su futuro en una increíble charla de vestuario con Tevez",
-     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxORFcwWTd6TG9LWU53a08yREZhbFd0VkVjTnFEZ1ZUQi1uN0RDMTJvaUNSakd6TW9yaDBWano2endhVDJ5cmNaQlo3ME9hNjBiYWJTUk1tMk1RQXpYdHJ6S3BlT1ozbDNhU2tLeFdrdVM3ck51LU5VWDk5SlJlR3A5LVhlekJuOXRBZUVrUmI5NjloN0JuY0w5WHI2Ni1yYUU0cEE?oc=5",
-     "fuente": "ESPN México",
-     "dominio": "espn.com.mx",
-     "hora": "21:01",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "Messi: La Cinta Olvidada (27/12/26) - Stream en vivo",
-     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeVpyX2Q3NHFhYjhXdnFWem42UnlKNFFOZkxxTTRuRk9oSkw0WXhsVmowOWRieE9Eb0gxSWpwczcxTEI5ZEtTMDNLbjMyVG8yMERjaUJpWGJrQU5WWmxheHBIamc1am5oQlJFZk5meHpEUy1IUUp3TUcwVnVYNFF5cHFLaGpKRWU1bm44?oc=5",
-     "fuente": "ESPN Deportes",
-     "dominio": "espndeportes.espn.com",
-     "hora": "20:18",
-     "fecha": "2026-12-20"
-    },
-    {
-     "titulo": "VIDEO: Los goles de Lionel Messi en la despedida de Carlos Tevez",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTkM3VEtRTl9qQ3F3SkZaMU1JX1RKWVh3Y2pzbFBwdVpEN2tZU0swenFLTENBcXpUcmEzTWh5SVJyMWo1OGpZNWNCOGFKbFpDd2pNUXc0X1lHVC05OUcxM0ptM3QyaUpaOVNtUzQ5djJOWFFEY3p3M0tNaUplTUdqckpBeVEwbXZHZHA1VEZseEMyRDFtdVFCRGhiU3NZWnFZQ083WS1seHp2WHVlQ0JBenVSTTNpLVU3?oc=5",
-     "fuente": "ESPN Deportes",
-     "dominio": "espndeportes.espn.com",
-     "hora": "19:49",
-     "fecha": "2026-12-20"
+     "hora": "00:07",
+     "fecha": "2026-12-21"
     }
    ]
   }
  },
  "fallos": [
+  {
+   "tema": "tecnologia",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=gadgets%20OR%20smartphones%20OR%20ciberseguridad%20OR%20%22internet%22%20OR%20videojuegos%20OR%20%22realidad%20virtual%22%20tecnolog%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=gadgets%20OR%20smartphones%20OR%20cybersecurity%20OR%20space%20exploration%20OR%20consumer%20tech%20OR%20wearables%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=NASA%20OR%20SpaceX%20cohete%20OR%20sat%C3%A9lite%20OR%20%22exploraci%C3%B3n%20espacial%22%20OR%20ciencia%20aplicada%20OR%20rob%C3%B3tica%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=NASA%20OR%20rocket%20launch%20OR%20satellite%20OR%20quantum%20computing%20OR%20robotics%20OR%20electric%20vehicles%20technology%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=PlayStation%20OR%20Xbox%20OR%20Nintendo%20OR%20drones%20OR%20Starlink%20OR%20%22realidad%20aumentada%22%20OR%20%22computaci%C3%B3n%20cu%C3%A1ntica%22%20OR%20%22impresi%C3%B3n%203D%22%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=PlayStation%20OR%20Xbox%20OR%20Nintendo%20OR%20drones%20OR%20Starlink%20OR%20%22augmented%20reality%22%20OR%20%223D%20printing%22%20OR%20gaming%20technology%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=Apple%20OR%20Samsung%20OR%20%22Google%20Pixel%22%20OR%20Android%20OR%20iOS%20OR%20Microsoft%20Windows%20tecnolog%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=telecomunicaciones%20OR%205G%20OR%20fibra%20%C3%B3ptica%20OR%20semiconductores%20consumo%20OR%20computadoras%20OR%20laptops%20tecnolog%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=telecom%20OR%20broadband%20OR%20consumer%20electronics%20OR%20personal%20computers%20OR%20chips%20technology%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=gadgets%20OR%20ciberseguridad%20OR%20NASA%20OR%20espacio%20OR%20smartphones%20site%3Atheverge.com%20OR%20site%3Awired.com%20OR%20site%3Atechcrunch.com%20OR%20site%3Atechrepublic.com%20OR%20site%3Acnbc.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 1,
+    "errores": [],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 1,
+      "errores": []
+     },
+     "ruta32-dominio": {
+      "items_hoy": 1,
+      "errores": []
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 0,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "finanzas",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=Wall%20Street%20OR%20bolsa%20OR%20mercados%20OR%20acciones%20OR%20Nasdaq%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=stock%20market%20OR%20Wall%20Street%20OR%20Fed%20rates%20OR%20earnings%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=%22S%26P%20500%22%20OR%20%22Dow%20Jones%22%20OR%20dividendos%20OR%20rendimientos%20bolsa%20OR%20acciones%20para%202027%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22S%26P%20500%22%20outlook%20OR%20dividend%20stocks%20OR%20stock%20picks%20OR%20shares%20rise%20OR%20shares%20fall%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=Wall%20Street%20OR%20bolsa%20OR%20Nasdaq%20OR%20mercados%20site%3Abloomberg.com%20OR%20site%3Acnbc.com%20OR%20site%3Amarketwatch.com%20OR%20site%3Abarrons.com%20OR%20site%3Areuters.com%20OR%20site%3Aapnews.com%20OR%20site%3Awsj.com%20OR%20site%3Aft.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 0,
+    "errores": [],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 0,
+      "errores": []
+     },
+     "ruta32-dominio": {
+      "items_hoy": 0,
+      "errores": []
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 0,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "politica",
+   "piezas_hoy": 2,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=aranceles%20OR%20Trump%20comercio%20OR%20gobierno%20mercados%20OR%20Congreso%20econom%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=tariffs%20OR%20Trump%20trade%20OR%20Congress%20economy%20OR%20sanctions%20markets%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=Trump%20OR%20%22Casa%20Blanca%22%20OR%20%22Kim%20Jong-un%22%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=Trump%20OR%20aranceles%20OR%20gobierno%20OR%20Congreso%20site%3Areuters.com%20OR%20site%3Aapnews.com%20OR%20site%3Abloomberg.com%20OR%20site%3Awsj.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 2,
+    "errores": [],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 1,
+      "errores": []
+     },
+     "ruta32-dominio": {
+      "items_hoy": 2,
+      "errores": []
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 0,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "idolos",
+   "piezas_hoy": 2,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20box%20office%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20gira%20OR%20Messi%20derechos%20OR%20Marvel%20taquilla%20OR%20Avengers%20streaming%20negocio%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20tour%20revenue%20OR%20Messi%20deal%20OR%20Marvel%20box%20office%20OR%20Avengers%20Disney%20business%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20site%3Aespn.com%20OR%20site%3Aespn.com.mx%20OR%20site%3Ainfobae.com%20OR%20site%3Abloomberg.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 3,
+    "errores": [],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 3,
+      "errores": []
+     },
+     "ruta32-dominio": {
+      "items_hoy": 3,
+      "errores": []
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 0,
+      "errores": []
+     }
+    }
+   }
+  },
   {
    "tema": "finanzas-personales",
    "piezas_hoy": 0,
@@ -342,42 +267,17 @@
   }
  ],
  "traduccion": {
-  "ok": 2,
-  "puerta_descartes": 6,
+  "ok": 5,
+  "puerta_descartes": 4,
   "errores": 0,
-  "desde_cache": 22,
+  "desde_cache": 5,
   "tope_por_corrida": 40
  },
  "cache_traducciones": {
-  "oracle has just delivered incredible news for nvidia investors making the ai sto": "Oracle acaba de ofrecer noticias increíbles para los inversores de Nvidia, lo que hace que las acciones de IA sean una compra obvia",
-  "cathie wood just sold nvidia and bought this chip stock should you follow her le": "Cathie Wood acaba de vender Nvidia y compró este stock de chips. ¿Deberías seguir su ejemplo?",
-  "dividend investing trounced the sp 500 this year heres your income shopping list": "La inversión en dividendos superó al S&P 500 este año. Aquí está su lista de compras de ingresos para 2027",
-  "will higher interest rates trigger a bear market in 2027 heres what history says": "¿Las tasas de interés más altas provocarán un mercado bajista en 2027? Esto es lo que dice la historia.",
-  "chastened stock watchers sees rocky path to eventual gains in 2027": "Los observadores de acciones castigados ven un camino difícil hacia ganancias finales en 2027",
-  "dec 31 is the deadline to sign up for a bigger federal student loan autopay disc": "El 31 de diciembre es la fecha límite para inscribirse en un mayor descuento por pago automático de préstamos federales para estudiantes. He aquí cómo conseguirlo",
-  "nvidia vs super micro computer which beatendown artificial intelligence ai stock": "Nvidia frente a Super Micro Computer: ¿Qué acción de inteligencia artificial (IA) debilitada es la mejor compra?",
-  "nvidia blackwell gpu rates could fall another 48 still stay profitable analyst": "Las tarifas de GPU de Nvidia Blackwell podrían caer otro 48% y seguir siendo rentables: analista",
-  "wall streets shadow banks are quietly paying up to 11 in dividends did the fed j": "Los \"bancos en la sombra\" de Wall Street están pagando silenciosamente hasta un 11% en dividendos. ¿La Reserva Federal acaba de darles un viento de cola para 2027?",
-  "a damning new inflation report spells disaster for president donald trumps econo": "Un nuevo informe condenatorio sobre inflación significa un desastre para la economía del presidente Donald Trump y el mercado de valores impulsado por la inteligencia artificial de Wall Street",
-  "anthropics nasdaq 100 moment inflation data and more to watch this week": "El momento Nasdaq 100 de Anthropic, datos de inflación y más para observar esta semana",
-  "the fed is fighting inflation with one hand and fueling it with the other": "La Reserva Federal lucha contra la inflación con una mano y la alimenta con la otra",
-  "inflation data headlines holidayshortened week as investors hope for santa rally": "Los datos de inflación encabezan la semana acortada por vacaciones mientras los inversores esperan un repunte de Santa Por Reuters",
-  "chinas ai industry is in a dark mood": "La industria de la IA de China está de mal humor",
-  "whats next for the epstein files after congress overrides trumps veto": "¿Qué sigue para los expedientes Epstein después de que el Congreso anule el veto de Trump?",
-  "the stock market will make a big move in 2027 if history repeats hint its good n": "El mercado de valores dará un gran paso en 2027 si la historia se repite (Pista: son buenas noticias)",
-  "doomsday leads a boxoffice bonanza despite bad reviews as dune scores with audie": "'Doomsday' lidera una bonanza de taquilla a pesar de las malas críticas, mientras que 'Dune' gana audiencia",
-  "shares rise in asia inflation and nvidia remain a risk": "Las acciones suben en Asia, la inflación y Nvidia siguen siendo un riesgo",
-  "gold edges higher as traders await us inflation data assess dollar strength": "El oro sube mientras los operadores esperan los datos de inflación de EE.UU. y evalúan la fortaleza del dólar",
-  "companies are revising price forecasts more often contributing to inflations sti": "Las empresas están revisando las previsiones de precios con más frecuencia, lo que contribuye a la rigidez de la inflación",
-  "chinas winning from a green trade boom that trump rejected": "China se está beneficiando de un auge del comercio verde que Trump rechazó",
-  "heres how much 50000 invested in realty income stock pays each year": "Esto es lo que se paga cada año con 50.000 dólares invertidos en acciones de Realty Income",
-  "nvidia customer megaspeed could face further action in singapore": "Megaspeed, cliente de Nvidia, podría enfrentarse a nuevas medidas en Singapur",
-  "opinion  a federal reserve for main street": "Opinión | Una Reserva Federal para la calle principal",
-  "us senate rejects trumps ftc pick as departing republicans join democrats by reu": "El Senado de EE. UU. rechaza al candidato de Trump para la FTC, ya que los republicanos salientes se unen a los demócratas Por Reuters",
-  "nvidia struck gold in china with compliance shortcuts and workarounds": "Nvidia dio en el clavo en China con atajos y soluciones alternativas para cumplir la normativa",
-  "gold rises on softer dollar ahead of key us inflation data": "El oro sube con un dólar más débil antes de conocerse los datos clave de la inflación en EE. UU.",
-  "punjab drugcarrying drones leave indian state in a grip of fear and addiction": "Punjab: Los drones que transportan drogas dejan al estado indio sumido en el miedo y la adicción",
-  "gold steadies as dollar weakens ahead of us inflation data": "El oro se estabiliza mientras el dólar se debilita antes de los datos de inflación de EE.UU.",
-  "shares climb in asia traders wary on nvidia inflation": "Las acciones suben en Asia, los operadores desconfían de Nvidia y la inflación"
+  "nvidia struck gold in china with compliance shortcuts and workarounds": "Nvidia alcanzó el oro en China con atajos de cumplimiento y soluciones alternativas",
+  "singapore appoints inspector to probe megaspeed in nvidia chip scandal": "Singapur nombra inspector para investigar Megaspeed en el escándalo del chip Nvidia",
+  "rice futures surge to highest since 2008 in fresh inflation risk": "Los futuros del arroz alcanzan su nivel más alto desde 2008 ante un nuevo riesgo de inflación",
+  "economic week ahead pce inflation gdp and durable goods in focus": "Semana económica por delante: la inflación PCE, el PIB y los bienes duraderos en el punto de mira",
+  "boj to raise rates to 20 next year then pause excentral bank policymaker says": "El BOJ aumentará las tasas al 2,0% el próximo año y luego hará una pausa, dice ex responsable de políticas del banco central"
  }
 }
