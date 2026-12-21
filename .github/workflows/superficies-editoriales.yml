@@ -145,6 +145,8 @@ jobs:
         run: python3 .github/scripts/check-carriles.py
       - name: "Puerta de patrones móviles (check-movil: carriles, anchos fijos, 100vw y desborde en las 22 superficies)"
         run: python3 .github/scripts/check-movil.py
+      - name: "Puerta faststart (check-faststart: ningún mp4 sin el moov antes del mdat)"
+        run: python3 .github/scripts/check-faststart.py
       - name: "Puerta del sitemap (check-sitemap: auto-canónico, sin noindex, sin redirección)"
         run: python3 check-sitemap.py
 
