@@ -36,6 +36,9 @@ _fecha_titulo_ok = _mod_g._fecha_titulo_ok
 _puerta_senal_activa = _mod_g._puerta_senal_activa
 _cifras_pasan = _mod_g._cifras_pasan
 _pasa_industria = _mod_g._pasa_industria
+_pasa_seleccion = _mod_g._pasa_seleccion
+_clave_seleccion = _mod_g.clave_seleccion
+_archivo_seleccion = _mod_g.archivo_seleccion
 _dominio_de = _mod_g.dominio_de
 _acronimos_exigibles = _mod_g._acronimos_exigibles
 _acronimo_pasa = _mod_g._acronimo_pasa
@@ -193,7 +196,7 @@ def main():
     # mecánica de industria en titular o bajada. Una pieza del
     # lugar que no es de la industria, o una de la industria en
     # dominio fuera de lista, es FALLA nombrada.
-    ind_cat, par_cat = {}, []
+    ind_cat, ent_cat, par_cat = {}, {}, []
     ruta_ind = RAIZ / "radar" / "industrias.json"
     if not ruta_ind.exists():
         fallas.append("no existe radar/industrias.json — el segundo eje no tiene menú")
@@ -208,9 +211,25 @@ def main():
                     fallas.append(f"industria {i.get('id')}: sin paquete de palabras ES/EN")
         except Exception:
             fallas.append("industrias.json ilegible")
+    ruta_ent = RAIZ / "radar" / "entidades.json"
+    if not ruta_ent.exists():
+        fallas.append("no existe radar/entidades.json — el tercer eje no tiene registro")
+    else:
+        try:
+            _ents = json.loads(ruta_ent.read_text(encoding="utf-8")).get("entidades") or []
+            ent_cat = {e.get("id"): e for e in _ents}
+            if len(ent_cat) != len(_ents):
+                fallas.append("entidades.json con ids duplicados")
+            for e in _ents:
+                if e.get("tipo") not in ("empresa", "persona", "palabra"):
+                    fallas.append(f"entidad {e.get('id')}: tipo inválido «{e.get('tipo')}»")
+                if not ((e.get("palabras") or []) + (e.get("variantes") or []) + [e.get("nombre") or ""]):
+                    fallas.append(f"entidad {e.get('id')}: sin paquete (nombre/variantes/palabras)")
+        except Exception:
+            fallas.append("entidades.json ilegible")
     ruta_par = RAIZ / "radar" / "parejas.json"
     if not ruta_par.exists():
-        fallas.append("no existe radar/parejas.json — el registro de parejas no está")
+        fallas.append("no existe radar/parejas.json — el registro de selecciones no está")
     else:
         try:
             par_cat = json.loads(ruta_par.read_text(encoding="utf-8")).get("parejas") or []
@@ -219,53 +238,66 @@ def main():
     claves = []
     por_id_check = {l["id"]: l for l in lugares}
     for pr in par_cat:
-        clave = f"{pr.get('lugar')}::{pr.get('industria')}"
+        lg = por_id_check.get(pr.get("lugar")) if pr.get("lugar") else None
+        ind = ind_cat.get(pr.get("industria")) if pr.get("industria") else None
+        ent = ent_cat.get(pr.get("entidad")) if pr.get("entidad") else None
+        clave = _clave_seleccion(lg or {"id": pr.get("lugar") or ""} if pr.get("lugar") else None,
+                                 ind or {"id": pr.get("industria") or ""} if pr.get("industria") else None,
+                                 ent or {"id": pr.get("entidad") or ""} if pr.get("entidad") else None)
         claves.append(clave)
-        lg = por_id_check.get(pr.get("lugar"))
-        ind = ind_cat.get(pr.get("industria"))
-        if lg is None:
-            fallas.append(f"pareja {clave}: el lugar no está en el catálogo")
+        if pr.get("lugar") and lg is None:
+            fallas.append(f"selección {clave}: el lugar no está en el catálogo")
             continue
-        if ind is None:
-            fallas.append(f"pareja {clave}: la industria no está en el menú")
+        if pr.get("industria") and ind is None:
+            fallas.append(f"selección {clave}: la industria no está en el menú")
             continue
-        ruta_doc = RAIZ / "radar" / "datos-parejas" / f"{pr['lugar']}__{pr['industria']}.json"
+        if pr.get("entidad") and ent is None:
+            fallas.append(f"selección {clave}: la entidad no está en el registro de entidades")
+            continue
+        if ind is None and ent is None:
+            fallas.append(f"selección {clave}: sin industria ni entidad (eso es el lugar solo)")
+            continue
+        if lg is None and ent is None:
+            fallas.append(f"selección {clave}: sin lugar y sin entidad")
+            continue
+        archivo = _archivo_seleccion(lg, ind, ent)
+        ruta_doc = RAIZ / "radar" / "datos-parejas" / f"{archivo}.json"
         if not ruta_doc.exists():
-            fallas.append(f"pareja {clave}: sin archivo vivo radar/datos-parejas/{pr['lugar']}__{pr['industria']}.json")
+            fallas.append(f"selección {clave}: sin archivo vivo radar/datos-parejas/{archivo}.json")
             continue
         doc = json.loads(ruta_doc.read_text(encoding="utf-8"))
         if doc.get("corrio") is not True:
-            fallas.append(f"pareja {clave}: corrio != true — «sin novedades» sin corrida no es válido")
+            fallas.append(f"selección {clave}: corrio != true — «sin novedades» sin corrida no es válido")
         if not (doc.get("intento") or {}).get("consulta"):
-            fallas.append(f"pareja {clave}: sin recibo de intento (consulta)")
-        permitidos = (set(_mod_g.DOMINIOS_NACIONALES)
-                      | set(lg.get("fuentes_locales") or [])
-                      | set(ind.get("fuentes_especializadas") or []))
+            fallas.append(f"selección {clave}: sin recibo de intento (consulta)")
+        if (doc.get("pareja") or {}).get("clave") != clave:
+            fallas.append(f"selección {clave}: el archivo trae otra clave «{(doc.get('pareja') or {}).get('clave')}»")
+        permitidos = set(_mod_g.DOMINIOS_NACIONALES)
+        if lg is not None:
+            permitidos |= set(lg.get("fuentes_locales") or [])
+        if ind is not None:
+            permitidos |= set(ind.get("fuentes_especializadas") or [])
+        if ent is not None:
+            permitidos |= set(ent.get("fuentes_bendecidas") or [])
         vistas_p = []
         for ventana, piezas in (doc.get("ventanas") or {}).items():
             for pz in piezas:
                 for campo in ("titulo", "url", "fuente", "fecha"):
                     if not str(pz.get(campo) or "").strip():
-                        fallas.append(f"pareja {clave}/{ventana}: pieza sin «{campo}»")
-                dom = pz.get("dominio") or _dominio_de(pz.get("url") or "")
-                # OJO: la URL servida es la de Google News (news.google.com);
-                # el dominio que manda es el del MEDIO, que el productor
-                # guarda en «dominio» desde la fuente RSS.
+                        fallas.append(f"selección {clave}/{ventana}: pieza sin «{campo}»")
                 if pz.get("dominio") and not any(
                         pz["dominio"] == d or pz["dominio"].endswith("." + d) for d in permitidos):
-                    fallas.append(f"pareja {clave}/{ventana}: pieza en dominio fuera de la lista de la pareja: {pz['dominio']} — «{pz.get('titulo','')[:50]}»")
-                if not _pasa_industria(pz, ind):
-                    fallas.append(f"pareja {clave}/{ventana}: pieza del lugar que NO es de la industria: «{pz.get('titulo','')[:60]}»")
-                if ventana == "hoy" and pz.get("fecha") != ahora.strftime("%Y-%m-%d"):
-                    pass  # la frescura del «hoy» la vigila el vigía duro contra el índice del día
+                    fallas.append(f"selección {clave}/{ventana}: pieza en dominio fuera de la lista de la selección: {pz['dominio']} — «{pz.get('titulo','')[:50]}»")
+                if not _pasa_seleccion(pz, ind, ent):
+                    fallas.append(f"selección {clave}/{ventana}: pieza que NO pasa la puerta de la selección (industria/entidad): «{pz.get('titulo','')[:60]}»")
                 if any(misma_historia(pz["titulo"], q["titulo"]) for q in vistas_p):
-                    fallas.append(f"pareja {clave}: historia duplicada entre ventanas: «{pz['titulo'][:60]}»")
+                    fallas.append(f"selección {clave}: historia duplicada entre ventanas: «{pz['titulo'][:60]}»")
                 vistas_p.append(pz)
     if len(claves) != len(set(claves)):
-        fallas.append("parejas.json con parejas duplicadas")
+        fallas.append("parejas.json con selecciones duplicadas")
     ruta_ip = RAIZ / "radar" / "parejas-indice.json"
     if par_cat and not ruta_ip.exists():
-        fallas.append("hay parejas activas y no existe radar/parejas-indice.json")
+        fallas.append("hay selecciones activas y no existe radar/parejas-indice.json")
     if ruta_ip.exists():
         try:
             ip = json.loads(ruta_ip.read_text(encoding="utf-8"))
@@ -274,7 +306,7 @@ def main():
             if (ahora - genp_dt).total_seconds() / 3600 > 8:
                 fallas.append(f"índice de parejas vencido: generado {genp}")
             if {e.get("clave") for e in ip.get("parejas") or []} != set(claves):
-                fallas.append("parejas-indice.json no refleja el registro de parejas activas")
+                fallas.append("parejas-indice.json no refleja el registro de selecciones activas")
         except Exception as e:
             fallas.append(f"parejas-indice.json ilegible: {e}")
     if fallas:

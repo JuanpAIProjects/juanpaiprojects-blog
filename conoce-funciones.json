@@ -132,35 +132,35 @@
   {
    "boton": "Armar mi radar",
    "boton_en": "Build my radar",
-   "capacidad": "Arma tu propio periódico local en un minuto: tus lugares quedan guardados en tu dispositivo, sin cuenta. Ahora también por industria: cada elección puede ser un lugar solo o una pareja lugar × industria del menú fijo de 12 industrias. Y el catálogo crece a pedido: el lugar o la pareja que falta se suma en menos de 2 horas y te avisamos.",
-   "capacidad_en": "Build your own local paper in a minute: your places stay saved on your device, no account needed. Now also by industry: each pick can be a place alone or a place × industry pair from the fixed menu of 12 industries. And the catalog grows on request: the missing place or pair is added in under 2 hours and we let you know.",
+   "capacidad": "Arma tu propio periódico local en un minuto: tus lugares quedan guardados en tu dispositivo, sin cuenta. Cada elección puede ser un lugar solo, una pareja lugar × industria del menú fijo de 12, o una entidad — una empresa o persona pública, sola o en un lugar —. Y el catálogo crece a pedido: el lugar, la pareja o la entidad que falta se suma en menos de 2 horas y te avisamos.",
+   "capacidad_en": "Build your own local paper in a minute: your places stay saved on your device, no account needed. Each pick can be a place alone, a place × industry pair from the fixed menu of 12, or an entity — a company or public person, alone or in a place —. And the catalog grows on request: the missing place, pair or entity is added in under 2 hours and we let you know.",
    "casa": "JUANPERIODICO",
-   "descripcion": "Eliges hasta tres lugares — una ciudad, un estado, un país, una zona, un continente o el mundo — y ves qué pasó ahí hoy, esta semana y este mes, solo con piezas verificadas. Con el segundo eje, cada elección puede llevar una industria (automotriz, energía, turismo, nearshoring…): el radar filtra solo las piezas verificadas de esa industria en ese lugar, con la misma honestidad: si la pareja no tuvo nada, lo dice sin relleno. El buscador sugiere lugares de todo el mundo mientras escribes; ¿tu lugar o tu pareja no está activo? Pídelo en la misma página y en menos de 2 horas queda activo, con aviso.",
-   "descripcion_en": "You pick up to three places — a city, a state, a country, a region, a continent or the world — and see what happened there today, this week and this month, only with verified pieces. With the second axis, each pick can carry an industry (automotive, energy, tourism, nearshoring…): the radar filters only the verified stories of that industry in that place, with the same honesty: if the pair had nothing, it says so with no filler. The search suggests places from all over the world as you type; is yours or your pair not live yet? Request it on the same page and it goes live in under 2 hours, with a heads-up.",
+   "descripcion": "Eliges hasta tres elecciones — lugares, parejas lugar × industria o entidades — y ves qué pasó ahí hoy, esta semana y este mes, solo con piezas verificadas. La industria filtra por su paquete de palabras; la entidad (una empresa, una persona pública o una palabra vigilada) filtra por su nombre y variantes, con calificador para homónimos. Si una elección no tuvo nada verificado, el radar lo dice sin relleno. El buscador sugiere lugares de todo el mundo mientras escribes; ¿tu lugar, pareja o entidad no está activo? Pídelo en la misma página y en menos de 2 horas queda activo, con aviso.",
+   "descripcion_en": "You pick up to three picks — places, place × industry pairs or entities — and see what happened there today, this week and this month, only with verified pieces. Industry filters by its keyword package; an entity (a company, a public person or a watched keyword) filters by its name and variants, with a qualifier for namesakes. If a pick had nothing verified, the radar says so with no filler. The search suggests places from all over the world as you type; is your place, pair or entity not live yet? Request it on the same page and it goes live in under 2 hours, with a heads-up.",
    "enlace": "https://juanpaiprojects.com/mi-radar.html",
    "id": "mi-radar",
    "nombre": "MI RADAR",
    "nombre_en": "MY RADAR",
    "pitch": "Tu ciudad, tu estado y tu mundo, en un solo radar.",
    "pitch_en": "Your city, your state and your world, on one radar.",
-   "verificado": "2026-12-22: página servida con selector de lugares, buscador con sugerencias del mundo, sus tres ventanas y la petición de lugares nuevos activa en menos de 2 horas; el mismo día se sumó el segundo eje por industria con la pareja Puebla × automotriz producida, servida y pintada, y la puerta de industria verificada en ambos sentidos.",
+   "verificado": "2026-12-22: página servida con selector de lugares, buscador con sugerencias del mundo y sus tres ventanas; el segundo eje por industria se estrenó con Puebla × automotriz producida, servida y pintada, y el tercer eje con Volkswagen — sola y en Puebla — producida con piezas reales de hoy, semana y mes, con la puerta de entidad verificada en ambos sentidos (incluida la sigla VW como palabra completa).",
    "guia": {
     "pasos": [
      "Entra a MI RADAR y busca tu lugar en el buscador: sugiere mientras escribes, sin acentos y aunque te comas una letra, con el nombre exacto y su calificador (ciudad, estado o país).",
-     "¿Quieres solo esa industria en ese lugar? Toca primero el chip de la industria en el selector (automotriz, energía, turismo…) y luego elige el lugar: tu elección queda como pareja lugar × industria. Sin chip, la elección es el lugar solo.",
-     "Elige hasta tres elecciones — lugares solos o parejas —; quedan guardadas en tu dispositivo.",
-     "Lee cada elección en tres ventanas: hoy, esta semana y este mes. Si una pareja no tuvo nada verificado, el radar lo dice así: sin novedades, sin relleno.",
-     "¿Tu lugar sale como candidato o no está, o tu pareja aún no está activa? Pídelo en el bloque «¿No está tu ciudad o tu estado?» de la misma página: en menos de 2 horas queda activo, en el blog y en el radar por correo. El aviso lo eliges tú — por correo, por las notificaciones del blog o ninguno — y el alta ocurre igual."
+     "¿Solo esa industria en ese lugar? Toca primero el chip de la industria (automotriz, energía, turismo…) y luego elige el lugar: tu elección queda como pareja lugar × industria. ¿Sigues a una empresa o persona? Toca su chip de entidad y elige el lugar — o usa «Seguir solo a esta entidad» para seguirla sin lugar —. Sin chips, la elección es el lugar solo.",
+     "Elige hasta tres elecciones — lugares solos, parejas o entidades —; quedan guardadas en tu dispositivo.",
+     "Lee cada elección en tres ventanas: hoy, esta semana y este mes. Si una elección no tuvo nada verificado, el radar lo dice así: sin novedades, sin relleno.",
+     "¿Tu lugar sale como candidato o no está, o tu pareja o entidad aún no está activa? Pídelo en el bloque «¿No está tu ciudad o tu estado?» de la misma página: en menos de 2 horas queda activo, en el blog y en el radar por correo. El aviso lo eliges tú — por correo, por las notificaciones del blog o ninguno — y el alta ocurre igual."
     ],
     "pasos_en": [
      "Open MY RADAR and search for your place: it suggests as you type, accent-free and typo-tolerant, with the exact name and its qualifier (city, state or country).",
-     "Want only that industry in that place? Tap the industry chip in the selector first (automotive, energy, tourism…) and then pick the place: your pick is saved as a place × industry pair. With no chip, the pick is the place alone.",
-     "Pick up to three picks — places alone or pairs —; they stay saved on your device.",
-     "Read each pick in three windows: today, this week and this month. If a pair had nothing verified, the radar says so: no news, no filler.",
-     "Is your place a candidate or missing, or is your pair not live yet? Request it in the «Is your city or state not here?» block on the same page: it goes live in under 2 hours, on the blog and in the radar by email. The heads-up is your choice — by email, through the blog's notifications, or none — and it goes live either way."
+     "Only that industry in that place? Tap the industry chip first (automotive, energy, tourism…) and then pick the place: your pick is saved as a place × industry pair. Following a company or person? Tap its entity chip and pick the place — or use “Follow only this entity” to follow it with no place —. With no chips, the pick is the place alone.",
+     "Pick up to three picks — places alone, pairs or entities —; they stay saved on your device.",
+     "Read each pick in three windows: today, this week and this month. If a pick had nothing verified, the radar says so: no news, no filler.",
+     "Is your place a candidate or missing, or is your pair or entity not live yet? Request it in the «Is your city or state not here?» block on the same page: it goes live in under 2 hours, on the blog and in the radar by email. The heads-up is your choice — by email, through the blog's notifications, or none — and it goes live either way."
     ],
-    "limites": "El radar muestra solo piezas verificadas (fecha real, medio y enlace) de fuentes confiables; una ventana o una pareja sin nada verificado se muestra como «sin novedades», jamás con relleno. Las industrias son un menú fijo de 12; una pareja nueva se activa a pedido en menos de 2 horas, igual que un lugar nuevo. Tu elección vive solo en tu dispositivo: sin cuenta, cambiar de aparato empieza de cero.",
-    "limites_en": "The radar only shows verified stories (real date, outlet and link) from trusted sources; a window or a pair with nothing verified shows as “no news”, never with filler. Industries are a fixed menu of 12; a new pair goes live on request in under 2 hours, just like a new place. Your picks live only on your device: no account, switching devices starts from scratch.",
+    "limites": "El radar muestra solo piezas verificadas (fecha real, medio y enlace) de fuentes confiables; una ventana o una elección sin nada verificado se muestra como «sin novedades», jamás con relleno. Las industrias son un menú fijo de 12; las entidades nacen a pedido (empresa, persona pública o palabra vigilada, con su paquete construido una vez) y una pareja o entidad nueva se activa en menos de 2 horas, igual que un lugar nuevo. Tu elección vive solo en tu dispositivo: sin cuenta, cambiar de aparato empieza de cero.",
+    "limites_en": "The radar only shows verified stories (real date, outlet and link) from trusted sources; a window or a pick with nothing verified shows as “no news”, never with filler. Industries are a fixed menu of 12; entities are born on request (a company, a public person or a watched keyword, with its package built once) and a new pair or entity goes live in under 2 hours, just like a new place. Your picks live only on your device: no account, switching devices starts from scratch.",
     "ejemplo": "Sigues la planta armadora de tu ciudad: eliges Puebla con el chip Automotriz y tu radar trae solo lo automotriz de Puebla — la inversión, los paros, los proveedores — sin el resto del ruido del día.",
     "ejemplo_en": "You follow your city's assembly plant: you pick Puebla with the Automotive chip and your radar brings only Puebla's automotive news — investment, stoppages, suppliers — without the rest of the day's noise."
    }
@@ -171,28 +171,30 @@
    "capacidad": "Suscríbete una vez y lee tu radar en el correo, sin entrar al sitio.",
    "capacidad_en": "Subscribe once and read your radar in your inbox, without visiting the site.",
    "casa": "JUANPERIODICO",
-   "descripcion": "El radar también llega solo: dejas tu correo y tus lugares — solos o como parejas lugar × industria — y cada mañana recibes los titulares frescos de esas elecciones, o el aviso honesto de que no hubo novedades.",
-   "descripcion_en": "The radar also comes to you: leave your email and your places — alone or as place × industry pairs — and every morning you receive the fresh headlines from those picks, or the honest note that there was nothing new.",
+   "descripcion": "El radar también llega solo: dejas tu correo y tus elecciones — lugares, parejas lugar × industria o entidades — cada una con SU cadencia (diario, semanal o mensual), y recibes los titulares frescos de lo que toca: el semanal y el mensual no son un montón de titulares, son lo más relevante del periodo, rankeado por recurrencia de la historia en medios y días.",
+   "descripcion_en": "The radar also comes to you: leave your email and your picks — places, place × industry pairs or entities — each with ITS OWN cadence (daily, weekly or monthly), and you receive the fresh headlines of whatever is due: the weekly and monthly are not a headline dump, they are the period's most relevant stories, ranked by how much the story recurred across outlets and days.",
    "enlace": "https://juanpaiprojects.com/mi-radar.html",
    "id": "mi-radar-correo",
    "nombre": "Tu radar por correo",
    "nombre_en": "Your radar by email",
    "pitch": "Tu radar se lee solo: llega a tu correo cada mañana.",
    "pitch_en": "Your radar reads itself: it lands in your inbox every morning.",
-   "verificado": "2026-12-22: formulario de alta servido en la página de MI RADAR, sistema de envío probado de punta a punta, lugares nuevos activables a pedido en menos de 2 horas con aviso, y parejas lugar × industria incluidas en el correo con el mismo mecanismo.",
+   "verificado": "2026-12-22: formulario de alta servido con cadencia por elección (diario/semanal/mensual), lugares y parejas activables a pedido en menos de 2 horas con aviso, entidades incluidas, y digest semanal rankeado probado con una suscripción de prueba real.",
    "guia": {
     "pasos": [
-     "En la página de MI RADAR, elige arriba tus lugares o tus parejas lugar × industria, deja tu correo en el formulario del radar por correo y envíalo: el correo usa las elecciones que tengas guardadas en tu aparato.",
+     "En la página de MI RADAR, elige arriba tus lugares, parejas o entidades, deja tu correo en el formulario del radar por correo y elige la cadencia de CADA elección: diario, semanal o mensual.",
      "Confirma tu alta cuando te llegue el mensaje.",
-     "Cada mañana recibes los titulares frescos de tus lugares, o el aviso honesto de que no hubo novedades."
+     "Diario: cada mañana, lo de hoy de esa elección. Semanal: los lunes, lo más relevante de su semana, rankeado. Mensual: el día 1, lo más relevante de su mes, rankeado. Si una elección no tuvo nada en su periodo, el correo lo dice, sin relleno.",
+     "¿Quieres cambiar una cadencia o una elección? Vuelve a enviar el formulario con tu elección actual: se actualiza sola."
     ],
     "pasos_en": [
-     "On the MY RADAR page, pick your places or your place × industry pairs above, leave your email in the radar-by-email form and send it: the email uses the picks saved on your device.",
+     "On the MY RADAR page, pick your places, pairs or entities above, leave your email in the radar-by-email form and choose the cadence of EACH pick: daily, weekly or monthly.",
      "Confirm your signup when the message arrives.",
-     "Every morning you receive the fresh headlines from your places, or the honest note that there was nothing new."
+     "Daily: every morning, that pick's today. Weekly: on Mondays, its week's most relevant stories, ranked. Monthly: on the 1st, its month's most relevant stories, ranked. If a pick had nothing in its period, the email says so, with no filler.",
+     "Want to change a cadence or a pick? Send the form again with your current picks: it updates itself."
     ],
-    "limites": "El correo sale solo si hay datos frescos de hoy de tus lugares; si el radar del día no corrió, no se manda nada con datos viejos. Darte de baja es un toque en cualquier correo. Si tu lugar aún no existe en el catálogo, pídelo en la página de MI RADAR: en menos de 2 horas queda activo, te avisamos y ya lo puedes elegir para tu correo.",
-    "limites_en": "The email only goes out if there is fresh data from today for your places; if the day's radar did not run, nothing is sent with old data. Unsubscribing is one tap in any email. If your place is not in the catalog yet, request it on the MY RADAR page: it goes live in under 2 hours, we let you know, and you can then pick it for your email.",
+    "limites": "El correo sale solo si hay datos frescos de hoy del radar; si el radar del día no corrió, no se manda nada con datos viejos. Cada elección respeta su cadencia: una semanal no escribe a diario. Darte de baja es un toque en cualquier correo. Si tu lugar, pareja o entidad aún no existe, pídelo en la página de MI RADAR: en menos de 2 horas queda activo, te avisamos y ya lo puedes elegir para tu correo.",
+    "limites_en": "The email only goes out if there is fresh radar data from today; if the day's radar did not run, nothing is sent with old data. Each pick respects its cadence: a weekly pick does not write daily. Unsubscribing is one tap in any email. If your place, pair or entity does not exist yet, request it on the MY RADAR page: it goes live in under 2 hours, we let you know, and you can then pick it for your email.",
     "ejemplo": "Trabajas fuera de tu ciudad: tu radar te avisa en el correo lo que pasó ahí, sin que entres a buscarlo.",
     "ejemplo_en": "You work away from your city: your radar tells you by email what happened there, without you having to go looking."
    }

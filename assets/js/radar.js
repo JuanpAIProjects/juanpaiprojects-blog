@@ -40,7 +40,10 @@
       pedirlo: "Pedirlo",
       industriaTit: "¿De qué industria? (opcional)", soloLugar: "Solo el lugar",
       parejaSeSuma: "Pareja nueva — pídela y en menos de 2 horas queda activa",
-      pedirPareja: "Pedir esta pareja", deIndustria: "de"
+      pedirPareja: "Pedir esta pareja", deIndustria: "de",
+      entidadTit: "¿Sigues a una empresa o persona? (opcional)", sinEntidad: "Sin entidad",
+      soloEntidad: "Seguir solo a esta entidad", pedirEntidad: "Pedir otra entidad…",
+      cadencia: "¿Cada cuánto por correo?", cadDiario: "Diario", cadSemanal: "Semanal", cadMensual: "Mensual"
     },
     en: {
       actualizado: "Updated", hoy: "Today in", semana: "This week in", mes: "This month in",
@@ -57,7 +60,10 @@
       pedirlo: "Request it",
       industriaTit: "Which industry? (optional)", soloLugar: "Place only",
       parejaSeSuma: "New pair — request it and it goes live in under 2 hours",
-      pedirPareja: "Request this pair", deIndustria: "in"
+      pedirPareja: "Request this pair", deIndustria: "in",
+      entidadTit: "Following a company or person? (optional)", sinEntidad: "No entity",
+      soloEntidad: "Follow only this entity", pedirEntidad: "Request another entity…",
+      cadencia: "How often by email?", cadDiario: "Daily", cadSemanal: "Weekly", cadMensual: "Monthly"
     }
   };
   function idioma() {
@@ -88,11 +94,53 @@
     return t.actualizado + " " + etiqueta + " · " + hora;
   }
   var INDUSTRIAS = {};   // id -> {nombre, nombre_en} desde radar/industrias.json
-  var PAREJAS_ACTIVAS = {}; // "lugar::industria" -> true desde radar/parejas-indice.json
-  var industriaSel = ""; // industria elegida en el selector ("" = solo el lugar)
+  var ENTIDADES = {};    // id -> {nombre, nombre_en, tipo} desde radar/entidades.json
+  var PAREJAS_ACTIVAS = {}; // clave de selección -> true desde radar/parejas-indice.json
+  var PAREJAS_ARCHIVO = {}; // clave de selección -> archivo en radar/datos-parejas/
+  var industriaSel = ""; // industria elegida en el selector ("" = sin industria)
+  var entidadSel = "";   // entidad elegida en el selector ("" = sin entidad)
   function partirEntrada(e) {
+    // Gramática de una elección: [lugar] [::industria] [::ent:<entidad>]
+    // — «puebla», «puebla::automotriz», «ent:volkswagen»,
+    // «puebla::ent:volkswagen». El primer segmento puede ser la
+    // entidad sola (ent:…) sin lugar.
     var partes = String(e || "").split("::");
-    return { lugar: partes[0] || "", industria: partes[1] || "" };
+    var r = { lugar: "", industria: "", entidad: "" };
+    partes.forEach(function (seg, i) {
+      if (seg.indexOf("ent:") === 0) r.entidad = seg.slice(4);
+      else if (i === 0) r.lugar = seg;
+      else r.industria = seg;
+    });
+    return r;
+  }
+  function claveDe(pr) {
+    var partes = [];
+    if (pr.lugar) partes.push(pr.lugar);
+    if (pr.industria) partes.push(pr.industria);
+    if (pr.entidad) partes.push("ent:" + pr.entidad);
+    return partes.join("::");
+  }
+  function archivoDe(pr) {
+    if (PAREJAS_ARCHIVO[claveDe(pr)]) return PAREJAS_ARCHIVO[claveDe(pr)];
+    var partes = [];
+    if (pr.lugar) partes.push(pr.lugar);
+    if (pr.industria) partes.push(pr.industria);
+    if (pr.entidad) partes.push("ent-" + pr.entidad);
+    return partes.join("__");
+  }
+  function nombreEntidad(id) {
+    var d = ENTIDADES[id]; if (!d) return id;
+    return (document.documentElement.getAttribute("data-lang") === "en" && d.nombre_en) ? d.nombre_en : d.nombre;
+  }
+  function tituloEntrada(pr, catalogo) {
+    var partes = [];
+    if (pr.lugar) {
+      var l = (catalogo.lugares || []).filter(function (x) { return x.id === pr.lugar; })[0];
+      partes.push(l ? l.nombre : pr.lugar);
+    }
+    if (pr.industria) partes.push(nombreIndustria(pr.industria));
+    if (pr.entidad) partes.push(nombreEntidad(pr.entidad));
+    return partes.join(" · ");
   }
   function nombreIndustria(ind) {
     var d = INDUSTRIAS[ind]; if (!d) return ind;
@@ -140,8 +188,10 @@
     }
     return '<ul class="radar-lista">' + piezas.map(piezaHTML).join("") + "</ul>";
   }
-  function tarjetaHTML(lugar, datos, t, ventanaInicial, industriaId) {
-    var tituloLugar = industriaId ? lugar.nombre + " · " + nombreIndustria(industriaId) : lugar.nombre;
+  function tarjetaHTML(lugar, datos, t, ventanaInicial, industriaId, entidadId) {
+    var tituloLugar = (lugar ? lugar.nombre : "") +
+      (industriaId ? (lugar ? " · " : "") + nombreIndustria(industriaId) : "") +
+      (entidadId ? ((lugar || industriaId) ? " · " : "") + nombreEntidad(entidadId) : "");
     var v = { hoy: ventanasPara(datos, "hoy"), semana: ventanasPara(datos, "semana"), mes: ventanasPara(datos, "mes") };
     var nombres = { hoy: t.hoy, semana: t.semana, mes: t.mes };
     var vacios = { hoy: t.sinHoy, semana: t.sinSemana, mes: t.sinMes };
@@ -158,7 +208,7 @@
     }).join("");
     return '<article class="radar-tarjeta" data-lugar="' + esc(lugar.id) + '">' +
       '<header class="radar-tarjeta-cab"><h3>' + esc(tituloLugar) + "</h3>" +
-      '<span class="radar-tipo">' + esc(industriaId ? nombreIndustria(industriaId) : etiquetaTipo(lugar)) + "</span></header>" +
+      '<span class="radar-tipo">' + esc(entidadId ? nombreEntidad(entidadId) : (industriaId ? nombreIndustria(industriaId) : etiquetaTipo(lugar))) + "</span></header>" +
       '<div class="radar-tabs" role="tablist">' + tabs + "</div>" + paneles + "</article>";
   }
 
@@ -166,16 +216,18 @@
     var t = idioma();
     var mios = guardados().filter(function (e) {
       var pr = partirEntrada(e);
-      return catalogo.lugares.some(function (l) { return l.id === pr.lugar; })
-        && (!pr.industria || PAREJAS_ACTIVAS[e]);
+      var lugarOk = !pr.lugar || catalogo.lugares.some(function (l) { return l.id === pr.lugar; });
+      var especialOk = (!pr.industria && !pr.entidad) || PAREJAS_ACTIVAS[e];
+      return lugarOk && especialOk && (!!pr.lugar || !!pr.entidad);
     });
     var esEjemplo = mios.length === 0;
     var ids = esEjemplo
       ? catalogo.lugares.slice().sort(function (a, b) { return (b.poblacion || -1) - (a.poblacion || -1); }).slice(0, MAX).map(function (l) { return l.id; })
       : mios;
     var lugares = ids.map(function (e) {
-      return catalogo.lugares.filter(function (l) { return l.id === partirEntrada(e).lugar; })[0];
-    }).filter(Boolean);
+      var pr = partirEntrada(e);
+      return pr.lugar ? (catalogo.lugares.filter(function (l) { return l.id === pr.lugar; })[0] || null) : null;
+    });
     var cab = raiz.querySelector("[data-radar-cab]");
     if (cab) {
       cab.innerHTML = '<span class="radar-estado">' + esc(esEjemplo ? t.ejemplo : t.tuyo) + "</span>" +
@@ -184,7 +236,8 @@
     var rejilla = raiz.querySelector("[data-radar-rejilla]");
     if (rejilla) {
       rejilla.innerHTML = lugares.map(function (l, i) {
-        return tarjetaHTML(l, datosPorId[ids[i]], t, "hoy", partirEntrada(ids[i]).industria);
+        var pr = partirEntrada(ids[i]);
+        return tarjetaHTML(l, datosPorId[ids[i]], t, "hoy", pr.industria, pr.entidad);
       }).join("");
       rejilla.querySelectorAll(".radar-tarjeta").forEach(function (tar) {
         tar.querySelectorAll(".radar-tab").forEach(function (tab) {
@@ -206,10 +259,7 @@
     if (!caja) return;
     var mios = guardados();
     var chips = mios.map(function (e) {
-      var pr = partirEntrada(e);
-      var l = catalogo.lugares.filter(function (x) { return x.id === pr.lugar; })[0];
-      if (!l) return "";
-      var etiqueta = pr.industria ? l.nombre + " · " + nombreIndustria(pr.industria) : l.nombre;
+      var etiqueta = tituloEntrada(partirEntrada(e), catalogo);
       return '<span class="radar-chip">' + esc(etiqueta) +
         ' <button type="button" data-quitar="' + esc(e) + '" aria-label="' + esc(t.quitar) + " " + esc(etiqueta) + '">×</button></span>';
     }).join("");
@@ -219,8 +269,16 @@
       Object.keys(INDUSTRIAS).map(function (id) {
         return '<button type="button" class="radar-ind-chip' + (industriaSel === id ? " activa" : "") + '" data-ind="' + esc(id) + '">' + esc(nombreIndustria(id)) + "</button>";
       }).join("") + "</div>";
+    var chipsEnt = '<div class="radar-ind-chips" role="group" aria-label="' + esc(t.entidadTit) + '">' +
+      '<span class="radar-ind-tit">' + esc(t.entidadTit) + "</span>" +
+      '<button type="button" class="radar-ind-chip' + (entidadSel ? "" : " activa") + '" data-ent="">' + esc(t.sinEntidad) + "</button>" +
+      Object.keys(ENTIDADES).map(function (id) {
+        return '<button type="button" class="radar-ind-chip' + (entidadSel === id ? " activa" : "") + '" data-ent="' + esc(id) + '">' + esc(nombreEntidad(id)) + "</button>";
+      }).join("") +
+      (entidadSel ? '<button type="button" class="radar-ind-chip" data-solo-entidad="' + esc(entidadSel) + '">' + esc(t.soloEntidad) + "</button>" : "") +
+      "</div>";
     caja.innerHTML = '<p class="radar-sel-tit">' + esc(t.elige) + " (" + mios.length + "/" + MAX + ")</p>" +
-      '<div class="radar-chips">' + chips + "</div>" + chipsInd +
+      '<div class="radar-chips">' + chips + "</div>" + chipsInd + chipsEnt +
       '<input type="search" class="radar-buscador" placeholder="' + esc(t.buscar) + '" aria-label="' + esc(t.buscar) + '">' +
       '<div class="radar-resultados"></div><p class="radar-aviso" hidden></p>';
     caja.querySelectorAll("[data-ind]").forEach(function (b) {
@@ -233,6 +291,22 @@
         var inp3 = caja2 && caja2.querySelector(".radar-buscador");
         if (inp3) inp3.focus({ preventScroll: true });
       });
+    });
+    caja.querySelectorAll("[data-ent]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        entidadSel = b.getAttribute("data-ent") || "";
+        pintarSelector(raiz, catalogo, t);
+        var caja2 = raiz.querySelector("[data-radar-selector]");
+        var inp3 = caja2 && caja2.querySelector(".radar-buscador");
+        if (inp3) inp3.focus({ preventScroll: true });
+      });
+    });
+    var soloEnt = caja.querySelector("[data-solo-entidad]");
+    if (soloEnt) soloEnt.addEventListener("click", function () {
+      var clave = "ent:" + entidadSel;
+      if (mios.length >= MAX) { aviso.textContent = t.maximo; aviso.hidden = false; return; }
+      if (PAREJAS_ACTIVAS[clave]) { mios.push(clave); guardar(mios); location.reload(); }
+      else pedirLugar("Entidad para Mi Radar: " + nombreEntidad(entidadSel));
     });
     var input = caja.querySelector(".radar-buscador");
     var res = caja.querySelector(".radar-resultados");
@@ -299,17 +373,18 @@
       if (q.length < 2) { res.innerHTML = ""; return; }
       cargarMundo();
       var activos = catalogo.lugares.filter(function (l) {
-        var entrada = industriaSel ? l.id + "::" + industriaSel : l.id;
+        var entrada = claveDe({ lugar: l.id, industria: industriaSel, entidad: entidadSel });
         return mios.indexOf(entrada) < 0 &&
           puntaje(q, l.nombre + " " + (l.nombre_en || "")) >= 0;
       }).slice(0, 8);
       var html = activos.map(function (l) {
-        if (!industriaSel) {
+        var pr2 = { lugar: l.id, industria: industriaSel, entidad: entidadSel };
+        var clave = claveDe(pr2);
+        if (!industriaSel && !entidadSel) {
           return '<button type="button" class="radar-opcion" data-agregar="' + esc(l.id) + '">' +
             esc(l.nombre) + ' <span>· ' + esc(etiquetaTipo(l)) + "</span></button>";
         }
-        var clave = l.id + "::" + industriaSel;
-        var etiquetaP = l.nombre + " · " + nombreIndustria(industriaSel);
+        var etiquetaP = tituloEntrada(pr2, catalogo);
         if (PAREJAS_ACTIVAS[clave]) {
           return '<button type="button" class="radar-opcion" data-agregar="' + esc(clave) + '">' +
             esc(etiquetaP) + ' <span>· ' + esc(etiquetaTipo(l)) + "</span></button>";
@@ -318,7 +393,7 @@
           esc(etiquetaP) + ' <span>· ' + esc(t.parejaSeSuma) + "</span></button>";
       }).join("");
       var candidatos = [];
-      if (!industriaSel && mundo && activos.length < 8) {
+      if (!industriaSel && !entidadSel && mundo && activos.length < 8) {
         var vistos = {};
         catalogo.lugares.forEach(function (l) { vistos[norm(l.nombre) + "|" + l.tipo] = true; });
         for (var i = 0; i < mundo.length && candidatos.length < 8 - activos.length; i++) {
@@ -375,20 +450,25 @@
     raiz.setAttribute("data-radar-listo", "1");
     Promise.all([traer("radar/lugares.json"), traer("radar/indice.json"),
                  traer("radar/industrias.json").catch(function () { return null; }),
-                 traer("radar/parejas-indice.json").catch(function () { return null; })])
+                 traer("radar/parejas-indice.json").catch(function () { return null; }),
+                 traer("radar/entidades.json").catch(function () { return null; })])
       .then(function (res) {
         var catalogo = res[0], indice = res[1];
         INDUSTRIAS = {};
         ((res[2] && res[2].industrias) || []).forEach(function (i) { INDUSTRIAS[i.id] = i; });
-        PAREJAS_ACTIVAS = {};
-        ((res[3] && res[3].parejas) || []).forEach(function (e) { PAREJAS_ACTIVAS[e.clave] = true; });
+        PAREJAS_ACTIVAS = {}; PAREJAS_ARCHIVO = {};
+        ((res[3] && res[3].parejas) || []).forEach(function (e) {
+          PAREJAS_ACTIVAS[e.clave] = true; if (e.archivo) PAREJAS_ARCHIVO[e.clave] = e.archivo;
+        });
+        ENTIDADES = {};
+        ((res[4] && res[4].entidades) || []).forEach(function (e) { ENTIDADES[e.id] = e; });
         var mios = guardados();
         var ids = mios.length ? mios
           : catalogo.lugares.slice().sort(function (a, b) { return (b.poblacion || -1) - (a.poblacion || -1); }).slice(0, MAX).map(function (l) { return l.id; });
         return Promise.all(ids.map(function (e) {
           var pr = partirEntrada(e);
-          if (pr.industria) {
-            return traer("radar/datos-parejas/" + pr.lugar + "__" + pr.industria + ".json")
+          if (pr.industria || pr.entidad) {
+            return traer("radar/datos-parejas/" + archivoDe(pr) + ".json")
               .catch(function () { return null; });
           }
           return traer("radar/datos/" + pr.lugar + ".json").catch(function () { return null; });
@@ -411,6 +491,19 @@
   function correoForm() {
     var form = document.querySelector("[data-radar-correo-form]");
     if (!form) return;
+    // Filas de cadencia: una por elección guardada; la etiqueta
+    // es la elección misma (clave legible) y la fila sin elección
+    // se oculta. Cambiar la cadencia = volver a enviar el form.
+    (function etiquetarCadencias() {
+      var ids = guardados();
+      [0, 1, 2].forEach(function (i) {
+        var fila = form.querySelector('[data-cad-fila="' + i + '"]');
+        if (!fila) return;
+        if (!ids[i]) { fila.style.display = "none"; return; }
+        var et = fila.querySelector("[data-cad-etiqueta]");
+        if (et) et.textContent = ids[i].replace(/ent:/g, "").split("::").join(" · ");
+      });
+    })();
     var estado = form.querySelector("[data-radar-correo-estado]");
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -425,7 +518,10 @@
         form.elements[n].value = ids[i] ? partirEntrada(ids[i]).lugar : "";
       });
       ["pareja1", "pareja2", "pareja3"].forEach(function (n, i) {
-        if (form.elements[n]) form.elements[n].value = ids[i] && partirEntrada(ids[i]).industria ? ids[i] : "";
+        if (form.elements[n]) {
+          var pr3 = ids[i] ? partirEntrada(ids[i]) : null;
+          form.elements[n].value = pr3 && (pr3.industria || pr3.entidad) ? ids[i] : "";
+        }
       });
       var datos = new URLSearchParams(new FormData(form)).toString();
       fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: datos })

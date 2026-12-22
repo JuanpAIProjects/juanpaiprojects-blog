@@ -91,3 +91,8 @@ html[data-tema="oscuro"] .radar-tab.activa{color:#2A1216}
 .radar-ind-chip.activa{background:var(--acento);border-color:var(--acento);color:var(--crema)}
 html[data-tema="oscuro"] .radar-ind-chip.activa{color:#2A1216}
 @media (prefers-color-scheme:dark){html[data-tema="sistema"] .radar-ind-chip.activa{color:#2A1216}}
+
+/* Cadencias del correo (22 dic 2026): una por elección. */
+.radar-cadencias{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.6rem}
+.radar-cadencias .radar-correo-txt{flex-basis:100%}
+.radar-cadencias select{font-size:1rem;padding:.6rem .7rem;border:1px solid var(--borde);border-radius:10px;background:var(--crema);color:var(--tinta);min-height:44px}

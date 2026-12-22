@@ -18,6 +18,7 @@ on:
       - "radar/lugares.json"
       - "radar/industrias.json"
       - "radar/parejas.json"
+      - "radar/entidades.json"
       - ".github/scripts/producir-radar.py"
       - ".github/workflows/radar.yml"
   workflow_dispatch:

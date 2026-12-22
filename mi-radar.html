@@ -21,7 +21,7 @@
 <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=117"></noscript>
 <link rel="preload" as="style" href="assets/css/idioma.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="assets/css/idioma.css?v=4"></noscript>
-<link rel="stylesheet" href="assets/css/radar.css?v=7">
+<link rel="stylesheet" href="assets/css/radar.css?v=8">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ico-periodico" viewBox="0 0 24 24">
@@ -110,8 +110,8 @@
     <div class="seccion-encabezado">
       <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · leer el día</span><span class="lg-en">JUANPERIODICO · read the day</span></p>
       <h1><span class="lg-es">Mi Radar</span><span class="lg-en">My Radar</span></h1>
-      <p class="seccion-desc"><span class="lg-es">El periódico trae el día; tu radar trae <strong>tus lugares</strong>. Elige hasta 3 — un estado, tu ciudad, el municipio de tu familia — y mira qué pasó ahí <strong>hoy, esta semana y este mes</strong>, solo con noticias verificadas de fuentes confiables. Y ahora también por <strong>industria</strong>: cada elección puede ser un lugar solo o una pareja lugar × industria (automotriz en Puebla, energía en tu estado…): eliges la industria en los chips del selector y el radar filtra solo lo de esa industria en ese lugar. Si un lugar no tuvo nada verificado hoy, el radar lo dice así, sin relleno. Por eso vuelves cada día: tu radar cambia cuando tu lugar se mueve.</span><span class="lg-en">The paper brings the day; your radar brings <strong>your places</strong>.</p>
-<p class="seccion-desc">Pick up to 3 — a state, your city, your family's town — and see what happened there <strong>today, this week and this month</strong>, only with verified news from trusted sources. Now also by <strong>industry</strong>: each pick can be a place alone or a place × industry pair (automotive in Puebla, energy in your state…): pick the industry in the selector chips and the radar filters only that industry in that place. If a place had nothing verified today, the radar says so, with no filler. That is why you come back daily: your radar changes when your place moves.</span></p>
+      <p class="seccion-desc"><span class="lg-es">El periódico trae el día; tu radar trae <strong>tus lugares</strong>. Elige hasta 3 — un estado, tu ciudad, el municipio de tu familia — y mira qué pasó ahí <strong>hoy, esta semana y este mes</strong>, solo con noticias verificadas de fuentes confiables. Y ahora también por <strong>industria</strong> y por <strong>entidad</strong>: cada elección puede ser un lugar solo, una pareja lugar × industria (automotriz en Puebla, energía en tu estado…) o una empresa o persona que sigues — sola o en un lugar —: eliges la industria o la entidad en los chips del selector y el radar filtra solo eso. Y cada elección lleva su <strong>cadencia</strong> para el correo: diario, semanal o mensual. Si un lugar no tuvo nada verificado hoy, el radar lo dice así, sin relleno. Por eso vuelves cada día: tu radar cambia cuando tu lugar se mueve.</span><span class="lg-en">The paper brings the day; your radar brings <strong>your places</strong>.</p>
+<p class="seccion-desc">Pick up to 3 — a state, your city, your family's town — and see what happened there <strong>today, this week and this month</strong>, only with verified news from trusted sources. Now also by <strong>industry</strong> and by <strong>entity</strong>: each pick can be a place alone, a place × industry pair (automotive in Puebla, energy in your state…) or a company or person you follow — alone or in a place —: pick the industry or the entity in the selector chips and the radar filters only that. And each pick carries its own email <strong>cadence</strong>: daily, weekly or monthly. If a place had nothing verified today, the radar says so, with no filler. That is why you come back daily: your radar changes when your place moves.</span></p>
       <p class="seccion-desc"><span class="lg-es">Sin cuentas y sin servidor: tu elección se guarda solo en este dispositivo, igual que tus puntos de El Reto.</span><span class="lg-en">No accounts, no server: your choice is stored only on this device, just like your El Reto points.</span></p>
     </div>
     <div data-radar data-radar-completo>
@@ -134,13 +134,25 @@
           <label class="radar-correo-campo"><span class="lg-es">Tu correo</span><span class="lg-en">Your email</span>
             <input type="email" name="email" required autocomplete="email" placeholder="nombre@correo.com">
           </label>
+          <div class="radar-cadencias">
+            <p class="radar-correo-txt"><span class="lg-es"><strong>¿Cada cuánto, por elección?</strong> Diario = lo de hoy; semanal = lo más relevante de la semana, rankeado; mensual = lo más relevante del mes, rankeado. Nada de montones de titulares.</span><span class="lg-en"><strong>How often, per pick?</strong> Daily = today's news; weekly = the week's most relevant, ranked; monthly = the month's most relevant, ranked. No headline dumps.</span></p>
+            <label class="radar-correo-campo" data-cad-fila="0"><span data-cad-etiqueta>Elección 1</span>
+              <select name="cadencia1"><option value="diario">Diario / Daily</option><option value="semanal">Semanal / Weekly</option><option value="mensual">Mensual / Monthly</option></select>
+            </label>
+            <label class="radar-correo-campo" data-cad-fila="1"><span data-cad-etiqueta>Elección 2</span>
+              <select name="cadencia2"><option value="diario">Diario / Daily</option><option value="semanal">Semanal / Weekly</option><option value="mensual">Mensual / Monthly</option></select>
+            </label>
+            <label class="radar-correo-campo" data-cad-fila="2"><span data-cad-etiqueta>Elección 3</span>
+              <select name="cadencia3"><option value="diario">Diario / Daily</option><option value="semanal">Semanal / Weekly</option><option value="mensual">Mensual / Monthly</option></select>
+            </label>
+          </div>
           <button type="submit" class="radar-correo-btn"><span class="lg-es">Quiero mi radar por correo</span><span class="lg-en">Email me my radar</span></button>
           <p class="radar-correo-estado" data-radar-correo-estado role="status"></p>
         </form>
       </div>
       <div class="radar-correo radar-pedir">
         <h2 class="radar-correo-tit"><span class="lg-es">¿No está tu ciudad o tu estado?</span><span class="lg-en">Is your city or state not here?</span></h2>
-        <p class="radar-correo-txt"><span class="lg-es">Pídelo aquí mismo: dinos cuáles <strong>3 lugares</strong> quieres — o qué <strong>pareja lugar × industria</strong> quieres, desde el selector de arriba — y en <strong>menos de 2 horas</strong> quedan activos para verlos en el blog. El aviso lo eliges tú abajo — por correo, por las notificaciones del blog, o sin aviso: <strong>vuelve en 2 horas y búscalo, ya va a estar</strong>. Nada es obligatorio y el alta ocurre igual elijas lo que elijas. Desde ese momento los ves en esta página o te suscribes arriba y te llegan cada mañana por correo. Sumar un lugar cuesta casi nada, así que el catálogo crece a pedido: si tu lugar no está, lo sumamos para ti y para todos los que lo busquen después. Tip: búscalo primero en el buscador de arriba — sugiere lugares de todo el mundo mientras escribes, y si el tuyo sale como candidato, un toque lo deja pedido aquí.</span><span class="lg-en">Ask for it right here: tell us which <strong>3 places</strong> you want — or which <strong>place × industry pair</strong> you want, from the selector above — and in <strong>under 2 hours</strong> they go live on the blog. The heads-up is your choice below — by email, through the blog's notifications, or no heads-up at all: <strong>come back in 2 hours and search for it, it will be there</strong>. Nothing is mandatory and the place goes live either way. From then on you can see them on this page or subscribe above and get them every morning by email. Adding a place costs almost nothing, so the catalog grows on request: if your place is missing, we add it for you and for everyone who looks for it later. Tip: search for it first in the search box above — it suggests places from all over the world as you type, and if yours shows up as a candidate, one tap drops it into this form.</span></p>
+        <p class="radar-correo-txt"><span class="lg-es">Pídelo aquí mismo: dinos cuáles <strong>3 lugares</strong> quieres — o qué <strong>pareja lugar × industria</strong> o qué <strong>empresa, persona o palabra</strong> quieres seguir, desde el selector de arriba — y en <strong>menos de 2 horas</strong> quedan activos para verlos en el blog. El aviso lo eliges tú abajo — por correo, por las notificaciones del blog, o sin aviso: <strong>vuelve en 2 horas y búscalo, ya va a estar</strong>. Nada es obligatorio y el alta ocurre igual elijas lo que elijas. Desde ese momento los ves en esta página o te suscribes arriba y te llegan cada mañana por correo. Sumar un lugar cuesta casi nada, así que el catálogo crece a pedido: si tu lugar no está, lo sumamos para ti y para todos los que lo busquen después. Tip: búscalo primero en el buscador de arriba — sugiere lugares de todo el mundo mientras escribes, y si el tuyo sale como candidato, un toque lo deja pedido aquí.</span><span class="lg-en">Ask for it right here: tell us which <strong>3 places</strong> you want — or which <strong>place × industry pair</strong> or which <strong>company, person or keyword</strong> you want to follow, from the selector above — and in <strong>under 2 hours</strong> they go live on the blog. The heads-up is your choice below — by email, through the blog's notifications, or no heads-up at all: <strong>come back in 2 hours and search for it, it will be there</strong>. Nothing is mandatory and the place goes live either way. From then on you can see them on this page or subscribe above and get them every morning by email. Adding a place costs almost nothing, so the catalog grows on request: if your place is missing, we add it for you and for everyone who looks for it later. Tip: search for it first in the search box above — it suggests places from all over the world as you type, and if yours shows up as a candidate, one tap drops it into this form.</span></p>
         <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-radar-pedir-form>
           <input type="hidden" name="form-name" value="contacto">
           <input type="hidden" name="tipo" value="Un lugar para Mi Radar">
@@ -214,7 +226,7 @@
 <script defer src="assets/js/main.js?v=113"></script>
 <script defer src="assets/js/tema.js?v=8"></script>
 <script defer src="assets/js/idioma.js?v=25"></script>
-<script defer src="assets/js/radar.js?v=7"></script>
+<script defer src="assets/js/radar.js?v=8"></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
 <script defer src="assets/js/buscador.js?v=3"></script>
 <script defer src="assets/js/novedades.js?v=16"></script>
