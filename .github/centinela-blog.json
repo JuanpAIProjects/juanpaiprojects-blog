@@ -1,10 +1,11 @@
 {
- "actualizado": "2026-12-22T14:42:54Z",
- "hora_mx": "2026-12-22 08:42",
+ "actualizado": "2026-12-22T14:52:23Z",
+ "hora_mx": "2026-12-22 08:52",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)"
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
+   "MI RADAR: check-radar.py reprobó —  - hay parejas activas y no existe radar/parejas-indice.json"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-21)",
@@ -20,7 +21,7 @@
  },
  "chequeos": {
   "json_validos": {
-   "total": 187,
+   "total": 189,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -136,8 +137,8 @@
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (114 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+   "codigo": 1,
+   "salida": "FALLA RADAR — 3 hallazgos:\n - pareja puebla::automotriz: sin archivo vivo radar/datos-parejas/puebla__automotriz.json\n - pareja san-pedro-cholula::mineria: sin archivo vivo radar/datos-parejas/san-pedro-cholula__mineria.json\n - hay parejas activas y no existe radar/parejas-indice.json\n"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -160,7 +161,7 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-22T08:38:15.328230-06:00",
+   "actualizado": "2026-12-22T08:42:43.616829-06:00",
    "fallos": []
   }
  }
