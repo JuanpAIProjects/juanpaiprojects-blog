@@ -51,14 +51,31 @@ jobs:
       - name: Commit del recibo y la huella (si cambiaron)
         if: always()
         run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add .github/vigia-duro.json .github/vigia-radar-ayer.json
           if git diff --cached --quiet; then
             echo "Recibo sin cambios: sin commit."
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "vigía duro: ciclo $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
-          for i in 1 2 3; do
-            git push && break || (git pull --rebase origin main && git push)
+          # Carrera entre ciclos (visto en el estreno, 22 dic: dos
+          # ciclos simultáneos, rebase con conflicto add/add sobre
+          # el recibo): el recibo es estado generado — si el push
+          # pierde la carrera, se re-asienta NUESTRO recibo sobre
+          # la cabeza nueva y se reintenta; jamás revienta el ciclo.
+          for i in 1 2 3 4 5; do
+            git push && break
+            cp .github/vigia-duro.json /tmp/vd.json
+            cp .github/vigia-radar-ayer.json /tmp/vr.json 2>/dev/null || true
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/vd.json .github/vigia-duro.json
+            if [ -f /tmp/vr.json ]; then cp /tmp/vr.json .github/vigia-radar-ayer.json; fi
+            git add .github/vigia-duro.json .github/vigia-radar-ayer.json
+            if git diff --cached --quiet; then
+              echo "La cabeza ya trae este recibo: sin commit."
+              break
+            fi
+            git commit -m "vigía duro: ciclo $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
           done

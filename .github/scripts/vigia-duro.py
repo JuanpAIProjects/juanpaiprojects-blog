@@ -141,6 +141,7 @@ def main():
     acciones = []
 
     # ---- EN VIVO + HOY EN…: sus propias puertas, como subproceso.
+    _por_despachar = []
     for nombre, script, archivo in (
             ("en-vivo", "check-en-vivo.py", "en-vivo.json"),
             ("hoy-en", "validar-temas-hoy.py", "temas-hoy.json")):
@@ -153,25 +154,31 @@ def main():
             superficies[nombre] = {
                 "estado": "FALLO", "fecha": fecha,
                 "detalle": " · ".join(detalle)[:500]}
-            # Acción: despachar al productor real (tope 1/hora).
-            ultimo = despachos_prev.get(nombre)
-            puede = True
-            if ultimo:
-                try:
-                    puede = (ahora - datetime.fromisoformat(ultimo)) >= timedelta(hours=1)
-                except Exception:
-                    puede = True
-            token = os.environ.get("GITHUB_TOKEN")
-            repo = os.environ.get("GITHUB_REPOSITORY")
-            if puede and not SIN_ACCIONES and token and repo:
-                try:
-                    st = despachar_superficies(repo, token)
-                    acciones.append(f"despacho de Superficies editoriales vivas por «{nombre}» (HTTP {st})")
-                    despachos_prev[nombre] = ahora.isoformat()
-                except Exception as e:
-                    acciones.append(f"despacho por «{nombre}» FALLÓ: {e}")
-            elif puede and not SIN_ACCIONES:
-                acciones.append(f"«{nombre}» en FALLÓ sin despacho (sin token/repo en este entorno)")
+            _por_despachar.append(nombre)
+    # Acción: UN solo despacho al productor real por ciclo (cubre
+    # ambas superficies; tope 1/hora medido sobre el último
+    # despacho de cualquiera de las dos).
+    if _por_despachar:
+        ultimo = max([despachos_prev.get(n) for n in ("en-vivo", "hoy-en") if despachos_prev.get(n)],
+                     default=None)
+        puede = True
+        if ultimo:
+            try:
+                puede = (ahora - datetime.fromisoformat(ultimo)) >= timedelta(hours=1)
+            except Exception:
+                puede = True
+        token = os.environ.get("GITHUB_TOKEN")
+        repo = os.environ.get("GITHUB_REPOSITORY")
+        if puede and not SIN_ACCIONES and token and repo:
+            try:
+                st = despachar_superficies(repo, token)
+                acciones.append(f"despacho de Superficies editoriales vivas por {', '.join(_por_despachar)} (HTTP {st})")
+                for n in _por_despachar:
+                    despachos_prev[n] = ahora.isoformat()
+            except Exception as e:
+                acciones.append(f"despacho por {_por_despachar} FALLÓ: {e}")
+        elif puede and not SIN_ACCIONES:
+            acciones.append(f"{_por_despachar} en FALLÓ sin despacho (sin token/repo en este entorno)")
 
     # ---- ÚLTIMA HORA
     uh = cargar(os.path.join(RAIZ, "ultima-hora.json"), {}) or {}
