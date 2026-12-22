@@ -2,6 +2,7 @@
  "pareja": {
   "lugar": "puebla",
   "industria": "automotriz",
+  "entidad": null,
   "clave": "puebla::automotriz"
  },
  "lugar": {
@@ -16,7 +17,8 @@
   "nombre": "Automotriz",
   "nombre_en": "Automotive"
  },
- "generado": "2026-12-22 08:52 CST",
+ "entidad": null,
+ "generado": "2026-12-22 09:01 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -46,7 +48,7 @@
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla (automotriz OR autopartes OR armadora OR planta de autos OR vehículos eléctricos OR automóvil)",
-  "items_leidos": 78,
+  "items_leidos": 75,
   "errores": [],
   "ronda_sitios": 3,
   "minimos": {
@@ -57,7 +59,7 @@
   "candidatos_industria": [
    {
     "dominio": "cincoradio.com.mx",
-    "piezas": 5
+    "piezas": 4
    },
    {
     "dominio": "meganoticias.mx",

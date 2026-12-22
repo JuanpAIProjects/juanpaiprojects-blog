@@ -1,22 +1,46 @@
 {
- "generado": "2026-12-22 08:52 CST",
+ "generado": "2026-12-22 09:01 CST",
  "fecha": "2026-12-22",
  "parejas": [
   {
    "clave": "puebla::automotriz",
+   "archivo": "puebla__automotriz",
    "lugar": "puebla",
    "industria": "automotriz",
+   "entidad": null,
    "hoy": 0,
    "semana": 0,
    "mes": 2
   },
   {
    "clave": "san-pedro-cholula::mineria",
+   "archivo": "san-pedro-cholula__mineria",
    "lugar": "san-pedro-cholula",
    "industria": "mineria",
+   "entidad": null,
    "hoy": 0,
    "semana": 0,
    "mes": 0
+  },
+  {
+   "clave": "puebla::ent:volkswagen",
+   "archivo": "puebla__ent-volkswagen",
+   "lugar": "puebla",
+   "industria": null,
+   "entidad": "volkswagen",
+   "hoy": 1,
+   "semana": 3,
+   "mes": 5
+  },
+  {
+   "clave": "ent:volkswagen",
+   "archivo": "ent-volkswagen",
+   "lugar": null,
+   "industria": null,
+   "entidad": "volkswagen",
+   "hoy": 0,
+   "semana": 3,
+   "mes": 3
   }
  ]
 }
