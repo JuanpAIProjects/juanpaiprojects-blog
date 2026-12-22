@@ -2,26 +2,26 @@
  "version": "v1",
  "conjunto": "termometros",
  "fuente": "JuanpAI Projects — juanpaiprojects.com",
- "actualizado": "2026-12-21 06:40",
+ "actualizado": "2026-12-22 06:40",
  "licencia": "Uso libre citando la fuente: JuanpAI Projects (juanpaiprojects.com).",
  "datos": {
-  "fecha": "2026-12-21",
+  "fecha": "2026-12-22",
   "hora": "06:40",
   "fed": {
    "evento": "Decisión de la Fed, 27 ene 2027: alza de 25 puntos base",
    "kalshi": 81,
    "polymarket": 83,
    "divergencia": 2,
-   "hora": "04:52",
+   "hora": "10:21",
    "fuente": "Kalshi y Polymarket, lectura automática cada 10 minutos",
    "kalshi_crudo": 84,
    "polymarket_crudo": 85
   },
   "miedo": {
-   "vix": 20.38,
+   "vix": 17.39,
    "escala_max": 100,
    "hora": "06:40",
-   "fuente": "FRED (serie VIXCLS), dato del 17 dic, vía la Terminal de la casa",
+   "fuente": "FRED (serie VIXCLS), dato del 18 dic, vía la Terminal de la casa",
    "zonas": [
     {
      "hasta": 15,
@@ -42,8 +42,8 @@
    ]
   },
   "recesion": {
-   "spread_pp": 0.17,
-   "fecha_dato": "2026-12-18",
+   "spread_pp": 0.16,
+   "fecha_dato": "2026-12-21",
    "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
   },
   "valuacion": {
@@ -56,8 +56,8 @@
    "ruta": "testfol"
   },
   "credito": {
-   "spread_pp": 3.71,
-   "fecha_dato": "2026-12-17",
+   "spread_pp": 3.65,
+   "fecha_dato": "2026-12-18",
    "fuente": "FRED (ICE BofA US High Yield OAS, serie BAMLH0A0HYM2)",
    "zonas": [
     {
@@ -90,8 +90,8 @@
    }
   ],
   "fecha_dato": {
-   "recesion": "2026-12-18",
-   "credito": "2026-12-17",
+   "recesion": "2026-12-21",
+   "credito": "2026-12-18",
    "valuacion_corte": "2026-10"
   }
  }
