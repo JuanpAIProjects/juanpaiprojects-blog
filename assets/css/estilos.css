@@ -4445,3 +4445,14 @@ pre code { overflow-wrap: normal; }
 @media (max-width: 620px) {
   .datos-tabla tbody tr, .dt-det-fila, .dt-chev { scroll-margin-top: 6.5rem; }
 }
+
+/* E8-3 (21 dic 2026, barrido en dispositivo): el «Siguiente
+   paso» de /nota-del-dia nace como hijo directo de <main> —
+   su <main> no lleva .contenedor porque cada sección trae el
+   suyo — y quedaba pegado a los bordes, sin la columna de la
+   casa. Todo sig-paso huérfano de contenedor hereda la
+   columna: mismo ancho y centrado que .contenedor. */
+main > .sig-paso { width: min(var(--ancho), 100% - 3rem); margin-inline: auto; }
+@media (max-width: 620px) {
+  main > .sig-paso { width: calc(100% - 2.2rem); }
+}
