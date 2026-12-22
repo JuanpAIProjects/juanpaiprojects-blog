@@ -6,11 +6,39 @@
   "tipo": "ciudad",
   "estado": "Quintana Roo"
  },
- "generado": "2026-12-22 00:46 CST",
+ "generado": "2026-12-22 07:45 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Piden ampliar facultades de Profeco en Quintana Roo",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNU0hOaXlBSmFkNlU4OWZ4dHl6UExMX3VCMlFCMU1zb3hCbjNkTUZyNWZRUlFwSkRBUTdhQ0VSRUZ0V1pLWjdWbFlGMVZzVXFGemk0SHZqMFFIVGliUmlGM04wYmlrSURMRHJldzVrR0c1bUFKY3lOdnpZMThhbUVOOFFFVjQzZw?oc=5",
+    "fuente": "Quintana Roo Hoy",
+    "dominio": "quintanaroohoy.com",
+    "fecha": "2026-12-22",
+    "hora": "03:36",
+    "titulo_en": "They ask to expand Profeco faculties in Quintana Roo"
+   },
+   {
+    "titulo": "Zona sur registra 56.1% de ocupación hotelera en diciembre",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQOXo3TzVoelhxdmZ1dVFUa2lKNmtIN2ZOUTlxUGZDcGo4ZUlzUDlpRTZMd3ozcVBJWGZmR1M1eDVtVFZiRDhvT2xtYUoyem9YeDFYbERNUWE1WkJMSlphUDhyZ2xxczYydDFsMDE2WXFMNUZsZV9Vcm1PbmpGUERUQTc3LWlXdw?oc=5",
+    "fuente": "Quintana Roo Hoy",
+    "dominio": "quintanaroohoy.com",
+    "fecha": "2026-12-22",
+    "hora": "00:21",
+    "titulo_en": "Southern zone registers 56.1% hotel occupancy in December"
+   }
+  ],
   "semana": [
+   {
+    "titulo": "Clima en Chetumal: Martes 22 de diciembre con calor y cielo despejado",
+    "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxQenR2c3dWMHhvbWhoXzJfU0x5R05sVXRFT1JRQ2xrWlRPbXpyRFRMLV9OQWFvZTc3dTlkWlJib3ZIYXQ4VWc4YnVGTEN4SkNoSDcwR3RSdjJVdFlUZm1VVXYtemdDdGxmNUM1SDJTQ0lWR3lnU3E3bGhHdjVQUllJeDF3eFR0MGNDSFRjMGJ4RjJaOVh3NVdDSlBvaEU0TFZaZDFfR2Q5LTlmUzc0TU5LS3BxejdFMnpZTjFXNDNkNi02eGwwRjhuWFluR2tYd1U3ZDlUS3FhdjFzQ3JrZVM3TVhEQTJGZDRIcWpyeGlHVmktNEROekNrQWtaMXBHQlEzS0RXMERTTkp5UTJ5SHZmT1ViSnkyWDdrQW83WEVnVWxIby05c3N1QQ?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "quintanaroo.heraldodemexico.com.mx",
+    "fecha": "2026-12-21",
+    "hora": "23:00",
+    "titulo_en": "Weather in Chetumal: Tuesday, December 22 with heat and clear skies"
+   },
    {
     "titulo": "Habitantes de Chetumal piden concluir obras viales en enero",
     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNa1h6a1B6a0tFXzBjbjkxSlptTE1qZ2piTUZzWjQ0SnVKVF85dDNYVjgxV0ZfY2s5enFQZktPMnViVU9rWVUwc1Bva0JONzBxZGg0dU5mSFZjWm8tS1RwMVpNSmxoU0trOGkzcmdrZE94ZTNmNkVTaW5od1dpeFd5N1QzOVo?oc=5",
@@ -46,15 +74,6 @@
     "fecha": "2026-12-21",
     "hora": "07:57",
     "titulo_en": "Motorcyclist dies in traffic accident on Bahía de Chetumal Boulevard"
-   },
-   {
-    "titulo": "Recortan presupuesto al IEQROO, pero no a los partidos",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYUVGRG9ZUGV0RnM3aXFiZUR3bzVuOHNkWDdQbmVlZ05kMURjbHhnbzNqY0FWZlhMUVYtZFg1OG43bkRvalF6WGxWSGJzTWhWcEdBQy1jZHNobmd4SkRMME5qMjJVQi0zdlF2T0xPNG5xZ1NnbzdMX0xZRVUteDlxMzRYZmtCb1VjUG9aZmRwUW1xMlA5dU92eG5JbG1nRV9tZnV2eA?oc=5",
-    "fuente": "Quintana Roo Hoy",
-    "dominio": "quintanaroohoy.com",
-    "fecha": "2026-12-21",
-    "hora": "01:44",
-    "titulo_en": "They cut the IEQROO budget, but not the parties"
    }
   ],
   "mes": [
@@ -107,12 +126,11 @@
  },
  "intento": {
   "consulta": "\"Chetumal\" Quintana Roo",
-  "items_leidos": 127,
+  "items_leidos": 110,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   }
