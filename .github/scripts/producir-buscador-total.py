@@ -44,6 +44,7 @@ rojo (el commit no corre).
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 
@@ -90,6 +91,21 @@ def main():
             print(f"buscador-total: sin cambios en el HTML ({n_html} páginas), índice vigente de {prev.get('bytes', '?')} bytes — nada que regenerar.")
             return 0
 
+    # LIMPIEZA PREVIA (22 dic 2026, causa raíz medida): Pagefind
+    # nombra sus chunks por hash (index/es_<hash>.pf_index,
+    # fragment/es_<hash>.pf_fragment, pagefind.es_<hash>.pf_meta) y
+    # NO borra los de la generación anterior. Sin limpiar, cada
+    # regeneración SUMABA sus chunks a los huérfanos de las
+    # anteriores y el peso medido era el basurero acumulado, no el
+    # índice: el repo llegó a 319 archivos / 4,129,704 B en pagefind/
+    # con ~100 índices es_* de ~35 KB de generaciones muertas,
+    # mientras la generación limpia del mismo HTML pesa 1,281,898 B
+    # (medido en local, 22 dic). La corrida de Actions midió
+    # 4,706,737 B y la puerta de presupuesto tumbó la corrida entera
+    # de superficies vivas. Desde hoy la salida se borra antes de
+    # generar: el peso que la puerta mide es el índice real.
+    if os.path.isdir(SALIDA):
+        shutil.rmtree(SALIDA)
     cmd = [
         "npx", "-y", f"pagefind@{PAGEFIND_VERSION}",
         "--site", RAIZ,
