@@ -1,16 +1,17 @@
-/* CASAS EN CARRIL — home híbrida (22 dic 2026)
-   Pinta, bajo la portada viva del día, un carril horizontal por casa.
-   - JUANPERIODICO: en vivo desde posts.json (primero raw del repo
-     público, respaldo la copia local — el patrón de datos vivos de
-     la casa). Últimas 6 piezas con su fecha real.
-   - JUANPANALISIS / JUANPINGENIO / JUANPOPERA / JUANPUNIVERSO:
-     SOLO páginas reales de cada casa (verificadas el 22 dic 2026),
-     con el título real de cada página. Sin fechas inventadas:
-     su kicker dice «Lo esencial», no «Lo último».
-   Cero tokens, cero llamadas nuevas de servidor: un fetch a un
-   JSON que la casa ya publica. Si posts.json no responde, el
-   carril de JUANPERIODICO lo dice con honestidad y los demás
-   carriles se pintan igual. */
+/* CASAS EN CARRIL — home híbrida v2 (22 dic 2026, corrección tras
+   la captura de Juanpa en su iPhone)
+   v1 repetía en el carril de JUANPERIODICO las últimas 6 piezas —
+   las mismas que el lector acababa de ver en el hojeo de arriba:
+   redundancia pura. v2: el carril de JUANPERIODICO ya NO repite el
+   día; muestra LAS SERIES Y SECCIONES del periódico (Antes de la
+   apertura y El cierre se pintan en vivo de posts.json, con su
+   fecha real; La nota del día, Mi Radar y PREGÚNTALE son sus
+   secciones permanentes). PASÓ ASÍ no va en este carril: su módulo
+   enmarcado vive justo arriba y es su escaparate.
+   Las demás casas (A/I/O/U) no cambian: solo páginas reales de
+   cada casa, verificadas el 22 dic 2026, kicker «Lo esencial».
+   Cero tokens, un solo fetch a posts.json (raw del repo público,
+   respaldo local), el patrón de datos vivos de la casa. */
 (function () {
   "use strict";
   var RAW = "https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/";
@@ -48,6 +49,12 @@
     ]
   };
 
+  var SECCIONES_E = [
+    { url: "/nota-del-dia", k_es: "Sección de cada mañana", k_en: "Every-morning section", t_es: "La nota del día", t_en: "The day's note", d_es: "Dato, ¿sabías?, efeméride, la palabra del día y EL RETO: la pausa que cierra el periódico.", d_en: "Fact, did-you-know, anniversary, the word of the day and THE CHALLENGE: the pause that closes the paper." },
+    { url: "/mi-radar.html", k_es: "Sección", k_en: "Section", t_es: "Mi Radar", t_en: "My Radar", d_es: "Tus lugares, vigilados: solo piezas verificadas de tus ciudades, estados o países.", d_en: "Your places, watched: only verified pieces from your cities, states or countries." },
+    { url: "/preguntale", k_es: "Sección", k_en: "Section", t_es: "PREGÚNTALE", t_en: "ASK IT", d_es: "Pregunta lo que sea: la respuesta sale solo del archivo publicado, con su cita.", d_en: "Ask anything: the answer comes only from the published archive, with its citation." }
+  ];
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -74,19 +81,32 @@
       return tarjeta({ url: o.url, k_es: o.k_es, k_en: o.k_en, t_es: o.es, t_en: o.en, d_es: o.d_es, d_en: o.d_en });
     }).join("");
   }
-  function pintarPeriodico(posts) {
+  function pintarSeries(posts) {
     var el = document.getElementById("ch-carril-e");
     if (!el) return;
-    if (!posts || !posts.length) {
-      el.innerHTML = '<p class="ch-vacio">' + lg("Las piezas del día están en el periódico de arriba; este carril se actualiza con ellas.", "Today's pieces are in the paper above; this rail updates with them.") + "</p>";
-      return;
+    var cards = [];
+    if (posts && posts.length) {
+      var previa = null, cierre = null;
+      for (var n = 0; n < posts.length; n++) {
+        if (!previa && posts[n].tipo === "previa") previa = posts[n];
+        if (!cierre && posts[n].tipo === "cierre") cierre = posts[n];
+        if (previa && cierre) break;
+      }
+      if (previa) cards.push(tarjeta({
+        url: "/" + String(previa.url || "").replace(/^\//, ""),
+        k_es: "Serie · Antes de la apertura", t_es: previa.titulo || "", d_es: previa.resumen || "",
+        meta: [previa.fecha, previa.lectura].filter(Boolean).join(" · ")
+      }));
+      if (cierre) cards.push(tarjeta({
+        url: "/" + String(cierre.url || "").replace(/^\//, ""),
+        k_es: "Serie · El cierre", t_es: cierre.titulo || "", d_es: cierre.resumen || "",
+        meta: [cierre.fecha, cierre.lectura].filter(Boolean).join(" · ")
+      }));
     }
-    el.innerHTML = posts.slice(0, 6).map(function (p) {
-      var meta = [p.fecha, p.lectura].filter(Boolean).join(" · ");
-      return tarjeta({ url: "/" + String(p.url || "").replace(/^\//, ""), k_es: p.tema || "JUANPERIODICO", t_es: p.titulo || "", d_es: p.resumen || "", meta: meta });
-    }).join("");
+    SECCIONES_E.forEach(function (o) { cards.push(tarjeta(o)); });
+    el.innerHTML = cards.join("");
   }
-  function cargarPeriodico() {
+  function cargarSeries() {
     fetch(RAW + "posts.json").then(function (r) {
       if (!r.ok) throw new Error("raw");
       return r.json();
@@ -95,12 +115,12 @@
         if (!r.ok) throw new Error("local");
         return r.json();
       });
-    }).then(pintarPeriodico).catch(function () { pintarPeriodico(null); });
+    }).then(pintarSeries).catch(function () { pintarSeries(null); });
   }
 
   pintarFijas("a", "ch-carril-a");
   pintarFijas("i", "ch-carril-i");
   pintarFijas("o", "ch-carril-o");
   pintarFijas("u", "ch-carril-u");
-  cargarPeriodico();
+  cargarSeries();
 })();
