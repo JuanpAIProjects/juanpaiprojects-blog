@@ -52,6 +52,17 @@ jobs:
       # reconstruye en ESTA misma corrida, sin job nuevo — determinista,
       # sin IA y sin llaves; su commit va en el mismo add de abajo y,
       # como todo *.json, no dispara build de Netlify.
+
+      # EL RETO — JUEGO DIARIO (22 dic 2026): la ronda del día se
+      # genera en ESTA misma corrida, sin job nuevo — determinista,
+      # cero tokens; su puerta corre antes del commit y sus dos
+      # archivos (público sin respuestas + respuestas del servidor)
+      # van en el mismo add de abajo.
+      - name: Generar EL RETO juego diario (ronda de 3 preguntas)
+        run: |
+          python3 .github/scripts/generar-reto-juego.py
+          python3 check-reto-juego.py
+
       - name: Reconstruir el índice de PREGÚNTALE (archivo publicado)
         run: python3 .github/scripts/producir-preguntale.py
 
@@ -196,7 +207,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          ADDS="temas-hoy.json en-desarrollo.json .github/hoy-en-ayer.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json"
+          ADDS="reto-juego.json netlify/functions/reto-respuestas.json temas-hoy.json en-desarrollo.json .github/hoy-en-ayer.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json"
           # MITIGACIÓN DE CONCURRENCIA v2 (20 dic 2026): el rebase de un
           # commit de datos contra otra corrida que regeneró los MISMOS
           # JSON cae en conflicto de contenido (visto en los logs de
@@ -227,6 +238,7 @@ jobs:
             python3 .github/scripts/actualizar-datos-herramientas.py
             python3 .github/scripts/voltear-banda.py
             python3 .github/scripts/producir-preguntale.py
+            python3 .github/scripts/generar-reto-juego.py || true
             python3 .github/scripts/producir-conoce.py . || true
             python3 .github/scripts/producir-en-vivo.py
             python3 check-en-vivo.py || git checkout -- en-vivo.json || true

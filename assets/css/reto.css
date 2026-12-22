@@ -138,3 +138,13 @@ html[data-tema="oscuro"] .reto-sello { color: #062A33; }
   .reto-vuela { display: none; }
   .reto-sello { transform: rotate(-2deg); }
 }
+
+/* JUEGO DIARIO (22 dic 2026): timer y progreso de la ronda.
+   Solo tokens ya medidos en la cabecera de esta hoja: la barra usa
+   --acento sobre --crema-2 (10.22:1 claro / 5.63:1 oscuro, sobre la
+   vara 3:1 de iconos/gráficos) y el texto del timer es --tinta-suave
+   sobre --crema-2 (7.27:1 / 8.32:1). */
+.reto-timer { height: 10px; border: 1.5px solid var(--borde); border-radius: 99px; overflow: hidden; background: var(--crema-2); margin: 0 0 0.35rem; }
+.reto-timer-barra { height: 100%; width: 100%; background: var(--acento, var(--tinta)); transition: width 100ms linear; }
+.reto-timer-txt { font-size: 0.9rem; font-weight: 700; color: var(--tinta-suave); margin: 0 0 0.7rem; }
+@media (prefers-reduced-motion: reduce) { .reto-timer-barra { transition: none; } }
