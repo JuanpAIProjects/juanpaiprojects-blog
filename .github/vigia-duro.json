@@ -1,16 +1,14 @@
 {
- "actualizado": "2026-12-22T08:22:00.555523-06:00",
+ "actualizado": "2026-12-22T08:33:49.772125-06:00",
  "hoy": "2026-12-22",
  "superficies": {
   "en-vivo": {
-   "estado": "FALLO",
-   "fecha": "2026-12-21",
-   "detalle": "check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-21 != hoy 2026-12-22 — ayer no se sirve como hoy ·  - línea REPETIDA de ayer en «Hoy en…»: 'Bruselas revisará la compra de Hugging Face por Nvidia a petición de la propia compañía' ·  - línea con pieza IRRELEVANTE (curaduría 22 dic): 'La familia que lleva usando el mismo árbol Navidad por 116 años' ·  - línea REPETIDA de ayer en «Hoy en…»: 'La familia que lleva usando el mismo árbol Navidad por 116 años' ·  - línea REPETIDA de ayer en «Hoy e"
+   "estado": "OK",
+   "fecha": "2026-12-22"
   },
   "hoy-en": {
-   "estado": "FALLO",
-   "fecha": "2026-12-22",
-   "detalle": "FALLA TEMAS-HOY — la edición 2026-12-22 NO se publica así: ·   - tema «economia» pieza 1: pieza IRRELEVANTE para el tema (curaduría 22 dic) — GDP quarterly national accounts, UK: July to September 2026 ·   - tema «economia» pieza 2: pieza IRRELEVANTE para el tema (curaduría 22 dic) — El dólar australiano mantiene su reciente recuperación frente al dólar ·   - tema «politica» pieza 1: pieza IRRELEVANTE para el tema (curaduría 22 dic) — Gobierno de Trump ofrece exilio en Turquía a Díaz-Canel, segú"
+   "estado": "OK",
+   "fecha": "2026-12-22"
   },
   "ultima-hora": {
    "estado": "OK",
@@ -21,10 +19,7 @@
    "estado": "OK"
   }
  },
- "fallos": [
-  "en-vivo",
-  "hoy-en"
- ],
+ "fallos": [],
  "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-22T08:17:32.949119-06:00",
