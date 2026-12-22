@@ -869,6 +869,23 @@ def main():
         if i["semana"] < 3 or i["mes"] < 3 or ((tipo in GRANDES or tipo == "estado") and i["hoy"] < 3):
             fallos_minimos.append({"id": i["id"], "hoy": i["hoy"],
                                    "semana": i["semana"], "mes": i["mes"]})
+    # VIGÍA DE VIDA DE FUENTES LOCALES (22 dic 2026, diseño del
+    # frente on demand): una fuente local BENDECIDA que no rindió
+    # ni una pieza en las tres ventanas de esta corrida (~30 días
+    # de piezas) queda MARCADA PARA REVISIÓN en la salud — nunca
+    # se pudre en silencio. Es marca, no veredicto: cada ventana
+    # topa a 5 piezas y una fuente puede quedar fuera por
+    # competencia un tiempo; la revisión con criterio vive en la
+    # pasada que atiende las peticiones. La corrida de cada 2 h
+    # SOLO lee y publica con las fuentes ya bendecidas: aquí no
+    # se bendice ni se retira nada.
+    fuentes_sin_rendimiento = []
+    for lugar, ventanas, intento, ventanas_en in resultados:
+        for dom in (lugar.get("fuentes_locales") or []):
+            if not any(p.get("dominio") == dom
+                       for v in ventanas.values() for p in v):
+                fuentes_sin_rendimiento.append(
+                    {"lugar": lugar["id"], "dominio": dom})
     con_hoy = sum(1 for i in indice["lugares"] if i["hoy"] > 0)
     con_en = sum(1 for _, _, _, ve in resultados if ve and any(ve[k] for k in ve))
     SALUD.write_text(json.dumps({
@@ -878,6 +895,7 @@ def main():
         "items_leidos": total_items, "consultas_con_error": total_errores,
         "con_ventanas_en": con_en,
         "fallos_traduccion": fallos_traduccion,
+        "fuentes_sin_rendimiento": fuentes_sin_rendimiento,
         "mt": {**mt_stats,
                "tope_nuevas_por_corrida": MT_TOPE_NUEVAS,
                "tolerancia": TOL_TRADUCCION,

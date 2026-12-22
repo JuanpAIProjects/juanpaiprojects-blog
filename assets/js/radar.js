@@ -27,7 +27,10 @@
       de: "de", piezas: "piezas verificadas", pieza: "pieza verificada",
       puente: "Hoy en… del periódico", cargando: "Cargando tu radar…",
       noCargo: "El radar no cargó. Vuelve a intentarlo en un momento.",
-      maximo: "Ya tienes 3 lugares: quita uno para cambiarlo."
+      maximo: "Ya tienes 3 lugares: quita uno para cambiarlo.",
+      seSuma: "Se suma en menos de 2 horas",
+      noEsta: "no está en el radar — pídelo y en menos de 2 horas queda activo y te avisamos",
+      pedirlo: "Pedirlo"
     },
     en: {
       actualizado: "Updated", hoy: "Today in", semana: "This week in", mes: "This month in",
@@ -38,7 +41,10 @@
       de: "of", piezas: "verified stories", pieza: "verified story",
       puente: "The paper's Today in…", cargando: "Loading your radar…",
       noCargo: "The radar did not load. Please try again in a moment.",
-      maximo: "You already have 3 places: remove one to swap it."
+      maximo: "You already have 3 places: remove one to swap it.",
+      seSuma: "Added in under 2 hours",
+      noEsta: "is not on the radar — request it and in under 2 hours it goes live and we let you know",
+      pedirlo: "Request it"
     }
   };
   function idioma() {
@@ -185,17 +191,99 @@
     var input = caja.querySelector(".radar-buscador");
     var res = caja.querySelector(".radar-resultados");
     var aviso = caja.querySelector(".radar-aviso");
+    // BUSCADOR CON SUGERENCIAS (22 dic 2026): sugiere de una
+    // lista exacta — primero los lugares ACTIVOS del catálogo y
+    // luego los CANDIDATOS del catálogo mundo (radar/lugares-
+    // mundo.json, GeoNames), que se carga SOLO cuando el lector
+    // usa el buscador y se cachea en su aparato. Coincidencia sin
+    // acentos y tolerante a errores de dedo (distancia corta);
+    // homónimos con su calificador («Saltillo, Coahuila»).
+    // Elegir un candidato NO lo agrega: lo manda al flujo de
+    // petición de esta misma página (bloque «¿No está tu ciudad
+    // o tu estado?»), que lo activa en menos de 2 horas y avisa.
+    // Menú y petición son una sola pieza.
+    var mundo = null, mundoCargando = false;
+    function norm(s) {
+      return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+    function distancia(a, b) {
+      if (Math.abs(a.length - b.length) > 2) return 99;
+      var fila = [], i, j;
+      for (j = 0; j <= b.length; j++) fila[j] = j;
+      for (i = 1; i <= a.length; i++) {
+        var prev = fila[0]; fila[0] = i;
+        for (j = 1; j <= b.length; j++) {
+          var tmp = fila[j];
+          fila[j] = Math.min(fila[j] + 1, fila[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+          prev = tmp;
+        }
+      }
+      return fila[b.length];
+    }
+    function puntaje(q, nombre) {
+      var n = norm(nombre);
+      if (n.indexOf(q) >= 0) return 0;
+      var toks = n.split(/[^a-z0-9]+/).filter(Boolean);
+      for (var i = 0; i < toks.length; i++) {
+        if (toks[i].indexOf(q) === 0) return 1;
+        var d = distancia(q, toks[i]);
+        if ((q.length >= 5 && d <= 1) || (q.length >= 8 && d <= 2)) return 2;
+      }
+      return -1;
+    }
+    function cargarMundo() {
+      if (mundo || mundoCargando) return;
+      mundoCargando = true;
+      traer("radar/lugares-mundo.json").then(function (d) {
+        mundo = (d && d.lugares) || [];
+        buscar();
+      }).catch(function () { mundo = []; });
+    }
+    function pedirLugar(texto) {
+      var form = document.querySelector("[data-radar-pedir-form]");
+      if (!form) return;
+      var msg = form.elements["mensaje"];
+      if (msg) msg.value = texto;
+      form.scrollIntoView({ behavior: "smooth", block: "center" });
+      var nombre = form.elements["nombre"];
+      setTimeout(function () { if (nombre) nombre.focus({ preventScroll: true }); }, 450);
+    }
     function buscar() {
-      var q = (input.value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      var q = norm((input.value || "").trim());
       if (q.length < 2) { res.innerHTML = ""; return; }
-      var hallados = catalogo.lugares.filter(function (l) {
-        var n = (l.nombre + " " + (l.nombre_en || "") + " " + l.estado).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-        return n.indexOf(q) >= 0 && mios.indexOf(l.id) < 0;
+      cargarMundo();
+      var activos = catalogo.lugares.filter(function (l) {
+        return mios.indexOf(l.id) < 0 &&
+          puntaje(q, l.nombre + " " + (l.nombre_en || "")) >= 0;
       }).slice(0, 8);
-      res.innerHTML = hallados.map(function (l) {
+      var html = activos.map(function (l) {
         return '<button type="button" class="radar-opcion" data-agregar="' + esc(l.id) + '">' +
           esc(l.nombre) + ' <span>· ' + esc(etiquetaTipo(l)) + "</span></button>";
-      }).join("") || '<p class="radar-vacio">Sin resultados.</p>';
+      }).join("");
+      var candidatos = [];
+      if (mundo && activos.length < 8) {
+        var vistos = {};
+        catalogo.lugares.forEach(function (l) { vistos[norm(l.nombre) + "|" + l.tipo] = true; });
+        for (var i = 0; i < mundo.length && candidatos.length < 8 - activos.length; i++) {
+          var c = mundo[i];
+          if (vistos[norm(c.n) + "|" + c.t]) continue;
+          var pc = puntaje(q, c.n);
+          if (pc < 0) continue;
+          candidatos.push(c);
+          if (pc > 0 && candidatos.length >= 3) break; // los difusos, pocos
+        }
+        html += candidatos.map(function (c) {
+          var texto = c.n + ", " + c.c;
+          return '<button type="button" class="radar-opcion" data-pedir="' + esc(texto) + '">' +
+            esc(c.n) + ' <span>· ' + esc(c.c) + " · " + esc(t.seSuma) + "</span></button>";
+        }).join("");
+      }
+      if (!html) {
+        var libre = (input.value || "").trim();
+        html = '<button type="button" class="radar-opcion" data-pedir="' + esc(libre) + '">' +
+          esc(libre) + ' <span>· ' + esc(t.noEsta) + "</span></button>";
+      }
+      res.innerHTML = html;
       res.querySelectorAll("[data-agregar]").forEach(function (b) {
         b.addEventListener("click", function () {
           if (mios.length >= MAX) {
@@ -206,8 +294,12 @@
           location.reload();
         });
       });
+      res.querySelectorAll("[data-pedir]").forEach(function (b) {
+        b.addEventListener("click", function () { pedirLugar(b.getAttribute("data-pedir")); });
+      });
     }
     input.addEventListener("input", buscar);
+    input.addEventListener("focus", cargarMundo);
     caja.querySelectorAll("[data-quitar]").forEach(function (b) {
       b.addEventListener("click", function () {
         guardar(mios.filter(function (id) { return id !== b.getAttribute("data-quitar"); }));
@@ -290,8 +382,8 @@
       fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: datos })
         .then(function (r) {
           if (!r.ok) throw new Error("http " + r.status);
-          estado.textContent = en ? "Got it! Your places go live in under 24 hours; we will confirm by email."
-                                  : "¡Recibido! Tus lugares quedan activos en menos de 24 horas; te confirmamos por correo.";
+          estado.textContent = en ? "Got it! Your places go live in under 2 hours and we will let you know."
+                                  : "¡Recibido! Tus lugares quedan activos en menos de 2 horas y te avisamos.";
           form.reset();
         })
         .catch(function () {

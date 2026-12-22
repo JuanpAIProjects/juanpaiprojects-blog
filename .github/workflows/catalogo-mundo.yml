@@ -1,0 +1,53 @@
+name: Catálogo mundo de Mi Radar
+
+# Arma radar/lugares-mundo.json (el menú de sugerencias del
+# buscador del radar) desde GeoNames, en el repo público: minutos
+# ilimitados, cero tokens, cero llaves. Mensual y a demanda; el
+# menú cambia poco y el archivo se cachea en el aparato del
+# lector. Mismo bucle duro de empuje que el workflow del radar.
+
+on:
+  schedule:
+    - cron: "23 5 1 * *"
+  push:
+    paths:
+      - ".github/scripts/producir-catalogo-mundo.py"
+      - ".github/workflows/catalogo-mundo.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalogo-mundo
+  cancel-in-progress: false
+
+jobs:
+  catalogo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Producir el catálogo mundo (GeoNames)
+        run: python3 .github/scripts/producir-catalogo-mundo.py
+      - name: Commit del catálogo (solo si hay diff)
+        run: |
+          git add radar/lugares-mundo.json
+          if git diff --cached --quiet; then
+            echo "Sin cambios: sin commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "radar: catálogo mundo de sugerencias $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
+          ok=0
+          for i in $(seq 1 12); do
+            if git push; then ok=1; break; fi
+            git fetch origin main
+            git rebase origin/main || git rebase --abort
+            sleep $((RANDOM % 8 + 4))
+          done
+          if [ "$ok" != "1" ]; then
+            echo "::error::CATÁLOGO MUNDO: el commit no se pudo empujar tras 12 intentos"
+            exit 1
+          fi

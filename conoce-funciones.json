@@ -132,33 +132,33 @@
   {
    "boton": "Armar mi radar",
    "boton_en": "Build my radar",
-   "capacidad": "Arma tu propio periódico local en un minuto: tus lugares quedan guardados en tu dispositivo, sin cuenta. Y el catálogo crece a pedido: el lugar que falta se suma en menos de 24 horas.",
-   "capacidad_en": "Build your own local paper in a minute: your places stay saved on your device, no account needed. And the catalog grows on request: the missing place is added in under 24 hours.",
+   "capacidad": "Arma tu propio periódico local en un minuto: tus lugares quedan guardados en tu dispositivo, sin cuenta. Y el catálogo crece a pedido: el lugar que falta se suma en menos de 2 horas y te avisamos.",
+   "capacidad_en": "Build your own local paper in a minute: your places stay saved on your device, no account needed. And the catalog grows on request: the missing place is added in under 2 hours and we let you know.",
    "casa": "JUANPERIODICO",
-   "descripcion": "Eliges hasta tres lugares — una ciudad, un estado, un país, una zona, un continente o el mundo — y ves qué pasó ahí hoy, esta semana y este mes, solo con piezas verificadas. ¿Tu lugar no está? Pídelo en la misma página y en menos de 24 horas queda activo.",
-   "descripcion_en": "You pick up to three places — a city, a state, a country, a region, a continent or the world — and see what happened there today, this week and this month, only with verified pieces. Is your place missing? Request it on the same page and it goes live in under 24 hours.",
+   "descripcion": "Eliges hasta tres lugares — una ciudad, un estado, un país, una zona, un continente o el mundo — y ves qué pasó ahí hoy, esta semana y este mes, solo con piezas verificadas. El buscador sugiere lugares de todo el mundo mientras escribes; ¿tu lugar no está activo? Pídelo en la misma página y en menos de 2 horas queda activo, con aviso.",
+   "descripcion_en": "You pick up to three places — a city, a state, a country, a region, a continent or the world — and see what happened there today, this week and this month, only with verified pieces. The search suggests places from all over the world as you type; is yours not live yet? Request it on the same page and it goes live in under 2 hours, with a heads-up.",
    "enlace": "https://juanpaiprojects.com/mi-radar.html",
    "id": "mi-radar",
    "nombre": "MI RADAR",
    "nombre_en": "MY RADAR",
    "pitch": "Tu ciudad, tu estado y tu mundo, en un solo radar.",
    "pitch_en": "Your city, your state and your world, on one radar.",
-   "verificado": "2026-12-22: página servida con selector de lugares, sus tres ventanas y la petición de lugares nuevos activa en menos de 24 horas, verificada con un lugar sumado ese mismo día.",
+   "verificado": "2026-12-22: página servida con selector de lugares, buscador con sugerencias del mundo, sus tres ventanas y la petición de lugares nuevos activa en menos de 2 horas, verificada con un lugar sumado ese mismo día.",
    "guia": {
     "pasos": [
-     "Entra a MI RADAR y busca tu lugar: ciudad, estado, país, zona, continente o el mundo.",
+     "Entra a MI RADAR y busca tu lugar en el buscador: sugiere mientras escribes, sin acentos y aunque te comas una letra, con el nombre exacto y su calificador (ciudad, estado o país).",
      "Elige hasta tres lugares; quedan guardados en tu dispositivo.",
      "Lee cada lugar en tres ventanas: hoy, esta semana y este mes.",
-     "¿No está tu lugar? Pídelo en el bloque «¿No está tu ciudad o tu estado?» de la misma página: dinos cuáles 3 quieres y en menos de 24 horas queda activo, en el blog y en el radar por correo."
+     "¿Tu lugar sale como candidato o no está? Pídelo en el bloque «¿No está tu ciudad o tu estado?» de la misma página: dinos cuáles 3 quieres, déjanos tu correo o tu Instagram y en menos de 2 horas queda activo, en el blog y en el radar por correo — y te avisamos."
     ],
     "pasos_en": [
-     "Open MY RADAR and search for your place: city, state, country, region, continent or the world.",
+     "Open MY RADAR and search for your place: it suggests as you type, accent-free and typo-tolerant, with the exact name and its qualifier (city, state or country).",
      "Pick up to three places; they stay saved on your device.",
      "Read each place in three windows: today, this week and this month.",
-     "Is your place missing? Request it in the “Is your city or state not here?” block on the same page: tell us which 3 you want and it goes live in under 24 hours, on the blog and in the radar by email."
+     "Does your place show up as a candidate, or not at all? Request it in the “Is your city or state not here?” block on the same page: tell us which 3 you want, leave your email or Instagram, and it goes live in under 2 hours, on the blog and in the radar by email — and we let you know."
     ],
-    "limites": "El tope es tres lugares por lector y la elección vive solo en tu dispositivo: sin cuenta y sin que la casa guarde tu lista. Una ventana puede decir honestamente «sin novedades» cuando no hubo piezas verificadas: jamás se rellena con notas de relleno. Los lugares nuevos se suman a pedido en menos de 24 horas desde que llega la petición; el catálogo no es cerrado, crece con lo que la gente pide.",
-    "limites_en": "The cap is three places per reader and the choice lives only on your device: no account and the house does not store your list. A window can honestly say “nothing new” when there were no verified pieces: it is never padded with filler. New places are added on request in under 24 hours from the moment the request arrives; the catalog is not closed, it grows with what people ask for.",
+    "limites": "El tope es tres lugares por lector y la elección vive solo en tu dispositivo: sin cuenta y sin que la casa guarde tu lista. Una ventana puede decir honestamente «sin novedades» cuando no hubo piezas verificadas: jamás se rellena con notas de relleno. Los lugares nuevos se suman a pedido en menos de 2 horas desde que llega la petición, con aviso al canal que dejaste; el catálogo no es cerrado, crece con lo que la gente pide.",
+    "limites_en": "The cap is three places per reader and the choice lives only on your device: no account and the house does not store your list. A window can honestly say “nothing new” when there were no verified pieces: it is never padded with filler. New places are added on request in under 2 hours from the moment the request arrives, with a heads-up on the channel you left; the catalog is not closed, it grows with what people ask for.",
     "ejemplo": "Eliges tu ciudad, tu estado y México: cada mañana sabes qué pasó en tus tres escalas sin buscar medio por medio.",
     "ejemplo_en": "You pick your city, your state and Mexico: every morning you know what happened at your three scales without searching outlet by outlet."
    }
@@ -177,7 +177,7 @@
    "nombre_en": "Your radar by email",
    "pitch": "Tu radar se lee solo: llega a tu correo cada mañana.",
    "pitch_en": "Your radar reads itself: it lands in your inbox every morning.",
-   "verificado": "2026-12-22: formulario de alta servido en la página de MI RADAR, sistema de envío probado de punta a punta y lugares nuevos activables a pedido en menos de 24 horas.",
+   "verificado": "2026-12-22: formulario de alta servido en la página de MI RADAR, sistema de envío probado de punta a punta y lugares nuevos activables a pedido en menos de 2 horas, con aviso.",
    "guia": {
     "pasos": [
      "En la página de MI RADAR, deja tu correo junto con tus lugares en el formulario del radar por correo.",
@@ -189,8 +189,8 @@
      "Confirm your signup when the message arrives.",
      "Every morning you receive the fresh headlines from your places, or the honest note that there was nothing new."
     ],
-    "limites": "El correo sale solo si hay datos frescos de hoy de tus lugares; si el radar del día no corrió, no se manda nada con datos viejos. Darte de baja es un toque en cualquier correo. Si tu lugar aún no existe en el catálogo, pídelo en la página de MI RADAR: en menos de 24 horas queda activo y ya lo puedes elegir para tu correo.",
-    "limites_en": "The email only goes out if there is fresh data from today for your places; if the day's radar did not run, nothing is sent with old data. Unsubscribing is one tap in any email. If your place is not in the catalog yet, request it on the MY RADAR page: it goes live in under 24 hours and you can then pick it for your email.",
+    "limites": "El correo sale solo si hay datos frescos de hoy de tus lugares; si el radar del día no corrió, no se manda nada con datos viejos. Darte de baja es un toque en cualquier correo. Si tu lugar aún no existe en el catálogo, pídelo en la página de MI RADAR: en menos de 2 horas queda activo, te avisamos y ya lo puedes elegir para tu correo.",
+    "limites_en": "The email only goes out if there is fresh data from today for your places; if the day's radar did not run, nothing is sent with old data. Unsubscribing is one tap in any email. If your place is not in the catalog yet, request it on the MY RADAR page: it goes live in under 2 hours, we let you know, and you can then pick it for your email.",
     "ejemplo": "Trabajas fuera de tu ciudad: tu radar te avisa en el correo lo que pasó ahí, sin que entres a buscarlo.",
     "ejemplo_en": "You work away from your city: your radar tells you by email what happened there, without you having to go looking."
    }
