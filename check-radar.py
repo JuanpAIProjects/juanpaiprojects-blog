@@ -67,6 +67,18 @@ def main():
                 fallas.append(f"lugar {l.get('id')}: falta «{campo}» en el catálogo")
         if l.get("tipo") not in ("ciudad", "estado", "pais", "zona", "continente", "mundo"):
             fallas.append(f"lugar {l.get('id')}: tipo inválido «{l.get('tipo')}»")
+        # BASE GLOBAL (22 dic 2026): el pais_iso, si viene, debe
+        # existir en la tabla EDICIONES del productor (fuente única,
+        # importada arriba); un lugar original_en (local extranjero)
+        # exige pais_iso y consulta_en, o su ronda viva no tiene
+        # edición ni consulta en su idioma.
+        if l.get("pais_iso") and l["pais_iso"] not in _mod_g.EDICIONES:
+            fallas.append(f"lugar {l.get('id')}: pais_iso sin edición «{l.get('pais_iso')}»")
+        if l.get("original_en"):
+            if not l.get("pais_iso"):
+                fallas.append(f"lugar {l.get('id')}: original_en sin pais_iso")
+            if not str(l.get("consulta_en") or "").strip():
+                fallas.append(f"lugar {l.get('id')}: original_en sin consulta_en")
     ind_ruta = RAIZ / "radar" / "indice.json"
     if not ind_ruta.exists():
         fallas.append("no existe radar/indice.json — el productor no ha corrido")

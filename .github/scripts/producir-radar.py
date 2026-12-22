@@ -86,11 +86,79 @@ def dominio_de(url):
         return ""
 
 
-def rss_url(consulta, idioma="es", dias=30):
+def rss_url(consulta, idioma="es", dias=30, edicion=None):
     q = urllib.parse.quote(consulta + f" when:{dias}d")
+    if edicion is not None:
+        hl, gl, ceid = edicion
+        return f"https://news.google.com/rss/search?q={q}&hl={hl}&gl={gl}&ceid={ceid}"
     if idioma == "en":
         return f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
     return f"https://news.google.com/rss/search?q={q}&hl=es-419&gl=MX&ceid=MX:es-419"
+
+
+# EDICIONES DE GOOGLE NEWS POR PAÍS (22 dic 2026, BASE GLOBAL):
+# Mi Radar no puede consultar todo el mundo desde la edición de
+# México. Cada país del catálogo declara su `pais_iso` y el
+# productor consulta la edición de ESE país: la ronda en español
+# usa la edición en español del país cuando existe (MX, ES, AR,
+# CO, CL, PE, VE); la ronda nativa/EN usa la edición en inglés
+# del propio país (IN:en, JP:en, DE:en…), que es donde vive la
+# cobertura local real. Un lugar LOCAL extranjero (ciudad/estado
+# fuera del mundo hispano) declara `original_en: true` y su ronda
+# principal corre en la edición en inglés de su país con su
+# `consulta_en`: sus piezas nacen en inglés y su titulo_en es el
+# propio titular (identidad), sin pasar por la traducción ES→EN.
+EDICION_ES_MX = ("es-419", "MX", "MX:es-419")
+EDICION_EN_US = ("en-US", "US", "US:en")
+EDICIONES = {
+    "MX": {"es": ("es-419", "MX", "MX:es-419"), "en": ("en", "MX", "MX:en")},
+    "ES": {"es": ("es", "ES", "ES:es"), "en": ("en", "ES", "ES:en")},
+    "AR": {"es": ("es-419", "AR", "AR:es-419"), "en": ("en", "AR", "AR:en")},
+    "CO": {"es": ("es-419", "CO", "CO:es-419"), "en": ("en", "CO", "CO:en")},
+    "CL": {"es": ("es-419", "CL", "CL:es-419"), "en": ("en", "CL", "CL:en")},
+    "PE": {"es": ("es-419", "PE", "PE:es-419"), "en": ("en", "PE", "PE:en")},
+    "VE": {"es": ("es-419", "VE", "VE:es-419"), "en": ("en", "VE", "VE:en")},
+    "US": {"en": ("en-US", "US", "US:en")},
+    "CA": {"en": ("en", "CA", "CA:en")},
+    "GB": {"en": ("en", "GB", "GB:en")},
+    "AU": {"en": ("en", "AU", "AU:en")},
+    "IN": {"en": ("en", "IN", "IN:en")},
+    "BR": {"en": ("en", "BR", "BR:en")},
+    "FR": {"en": ("en", "FR", "FR:en")},
+    "DE": {"en": ("en", "DE", "DE:en")},
+    "IT": {"en": ("en", "IT", "IT:en")},
+    "CN": {"en": ("en", "CN", "CN:en")},
+    "JP": {"en": ("en", "JP", "JP:en")},
+    "KR": {"en": ("en", "KR", "KR:en")},
+    "IL": {"en": ("en", "IL", "IL:en")},
+    "UA": {"en": ("en", "UA", "UA:en")},
+    "RU": {"en": ("en", "RU", "RU:en")},
+}
+
+
+def edicion_de(lugar, idioma="es"):
+    """La edición de Google News que le toca a un lugar (o a una
+    entidad con pais_iso): la de SU país, no siempre la de México.
+    Sin pais_iso, un lugar local se presume mexicano (todo el
+    catálogo local previo es de México) y un grande sin país
+    (zona/continente/mundo) conserva la ronda histórica."""
+    if lugar is None:
+        return EDICION_EN_US if idioma == "en" else EDICION_ES_MX
+    iso = lugar.get("pais_iso")
+    if not iso and lugar.get("tipo") in ("ciudad", "estado"):
+        iso = "MX"
+    if not iso and lugar.get("id") == "mexico":
+        iso = "MX"
+    ed = EDICIONES.get(iso or "")
+    if idioma == "en":
+        if ed and "en" in ed:
+            return ed["en"]
+        return EDICION_EN_US
+    if ed and "es" in ed:
+        return ed["es"]
+    if lugar.get("original_en") and ed and "en" in ed:
+        return ed["en"]
+    return EDICION_ES_MX
 
 
 def leer_rss(url):
@@ -635,6 +703,8 @@ def fase_traduccion(resultados, previos):
                     cache[q["url"]] = q["titulo_en"]
     por_lugar = []
     for lugar, ventanas, intento, ventanas_en in resultados:
+        if lugar.get("original_en"):
+            continue
         if not (lugar["tipo"] in LOCALES or lugar.get("hispano")):
             continue
         pendientes = []
@@ -730,7 +800,17 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
     queda nombrado en fallos_minimos."""
     permitidos = set(DOMINIOS_NACIONALES) | set(lugar.get("fuentes_locales") or [])
     intento = {"consulta": lugar["consulta"], "items_leidos": 0, "errores": []}
-    consultas = [lugar["consulta"]] + _variantes(lugar)
+    if lugar.get("original_en"):
+        # Lugar local extranjero: su consulta viva es la EN, en la
+        # edición de su país (ver EDICIONES). Las variantes son el
+        # nombre EN y su forma de noticia, no los temas en español.
+        _nen = lugar.get("nombre_en") or lugar["nombre"].split(" (")[0]
+        consultas = [lugar.get("consulta_en") or lugar["consulta"],
+                     f'"{_nen}"', f"{_nen} news"]
+        intento["consulta"] = consultas[0]
+        intento["edicion"] = "/".join(edicion_de(lugar, "es"))
+    else:
+        consultas = [lugar["consulta"]] + _variantes(lugar)
     meta_hoy = 3 if (lugar["tipo"] in GRANDES or lugar["tipo"] == "estado") else 1
     METAS = {"hoy": meta_hoy, "semana": 3, "mes": 3}
     RANGOS = {"hoy": (hoy, hoy), "semana": (d_semana, hoy), "mes": (d_mes, hoy)}
@@ -738,7 +818,8 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
 
     def traer(consulta, dias, idioma="es"):
         try:
-            return piezas_de(leer_rss(rss_url(consulta, idioma, dias)), permitidos)
+            return piezas_de(leer_rss(rss_url(consulta, idioma, dias,
+                                              edicion_de(lugar, idioma))), permitidos)
         except Exception as e:
             intento["errores"].append(str(e)[:120])
             return []
@@ -823,6 +904,13 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
             intento["items_en"] = sum(len(x) for x in ventanas_en.values())
         except Exception as e:
             intento["errores"].append("EN: " + str(e)[:80])
+    if lugar.get("original_en"):
+        # Las piezas YA nacieron en inglés: su titulo_en es el
+        # propio titular (identidad) y la fase global de
+        # traducción las salta (no hay nada que traducir).
+        for _vent in ventanas.values():
+            for _p in _vent:
+                _p["titulo_en"] = _p["titulo"]
     # La traducción EN ya NO vive aquí: es la fase global
     # fase_traduccion() en main() (corrección 19 dic, ver arriba).
     return lugar, ventanas, intento, ventanas_en
@@ -906,18 +994,24 @@ def _consulta_seleccion(lugar, industria, entidad):
     """La consulta RSS de la selección: con lugar, la del lugar
     reforzada con los términos de la industria y el nombre de la
     entidad; sin lugar (entidad sola), el paquete de la entidad
-    citado, con sus variantes como OR."""
+    citado, con sus variantes como OR. En un lugar extranjero
+    (original_en) la consulta corre con el paquete EN de la
+    industria y la consulta_en del lugar, en la edición de su
+    país — la vara de industria muerde igual porque _pasa_industria
+    prueba los paquetes ES y EN sobre cada pieza."""
     if lugar is not None:
-        principal = lugar["consulta"]
-        kws = [str(k).strip() for k in (industria.get("palabras_es") or [])[:6] if str(k).strip()] if industria else []
+        en = bool(lugar.get("original_en"))
+        principal = (lugar.get("consulta_en") or lugar["consulta"]) if en else lugar["consulta"]
+        _pal = "palabras_en" if en else "palabras_es"
+        kws = [str(k).strip() for k in (industria.get(_pal) or [])[:6] if str(k).strip()] if industria else []
         if kws:
             principal += " (" + " OR ".join(kws) + ")"
         if entidad is not None:
             principal += f' "{entidad["nombre"]}"'
-        nombre = lugar["nombre"].split(" (")[0]
+        nombre = (lugar.get("nombre_en") or lugar["nombre"].split(" (")[0]) if en else lugar["nombre"].split(" (")[0]
         variantes = []
         if industria is not None:
-            variantes.append(f'"{nombre}" {industria["nombre"]}')
+            variantes.append(f'"{nombre}" {industria["nombre_en"] if en and industria.get("nombre_en") else industria["nombre"]}')
         if entidad is not None:
             variantes.append(f'"{nombre}" "{entidad["nombre"]}"')
         if industria is not None and kws:
@@ -958,9 +1052,15 @@ def producir_seleccion(lugar, industria, entidad, hoy, d_semana, d_mes):
     senales = _senales_lugar(lugar) if (lugar is not None and _puerta_senal_activa(lugar)) else None
     candidatos = {}
 
+    _ed_sel = None
+    if lugar is not None:
+        _ed_sel = edicion_de(lugar, "en" if lugar.get("original_en") else "es")
+    elif entidad is not None and (entidad.get("original_en") or entidad.get("pais_iso")):
+        _ed_sel = edicion_de(entidad, "en")
+
     def traer(consulta, dias, crudos=False):
         try:
-            xml = leer_rss(rss_url(consulta, "es", dias))
+            xml = leer_rss(rss_url(consulta, "es", dias, _ed_sel))
             if crudos:
                 for c in piezas_crudas(xml):
                     if c["dominio"] not in permitidos and _pasa_seleccion(c, industria, entidad):
@@ -1033,6 +1133,13 @@ def producir_seleccion(lugar, industria, entidad, hoy, d_semana, d_mes):
                 ventanas[ventana] = elegir(pool, ventana, elegidas)
         elegidas += ventanas[ventana]
     intento["minimos"] = {k: len(v) for k, v in ventanas.items()}
+    if _ed_sel is not None:
+        intento["edicion"] = "/".join(_ed_sel)
+    if (lugar is not None and lugar.get("original_en")) or \
+            (lugar is None and entidad is not None and entidad.get("original_en")):
+        for _vent in ventanas.values():
+            for _p in _vent:
+                _p["titulo_en"] = _p["titulo"]
     intento["candidatos_industria"] = [
         {"dominio": d, "piezas": n} for d, n in
         sorted(candidatos.items(), key=lambda x: -x[1]) if n >= 2][:8]
@@ -1130,6 +1237,7 @@ def main():
     _res_trad = list(resultados) + [
         ({"id": clave_seleccion(lg, ind, ent), "tipo": "ciudad",
           "nombre": (lg["nombre"] if lg else ent["nombre"]),
+          "original_en": bool((lg and lg.get("original_en")) or (ent and ent.get("original_en"))),
           "estado": (lg["estado"] if lg else (ent.get("calificador") or ""))}, vent, intento, None)
         for lg, ind, ent, vent, intento in resultados_parejas]
     mt_stats = fase_traduccion(_res_trad, previos)
@@ -1172,7 +1280,7 @@ def main():
         # sobre la tolerancia sin titulo_en se NOMBRA aquí y la
         # puerta check-radar tumba la corrida — nunca más un verde
         # vacío como el que dejó a las Cholulas sin inglés.
-        if lugar["tipo"] in LOCALES or lugar.get("hispano"):
+        if (lugar["tipo"] in LOCALES or lugar.get("hispano")) and not lugar.get("original_en"):
             piezas_l = [p for v in ventanas.values() for p in v]
             if piezas_l:
                 sin = sum(1 for p in piezas_l if not p.get("titulo_en"))
