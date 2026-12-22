@@ -36,6 +36,12 @@
       .catch(function () { /* sin versión legible, se avisa sin ella */ });
   } catch (e) { /* el aviso nunca rompe el sitio */ }
   function avisar(tipo, mensaje) {
+    // Ruido de tercero (22 dic 2026): «Object Not Found Matching
+    // Id:N, MethodName:update, ParamCount:4» lo genera el escáner de
+    // enlaces de Outlook (CefSharp) al abrir los enlaces del correo;
+    // no es un error del sitio ni de un lector. No se avisa: el 21 dic
+    // entraron 73 en 24 h y tapaban la señal real del chequeo 17.
+    if (/Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+/.test(String(mensaje || ""))) return;
     if (avisos >= 5) return;
     avisos += 1;
     try {

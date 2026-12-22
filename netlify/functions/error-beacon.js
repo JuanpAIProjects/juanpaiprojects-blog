@@ -56,6 +56,11 @@ export function entradaDesde(cuerpo) {
   if (!cuerpo || typeof cuerpo !== 'object') return null;
   const mensaje = desnudarTexto(cuerpo.mensaje, 300);
   if (!mensaje) return null;
+  // Ruido de tercero (22 dic 2026): la firma de CefSharp (escáner de
+  // enlaces de Outlook) no se asienta — mismo criterio que el filtro
+  // del cliente en main.js; sin esto, cualquier cliente que la poste
+  // vuelve a llenar el conteo del chequeo 17.
+  if (/Object Not Found Matching Id:\d+, MethodName:\w+, ParamCount:\d+/.test(mensaje)) return null;
   return {
     t: new Date().toISOString(),
     m: mensaje,
