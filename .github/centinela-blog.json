@@ -1,9 +1,11 @@
 {
- "actualizado": "2026-12-22T15:15:12Z",
- "hora_mx": "2026-12-22 09:15",
+ "actualizado": "2026-12-22T15:38:01Z",
+ "hora_mx": "2026-12-22 09:38",
  "resumen": {
   "criticos": [
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)"
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
+   "MI RADAR: check-radar.py reprobó —  - parejas-indice.json no refleja el registro de selecciones activas",
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-22T09:01:17.353297-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-21)",
@@ -11,7 +13,6 @@
    "movimientos.json en su limite de sesion (2026-12-21)",
    "ultima-hora.json sin breaking nuevo hace 5 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-21)",
-   "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
@@ -67,10 +68,8 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 128,
-   "sin_archivo": [
-    "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
-   ]
+   "urls": 143,
+   "sin_archivo": []
   },
   "fugas_internas": [],
   "casas_mayusculas": {
@@ -100,8 +99,8 @@
    "tecnologia": 4,
    "finanzas": 5,
    "economia": 5,
-   "politica": 5,
-   "mundo": 4,
+   "politica": 3,
+   "mundo": 5,
    "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
@@ -135,8 +134,8 @@
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (114 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+   "codigo": 1,
+   "salida": "FALLA RADAR — 4 hallazgos:\n - mumbai: sin archivo vivo radar/datos/mumbai.json\n - selección mumbai::tecnologia-ia: sin archivo vivo radar/datos-parejas/mumbai__tecnologia-ia.json\n - selección ent:tata: sin archivo vivo radar/datos-parejas/ent-tata.json\n - parejas-indice.json no refleja el registro d"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -153,7 +152,7 @@
   },
   "en_vivo_14": {
    "fecha": "2026-12-22",
-   "generado": "2026-12-22 08:41"
+   "generado": "2026-12-22 09:29"
   },
   "curaduria_14": {
    "irrelevantes": []
