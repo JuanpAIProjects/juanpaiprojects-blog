@@ -291,7 +291,19 @@ MIN_SIN_TRADUCIR = 2   # …y solo con al menos 2 ítems (un descarte de puerta 
 
 def _numero_crudo(s):
     """Interpreta un número con separadores ES o EN: «6.000» y
-    «6,000» son 6000 (miles); «19.1» y «2,68» son decimales."""
+    «6,000» son 6000 (miles); «19.1» y «2,68» son decimales.
+    Formato MIXTO (corrección 22 dic 2026): «25,479.3» (miles con
+    coma + decimal con punto, el formato EN de los cables) y
+    «25.479,3» (su espejo ES) traen AMBOS separadores: el ÚLTIMO
+    es el decimal y el otro es de miles. La v1 no lo cubría y su
+    float() pelado reventó con ValueError, tumbando al productor
+    ENTERO (corrida 51071725121 y las fallas del 21 dic) por UNA
+    cifra en UN título: la puerta de traducción jamás debe matar
+    la corrida."""
+    if "," in s and "." in s:
+        if s.rfind(",") > s.rfind("."):
+            return float(s.replace(".", "").replace(",", "."))
+        return float(s.replace(",", ""))
     if re.fullmatch(r"\d{1,3}([.,]\d{3})+", s):
         return float(re.sub(r"[.,]", "", s))
     if re.fullmatch(r"\d+[.,]\d+", s):
@@ -352,7 +364,13 @@ def _valores(t, idioma):
 
 
 def _cifras_pasan(titulo, t):
-    a, b = _valores(titulo, "es"), _valores(t, "en")
+    try:
+        a, b = _valores(titulo, "es"), _valores(t, "en")
+    except ValueError:
+        # Defensa en profundidad (22 dic 2026): una cifra con un
+        # formato no previsto descarta ESA traducción (la puerta
+        # cierra hacia no traducir), jamás revienta al productor.
+        return False
     if len(a) != len(b):
         return False
     pares = list(zip(sorted(a), sorted(b)))
