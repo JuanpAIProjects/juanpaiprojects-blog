@@ -20,6 +20,15 @@ on:
   schedule:
     - cron: "35 14 * * 1-5"
     - cron: "20 22 * * 1-5"
+    # RESCATE (22 dic 2026): el slot del viernes 19 dic 22:20 UTC
+    # nunca corrió (GitHub tira programadas de este repo; verificado
+    # contra la lista de corridas: solo 5 en la historia del flujo)
+    # y movimientos.json se quedó en la sesión del 18 todo el fin de
+    # semana. Este slot de la noche (02:35 UTC mar–sáb = 20:35 CST
+    # lun–vie) regenera la ÚLTIMA sesión cerrada si el de las 22:20
+    # cayó; si el primero sí corrió, el productor da el mismo
+    # archivo y no hay commit. Idempotente por diseño.
+    - cron: "35 2 * * 2-6"
   workflow_dispatch:
 
 permissions:

@@ -13,6 +13,28 @@ name: Centinela del blog
 on:
   schedule:
     - cron: "23 */6 * * *"
+  # RESCATE POR PUSH (22 dic 2026, clúster de flujos en rojo del
+  # pulso): GitHub está TIRANDO corridas programadas de este repo
+  # (medido: el Centinela perdió sus slots de 06:23 y 12:23 UTC del
+  # 22 dic y su tablero envejeció 12,5 h; Superficies de cierre
+  # perdió el slot del viernes 19 dic 22:20 UTC y movimientos.json
+  # se quedó en la sesión del 18 todo el fin de semana). Los eventos
+  # push SÍ son confiables aquí (Mi Radar se mantiene fresco con
+  # ellos). Desde hoy el Centinela también corre cuando cambia lo
+  # que vigila; su propio commit (centinela-blog.json +
+  # en-desarrollo.json) NO está en estas rutas: sin bucle.
+  push:
+    paths:
+      - "**.html"
+      - "assets/**"
+      - "posts/**"
+      - "radar/**"
+      - "temas-hoy.json"
+      - "en-vivo.json"
+      - "ultima-hora.json"
+      - "mercado.json"
+      - ".github/cadencias.json"
+      - ".github/scripts/centinela-blog.py"
   workflow_dispatch:
 
 permissions:
