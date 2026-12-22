@@ -870,22 +870,47 @@ def main():
             fallos_minimos.append({"id": i["id"], "hoy": i["hoy"],
                                    "semana": i["semana"], "mes": i["mes"]})
     # VIGÍA DE VIDA DE FUENTES LOCALES (22 dic 2026, diseño del
-    # frente on demand): una fuente local BENDECIDA que no rindió
-    # ni una pieza en las tres ventanas de esta corrida (~30 días
-    # de piezas) queda MARCADA PARA REVISIÓN en la salud — nunca
-    # se pudre en silencio. Es marca, no veredicto: cada ventana
-    # topa a 5 piezas y una fuente puede quedar fuera por
-    # competencia un tiempo; la revisión con criterio vive en la
-    # pasada que atiende las peticiones. La corrida de cada 2 h
-    # SOLO lee y publica con las fuentes ya bendecidas: aquí no
-    # se bendice ni se retira nada.
+    # frente on demand; v2 del mismo día): una fuente local
+    # BENDECIDA que deja de rendir piezas verificadas POR VARIOS
+    # DÍAS queda marcada para revisión en la salud — nunca se
+    # pudre en silencio. La v1 marcaba «cero piezas en esta
+    # corrida» y resultó ruido inútil: cada ventana topa a 5
+    # piezas, así que la mayoría de los dominios bendecidos sale
+    # en cero en CUALQUIER corrida sana (la primera salud con la
+    # v1 trajo cientos de marcas, incluidos Reuters y AP en las
+    # escalas grandes). La v2: (a) vigila SOLO lugares locales
+    # (ciudad/estado), donde fuentes_locales es prensa local de
+    # verdad — en las escalas grandes ese campo es la lista
+    # internacional, no una bendición local; (b) lleva la cuenta
+    # de corridas seguidas sin rendir en la propia salud
+    # (fuentes_contador) y marca para revisión solo a las que
+    # llevan >= 24 corridas (~2 días) en cero. La revisión con
+    # criterio vive en la pasada que atiende las peticiones; la
+    # corrida SOLO lee y publica con las fuentes ya bendecidas:
+    # aquí no se bendice ni se retira nada.
+    prev_contador = {}
+    if SALUD.exists():
+        try:
+            prev_salud = json.loads(SALUD.read_text(encoding="utf-8"))
+            for e in prev_salud.get("fuentes_contador") or []:
+                prev_contador[(e["lugar"], e["dominio"])] = e["corridas"]
+        except Exception:
+            pass
+    fuentes_contador = []
     fuentes_sin_rendimiento = []
     for lugar, ventanas, intento, ventanas_en in resultados:
+        if lugar["tipo"] not in LOCALES:
+            continue
         for dom in (lugar.get("fuentes_locales") or []):
-            if not any(p.get("dominio") == dom
-                       for v in ventanas.values() for p in v):
-                fuentes_sin_rendimiento.append(
-                    {"lugar": lugar["id"], "dominio": dom})
+            rindio = any(p.get("dominio") == dom
+                         for v in ventanas.values() for p in v)
+            corridas = 0 if rindio else prev_contador.get((lugar["id"], dom), 0) + 1
+            if corridas:
+                fuentes_contador.append({"lugar": lugar["id"], "dominio": dom,
+                                         "corridas": corridas})
+            if corridas >= 24:
+                fuentes_sin_rendimiento.append({"lugar": lugar["id"], "dominio": dom,
+                                                "corridas": corridas})
     con_hoy = sum(1 for i in indice["lugares"] if i["hoy"] > 0)
     con_en = sum(1 for _, _, _, ve in resultados if ve and any(ve[k] for k in ve))
     SALUD.write_text(json.dumps({
@@ -896,6 +921,7 @@ def main():
         "con_ventanas_en": con_en,
         "fallos_traduccion": fallos_traduccion,
         "fuentes_sin_rendimiento": fuentes_sin_rendimiento,
+        "fuentes_contador": fuentes_contador,
         "mt": {**mt_stats,
                "tope_nuevas_por_corrida": MT_TOPE_NUEVAS,
                "tolerancia": TOL_TRADUCCION,
