@@ -331,6 +331,8 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   <link rel="stylesheet" href="assets/css/radar.css?v=4">
   <link rel="preload" as="style" href="assets/css/reto.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/reto.css?v=2"></noscript>
+  <link rel="preload" as="style" href="assets/css/casas-carriles.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/casas-carriles.css?v=1"></noscript>
   <link rel="preload" as="style" href="assets/css/termometros.css?v=9" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/termometros.css?v=9"></noscript>
   <link rel="preload" as="style" href="assets/css/fuentes.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
@@ -953,6 +955,67 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
       <p style="margin:0;"><a class="pa-ver-todos" href="/paso-asi"><span class="lg-es">Ver todos los episodios →</span><span class="lg-en">See all episodes →</span></a></p>
     </section>
 
+    <!-- HOME HÍBRIDA (22 dic 2026, decisión de Juanpa): la portada viva
+         del día (héroe + hojeo, arriba) NO se toca; debajo nace el
+         escaparate de las 5 casas: un carril horizontal por casa, en
+         el color/kicker de SU casa, con sneak peek de lo que cada
+         casa ya publica. JUANPERIODICO se pinta en vivo de posts.json;
+         las demás casas enlazan solo a sus páginas reales. Carriles
+         SIEMPRE horizontales (casas-carriles.css), jamás muros.
+         Lo pinta assets/js/casas-carriles.js. -->
+    <section class="casas-hibrida contenedor revelar" id="casas" aria-label="Las cinco casas">
+      <div class="ch-espectro" aria-hidden="true"><a class="esp-e" href="#casa-e" tabindex="-1"></a><a class="esp-a" href="#casa-a" tabindex="-1"></a><a class="esp-i" href="#casa-i" tabindex="-1"></a><a class="esp-o" href="#casa-o" tabindex="-1"></a><a class="esp-u" href="#casa-u" tabindex="-1"></a></div>
+      <div class="ch-intro">
+        <h2><span class="lg-es">Las cinco casas, de un vistazo</span><span class="lg-en">The five houses, at a glance</span></h2>
+        <p><span class="lg-es">Arriba leíste el día. Aquí abajo, cada casa se asoma con lo suyo: desliza cada carril y entra a la que te llame.</span><span class="lg-en">Above, you read the day. Down here, each house shows its own: slide each rail and enter the one that calls you.</span></p>
+      </div>
+
+      <div class="ch-casa casa-e" id="casa-e">
+        <div class="ch-cab">
+          <h3><a href="/"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-periodico"></use></svg>JUANPERIODICO</a></h3>
+          <span class="ch-desc"><span class="lg-es">leer el día · lo último del periódico</span><span class="lg-en">read the day · the paper's latest</span></span>
+          <a class="ch-entrar" href="#hojeo"><span class="lg-es">Leer el periódico de hoy ↑</span><span class="lg-en">Read today's paper ↑</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-e" aria-label="Lo último de JUANPERIODICO"></div>
+      </div>
+
+      <div class="ch-casa casa-a" id="casa-a">
+        <div class="ch-cab">
+          <h3><a href="/analisis"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-analisis"></use></svg>JUANPANALISIS</a></h3>
+          <span class="ch-desc"><span class="lg-es">analizar y decidir con datos · lo esencial de la casa</span><span class="lg-en">analyze and decide with data · the house essentials</span></span>
+          <a class="ch-entrar" href="/analisis"><span class="lg-es">Entrar a la casa →</span><span class="lg-en">Enter the house →</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-a" aria-label="Lo esencial de JUANPANALISIS"></div>
+      </div>
+
+      <div class="ch-casa casa-i" id="casa-i">
+        <div class="ch-cab">
+          <h3><a href="/ingenio"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-ingenio"></use></svg>JUANPINGENIO</a></h3>
+          <span class="ch-desc"><span class="lg-es">jugar y entrenar el criterio · lo esencial de la casa</span><span class="lg-en">play and train your judgment · the house essentials</span></span>
+          <a class="ch-entrar" href="/ingenio"><span class="lg-es">Entrar a la casa →</span><span class="lg-en">Enter the house →</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-i" aria-label="Lo esencial de JUANPINGENIO"></div>
+      </div>
+
+      <div class="ch-casa casa-o" id="casa-o">
+        <div class="ch-cab">
+          <h3><a href="/opera"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-opera"></use></svg>JUANPOPERA</a></h3>
+          <span class="ch-desc"><span class="lg-es">que tu proyecto opere solo · lo esencial de la casa</span><span class="lg-en">make your project run itself · the house essentials</span></span>
+          <a class="ch-entrar" href="/opera"><span class="lg-es">Entrar a la casa →</span><span class="lg-en">Enter the house →</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-o" aria-label="Lo esencial de JUANPOPERA"></div>
+      </div>
+
+      <div class="ch-casa casa-u" id="casa-u">
+        <div class="ch-cab">
+          <h3><a href="/universo"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-universo"></use></svg>JUANPUNIVERSO</a></h3>
+          <span class="ch-desc"><span class="lg-es">todo el mapa en un lugar · lo esencial de la casa</span><span class="lg-en">the whole map in one place · the house essentials</span></span>
+          <a class="ch-entrar" href="/universo"><span class="lg-es">Entrar a la casa →</span><span class="lg-en">Enter the house →</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-u" aria-label="Lo esencial de JUANPUNIVERSO"></div>
+      </div>
+    </section>
+
     <section class="buscador buscador-compacto seccion-acento acento-verde revelar" data-buscador data-modo="soluciones" data-compacto="1" aria-label="Buscador de soluciones">
       <h2><span class="lg-es">¿Qué necesitas solucionar?</span><span class="lg-en">What do you need to solve?</span></h2>
       <p class="buscador-sub">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
@@ -1230,6 +1293,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
   </footer>
 
   <script defer src="assets/js/main.js?v=104"></script>
+  <script defer src="assets/js/casas-carriles.js?v=1"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
   <script defer src="assets/js/radar.js?v=3"></script>

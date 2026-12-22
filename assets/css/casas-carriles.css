@@ -1,0 +1,45 @@
+/* ============================================================
+   CASAS EN CARRIL — home híbrida (22 dic 2026)
+   Bajo la portada viva del día: un carril horizontal por casa,
+   cada uno en el color/kicker de SU casa (--casa-* / --casa-*-txt,
+   tokens que la casa ya voltea por tema y pasan WCAG), con sneak
+   peek de lo que esa casa ya publica. Carril SIEMPRE horizontal
+   (overflow-x + snap en todo ancho): jamás un muro vertical.
+   Lo pinta assets/js/casas-carriles.js desde posts.json (E) y
+   las páginas reales de cada casa (A/I/O/U).
+   ============================================================ */
+.casas-hibrida{padding:2.2rem 0 .4rem}
+.ch-espectro{display:flex;height:6px;border-radius:99px;overflow:hidden;margin-bottom:1.1rem}
+.ch-espectro a{flex:1;display:block}
+.ch-espectro .esp-a{background:var(--casa-a)}
+.ch-espectro .esp-e{background:var(--casa-e)}
+.ch-espectro .esp-i{background:var(--casa-i)}
+.ch-espectro .esp-o{background:var(--casa-o)}
+.ch-espectro .esp-u{background:var(--casa-u)}
+.ch-intro h2{font-family:var(--titular);font-weight:900;font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.08;color:var(--tinta)}
+.ch-intro p{margin-top:.45rem;color:var(--tinta-suave);max-width:46rem}
+.ch-casa{margin-top:1.9rem;border:1px solid color-mix(in srgb,var(--casa-txt) 32%,transparent);border-top:3px solid var(--casa);border-radius:16px;background:color-mix(in srgb,var(--casa-txt) 4%,transparent);padding:1rem 1rem 1.05rem}
+.ch-cab{display:flex;align-items:baseline;gap:.6rem 1rem;flex-wrap:wrap}
+.ch-cab h3{font-family:var(--titular);font-weight:900;font-size:1.28rem;letter-spacing:.01em}
+.ch-cab h3 a{color:var(--casa-txt);text-decoration:none;display:inline-flex;align-items:center;gap:.5rem}
+.ch-cab h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+.ch-cab .icono-casa{width:22px;height:22px;color:var(--casa-txt)}
+.ch-desc{color:var(--tinta-suave);font-size:.95rem}
+.ch-entrar{margin-left:auto;font-weight:800;font-size:.88rem;color:var(--casa-txt);text-decoration:none;white-space:nowrap}
+.ch-entrar:hover{text-decoration:underline;text-underline-offset:4px}
+.ch-carril{display:flex;gap:.85rem;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:.85rem .1rem .35rem;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--casa-txt) 45%,transparent) transparent;-webkit-overflow-scrolling:touch}
+.ch-tarjeta{flex:0 0 17.5rem;scroll-snap-align:start;display:flex;flex-direction:column;gap:.35rem;border:1px solid color-mix(in srgb,var(--casa-txt) 38%,transparent);border-top:3px solid var(--casa);border-radius:14px;background:var(--crema-2);padding:.9rem .95rem;text-decoration:none;color:inherit}
+.ch-tarjeta:hover{background:var(--hover)}
+.ch-kicker{font-size:.68rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--casa-txt)}
+.ch-titulo{font-family:var(--titular);font-weight:800;font-size:1.02rem;line-height:1.28;color:var(--tinta)}
+.ch-resumen{font-size:.88rem;line-height:1.45;color:var(--tinta-suave);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ch-meta{margin-top:auto;font-size:.78rem;font-weight:700;color:var(--tinta-tenue)}
+.ch-vacio{font-size:.92rem;color:var(--tinta-suave);padding:.4rem .1rem .2rem}
+@media (max-width:620px){
+  .ch-tarjeta{flex-basis:15.5rem}
+  .ch-entrar{margin-left:0}
+  .ch-casa{padding:.9rem .8rem .95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .ch-carril{scroll-behavior:auto}
+}
