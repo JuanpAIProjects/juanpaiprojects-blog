@@ -198,6 +198,8 @@ jobs:
         run: python3 .github/scripts/check-movil.py
       - name: "Puerta faststart (check-faststart: ningún mp4 sin el moov antes del mdat)"
         run: python3 .github/scripts/check-faststart.py
+      - name: "Regenerar el sitemap desde el árbol (generar-sitemap: derivado, nunca a mano)"
+        run: python3 .github/scripts/generar-sitemap.py .
       - name: "Puerta del sitemap (check-sitemap: auto-canónico, sin noindex, sin redirección)"
         run: python3 check-sitemap.py
       - name: "Puerta de sintaxis JS (check-sintaxis: node --check en cada archivo JS)"
