@@ -76,3 +76,8 @@ html[data-tema="oscuro"] .radar-tab.activa{color:#2A1216}
 .radar-pedir-mensaje{flex:1 1 100%}
 .radar-pedir-alt{margin:.8rem 0 0}
 .radar-pedir-alt a{color:var(--acento);font-weight:700}
+.radar-pedir-aviso{border:0;padding:0;margin:0}
+.radar-pedir-aviso legend{font-weight:700;margin-bottom:6px;padding:0}
+.radar-pedir-aviso label{display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0;cursor:pointer}
+.radar-pedir-aviso input[type="radio"]{width:auto;flex:none}
+.radar-pedir-aviso .radar-correo-txt{margin-top:6px}

@@ -21,7 +21,7 @@
 <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=117"></noscript>
 <link rel="preload" as="style" href="assets/css/idioma.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="assets/css/idioma.css?v=4"></noscript>
-<link rel="stylesheet" href="assets/css/radar.css?v=5">
+<link rel="stylesheet" href="assets/css/radar.css?v=6">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ico-periodico" viewBox="0 0 24 24">
@@ -137,20 +137,24 @@
       </div>
       <div class="radar-correo radar-pedir">
         <h2 class="radar-correo-tit"><span class="lg-es">¿No está tu ciudad o tu estado?</span><span class="lg-en">Is your city or state not here?</span></h2>
-        <p class="radar-correo-txt"><span class="lg-es">Pídelo aquí mismo: dinos cuáles <strong>3 lugares</strong> quieres y en <strong>menos de 2 horas</strong> quedan activos para verlos en el blog — <strong>y te avisamos</strong> en cuanto estén. Déjanos tu correo o tu Instagram para avisarte. Desde ese momento los ves en esta página o te suscribes arriba y te llegan cada mañana por correo. Sumar un lugar cuesta casi nada, así que el catálogo crece a pedido: si tu lugar no está, lo sumamos para ti y para todos los que lo busquen después. Tip: búscalo primero en el buscador de arriba — sugiere lugares de todo el mundo mientras escribes, y si el tuyo sale como candidato, un toque lo deja pedido aquí.</span><span class="lg-en">Ask for it right here: tell us which <strong>3 places</strong> you want and in <strong>under 2 hours</strong> they go live on the blog — <strong>and we let you know</strong> as soon as they are up. Leave your email or your Instagram so we can tell you. From then on you can see them on this page or subscribe above and get them every morning by email. Adding a place costs almost nothing, so the catalog grows on request: if your place is missing, we add it for you and for everyone who looks for it later. Tip: search for it first in the search box above — it suggests places from all over the world as you type, and if yours shows up as a candidate, one tap drops it into this form.</span></p>
+        <p class="radar-correo-txt"><span class="lg-es">Pídelo aquí mismo: dinos cuáles <strong>3 lugares</strong> quieres y en <strong>menos de 2 horas</strong> quedan activos para verlos en el blog. El aviso lo eliges tú abajo — por correo, por las notificaciones del blog, o sin aviso: <strong>vuelve en 2 horas y búscalo, ya va a estar</strong>. Nada es obligatorio y el alta ocurre igual elijas lo que elijas. Desde ese momento los ves en esta página o te suscribes arriba y te llegan cada mañana por correo. Sumar un lugar cuesta casi nada, así que el catálogo crece a pedido: si tu lugar no está, lo sumamos para ti y para todos los que lo busquen después. Tip: búscalo primero en el buscador de arriba — sugiere lugares de todo el mundo mientras escribes, y si el tuyo sale como candidato, un toque lo deja pedido aquí.</span><span class="lg-en">Ask for it right here: tell us which <strong>3 places</strong> you want and in <strong>under 2 hours</strong> they go live on the blog. The heads-up is your choice below — by email, through the blog's notifications, or no heads-up at all: <strong>come back in 2 hours and search for it, it will be there</strong>. Nothing is mandatory and the place goes live either way. From then on you can see them on this page or subscribe above and get them every morning by email. Adding a place costs almost nothing, so the catalog grows on request: if your place is missing, we add it for you and for everyone who looks for it later. Tip: search for it first in the search box above — it suggests places from all over the world as you type, and if yours shows up as a candidate, one tap drops it into this form.</span></p>
         <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-radar-pedir-form>
           <input type="hidden" name="form-name" value="contacto">
           <input type="hidden" name="tipo" value="Un lugar para Mi Radar">
           <p hidden><label>No llenar: <input name="bot-field"></label></p>
           <label class="radar-correo-campo"><span class="lg-es">Tu nombre</span><span class="lg-en">Your name</span>
-            <input type="text" name="nombre" required autocomplete="name" placeholder="Tu nombre">
+            <input type="text" name="nombre" autocomplete="name" placeholder="Tu nombre">
           </label>
-          <label class="radar-correo-campo"><span class="lg-es">Tu correo</span><span class="lg-en">Your email</span>
-            <input type="email" name="correo" required autocomplete="email" placeholder="nombre@correo.com">
+          <label class="radar-correo-campo"><span class="lg-es">Tu correo (solo si quieres el aviso por correo)</span><span class="lg-en">Your email (only if you want the heads-up by email)</span>
+            <input type="email" name="correo" autocomplete="email" placeholder="nombre@correo.com">
           </label>
-          <label class="radar-correo-campo"><span class="lg-es">Tu Instagram (opcional, para avisarte)</span><span class="lg-en">Your Instagram (optional, to let you know)</span>
-            <input type="text" name="instagram" autocomplete="off" placeholder="@tuusuario">
-          </label>
+          <fieldset class="radar-correo-campo radar-pedir-aviso">
+            <legend><span class="lg-es">¿Cómo te avisamos?</span><span class="lg-en">How do we let you know?</span></legend>
+            <label><input type="radio" name="aviso" value="correo"> <span class="lg-es">Por correo, automático</span><span class="lg-en">By email, automatic</span></label>
+            <label><input type="radio" name="aviso" value="notificaciones"> <span class="lg-es">Por las notificaciones del blog</span><span class="lg-en">Through the blog's notifications</span></label>
+            <label><input type="radio" name="aviso" value="ninguno" checked> <span class="lg-es">Sin aviso — vuelvo en 2 horas y lo busco</span><span class="lg-en">No heads-up — I'll come back in 2 hours and search</span></label>
+            <p class="radar-correo-txt"><span class="lg-es">Notificaciones: se activan en el panel de Novedades de la portada, botón «Activar avisos» (en iPhone, primero instala el blog en tu pantalla de inicio). El alta de tus lugares ocurre igual con cualquier opción.</span><span class="lg-en">Notifications: turn them on in the front page's News panel, “Enable alerts” button (on iPhone, install the blog to your home screen first). Your places go live either way, whichever option you pick.</span></p>
+          </fieldset>
           <label class="radar-correo-campo radar-pedir-mensaje"><span class="lg-es">Los lugares que quiero</span><span class="lg-en">The places I want</span>
             <input type="text" name="mensaje" required placeholder="Ej.: mi ciudad, mi estado y…">
           </label>
@@ -207,7 +211,7 @@
 <script defer src="assets/js/main.js?v=112"></script>
 <script defer src="assets/js/tema.js?v=8"></script>
 <script defer src="assets/js/idioma.js?v=25"></script>
-<script defer src="assets/js/radar.js?v=5"></script>
+<script defer src="assets/js/radar.js?v=6"></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
 <script defer src="assets/js/buscador.js?v=3"></script>
 <script defer src="assets/js/novedades.js?v=16"></script>

@@ -378,12 +378,26 @@
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var en = document.documentElement.getAttribute("data-lang") === "en";
+      var avisoSel = form.querySelector('input[name="aviso"]:checked');
+      var aviso = avisoSel ? avisoSel.value : "ninguno";
+      var correo = (form.elements["correo"].value || "").trim();
+      if (aviso === "correo" && !correo) {
+        estado.textContent = en ? "Leave your email for the email heads-up, or pick another option."
+                                : "Déjanos tu correo para avisarte por correo, o elige otra opción de aviso.";
+        return;
+      }
       var datos = new URLSearchParams(new FormData(form)).toString();
       fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: datos })
         .then(function (r) {
           if (!r.ok) throw new Error("http " + r.status);
-          estado.textContent = en ? "Got it! Your places go live in under 2 hours and we will let you know."
-                                  : "¡Recibido! Tus lugares quedan activos en menos de 2 horas y te avisamos.";
+          estado.textContent = aviso === "correo"
+            ? (en ? "Got it! Your places go live in under 2 hours and the heads-up lands in your email."
+                  : "¡Recibido! Tus lugares quedan activos en menos de 2 horas y el aviso te llega por correo.")
+            : aviso === "notificaciones"
+            ? (en ? "Got it! Your places go live in under 2 hours; the heads-up arrives through the blog's notifications (turn them on in the front page's News panel if you haven't)."
+                  : "¡Recibido! Tus lugares quedan activos en menos de 2 horas; el aviso llega por las notificaciones del blog (actívalas en el panel de Novedades de la portada si aún no las tienes).")
+            : (en ? "Got it! Your places go live in under 2 hours — come back then and search for them."
+                  : "¡Recibido! Tus lugares quedan activos en menos de 2 horas — vuelve entonces y búscalos.");
           form.reset();
         })
         .catch(function () {
