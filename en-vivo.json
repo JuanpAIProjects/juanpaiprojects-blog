@@ -1,9 +1,15 @@
 {
  "version": "1",
- "fecha": "2026-12-21",
- "generado": "2026-12-21 06:33",
+ "fecha": "2026-12-22",
+ "generado": "2026-12-22 08:32",
  "zona": "America/Mexico_City",
- "ahora": null,
+ "ahora": {
+  "hora": "06:40",
+  "titulo": "El reto de hoy: bajar y subir no se cancelan",
+  "texto": "El acertijo diario al cierre de La nota del día: una acción cae 20% un día y sube 20% al siguiente, ¿en cuánto queda?",
+  "url": "/nota-del-dia",
+  "tipo": "reto"
+ },
  "sigue": [
   {
    "id": "previa",
@@ -12,7 +18,8 @@
    "titulo_en": "The Preview",
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
-   "estado": "proximo"
+   "estado": "publicado",
+   "url": "posts/2026-12-22-la-previa.html"
   },
   {
    "id": "post",
@@ -24,6 +31,15 @@
    "estado": "proximo"
   },
   {
+   "id": "lemas",
+   "hora": "11:30",
+   "titulo": "Tus lemas, en serio",
+   "titulo_en": "Your mottos, seriously",
+   "detalle": "Un lema de la casa, con su matemática y su acción.",
+   "detalle_en": "One house motto, with its math and its action.",
+   "estado": "proximo"
+  },
+  {
    "id": "cierre",
    "hora": "18:00",
    "titulo": "El cierre",
@@ -31,77 +47,114 @@
    "detalle": "El marcador de La Previa y las cifras del cierre.",
    "detalle_en": "The Preview's scorecard and the closing numbers.",
    "estado": "proximo"
-  },
-  {
-   "id": "paso-asi",
-   "hora": "19:30",
-   "titulo": "PASÓ ASÍ",
-   "titulo_en": "PASÓ ASÍ",
-   "detalle": "La historia animada de la casa, en video.",
-   "detalle_en": "The house animated story, on video.",
-   "estado": "proximo"
   }
  ],
- "ya_salio": [],
+ "ya_salio": [
+  {
+   "hora": "06:40",
+   "titulo": "Antes de la apertura: la confianza del consumidor sale hoy a las 9:00",
+   "texto": "Edición del martes: la confianza del consumidor de diciembre sale a las 9:00 con 101.5 puntos esperados, Nvidia cae cerca de 4% en el premercado por la ley de chips y mañana llegan PCE y PIB.",
+   "url": "posts/2026-12-22-la-previa.html",
+   "tipo": "post",
+   "serie": "Antes de la apertura",
+   "tema": "Economía y mercados"
+  },
+  {
+   "hora": "06:40",
+   "titulo": "El reto de hoy: bajar y subir no se cancelan",
+   "texto": "El acertijo diario al cierre de La nota del día: una acción cae 20% un día y sube 20% al siguiente, ¿en cuánto queda?",
+   "url": "/nota-del-dia",
+   "tipo": "reto"
+  }
+ ],
  "sellos": [
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 06:32",
+   "sello": "hoy, 08:30",
    "url": "/#hoy-en"
   },
   {
    "superficie": "Termómetros",
    "superficie_en": "Thermometers",
-   "sello": "20 dic, 06:40",
+   "sello": "hoy, 06:40",
    "url": "/#termometros"
   },
   {
    "superficie": "Mercados hoy",
    "superficie_en": "Markets today",
-   "sello": "19 dic, 12:22",
+   "sello": "hoy, 04:52",
    "url": "/#mercados"
-  },
-  {
-   "superficie": "Mi Radar",
-   "superficie_en": "My Radar",
-   "sello": "20 dic, 23:43",
-   "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
-   "sello": "20 dic, 11:35",
+   "sello": "hoy, 06:40",
    "url": "/#novedades"
   },
   {
    "superficie": "El reto",
    "superficie_en": "The challenge",
-   "sello": "20 dic, 06:40",
+   "sello": "hoy, 06:40",
    "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
-   "hora": "06:02",
-   "titulo": "Bruselas revisará la compra de Hugging Face por Nvidia a petición de la propia compañía",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQUkl5b1pCbmFMS25QVkxIRVJfdFhVTTh3ZTMyOWNNZGY1em45dmZKM1ZTT0tEeFhoaUM3YmpGT0hZMHB0V0ZuQy1LTkxfR1lqMk9MWnVhS1AtNHVyWkM4MXZXQ3N6LVcyaWd4Vkxaa1lfMkFDZXlzTVh4NUlVQmplS1lTM1FHQndGX2o3ZVhyQ1RnV2ZiNkNXYWJpbVdPU1FLckJMWU5XVU5iaGJxWWVoYnhSNVp6dTIzLXdHOHprYS1iVVZubnJTaEFQRDhmZlg0RS0yZkIxWdIB8gFBVV95cUxNSHpXWVNpRGliSE1peDlBcTFmRWR3WXFpNHdhNU1WTWNHNDBtLU9kTzhyTFZhdTItNDk3WVNYenN0enQzOGxBMTczWjNEaGFzMkRYazg3VWZzcWlhYUd4Q2JtNjVHOWVtYmQ4ZVlUTUJadWdBN2ZyaGJCU0dpZGo1cGcwREFNSnQ2TGthdVRENFM1OU5RenVKNXNSdGQ1eUkwN09KNThrVzN1UmF1em5CRU5KUmo3ckprTFh6Wk5PaVBtWlpWa3FZQm9ldy1UcThzTFdpQ2prYm9DTlFPQkNQanA0c3NJQXBRa3RoYkZFUDB4QQ?oc=5",
+   "hora": "08:14",
+   "titulo": "The Legend of Zelda: Nintendo lanza el primer tráiler de la adaptación en imagen real del videojuego",
+   "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPS3JLRUVGa1FWdDk3eTQybVZwV1pRUU1hVzZHU29jb2QwdDVucWN4Q29xR3M5NnBJd0YxWkNHVW9xdUhOWndSejVYaU5PYTVLOVdVejVNQW5XWXpQVHhyNkgzblczelllOGs4a0F4YzRsVTZWQm5DakdsbktydWhXbHN6NWdERHliRWt3OXNsRTFqa0c3UGQ5U2pqR2pNTHZhNWxmZ0lkN2hXbnIyZWlFamYzSF9NaHFKQmNobWp5UkxYWDEzQXNMb19ZTUVKckZfdHBnWUVmR29oR19NNndrR2F3?oc=5",
+   "fuente": "Hoy en… · El Heraldo de México",
+   "fuente_en": "Today in… · El Heraldo de México"
+  },
+  {
+   "hora": "07:52",
+   "titulo": "La reacción de la luchadora argentina Ailín Pérez al ver la escalofriante lesión que sufrió su rival en pleno combate",
+   "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQVG5GYWk1MTc1WG13Wjl1dEM3TGVxREhzUGlKSmJkMGpJb0RpQnBYRTRSWFpLVjhCemExYWdLelFDcHFsSHd0X0lwZVZFV240NXVXYll5dnB5aU0teUVNQnhmU2hzeDl5ZUxtMUwycDlPaGRON2dPQUZFdEVkeWxfVHA3R1paUHdzeFhXenp6dkNha3VWVlF2U2RGbGtud1ZUdU5DNF9tX2ZoRmNGX0dGek9HYVRhbXllMHE5U09EZlFqQnZiWkx2cFhJNkxhU3RleFF4bjAxYzE0bjFsTnJ5WUo1RWdNc09VMTJGRTE0SE5DMUtT0gGPAkFVX3lxTFBPNjl0djc3ZFdxLWl5aGp0OHFQWk9hOVJwMTZuVFdwR2hTeVFZNG9KUmhQdUZPVlZvcS16TUJrdWNRVGtzNFpUTkFhLVZSbW1aQklyRl81S01rNHN6U0dOT3BQRWxxNDhBUmlTdXkyelNPV3AyUHNicFlYNlVNNG12Wjljb1c3eDRKNWpNTUJfX25Ub1cyM1FmSXNWczNRRHNnMWt3dlZfZnlOTFdLTUhMdXV0ZGpIb2QwLXJCbmZ2UDR2bmlEU2t6LWN4c09FaURjTUh3TDl6cE5LTkZCTS1BLW1KQjd0T0VPSmJaa1BnR3dnY3ZNSXNRM0tTOXBKNlE0aUNNQnlONVJkdmpSdGs?oc=5",
    "fuente": "Hoy en… · Infobae",
    "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "05:27",
-   "titulo": "La familia que lleva usando el mismo árbol Navidad por 116 años",
-   "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBfYWdxaFRaOTJpZkFnWmdxSWZlSDVsenBRSEIzZkVaeVRVMkQ0Y3JGdi1LYmNoSDVfTE1HWVpwTGNocFVqenZTTWNOWDN3SnY3SVVpVzkyUmM1V3VBeGdBb05n0gFiQVVfeXFMUF9hZ3FoVFo5MmlmQWdaZ3FJZmVINWx6cFFIQjNmRVp5VFUyRDRjckZ2LUtiY2hINV9MTUdZWnBMY2hwVWp6dlNNY05YM3dKdjdJVWlXOTJSYzVXdUF4Z0FvTmc?oc=5",
-   "fuente": "Hoy en… · BBC",
-   "fuente_en": "Today in… · BBC"
+   "hora": "07:47",
+   "titulo": "Peso mexicano se debilita frente al dólar en espera de datos de inflación en México y EU",
+   "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSktUNlRydGN5NWpjMmtBbHZHVGNfME1MVDR3MjVJdkk1UXM3aC1HM2pfbHF0TlB5M2VfUGtwRExkbThSVzZQb1JlUFNmVjFwZWxyMzU3UGROV3JEOHNXbFo2UTQ3YmJULXYyTU8zVFNWel9seEZ2RVJobU5SRHdSNFFWWHdIS2ZjOXFzcW1Tc18wODFxRUhZTmxLOE5LbzRKRkttVXpuVU9paktjbDdrT0JVNjFHaHpQdld0SDlnemZrXzU4czVrYl9R0gHPAUFVX3lxTE91MTNfVDg2TEJoNFBKVU56cFR4VzlSMEVHU0pscFRYOVNkUUp5RUJ1V00yZEFlcnNmRUowRjRLQmIxQml6Q1IxT2Q0QmNmNW81S0tYUTNUNlBtTS1jek9PRmdOTnFCaW0zMlItQTJSZjZHZG56Q0NVeTNsbVhCamoxU1dRVkFJVUppZUF3QVNsUEVEaVdzdUgtSjY0eWVnbnRGT2t2VGpPN3VTTTRSTmlIX3A5Y3lVbXYxcGxIZTBVSXI0NlFNWkVjSEdxcWItTQ?oc=5",
+   "fuente": "Hoy en… · El Economista",
+   "fuente_en": "Today in… · El Economista"
   },
   {
-   "hora": "04:42",
-   "titulo": "Trump condiciona fondos a detención de narcopolíticos",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdXpjaklCTlctZmJCQ1ZvOGpVZWpkR2dJR0k1NWtlRnEzSFl3MjFaQlp3QU9YSGJLODRlSDY2SWR4WjU4RUtwTGw1bHdXS1lfNnAzalNwbjR1U0VTY0ZUT0tKbWpCWmo5SEJmYUVKX1FxLTQxeEZHTzJORFRCYnl4NWw4UU5UYzdmV2pBd1JVRFkzcmhzZHo2U2lhVHdtWkNWeGh0S2hMaWNiQVhCQXhWNHVyODc1VW5T0gHMAUFVX3lxTE5paVFBcU8xWXFxSXlyR0QycE1JN1lyOXFvZUx6ZEhXTGZra2lvakMtZS16WW9NMURZdVU5OVd4Wm1pYWVicmZGOEhSWDNYeG9MSTBzOFZYZTkxc3ZSa3lGVWhQZGR4NEV0LU5qTkRwS0dRWDhJd0RpdFI5eUF0N0lNOWlSMDFhSWV4cXpHZmtmdkR4SG9tdEd6R1FHNEJLTkM2blZCcFYxWHlBb3dVSFJLVG5SdmRYSmZrRmpjYUVGUDZJdmdnVE1nM2VkLQ?oc=5",
-   "fuente": "Hoy en… · El Universal",
-   "fuente_en": "Today in… · El Universal"
+   "hora": "07:45",
+   "titulo": "SpaceX pagará un interés del 8,28 % por alquilar chips de IA. ¿Es lo suficientemente sólido el balance?",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMlh3bDZJX0ZKRGtwZWo3SnlsRmc4R3psck80MTlWa1VQRUVGRkZiSW5NRF91bHlDMHJYdEVIUm9DUGpPTllVUWlOUF9DY3NzcFZla1hBcUdaRGRoMlpjSWdTZVRjVUZicFNsMjVYR0F3SDI0NW5OR045cGI2WDNjZE5qUzY2V0l6bzkya29rcHVLZUdselo3bEtNbTlzY19Sd3ZWVGtlajIzQTB3bnJfQ1hJb2ZRcWhkMDAzd21Gb1RjUQ?oc=5",
+   "fuente": "Hoy en… · The Motley Fool",
+   "fuente_en": "Today in… · The Motley Fool"
+  },
+  {
+   "hora": "06:44",
+   "titulo": "¿Qué señalan los rallies de \"Papa Noel\" para las acciones en 2027?",
+   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOWWQzZkNsSEVPRlpHcnoyaWJBNngzNC10ZUltaEs0em5PRElpenhVbElROGtxa1BJb0xKVGl3d3pqdXZkMGRYdjV5RzhEYUwzQmdjaVdVQnVNT05vZzFmZFdaeGpoN2V1aG5PRk5LbkgwRTQ2aUVvSGt6YklOajJlaW1DbkJ4WEFJS1Q1c1lDdGxHT1NaNkV6bmxOU01qR3lKeE10X2NfdGZEcVlwNlozWFByM1FUckcxQmc?oc=5",
+   "fuente": "Hoy en… · Investing.com España",
+   "fuente_en": "Today in… · Investing.com España"
+  },
+  {
+   "hora": "06:40",
+   "titulo": "Antes de la apertura: la confianza del consumidor sale hoy a las 9:00",
+   "url": "posts/2026-12-22-la-previa.html",
+   "fuente": "",
+   "fuente_en": ""
+  },
+  {
+   "hora": "06:40",
+   "titulo": "El reto de hoy: bajar y subir no se cancelan",
+   "url": "/nota-del-dia",
+   "fuente": "",
+   "fuente_en": ""
+  },
+  {
+   "hora": "04:52",
+   "titulo": "Mercados: S&P 500 +0.7% · Nasdaq +0.5% · Dow Jones +0.5%",
+   "url": "/#mercados-hoy",
+   "fuente": "Mercados",
+   "fuente_en": "Markets"
   }
  ],
  "preguntale": {
