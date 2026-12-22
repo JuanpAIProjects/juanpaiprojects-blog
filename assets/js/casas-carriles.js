@@ -1,4 +1,4 @@
-/* CASAS EN CARRIL — home híbrida v2 (22 dic 2026, corrección tras
+/* CASAS EN CARRIL — home híbrida v3 (22 dic 2026, corrección tras
    la captura de Juanpa en su iPhone)
    v1 repetía en el carril de JUANPERIODICO las últimas 6 piezas —
    las mismas que el lector acababa de ver en el hojeo de arriba:
@@ -6,8 +6,8 @@
    día; muestra LAS SERIES Y SECCIONES del periódico (Antes de la
    apertura y El cierre se pintan en vivo de posts.json, con su
    fecha real; La nota del día, Mi Radar y PREGÚNTALE son sus
-   secciones permanentes). PASÓ ASÍ no va en este carril: su módulo
-   enmarcado vive justo arriba y es su escaparate.
+   secciones permanentes). PASÓ ASÍ no va en la home (decisión de
+   Juanpa, 22 dic 2026): la serie vive solo en su página /paso-asi.
    Las demás casas (A/I/O/U) no cambian: solo páginas reales de
    cada casa, verificadas el 22 dic 2026, kicker «Lo esencial».
    Cero tokens, un solo fetch a posts.json (raw del repo público,
