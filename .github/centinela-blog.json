@@ -1,17 +1,10 @@
 {
- "actualizado": "2026-12-22T14:33:13Z",
- "hora_mx": "2026-12-22 08:33",
+ "actualizado": "2026-12-22T14:39:58Z",
+ "hora_mx": "2026-12-22 08:39",
  "resumen": {
   "criticos": [
-   "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
-   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
-   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-21 y se sirve como línea de hoy (2026-12-22) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
-   "CURADURÍA «Hoy en…»: piezas irrelevantes publicadas: ['economia: gdp quarterly national accounts, uk: july to september 2026', 'politica sin impacto económico: gobierno de trump ofrece exilio en turquia a diaz-canel, segun nyt', 'politica sin impacto económico: eisenkot se reune por primera vez con trump para abrir una nueva etapa', 'politica sin impacto económico: trump y su problema domestico'] (22 dic)",
-   "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-21 != hoy 2026-12-22 — ayer no se sirve como hoy ·  - línea REPETIDA de ayer en «Hoy en…»: 'Bru (22 dic)",
-   "VIGÍA DURO — hoy-en: FALLA TEMAS-HOY — la edición 2026-12-22 NO se publica así: ·   - tema «economia» pieza 1: pieza IRRELEVANTE para el tema (curaduría 22 dic) — GDP quar (22 dic)"
+   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-21)",
@@ -19,6 +12,7 @@
    "movimientos.json en su limite de sesion (2026-12-21)",
    "ultima-hora.json sin breaking nuevo hace 5 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-21)",
+   "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 1 de 6 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
@@ -38,7 +32,7 @@
    "movimientos.json": "sello 2026-12-21 (1 d naturales, 1 de sesion)",
    "previa-hoy.json": "sello 2026-12-22 (0 d)",
    "reto.json": "sello 2026-12-22 (0 d)",
-   "en-vivo.json": "sello 2026-12-21 (1 d)",
+   "en-vivo.json": "sello 2026-12-22 (0 d)",
    "temas-hoy.json": "sello 2026-12-22 (0 d)",
    "terminal.json": "sello 2026-12-22 (0 d)",
    "termometros.json": "sello 2026-12-22 (0 d)",
@@ -75,7 +69,9 @@
   },
   "sitemap": {
    "urls": 128,
-   "sin_archivo": []
+   "sin_archivo": [
+    "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
+   ]
   },
   "fugas_internas": [],
   "casas_mayusculas": {
@@ -102,12 +98,12 @@
    ]
   },
   "hoy_en": {
-   "ia": 3,
-   "tecnologia": 0,
-   "finanzas": 0,
-   "economia": 3,
-   "politica": 4,
-   "mundo": 0,
+   "ia": 4,
+   "tecnologia": 3,
+   "finanzas": 3,
+   "economia": 4,
+   "politica": 0,
+   "mundo": 4,
    "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
@@ -146,7 +142,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 160
+   "paginas": 159
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
@@ -158,23 +154,15 @@
    ]
   },
   "en_vivo_14": {
-   "fecha": "2026-12-21",
-   "generado": "2026-12-21 06:33"
+   "fecha": "2026-12-22",
+   "generado": "2026-12-22 08:32"
   },
   "curaduria_14": {
-   "irrelevantes": [
-    "economia: gdp quarterly national accounts, uk: july to september 2026",
-    "politica sin impacto económico: gobierno de trump ofrece exilio en turquia a diaz-canel, segun nyt",
-    "politica sin impacto económico: eisenkot se reune por primera vez con trump para abrir una nueva etapa",
-    "politica sin impacto económico: trump y su problema domestico"
-   ]
+   "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-22T08:22:00.555523-06:00",
-   "fallos": [
-    "en-vivo",
-    "hoy-en"
-   ]
+   "actualizado": "2026-12-22T08:38:15.328230-06:00",
+   "fallos": []
   }
  }
 }
