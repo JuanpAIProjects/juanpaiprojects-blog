@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-22T17:55:13Z",
- "hora_mx": "2026-12-22 11:55",
+ "actualizado": "2026-12-22T17:57:57Z",
+ "hora_mx": "2026-12-22 11:57",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
@@ -11,6 +11,7 @@
    "movimientos.json en su limite de sesion (2026-12-21)",
    "ultima-hora.json sin breaking nuevo hace 5 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-21)",
+   "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
@@ -66,8 +67,10 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 143,
-   "sin_archivo": []
+   "urls": 129,
+   "sin_archivo": [
+    "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
+   ]
   },
   "fugas_internas": [],
   "casas_mayusculas": {
@@ -137,7 +140,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 159
+   "paginas": 160
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
