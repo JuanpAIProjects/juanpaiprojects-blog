@@ -656,15 +656,19 @@ def main():
             pool = [p for p in pool
                     if not re.search(r"ataque|guerra|misil|ejército|militar|soldados|tropas|bombardeo",
                                      p["titulo"].lower())]
-        claves_t = FILTROS.get(tema_t, [])
-        pertinentes = [p for p in pool
-                       if any(c in (" " + p["titulo"].lower() + " ") for c in claves_t)]
-        # CURADURÍA + ANTI-REPETICIÓN (22 dic 2026): fuera lo
-        # irrelevante para el tema y lo que ya salió AYER en
-        # «Hoy en…» (misma URL o mismo titular normalizado).
-        _antes = len(pertinentes)
-        _rel_ok = []
-        for _p in pertinentes:
+        # CURADURÍA + ANTI-REPETICIÓN (22 dic 2026): la barra de
+        # relevancia es DURA y se aplica al POOL ENTERO, antes de la
+        # pertinencia por filtro y antes del respaldo del pool
+        # amplio. Primera ejercitación en vivo (corrida 13:44 UTC):
+        # el filtro solo cubría `pertinentes` y el respaldo
+        # (_pool = pool cuando pertinentes < 3) reintrodujo las
+        # piezas irrelevantes que la puerta validar-temas-hoy
+        # reprobó después (Uber en política, Messi sin ángulo de
+        # negocio en ídolos): productor y puerta divergían. Fuera del
+        # pool: lo irrelevante para el tema y lo que ya salió AYER
+        # en «Hoy en…» (misma URL o mismo titular normalizado).
+        _pool_ok = []
+        for _p in pool:
             _m = motivo_irrelevancia(_p["titulo"], tema_t)
             if _m:
                 RECHAZADAS_RELEVANCIA.append(
@@ -674,8 +678,11 @@ def main():
                     {"titulo": _p["titulo"], "tema": tema_t,
                      "motivo": "ya salió ayer en «Hoy en…» (URL o titular)"})
             else:
-                _rel_ok.append(_p)
-        pertinentes = _rel_ok
+                _pool_ok.append(_p)
+        pool = _pool_ok
+        claves_t = FILTROS.get(tema_t, [])
+        pertinentes = [p for p in pool
+                       if any(c in (" " + p["titulo"].lower() + " ") for c in claves_t)]
         # TECNOLOGÍA solo publica PERTINENTES (19 dic 2026): sin
         # respaldo del pool amplio — el respaldo metía noticias de
         # guerra/política con un dron en el titular.
