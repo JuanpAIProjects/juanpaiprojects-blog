@@ -1,48 +1,39 @@
 {
- "actualizado": "2026-12-21T15:41:01Z",
- "hora_mx": "2026-12-21 09:41",
+ "actualizado": "2026-12-22T00:46:07Z",
+ "hora_mx": "2026-12-21 18:46",
  "resumen": {
   "criticos": [
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-21)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-21)",
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-21)",
-   "Sellos vivos vencidos: ['Mercados hoy (mercado.json no es de hoy en día de bolsa)'] (SUMA 7C)"
+   "MI RADAR: check-radar.py reprobó —  - venezuela: 6/12 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)"
   ],
   "avisos": [
-   "animo.json en su limite de sesion (2026-12-18)",
-   "en-desarrollo.json en su límite de cadencia (1 d)",
-   "movimientos.json en su limite de sesion (2026-12-20)",
-   "tickers.json en su límite de cadencia (3 d)",
    "ultima-hora.json sin breaking nuevo hace 4 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
-   "universo.json en su limite de sesion (2026-12-20)",
-   "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 6 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 181,
+   "total": 182,
    "invalidos": []
   },
   "frescura_vivos": {
-   "animo.json": "sello 2026-12-18 (3 d naturales, 1 de sesion)",
-   "en-desarrollo.json": "sello 2026-12-20 (1 d)",
+   "animo.json": "sello 2026-12-21 (0 d naturales, 0 de sesion)",
+   "en-desarrollo.json": "sello 2026-12-21 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-21 (0 d)",
-   "mercado.json": "sello 2026-12-19 (2 d)",
-   "movimientos.json": "sello 2026-12-20 (1 d naturales, 1 de sesion)",
+   "mercado.json": "sello 2026-12-21 (0 d)",
+   "movimientos.json": "sello 2026-12-21 (0 d naturales, 0 de sesion)",
    "previa-hoy.json": "sello 2026-12-21 (0 d)",
    "reto.json": "sello 2026-12-21 (0 d)",
    "temas-hoy.json": "sello 2026-12-21 (0 d)",
    "terminal.json": "sello 2026-12-21 (0 d)",
    "termometros.json": "sello 2026-12-21 (0 d)",
    "threads.json": "sin sello legible",
-   "tickers.json": "sello 2026-12-18 (3 d)",
+   "tickers.json": "sello 2026-12-21 (0 d)",
    "tiktok.json": "sin sello legible",
    "ultima-hora.json": "sello 2026-12-17 (4 d)",
-   "universo.json": "sello 2026-12-20 (1 d naturales, 1 de sesion)",
+   "universo.json": "sello 2026-12-21 (0 d naturales, 0 de sesion)",
    "x.json": "sin sello legible",
    "youtube.json": "sin sello legible"
   },
@@ -70,10 +61,8 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 126,
-   "sin_archivo": [
-    "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
-   ]
+   "urls": 127,
+   "sin_archivo": []
   },
   "fugas_internas": [],
   "casas_mayusculas": {
@@ -91,22 +80,21 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 6,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 5,
-   "tecnologia": 0,
-   "finanzas": 0,
+   "tecnologia": 3,
+   "finanzas": 5,
    "economia": 5,
-   "politica": 4,
-   "mundo": 5,
-   "idolos": 0,
+   "politica": 5,
+   "mundo": 3,
+   "idolos": 5,
    "finanzas-personales": 0,
    "motivacion": 0
   },
@@ -129,24 +117,22 @@
    "malas": []
   },
   "heroe_suma7": {
-   "ed_hoy": false,
+   "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 9
+   "hora_mx": 18
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
-   "vencidos": [
-    "Mercados hoy (mercado.json no es de hoy en día de bolsa)"
-   ]
+   "vencidos": []
   },
   "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (113 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+   "codigo": 1,
+   "salida": "FALLA RADAR — 72 hallazgos:\n - aguascalientes: 3/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california: 2/10 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 2/14 ítems locales si"
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 156
+   "paginas": 158
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
