@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-22T14:52:23Z",
- "hora_mx": "2026-12-22 08:52",
+ "actualizado": "2026-12-22T15:01:19Z",
+ "hora_mx": "2026-12-22 09:01",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
-   "MI RADAR: check-radar.py reprobó —  - hay parejas activas y no existe radar/parejas-indice.json"
+   "MI RADAR: check-radar.py reprobó —  - parejas-indice.json no refleja el registro de selecciones activas"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-21)",
@@ -21,7 +21,7 @@
  },
  "chequeos": {
   "json_validos": {
-   "total": 189,
+   "total": 193,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -130,7 +130,7 @@
    "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 8
+   "hora_mx": 9
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -138,7 +138,7 @@
   },
   "mi_radar": {
    "codigo": 1,
-   "salida": "FALLA RADAR — 3 hallazgos:\n - pareja puebla::automotriz: sin archivo vivo radar/datos-parejas/puebla__automotriz.json\n - pareja san-pedro-cholula::mineria: sin archivo vivo radar/datos-parejas/san-pedro-cholula__mineria.json\n - hay parejas activas y no existe radar/parejas-indice.json\n"
+   "salida": "FALLA RADAR — 3 hallazgos:\n - selección puebla::ent:volkswagen: sin archivo vivo radar/datos-parejas/puebla__ent-volkswagen.json\n - selección ent:volkswagen: sin archivo vivo radar/datos-parejas/ent-volkswagen.json\n - parejas-indice.json no refleja el registro de selecciones activas\n"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -161,7 +161,7 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-22T08:42:43.616829-06:00",
+   "actualizado": "2026-12-22T08:52:24.954567-06:00",
    "fallos": []
   }
  }
