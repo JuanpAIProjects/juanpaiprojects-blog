@@ -1,18 +1,16 @@
 {
- "actualizado": "2026-12-22T19:51:58Z",
- "hora_mx": "2026-12-22 13:51",
+ "actualizado": "2026-12-22T20:45:08Z",
+ "hora_mx": "2026-12-22 14:45",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-22T10:20:00.385534-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)"
+   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-22 09:54 CST (>3 h sin corrida del productor) (22 dic)"
   ],
   "avisos": [
-   "animo.json en su limite de sesion (2026-12-21)",
-   "movimientos.json en su limite de sesion (2026-12-21)",
    "ultima-hora.json sin breaking nuevo hace 5 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-21)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 6 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -23,12 +21,12 @@
    "invalidos": []
   },
   "frescura_vivos": {
-   "animo.json": "sello 2026-12-21 (1 d naturales, 1 de sesion)",
+   "animo.json": "sello 2026-12-22 (0 d naturales, 0 de sesion)",
    "en-desarrollo.json": "sello 2026-12-22 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-22 (0 d)",
    "mercado.json": "sello 2026-12-22 (0 d)",
-   "movimientos.json": "sello 2026-12-21 (1 d naturales, 1 de sesion)",
+   "movimientos.json": "sello 2026-12-22 (0 d naturales, 0 de sesion)",
    "previa-hoy.json": "sello 2026-12-22 (0 d)",
    "reto.json": "sello 2026-12-22 (0 d)",
    "en-vivo.json": "sello 2026-12-22 (0 d)",
@@ -88,12 +86,13 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 6,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 5,
@@ -128,7 +127,7 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 13
+   "hora_mx": 14
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -159,8 +158,10 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-22T10:20:00.385534-06:00",
-   "fallos": []
+   "actualizado": "2026-12-22T14:28:54.951955-06:00",
+   "fallos": [
+    "mi-radar"
+   ]
   }
  }
 }
