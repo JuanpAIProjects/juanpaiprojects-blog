@@ -814,6 +814,8 @@ def main():
                     _irr14.append(f"{_tema14}: {_tit14.strip()[:70]}")
                 elif _tema14 == "politica" and not any(k in _tit14 for k in _pol_eco14):
                     _irr14.append(f"politica sin impacto económico: {_tit14.strip()[:70]}")
+                elif _tema14 == "mundo" and not any(k in _tit14 for k in _pol_eco14 + ("empresa", "compania", "corporacion", "startup", "ceo", "acciones", "bonos", "fusion", "adquisicion", "quiebra", "bancarrota", "tecnologia", "inteligencia artificial", "chip", "semiconductor", "industria", "turismo", "mineria", "manufactura")):
+                    _irr14.append(f"mundo sin ángulo de negocio: {_tit14.strip()[:70]}")
         if _irr14:
             criticos.append(f"CURADURÍA «Hoy en…»: piezas irrelevantes publicadas: {_irr14} (22 dic)")
         chequeos["curaduria_14"] = {"irrelevantes": _irr14}

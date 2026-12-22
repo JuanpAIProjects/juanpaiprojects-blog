@@ -104,6 +104,18 @@ def es_irrelevante_linea(titulo, tema=None):
     t = " " + _sin_acentos_l((titulo or "").lower()) + " "
     if any(re.search(pat, t) for pat in _PATRONES_IRRELEVANTES_LINEA):
         return True
+    if tema == "mundo":
+        _mundo = ("arancel", "tariff", "comercio", "trade", "mercado", "market", "econom",
+                  "sancion", "sanction", "presupuesto", "budget", "impuesto", "tax", "deuda",
+                  "debt", "inflaci", "inflation", "banco central", "central bank", "fed",
+                  "tasas", "interest rate", "export", "import", "t-mec", "usmca", "bolsa",
+                  "wall street", "petroleo", "oil price", "energia", "empleo", "pib", "gdp",
+                  "inversion", "investment", "empresa", "compania", "corporacion", "startup",
+                  "ceo", "acciones", "bonos", "fusion", "adquisicion", "quiebra", "bancarrota",
+                  "tecnologia", "inteligencia artificial", "chip", "semiconductor", "industria",
+                  "turismo", "mineria", "manufactura")
+        if not any(k in t for k in _mundo):
+            return True
     if tema == "politica":
         _econ = ("arancel", "tariff", "comercio", "trade", "mercado", "market", "econom",
                  "sancion", "sanction", "presupuesto", "budget", "impuesto", "tax", "deuda",

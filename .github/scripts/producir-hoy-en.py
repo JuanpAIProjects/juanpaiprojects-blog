@@ -229,6 +229,18 @@ _POLITICA_ECON = ("arancel", "tariff", "comercio", "trade", "mercado", "market",
                   "export", "import", "t-mec", "usmca", "bolsa", "wall street",
                   "petroleo", "oil price", "energia", "energy price", "empleo",
                   "jobs report", "pib", "gdp", "inversion", "investment")
+# MUNDO CON LLAVE POSITIVA (22 dic 2026, decisión del chat
+# principal aplicando la orden de Juanpa): el carril «mundo»
+# también es de la línea del blog (negocios, mercados, finanzas,
+# IA/tech de negocios, empresas) — entra solo si el titular trae
+# llave de negocio/mercado/impacto. La semilla: «La reacción de
+# la luchadora Ailín Pérez al ver la escalofriante lesión…»
+# (Infobae) entró a mundo y a la línea sin ser de ninguna línea
+# del blog. Misma vara en productor, puerta, línea y Centinela.
+_MUNDO_NEGOCIO = _POLITICA_ECON + ("empresa", "compania", "corporacion", "startup", "ceo",
+                  "acciones", "bonos", "fusion", "adquisicion", "quiebra",
+                  "bancarrota", "tecnologia", "inteligencia artificial", "chip",
+                  "semiconductor", "industria", "turismo", "mineria", "manufactura")
 _IDOLOS_NEGOCIO = ("taquilla", "box office", "gira", "tour", "derechos", "rights deal",
                    "streaming", "millones", "million", "revenue", "negocio", "business",
                    "contrato", "contract", "deal", "disney", "netflix", "boletos",
@@ -254,6 +266,8 @@ def motivo_irrelevancia(titulo, tema):
             return motivo
     if tema == "politica" and not any(k in t for k in _POLITICA_ECON):
         return "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+    if tema == "mundo" and not any(k in t for k in _MUNDO_NEGOCIO):
+        return "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
     if tema == "idolos" and not any(k in t for k in _IDOLOS_NEGOCIO):
         return "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
     return None

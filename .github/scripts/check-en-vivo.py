@@ -161,10 +161,38 @@ def _sin_acentos_ev(t):
     import unicodedata as _ud_ev
     x = _ud_ev.normalize("NFKD", t or "")
     return "".join(c for c in x if not _ud_ev.combining(c))
+# LLAVES POSITIVAS POR TEMA EN LA LÍNEA (22 dic 2026): la línea no
+# trae el tema por pieza; se recupera de temas-hoy.json por titular
+# normalizado y se aplica la misma llave del carril (política y,
+# desde hoy, MUNDO: la reacción a la lesión de la luchadora Ailín
+# Pérez entró por mundo sin ser de la línea del blog).
+_tema_ev = {}
+try:
+    _th_ev = json.loads((Path(__file__).resolve().parents[2] / "temas-hoy.json").read_text(encoding="utf-8"))
+    for _t_ev, _d_ev in (_th_ev.get("temas") or {}).items():
+        for _pz_ev in _d_ev.get("piezas", []):
+            _tema_ev[_clave_ev(_pz_ev.get("titulo_es") or _pz_ev.get("titulo"))] = _t_ev
+            _tema_ev[_clave_ev(_pz_ev.get("titulo"))] = _t_ev
+except Exception:
+    pass
+_MUNDO_EV = ("arancel", "tariff", "comercio", "trade", "mercado", "market", "econom",
+             "sancion", "sanction", "presupuesto", "budget", "impuesto", "tax", "deuda",
+             "debt", "inflaci", "inflation", "banco central", "central bank", "fed",
+             "tasas", "interest rate", "export", "import", "t-mec", "usmca", "bolsa",
+             "wall street", "petroleo", "oil price", "energia", "empleo", "pib", "gdp",
+             "inversion", "investment", "empresa", "compania", "corporacion", "startup",
+             "ceo", "acciones", "bonos", "fusion", "adquisicion", "quiebra", "bancarrota",
+             "tecnologia", "inteligencia artificial", "chip", "semiconductor", "industria",
+             "turismo", "mineria", "manufactura")
 for l in d.get("linea", []):
     _tl2 = " " + _sin_acentos_ev((l.get("titulo") or "").lower()) + " "
     if any(_re_ev.search(pat, _tl2) for pat in _PAT_EV):
         errores.append(f"línea con pieza IRRELEVANTE (curaduría 22 dic): {l.get('titulo')!r}")
+    _tema_l = _tema_ev.get(_clave_ev(l.get("titulo")))
+    if _tema_l == "mundo" and not any(k in _tl2 for k in _MUNDO_EV):
+        errores.append(f"línea con pieza de MUNDO sin ángulo de negocio (llave positiva 22 dic): {l.get('titulo')!r}")
+    if _tema_l == "politica" and not any(k in _tl2 for k in _MUNDO_EV):
+        errores.append(f"línea con pieza de POLÍTICA sin impacto económico (llave positiva 22 dic): {l.get('titulo')!r}")
     if (l.get("fuente") or "").startswith("Hoy en") and _ayer_ev_urls:
         if (l.get("url") or "") in _ayer_ev_urls or _clave_ev(l.get("titulo")) in _ayer_ev_claves:
             errores.append(f"línea REPETIDA de ayer en «Hoy en…»: {l.get('titulo')!r}")

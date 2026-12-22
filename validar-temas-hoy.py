@@ -131,6 +131,10 @@ _POLITICA_ECON_V = ("arancel", "tariff", "comercio", "trade", "mercado", "market
                     "export", "import", "t-mec", "usmca", "bolsa", "wall street",
                     "petroleo", "oil price", "energia", "energy price", "empleo",
                     "jobs report", "pib", "gdp", "inversion", "investment")
+_MUNDO_NEGOCIO_V = _POLITICA_ECON_V + ("empresa", "compania", "corporacion", "startup", "ceo",
+                  "acciones", "bonos", "fusion", "adquisicion", "quiebra",
+                  "bancarrota", "tecnologia", "inteligencia artificial", "chip",
+                  "semiconductor", "industria", "turismo", "mineria", "manufactura")
 _IDOLOS_NEGOCIO_V = ("taquilla", "box office", "gira", "tour", "derechos", "rights deal",
                      "streaming", "millones", "million", "revenue", "negocio", "business",
                      "contrato", "contract", "deal", "disney", "netflix", "boletos",
@@ -147,6 +151,8 @@ def _irrelevante(titulo, tema):
         if _re_v.search(patron, t):
             return True
     if tema == "politica" and not any(k in t for k in _POLITICA_ECON_V):
+        return True
+    if tema == "mundo" and not any(k in t for k in _MUNDO_NEGOCIO_V):
         return True
     if tema == "idolos" and not any(k in t for k in _IDOLOS_NEGOCIO_V):
         return True
