@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T08:17:32.949119-06:00",
+ "actualizado": "2026-12-22T08:21:22.068039-06:00",
  "hoy": "2026-12-22",
  "superficies": {
   "en-vivo": {
@@ -18,18 +18,14 @@
    "detalle": "sin breaking de hoy (archivo por evento; el pintor solo lo pinta si es de hoy)"
   },
   "mi-radar": {
-   "estado": "OK",
-   "detalle": "Huella de reciclaje sembrada hoy; el cruce entre días muerde desde mañana."
+   "estado": "OK"
   }
  },
  "fallos": [
   "en-vivo",
   "hoy-en"
  ],
- "acciones": [
-  "despacho de Superficies editoriales vivas por «en-vivo» (HTTP 204)",
-  "despacho de Superficies editoriales vivas por «hoy-en» (HTTP 204)"
- ],
+ "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-22T08:17:32.949119-06:00",
   "hoy-en": "2026-12-22T08:17:32.949119-06:00"
