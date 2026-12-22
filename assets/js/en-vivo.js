@@ -63,9 +63,46 @@
     return h;
   }
 
+  function fechaMX() {
+    try {
+      var partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "America/Mexico_City", year: "numeric", month: "2-digit", day: "2-digit"
+      }).formatToParts(new Date());
+      var y = "", mo = "", da = "";
+      partes.forEach(function (p) {
+        if (p.type === "year") y = p.value;
+        if (p.type === "month") mo = p.value;
+        if (p.type === "day") da = p.value;
+      });
+      return y + "-" + mo + "-" + da;
+    } catch (e) { return ""; }
+  }
+
   function pintar(d) {
     ultimoD = d;
     var ahora = horaMX();
+    /* FRESCURA HONESTA (22 dic 2026): si el archivo no es de hoy, NO
+       se presenta como la línea de hoy. Se rotula con su fecha, la
+       línea y la agenda de ese día no se pintan como actuales y el
+       lector ve el aviso. Ayer jamás se sirve como hoy en silencio. */
+    if (d && d.fecha && fechaMX() && d.fecha !== fechaMX()) {
+      var elY0 = document.getElementById("ev-yasalio");
+      if (elY0) elY0.innerHTML = '<li><span class="ev-fila"><span class="ev-slot">' +
+        esc(t("La línea de hoy todavía no se actualiza. La última parrilla es del " + d.fecha + ", no de hoy.",
+              "Today's timeline has not updated yet. The latest schedule is from " + d.fecha + ", not today.")) +
+        "</span></span></li>";
+      var elS0 = document.getElementById("ev-sigue");
+      if (elS0) {
+        elS0.innerHTML = "";
+        elS0.style.display = "none";
+        if (elS0.previousElementSibling) elS0.previousElementSibling.style.display = "none";
+      }
+      var elSig0 = document.getElementById("ev-siguiente");
+      if (elSig0) elSig0.textContent = t("La parrilla de hoy aún no se actualiza.", "Today's schedule has not updated yet.");
+      var gen0 = document.getElementById("ev-generado");
+      if (gen0 && d.generado) gen0.textContent = t("Parrilla actualizada", "Schedule updated") + " · " + d.generado;
+      return;
+    }
     var ya = (d.ya_salio || []).filter(function (i) {
       if (i.hora > ahora) return false;
       if (esPasoAsi(i) && ahora < "19:30") return false;

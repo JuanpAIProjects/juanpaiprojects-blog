@@ -99,6 +99,14 @@ for l in d.get("linea", []):
                        f"{l.get('titulo')!r} (generado {gen_hora})")
     # P1g: titular-fragmento en la línea: sin verbo no es titular.
     _VERBOS = ("ó", "aron", "ieron", "es ", "son ", "está", "están", "entra",
+               "ofrece", "ofrecen", "revisa", "revisará", "revisan", "condiciona",
+               "condicionan", "aprueba", "aprueban", "aprobó", "anuncian", "deciden",
+               "presentan", "preparan", "buscan", "quieren", "pueden", "tienen",
+               "hacen", "lanzan", "muestran", "revelan", "confirman", "descartan",
+               "mantienen", "apuestan", "apuntan", "crecen", "caen", "rompen",
+               "marcan", "dejan", "ponen", "traen", "llevan", "cambian", "mueven",
+               "quedan", "siguen", "vuelven", "pasan", "cobran", "pagan", "venden",
+               "compran", "suman", "ofreció", "condicionó",
                "sale", "salen", "sube", "baja", "llega", "anuncia", "decide",
                "presenta", "gana", "pierde", "abre", "cierra", "dice",
                "planea", "prepara", "busca", "quiere", "puede", "tiene", "hace",
@@ -106,16 +114,60 @@ for l in d.get("linea", []):
                "apuesta", "apunta", "crece", "cae", "rompe", "marca", "deja",
                "pone", "trae", "lleva", "cambia", "mueve", "queda", "sigue",
                "vuelve", "pasa", "cobra", "paga", "vende", "compra", "suma")
+    if (l.get("fuente") or "") == "Mercados":
+        continue  # resumen de datos, no titular: sin puerta de verbo (22 dic 2026)
     _tl = " " + (l.get("titulo") or "").lower() + " "
     if not any(v in _tl for v in _VERBOS):
         errores.append(f"línea con titular-fragmento (sin verbo): {l.get('titulo')!r}")
 for l in d.get("linea", []):
+    if (l.get("fuente") or "") == "Mercados":
+        continue  # resumen de datos, no titular (22 dic 2026)
     if not _es_editorial(l.get("titulo")):
         errores.append(f"línea con titular crudo o fragmento: {l.get('titulo')!r}")
     _f = _fecha_futura_en(l.get("titulo"), d.get("fecha"))
     if _f:
         errores.append(f"línea con evento futuro ({_f}) en el día de hoy: "
                        f"{l.get('titulo')!r} — lo futuro vive en la agenda")
+# FRESCURA DE EN VIVO (22 dic 2026, defecto visto por Juanpa en su
+# iPhone: la página sirvió la línea del 21 como si fuera la de hoy):
+# este archivo SOLO es válido el día de su fecha. Un fósil reprueba
+# aquí, en el Centinela (cadencia 0) y en el pintor, que lo rotula
+# con su fecha en vez de presentarlo como «de hoy».
+from datetime import datetime as _dt_ev
+from zoneinfo import ZoneInfo as _ZI_ev
+_hoy_ev = _dt_ev.now(_ZI_ev("America/Mexico_City")).strftime("%Y-%m-%d")
+if d.get("fecha") != _hoy_ev:
+    errores.append(f"en-vivo FÓSIL: fecha {d.get('fecha')} != hoy {_hoy_ev} — ayer no se sirve como hoy")
+# CURADURÍA DE LA LÍNEA (22 dic 2026): ninguna pieza irrelevante
+# (interés humano sin negocio, boletín crudo, relleno de divisas,
+# opinión) entra a la línea, y ninguna pieza de «Hoy en…» de ayer
+# se repite hoy. El resumen de Mercados no es un titular: queda
+# exento de las puertas de titular (editorial/verbo), no de frescura.
+import re as _re_ev
+_PAT_EV = [r"quarterly national accounts|national accounts,|statistical bulletin",
+           r"mismo árbol|árbol de navidad por \d+ años|familia que lleva usando|same christmas tree",
+           r"record guinness|guinness world record",
+           r"holds (its|recent|the) (recovery|gains|ground).*against|countdown to .* inflation data|mantiene su reciente recuperacion frente"]
+_ayer_ev_urls, _ayer_ev_claves = set(), set()
+try:
+    _aev = json.loads((Path(__file__).resolve().parents[2] / ".github" / "hoy-en-ayer.json").read_text(encoding="utf-8"))
+    if _aev.get("fecha") != _hoy_ev:
+        _ayer_ev_urls = set(_aev.get("urls") or []); _ayer_ev_claves = set(_aev.get("claves") or [])
+except Exception:
+    pass
+def _clave_ev(t):
+    return _re_ev.sub(r"[^a-z0-9áéíóúñ ]", "", (t or "").lower()).strip()[:80]
+def _sin_acentos_ev(t):
+    import unicodedata as _ud_ev
+    x = _ud_ev.normalize("NFKD", t or "")
+    return "".join(c for c in x if not _ud_ev.combining(c))
+for l in d.get("linea", []):
+    _tl2 = " " + _sin_acentos_ev((l.get("titulo") or "").lower()) + " "
+    if any(_re_ev.search(pat, _tl2) for pat in _PAT_EV):
+        errores.append(f"línea con pieza IRRELEVANTE (curaduría 22 dic): {l.get('titulo')!r}")
+    if (l.get("fuente") or "").startswith("Hoy en") and _ayer_ev_urls:
+        if (l.get("url") or "") in _ayer_ev_urls or _clave_ev(l.get("titulo")) in _ayer_ev_claves:
+            errores.append(f"línea REPETIDA de ayer en «Hoy en…»: {l.get('titulo')!r}")
 if "linea" not in d:
     errores.append("falta la clave linea")
 

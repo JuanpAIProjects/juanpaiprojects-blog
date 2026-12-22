@@ -73,6 +73,7 @@ _RESPALDO_SUPERFICIES = {
     "animo.json": {"calendario": "sesion", "cadencia_sesion": 1},
     "reto.json": {"calendario": "natural", "cadencia_dias": 1},
     "temas-hoy.json": {"calendario": "natural", "cadencia_dias": 0},
+    "en-vivo.json": {"calendario": "natural", "cadencia_dias": 0},
     "previa-hoy.json": {"calendario": "natural", "cadencia_dias": 1},
     "ig.json": {"calendario": "natural", "cadencia_dias": 2},
     "x.json": {"calendario": "natural", "cadencia_dias": 2},
@@ -777,6 +778,48 @@ def main():
         "resumen": {"criticos": criticos, "avisos": avisos},
         "chequeos": chequeos,
     }
+    # (14) EN VIVO: FRESCURA Y CURADURÍA (22 dic 2026, defecto visto
+    # por Juanpa: la página sirvió la línea del 21 como si fuera la
+    # de hoy y con piezas irrelevantes). en-vivo.json con fecha
+    # distinta de hoy tras las 07:00 = CRÍTICO el mismo día (además
+    # de su cadencia 0 en el manifiesto). Y temas-hoy.json se barre
+    # con la barra de relevancia: una pieza irrelevante publicada
+    # (boletín crudo, relleno de divisas, árbol de Navidad, política
+    # sin impacto económico) = CRÍTICO de curaduría.
+    try:
+        _ev = json.loads((RAIZ / "en-vivo.json").read_text(encoding="utf-8"))
+        _hora14 = ahora.astimezone(MX).hour
+        if _hora14 >= 7 and _ev.get("fecha") != hoy_mx:
+            criticos.append(f"EN VIVO FÓSIL: en-vivo.json es del {_ev.get('fecha')} y se sirve como línea de hoy ({hoy_mx}) — la página debe rotularlo o el productor debe regenerarlo (22 dic)")
+        chequeos["en_vivo_14"] = {"fecha": _ev.get("fecha"), "generado": _ev.get("generado")}
+        _pat14 = [r"quarterly national accounts|national accounts,|statistical bulletin",
+                  r"mismo árbol|árbol de navidad por \d+ años|familia que lleva usando|same christmas tree",
+                  r"record guinness|guinness world record",
+                  r"holds (its|recent|the) (recovery|gains|ground).*against|countdown to .* inflation data"]
+        _pol_eco14 = ("arancel", "tariff", "comercio", "trade", "mercado", "market", "econom",
+                      "sancion", "sanction", "presupuesto", "budget", "impuesto", "tax",
+                      "deuda", "debt", "inflaci", "inflation", "banco central", "central bank",
+                      "fed", "tasas", "interest rate", "export", "import", "t-mec", "usmca",
+                      "bolsa", "wall street", "petroleo", "oil price", "energia", "energy price",
+                      "empleo", "jobs report", "pib", "gdp", "inversion", "investment")
+        _th14 = json.loads((RAIZ / "temas-hoy.json").read_text(encoding="utf-8"))
+        _irr14 = []
+        for _tema14, _datos14 in (_th14.get("temas") or {}).items():
+            if _tema14 in ("finanzas-personales", "motivacion"):
+                continue
+            for _pz14 in _datos14.get("piezas", []):
+                import unicodedata as _ud14
+                _tit14 = " " + "".join(c for c in _ud14.normalize("NFKD", str(_pz14.get("titulo_es") or _pz14.get("titulo") or "").lower()) if not _ud14.combining(c)) + " "
+                if any(re.search(pat, _tit14) for pat in _pat14):
+                    _irr14.append(f"{_tema14}: {_tit14.strip()[:70]}")
+                elif _tema14 == "politica" and not any(k in _tit14 for k in _pol_eco14):
+                    _irr14.append(f"politica sin impacto económico: {_tit14.strip()[:70]}")
+        if _irr14:
+            criticos.append(f"CURADURÍA «Hoy en…»: piezas irrelevantes publicadas: {_irr14} (22 dic)")
+        chequeos["curaduria_14"] = {"irrelevantes": _irr14}
+    except Exception as e:
+        avisos.append(f"Chequeo EN VIVO/curaduría (14) no corrió: {str(e)[:80]}")
+
     SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1),
                       encoding="utf-8")
     print(f"Centinela: {len(criticos)} críticos, {len(avisos)} avisos")

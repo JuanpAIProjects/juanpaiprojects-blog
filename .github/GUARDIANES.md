@@ -24,3 +24,9 @@ hoy» con pasado, EN VIVO vacío en visita real y La Previa invisible
 pasaron con todos los tableros en verde. La capa nueva (texto en la
 fuente + verdad sobre lo servido + humo de funciones) existe para
 que la próxima falla la nombre un guardián antes que su pantalla.
+
+
+## Actualización 22 dic 2026 — EN VIVO y curaduría «Hoy en…»
+
+- EN VIVO: en-vivo.json entra al manifiesto de cadencias con cadencia 0 y al chequeo (14) del Centinela: fecha distinta de hoy tras las 07:00 = crítico el mismo día. El pintor (en-vivo.js) rotula un archivo fósil con su fecha y no lo presenta como línea de hoy. La puerta check-en-vivo ya no toma de rehén a las demás superficies: si reprueba, el workflow revierte el en-vivo nuevo, asienta FALLÓ en .github/en-vivo-salud.json y el resto sale.
+- Curaduría: productor, puerta validar-temas-hoy y Centinela comparten la barra de relevancia por tema (fuera boletines crudos, relleno de divisas, interés humano sin negocio, opinión, política sin impacto económico, ídolo sin ángulo de negocio) y la anti-repetición entre días contra .github/hoy-en-ayer.json.

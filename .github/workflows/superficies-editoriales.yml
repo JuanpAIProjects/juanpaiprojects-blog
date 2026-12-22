@@ -95,7 +95,47 @@ jobs:
         run: python3 .github/scripts/producir-en-vivo.py
 
       - name: Puerta EN VIVO antes de publicar (check-en-vivo)
-        run: python3 check-en-vivo.py
+        id: envivo_gate
+        continue-on-error: true
+        run: |
+          set +e
+          python3 check-en-vivo.py 2>&1 | tee /tmp/envivo-gate.log
+          echo "code=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      # PUERTA EN VIVO SIN REHÉN (22 dic 2026): hasta hoy esta puerta
+      # reprobaba (titular sin verbo en su lista corta; el resumen de
+      # Mercados tratado como titular) y la corrida MORÍA ahí: el
+      # commit entero — temas-hoy incluido — nunca salía y el sitio
+      # sirvió en-vivo.json de AYER como línea de hoy, en silencio.
+      # Desde hoy: si la puerta reprueba, el en-vivo nuevo NO se
+      # publica (se revierte al último bueno), el FALLÓ queda asentado
+      # en .github/en-vivo-salud.json con el motivo de la puerta, el
+      # Centinela lo levanta como crítico el mismo día (cadencia 0) y
+      # las demás superficies SÍ salen en el commit de abajo.
+      - name: Asentar la puerta EN VIVO (si reprobó, en-vivo no sale)
+        if: steps.envivo_gate.outcome == 'failure'
+        run: |
+          git checkout -- en-vivo.json || true
+          python3 - <<'PYEOF'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          log = ""
+          try:
+              log = Path("/tmp/envivo-gate.log").read_text(encoding="utf-8")[-1500:]
+          except Exception:
+              pass
+          ahora = datetime.now(ZoneInfo("America/Mexico_City"))
+          salud = {"fecha": ahora.strftime("%Y-%m-%d"),
+                   "generado": ahora.strftime("%Y-%m-%d %H:%M"),
+                   "estado": "FALLÓ",
+                   "motivo": "check-en-vivo reprobó; el en-vivo nuevo NO se publicó y el sitio conserva el último bueno (el pintor lo rotula con su fecha; el Centinela lo marca crítico el mismo día)",
+                   "puerta": log}
+          Path(".github/en-vivo-salud.json").write_text(
+              json.dumps(salud, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("en-vivo: FALLÓ asentado, archivo nuevo revertido")
+          PYEOF
 
       # PUERTA DE REDACCIÓN (20 dic 2026, redacción total): metas
       # truncadas o cruzadas entre páginas, h2 = h1, idioma crudo en
@@ -156,7 +196,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          ADDS="temas-hoy.json en-desarrollo.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json"
+          ADDS="temas-hoy.json en-desarrollo.json .github/hoy-en-ayer.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json"
           # MITIGACIÓN DE CONCURRENCIA v2 (20 dic 2026): el rebase de un
           # commit de datos contra otra corrida que regeneró los MISMOS
           # JSON cae en conflicto de contenido (visto en los logs de
@@ -189,6 +229,7 @@ jobs:
             python3 .github/scripts/producir-preguntale.py
             python3 .github/scripts/producir-conoce.py . || true
             python3 .github/scripts/producir-en-vivo.py
+            python3 check-en-vivo.py || git checkout -- en-vivo.json || true
             python3 .github/scripts/asentar-hoy-en.py 0
             python3 validar-temas-hoy.py
             python3 check-jerga-publica.py --purga

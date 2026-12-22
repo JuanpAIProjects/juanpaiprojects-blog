@@ -65,6 +65,58 @@ def anuncia_evento_futuro(titulo, hoy):
     return None
 
 
+# CURADURÍA DE LA LÍNEA (22 dic 2026): la línea solo lleva titulares
+# con verbo y relevantes para el blog. Hasta hoy el productor metía
+# la pieza más reciente de cada tema sin puerta de verbo y la puerta
+# check-en-vivo reprobaba DESPUÉS (titular sin verbo en su lista
+# corta; el resumen de Mercados tratado como titular): la corrida
+# moría en la puerta y el commit entero — con en-vivo.json de hoy —
+# nunca salía, así que el sitio sirvió el archivo de AYER como si
+# fuera la línea de hoy. Ahora productor y puerta comparten vara:
+# el productor prueba cada candidata (editorial + verbo + relevancia
+# + no repetida de ayer) y, si la más reciente no pasa, prueba la
+# siguiente del tema antes de rendir el tema.
+VERBOS_LINEA = ("ó", "aron", "ieron", "es ", "son ", "está", "están", "entra",
+    "ofrece", "ofrecen", "ofreció", "revisa", "revisará", "revisan", "condiciona",
+    "condicionó", "aprueba", "aprueban", "aprobó", "sale", "salen", "sube", "baja",
+    "llega", "anuncia", "anuncian", "decide", "deciden", "presenta", "presentan",
+    "gana", "pierde", "abre", "cierra", "dice", "planea", "prepara", "preparan",
+    "busca", "buscan", "quiere", "puede", "tiene", "hace", "lanza", "lanzan",
+    "muestra", "muestran", "revela", "revelan", "confirma", "confirman", "descarta",
+    "mantiene", "mantienen", "apuesta", "apuntan", "crece", "cae", "rompe", "marca",
+    "deja", "pone", "trae", "lleva", "llevan", "cambia", "mueve", "queda", "sigue",
+    "vuelve", "pasa", "cobra", "paga", "vende", "compra", "suma", "cancelan")
+def tiene_verbo(titulo):
+    tl = " " + (titulo or "").lower() + " "
+    return any(v in tl for v in VERBOS_LINEA)
+_PATRONES_IRRELEVANTES_LINEA = [
+    r"quarterly national accounts|national accounts,|statistical bulletin",
+    r"mismo árbol|árbol de navidad por \d+ años|familia que lleva usando|same christmas tree",
+    r"record guinness|guinness world record",
+    r"holds (its|recent|the) (recovery|gains|ground).*against|countdown to .* inflation data|mantiene su reciente recuperacion frente",
+    r"\b(opinion|opinión)\b\s*[|:]",
+]
+def _sin_acentos_l(t):
+    import unicodedata as _ud_l
+    x = _ud_l.normalize("NFKD", t or "")
+    return "".join(c for c in x if not _ud_l.combining(c))
+def es_irrelevante_linea(titulo, tema=None):
+    t = " " + _sin_acentos_l((titulo or "").lower()) + " "
+    if any(re.search(pat, t) for pat in _PATRONES_IRRELEVANTES_LINEA):
+        return True
+    if tema == "politica":
+        _econ = ("arancel", "tariff", "comercio", "trade", "mercado", "market", "econom",
+                 "sancion", "sanction", "presupuesto", "budget", "impuesto", "tax", "deuda",
+                 "debt", "inflaci", "inflation", "banco central", "central bank", "fed",
+                 "tasas", "interest rate", "export", "import", "t-mec", "usmca", "bolsa",
+                 "wall street", "petroleo", "oil price", "energia", "empleo", "pib", "gdp",
+                 "inversion", "investment")
+        if not any(k in t for k in _econ):
+            return True
+    return False
+def clave_linea(titulo):
+    return re.sub(r"[^a-z0-9áéíóúñ ]", "", (titulo or "").lower()).strip()[:80]
+
 def titulo_editorial_es(titulo):
     s = (titulo or "").strip()
     if len(s) < 28:
@@ -277,13 +329,55 @@ def main():
                       "url": uh.get("url", ""), "fuente": "Última hora",
                       "fuente_en": "Breaking"})
     temas_l = leer("temas-hoy.json") or {}
+    # ANTI-REPETICIÓN (22 dic 2026): lo que la línea de AYER ya contó
+    # no vuelve hoy — ni por temas-hoy ni por huella. Las llaves salen
+    # del en-vivo.json vigente si es de otro día y del archivo
+    # .github/hoy-en-ayer.json que deja el productor de «Hoy en…».
+    _ayer_linea_urls, _ayer_linea_claves = set(), set()
+    _ev_prev = leer("en-vivo.json") or {}
+    if _ev_prev.get("fecha") and _ev_prev.get("fecha") != hoy:
+        for _l in _ev_prev.get("linea", []):
+            if _l.get("url"): _ayer_linea_urls.add(_l["url"])
+            if _l.get("titulo"): _ayer_linea_claves.add(clave_linea(_l["titulo"]))
+    _hoy_ayer = leer(".github/hoy-en-ayer.json") or {}
+    if _hoy_ayer.get("fecha") and _hoy_ayer.get("fecha") != hoy:
+        _ayer_linea_urls |= set(_hoy_ayer.get("urls") or [])
+        _ayer_linea_claves |= set(_hoy_ayer.get("claves") or [])
     if temas_l.get("fecha") == hoy:
         for tema, datos in (temas_l.get("temas") or {}).items():
             piezas = [p for p in datos.get("piezas", []) if p.get("hora")]
             if not piezas:
                 continue
             piezas.sort(key=lambda p: p["hora"], reverse=True)
-            cand = piezas[0]
+            # CURADURÍA (22 dic 2026): se prueba cada pieza del tema,
+            # de la más reciente a la más vieja, hasta que una pasa
+            # editorial + verbo + relevancia + anti-repetición. La
+            # que no pasa queda nombrada en linea_rechazadas.
+            cand = None
+            for _cand in piezas:
+                # La vista ES pinta titulo_es cuando existe (19 dic):
+                # la línea juzga y pinta ESE titular, no el crudo.
+                _tit_c = _cand.get("titulo_es") or _cand.get("titulo")
+                if _cand.get("url") in _ayer_linea_urls or clave_linea(_tit_c) in _ayer_linea_claves:
+                    rechazadas.append({"titulo": _tit_c, "tema": tema,
+                                       "motivo": "repetida de ayer (anti-repetición 22 dic)"})
+                    continue
+                if es_irrelevante_linea(_tit_c, tema):
+                    rechazadas.append({"titulo": _tit_c, "tema": tema,
+                                       "motivo": "irrelevante para la línea (curaduría 22 dic)"})
+                    continue
+                if not titulo_editorial_es(_tit_c):
+                    rechazadas.append({"titulo": _tit_c, "tema": tema,
+                                       "motivo": "sin título editorial en español o fragmento"})
+                    continue
+                if not tiene_verbo(_tit_c):
+                    rechazadas.append({"titulo": _tit_c, "tema": tema,
+                                       "motivo": "titular-fragmento (sin verbo)"})
+                    continue
+                cand = _cand
+                break
+            if cand is None:
+                continue
             # CERCA DE ROTACIÓN (defecto (e)): los temas de consejo
             # (motivación / finanzas-personales) solo entran a la
             # línea si la pieza YA ESTÁ PUBLICADA (posts/novedades);
@@ -313,14 +407,14 @@ def main():
                 rechazadas.append(
                     {"titulo": cand.get("titulo"), "tema": tema,
                      "motivo": f"anuncia un evento futuro ({_fut}): vive en la agenda, no en la línea de hoy"})
-            elif titulo_editorial_es(cand.get("titulo")):
+            elif True:  # la candidata ya pasó editorial+verbo+relevancia arriba
                 # ETIQUETA CON EL MEDIO (E5, 20 dic 2026): la pieza
                 # trae su fuente («fuente»: El Financiero, BBC…) y la
                 # línea la nombra — «Hoy en…» a secas no dice de dónde
                 # salió la pieza y el lector no puede ponderarla.
                 _med = (cand.get("fuente") or "").strip()
                 linea.append({"hora": cand["hora"],
-                              "titulo": cand["titulo"], "url": cand.get("url") or "/#mosaico",
+                              "titulo": cand.get("titulo_es") or cand["titulo"], "url": cand.get("url") or "/#mosaico",
                               "fuente": ("Hoy en… · " + _med) if _med else "Hoy en…",
                               "fuente_en": ("Today in… · " + _med) if _med else "Today in…"})
             else:

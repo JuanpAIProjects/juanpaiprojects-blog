@@ -196,6 +196,68 @@ FILTROS = {
     "idolos": ["bad bunny", "benito", "messi", "marvel", "avengers", "doomsday"],
 }
 
+
+# ─── CURADURÍA DE RELEVANCIA POR TEMA (22 dic 2026, orden de Juanpa:
+# «debes tener bien curado todo») ───
+# La lista blanca filtra el MEDIO, no la relevancia: la BBC publicó
+# «La familia que lleva usando el mismo árbol Navidad por 116 años»
+# (interés humano sin ángulo de negocio), la ONS un boletín crudo
+# («GDP quarterly national accounts…») y FXStreet relleno de divisas
+# («Australian Dollar holds recent recovery… countdown to inflation»)
+# y los tres entraron a «Hoy en…». Desde hoy una pieza entra SOLO si
+# es del tipo de noticias del blog EN ESE TEMA. El rechazo queda
+# asentado en temas-hoy.json (rechazadas_relevancia) con su motivo.
+import re as _re_rel
+_PATRONES_IRRELEVANTES = [
+    (r"quarterly national accounts|national accounts,|statistical bulletin|boletin estadistico",
+     "boletin estadistico crudo sin lectura (release oficial, no noticia)"),
+    (r"\b(opinion)\b\s*[|:]|^opinion\b|\bcolumna de opinion\b",
+     "opinión o columna, no noticia"),
+    (r"mismo arbol|arbol de navidad por \d+ anos|familia que lleva usando|family.*same christmas tree|same christmas tree for \d+",
+     "interés humano sin ángulo de negocio (caso semilla: el árbol de Navidad de la BBC)"),
+    (r"record guinness|guinness world record|el (caballo|perro|gato) mas (pequeno|grande) del mundo|world'?s (smallest|largest) (horse|dog|cat)",
+     "curiosidad de récord sin ángulo de negocio"),
+    (r"^(australian dollar|euro|pound sterling|british pound|japanese yen|dollar index|gold price|silver price|oil price|eur/usd|gbp/usd|usd/jpy) (holds|held|steady|flat|edges|slips|gains|remains|keeps)",
+     "relleno de cotización de divisas/materias sin noticia"),
+    (r"holds (its|recent|the) (recovery|gains|ground).*against|countdown to .* inflation data|mantiene su reciente recuperacion frente",
+     "relleno de divisas sin noticia (precio en espera de un dato)"),
+]
+_POLITICA_ECON = ("arancel", "tariff", "comercio", "trade", "mercado", "market",
+                  "econom", "sancion", "sanction", "presupuesto", "budget",
+                  "impuesto", "tax", "deuda", "debt", "inflaci", "inflation",
+                  "banco central", "central bank", "fed", "tasas", "interest rate",
+                  "export", "import", "t-mec", "usmca", "bolsa", "wall street",
+                  "petroleo", "oil price", "energia", "energy price", "empleo",
+                  "jobs report", "pib", "gdp", "inversion", "investment")
+_IDOLOS_NEGOCIO = ("taquilla", "box office", "gira", "tour", "derechos", "rights deal",
+                   "streaming", "millones", "million", "revenue", "negocio", "business",
+                   "contrato", "contract", "deal", "disney", "netflix", "boletos",
+                   "tickets", "recaud", "gross")
+RECHAZADAS_RELEVANCIA = []
+RECHAZADAS_REPETICION = []
+AYER_URLS, AYER_CLAVES = set(), set()
+
+def _sin_acentos_rel(t):
+    import unicodedata as _ud_r
+    s = _ud_r.normalize("NFKD", t or "")
+    return "".join(c for c in s if not _ud_r.combining(c))
+
+def motivo_irrelevancia(titulo, tema):
+    """None si la pieza es relevante para su tema; el motivo si no.
+    La comparación va SIN acentos: «económica» debe casar con la
+    llave «econom» igual que «economia» (cazado en la primera
+    ejercitación, 22 dic: la pieza de política con «realidad
+    económica» en el titular era rechazada por la ó)."""
+    t = " " + _sin_acentos_rel((titulo or "").lower()) + " "
+    for patron, motivo in _PATRONES_IRRELEVANTES:
+        if _re_rel.search(patron, t):
+            return motivo
+    if tema == "politica" and not any(k in t for k in _POLITICA_ECON):
+        return "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+    if tema == "idolos" and not any(k in t for k in _IDOLOS_NEGOCIO):
+        return "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+    return None
+
 def rss_url(consulta, idioma):
     if idioma == "es":
         loc = "hl=es-419&gl=MX&ceid=MX:es-419"
@@ -530,6 +592,36 @@ def main():
             _cache_traducciones = dict(previo.get("cache_traducciones") or {})
     except Exception:
         _cache_traducciones = {}
+    # ANTI-REPETICIÓN ENTRE DÍAS (22 dic 2026): el archivo vigente,
+    # si es de AYER (o de otro día), deja su huella en
+    # .github/hoy-en-ayer.json (URLs + titulares normalizados) y
+    # ninguna de sus piezas puede volver a salir hoy. Si el archivo
+    # vigente ya es de hoy (re-corrida), se lee la huella guardada.
+    global AYER_URLS, AYER_CLAVES
+    try:
+        _prev = json.loads(SALIDA.read_text(encoding="utf-8"))
+    except Exception:
+        _prev = {}
+    _arch = RAIZ / ".github" / "hoy-en-ayer.json"
+    if _prev.get("fecha") and _prev.get("fecha") != hoy:
+        _urls, _claves = [], []
+        for _td in (_prev.get("temas") or {}).values():
+            for _pz in _td.get("piezas", []):
+                if _pz.get("url"): _urls.append(_pz["url"])
+                if _pz.get("titulo"): _claves.append(clave(_pz["titulo"]))
+                if _pz.get("titulo_es"): _claves.append(clave(_pz["titulo_es"]))
+        _arch.write_text(json.dumps(
+            {"fecha": _prev["fecha"], "urls": _urls, "claves": _claves},
+            ensure_ascii=False, indent=1), encoding="utf-8")
+        AYER_URLS, AYER_CLAVES = set(_urls), set(_claves)
+    elif _arch.exists():
+        try:
+            _a = json.loads(_arch.read_text(encoding="utf-8"))
+            if _a.get("fecha") != hoy:
+                AYER_URLS = set(_a.get("urls") or [])
+                AYER_CLAVES = set(_a.get("claves") or [])
+        except Exception:
+            pass
     # Ruta 33 se lee UNA vez por corrida y se reparte por tema.
     cnbc_pool, cnbc_errores = [], None
     try:
@@ -567,6 +659,23 @@ def main():
         claves_t = FILTROS.get(tema_t, [])
         pertinentes = [p for p in pool
                        if any(c in (" " + p["titulo"].lower() + " ") for c in claves_t)]
+        # CURADURÍA + ANTI-REPETICIÓN (22 dic 2026): fuera lo
+        # irrelevante para el tema y lo que ya salió AYER en
+        # «Hoy en…» (misma URL o mismo titular normalizado).
+        _antes = len(pertinentes)
+        _rel_ok = []
+        for _p in pertinentes:
+            _m = motivo_irrelevancia(_p["titulo"], tema_t)
+            if _m:
+                RECHAZADAS_RELEVANCIA.append(
+                    {"titulo": _p["titulo"], "tema": tema_t, "motivo": _m})
+            elif _p.get("url") in AYER_URLS or clave(_p["titulo"]) in AYER_CLAVES:
+                RECHAZADAS_REPETICION.append(
+                    {"titulo": _p["titulo"], "tema": tema_t,
+                     "motivo": "ya salió ayer en «Hoy en…» (URL o titular)"})
+            else:
+                _rel_ok.append(_p)
+        pertinentes = _rel_ok
         # TECNOLOGÍA solo publica PERTINENTES (19 dic 2026): sin
         # respaldo del pool amplio — el respaldo metía noticias de
         # guerra/política con un dron en el titular.
@@ -792,6 +901,8 @@ def main():
                        "errores": _mt["errores"], "desde_cache": _mt["cache"],
                        "tope_por_corrida": MT_TOPE},
         "cache_traducciones": _cache_traducciones,
+        "rechazadas_relevancia": RECHAZADAS_RELEVANCIA,
+        "rechazadas_repeticion_ayer": RECHAZADAS_REPETICION,
     }
     SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     asentar_bitacora(sello, set(temas), fallos, recibos_ruta, extra=lineas_consejo)
