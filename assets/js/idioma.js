@@ -894,7 +894,16 @@
     // E8-1 (21 dic 2026): el párrafo de moneda de /opera/cotiza,
     // reescrito sin contradicción (la primera fila de su tabla es
     // la app, en MXN) y con su espejo EN, que no tenía.
-    [/^\s*Esto es lo que hay, con su precio fijo\. Toca y caes en la tarjeta exacta\. La app a tu medida se paga en pesos \(MXN\); todo lo demás va en dólares \(USD\), idéntico en Fiverr y aquí\.\s*$/g, "This is what's on offer, at a fixed price. Tap and you land on the exact card. The custom app is paid in pesos (MXN); everything else is in dollars (USD), identical on Fiverr and here."]
+    [/^\s*Esto es lo que hay, con su precio fijo\. Toca y caes en la tarjeta exacta\. La app a tu medida se paga en pesos \(MXN\); todo lo demás va en dólares \(USD\), idéntico en Fiverr y aquí\.\s*$/g, "This is what's on offer, at a fixed price. Tap and you land on the exact card. The custom app is paid in pesos (MXN); everything else is in dollars (USD), identical on Fiverr and here."],
+    // E8-2b (21 dic 2026): el cuerpo del 404 tampoco tenía
+    // espejo; con el default por ruta ya resuelto, su copy
+    // entra al mapa (el h1 va partido por un <em>).
+    [/^\s*Esta página\s*$/g, "This page"],
+    [/^\s*no existe\s*$/g, " doesn't exist"],
+    [/^\s*El enlace está roto o la página se movió\. Lo de todos los días sigue en su lugar: el post de hoy, el archivo completo y la página para empezar si es tu primera vez aquí\.\s*$/g, "The link is broken or the page moved. The everyday things are still in place: today's post, the full archive and the page to start from if it's your first time here."],
+    [/^\s*Ver el post de hoy\s*$/g, "See today's post"],
+    [/^\s*Ir al archivo\s*$/g, "Go to the archive"],
+    [/^\s*Empieza aquí\s*$/g, "Start here"]
   ];
   function actual() {
     try {
