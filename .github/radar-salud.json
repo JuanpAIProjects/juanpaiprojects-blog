@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22 07:45 CST",
+ "actualizado": "2026-12-22 07:50 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
@@ -16,7 +16,7 @@
   },
   {
    "id": "chihuahua",
-   "hoy": 1,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   },
@@ -24,7 +24,7 @@
    "id": "coahuila",
    "hoy": 2,
    "semana": 5,
-   "mes": 5
+   "mes": 3
   },
   {
    "id": "durango",
@@ -42,7 +42,7 @@
    "id": "hidalgo",
    "hoy": 2,
    "semana": 5,
-   "mes": 3
+   "mes": 4
   },
   {
    "id": "michoacan",
@@ -81,12 +81,6 @@
    "mes": 5
   },
   {
-   "id": "tamaulipas",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
    "id": "yucatan",
    "hoy": 2,
    "semana": 5,
@@ -96,7 +90,7 @@
    "id": "zacatecas",
    "hoy": 1,
    "semana": 5,
-   "mes": 5
+   "mes": 4
   },
   {
    "id": "canada",
@@ -107,7 +101,7 @@
   {
    "id": "francia",
    "hoy": 2,
-   "semana": 5,
+   "semana": 3,
    "mes": 5
   },
   {
@@ -173,24 +167,3178 @@
  ],
  "lugares": 114,
  "con_hoy": 95,
- "items_leidos": 10989,
+ "items_leidos": 10927,
  "consultas_con_error": 0,
  "con_ventanas_en": 35,
  "fallos_traduccion": [],
+ "fuentes_sin_rendimiento": [
+  {
+   "lugar": "aguascalientes",
+   "dominio": "binoticias.com"
+  },
+  {
+   "lugar": "baja-california-sur",
+   "dominio": "diariohumano.com.mx"
+  },
+  {
+   "lugar": "campeche",
+   "dominio": "larevista.com.mx"
+  },
+  {
+   "lugar": "nayarit",
+   "dominio": "meganoticias.mx"
+  },
+  {
+   "lugar": "quintana-roo",
+   "dominio": "lajornadamaya.mx"
+  },
+  {
+   "lugar": "sonora",
+   "dominio": "oem.com.mx"
+  },
+  {
+   "lugar": "sonora",
+   "dominio": "elimparcial.com"
+  },
+  {
+   "lugar": "tabasco",
+   "dominio": "xevt.com"
+  },
+  {
+   "lugar": "tlaxcala",
+   "dominio": "e-tlaxcala.mx"
+  },
+  {
+   "lugar": "tlaxcala",
+   "dominio": "gentetlx.com.mx"
+  },
+  {
+   "lugar": "veracruz",
+   "dominio": "imagendelgolfo.mx"
+  },
+  {
+   "lugar": "veracruz",
+   "dominio": "alcalorpolitico.com"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "elpopular.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "elsoldepuebla.com.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "municipiospuebla.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "pueblaonline.com.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "retodiario.com.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "e-consulta.com"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "diariocambio.com.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "contigopuebla.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "alcancediario.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "parabolica.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "angulo7.com.mx"
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "intoleranciadiario.com"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "elpopular.mx"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "municipiospuebla.mx"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "lajornadadeoriente.com.mx"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "diariocambio.com.mx"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "contigopuebla.mx"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "alcancediario.mx"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "parabolica.mx"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "angulo7.com.mx"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "intoleranciadiario.com"
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "retodiario.com.mx"
+  },
+  {
+   "lugar": "san-martin-texmelucan",
+   "dominio": "municipiospuebla.mx"
+  },
+  {
+   "lugar": "san-martin-texmelucan",
+   "dominio": "elpopular.mx"
+  },
+  {
+   "lugar": "san-pedro-cholula",
+   "dominio": "municipiospuebla.mx"
+  },
+  {
+   "lugar": "san-pedro-cholula",
+   "dominio": "lajornadadeoriente.com.mx"
+  },
+  {
+   "lugar": "san-pedro-cholula",
+   "dominio": "contigopuebla.mx"
+  },
+  {
+   "lugar": "san-pedro-cholula",
+   "dominio": "parabolica.mx"
+  },
+  {
+   "lugar": "san-pedro-cholula",
+   "dominio": "intoleranciadiario.com"
+  },
+  {
+   "lugar": "san-pedro-cholula",
+   "dominio": "retodiario.com.mx"
+  },
+  {
+   "lugar": "guadalajara",
+   "dominio": "mural.com.mx"
+  },
+  {
+   "lugar": "zapopan",
+   "dominio": "mural.com.mx"
+  },
+  {
+   "lugar": "monterrey",
+   "dominio": "elnorte.com"
+  },
+  {
+   "lugar": "monterrey",
+   "dominio": "info7.mx"
+  },
+  {
+   "lugar": "monterrey",
+   "dominio": "abcnoticias.mx"
+  },
+  {
+   "lugar": "tijuana",
+   "dominio": "zetatijuana.com"
+  },
+  {
+   "lugar": "tijuana",
+   "dominio": "frontera.info"
+  },
+  {
+   "lugar": "juarez",
+   "dominio": "elnorte.mx"
+  },
+  {
+   "lugar": "leon",
+   "dominio": "am.com.mx"
+  },
+  {
+   "lugar": "leon",
+   "dominio": "heraldoleon.mx"
+  },
+  {
+   "lugar": "queretaro",
+   "dominio": "amqueretaro.com"
+  },
+  {
+   "lugar": "queretaro",
+   "dominio": "diariodequeretaro.com.mx"
+  },
+  {
+   "lugar": "merida",
+   "dominio": "poresto.net"
+  },
+  {
+   "lugar": "merida",
+   "dominio": "sipse.com"
+  },
+  {
+   "lugar": "cancun",
+   "dominio": "novedadesdetabasco.com.mx"
+  },
+  {
+   "lugar": "cancun",
+   "dominio": "poresto.net"
+  },
+  {
+   "lugar": "cancun",
+   "dominio": "lucesdelsiglo.com"
+  },
+  {
+   "lugar": "cancun",
+   "dominio": "poresto.com"
+  },
+  {
+   "lugar": "toluca",
+   "dominio": "elsoldetoluca.com.mx"
+  },
+  {
+   "lugar": "chihuahua-ciudad",
+   "dominio": "elheraldodechihuahua.com.mx"
+  },
+  {
+   "lugar": "hermosillo",
+   "dominio": "elimparcial.com"
+  },
+  {
+   "lugar": "hermosillo",
+   "dominio": "elsoldehermosillo.com.mx"
+  },
+  {
+   "lugar": "hermosillo",
+   "dominio": "primeraplana.digital"
+  },
+  {
+   "lugar": "culiacan",
+   "dominio": "eldebate.com.mx"
+  },
+  {
+   "lugar": "aguascalientes-ciudad",
+   "dominio": "hidrocalidodigital.com"
+  },
+  {
+   "lugar": "mexicali",
+   "dominio": "lacronica.com"
+  },
+  {
+   "lugar": "veracruz-puerto",
+   "dominio": "diariodexalapa.com.mx"
+  },
+  {
+   "lugar": "xalapa",
+   "dominio": "diariodexalapa.com.mx"
+  },
+  {
+   "lugar": "xalapa",
+   "dominio": "alcalorpolitico.com"
+  },
+  {
+   "lugar": "cuernavaca",
+   "dominio": "elsoldecuernavaca.com.mx"
+  },
+  {
+   "lugar": "pachuca",
+   "dominio": "elsoldehidalgo.com.mx"
+  },
+  {
+   "lugar": "tlaxcala-ciudad",
+   "dominio": "elsoldetlaxcala.com.mx"
+  },
+  {
+   "lugar": "tlaxcala-ciudad",
+   "dominio": "e-tlaxcala.mx"
+  },
+  {
+   "lugar": "tlaxcala-ciudad",
+   "dominio": "gentetlx.com.mx"
+  },
+  {
+   "lugar": "colima-ciudad",
+   "dominio": "diariodecolima.com"
+  },
+  {
+   "lugar": "la-paz",
+   "dominio": "elsudcaliforniano.mx"
+  },
+  {
+   "lugar": "los-cabos",
+   "dominio": "elsudcaliforniano.mx"
+  },
+  {
+   "lugar": "campeche-ciudad",
+   "dominio": "tribunacampeche.com"
+  },
+  {
+   "lugar": "campeche-ciudad",
+   "dominio": "larevista.com.mx"
+  },
+  {
+   "lugar": "chetumal",
+   "dominio": "poresto.net"
+  },
+  {
+   "lugar": "chetumal",
+   "dominio": "sipse.com"
+  },
+  {
+   "lugar": "chetumal",
+   "dominio": "diariocambio22.mx"
+  },
+  {
+   "lugar": "torreon",
+   "dominio": "vanguardia.com.mx"
+  },
+  {
+   "lugar": "reynosa",
+   "dominio": "elmañana.com"
+  },
+  {
+   "lugar": "acapulco",
+   "dominio": "elsoldeacapulco.com.mx"
+  },
+  {
+   "lugar": "san-luis-potosi",
+   "dominio": "elsoldesanluis.com.mx"
+  },
+  {
+   "lugar": "mazatlan",
+   "dominio": "eldebate.com.mx"
+  },
+  {
+   "lugar": "playa-del-carmen",
+   "dominio": "poresto.net"
+  },
+  {
+   "lugar": "playa-del-carmen",
+   "dominio": "sipse.com"
+  },
+  {
+   "lugar": "playa-del-carmen",
+   "dominio": "palcoquintanarroense.com.mx"
+  },
+  {
+   "lugar": "playa-del-carmen",
+   "dominio": "elquintanarroense.com.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "elpopular.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "municipiospuebla.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "e-consulta.com"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "diariocambio.com.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "mediatik.com.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "contigopuebla.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "alcancediario.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "parabolica.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "angulo7.com.mx"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "intoleranciadiario.com"
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "retodiario.com.mx"
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "elpopular.mx"
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "diariocambio.com.mx"
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "mediatik.com.mx"
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "contigopuebla.mx"
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "parabolica.mx"
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "angulo7.com.mx"
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "intoleranciadiario.com"
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "retodiario.com.mx"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "animalpolitico.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "expansion.mx"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "milenio.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "proceso.com.mx"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "reforma.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "mexico",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "cnbc.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "cnn.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "npr.org"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "washingtonpost.com"
+  },
+  {
+   "lugar": "estados-unidos",
+   "dominio": "wsj.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "abc.es"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "elmundo.es"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "lavanguardia.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "espana",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "ambito.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "clarin.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "argentina",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "elespectador.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "eltiempo.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "semana.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "colombia",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "cooperativa.cl"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "emol.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "latercera.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "chile",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "andina.pe"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "gestion.pe"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "rpp.pe"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "peru",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "efectococuyo.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "talcualdigital.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "venezuela",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "agenciabrasil.ebc.com.br"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "estadao.com.br"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "folha.uol.com.br"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "globo.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "valor.globo.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "brasil",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "cbc.ca"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "ctvnews.ca"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "theglobeandmail.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "canada",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "ft.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "sky.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "reino-unido",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "afp.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "lefigaro.fr"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "lemonde.fr"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "francia",
+   "dominio": "infobae.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "faz.net"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "spiegel.de"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "sueddeutsche.de"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "tagesschau.de"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "alemania",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "adnkronos.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "agi.it"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "ansa.it"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "corriere.it"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "ilmessaggero.it"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "ilsole24ore.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "lastampa.it"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "repubblica.it"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "italia",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "chinadaily.com.cn"
+  },
+  {
+   "lugar": "china",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "globaltimes.cn"
+  },
+  {
+   "lugar": "china",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "scmp.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "xinhuanet.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "china",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "japantimes.co.jp"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "kyodonews.net"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "nhk.or.jp"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "nikkei.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "japon",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "indianexpress.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "ndtv.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "thehindu.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "timesofindia.indiatimes.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "india",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "en.yna.co.kr"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "koreaherald.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "koreatimes.co.kr"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "corea-del-sur",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "abc.net.au"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "news.com.au"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "smh.com.au"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "australia",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "haaretz.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "jpost.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "timesofisrael.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "israel",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "kyivindependent.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "pravda.com.ua"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "ucrania",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "themoscowtimes.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "rusia",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "clarin.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "cnn.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "cnnespanol.cnn.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "elcomercio.pe"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "eltiempo.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "eluniversal.com.mx"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "emol.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "lanacion.com.ar"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "nacion.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "america-latina",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "bbc.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "america-del-norte",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "bbc.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "cnn.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "cnnespanol.cnn.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "elheraldo.hn"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "elsalvador.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "eluniversal.com.mx"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "laprensa.hn"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "nacion.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "prensa.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "prensalibre.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "centroamerica",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "cnn.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "cnnespanol.cnn.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "elcomercio.pe"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "eluniversal.com.mx"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "emol.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "globo.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "lanacion.com.ar"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "milenio.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "sudamerica",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "bbc.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "cnn.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "cnnespanol.cnn.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "elcaribe.com.do"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "granma.cu"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "listindiario.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "milenio.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "caribe",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "arabnews.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "bbc.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "jpost.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "timesofisrael.com"
+  },
+  {
+   "lugar": "medio-oriente",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "bbc.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "japantimes.co.jp"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "scmp.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "straitstimes.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "asia-pacifico",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "cnn.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "cnnespanol.cnn.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "milenio.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "america",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "bbc.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "euronews.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "politico.eu"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "europa",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "bbc.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "japantimes.co.jp"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "scmp.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "asia",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "africanews.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "efe.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "africa",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "abc.net.au"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "bbc.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "nzherald.co.nz"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "rnz.co.nz"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "stuff.co.nz"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "oceania",
+   "dominio": "usatoday.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "abcnews.go.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "aljazeera.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "apnews.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "axios.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "bloomberg.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "cbsnews.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "dw.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "elpais.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "euronews.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "foxnews.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "france24.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "latimes.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "nbcnews.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "newsweek.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "politico.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "reuters.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "theguardian.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "thehill.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "time.com"
+  },
+  {
+   "lugar": "mundo",
+   "dominio": "usatoday.com"
+  }
+ ],
  "mt": {
-  "intentados": 373,
-  "ok": 368,
-  "ok_gtx": 368,
+  "intentados": 60,
+  "ok": 55,
+  "ok_gtx": 55,
   "ok_mymemory": 0,
   "ok_nombre_propio": 0,
   "puerta_descartes": 10,
   "errores": 0,
   "errores_gtx": 0,
   "errores_mymemory": 0,
-  "desde_cache": 613,
+  "desde_cache": 952,
   "sin_traducir": 5,
-  "items_locales": 1021,
-  "con_titulo_en": 1016,
+  "items_locales": 1018,
+  "con_titulo_en": 1013,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
   "cobertura_local": 0.995
