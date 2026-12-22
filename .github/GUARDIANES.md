@@ -30,3 +30,9 @@ que la próxima falla la nombre un guardián antes que su pantalla.
 
 - EN VIVO: en-vivo.json entra al manifiesto de cadencias con cadencia 0 y al chequeo (14) del Centinela: fecha distinta de hoy tras las 07:00 = crítico el mismo día. El pintor (en-vivo.js) rotula un archivo fósil con su fecha y no lo presenta como línea de hoy. La puerta check-en-vivo ya no toma de rehén a las demás superficies: si reprueba, el workflow revierte el en-vivo nuevo, asienta FALLÓ en .github/en-vivo-salud.json y el resto sale.
 - Curaduría: productor, puerta validar-temas-hoy y Centinela comparten la barra de relevancia por tema (fuera boletines crudos, relleno de divisas, interés humano sin negocio, opinión, política sin impacto económico, ídolo sin ángulo de negocio) y la anti-repetición entre días contra .github/hoy-en-ayer.json.
+
+## Vigía duro de frescura y curaduría (22 dic 2026, orden de Juanpa)
+
+- `.github/scripts/vigia-duro.py` + workflow `vigia-duro.yml`: script determinista, cero tokens, cada ~10 min (cron + push sobre las superficies). Corre las puertas de EN VIVO y «Hoy en…» como subprocesos (una sola vara), aplica la vara de temas al breaking de ÚLTIMA HORA si es de hoy, y vigila a MI RADAR con SU barra (excepción expresa de la vara de temas): salud <3 h, índice de hoy, ventanas «hoy» con fecha de hoy y anti-reciclaje entre días (huella `.github/vigia-radar-ayer.json`: URLs/titulares de ayer no reaparecen hoy como nuevos).
+- Superficie en FALLÓ con productor recuperable → despacha «Superficies editoriales vivas» (tope 1/hora). El recibo vive en `.github/vigia-duro.json` y el Centinela lo recoge en su tablero (chequeo 15: recibo callado >25 min = crítico; cada FALLÓ del vigía se nombra ahí). El pulso lee el tablero, no re-mide.
+- Ejercitado en ambos sentidos antes de publicar: fósil de en-vivo FALLÓ con el árbol nombrado, breaking del árbol FALLÓ, breaking de la Fed OK, URL de radar reciclada de ayer FALLÓ, edición curada de «Hoy en…» OK.

@@ -1,0 +1,64 @@
+name: Vigía duro (frescura y curaduría)
+
+# VIGÍA DURO (22 dic 2026, orden directa de Juanpa): script
+# determinista, CERO tokens, cada ~10 minutos desde el repo
+# público (sus Actions no queman la cuota privada). Verifica
+# fecha de hoy, piezas dentro de la línea y ninguna repetida en
+# EN VIVO, «Hoy en…», ÚLTIMA HORA y MI RADAR (su excepción: ahí
+# manda verificar/rotar/no reciclar, no la vara de temas). Si una
+# superficie sale vieja o fuera de línea, despacha al productor
+# real (tope 1/hora) y deja el FALLÓ nombrado el mismo día en
+# .github/vigia-duro.json, que el Centinela recoge en su tablero
+# (chequeo 15). GitHub a veces tira las programadas de este repo
+# (medido el 22 dic): por eso también corre con cada push que
+# toca una superficie viva.
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  push:
+    paths:
+      - "temas-hoy.json"
+      - "en-vivo.json"
+      - "ultima-hora.json"
+      - "radar/**"
+      - ".github/radar-salud.json"
+      - ".github/scripts/vigia-duro.py"
+      - ".github/workflows/vigia-duro.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: vigia-duro
+  cancel-in-progress: false
+
+jobs:
+  vigia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ciclo del vigía duro
+        id: vigia
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/vigia-duro.py
+
+      - name: Commit del recibo y la huella (si cambiaron)
+        if: always()
+        run: |
+          git add .github/vigia-duro.json .github/vigia-radar-ayer.json
+          if git diff --cached --quiet; then
+            echo "Recibo sin cambios: sin commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "vigía duro: ciclo $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
+          for i in 1 2 3; do
+            git push && break || (git pull --rebase origin main && git push)
+          done

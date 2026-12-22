@@ -1,0 +1,266 @@
+# -*- coding: utf-8 -*-
+"""VIGÍA DURO (22 dic 2026, orden directa de Juanpa): la frescura y
+la curaduría de las superficies vivas NO se checan a mano ni con
+corridas de agente — las vigila este script determinista, cero
+tokens, cada ~10 minutos desde el repo público.
+
+Por ciclo verifica:
+  - EN VIVO: fecha de hoy + la vara completa de su puerta
+    (check-en-vivo.py corre como subproceso: UNA sola vara).
+  - «Hoy en…»: la vara completa de su puerta (validar-temas-hoy.py
+    como subproceso) — fecha, relevancia por tema, anti-repetición.
+  - ÚLTIMA HORA: si el breaking es de hoy, su titular pasa la vara
+    de temas del blog; si es viejo, el pintor ya no lo pinta (es
+    archivo por evento) y aquí solo queda asentado.
+  - MI RADAR (la excepción expresa de la vara de temas): piezas
+    verificadas y reales las garantiza su productor + check-radar;
+    aquí se vigila lo demás de su barra: salud fresca (<3 h),
+    índice de hoy, ventanas «hoy» con fecha de hoy (nada congelado
+    disfrazado) y NADA SE RECICLA entre días: las URLs y titulares
+    de la ventana «hoy» de ayer no pueden reaparecer hoy como
+    nuevos (huella en .github/vigia-radar-ayer.json, la mantiene
+    este vigía; sembrada el 22 dic, muerde desde el 23 dic).
+
+Acción por ciclo: superficie vieja o fuera de línea con productor
+recuperable (en-vivo / temas-hoy) → se despacha «Superficies
+editoriales vivas» (máx. 1 despacho/hora por superficie) para que
+el productor real regenere; lo que no se puede regenerar aquí se
+degrada con honestidad en los pintores (en-vivo.js rotula el
+fósil) y el FALLÓ queda NOMBRADO el mismo día en el recibo
+.github/vigia-duro.json, que el Centinela recoge en su tablero
+(chequeo 15): el pulso lo lee ahí, sin re-medir.
+
+Uso: python3 .github/scripts/vigia-duro.py [--sin-acciones]
+Salida: 0 si el ciclo corrió (los FALLÓ van en el recibo);
+1 solo si el propio vigía reventó.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+RAIZ = os.getcwd()
+RECIBO = os.path.join(RAIZ, ".github", "vigia-duro.json")
+HUELLA = os.path.join(RAIZ, ".github", "vigia-radar-ayer.json")
+MX = timezone(timedelta(hours=-6))
+SIN_ACCIONES = "--sin-acciones" in sys.argv
+
+
+def hoy_mx():
+    return datetime.now(MX).strftime("%Y-%m-%d")
+
+
+def ahora_mx():
+    return datetime.now(MX)
+
+
+def cargar(ruta, defecto=None):
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return defecto
+
+
+def sin_acentos(t):
+    return "".join(c for c in unicodedata.normalize("NFKD", t)
+                   if not unicodedata.combining(c)).lower()
+
+
+def clave(t):
+    return re.sub(r"[^a-z0-9 ]", "", sin_acentos(t or "")).strip()
+
+
+# --- la vara de ÚLTIMA HORA (titular suelto): los mismos patrones
+# de fuera-de-línea de la barra de relevancia + llave de tema.
+_FUERA = [
+    (r"mismo arbol|arbol de navidad por \d+ anos|familia que lleva usando|record guinness|curiosidad|viral",
+     "interés humano sin ángulo de negocio"),
+    (r"quarterly national accounts|statistical bulletin|boletin estadistico",
+     "boletín estadístico crudo sin lectura"),
+    (r"^opinion\b|columna de opinion", "opinión"),
+]
+_TEMA_KW = ("bolsa", "mercado", "wall street", "nasdaq", "s&p", "dow jones",
+            "fed", "inflacion", "tasas", "banco central", "acciones", "bonos",
+            "petroleo", "dolar", "peso mexicano", "tipo de cambio", "gdp",
+            "pib", "empleo", "desempleo", "empresa", "compania", "ceo",
+            "resultados", "ganancias", "ingresos", "facturacion", "startup",
+            "inversion", "inversores", "cripto", "bitcoin", "inteligencia artificial",
+            " ia ", "chip", "semiconductor", "nvidia", "apple", "microsoft",
+            "google", "amazon", "meta", "tesla", "spacex", "openai",
+            "arancel", "comercio", "exportacion", "importacion", "deuda",
+            "deficit", "presupuesto", "impuesto", "hacienda", "economia",
+            "economico", "finanzas", "financiero", "banco", "credito")
+
+
+def motivo_ultima_hora(titulo):
+    t = " " + sin_acentos(titulo or "") + " "
+    for patron, motivo in _FUERA:
+        if re.search(patron, t):
+            return motivo
+    if not any(k in t for k in _TEMA_KW):
+        return "breaking fuera de los temas del blog (sin llave de negocio/mercado/IA)"
+    return None
+
+
+def correr_puerta(script):
+    """Corre una puerta de la casa como subproceso y devuelve
+    (ok, ultimas_lineas). La vara vive en la puerta, no aquí."""
+    try:
+        p = subprocess.run([sys.executable, script], capture_output=True,
+                           text=True, timeout=240, cwd=RAIZ)
+        lineas = [l for l in (p.stdout + p.stderr).splitlines() if l.strip()]
+        return p.returncode == 0, lineas[-6:]
+    except Exception as e:
+        return False, [f"la puerta {script} no corrió: {e}"]
+
+
+def despachar_superficies(repo, token):
+    url = (f"https://api.github.com/repos/{repo}/actions/workflows/"
+           "superficies-editoriales.yml/dispatches")
+    req = urllib.request.Request(
+        url, method="POST",
+        data=json.dumps({"ref": "main"}).encode(),
+        headers={"Authorization": f"Bearer {token}",
+                 "Accept": "application/vnd.github+json",
+                 "User-Agent": "vigia-duro"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.status
+
+
+def main():
+    hoy = hoy_mx()
+    ahora = ahora_mx()
+    recibo_prev = cargar(RECIBO, {}) or {}
+    despachos_prev = recibo_prev.get("despachos", {}) or {}
+    superficies = {}
+    acciones = []
+
+    # ---- EN VIVO + HOY EN…: sus propias puertas, como subproceso.
+    for nombre, script, archivo in (
+            ("en-vivo", "check-en-vivo.py", "en-vivo.json"),
+            ("hoy-en", "validar-temas-hoy.py", "temas-hoy.json")):
+        datos = cargar(os.path.join(RAIZ, archivo), {}) or {}
+        fecha = datos.get("fecha")
+        ok, detalle = correr_puerta(script)
+        if ok:
+            superficies[nombre] = {"estado": "OK", "fecha": fecha}
+        else:
+            superficies[nombre] = {
+                "estado": "FALLO", "fecha": fecha,
+                "detalle": " · ".join(detalle)[:500]}
+            # Acción: despachar al productor real (tope 1/hora).
+            ultimo = despachos_prev.get(nombre)
+            puede = True
+            if ultimo:
+                try:
+                    puede = (ahora - datetime.fromisoformat(ultimo)) >= timedelta(hours=1)
+                except Exception:
+                    puede = True
+            token = os.environ.get("GITHUB_TOKEN")
+            repo = os.environ.get("GITHUB_REPOSITORY")
+            if puede and not SIN_ACCIONES and token and repo:
+                try:
+                    st = despachar_superficies(repo, token)
+                    acciones.append(f"despacho de Superficies editoriales vivas por «{nombre}» (HTTP {st})")
+                    despachos_prev[nombre] = ahora.isoformat()
+                except Exception as e:
+                    acciones.append(f"despacho por «{nombre}» FALLÓ: {e}")
+            elif puede and not SIN_ACCIONES:
+                acciones.append(f"«{nombre}» en FALLÓ sin despacho (sin token/repo en este entorno)")
+
+    # ---- ÚLTIMA HORA
+    uh = cargar(os.path.join(RAIZ, "ultima-hora.json"), {}) or {}
+    if uh.get("fecha") == hoy:
+        m = motivo_ultima_hora(uh.get("titulo", ""))
+        if m:
+            superficies["ultima-hora"] = {
+                "estado": "FALLO", "fecha": uh.get("fecha"),
+                "detalle": f"breaking de hoy fuera de línea: {m} — {uh.get('titulo','')[:90]}"}
+        else:
+            superficies["ultima-hora"] = {"estado": "OK", "fecha": uh.get("fecha")}
+    else:
+        superficies["ultima-hora"] = {
+            "estado": "OK", "fecha": uh.get("fecha"),
+            "detalle": "sin breaking de hoy (archivo por evento; el pintor solo lo pinta si es de hoy)"}
+
+    # ---- MI RADAR (excepción: su barra es verificar/rotar/no reciclar)
+    radar = {"estado": "OK"}
+    salud = cargar(os.path.join(RAIZ, ".github", "radar-salud.json"), {}) or {}
+    act = salud.get("actualizado", "")
+    try:
+        t_salud = datetime.strptime(act, "%Y-%m-%d %H:%M CST").replace(tzinfo=MX)
+        if ahora - t_salud > timedelta(hours=3):
+            radar = {"estado": "FALLO",
+                     "detalle": f"radar-salud vencida: {act} (>3 h sin corrida del productor)"}
+    except Exception:
+        radar = {"estado": "FALLO", "detalle": f"radar-salud ilegible: {act!r}"}
+    indice = cargar(os.path.join(RAIZ, "radar", "indice.json"), {}) or {}
+    if radar["estado"] == "OK" and indice.get("fecha") != hoy:
+        radar = {"estado": "FALLO",
+                 "detalle": f"radar/indice.json no es de hoy: {indice.get('fecha')}"}
+    # Ventanas «hoy» con fecha de hoy + cruce entre días.
+    urls_hoy, claves_hoy, congelados = set(), set(), []
+    datos_dir = os.path.join(RAIZ, "radar", "datos")
+    try:
+        for nombre_f in os.listdir(datos_dir):
+            if not nombre_f.endswith(".json"):
+                continue
+            d = cargar(os.path.join(datos_dir, nombre_f), {}) or {}
+            for pieza in (d.get("ventanas", {}).get("hoy") or []):
+                if pieza.get("url"):
+                    urls_hoy.add(pieza["url"])
+                if pieza.get("titulo"):
+                    claves_hoy.add(clave(pieza["titulo"]))
+                if pieza.get("fecha") and pieza["fecha"] != hoy:
+                    congelados.append(f"{nombre_f}: «{pieza.get('titulo','')[:50]}» con fecha {pieza['fecha']} en la ventana de hoy")
+    except FileNotFoundError:
+        radar = {"estado": "FALLO", "detalle": "radar/datos no existe en el repo"}
+    if radar["estado"] == "OK" and congelados:
+        radar = {"estado": "FALLO",
+                 "detalle": "ventana «hoy» con piezas de otro día: " + " · ".join(congelados[:3])}
+    huella = cargar(HUELLA, {}) or {}
+    if radar["estado"] == "OK" and huella.get("fecha") and huella["fecha"] < hoy:
+        rec_u = urls_hoy & set(huella.get("urls", []))
+        rec_c = claves_hoy & set(huella.get("claves", []))
+        if rec_u or rec_c:
+            radar = {"estado": "FALLO",
+                     "detalle": (f"RECICLAJE entre días: {len(rec_u)} URLs y {len(rec_c)} titulares "
+                                 f"de la ventana «hoy» de {huella['fecha']} reaparecen hoy como nuevos")}
+    if huella.get("fecha") != hoy:
+        # Rollover: la huella pasa a ser la ventana de hoy (muerde mañana).
+        with open(HUELLA, "w", encoding="utf-8") as f:
+            json.dump({"fecha": hoy, "urls": sorted(urls_hoy),
+                       "claves": sorted(claves_hoy)}, f, ensure_ascii=False, indent=1)
+        radar.setdefault("detalle", "")
+        if not huella:
+            radar["detalle"] = (radar.get("detalle", "") +
+                                " Huella de reciclaje sembrada hoy; el cruce entre días muerde desde mañana.").strip()
+    superficies["mi-radar"] = radar
+
+    fallos = [n for n, s in superficies.items() if s.get("estado") == "FALLO"]
+    recibo = {
+        "actualizado": ahora.isoformat(),
+        "hoy": hoy,
+        "superficies": superficies,
+        "fallos": fallos,
+        "acciones": acciones,
+        "despachos": despachos_prev,
+    }
+    with open(RECIBO, "w", encoding="utf-8") as f:
+        json.dump(recibo, f, ensure_ascii=False, indent=1)
+    print(f"VIGÍA DURO {ahora:%Y-%m-%d %H:%M} CST — " +
+          (("FALLÓ: " + ", ".join(fallos)) if fallos else "todo en línea"))
+    for n, s in superficies.items():
+        print(f"  {n}: {s.get('estado')}" + (f" — {s.get('detalle','')}" if s.get("detalle") else ""))
+    for a in acciones:
+        print("  acción:", a)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

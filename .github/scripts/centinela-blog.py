@@ -820,6 +820,32 @@ def main():
     except Exception as e:
         avisos.append(f"Chequeo EN VIVO/curaduría (14) no corrió: {str(e)[:80]}")
 
+    # (15) VIGÍA DURO (22 dic 2026, orden de Juanpa): el script
+    # determinista que corre cada ~10 min deja su recibo en
+    # .github/vigia-duro.json; este tablero es su lectura oficial.
+    # Recibo callado >25 min (con el día ya andando) = CRÍTICO, y
+    # cada FALLÓ vigente del vigía se recoge aquí nombrado, para
+    # que el pulso de las 07:16 lo lea sin re-medir.
+    try:
+        _vd = json.loads((RAIZ / ".github" / "vigia-duro.json").read_text(encoding="utf-8"))
+        _act15 = _vd.get("actualizado", "")
+        _fresco15 = False
+        try:
+            from datetime import datetime as _dt15
+            _fresco15 = (ahora - _dt15.fromisoformat(_act15)).total_seconds() <= 1500
+        except Exception:
+            _fresco15 = False
+        if not _fresco15 and ahora.astimezone(MX).hour >= 7:
+            criticos.append(f"VIGÍA DURO CALLADO: su último ciclo es {_act15} (>25 min) — la frescura quedó sin vigilante (22 dic)")
+        for _n15, _s15 in (_vd.get("superficies") or {}).items():
+            if _s15.get("estado") == "FALLO":
+                criticos.append(f"VIGÍA DURO — {_n15}: {str(_s15.get('detalle',''))[:150]} (22 dic)")
+        chequeos["vigia_duro_15"] = {"actualizado": _act15, "fallos": _vd.get("fallos", [])}
+    except FileNotFoundError:
+        criticos.append("VIGÍA DURO AUSENTE: .github/vigia-duro.json no existe — el vigilante de 10 minutos no ha corrido (22 dic)")
+    except Exception as e:
+        avisos.append(f"Chequeo VIGÍA DURO (15) no corrió: {str(e)[:80]}")
+
     SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1),
                       encoding="utf-8")
     print(f"Centinela: {len(criticos)} críticos, {len(avisos)} avisos")
