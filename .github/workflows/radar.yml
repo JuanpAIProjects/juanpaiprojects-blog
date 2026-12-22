@@ -16,6 +16,8 @@ on:
   push:
     paths:
       - "radar/lugares.json"
+      - "radar/industrias.json"
+      - "radar/parejas.json"
       - ".github/scripts/producir-radar.py"
       - ".github/workflows/radar.yml"
   workflow_dispatch:
@@ -58,7 +60,7 @@ jobs:
       - name: Commit de datos y salud (solo si hay diff)
         if: always()
         run: |
-          git add radar/datos radar/indice.json .github/radar-salud.json
+          git add radar/datos radar/datos-parejas radar/indice.json radar/parejas-indice.json .github/radar-salud.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0

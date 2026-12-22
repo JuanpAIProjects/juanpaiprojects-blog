@@ -81,3 +81,13 @@ html[data-tema="oscuro"] .radar-tab.activa{color:#2A1216}
 .radar-pedir-aviso label{display:flex;gap:8px;align-items:center;font-weight:400;margin:4px 0;cursor:pointer}
 .radar-pedir-aviso input[type="radio"]{width:auto;flex:none}
 .radar-pedir-aviso .radar-correo-txt{margin-top:6px}
+
+/* Segundo eje (22 dic 2026): chips de industria del selector.
+   Opcional: sin industria, la elección es el lugar solo; con
+   industria, la elección es la pareja lugar × industria. */
+.radar-ind-chips{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-bottom:.6rem}
+.radar-ind-tit{font-size:.82rem;font-weight:800;color:var(--tinta);flex-basis:100%}
+.radar-ind-chip{border:1px solid var(--borde);background:transparent;color:var(--tinta-suave);border-radius:999px;padding:.3rem .6rem;font-size:.8rem;font-weight:700;cursor:pointer;min-height:36px}
+.radar-ind-chip.activa{background:var(--acento);border-color:var(--acento);color:var(--crema)}
+html[data-tema="oscuro"] .radar-ind-chip.activa{color:#2A1216}
+@media (prefers-color-scheme:dark){html[data-tema="sistema"] .radar-ind-chip.activa{color:#2A1216}}

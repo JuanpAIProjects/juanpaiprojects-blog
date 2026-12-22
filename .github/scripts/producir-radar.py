@@ -16,6 +16,26 @@ medio y URL, cuyo dominio está en la lista blanca nacional
 (validar-temas-hoy.py, fuente única de verdad) o en las
 fuentes_locales DEL LUGAR en el catálogo.
 
+SEGUNDO EJE — PAREJAS LUGAR × INDUSTRIA (22 dic 2026): además de
+los lugares, el productor recorre el registro de parejas ACTIVAS
+radar/parejas.json (nadie precalcula la matriz: una pareja nace
+on demand, como los lugares) contra el menú fijo de industrias
+radar/industrias.json (datos, nunca código). La consulta de una
+pareja es la del lugar + los términos de su industria, y una pieza
+entra SOLO si pasa TODAS las puertas: fecha real en la ventana,
+dominio en la lista blanca nacional, las fuentes_locales del
+lugar o las fuentes_especializadas bendecidas de la industria, y
+la COINCIDENCIA MECÁNICA DE INDUSTRIA (una palabra del paquete
+ES/EN en el titular o la bajada). Sin nada verificado: el archivo
+de la pareja sale con sus ventanas vacías y la superficie pinta
+«sin novedades» honesto. Los archivos viven en
+radar/datos-parejas/<lugar>__<industria>.json y el índice en
+radar/parejas-indice.json. El productor también descubre
+CANDIDATOS de medios de industria (dominios fuera de lista que de
+verdad publicaron de esa industria en ese lugar) y los asienta en
+la salud: la bendición es con criterio en la pasada de peticiones,
+jamás automática y jamás con Gemini.
+
 Si un lugar no tiene nada verificado hoy, su ventana «hoy» queda
 vacía y la superficie pinta «Sin novedades en <lugar> hoy» — honesto,
 jamás relleno. Cada archivo lleva corrio=true y el recibo del
@@ -37,6 +57,10 @@ RAIZ = Path(__file__).resolve().parents[2]
 CATALOGO = RAIZ / "radar" / "lugares.json"
 DIR_DATOS = RAIZ / "radar" / "datos"
 INDICE = RAIZ / "radar" / "indice.json"
+CAT_INDUSTRIAS = RAIZ / "radar" / "industrias.json"
+CAT_PAREJAS = RAIZ / "radar" / "parejas.json"
+DIR_PAREJAS = RAIZ / "radar" / "datos-parejas"
+INDICE_PAREJAS = RAIZ / "radar" / "parejas-indice.json"
 SALUD = RAIZ / ".github" / "radar-salud.json"
 MX = ZoneInfo("America/Mexico_City")
 UA = {"User-Agent": "Mozilla/5.0 (juanpaiprojects mi-radar; github-actions)"}
@@ -244,6 +268,15 @@ def _mismo_racimo(titulo_a, titulo_b, df):
     return len(fuertes) >= 2 and any(df.get(t, 99) <= 3 for t in fuertes)
 
 
+def _texto_rss(it):
+    """Bajada del ítem RSS (description), sin etiquetas: la puerta
+    de industria mira titular O bajada (22 dic 2026)."""
+    crudo = it.findtext("description") or ""
+    limpio = re.sub(r"<[^>]+>", " ", crudo)
+    limpio = re.sub(r"&[a-z#0-9]+;", " ", limpio)
+    return re.sub(r"\s+", " ", limpio).strip()[:400]
+
+
 def piezas_de(xml_bytes, permitidos):
     raiz = ET.fromstring(xml_bytes)
     out = []
@@ -270,7 +303,33 @@ def piezas_de(xml_bytes, permitidos):
             titulo = titulo[: -len(" - " + medio)].strip()
         out.append({"titulo": titulo, "url": enlace, "fuente": medio or "Google News",
                     "dominio": dominio, "fecha": dt_mx.strftime("%Y-%m-%d"),
-                    "hora": dt_mx.strftime("%H:%M")})
+                    "hora": dt_mx.strftime("%H:%M"), "bajada": _texto_rss(it)})
+    return out
+
+
+def piezas_crudas(xml_bytes):
+    """TODOS los ítems del RSS con su dominio, sin filtro de lista
+    blanca: solo para DESCUBRIR candidatos de medios de industria
+    (22 dic 2026). Nada de aquí se publica: un candidato entra a
+    una lista solo con bendición con criterio en otra pasada."""
+    raiz = ET.fromstring(xml_bytes)
+    out = []
+    for it in raiz.iter("item"):
+        titulo = (it.findtext("title") or "").strip()
+        fuente_el = it.find("source")
+        dominio = dominio_de(fuente_el.get("url") or "") if fuente_el is not None else ""
+        fecha_txt = (it.findtext("pubDate") or "").strip()
+        if not dominio or not titulo or not fecha_txt:
+            continue
+        try:
+            dt = parsedate_to_datetime(fecha_txt)
+        except Exception:
+            continue
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        out.append({"titulo": titulo, "dominio": dominio,
+                    "bajada": _texto_rss(it),
+                    "fecha": dt.astimezone(MX).strftime("%Y-%m-%d")})
     return out
 
 
@@ -768,6 +827,135 @@ def producir_lugar(lugar, hoy, d_semana, d_mes):
     return lugar, ventanas, intento, ventanas_en
 
 
+# --- SEGUNDO EJE: PUERTA DE INDUSTRIA Y PRODUCTOR DE PAREJAS ---
+
+def _pasa_industria(pieza, industria):
+    """COINCIDENCIA MECÁNICA DE INDUSTRIA (22 dic 2026): al menos
+    una palabra del paquete ES o EN de la industria aparece, sin
+    acentos, en el titular o en la bajada de la pieza. Es la
+    misma clase de puerta que la barra de relevancia de «Hoy
+    en…»: mecánica, sin IA, y cierra en ambos sentidos — una
+    pieza del lugar que no es de la industria NO entra a la
+    pareja, y una de la industria en dominio fuera de lista
+    tampoco (eso lo corta piezas_de con la lista blanca)."""
+    texto = " " + _sin_acentos(
+        ((pieza.get("titulo") or "") + " " + (pieza.get("bajada") or "")).lower()) + " "
+    for kw in (industria.get("palabras_es") or []) + (industria.get("palabras_en") or []):
+        k = _sin_acentos(str(kw).lower()).strip()
+        if k and k in texto:
+            return True
+    return False
+
+
+def _consulta_pareja(lugar, industria):
+    """La consulta RSS de la pareja: la del lugar, reforzada con
+    los primeros términos ES de la industria como OR explícito, y
+    una variante nombre + industria por si la principal no junta."""
+    kws = [str(k).strip() for k in (industria.get("palabras_es") or [])[:6] if str(k).strip()]
+    nombre = lugar["nombre"].split(" (")[0]
+    principal = lugar["consulta"]
+    if kws:
+        principal += " (" + " OR ".join(kws) + ")"
+    variantes = [f'"{nombre}" {industria["nombre"]}',
+                 f'{nombre} {kws[0]}' if kws else f'{nombre} {industria["nombre"]}']
+    return principal, [v for v in variantes if v != principal]
+
+
+def producir_pareja(lugar, industria, hoy, d_semana, d_mes):
+    """La misma disciplina del lugar (ventanas disjuntas con su
+    when, dedup de historia entre ventanas, fecha del titular,
+    señal de lugar en ciudades chicas) + la puerta de industria
+    sobre CADA pieza y la lista blanca ampliada con las fuentes
+    especializadas bendecidas de la industria."""
+    permitidos = (set(DOMINIOS_NACIONALES) | set(lugar.get("fuentes_locales") or [])
+                  | set(industria.get("fuentes_especializadas") or []))
+    principal, variantes = _consulta_pareja(lugar, industria)
+    intento = {"consulta": principal, "items_leidos": 0, "errores": []}
+    consultas = [principal] + variantes
+    RANGOS = {"hoy": (hoy, hoy), "semana": (d_semana, hoy), "mes": (d_mes, hoy)}
+    DIAS = {"hoy": 1, "semana": 7, "mes": 30}
+    senales = _senales_lugar(lugar) if _puerta_senal_activa(lugar) else None
+    candidatos = {}
+
+    def traer(consulta, dias, crudos=False):
+        try:
+            xml = leer_rss(rss_url(consulta, "es", dias))
+            if crudos:
+                for c in piezas_crudas(xml):
+                    if c["dominio"] not in permitidos and _pasa_industria(c, industria):
+                        candidatos[c["dominio"]] = candidatos.get(c["dominio"], 0) + 1
+            return piezas_de(xml, permitidos)
+        except Exception as e:
+            intento["errores"].append(str(e)[:120])
+            return []
+
+    def elegir(pool, ventana, elegidas):
+        desde, hasta = RANGOS[ventana]
+        en_rango = [p for p in pool if desde <= p["fecha"] <= hasta]
+        df = _df_pool(en_rango)
+        salida = []
+        for p in sorted(pool, key=lambda p: (p["fecha"], p["hora"]), reverse=True):
+            if not (desde <= p["fecha"] <= hasta):
+                continue
+            if ventana == "semana" and p["fecha"] == hoy:
+                continue
+            if ventana == "mes" and p["fecha"] >= d_semana:
+                continue
+            if not _pasa_industria(p, industria):
+                continue
+            if senales is not None and not _pasa_senal(p["titulo"], senales):
+                continue
+            if not _fecha_titulo_ok(p, estricto=(ventana == "hoy")):
+                continue
+            if any(misma_historia(p["titulo"], q["titulo"])
+                   or _mismo_racimo(p["titulo"], q["titulo"], df)
+                   for q in elegidas + salida):
+                continue
+            salida.append(p)
+            if len(salida) >= TOPE:
+                break
+        return salida
+
+    ventanas = {"hoy": [], "semana": [], "mes": []}
+    elegidas = []
+    for ventana in ("hoy", "semana", "mes"):
+        pool, vistos = [], set()
+        for qi, q in enumerate(consultas):
+            crudas = traer(q, DIAS[ventana], crudos=(ventana == "mes" and qi == 0))
+            intento["items_leidos"] += len(crudas)
+            for p in crudas:
+                if p["url"] not in vistos:
+                    vistos.add(p["url"]); pool.append(p)
+            ventanas[ventana] = elegir(pool, ventana, elegidas)
+            if len(ventanas[ventana]) >= 3:
+                break
+        if len(ventanas[ventana]) < 3:
+            # Ronda de sitios (la misma del lugar): si la ventana
+            # quedó baja, se busca directo en los sitios permitidos
+            # de la pareja; la puerta de industria sigue mandando
+            # en elegir(), así que nada entra sin ser de la
+            # industria aunque el sitio sea local.
+            sitios = [d for d in (list(lugar.get("fuentes_locales") or [])
+                                  + list(industria.get("fuentes_especializadas") or [])
+                                  + sorted(DOMINIOS_NACIONALES)) if d in permitidos][:8]
+            if sitios:
+                q = lugar["nombre"].split(" (")[0] + " (" + " OR ".join("site:" + d for d in sitios) + ")"
+                agujas = [_sin_acentos(a.lower()) for a in
+                          [lugar["nombre"].split(" (")[0]] + list(lugar.get("alias") or [])]
+                for pp in traer(q, DIAS[ventana]):
+                    if pp["url"] not in vistos and any(
+                            a in _sin_acentos(pp["titulo"].lower()) for a in agujas):
+                        vistos.add(pp["url"]); pool.append(pp)
+                intento["ronda_sitios"] = intento.get("ronda_sitios", 0) + 1
+                ventanas[ventana] = elegir(pool, ventana, elegidas)
+        elegidas += ventanas[ventana]
+    intento["minimos"] = {k: len(v) for k, v in ventanas.items()}
+    intento["candidatos_industria"] = [
+        {"dominio": d, "piezas": n} for d, n in
+        sorted(candidatos.items(), key=lambda x: -x[1]) if n >= 2][:8]
+    return lugar, industria, ventanas, intento
+
+
 def main():
     ahora = datetime.now(MX)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -783,6 +971,33 @@ def main():
                       for l in lugares}
     with ThreadPoolExecutor(max_workers=4) as ex:
         resultados = list(ex.map(lambda l: producir_lugar(l, hoy, d_semana, d_mes), lugares))
+    # SEGUNDO EJE (22 dic 2026): las parejas ACTIVAS del registro.
+    # Un registro ilegible o una industria desconocida NO tumba el
+    # radar de lugares: la pareja mala se nombra en la salud y el
+    # resto sigue (la puerta check-radar exige el registro íntegro).
+    industrias, parejas_reg, errores_parejas = {}, [], []
+    try:
+        industrias = {i["id"]: i for i in
+                      json.loads(CAT_INDUSTRIAS.read_text(encoding="utf-8"))["industrias"]}
+    except Exception as e:
+        errores_parejas.append(f"industrias.json ilegible: {e}")
+    try:
+        parejas_reg = json.loads(CAT_PAREJAS.read_text(encoding="utf-8")).get("parejas") or []
+    except Exception as e:
+        errores_parejas.append(f"parejas.json ilegible: {e}")
+    por_id_lugar = {l["id"]: l for l in lugares}
+    trabajos_pareja = []
+    for pr in parejas_reg:
+        lg, ind = por_id_lugar.get(pr.get("lugar")), industrias.get(pr.get("industria"))
+        if lg is None or ind is None:
+            errores_parejas.append(f"pareja desconocida: {pr.get('lugar')}::{pr.get('industria')}")
+            continue
+        trabajos_pareja.append((lg, ind))
+    resultados_parejas = []
+    if trabajos_pareja:
+        with ThreadPoolExecutor(max_workers=4) as ex:
+            resultados_parejas = list(ex.map(
+                lambda t: producir_pareja(t[0], t[1], hoy, d_semana, d_mes), trabajos_pareja))
     # compat: resultados de 4-tuplas (lugar, ventanas, intento, ventanas_en)
     total_items = sum(r[2]["items_leidos"] for r in resultados)
     total_errores = sum(len(r[2]["errores"]) for r in resultados)
@@ -809,7 +1024,14 @@ def main():
     # FASE GLOBAL DE TRADUCCIÓN: con los previos cargados y antes
     # de escribir, para que el respaldo «el archivo bueno no se
     # pisa» conserve también sus titulo_en.
-    mt_stats = fase_traduccion(resultados, previos)
+    # Las parejas entran a la fase global de traducción como
+    # pseudo-lugares locales (tipo ciudad): sus piezas llevan
+    # titulo_en con la misma puerta que las de los lugares.
+    _res_trad = list(resultados) + [
+        ({"id": f"{lg['id']}::{ind['id']}", "tipo": "ciudad",
+          "nombre": lg["nombre"], "estado": lg["estado"]}, vent, intento, None)
+        for lg, ind, vent, intento in resultados_parejas]
+    mt_stats = fase_traduccion(_res_trad, previos)
     fallos_traduccion = []
     indice = {"generado": generado, "fecha": hoy, "lugares": []}
     for lugar, ventanas, intento, ventanas_en in resultados:
@@ -859,6 +1081,46 @@ def main():
                         "sin_en": sin,
                         "fraccion": round(sin / len(piezas_l), 2)})
     INDICE.write_text(json.dumps(indice, ensure_ascii=False, indent=1), encoding="utf-8")
+    # ESCRITURA DE PAREJAS (22 dic 2026): un archivo por pareja
+    # activa + el índice de parejas. El archivo bueno no se pisa:
+    # si la pareja falló en transporte y el previo tenía piezas,
+    # se conserva el previo (misma regla que los lugares).
+    DIR_PAREJAS.mkdir(parents=True, exist_ok=True)
+    previos_parejas = {}
+    for lg, ind, _v, _i in resultados_parejas:
+        ruta_prev = DIR_PAREJAS / f"{lg['id']}__{ind['id']}.json"
+        if ruta_prev.exists():
+            try:
+                previos_parejas[(lg["id"], ind["id"])] = json.loads(
+                    ruta_prev.read_text(encoding="utf-8"))
+            except Exception:
+                pass
+    indice_parejas = {"generado": generado, "fecha": hoy, "parejas": []}
+    for lg, ind, vent, intento in resultados_parejas:
+        previo = previos_parejas.get((lg["id"], ind["id"]))
+        if (intento.get("errores") and not any(vent.values()) and previo
+                and any((previo.get("ventanas") or {}).values())):
+            vent = previo["ventanas"]
+        for _piezas in vent.values():
+            for _p in _piezas:
+                if _p.get("titulo_en") and not _pasa_puerta(_p["titulo"], _p["titulo_en"]):
+                    del _p["titulo_en"]
+        doc = {"pareja": {"lugar": lg["id"], "industria": ind["id"],
+                          "clave": f"{lg['id']}::{ind['id']}"},
+               "lugar": {"id": lg["id"], "nombre": lg["nombre"],
+                         "nombre_en": lg.get("nombre_en") or lg["nombre"],
+                         "tipo": lg["tipo"], "estado": lg["estado"]},
+               "industria": {"id": ind["id"], "nombre": ind["nombre"],
+                             "nombre_en": ind.get("nombre_en") or ind["nombre"]},
+               "generado": generado, "corrio": True,
+               "ventanas": vent, "intento": intento}
+        (DIR_PAREJAS / f"{lg['id']}__{ind['id']}.json").write_text(
+            json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+        indice_parejas["parejas"].append({
+            "clave": f"{lg['id']}::{ind['id']}", "lugar": lg["id"], "industria": ind["id"],
+            "hoy": len(vent["hoy"]), "semana": len(vent["semana"]), "mes": len(vent["mes"])})
+    INDICE_PAREJAS.write_text(json.dumps(indice_parejas, ensure_ascii=False, indent=1),
+                              encoding="utf-8")
     # MÍNIMOS DE JUANPA (18 dic): semana y mes con 3 en TODOS los
     # lugares; hoy con 3 en países y escalas mayores. El lugar que
     # ni con todas las rondas llega queda NOMBRADO aquí como
@@ -911,6 +1173,47 @@ def main():
             if corridas >= 24:
                 fuentes_sin_rendimiento.append({"lugar": lugar["id"], "dominio": dom,
                                                 "corridas": corridas})
+    # SALUD DE PAREJAS (22 dic 2026): conteo, «sin novedades»
+    # nombradas, candidatos de medios de industria por bendecir y
+    # el vigía de vida de sus fuentes con la misma vara que las
+    # locales (contador persistido; marca a las >=24 corridas
+    # seguidas sin rendir, contando solo dominios que YA rindieron
+    # alguna vez en esa pareja — el resto es ruido de lista).
+    prev_pcontador = {}
+    if SALUD.exists():
+        try:
+            _ps = json.loads(SALUD.read_text(encoding="utf-8"))
+            for e in _ps.get("parejas_fuentes_contador") or []:
+                prev_pcontador[(e["pareja"], e["dominio"])] = e["corridas"]
+        except Exception:
+            pass
+    parejas_fuentes_contador, parejas_fuentes_sin = [], []
+    for lg, ind, vent, intento in resultados_parejas:
+        clave = f"{lg['id']}::{ind['id']}"
+        previo = previos_parejas.get((lg["id"], ind["id"])) or {}
+        doms_previos = {p.get("dominio") for v in (previo.get("ventanas") or {}).values()
+                        for p in v if p.get("dominio")}
+        doms_hoy = {p.get("dominio") for v in vent.values() for p in v if p.get("dominio")}
+        for dom in doms_previos:
+            corridas = 0 if dom in doms_hoy else prev_pcontador.get((clave, dom), 0) + 1
+            if corridas:
+                parejas_fuentes_contador.append(
+                    {"pareja": clave, "dominio": dom, "corridas": corridas})
+            if corridas >= 24:
+                parejas_fuentes_sin.append(
+                    {"pareja": clave, "dominio": dom, "corridas": corridas})
+    candidatos_industria = []
+    for lg, ind, vent, intento in resultados_parejas:
+        for c in intento.get("candidatos_industria") or []:
+            candidatos_industria.append({"pareja": f"{lg['id']}::{ind['id']}", **c})
+    salud_parejas = {
+        "activas": len(resultados_parejas),
+        "con_hoy": sum(1 for e in indice_parejas["parejas"] if e["hoy"] > 0),
+        "sin_novedades_hoy": [e["clave"] for e in indice_parejas["parejas"] if e["hoy"] == 0],
+        "errores": errores_parejas,
+        "candidatos_industria": candidatos_industria,
+        "fuentes_sin_rendimiento": parejas_fuentes_sin,
+    }
     con_hoy = sum(1 for i in indice["lugares"] if i["hoy"] > 0)
     con_en = sum(1 for _, _, _, ve in resultados if ve and any(ve[k] for k in ve))
     SALUD.write_text(json.dumps({
@@ -922,12 +1225,17 @@ def main():
         "fallos_traduccion": fallos_traduccion,
         "fuentes_sin_rendimiento": fuentes_sin_rendimiento,
         "fuentes_contador": fuentes_contador,
+        "parejas": salud_parejas,
+        "parejas_fuentes_contador": parejas_fuentes_contador,
         "mt": {**mt_stats,
                "tope_nuevas_por_corrida": MT_TOPE_NUEVAS,
                "tolerancia": TOL_TRADUCCION,
                "cobertura_local": (round(mt_stats["con_titulo_en"] / mt_stats["items_locales"], 3)
                                    if mt_stats["items_locales"] else None)},
     }, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"MI RADAR PAREJAS: {len(resultados_parejas)} activas · "
+          f"{salud_parejas['con_hoy']} con piezas de hoy · "
+          f"{len(candidatos_industria)} candidatos de industria por bendecir")
     print(f"MI RADAR: {len(lugares)} lugares · {con_hoy} con piezas de hoy · "
           f"{total_items} ítems verificados en 30 días · {total_errores} consultas con error")
     return 0

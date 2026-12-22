@@ -4,7 +4,14 @@
    (radar/lugares.json, datos — ningún lugar vive en código) y ve
    por lugar tres ventanas: Hoy / Esta semana / Este mes, con
    piezas verificadas que produce GitHub Actions sin IA
-   (radar/datos/<id>.json). La elección vive solo en el
+   (radar/datos/<id>.json). SEGUNDO EJE (22 dic 2026): cada
+   elección puede ser un lugar solo o una PAREJA lugar ×
+   industria (radar/industrias.json, menú fijo de datos;
+   radar/datos-parejas/<lugar>__<industria>.json): la entrada
+   guardada es «<lugar>» o «<lugar>::<industria>». Las parejas
+   nacen on demand igual que los lugares: elegir una pareja que
+   aún no está activa la manda al flujo de petición de esta
+   misma página y queda activa en menos de 2 horas. La elección vive solo en el
    dispositivo (localStorage jp-radar-v1), como los puntos de
    EL RETO: sin cuentas ni servidor. Sin elección, se muestra el
    radar de ejemplo con los lugares de mayor población (dato del
@@ -30,7 +37,10 @@
       maximo: "Ya tienes 3 lugares: quita uno para cambiarlo.",
       seSuma: "Se suma en menos de 2 horas",
       noEsta: "no está en el radar — pídelo y en menos de 2 horas queda activo y te avisamos",
-      pedirlo: "Pedirlo"
+      pedirlo: "Pedirlo",
+      industriaTit: "¿De qué industria? (opcional)", soloLugar: "Solo el lugar",
+      parejaSeSuma: "Pareja nueva — pídela y en menos de 2 horas queda activa",
+      pedirPareja: "Pedir esta pareja", deIndustria: "de"
     },
     en: {
       actualizado: "Updated", hoy: "Today in", semana: "This week in", mes: "This month in",
@@ -44,7 +54,10 @@
       maximo: "You already have 3 places: remove one to swap it.",
       seSuma: "Added in under 2 hours",
       noEsta: "is not on the radar — request it and in under 2 hours it goes live and we let you know",
-      pedirlo: "Request it"
+      pedirlo: "Request it",
+      industriaTit: "Which industry? (optional)", soloLugar: "Place only",
+      parejaSeSuma: "New pair — request it and it goes live in under 2 hours",
+      pedirPareja: "Request this pair", deIndustria: "in"
     }
   };
   function idioma() {
@@ -73,6 +86,17 @@
     var etiqueta = esHoy ? (document.documentElement.getAttribute("data-lang") === "en" ? "today" : "hoy")
       : fecha.slice(8, 10) + "/" + fecha.slice(5, 7);
     return t.actualizado + " " + etiqueta + " · " + hora;
+  }
+  var INDUSTRIAS = {};   // id -> {nombre, nombre_en} desde radar/industrias.json
+  var PAREJAS_ACTIVAS = {}; // "lugar::industria" -> true desde radar/parejas-indice.json
+  var industriaSel = ""; // industria elegida en el selector ("" = solo el lugar)
+  function partirEntrada(e) {
+    var partes = String(e || "").split("::");
+    return { lugar: partes[0] || "", industria: partes[1] || "" };
+  }
+  function nombreIndustria(ind) {
+    var d = INDUSTRIAS[ind]; if (!d) return ind;
+    return (document.documentElement.getAttribute("data-lang") === "en" && d.nombre_en) ? d.nombre_en : d.nombre;
   }
   var TIPOS = {
     es: { estado: "Estado", ciudad: "Ciudad", pais: "País", zona: "Zona", continente: "Continente", mundo: "Mundo" },
@@ -116,7 +140,8 @@
     }
     return '<ul class="radar-lista">' + piezas.map(piezaHTML).join("") + "</ul>";
   }
-  function tarjetaHTML(lugar, datos, t, ventanaInicial) {
+  function tarjetaHTML(lugar, datos, t, ventanaInicial, industriaId) {
+    var tituloLugar = industriaId ? lugar.nombre + " · " + nombreIndustria(industriaId) : lugar.nombre;
     var v = { hoy: ventanasPara(datos, "hoy"), semana: ventanasPara(datos, "semana"), mes: ventanasPara(datos, "mes") };
     var nombres = { hoy: t.hoy, semana: t.semana, mes: t.mes };
     var vacios = { hoy: t.sinHoy, semana: t.sinSemana, mes: t.sinMes };
@@ -128,26 +153,28 @@
     }).join("");
     var paneles = ["hoy", "semana", "mes"].map(function (k) {
       return '<div class="radar-panel' + (k === ventanaInicial ? "" : " oculto") + '" data-panel="' + k + '">' +
-        '<p class="radar-ventana-tit">' + esc(nombres[k]) + " " + esc(lugar.nombre) + "</p>" +
-        ventanaHTML(k, v[k], lugar.nombre, vacios[k]) + "</div>";
+        '<p class="radar-ventana-tit">' + esc(nombres[k]) + " " + esc(tituloLugar) + "</p>" +
+        ventanaHTML(k, v[k], tituloLugar, vacios[k]) + "</div>";
     }).join("");
     return '<article class="radar-tarjeta" data-lugar="' + esc(lugar.id) + '">' +
-      '<header class="radar-tarjeta-cab"><h3>' + esc(lugar.nombre) + "</h3>" +
-      '<span class="radar-tipo">' + esc(etiquetaTipo(lugar)) + "</span></header>" +
+      '<header class="radar-tarjeta-cab"><h3>' + esc(tituloLugar) + "</h3>" +
+      '<span class="radar-tipo">' + esc(industriaId ? nombreIndustria(industriaId) : etiquetaTipo(lugar)) + "</span></header>" +
       '<div class="radar-tabs" role="tablist">' + tabs + "</div>" + paneles + "</article>";
   }
 
   function pintar(raiz, catalogo, indice, datosPorId, completo) {
     var t = idioma();
-    var mios = guardados().filter(function (id) {
-      return catalogo.lugares.some(function (l) { return l.id === id; });
+    var mios = guardados().filter(function (e) {
+      var pr = partirEntrada(e);
+      return catalogo.lugares.some(function (l) { return l.id === pr.lugar; })
+        && (!pr.industria || PAREJAS_ACTIVAS[e]);
     });
     var esEjemplo = mios.length === 0;
     var ids = esEjemplo
       ? catalogo.lugares.slice().sort(function (a, b) { return (b.poblacion || -1) - (a.poblacion || -1); }).slice(0, MAX).map(function (l) { return l.id; })
       : mios;
-    var lugares = ids.map(function (id) {
-      return catalogo.lugares.filter(function (l) { return l.id === id; })[0];
+    var lugares = ids.map(function (e) {
+      return catalogo.lugares.filter(function (l) { return l.id === partirEntrada(e).lugar; })[0];
     }).filter(Boolean);
     var cab = raiz.querySelector("[data-radar-cab]");
     if (cab) {
@@ -156,8 +183,8 @@
     }
     var rejilla = raiz.querySelector("[data-radar-rejilla]");
     if (rejilla) {
-      rejilla.innerHTML = lugares.map(function (l) {
-        return tarjetaHTML(l, datosPorId[l.id], t, "hoy");
+      rejilla.innerHTML = lugares.map(function (l, i) {
+        return tarjetaHTML(l, datosPorId[ids[i]], t, "hoy", partirEntrada(ids[i]).industria);
       }).join("");
       rejilla.querySelectorAll(".radar-tarjeta").forEach(function (tar) {
         tar.querySelectorAll(".radar-tab").forEach(function (tab) {
@@ -178,16 +205,35 @@
     var caja = raiz.querySelector("[data-radar-selector]");
     if (!caja) return;
     var mios = guardados();
-    var chips = mios.map(function (id) {
-      var l = catalogo.lugares.filter(function (x) { return x.id === id; })[0];
+    var chips = mios.map(function (e) {
+      var pr = partirEntrada(e);
+      var l = catalogo.lugares.filter(function (x) { return x.id === pr.lugar; })[0];
       if (!l) return "";
-      return '<span class="radar-chip">' + esc(l.nombre) +
-        ' <button type="button" data-quitar="' + esc(id) + '" aria-label="' + esc(t.quitar) + " " + esc(l.nombre) + '">×</button></span>';
+      var etiqueta = pr.industria ? l.nombre + " · " + nombreIndustria(pr.industria) : l.nombre;
+      return '<span class="radar-chip">' + esc(etiqueta) +
+        ' <button type="button" data-quitar="' + esc(e) + '" aria-label="' + esc(t.quitar) + " " + esc(etiqueta) + '">×</button></span>';
     }).join("");
+    var chipsInd = '<div class="radar-ind-chips" role="group" aria-label="' + esc(t.industriaTit) + '">' +
+      '<span class="radar-ind-tit">' + esc(t.industriaTit) + "</span>" +
+      '<button type="button" class="radar-ind-chip' + (industriaSel ? "" : " activa") + '" data-ind="">' + esc(t.soloLugar) + "</button>" +
+      Object.keys(INDUSTRIAS).map(function (id) {
+        return '<button type="button" class="radar-ind-chip' + (industriaSel === id ? " activa" : "") + '" data-ind="' + esc(id) + '">' + esc(nombreIndustria(id)) + "</button>";
+      }).join("") + "</div>";
     caja.innerHTML = '<p class="radar-sel-tit">' + esc(t.elige) + " (" + mios.length + "/" + MAX + ")</p>" +
-      '<div class="radar-chips">' + chips + "</div>" +
+      '<div class="radar-chips">' + chips + "</div>" + chipsInd +
       '<input type="search" class="radar-buscador" placeholder="' + esc(t.buscar) + '" aria-label="' + esc(t.buscar) + '">' +
       '<div class="radar-resultados"></div><p class="radar-aviso" hidden></p>';
+    caja.querySelectorAll("[data-ind]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        industriaSel = b.getAttribute("data-ind") || "";
+        pintarSelector(raiz, catalogo, t);
+        var inp2 = caja.querySelector(".radar-buscador");
+        // pintarSelector reconstruyó la caja: re-enfocar el buscador
+        var caja2 = raiz.querySelector("[data-radar-selector]");
+        var inp3 = caja2 && caja2.querySelector(".radar-buscador");
+        if (inp3) inp3.focus({ preventScroll: true });
+      });
+    });
     var input = caja.querySelector(".radar-buscador");
     var res = caja.querySelector(".radar-resultados");
     var aviso = caja.querySelector(".radar-aviso");
@@ -253,15 +299,26 @@
       if (q.length < 2) { res.innerHTML = ""; return; }
       cargarMundo();
       var activos = catalogo.lugares.filter(function (l) {
-        return mios.indexOf(l.id) < 0 &&
+        var entrada = industriaSel ? l.id + "::" + industriaSel : l.id;
+        return mios.indexOf(entrada) < 0 &&
           puntaje(q, l.nombre + " " + (l.nombre_en || "")) >= 0;
       }).slice(0, 8);
       var html = activos.map(function (l) {
-        return '<button type="button" class="radar-opcion" data-agregar="' + esc(l.id) + '">' +
-          esc(l.nombre) + ' <span>· ' + esc(etiquetaTipo(l)) + "</span></button>";
+        if (!industriaSel) {
+          return '<button type="button" class="radar-opcion" data-agregar="' + esc(l.id) + '">' +
+            esc(l.nombre) + ' <span>· ' + esc(etiquetaTipo(l)) + "</span></button>";
+        }
+        var clave = l.id + "::" + industriaSel;
+        var etiquetaP = l.nombre + " · " + nombreIndustria(industriaSel);
+        if (PAREJAS_ACTIVAS[clave]) {
+          return '<button type="button" class="radar-opcion" data-agregar="' + esc(clave) + '">' +
+            esc(etiquetaP) + ' <span>· ' + esc(etiquetaTipo(l)) + "</span></button>";
+        }
+        return '<button type="button" class="radar-opcion" data-pedir-pareja="' + esc(etiquetaP) + '">' +
+          esc(etiquetaP) + ' <span>· ' + esc(t.parejaSeSuma) + "</span></button>";
       }).join("");
       var candidatos = [];
-      if (mundo && activos.length < 8) {
+      if (!industriaSel && mundo && activos.length < 8) {
         var vistos = {};
         catalogo.lugares.forEach(function (l) { vistos[norm(l.nombre) + "|" + l.tipo] = true; });
         for (var i = 0; i < mundo.length && candidatos.length < 8 - activos.length; i++) {
@@ -297,6 +354,11 @@
       res.querySelectorAll("[data-pedir]").forEach(function (b) {
         b.addEventListener("click", function () { pedirLugar(b.getAttribute("data-pedir")); });
       });
+      res.querySelectorAll("[data-pedir-pareja]").forEach(function (b) {
+        b.addEventListener("click", function () {
+          pedirLugar("Pareja para Mi Radar: " + b.getAttribute("data-pedir-pareja"));
+        });
+      });
     }
     input.addEventListener("input", buscar);
     input.addEventListener("focus", cargarMundo);
@@ -311,14 +373,25 @@
   function arrancar(raiz) {
     var t = idioma();
     raiz.setAttribute("data-radar-listo", "1");
-    Promise.all([traer("radar/lugares.json"), traer("radar/indice.json")])
+    Promise.all([traer("radar/lugares.json"), traer("radar/indice.json"),
+                 traer("radar/industrias.json").catch(function () { return null; }),
+                 traer("radar/parejas-indice.json").catch(function () { return null; })])
       .then(function (res) {
         var catalogo = res[0], indice = res[1];
+        INDUSTRIAS = {};
+        ((res[2] && res[2].industrias) || []).forEach(function (i) { INDUSTRIAS[i.id] = i; });
+        PAREJAS_ACTIVAS = {};
+        ((res[3] && res[3].parejas) || []).forEach(function (e) { PAREJAS_ACTIVAS[e.clave] = true; });
         var mios = guardados();
         var ids = mios.length ? mios
           : catalogo.lugares.slice().sort(function (a, b) { return (b.poblacion || -1) - (a.poblacion || -1); }).slice(0, MAX).map(function (l) { return l.id; });
-        return Promise.all(ids.map(function (id) {
-          return traer("radar/datos/" + id + ".json").catch(function () { return null; });
+        return Promise.all(ids.map(function (e) {
+          var pr = partirEntrada(e);
+          if (pr.industria) {
+            return traer("radar/datos-parejas/" + pr.lugar + "__" + pr.industria + ".json")
+              .catch(function () { return null; });
+          }
+          return traer("radar/datos/" + pr.lugar + ".json").catch(function () { return null; });
         })).then(function (datos) {
           var porId = {};
           ids.forEach(function (id, i) { porId[id] = datos[i]; });
@@ -349,7 +422,10 @@
         return;
       }
       ["lugar1", "lugar2", "lugar3"].forEach(function (n, i) {
-        form.elements[n].value = ids[i] || "";
+        form.elements[n].value = ids[i] ? partirEntrada(ids[i]).lugar : "";
+      });
+      ["pareja1", "pareja2", "pareja3"].forEach(function (n, i) {
+        if (form.elements[n]) form.elements[n].value = ids[i] && partirEntrada(ids[i]).industria ? ids[i] : "";
       });
       var datos = new URLSearchParams(new FormData(form)).toString();
       fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: datos })

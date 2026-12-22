@@ -244,11 +244,64 @@ def main():
             radar = {"estado": "FALLO",
                      "detalle": (f"RECICLAJE entre días: {len(rec_u)} URLs y {len(rec_c)} titulares "
                                  f"de la ventana «hoy» de {huella['fecha']} reaparecen hoy como nuevos")}
+    # PAREJAS LUGAR × INDUSTRIA (22 dic 2026): la misma barra
+    # PROPIA de Mi Radar extendida al segundo eje — índice de
+    # parejas de hoy, ventanas «hoy» de parejas con fecha de hoy
+    # y anti-reciclaje entre días también para parejas (huella
+    # propia dentro del mismo archivo de huella).
+    if radar["estado"] == "OK":
+        ip = cargar(os.path.join(RAIZ, "radar", "parejas-indice.json"), None)
+        salud_par = salud.get("parejas") or {}
+        if ip is None and (salud_par.get("activas") or 0) > 0:
+            radar = {"estado": "FALLO",
+                     "detalle": "hay parejas activas en la salud y no existe radar/parejas-indice.json"}
+        elif ip is not None:
+            if ip.get("fecha") != hoy:
+                radar = {"estado": "FALLO",
+                         "detalle": f"radar/parejas-indice.json no es de hoy: {ip.get('fecha')}"}
+            else:
+                urls_par, claves_par, cong_par = set(), set(), []
+                dir_par = os.path.join(RAIZ, "radar", "datos-parejas")
+                try:
+                    for nombre_f in os.listdir(dir_par):
+                        if not nombre_f.endswith(".json"):
+                            continue
+                        d = cargar(os.path.join(dir_par, nombre_f), {}) or {}
+                        for pieza in (d.get("ventanas", {}).get("hoy") or []):
+                            if pieza.get("url"):
+                                urls_par.add(pieza["url"])
+                            if pieza.get("titulo"):
+                                claves_par.add(clave(pieza["titulo"]))
+                            if pieza.get("fecha") and pieza["fecha"] != hoy:
+                                cong_par.append(f"pareja {nombre_f}: «{pieza.get('titulo','')[:50]}» con fecha {pieza['fecha']} en la ventana de hoy")
+                except FileNotFoundError:
+                    if (salud_par.get("activas") or 0) > 0:
+                        radar = {"estado": "FALLO", "detalle": "hay parejas activas y radar/datos-parejas no existe"}
+                if radar["estado"] == "OK" and cong_par:
+                    radar = {"estado": "FALLO",
+                             "detalle": "ventana «hoy» de pareja con piezas de otro día: " + " · ".join(cong_par[:3])}
+                if radar["estado"] == "OK" and huella.get("fecha") and huella["fecha"] < hoy:
+                    rec_up = urls_par & set(huella.get("urls_parejas", []))
+                    rec_cp = claves_par & set(huella.get("claves_parejas", []))
+                    if rec_up or rec_cp:
+                        radar = {"estado": "FALLO",
+                                 "detalle": (f"RECICLAJE entre días en PAREJAS: {len(rec_up)} URLs y {len(rec_cp)} titulares "
+                                             f"de la ventana «hoy» de {huella['fecha']} reaparecen hoy como nuevos")}
+                radar["parejas"] = {"activas": salud_par.get("activas"),
+                                    "con_hoy": salud_par.get("con_hoy"),
+                                    "sin_novedades_hoy": salud_par.get("sin_novedades_hoy"),
+                                    "fuentes_sin_rendimiento": salud_par.get("fuentes_sin_rendimiento")}
+                # La huella de parejas viaja en el mismo rollover de abajo:
+                huella["_urls_parejas_hoy"] = sorted(urls_par)
+                huella["_claves_parejas_hoy"] = sorted(claves_par)
     if huella.get("fecha") != hoy:
         # Rollover: la huella pasa a ser la ventana de hoy (muerde mañana).
         with open(HUELLA, "w", encoding="utf-8") as f:
             json.dump({"fecha": hoy, "urls": sorted(urls_hoy),
-                       "claves": sorted(claves_hoy)}, f, ensure_ascii=False, indent=1)
+                       "claves": sorted(claves_hoy),
+                       "urls_parejas": huella.get("_urls_parejas_hoy", []),
+                       "claves_parejas": huella.get("_claves_parejas_hoy", [])},
+                      f, ensure_ascii=False, indent=1)
         radar.setdefault("detalle", "")
         if not huella:
             radar["detalle"] = (radar.get("detalle", "") +

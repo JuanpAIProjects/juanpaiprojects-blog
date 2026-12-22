@@ -35,6 +35,8 @@ _pasa_senal = _mod_g._pasa_senal
 _fecha_titulo_ok = _mod_g._fecha_titulo_ok
 _puerta_senal_activa = _mod_g._puerta_senal_activa
 _cifras_pasan = _mod_g._cifras_pasan
+_pasa_industria = _mod_g._pasa_industria
+_dominio_de = _mod_g.dominio_de
 _acronimos_exigibles = _mod_g._acronimos_exigibles
 _acronimo_pasa = _mod_g._acronimo_pasa
 
@@ -181,6 +183,100 @@ def main():
             else:
                 fallas.append(f"{l['id']}: {sin}/{len(piezas_l)} ítems locales sin titulo_en "
                               "y el productor NO lo nombró en fallos_traduccion")
+    # PUERTA DE PAREJAS LUGAR × INDUSTRIA (22 dic 2026): el
+    # segundo eje pasa por la misma vara — menú de industrias
+    # íntegro, registro de parejas contra catálogos reales, un
+    # archivo vivo por pareja con corrio e intento, índice de
+    # parejas fresco, y CADA pieza de pareja con (a) dominio en
+    # la lista permitida de su pareja (nacional + locales del
+    # lugar + especializadas de la industria) y (b) coincidencia
+    # mecánica de industria en titular o bajada. Una pieza del
+    # lugar que no es de la industria, o una de la industria en
+    # dominio fuera de lista, es FALLA nombrada.
+    ind_cat, par_cat = {}, []
+    ruta_ind = RAIZ / "radar" / "industrias.json"
+    if not ruta_ind.exists():
+        fallas.append("no existe radar/industrias.json — el segundo eje no tiene menú")
+    else:
+        try:
+            _inds = json.loads(ruta_ind.read_text(encoding="utf-8")).get("industrias") or []
+            ind_cat = {i.get("id"): i for i in _inds}
+            if len(ind_cat) != len(_inds):
+                fallas.append("industrias.json con ids duplicados")
+            for i in _inds:
+                if not (i.get("palabras_es") and i.get("palabras_en")):
+                    fallas.append(f"industria {i.get('id')}: sin paquete de palabras ES/EN")
+        except Exception:
+            fallas.append("industrias.json ilegible")
+    ruta_par = RAIZ / "radar" / "parejas.json"
+    if not ruta_par.exists():
+        fallas.append("no existe radar/parejas.json — el registro de parejas no está")
+    else:
+        try:
+            par_cat = json.loads(ruta_par.read_text(encoding="utf-8")).get("parejas") or []
+        except Exception:
+            fallas.append("parejas.json ilegible")
+    claves = []
+    por_id_check = {l["id"]: l for l in lugares}
+    for pr in par_cat:
+        clave = f"{pr.get('lugar')}::{pr.get('industria')}"
+        claves.append(clave)
+        lg = por_id_check.get(pr.get("lugar"))
+        ind = ind_cat.get(pr.get("industria"))
+        if lg is None:
+            fallas.append(f"pareja {clave}: el lugar no está en el catálogo")
+            continue
+        if ind is None:
+            fallas.append(f"pareja {clave}: la industria no está en el menú")
+            continue
+        ruta_doc = RAIZ / "radar" / "datos-parejas" / f"{pr['lugar']}__{pr['industria']}.json"
+        if not ruta_doc.exists():
+            fallas.append(f"pareja {clave}: sin archivo vivo radar/datos-parejas/{pr['lugar']}__{pr['industria']}.json")
+            continue
+        doc = json.loads(ruta_doc.read_text(encoding="utf-8"))
+        if doc.get("corrio") is not True:
+            fallas.append(f"pareja {clave}: corrio != true — «sin novedades» sin corrida no es válido")
+        if not (doc.get("intento") or {}).get("consulta"):
+            fallas.append(f"pareja {clave}: sin recibo de intento (consulta)")
+        permitidos = (set(_mod_g.DOMINIOS_NACIONALES)
+                      | set(lg.get("fuentes_locales") or [])
+                      | set(ind.get("fuentes_especializadas") or []))
+        vistas_p = []
+        for ventana, piezas in (doc.get("ventanas") or {}).items():
+            for pz in piezas:
+                for campo in ("titulo", "url", "fuente", "fecha"):
+                    if not str(pz.get(campo) or "").strip():
+                        fallas.append(f"pareja {clave}/{ventana}: pieza sin «{campo}»")
+                dom = pz.get("dominio") or _dominio_de(pz.get("url") or "")
+                # OJO: la URL servida es la de Google News (news.google.com);
+                # el dominio que manda es el del MEDIO, que el productor
+                # guarda en «dominio» desde la fuente RSS.
+                if pz.get("dominio") and not any(
+                        pz["dominio"] == d or pz["dominio"].endswith("." + d) for d in permitidos):
+                    fallas.append(f"pareja {clave}/{ventana}: pieza en dominio fuera de la lista de la pareja: {pz['dominio']} — «{pz.get('titulo','')[:50]}»")
+                if not _pasa_industria(pz, ind):
+                    fallas.append(f"pareja {clave}/{ventana}: pieza del lugar que NO es de la industria: «{pz.get('titulo','')[:60]}»")
+                if ventana == "hoy" and pz.get("fecha") != ahora.strftime("%Y-%m-%d"):
+                    pass  # la frescura del «hoy» la vigila el vigía duro contra el índice del día
+                if any(misma_historia(pz["titulo"], q["titulo"]) for q in vistas_p):
+                    fallas.append(f"pareja {clave}: historia duplicada entre ventanas: «{pz['titulo'][:60]}»")
+                vistas_p.append(pz)
+    if len(claves) != len(set(claves)):
+        fallas.append("parejas.json con parejas duplicadas")
+    ruta_ip = RAIZ / "radar" / "parejas-indice.json"
+    if par_cat and not ruta_ip.exists():
+        fallas.append("hay parejas activas y no existe radar/parejas-indice.json")
+    if ruta_ip.exists():
+        try:
+            ip = json.loads(ruta_ip.read_text(encoding="utf-8"))
+            genp = str(ip.get("generado") or "")
+            genp_dt = datetime.strptime(genp[:16], "%Y-%m-%d %H:%M").replace(tzinfo=MX)
+            if (ahora - genp_dt).total_seconds() / 3600 > 8:
+                fallas.append(f"índice de parejas vencido: generado {genp}")
+            if {e.get("clave") for e in ip.get("parejas") or []} != set(claves):
+                fallas.append("parejas-indice.json no refleja el registro de parejas activas")
+        except Exception as e:
+            fallas.append(f"parejas-indice.json ilegible: {e}")
     if fallas:
         print(f"FALLA RADAR — {len(fallas)} hallazgos:")
         for f in fallas:
