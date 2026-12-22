@@ -1180,7 +1180,7 @@
     [/^\s*—\ las\ cinco\ respuestas\ que\ convierten\ un\ «quiero\ algo\ así»\ en\ un\ pedido\ cotizable\.\s*$/g, "— the five answers that turn an “I want something like that” into a quotable order."],
     [/^\s*JUANPANALISIS:\ las\ tres\ rutas,\ sin\ confusión\s*$/g, "JUANPANALISIS: the three routes, with no confusion"],
     [/^\s*1\ ·\ El\ semanal\ —\ gratis\s*$/g, "1 · The weekly one — free"],
-    [/^\s*Cada\ semana,\ un\ análisis\ completo\ queda\ abierto\ en\ el\ archivo\ público\s*$/g, "Every week, a complete analysis is opened in the public archive"],
+    [/^\s*Cada\ semana,\ un\ análisis\ completo\ queda\ abierto\ en\ el\ archivo\ público:\ it\ is\ the\ showcase\ to\ check\ how\ the\ exam\ works\ before\ requesting\ anything\.\s*$/g, "Every week, a complete analysis is opened in the public archive: it is the showcase to check how the exam works before requesting anything."], // la regla vieja del fragmento traduce la cola primero; esta cierra la frase ya mezclada
     [/^\s*Ver\ el\ archivo\ semanal\s*$/g, "See the weekly archive"],
     [/^\s*2\ ·\ A\ pedido\ —\ empresas\ que\ cotizan\s*$/g, "2 · On request — listed companies"],
     [/^\s*El\ de\ la\ empresa\ que\ traes\ en\ la\ mira,\ calculado\ desde\ sus\ reportes\ a\ la\ SEC\.\ Tus\ primeras\s*$/g, "The one for the company you're eyeing, calculated from its SEC filings. Your first"],
