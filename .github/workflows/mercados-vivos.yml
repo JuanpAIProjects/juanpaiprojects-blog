@@ -39,6 +39,14 @@ jobs:
       - name: Refrescar JSON de mercados (Yahoo público, sin llave)
         run: python3 .github/scripts/refrescar-mercados.py
 
+      # RESOLVEDOR DEL HÉROE (22 dic 2026): si La Previa encabeza con
+      # un dato programado y su hora ya pasó, esta pasada reescribe el
+      # héroe de previa-hoy.json con el resultado verificado (y agrega
+      # la línea al post) o lo degrada sin cifra — la portada nunca
+      # vende una cita vencida. Determinista, cero tokens, cero llaves.
+      - name: Resolver el héroe si su cita ya venció
+        run: python3 .github/scripts/resolver-heroe.py
+
       # Tus 10 / universo.json (20 dic 2026): su productor original
       # vivía en un job de Muse que murió el 9 dic y nadie lo notó
       # (no estaba en ningún workflow ni en cadencias.json). Ahora
@@ -64,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          RUTAS="mercado.json tickers.json termometros.json termometro.json universo.json terminal.json .github/universo-salud.json v1/"
+          RUTAS="mercado.json tickers.json termometros.json termometro.json universo.json terminal.json .github/universo-salud.json v1/ previa-hoy.json .github/heroe-salud.json posts/"
           # MITIGACIÓN DE CONCURRENCIA v2 (20 dic 2026, el patrón de
           # Superficies): el rebase de un commit de datos contra otra
           # corrida que regeneró los MISMOS JSON cae en conflicto de
@@ -92,6 +100,7 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python3 .github/scripts/refrescar-mercados.py
+            python3 .github/scripts/resolver-heroe.py
             python3 .github/scripts/producir-universo.py
             python3 .github/scripts/producir-datos-abiertos.py
             python3 .github/scripts/producir-terminal.py

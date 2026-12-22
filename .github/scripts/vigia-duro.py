@@ -119,6 +119,19 @@ def correr_puerta(script):
         return False, [f"la puerta {script} no corrió: {e}"]
 
 
+def despachar_workflow(repo, token, workflow):
+    url = (f"https://api.github.com/repos/{repo}/actions/workflows/"
+           f"{workflow}/dispatches")
+    req = urllib.request.Request(
+        url, method="POST",
+        data=json.dumps({"ref": "main"}).encode(),
+        headers={"Authorization": f"Bearer {token}",
+                 "Accept": "application/vnd.github+json",
+                 "User-Agent": "vigia-duro"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.status
+
+
 def despachar_superficies(repo, token):
     url = (f"https://api.github.com/repos/{repo}/actions/workflows/"
            "superficies-editoriales.yml/dispatches")
@@ -200,6 +213,64 @@ def main():
             "estado": "AVISO", "fecha": uh.get("fecha"),
             "detalle": (f"sin breaking de hoy; el último es del {uh.get('fecha')} y los pintores "
                         "no lo pintan (guarda por fecha); si hubiera uno de hoy, pasaría la vara de temas")}
+
+    # ---- HÉROE DE LA PREVIA: cita vencida afirmada en futuro = FÓSIL
+    # (22 dic 2026, la clase que Juanpa cazó en su Mac: La Previa de
+    # las 7:00 seguía diciendo «se esperan 101.5» a las 10:09, con el
+    # dato publicado a las 9:00). El resolvedor (Mercados vivos) lo
+    # reescribe con el resultado; si esta puerta lo caza primero, lo
+    # nombra FÓSIL y despacha Mercados vivos (tope 1/hora).
+    pv = cargar(os.path.join(RAIZ, "previa-hoy.json"), {}) or {}
+    if pv.get("fecha") == hoy:
+        cita_h = pv.get("cita") or {}
+        hora_cita = cita_h.get("hora")
+        if not hora_cita:
+            _m = re.search(r"a las (\d{1,2}):(\d{2})", pv.get("titulo") or "")
+            if _m:
+                hora_cita = f"{int(_m.group(1)):02d}:{_m.group(2)}"
+        texto_heroe = sin_acentos((pv.get("titulo") or "") + " " + (pv.get("resumen") or ""))
+        futuro = bool(re.search(r"se esperan|se espera|sale hoy|sale manana|saldr", texto_heroe))
+        if pv.get("resolucion"):
+            superficies["heroe-cita"] = {"estado": "OK", "fecha": hoy,
+                                         "detalle": "cita resuelta por el resolvedor con el resultado verificado"}
+        elif hora_cita and cita_h.get("estado") == "sin-verificar":
+            superficies["heroe-cita"] = {"estado": "AVISO", "fecha": hoy,
+                                         "detalle": "cita vencida sin resultado verificable: el héroe ya se degradó a pasado sin cifra (recibo en .github/heroe-salud.json)"}
+        elif hora_cita:
+            try:
+                vence = datetime.strptime(f"{hoy} {hora_cita}", "%Y-%m-%d %H:%M").replace(tzinfo=MX)
+            except Exception:
+                vence = None
+            if vence and ahora > vence and futuro:
+                superficies["heroe-cita"] = {
+                    "estado": "FALLO", "fecha": hoy,
+                    "detalle": (f"FÓSIL: el héroe afirma en futuro una cita de las {hora_cita} "
+                                f"ya vencida — «{(pv.get('titulo') or '')[:90]}»")}
+                ultimo_h = despachos_prev.get("heroe")
+                puede_h = True
+                if ultimo_h:
+                    try:
+                        puede_h = (ahora - datetime.fromisoformat(ultimo_h)) >= timedelta(hours=1)
+                    except Exception:
+                        puede_h = True
+                token_h = os.environ.get("GITHUB_TOKEN")
+                repo_h = os.environ.get("GITHUB_REPOSITORY")
+                if puede_h and not SIN_ACCIONES and token_h and repo_h:
+                    try:
+                        st_h = despachar_workflow(repo_h, token_h, "mercados-vivos.yml")
+                        acciones.append(f"despacho de Mercados vivos por héroe FÓSIL (HTTP {st_h})")
+                        despachos_prev["heroe"] = ahora.isoformat()
+                    except Exception as e:
+                        acciones.append(f"despacho por héroe FÓSIL FALLÓ: {e}")
+            else:
+                superficies["heroe-cita"] = {"estado": "OK", "fecha": hoy,
+                                             "detalle": f"cita de las {hora_cita} vigente o ya sin afirmación en futuro"}
+        else:
+            superficies["heroe-cita"] = {"estado": "OK", "fecha": hoy,
+                                         "detalle": "La Previa de hoy no encabeza con una cita con hora"}
+    else:
+        superficies["heroe-cita"] = {"estado": "AVISO", "fecha": pv.get("fecha"),
+                                     "detalle": "previa-hoy.json no es de hoy; el pintor no lo presenta como héroe de hoy"}
 
     # ---- MI RADAR (excepción: su barra es verificar/rotar/no reciclar)
     radar = {"estado": "OK"}
