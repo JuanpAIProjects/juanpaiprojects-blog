@@ -1,12 +1,22 @@
 {
- "actualizado": "2026-12-22T00:46:07Z",
- "hora_mx": "2026-12-21 18:46",
+ "actualizado": "2026-12-22T14:08:23Z",
+ "hora_mx": "2026-12-22 08:08",
  "resumen": {
   "criticos": [
-   "MI RADAR: check-radar.py reprobó —  - venezuela: 6/12 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)"
+   "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
+   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
+   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
+   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
+   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-21 y se sirve como línea de hoy (2026-12-22) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
+   "CURADURÍA «Hoy en…»: piezas irrelevantes publicadas: ['economia: gdp quarterly national accounts, uk: july to september 2026', 'politica sin impacto económico: gobierno de trump ofrece exilio en turquia a diaz-canel, segun nyt', 'politica sin impacto económico: eisenkot se reune por primera vez con trump para abrir una nueva etapa', 'politica sin impacto económico: trump y su problema domestico'] (22 dic)"
   ],
   "avisos": [
-   "ultima-hora.json sin breaking nuevo hace 4 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
+   "animo.json en su limite de sesion (2026-12-21)",
+   "en-desarrollo.json en su límite de cadencia (1 d)",
+   "movimientos.json en su limite de sesion (2026-12-21)",
+   "ultima-hora.json sin breaking nuevo hace 5 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
+   "universo.json en su limite de sesion (2026-12-21)",
    "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
@@ -14,32 +24,33 @@
  },
  "chequeos": {
   "json_validos": {
-   "total": 182,
+   "total": 185,
    "invalidos": []
   },
   "frescura_vivos": {
-   "animo.json": "sello 2026-12-21 (0 d naturales, 0 de sesion)",
-   "en-desarrollo.json": "sello 2026-12-21 (0 d)",
+   "animo.json": "sello 2026-12-21 (1 d naturales, 1 de sesion)",
+   "en-desarrollo.json": "sello 2026-12-21 (1 d)",
    "ig.json": "sin sello legible",
-   "macro.json": "sello 2026-12-21 (0 d)",
-   "mercado.json": "sello 2026-12-21 (0 d)",
-   "movimientos.json": "sello 2026-12-21 (0 d naturales, 0 de sesion)",
-   "previa-hoy.json": "sello 2026-12-21 (0 d)",
-   "reto.json": "sello 2026-12-21 (0 d)",
-   "temas-hoy.json": "sello 2026-12-21 (0 d)",
-   "terminal.json": "sello 2026-12-21 (0 d)",
-   "termometros.json": "sello 2026-12-21 (0 d)",
+   "macro.json": "sello 2026-12-22 (0 d)",
+   "mercado.json": "sello 2026-12-22 (0 d)",
+   "movimientos.json": "sello 2026-12-21 (1 d naturales, 1 de sesion)",
+   "previa-hoy.json": "sello 2026-12-22 (0 d)",
+   "reto.json": "sello 2026-12-22 (0 d)",
+   "en-vivo.json": "sello 2026-12-21 (1 d)",
+   "temas-hoy.json": "sello 2026-12-22 (0 d)",
+   "terminal.json": "sello 2026-12-22 (0 d)",
+   "termometros.json": "sello 2026-12-22 (0 d)",
    "threads.json": "sin sello legible",
-   "tickers.json": "sello 2026-12-21 (0 d)",
+   "tickers.json": "sello 2026-12-22 (0 d)",
    "tiktok.json": "sin sello legible",
-   "ultima-hora.json": "sello 2026-12-17 (4 d)",
-   "universo.json": "sello 2026-12-21 (0 d naturales, 0 de sesion)",
+   "ultima-hora.json": "sello 2026-12-17 (5 d)",
+   "universo.json": "sello 2026-12-21 (1 d naturales, 1 de sesion)",
    "x.json": "sin sello legible",
    "youtube.json": "sin sello legible"
   },
   "cadencias": {
    "fuente": "manifiesto",
-   "superficies": 18,
+   "superficies": 19,
    "hoy_en": {
     "min_piezas": 3,
     "exigible_desde_hora_mx": 8,
@@ -61,7 +72,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 127,
+   "urls": 128,
    "sin_archivo": []
   },
   "fugas_internas": [],
@@ -88,13 +99,13 @@
    "alto_por_429": []
   },
   "hoy_en": {
-   "ia": 5,
-   "tecnologia": 3,
-   "finanzas": 5,
-   "economia": 5,
-   "politica": 5,
-   "mundo": 3,
-   "idolos": 5,
+   "ia": 3,
+   "tecnologia": 0,
+   "finanzas": 0,
+   "economia": 3,
+   "politica": 4,
+   "mundo": 0,
+   "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
   },
@@ -108,7 +119,7 @@
   },
   "seguimientos_actividad": {
    "ultima": "2026-12-18",
-   "dias": 3
+   "dias": 4
   },
   "casas_color": {
    "malas": []
@@ -117,22 +128,22 @@
    "malas": []
   },
   "heroe_suma7": {
-   "ed_hoy": true,
+   "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 18
+   "hora_mx": 8
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 1,
-   "salida": "FALLA RADAR — 72 hallazgos:\n - aguascalientes: 3/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california: 2/10 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 2/14 ítems locales si"
+   "codigo": 0,
+   "salida": "RADAR OK: catálogo íntegro (114 lugares), archivos vivos frescos, sin duplicados de historia.\n"
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 158
+   "paginas": 160
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
@@ -141,6 +152,18 @@
    "ok": true,
    "salida": [
     "JERGA PÚBLICA: OK — ningún texto público trae lenguaje interno."
+   ]
+  },
+  "en_vivo_14": {
+   "fecha": "2026-12-21",
+   "generado": "2026-12-21 06:33"
+  },
+  "curaduria_14": {
+   "irrelevantes": [
+    "economia: gdp quarterly national accounts, uk: july to september 2026",
+    "politica sin impacto económico: gobierno de trump ofrece exilio en turquia a diaz-canel, segun nyt",
+    "politica sin impacto económico: eisenkot se reune por primera vez con trump para abrir una nueva etapa",
+    "politica sin impacto económico: trump y su problema domestico"
    ]
   }
  }
