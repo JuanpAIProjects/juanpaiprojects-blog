@@ -6,10 +6,20 @@
   "tipo": "ciudad",
   "estado": "Michoacán"
  },
- "generado": "2026-12-22 07:50 CST",
+ "generado": "2026-12-22 07:56 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Buscaré la gubernatura de Michoacán: Alfonso Martínez Alcazar",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQTkRDRkNuMERzM0ZPbGk5SlN0V0ZyZWFxcE40WXZtUEhjSTRGUlZGRHJrTWctTnVIRmF5dzNucld1UXJ4SDM2LUoxSXNTSjlXNzJnbmZSS0NqTkMwdi1FcVBHYlp4bU1FUmtWVjF3VmE0RVp4ejFfYjJ6eXR4TXhGMzBXMFdiN1dPMG9F0gGLAUFVX3lxTFBORENGQ24wRHMzRk9saTlKU3RXRnJlYXFwTjRZdm1QSGNJNEZSVkZEcmtNZy1OdUhGYXl3M25yV3VRcnhIMzYtSjFJc1NKOVc3MmduZlJLQ2pOQzB2LUVxUEdiWnhtTUVSa1ZWMXdWYTRFWnh6MV9iMnp5dHhNeEYzMFcwV2I3V08wb0U?oc=5",
+    "fuente": "Milenio",
+    "dominio": "amp.milenio.com",
+    "fecha": "2026-12-22",
+    "hora": "07:48",
+    "titulo_en": "I will seek the governorship of Michoacán: Alfonso Martínez Alcazar"
+   }
+  ],
   "semana": [
    {
     "titulo": "Omnes Concorditer cierra ciclo de conciertos navideños en Morelia",
@@ -107,12 +117,11 @@
  },
  "intento": {
   "consulta": "\"Morelia\" Michoacán",
-  "items_leidos": 218,
+  "items_leidos": 133,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   }
