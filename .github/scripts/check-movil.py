@@ -142,9 +142,19 @@ for nombre, rel in SUPERFICIES.items():
                 if cls != ultimo[1:] and (t2 == tallo or (len(tallo) >= 5 and (t2.startswith(tallo) or tallo.startswith(t2)))):
                     return True  # .pa-carril -> .pa-tarjeta, .capitulos -> .capitulo-pag
         return False
+    def es_rejilla_grid(cls):
+        # Una clase *rejilla* cuya CSS la declara display:grid es
+        # una rejilla, no un carril (X4a, 21 dic: herr-rejilla es
+        # rejilla pura desde que perdió carril-h; la puerta gemela
+        # qc-visible la exenta por la misma razón).
+        for s2, d2, e2 in regs:
+            if s2.split() and s2.split()[-1].split(":")[0] in ("." + cls, "." + cls + ".carril-h"):
+                if re.search(r"display:\s*grid", d2):
+                    return True
+        return False
     for m in re.finditer(r'class="([^"]+)"', cuerpo):
         clases = m.group(1).split()
-        carriles = [c for c in clases if re.search(r"carril|carrusel|rejilla", c) or c in ("hojeo", "capitulos")]
+        carriles = [c for c in clases if (re.search(r"carril|carrusel|rejilla", c) or c in ("hojeo", "capitulos")) and not (c.endswith("rejilla") and es_rejilla_grid(c))]
         if not carriles:
             continue
         cubierta = next((c for c in clases if patron_contenedor(c)), None)
@@ -315,11 +325,24 @@ for _dirpath, _dirs, _archivos in os.walk(ROOT):
         critico(_rel, "suscripcion",
                 "enlaza a #suscripcion sin sección propia ni suscripcion.js: el lector sale a la portada")
 
-print(f"check-movil: {len(SUPERFICIES)} superficies · {len(fallos)} fallos")
-for sup, clase, msg in fallos:
-    print(f"  CRÍTICO [{sup} · {clase}]: {msg}")
-sys.exit(1 if fallos else 0)
 
+
+# Mapa de páginas para las clases 9 en adelante (definido aquí
+# el 21 dic 2026: las clases 9-14 lo referenciaban sin que
+# existiera — vivían tras el sys.exit del cuerpo y jamás
+# corrieron en CI; con el veredicto movido al final del archivo
+# y este mapa, corren todas).
+_PAGINAS = {}
+for _dpg, _dgs, _ags in os.walk(ROOT):
+    _dgs[:] = [d for d in _dgs if d not in ("pagefind", ".git")]
+    for _ag in _ags:
+        if not _ag.endswith(".html") or _ag.startswith("google"):
+            continue
+        _rp = os.path.relpath(os.path.join(_dpg, _ag), ROOT)
+        if _rp in ("voto-a.html", "voto-b.html", "voto-c.html"):
+            continue
+        _tx = leer(_rp)
+        if _tx: _PAGINAS[_rp] = _tx
 
 # ---- clase 9: hojas vivas (P5, 21 dic 2026) — una hoja enlazada
 # SOLO dentro de <noscript> no carga para ningún visitante con
@@ -374,3 +397,99 @@ if "lista-posts carril-h" in _m13:
 # nacer cortado a media palabra.
 if not re.search(r"@media \(max-width: ?620px\)[^@]*pre\s*\{[^}]*white-space:\s*pre-wrap", _css_est, re.S):
     critico("portada", "pre-desplazado", "ninguna regla <=620 envuelve los <pre>: pueden nacer desplazados y cortados a media palabra (X3-c)")
+
+# ---- clase 15: tarjeta sin relleno interior (21 dic 2026,
+# hallazgo del dueño en /en-vivo) — el héroe de EN VIVO perdió
+# su padding horizontal: las reglas de la franja (.hero.ev-franja
+# a <=620) lo pusieron en 0 creyendo que el marco «sumaba» el
+# suyo, pero héroe y marco son el MISMO elemento: el relleno se
+# reemplazó, no se sumó, y el kicker nacía cortado al borde.
+# La clase: toda tarjeta (hero / seccion-marco) cuyos hijos
+# directos son texto debe tener padding horizontal efectivo
+# > 0 a <=620. Se calcula la cascada simplificada de la casa
+# (selectores de un solo compuesto de clases, especificidad y
+# orden de las hojas enlazadas) sobre cada superficie.
+# NOTA DE ESTRUCTURA: esta clase destapó que el print/exit del
+# cuerpo principal vivía ANTES de las clases 9-14 y las dejaba
+# muertas; el veredicto vuelve a imprimirse al final del archivo.
+def _c15_reglas(css):
+    css = sin_comentarios(css)
+    zonas = []
+    for m in re.finditer(r"@media[^{]*max-width:\s*620px[^{]*\{", css):
+        ini = m.end(); prof = 1; i = ini
+        while i < len(css) and prof:
+            prof += {"{": 1, "}": -1}.get(css[i], 0); i += 1
+        zonas.append((m.start(), i))
+    fuera = []
+    for m in re.finditer(r"@media[^{]*\{", css):
+        ini = m.end(); prof = 1; i = ini
+        while i < len(css) and prof:
+            prof += {"{": 1, "}": -1}.get(css[i], 0); i += 1
+        if not any(a <= m.start() < b for a, b in zonas):
+            fuera.append((m.start(), i))
+    out = []
+    for m in re.finditer(r"([^{}@]+)\{([^{}]*)\}", css):
+        if any(a <= m.start() < b for a, b in fuera): continue
+        en620 = any(a <= m.start() < b for a, b in zonas)
+        for parte in m.group(1).split(","):
+            sel = " ".join(parte.split())
+            if sel: out.append((sel, m.group(2), en620))
+    return out
+
+def _c15_padding_inline(decl):
+    val = None
+    for d in decl.split(";"):
+        if ":" not in d: continue
+        k, v = d.split(":", 1); k = k.strip(); v = v.strip()
+        if k == "padding":
+            partes = v.split()
+            if len(partes) == 1: val = partes[0]
+            elif len(partes) in (2, 3): val = partes[1]
+            elif len(partes) >= 4: val = partes[1]
+        elif k in ("padding-inline", "padding-left", "padding-right"):
+            val = v.split()[0]
+    return val
+
+def _c15_es_cero(v):
+    return v is not None and re.fullmatch(r"0(\.0+)?(px|rem|em|%)?", v) is not None
+
+for _p15, _h15 in sorted(_PAGINAS.items()):
+    _css15 = []
+    for _href in re.findall(r'href="([^"]+\.css)(?:\?[^"]*)?"', _h15):
+        _ruta = _href
+        while _ruta.startswith("../"): _ruta = _ruta[3:]
+        if _ruta.startswith("/"): _ruta = _ruta[1:]
+        _t = leer(_ruta)
+        if _t: _css15.append(_t)
+    for _st in re.findall(r"<style[^>]*>(.*?)</style>", _h15, re.S):
+        _css15.append(_st)
+    _reglas15 = []
+    for _hoja in _css15:
+        _reglas15.extend(_c15_reglas(_hoja))
+    for _m15 in re.finditer(r'<(section|div|article|header)[^>]*class="([^"]*)"', _h15):
+        _clases = _m15.group(2).split()
+        if "seccion-marco" not in _clases and "hero" not in _clases: continue
+        _resto = _h15[_m15.end():_m15.end()+700]
+        _txt = re.search(r"<(p|h[1-4])\b", _resto)
+        _cont = re.search(r"<(div|section|article)\b", _resto)
+        if not _txt or (_cont and _cont.start() < _txt.start()): continue
+        _gan = None; _esp = -1
+        for _i, (_sel, _decl, _e620) in enumerate(_reglas15):
+            if " " in _sel or ">" in _sel or "+" in _sel or "~" in _sel: continue
+            _mm = re.fullmatch(r"([a-z0-9]*)?((?:\.[a-zA-Z0-9_-]+)+)", _sel)
+            if not _mm: continue
+            if _mm.group(1) and _mm.group(1) != _m15.group(1): continue
+            _cls = re.findall(r"\.([a-zA-Z0-9_-]+)", _mm.group(2))
+            if not all(c in _clases for c in _cls): continue
+            _v = _c15_padding_inline(_decl)
+            if _v is None: continue
+            _e = len(_cls) * 10 + (1 if _mm.group(1) else 0)
+            if _e >= _esp: _esp = _e; _gan = _v
+        if _gan is not None and _c15_es_cero(_gan):
+            critico(_p15, "tarjeta-sin-relleno",
+                    f"tarjeta {' '.join(_clases)} con padding horizontal efectivo 0 a <=620: su texto nace pegado al borde")
+
+print(f"check-movil: {len(SUPERFICIES)} superficies · {len(fallos)} fallos")
+for sup, clase, msg in fallos:
+    print(f"  CRÍTICO [{sup} · {clase}]: {msg}")
+sys.exit(1 if fallos else 0)

@@ -112,7 +112,7 @@ html[data-tema="oscuro"] .ev-card-flecha { color: #E8A0A8; }
      ocupaba media pantalla de huecos. A su contenido, con el
      criterio del módulo compacto de PASÓ ASÍ. La especificidad
      .hero.ev-franja gana a .hero y a .seccion-marco a todo ancho. */
-  .hero.ev-franja { padding: .95rem 0 .85rem; }
+  .hero.ev-franja { padding: .95rem 1.35rem .85rem; }
   .hero.ev-franja h1 { font-size: 1.5rem; line-height: 1.1; margin: .4rem 0 .3rem; max-width: none; }
   .hero.ev-franja .lede { font-size: 1.02rem; line-height: 1.45; margin-top: .2rem; }
   .hero.ev-franja .ev-generado { margin-top: .5rem; }
@@ -132,9 +132,15 @@ html[data-tema="oscuro"] .ev-card-flecha { color: #E8A0A8; }
 
 /* E4, segunda vuelta (21 dic 2026, re-verificación en dispositivo):
    el héroe seguía en ~325px en el iPhone — el marco y el héroe
-   sumaban sus dos rellenos. A ≤620 el conjunto se aprieta. */
+   sumaban sus dos rellenos. A ≤620 el conjunto se aprieta.
+   CORRECCIÓN (21 dic, hallazgo del dueño): el relleno NO se sumaba
+   — héroe y marco son el MISMO elemento y estas reglas lo
+   REEMPLAZABAN, dejando el horizontal en 0: el texto nacía pegado
+   al borde. El vertical se aprieta; el horizontal vuelve al del
+   marco (1.35rem). La clase queda bajo la puerta
+   «tarjeta-sin-relleno» de check-movil. */
 @media (max-width: 620px) {
-  .hero.ev-franja { padding: .55rem 0 .5rem; }
+  .hero.ev-franja { padding: .55rem 1.35rem .5rem; }
   .ev-franja.seccion-marco { padding-top: .65rem; padding-bottom: .65rem; }
   .hero.ev-franja h1 { font-size: 1.35rem; margin: .3rem 0 .25rem; }
   .hero.ev-franja .lede { margin-top: .15rem; }
