@@ -67,3 +67,12 @@ html[data-tema="oscuro"] .radar-tab.activa{color:#2A1216}
 .radar-casa a{color:#F5EFE0;text-decoration:none;font-weight:600;opacity:.92}
 .radar-casa a:hover{text-decoration:underline;opacity:1}
 .radar-casa-activo{font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+/* Bloque «Pide tu lugar» (22 dic 2026): el catálogo de MI RADAR
+   crece on demand; la petición entra por el formulario de contacto
+   de la casa (tipo «Un lugar para Mi Radar») y se activa en menos
+   de 24 horas. Reusa los tokens del bloque de correo. */
+.radar-pedir form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:end}
+.radar-pedir-mensaje{flex:1 1 100%}
+.radar-pedir-alt{margin:.8rem 0 0}
+.radar-pedir-alt a{color:var(--acento);font-weight:700}

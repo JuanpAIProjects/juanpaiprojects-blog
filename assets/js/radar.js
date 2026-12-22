@@ -275,6 +275,33 @@
   }
   correoForm();
 
+  // Formulario «Pide tu lugar»: la petición entra por el formulario
+  // de contacto de la casa con el tipo «Un lugar para Mi Radar»
+  // (campo oculto), que la bandeja diaria lee y enruta a activación
+  // en menos de 24 horas.
+  function pedirForm() {
+    var form = document.querySelector("[data-radar-pedir-form]");
+    if (!form) return;
+    var estado = form.querySelector("[data-radar-pedir-estado]");
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var en = document.documentElement.getAttribute("data-lang") === "en";
+      var datos = new URLSearchParams(new FormData(form)).toString();
+      fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: datos })
+        .then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          estado.textContent = en ? "Got it! Your places go live in under 24 hours; we will confirm by email."
+                                  : "¡Recibido! Tus lugares quedan activos en menos de 24 horas; te confirmamos por correo.";
+          form.reset();
+        })
+        .catch(function () {
+          estado.textContent = en ? "It could not be sent. Try again in a moment."
+                                  : "No se pudo enviar. Inténtalo de nuevo en un momento.";
+        });
+    });
+  }
+  pedirForm();
+
   document.querySelectorAll("[data-radar]").forEach(arrancar);
   // Al cambiar el idioma, el radar se repinta: ventanas nativas EN
   // en las escalas grandes y titulo_en (con puerta) en las locales.

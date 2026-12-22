@@ -21,7 +21,7 @@
 <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=117"></noscript>
 <link rel="preload" as="style" href="assets/css/idioma.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="assets/css/idioma.css?v=4"></noscript>
-<link rel="stylesheet" href="assets/css/radar.css?v=4">
+<link rel="stylesheet" href="assets/css/radar.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ico-periodico" viewBox="0 0 24 24">
@@ -135,6 +135,27 @@
           <p class="radar-correo-estado" data-radar-correo-estado role="status"></p>
         </form>
       </div>
+      <div class="radar-correo radar-pedir">
+        <h2 class="radar-correo-tit"><span class="lg-es">¿No está tu ciudad o tu estado?</span><span class="lg-en">Is your city or state not here?</span></h2>
+        <p class="radar-correo-txt"><span class="lg-es">Pídelo aquí mismo: dinos cuáles <strong>3 lugares</strong> quieres y en <strong>menos de 24 horas</strong> quedan activos. Desde ese momento los ves en esta página o te suscribes arriba y te llegan cada mañana por correo. Sumar un lugar cuesta casi nada, así que el catálogo crece a pedido: si tu lugar no está, lo sumamos para ti y para todos los que lo busquen después.</span><span class="lg-en">Ask for it right here: tell us which <strong>3 places</strong> you want and in <strong>under 24 hours</strong> they go live. From then on you can see them on this page or subscribe above and get them every morning by email. Adding a place costs almost nothing, so the catalog grows on request: if your place is missing, we add it for you and for everyone who looks for it later.</span></p>
+        <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-radar-pedir-form>
+          <input type="hidden" name="form-name" value="contacto">
+          <input type="hidden" name="tipo" value="Un lugar para Mi Radar">
+          <p hidden><label>No llenar: <input name="bot-field"></label></p>
+          <label class="radar-correo-campo"><span class="lg-es">Tu nombre</span><span class="lg-en">Your name</span>
+            <input type="text" name="nombre" required autocomplete="name" placeholder="Tu nombre">
+          </label>
+          <label class="radar-correo-campo"><span class="lg-es">Tu correo</span><span class="lg-en">Your email</span>
+            <input type="email" name="correo" required autocomplete="email" placeholder="nombre@correo.com">
+          </label>
+          <label class="radar-correo-campo radar-pedir-mensaje"><span class="lg-es">Los lugares que quiero</span><span class="lg-en">The places I want</span>
+            <input type="text" name="mensaje" required placeholder="Ej.: mi ciudad, mi estado y…">
+          </label>
+          <button type="submit" class="radar-correo-btn"><span class="lg-es">Pedir mis lugares</span><span class="lg-en">Request my places</span></button>
+          <p class="radar-correo-estado" data-radar-pedir-estado role="status"></p>
+        </form>
+        <p class="radar-correo-txt radar-pedir-alt"><span class="lg-es">¿Prefieres Instagram? Escríbenos también por ahí cuáles quieres: </span><span class="lg-en">Prefer Instagram? Message us there with the places you want: </span><a href="https://www.instagram.com/juanpaiprojects/" target="_blank" rel="noopener">@juanpaiprojects</a></p>
+      </div>
     </div>
   </section>
 </main>
@@ -183,7 +204,7 @@
 <script defer src="assets/js/main.js?v=112"></script>
 <script defer src="assets/js/tema.js?v=8"></script>
 <script defer src="assets/js/idioma.js?v=25"></script>
-<script defer src="assets/js/radar.js?v=3"></script>
+<script defer src="assets/js/radar.js?v=4"></script>
 <script defer src="assets/js/prefetch.js?v=1"></script>
 <script defer src="assets/js/buscador.js?v=3"></script>
 <script defer src="assets/js/novedades.js?v=16"></script>

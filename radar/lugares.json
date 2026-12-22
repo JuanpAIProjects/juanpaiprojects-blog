@@ -1,6 +1,6 @@
 {
  "version": 2,
- "actualizado": "2026-12-19",
+ "actualizado": "2026-12-22",
  "nota": "Catálogo de datos de MI RADAR: sumar un lugar = sumar una entrada aquí. Tipos: ciudad, estado, pais, zona, continente, mundo. fuentes_locales se suma a la lista blanca nacional solo para ese lugar; consulta_en alimenta las ventanas nativas en inglés de las escalas grandes; hispano=true marca los países cuyos titulares nacen en español (traducción por script con puerta).",
  "max_por_lector": 3,
  "lugares": [
@@ -424,6 +424,22 @@
    "alias": [
     "Lupita Cuautle"
    ]
+  },
+  {
+   "id": "san-martin-texmelucan",
+   "nombre": "San Martín Texmelucan",
+   "tipo": "ciudad",
+   "estado": "Puebla",
+   "poblacion": 155738,
+   "consulta": "\"San Martín Texmelucan\" Puebla",
+   "fuentes_locales": [
+    "municipiospuebla.mx",
+    "e-consulta.com",
+    "diariocambio.com.mx",
+    "oem.com.mx",
+    "elpopular.mx"
+   ],
+   "nombre_en": "San Martin Texmelucan"
   },
   {
    "id": "san-pedro-cholula",
