@@ -1,282 +1,283 @@
 {
- "generado": "2026-12-21",
- "hora": "21:23",
- "sesion": "2026-12-21",
- "mercadosCerrados": true,
- "rotulo": "Última sesión cerrada: 2026-12-21",
+ "generado": "2026-12-22",
+ "hora": "14:31",
+ "sesion": "2026-12-22",
+ "mercadosCerrados": false,
+ "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-22",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
  "puerta": "10 empresas con noticia verificada del día; 39 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "RBLX",
-   "nombre": "Roblox Corporation",
-   "precio": 78.08,
-   "variacion_dia_pct": 8.67,
-   "volumen": 19840600,
-   "volumen_promedio_20d": 11323700,
-   "volumen_relativo": 1.75,
+   "simbolo": "IREN",
+   "nombre": "IREN Limited",
+   "precio": 12.22,
+   "variacion_dia_pct": -9.48,
+   "volumen": 63122780,
+   "volumen_promedio_20d": 78895385,
+   "volumen_relativo": 0.8,
    "sparkline": [
-    71.65,
-    69.46,
-    71.48,
-    71.85,
-    78.08
+    12.29,
+    13.19,
+    14.18,
+    13.5,
+    12.22
    ],
-   "score": 52.6,
+   "score": 59.06,
    "listas": [
-    "day_gainers"
+    "most_actives",
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Sube 8.67% en la sesión, con volumen de 1.8× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPRlhQcGQ3dVJvRUd4alVOeXVxTDlDSlA4WVh6ajNITURLNWJta2NIRTFaQTFHM2NpRXJiUmhEam9LVDFhWDFOMEJ3NUk3czBJMGtsN2dUMUJ2Y0U4cXdTZXNWQmdlM3d5MjkxZnNFWlltUlQyRGZzRkxESHdXT1Z6VEhFMEFzUGlYNWxva3BlZw?oc=5"
+    "texto": "Recortó su guía de resultados y la acción lo resintió en la sesión. Cae 9.48% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "TIKR.com",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQdTBpZDdFVmZsR0xzSFpXT01DLTBEd29hVGxrSFR3OHhJWnRNc1B1ODdYZkZoQUZSZXBXVV9jMHVrYTFsdW9nTjBVcHpmSkZQRFNVcnk3TWh6ZEU0bDJuTTU3SmVLa01xWmhmQ3JBclpfbjZYZGZvWDNXc2ZpNjRYT01lMEp4TmxRaEliSWVtR1JVNllEQWJzMjJHRlpUX19XOFVuLTBFekxNQQ?oc=5"
    },
-   "que_hace": "Roblox Corporation: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
   },
   {
    "rango": 2,
-   "simbolo": "BBWI",
-   "nombre": "Bath & Body Works, Inc.",
-   "precio": 13.92,
-   "variacion_dia_pct": -7.32,
-   "volumen": 11989500,
-   "volumen_promedio_20d": 7377747,
-   "volumen_relativo": 1.63,
+   "simbolo": "ONDS",
+   "nombre": "Ondas Inc.",
+   "precio": 4.7605,
+   "variacion_dia_pct": -7.56,
+   "volumen": 33385413,
+   "volumen_promedio_20d": 38420910,
+   "volumen_relativo": 0.87,
    "sparkline": [
-    14.95,
-    14.77,
-    14.37,
-    15.02,
-    13.92
+    3.73,
+    4.22,
+    4.68,
+    5.15,
+    4.7605
    ],
-   "score": 47.67,
+   "score": 53.47,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 7.32% en la sesión, con volumen de 1.6× su promedio de 20 días.",
-    "fuente": "Quiver Quantitative",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNSnVjR0MwbTdFRThubDV3U1AtYXk3Q2dvZTlBZ3NBV29xRUVJUTJCMHVydnNoMzhSSTM5WEtyYTc1cUx0YVRERmNyUEh3LU9UX0h5ZlNaSk9aMTFkUk5xQzFzUEQydVRTblhjdU9QWHNaQi1iSElsQnlkSlpMUFRJVkgzN3hVT2R6bVZRYmxTOGZHWlVEak1VNWJOd3hGWEw1N2dCRlpUR0J3SXVBQkFtTmFJejlwZjA?oc=5"
+    "texto": "Motorola Solutions vs Ondas: 2 Counter-Drone Contract Wins, 2 Very Different Plays - Yahoo Finance",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRjc1WXJMalktcExpdk8wS3Z6RGgzaDRpcVBXbS1kZ2NsWUNrY2ZqdWJDX19PYmg4VThLSjNhSnlDX3pZWGdaeFZCRTZJczFCeFByVlBoYkRwN0ZYcXpxZ2U1bjhaaThZU29GQU53OUFnTVBSaFBmcEhvTzVIWVdHdU4yQktQLTlnUGNvQUtwYTRodjZLMTI1SGVR?oc=5"
    },
-   "que_hace": "Bath & Body Works, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Ondas Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 3,
-   "simbolo": "XPEV",
-   "nombre": "XPeng Inc.",
-   "precio": 10.08,
-   "variacion_dia_pct": 7.81,
-   "volumen": 13445400,
-   "volumen_promedio_20d": 9950705,
-   "volumen_relativo": 1.35,
+   "simbolo": "VSNT",
+   "nombre": "Versant Media Group, Inc.",
+   "precio": 41.01,
+   "variacion_dia_pct": 4.27,
+   "volumen": 2745927,
+   "volumen_promedio_20d": 1955660,
+   "volumen_relativo": 1.4,
    "sparkline": [
-    8.91,
-    8.62,
-    8.82,
-    9.35,
-    10.08
+    36.49,
+    36.39,
+    37.19,
+    39.33,
+    41.01
    ],
-   "score": 45.12,
+   "score": 43.9,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 7.81% en la sesión, con volumen de 1.4× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMU1tNnZadFBaUzZPYWZHbnMyek8wX2NkY3JsZGx4cTR6bHllSktCYlVRWF9Cbjd1MTFRWVFHX0FZNGRLeDRqRThNUU9DemZLV1B3NHFJVHY1UVhmSXZqTTRPUDR4N20yenMwRFhMX3p0YUFNVThrRHo2MnV2UW9Iem1sdWd0MDg?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 4.27% en la sesión, con volumen de 1.4× su promedio de 20 días.",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbl91YS01NElqdV9hNWh4anRjbF8wdlZmcWprWkdYWHJrMl9fR0ZENllGdDctLWtfWDIyajFLWTFaMXZKOHU2OE5rUjNXWkRfa2U0ZkZQU0NBMklEb2FHYWtOVEt2R1FjeUdXOGxRT1JFeUV2Q3JQMGNaaFpwQmxfZjFfeXhVNEZodlRZRTZZOXZNbmYzeWZwUC1MUVNRMjFDd3JZbzBUNjdPVFB6?oc=5"
    },
-   "que_hace": "Fabricante chino de autos eléctricos con fuerte apuesta en conducción autónoma."
+   "que_hace": "Versant Media Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 4,
-   "simbolo": "HAS",
-   "nombre": "Hasbro, Inc.",
-   "precio": 105.07,
-   "variacion_dia_pct": -6.5,
-   "volumen": 4785800,
-   "volumen_promedio_20d": 2797526,
-   "volumen_relativo": 1.71,
+   "simbolo": "TSEM",
+   "nombre": "Tower Semiconductor Ltd.",
+   "precio": 133.52,
+   "variacion_dia_pct": -8.8,
+   "volumen": 1739014,
+   "volumen_promedio_20d": 2413130,
+   "volumen_relativo": 0.72,
    "sparkline": [
-    116.12,
-    117.9,
-    115.15,
-    112.37,
-    105.07
+    137.1,
+    150.73,
+    146.83,
+    146.41,
+    133.52
    ],
-   "score": 44.15,
+   "score": 43.63,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 6.50% en la sesión, con volumen de 1.7× su promedio de 20 días.",
-    "fuente": "24/7 Wall St.",
-    "url": "https://news.google.com/rss/articles/CBMiqwJBVV95cUxOUHUzbGtEZ0RyTUlHYlZFT1dtUTJVU1BPdEVPNTJ3TFFXOEgtbUY5d2dFVHhVa0E4N3QzR2gzeEpTVUtkSXdkOEowRi1aMHpHclJTTWlXeXhrX2xGM1N4TThISnBMNmN4S3dLRGprUFhyVkUzZXYxd3VOQm5vZ1RsbGp0aXNuaDVMeDlpbWdvU0VLSFVRMkYxR29HbEpHY05KTGo5ZXRvQi1Ia0RDaGcxVTNULTg3andaWUlyNy1nZTVobFUtdjNIQWRxT0hCOXo3Xy1CVFdpSUMtVmN1V1YwcGVIVFhLaXlFSVlQamJoNG9icTJBdHhuT2o1YThoX2VGNkgtc0MxMEJxRUxyRU1hUHZDZUNJR1QzUWF5dFJqTzJRNkJLdGhjVWIzaw?oc=5"
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 8.80% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRldoaVVTM1IwZ0tIcHB3eGRoaWRDaUhTdzdIbFk2eHZPZUJ1a3B6T1I5MjZzZXZEVURzc0VpeE5mdGtyRVdNMGRiQXROU2xrY0ZneFRpc0s2aEpqZzdmMnJwaFJWd3ZZcy1pNXRPb2ZNbi1GODVtRExYM29RRzFxVktCRkZERGNHREVpX0tYQmhGTEl2NlZ6ejhn?oc=5"
    },
-   "que_hace": "Hasbro, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Tower Semiconductor Ltd.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 5,
-   "simbolo": "APLD",
-   "nombre": "Applied Digital Corporation",
-   "precio": 11.38,
-   "variacion_dia_pct": -7.25,
-   "volumen": 30125900,
-   "volumen_promedio_20d": 29662700,
-   "volumen_relativo": 1.02,
+   "simbolo": "GRAB",
+   "nombre": "Grab Holdings Limited",
+   "precio": 2.745,
+   "variacion_dia_pct": 2.04,
+   "volumen": 61828168,
+   "volumen_promedio_20d": 70555790,
+   "volumen_relativo": 0.88,
    "sparkline": [
-    10.37,
-    11.0,
-    11.58,
-    12.27,
-    11.38
+    2.67,
+    2.69,
+    2.72,
+    2.69,
+    2.745
    ],
-   "score": 42.03,
+   "score": 42.45,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 7.25% en la sesión, con volumen de 1.0× su promedio de 20 días.",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYVFKc19Fc2EwcHlSMUwtdkRHdnhTTDRhYTVqdFFsbzlWZFVULXBFNmhfNW9panhGaWpvaWViYXFlelQxZ1E0RTZ6RU95VG9qYnBTcWt3eHZ6RmF5cE5FNDNNZGs2WVBHdDBMNHJZbVhKT1lWbWoyT1VGU0hUc1NqREhoWnFlTHZPNTFqX3kxWjNBeXdBbk9OWnFQaF9KQ1ZPZzJEdEF4RjZUODQwaEk2RGR0RQ?oc=5"
+    "texto": "Grab Holdings Limited Rises 2% Today - StocksToTrade",
+    "fuente": "StocksToTrade",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE43V19pX0xKTXpUWndWdkhpUWhNLUtDa1FJY0dCdFJzTkdnQW9femZTeWdwV2Z0UjZuazNEOTVpMVR1ckk4SXc4c3VjRS1EZEkyY29fYkI5d2hTOHlVQjZtWGdrdlZxU3RqaGZvdm45Nk1TdmZFLUtyOFotLXQwR1U?oc=5"
    },
-   "que_hace": "Applied Digital Corporation: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Grab Holdings Limited: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 6,
-   "simbolo": "PFE",
-   "nombre": "Pfizer Inc.",
-   "precio": 26.11,
-   "variacion_dia_pct": 1.24,
-   "volumen": 41415600,
-   "volumen_promedio_20d": 38780658,
-   "volumen_relativo": 1.07,
+   "simbolo": "BEKE",
+   "nombre": "KE Holdings Inc.",
+   "precio": 19.035,
+   "variacion_dia_pct": 5.63,
+   "volumen": 3831441,
+   "volumen_promedio_20d": 4387060,
+   "volumen_relativo": 0.87,
    "sparkline": [
-    26.59,
-    25.5,
-    26.01,
-    25.79,
-    26.11
+    18.41,
+    18.09,
+    18.1,
+    18.02,
+    19.035
    ],
-   "score": 36.49,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 1.24% en la sesión, con volumen de 1.1× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUm14c1B2Vlp0Nm9oZEF0M2FOTEVpU2d2ZkExMm9janBYVk9wOFVKSHMtTndtM0JlREJYVktZcVV2OWkyQWVvV25OTmo2ZjAyOS1EajZQZjZwaTIxUEJjRFRrQks2bEFpc28wcmpiQWRBSkVfc1BEaVpsdmJRUVNFZzd6czg2c2szVGRGenJB?oc=5"
-   },
-   "que_hace": "Pfizer Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
-   "simbolo": "SPCX",
-   "nombre": "Space Exploration Technologies Corp.",
-   "precio": 151.77,
-   "variacion_dia_pct": -1.45,
-   "volumen": 96906700,
-   "volumen_promedio_20d": 116547537,
-   "volumen_relativo": 0.83,
-   "sparkline": [
-    149.25,
-    147.21,
-    152.41,
-    154.0,
-    151.77
-   ],
-   "score": 35.05,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 1.45% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "Kalkine",
-    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPM3VPdEdwZzFPU2xHOXBhdFdnSWQyOVNyWGQ4Y2VSazRTRVBCWUctejBTR2FKRlVWbllGVkNJM0dIaW5VVWFaRHI2UzhKc2tZWHFQUE1iQWt4RHdkdGd5OEFiNndOS1ZSX2ZZMExDTlVVNzAyaGNBT1d2U3poVVNGakZSdktfYVg0MU05TnoxRHF1Zmd3NERCN2M1UWtHejFaUHhMeFZNTE1OZFlaRlRkb3pmaG1ZUlRNY2ZfR1NXdF9sanV4a3h1b3dkZWR1THM4?oc=5"
-   },
-   "que_hace": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink)."
-  },
-  {
-   "rango": 8,
-   "simbolo": "GAP",
-   "nombre": "The Gap, Inc.",
-   "precio": 18.98,
-   "variacion_dia_pct": -5.57,
-   "volumen": 7147600,
-   "volumen_promedio_20d": 6962005,
-   "volumen_relativo": 1.03,
-   "sparkline": [
-    19.48,
-    19.85,
-    19.76,
-    20.1,
-    18.98
-   ],
-   "score": 34.78,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 5.57% en la sesión, con volumen de 1.0× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNYk5BX3NkaHB4TjRoMDhpZEdESUdfRmlYMnhxVDFONEdhNW9jWUdoaExueHNDZWNfOHRBc05iYmljMG44VkRZdG9EQnBPbnRpYzBCckU0d1BWMWRwcXJ0d0VUOGVKZnBVNGhBN0xDbzloOXgxSHBWd0pTSWQxUjNGbEduYTBGTXVaRWxBdk5NcjBtS0tlUnhoTA?oc=5"
-   },
-   "que_hace": "The Gap, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 9,
-   "simbolo": "CIFR",
-   "nombre": "Cipher Digital Inc.",
-   "precio": 7.35,
-   "variacion_dia_pct": -6.25,
-   "volumen": 35839400,
-   "volumen_promedio_20d": 51134495,
-   "volumen_relativo": 0.7,
-   "sparkline": [
-    6.28,
-    6.59,
-    7.44,
-    7.84,
-    7.35
-   ],
-   "score": 34.22,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 6.25% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQYVFKc19Fc2EwcHlSMUwtdkRHdnhTTDRhYTVqdFFsbzlWZFVULXBFNmhfNW9panhGaWpvaWViYXFlelQxZ1E0RTZ6RU95VG9qYnBTcWt3eHZ6RmF5cE5FNDNNZGs2WVBHdDBMNHJZbVhKT1lWbWoyT1VGU0hUc1NqREhoWnFlTHZPNTFqX3kxWjNBeXdBbk9OWnFQaF9KQ1ZPZzJEdEF4RjZUODQwaEk2RGR0RQ?oc=5"
-   },
-   "que_hace": "Cipher Digital Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 10,
-   "simbolo": "PRAX",
-   "nombre": "Praxis Precision Medicines, Inc.",
-   "precio": 339.62,
-   "variacion_dia_pct": 8.09,
-   "volumen": 961000,
-   "volumen_promedio_20d": 809474,
-   "volumen_relativo": 1.19,
-   "sparkline": [
-    388.65,
-    355.35,
-    361.55,
-    314.19,
-    339.62
-   ],
-   "score": 33.33,
+   "score": 41.43,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 8.09% en la sesión, con volumen de 1.2× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYzVhLTAwRERkNHVwdm5oUTdhU1IxMk53dEpQWE1kbFBIT2psbFJ6c0ZxczIyN0dmcTBfSzVUcm9KLUZwR0tsYzc2VnA5QjFRYXBYdnFJak1yMThYOFpiZ1JHRkNQVUpibDdBQkV5TVZPZGlUMTRjeUFYS3lVQnVVN1dYbkN0aW5MU0pSdDJTbXlqNV9hYlE?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 5.63% en la sesión, con volumen de 0.9× su promedio de 20 días.",
+    "fuente": "kalkine.ca",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaHlXRUR3TkZHX0lfTUc1T2ltd1hXVDNMUmU0Y0l3LTh1TTBFX3R0RlVVRTI4bS1YTzdxSWRJQmFGR1hIdHJpXzlzWnpkN2FQWWpJaHBhZjlUa3VTRklQNHVyanl5dnA3bkgtWlZZR1JPQkJKQ3VQLXVCOTlEbEFfR3Q4M3FsOUFxY2hyVEYwdU0wQW55QmhuY1ZjMm1oM3RDN0JSbFpjS3hoYTJSbThtRHVQVWJwUUFRbk1tci1sS3l0Z25scVJHclY0aHZBWk9hUXo2QVRrYw?oc=5"
    },
-   "que_hace": "Praxis Precision Medicines, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "KE Holdings Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "TER",
+   "nombre": "Teradyne, Inc.",
+   "precio": 223.115,
+   "variacion_dia_pct": -8.68,
+   "volumen": 1871024,
+   "volumen_promedio_20d": 3485740,
+   "volumen_relativo": 0.54,
+   "sparkline": [
+    237.69,
+    255.2,
+    245.48,
+    244.31,
+    223.115
+   ],
+   "score": 39.43,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 8.68% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "fuente": "TradingKey",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNS3ZGa1lNSmlVYmFqRFhkSFIwWjMxa0xSR3RCc2JKM3BFY1VGU0RWM2VPTHUxRE94VHN6MmxOME53U05aS0wyel9qWUVodl9WZl9rS0dwR1I0SkpPSmM4VmJUcWxoNC13RVpqbkNkVkpwenl0d011TG9FYTJsUktmdFhrSEN3T3VIUnc?oc=5"
+   },
+   "que_hace": "Teradyne, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "BBD",
+   "nombre": "Banco Bradesco S.A.",
+   "precio": 2.475,
+   "variacion_dia_pct": -1.39,
+   "volumen": 39390608,
+   "volumen_promedio_20d": 47570100,
+   "volumen_relativo": 0.83,
+   "sparkline": [
+    2.39,
+    2.47,
+    2.47,
+    2.51,
+    2.475
+   ],
+   "score": 38.49,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 1.39% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "scanx.trade · 21/12",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSlo5ZTQtRXVpSXJHeXl0d0QyUlJUM0JRaXpIbFJtQVRkYmFmQnpBclZNVXpsUWZIbmU0TnpNM3pCQ0dEMzBmTVZCQjBoU3BVcU1CNnV5YWR6WVphMUpmNkhOeDE2enJoVkswc0JkSEtOWFFIZlM4S3Y0ald1N1RiTENhSUNXRTZMNk1iZ2ZfY3NycEFpSzhzY1BCY09lZXA1RnZmcnZCMllGVDNlYmVfSGJFS3lLNjd3YnZtN0pNbFAwd3otVXh4STdR?oc=5"
+   },
+   "que_hace": "Banco Bradesco S.A.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 9,
+   "simbolo": "TREX",
+   "nombre": "Trex Company, Inc.",
+   "precio": 51.22,
+   "variacion_dia_pct": 5.5,
+   "volumen": 1434822,
+   "volumen_promedio_20d": 1639095,
+   "volumen_relativo": 0.88,
+   "sparkline": [
+    48.63,
+    48.33,
+    48.94,
+    48.55,
+    51.22
+   ],
+   "score": 37.93,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 5.50% en la sesión, con volumen de 0.9× su promedio de 20 días.",
+    "fuente": "Quantisnow",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOUTlBUUVMNXk1RC1KNzlSdmdPRFoxU0hxMEx6MUN6SHNYa3F0dWhqVEUyaldabVYwOTJDekZmSFFYQTR0Mmh1Y1N4eFcxdWZhWWdmamFQNUEyaVFWM2VkVDRXS29aYTFxLWc0Q0dlXzg2Ym9TSFBPekJjczZoSV9Oa0xON1M5LUJsbEw1SnNfSHdaR2VyV3RR?oc=5"
+   },
+   "que_hace": "Trex Company, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 10,
+   "simbolo": "SOFI",
+   "nombre": "SoFi Technologies, Inc.",
+   "precio": 12.955,
+   "variacion_dia_pct": -0.8,
+   "volumen": 34069148,
+   "volumen_promedio_20d": 54573440,
+   "volumen_relativo": 0.62,
+   "sparkline": [
+    11.98,
+    12.61,
+    13.13,
+    13.06,
+    12.955
+   ],
+   "score": 32.36,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 0.80% en la sesión, con volumen de 0.6× su promedio de 20 días.",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWElJenkxMTdLOFhISmdvYmxhXzZmZnFvbEJsVGhXaXQ4Ujl6RlBtVUtMTFMyc09rWEtYTldrM1pNTDlpOWdoZWk1ZTd3OWtkNzAtZlNIdllXRThHY2FTM0xVVzc0QzhrazI3WnZpZ2VxZ2JwcjEtRG1Ia2xoVWc5QnJValU2azR1?oc=5"
+   },
+   "que_hace": "Es un banco digital y fintech de préstamos, cuentas e inversión desde una sola app."
   }
  ]
 }
