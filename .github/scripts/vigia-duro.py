@@ -191,9 +191,15 @@ def main():
         else:
             superficies["ultima-hora"] = {"estado": "OK", "fecha": uh.get("fecha")}
     else:
+        # Sin breaking de hoy: el archivo queda con su fecha vieja
+        # y NO se disfraza — los pintores (banda y héroe, en main.js
+        # y en el pintor temprano de index) solo lo pintan si
+        # fecha == hoy, verificado en su código el 22 dic. Aquí
+        # queda como AVISO nombrado, no como OK silencioso.
         superficies["ultima-hora"] = {
-            "estado": "OK", "fecha": uh.get("fecha"),
-            "detalle": "sin breaking de hoy (archivo por evento; el pintor solo lo pinta si es de hoy)"}
+            "estado": "AVISO", "fecha": uh.get("fecha"),
+            "detalle": (f"sin breaking de hoy; el último es del {uh.get('fecha')} y los pintores "
+                        "no lo pintan (guarda por fecha); si hubiera uno de hoy, pasaría la vara de temas")}
 
     # ---- MI RADAR (excepción: su barra es verificar/rotar/no reciclar)
     radar = {"estado": "OK"}
