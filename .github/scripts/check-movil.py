@@ -383,9 +383,16 @@ for _p12, _h12 in sorted(_PAGINAS.items()):
 # ---- clase 13: rejillas disfrazadas de carril (Y3/Y4, patrón
 # S1/X4) — pf-grid y la lista del archivo son rejillas/listas
 # verticales; con carril-h recortan tarjetas en el borde.
+# Los abanicos de universo/index y opera/como-opera son RIELES por
+# registro (#97 de qc-visible: sin carril-h la serie se apila en
+# muro): quedan fuera de esta clase. El de universo/ediciones no
+# tiene riel registrado ni rejilla propia y sí queda cubierto.
+_RAILES_97 = {"universo/index.html", "opera/como-opera.html"}
 for _p13, _h13 in sorted(_PAGINAS.items()):
-    if "pf-grid carril-h" in _h13 or "herr-rejilla carril-h" in _h13 or "abanico carril-h" in _h13:
+    if "pf-grid carril-h" in _h13 or "herr-rejilla carril-h" in _h13:
         critico(_p13, "rejilla-carril", "una rejilla lleva carril-h: recorta tarjetas en el borde")
+    elif "abanico carril-h" in _h13 and _p13 not in _RAILES_97:
+        critico(_p13, "rejilla-carril", "un abanico lleva carril-h sin ser riel registrado: recorta tarjetas en el borde")
 _m13 = leer("assets/js/main.js") or ""
 if "lista-posts carril-h" in _m13:
     critico("portada", "rejilla-carril", "el pintor del archivo emite la lista de mes como carril")
