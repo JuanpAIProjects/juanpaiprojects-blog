@@ -1,0 +1,38 @@
+{
+ "pareja": {
+  "lugar": "san-pedro-cholula",
+  "industria": "mineria",
+  "clave": "san-pedro-cholula::mineria"
+ },
+ "lugar": {
+  "id": "san-pedro-cholula",
+  "nombre": "San Pedro Cholula",
+  "nombre_en": "San Pedro Cholula",
+  "tipo": "ciudad",
+  "estado": "Puebla"
+ },
+ "industria": {
+  "id": "mineria",
+  "nombre": "Minería",
+  "nombre_en": "Mining"
+ },
+ "generado": "2026-12-22 08:52 CST",
+ "corrio": true,
+ "ventanas": {
+  "hoy": [],
+  "semana": [],
+  "mes": []
+ },
+ "intento": {
+  "consulta": "\"San Pedro Cholula\" Puebla (minería OR mineria OR mina OR minera OR minero OR extracción de litio)",
+  "items_leidos": 2,
+  "errores": [],
+  "ronda_sitios": 3,
+  "minimos": {
+   "hoy": 0,
+   "semana": 0,
+   "mes": 0
+  },
+  "candidatos_industria": []
+ }
+}
