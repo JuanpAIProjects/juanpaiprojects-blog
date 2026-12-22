@@ -1,4 +1,4 @@
-/* CASAS EN CARRIL — home híbrida v3 (22 dic 2026, corrección tras
+/* CASAS EN CARRIL — home híbrida v4 (22 dic 2026, corrección tras
    la captura de Juanpa en su iPhone)
    v1 repetía en el carril de JUANPERIODICO las últimas 6 piezas —
    las mismas que el lector acababa de ver en el hojeo de arriba:
@@ -52,7 +52,8 @@
   var SECCIONES_E = [
     { url: "/nota-del-dia", k_es: "Sección de cada mañana", k_en: "Every-morning section", t_es: "La nota del día", t_en: "The day's note", d_es: "Dato, ¿sabías?, efeméride, la palabra del día y EL RETO: la pausa que cierra el periódico.", d_en: "Fact, did-you-know, anniversary, the word of the day and THE CHALLENGE: the pause that closes the paper." },
     { url: "/mi-radar.html", k_es: "Sección", k_en: "Section", t_es: "Mi Radar", t_en: "My Radar", d_es: "Tus lugares, vigilados: solo piezas verificadas de tus ciudades, estados o países.", d_en: "Your places, watched: only verified pieces from your cities, states or countries." },
-    { url: "/preguntale", k_es: "Sección", k_en: "Section", t_es: "PREGÚNTALE", t_en: "ASK IT", d_es: "Pregunta lo que sea: la respuesta sale solo del archivo publicado, con su cita.", d_en: "Ask anything: the answer comes only from the published archive, with its citation." }
+    { url: "/preguntale", k_es: "Sección", k_en: "Section", t_es: "PREGÚNTALE", t_en: "ASK IT", d_es: "Pregunta lo que sea: la respuesta sale solo del archivo publicado, con su cita.", d_en: "Ask anything: the answer comes only from the published archive, with its citation." },
+    { url: "/paso-asi", k_es: "Serie · PASÓ ASÍ", k_en: "Series · PASÓ ASÍ", t_es: "Todos los episodios", t_en: "Every episode", d_es: "La serie completa en su página: cada historia, con su video arriba y el texto completo.", d_en: "The full series on its own page: every story, video up top and the full text." }
   ];
 
   function esc(s) {
@@ -85,6 +86,22 @@
     var el = document.getElementById("ch-carril-e");
     if (!el) return;
     var cards = [];
+    if (posts && posts.length) {
+      var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+      var horaMX = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date());
+      var ultimo = null;
+      for (var q = 0; q < posts.length; q++) {
+        var pp = posts[q];
+        if (!pp || pp.serie !== "PASÓ ASÍ") continue;
+        var est = String(pp.estreno || pp.fecha || "");
+        if (est < hoyMX || (est === hoyMX && horaMX >= "19:30")) { ultimo = pp; break; }
+      }
+      if (ultimo) cards.push(tarjeta({
+        url: "/" + String(ultimo.url || "").replace(/^\//, ""),
+        k_es: "Serie · PASÓ ASÍ", t_es: ultimo.titulo || "", d_es: ultimo.resumen || "",
+        meta: [ultimo.fecha, ultimo.lectura].filter(Boolean).join(" · ")
+      }));
+    }
     if (posts && posts.length) {
       var previa = null, cierre = null;
       for (var n = 0; n < posts.length; n++) {
