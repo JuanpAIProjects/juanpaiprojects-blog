@@ -188,7 +188,7 @@
     }
     return '<ul class="radar-lista">' + piezas.map(piezaHTML).join("") + "</ul>";
   }
-  function tarjetaHTML(lugar, datos, t, ventanaInicial, industriaId, entidadId) {
+  function tarjetaHTML(lugar, datos, t, ventanaInicial, industriaId, entidadId, entrada) {
     var tituloLugar = (lugar ? lugar.nombre : "") +
       (industriaId ? (lugar ? " · " : "") + nombreIndustria(industriaId) : "") +
       (entidadId ? ((lugar || industriaId) ? " · " : "") + nombreEntidad(entidadId) : "");
@@ -206,7 +206,7 @@
         '<p class="radar-ventana-tit">' + esc(nombres[k]) + " " + esc(tituloLugar) + "</p>" +
         ventanaHTML(k, v[k], tituloLugar, vacios[k]) + "</div>";
     }).join("");
-    return '<article class="radar-tarjeta" data-lugar="' + esc(lugar.id) + '">' +
+    return '<article class="radar-tarjeta" data-lugar="' + esc(entrada || (lugar ? lugar.id : "")) + '">' +
       '<header class="radar-tarjeta-cab"><h3>' + esc(tituloLugar) + "</h3>" +
       '<span class="radar-tipo">' + esc(entidadId ? nombreEntidad(entidadId) : (industriaId ? nombreIndustria(industriaId) : etiquetaTipo(lugar))) + "</span></header>" +
       '<div class="radar-tabs" role="tablist">' + tabs + "</div>" + paneles + "</article>";
@@ -237,7 +237,7 @@
     if (rejilla) {
       rejilla.innerHTML = lugares.map(function (l, i) {
         var pr = partirEntrada(ids[i]);
-        return tarjetaHTML(l, datosPorId[ids[i]], t, "hoy", pr.industria, pr.entidad);
+        return tarjetaHTML(l, datosPorId[ids[i]], t, "hoy", pr.industria, pr.entidad, ids[i]);
       }).join("");
       rejilla.querySelectorAll(".radar-tarjeta").forEach(function (tar) {
         tar.querySelectorAll(".radar-tab").forEach(function (tab) {
