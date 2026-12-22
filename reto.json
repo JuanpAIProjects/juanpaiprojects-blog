@@ -1,47 +1,47 @@
 {
- "actualizado": "2026-12-21T06:40:00-06:00",
+ "actualizado": "2026-12-22T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-20",
-  "pregunta_es": "Si inviertes $1,000 al 8% anual y no lo tocas, ¿cuánto tienes en 10 años?",
-  "pregunta_en": "If you invest $1,000 at 8% a year and never touch it, how much do you have in 10 years?",
-  "tema_es": "El interés compuesto premia al que espera",
-  "tema_en": "Compound interest rewards those who wait",
+  "fecha": "2026-12-21",
+  "pregunta_es": "Compras una acción en $100, cae 20% un día y al siguiente sube 20%. ¿En cuánto queda?",
+  "pregunta_en": "You buy a stock at $100, it falls 20% one day and rises 20% the next. Where does it end up?",
+  "tema_es": "Bajar y subir no se cancelan",
+  "tema_en": "Down and up do not cancel out",
   "opciones": [
    {
-    "es": "$2,159 — el 8% se suma sobre un saldo que ya creció",
-    "en": "$2,159 — the 8% lands on a balance that already grew"
+    "es": "$100 — lo que bajó, lo recuperó",
+    "en": "$100 — what it lost, it got back"
    },
    {
-    "es": "$1,800 — 8% por 10 años suma 80%",
-    "en": "$1,800 — 8% times 10 years adds up to 80%"
+    "es": "$96 — la subida rinde sobre un precio ya menor",
+    "en": "$96 — the rise earns on an already lower price"
    },
    {
-    "es": "$1,080 — solo gana el primer año",
-    "en": "$1,080 — it only earns the first year"
+    "es": "$104 — la subida gana por cuatro",
+    "en": "$104 — the rise wins by four"
    }
   ],
-  "correcta": 0,
-  "explicacion_es": "El 8% no se suma diez veces sobre los mismos $1,000: cada año rinde sobre un saldo que ya creció. $1,000 multiplicado por 1.08 diez veces seguidas deja $2,159: más del doble sin mover un dedo.",
-  "explicacion_en": "The 8% does not land ten times on the same $1,000: each year it earns on a balance that already grew. $1,000 times 1.08 ten times in a row leaves $2,159: more than double without lifting a finger."
+  "correcta": 1,
+  "explicacion_es": "El segundo año no rinde solo sobre los $10,000: rinde sobre $10,800, porque lo ganado el primer año ya es parte del saldo. $10,000 por 1.08 dos veces seguidas deja $11,664, no los $11,600 del interés simple.",
+  "explicacion_en": "The second year does not earn only on the $10,000: it earns on $10,800, because the first year's gains are already part of the balance. $10,000 times 1.08 twice in a row leaves $11,664, not the $11,600 of simple interest."
  },
- "fecha": "2026-12-21",
+ "fecha": "2026-12-22",
  "hoy": {
-  "pregunta_es": "Si inviertes $10,000 a un rendimiento de 8% anual durante 2 años, reinvirtiendo lo ganado, ¿cuánto tienes al final?",
-  "pregunta_en": "If you invest $10,000 at an 8% annual return for 2 years, reinvesting the gains, how much do you have at the end?",
-  "tema_es": "El interés compuesto, a tu favor",
-  "tema_en": "Compound interest, working for you",
+  "pregunta_es": "Compras una acción en $100, cae 20% un día y al siguiente sube 20%. ¿En cuánto queda?",
+  "pregunta_en": "You buy a stock at $100, it falls 20% one day and rises 20% the next. Where does it end up?",
+  "tema_es": "Bajar y subir no se cancelan",
+  "tema_en": "Down and up do not cancel out",
   "opciones": [
    {
-    "es": "$11,600 — 8% por 2 años suma 16%",
-    "en": "$11,600 — 8% times 2 years adds up to 16%"
+    "es": "$100 — lo que bajó, lo recuperó",
+    "en": "$100 — what it lost, it got back"
    },
    {
-    "es": "$11,664 — el segundo año también rinde sobre lo ganado",
-    "en": "$11,664 — the second year also earns on the gains"
+    "es": "$96 — la subida rinde sobre un precio ya menor",
+    "en": "$96 — the rise earns on an already lower price"
    },
    {
-    "es": "$10,800 — solo rinde el primer año",
-    "en": "$10,800 — only the first year earns"
+    "es": "$104 — la subida gana por cuatro",
+    "en": "$104 — the rise wins by four"
    }
   ]
  },
