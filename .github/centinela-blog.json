@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-22T18:43:47Z",
- "hora_mx": "2026-12-22 12:43",
+ "actualizado": "2026-12-22T19:25:53Z",
+ "hora_mx": "2026-12-22 13:25",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
@@ -12,7 +12,7 @@
    "ultima-hora.json sin breaking nuevo hace 5 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-21)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 6 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -67,7 +67,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 129,
+   "urls": 130,
    "sin_archivo": [
     "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
    ]
@@ -88,12 +88,13 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 6,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 5,
@@ -128,7 +129,7 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 12
+   "hora_mx": 13
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -140,7 +141,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 160
+   "paginas": 161
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
