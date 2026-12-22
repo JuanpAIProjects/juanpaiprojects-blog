@@ -117,7 +117,7 @@ def bloque(man):
         if not grupo:
             continue
         partes.append(f'<h2 class="piso-titulo conoce-casa">{casa}</h2>')
-        partes.append('<div class="pf-grid carril-h">')
+        partes.append('<div class="pf-grid">')
         partes.extend(tarjeta(f) for f in grupo)
         partes.append('</div>')
     partes.append("<!--CONOCE:FIN-->")
@@ -149,7 +149,7 @@ def bloque_guia(man):
         if not grupo:
             continue
         partes.append(f'<h2 class="piso-titulo conoce-casa">{casa}</h2>')
-        partes.append('<div class="pf-grid carril-h">')
+        partes.append('<div class="pf-grid">')
         partes.extend(entrada_guia(f) for f in grupo)
         partes.append('</div>')
     partes.append("<!--GUIA:FIN-->")
