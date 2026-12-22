@@ -890,13 +890,22 @@
     [/^JUANPANALISIS — el examen de empresas, a pedido \| JuanpAI Projects$/g, "JUANPANALISIS — the company exam, on request | JuanpAI Projects"],
     // A4-g (21 dic 2026, tanda 7): la cola de la frase del
     // «no dice» quedó fuera de A4-f: nodo completo.
-    [/^:\s*mide la calidad del negocio, no si la acción está barata o cara\. Una empresa excelente puede cotizar cara, y eso lo decides tú con el precio en la mano\.\s*$/g, ": it measures the quality of the business, not whether the stock is cheap or expensive. An excellent company can trade expensive, and that is your call, with the price in hand."]
+    [/^:\s*mide la calidad del negocio, no si la acción está barata o cara\. Una empresa excelente puede cotizar cara, y eso lo decides tú con el precio en la mano\.\s*$/g, ": it measures the quality of the business, not whether the stock is cheap or expensive. An excellent company can trade expensive, and that is your call, with the price in hand."],
+    // E8-1 (21 dic 2026): el párrafo de moneda de /opera/cotiza,
+    // reescrito sin contradicción (la primera fila de su tabla es
+    // la app, en MXN) y con su espejo EN, que no tenía.
+    [/^\s*Esto es lo que hay, con su precio fijo\. Toca y caes en la tarjeta exacta\. La app a tu medida se paga en pesos \(MXN\); todo lo demás va en dólares \(USD\), idéntico en Fiverr y aquí\.\s*$/g, "This is what's on offer, at a fixed price. Tap and you land on the exact card. The custom app is paid in pesos (MXN); everything else is in dollars (USD), identical on Fiverr and here."]
   ];
   function actual() {
     try {
       var v = localStorage.getItem("jp-lang");
       if (v === "es" || v === "en") return v;
     } catch (e) {}
+    // E8-2 (21 dic 2026): sin preferencia guardada, la ruta
+    // manda como default — quien cae en una dirección /en/
+    // (p. ej. el 404 bajo /en/) ve inglés; la preferencia
+    // guardada y el interruptor siguen mandando sobre la ruta.
+    if (/^\/en(\/|$)/.test(location.pathname || "")) return "en";
     var nav = (navigator.language || "es").toLowerCase();
     return nav.indexOf("en") === 0 ? "en" : "es";
   }
