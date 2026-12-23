@@ -123,6 +123,13 @@
    "recibo": {
     "modo": "existencia"
    }
+  },
+  {
+   "clase": "sección del hojeo recortada en escritorio y tarjetas estiradas: la altura del carril queda fijada a otra página cuando el lector llega por scroll nativo (trackpad/rueda/teclado de Mac) y las rejillas igualan cada tarjeta a la más alta",
+   "puerta": ".github/scripts/check-formato-editorial.py",
+   "recibo": {
+    "modo": "existencia"
+   }
   }
  ]
 }

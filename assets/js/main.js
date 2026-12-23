@@ -126,14 +126,60 @@
     // suave el cambio al hojear; ResizeObserver sigue el contenido
     // que pinta tarde (mercados/actualizaciones) sin saltos mudos.
     var activa = 0;
+    var irAHasta = 0;
     function ajustarAlto() {
       var p = paginas[activa];
-      if (p && p.offsetHeight > 0) hojeo.style.height = p.offsetHeight + "px";
+      if (!p) return;
+      // scrollHeight además de offsetHeight: si el contenido de la
+      // página activa rebasa su caja (el overflow-y:hidden del hojeo
+      // la recorta), la medida buena es la del contenido, no la de
+      // la caja recortada — si no, el recorte se perpetúa solo.
+      var alto = Math.max(p.offsetHeight, p.scrollHeight || 0);
+      if (alto > 0) hojeo.style.height = alto + "px";
     }
     if (window.ResizeObserver) {
       var ro = new ResizeObserver(function () { ajustarAlto(); });
       for (var j = 0; j < paginas.length; j++) ro.observe(paginas[j]);
     }
+    // MUTACIONES (23 dic 2026): los pintores asíncronos (Mi Radar,
+    // mercados, Hoy en…, el reto) cambian el contenido de una página
+    // sin que su caja cambie de tamaño en el mismo instante; sin esta
+    // escucha, la altura quedaba fijada a la medición anterior.
+    if (window.MutationObserver) {
+      var moPendiente = false;
+      var mo = new MutationObserver(function () {
+        if (moPendiente) return; moPendiente = true;
+        requestAnimationFrame(function () { moPendiente = false; ajustarAlto(); });
+      });
+      mo.observe(hojeo, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
+    }
+    // RECONCILIACIÓN D13 (23 dic 2026, captura de Juanpa en su Mac):
+    // en escritorio el lector llega a otra página por scroll NATIVO
+    // del carril (trackpad, rueda, teclado), sin pasar por irA:
+    // «activa» se quedaba en la página anterior — el contador decía
+    // «Página 1» viendo Mi Radar y la altura quedaba fijada a la del
+    // Post, recortando las tarjetas del radar a la mitad. Esta
+    // escucha reconcilia SOLO cuando el scroll del PROPIO hojeo ya
+    // asentó en una página (snap) y fuera de la ventana de irA: los
+    // carriles internos no mueven el scrollLeft del hojeo (su
+    // overscroll los contiene), así que un toque interior jamás
+    // mueve el contador — el miedo original de D12 sigue imposible
+    // por construcción. Puertas: check-movil (D13) y
+    // check-formato-editorial (v4.2).
+    var recTimer = null;
+    function reconciliarHojeo() {
+      if (Date.now() < irAHasta) return;
+      var w = hojeo.clientWidth || 1;
+      var n = Math.round(hojeo.scrollLeft / w);
+      if (n < 0) n = 0; if (n > paginas.length - 1) n = paginas.length - 1;
+      if (Math.abs(hojeo.scrollLeft - n * w) > 2) return;
+      if (n !== activa) { activa = n; pintarContador(); }
+      ajustarAlto();
+    }
+    hojeo.addEventListener("scroll", function () {
+      if (recTimer) clearTimeout(recTimer);
+      recTimer = setTimeout(reconciliarHojeo, 140);
+    }, { passive: true });
     window.addEventListener("resize", ajustarAlto);
     ajustarAlto();
     // CONTROLES DEL HOJEO (15 dic 2026, auditoría en vivo): en
@@ -147,6 +193,7 @@
       // gesto). Ningún toque interior llama a irA: ningún toque
       // interior puede mover el número, por construcción.
       activa = i;
+      irAHasta = Date.now() + 750;
       pintarContador();
       ajustarAlto();
       hojeo.scrollTo({ left: i * hojeo.clientWidth, behavior: "smooth" });

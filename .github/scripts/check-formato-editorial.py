@@ -548,6 +548,36 @@ if main_js.exists():
         if mala in js:
             hallazgos.append(f"assets/js/main.js: un pintor emite un kicker con el prefijo de casa «{mala}» (v4: el kicker es solo la sección)")
 
+# ---------- Altura del hojeo y tarjetas estiradas (v4.2, 23 dic 2026) ----------
+# Captura de Juanpa en su Mac: Mi Radar recortado a la mitad en
+# escritorio (en el teléfono se veía bien). Causa raíz: el lector de
+# escritorio llega a la página 2 por scroll NATIVO del carril
+# (trackpad/rueda/teclado), sin pasar por irA: «activa» quedaba en la
+# página 1 y la altura del hojeo, fijada a la del Post, recortaba el
+# radar (overflow-y:hidden); y las rejillas de tarjetas estiraban
+# cada tarjeta a la altura de la más alta de su fila. La puerta
+# exige las piezas del arreglo, por nombre:
+if main_js.exists():
+    _ini_h = js.find('var hojeo = document.getElementById("hojeo")')
+    _fin_h = js.find("CAPÍTULOS HOJEABLES")
+    _seg_h = js[_ini_h:_fin_h] if _ini_h >= 0 and _fin_h > _ini_h else ""
+    if "function reconciliarHojeo()" not in _seg_h:
+        hallazgos.append("assets/js/main.js · hojeo: SIN reconciliación con el scroll real (reconciliarHojeo): el scroll nativo de escritorio (trackpad/rueda/teclado) deja «activa» en otra página y su altura recorta la visible — la clase del recorte de Mi Radar en la Mac (23 dic 2026)")
+    if "MutationObserver" not in _seg_h:
+        hallazgos.append("assets/js/main.js · hojeo: SIN MutationObserver: un pintor asíncrono (Mi Radar, mercados) puede cambiar el contenido de una página sin re-medir la altura del carril")
+    if "Math.max(p.offsetHeight, p.scrollHeight" not in _seg_h:
+        hallazgos.append("assets/js/main.js · hojeo: ajustarAlto no mide el contenido (scrollHeight): si la caja ya recortó, offsetHeight miente y el recorte se perpetúa")
+_radar_css_p = ROOT / "assets/css/radar.css"
+if _radar_css_p.exists():
+    _rc = _radar_css_p.read_text(encoding="utf-8")
+    if not re.search(r"\.radar-rejilla\{[^}]*align-items:start", _rc):
+        hallazgos.append("assets/css/radar.css: .radar-rejilla sin «align-items:start»: las tarjetas del radar se estiran a la altura de la más alta (huecos y estirones en escritorio, 23 dic 2026)")
+_idx_h = ROOT / "index.html"
+if _idx_h.exists():
+    _ih = _idx_h.read_text(encoding="utf-8")
+    if not re.search(r"\.temas-grid\{[^}]*align-items:start", _ih):
+        hallazgos.append("index.html: .temas-grid (Hoy en…) sin «align-items:start»: los bloques se estiran a la altura del más alto de su fila (23 dic 2026)")
+
 # ---------- UNIVERSAL (v4): todo el sitio, archivo por archivo ----------
 REGISTRO_KEYFRAMES = {
     "estilos.css": {"movEntra", "navMenuIn", "orb-giro", "orb-luz", "pfIn", "selloPulso", "uh-pulso"},

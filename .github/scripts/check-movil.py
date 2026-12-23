@@ -294,13 +294,30 @@ if "hojeo-ind" in (leer("index.html") or ""):
             and re.search(r"\.datos-tabla thead th:nth-child\(4\)\s*\{[^}]*width:\s*[5-9](?:\.\d+)?rem", _cola)
             and re.search(r"\.dt-var\s*\{[^}]*white-space:\s*normal", _cola)):
         critico("portada", "tabla", "la regla efectiva (última) de la tabla no cumple D9: etiqueta que envuelve, columna de hora en rem >=5 (su botón tiene mínimo físico; en % nace cortado) y variación que envuelve (en nowrap se desborda y el botón la tapa)")
-    # D12: el contador del hojeo es función pura del scroll
-    # (round(scrollLeft/ancho)); la derivación por offsetLeft está
-    # prohibida: mentía con los toques interiores.
+    # D13 (23 dic 2026, captura de Juanpa en su Mac — sustituye la
+    # lectura cerrada de D12 sin abrir su miedo): el contador y la
+    # altura los mueve irA en la navegación deliberada, y SOLO se
+    # reconcilian con el scroll real del PROPIO hojeo cuando este
+    # asienta en una página sin pasar por irA (trackpad/rueda/
+    # teclado de escritorio: el lector veía Mi Radar con el contador
+    # en «Página 1» y la altura fijada a la del Post, que lo
+    # recortaba a la mitad). La derivación por offsetLeft sigue
+    # prohibida; las únicas asignaciones a «activa» permitidas en el
+    # bloque del hojeo son la inicial, la de irA y la de
+    # reconciliarHojeo — y un toque interior jamás mueve el
+    # scrollLeft del hojeo (los carriles internos se contienen
+    # solos), así que el miedo original de D12 sigue imposible.
     _mj = leer("assets/js/main.js") or ""
-    _ira = _mj[_mj.find("function irA(i)"):_mj.find("function irA(i)") + 700] if "function irA(i)" in _mj else ""
-    if "activa = i;" not in _ira or "contarAlAsentar" in _mj or "Math.round(sl / w)" in _mj:
-        critico("portada", "hojeo-contador", "el contador no vive solo en irA (activa = i): un toque interior podría moverlo")
+    _ini = _mj.find('var hojeo = document.getElementById("hojeo")')
+    _fin = _mj.find("CAPÍTULOS HOJEABLES")
+    _seg = _mj[_ini:_fin] if _ini >= 0 and _fin > _ini else ""
+    _asig = re.findall(r"activa\s*=\s*[^=;]+;", _seg)
+    _permitidas = {"activa = 0;", "activa = i;", "activa = n;"}
+    if ("activa = i;" not in _seg or "function reconciliarHojeo()" not in _seg
+            or "contarAlAsentar" in _mj or "Math.round(sl / w)" in _mj
+            or ".offsetLeft" in _seg
+            or any(a not in _permitidas for a in _asig)):
+        critico("portada", "hojeo-contador", "el contador del hojeo salió de sus dos únicos caminos (irA o reconciliarHojeo asentada en snap): un toque interior podría moverlo o el scroll nativo de escritorio quedó sin reconciliar (D13)")
 
 # (8) SUSCRIPCIÓN SIN SALIR DE LA PÁGINA (21 dic 2026, definición
 # del chat principal sobre E8): toda página que enlaza a
