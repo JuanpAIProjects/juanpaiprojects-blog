@@ -1205,7 +1205,23 @@
    "capacidad": "Desliza el carril de una casa y entra directo a la pieza que te importa, sin abrir el menú ni cazarla en el mapa.",
    "capacidad_en": "Slide a house's rail and jump straight to the piece you care about, without opening the menu or hunting through the map.",
    "enlace": "https://juanpaiprojects.com/#casas",
-   "verificado": "2026-12-22: portada servida con los cinco carriles bajo el hojeo del día."
+   "verificado": "2026-12-22: portada servida con los cinco carriles bajo el hojeo del día.",
+   "guia": {
+    "pasos": [
+     "Entra a la portada y hojea el periódico del día hasta el final.",
+     "Bajo el hojeo, desliza el carril de la casa que te llame: cada tarjeta es una pieza o una sección real de esa casa.",
+     "Toca una tarjeta para entrar directo a esa pieza, o toca el encabezado del carril para entrar a la casa completa."
+    ],
+    "pasos_en": [
+     "Open the front page and flip through today's paper to the end.",
+     "Below the paper, slide the rail of the house that calls you: every card is a real piece or section from that house.",
+     "Tap a card to jump straight to that piece, or tap the rail's heading to enter the full house."
+    ],
+    "limites": "Los carriles muestran solo piezas y secciones que ya existen en cada casa, con su fecha real cuando la pieza la trae. El carril de JUANPERIODICO trae sus series y secciones y no repite el hojeo que acabas de leer. Nada se inventa para rellenar: si una casa no trae novedad, su carril muestra lo esencial de siempre, rotulado así.",
+    "limites_en": "The rails only show pieces and sections that already exist in each house, with their real date when the piece carries one. The JUANPERIODICO rail brings its series and sections and does not repeat the paper you just read. Nothing is made up as filler: if a house has nothing new, its rail shows its everyday essentials, labelled as such.",
+    "ejemplo": "Terminaste el periódico y te llama la casa de los juegos: deslizas el carril de JUANPINGENIO y entras directo a su juego del día, sin abrir el menú.",
+    "ejemplo_en": "You finished the paper and the games house calls you: you slide the JUANPINGENIO rail and jump straight into its game of the day, without opening the menu."
+   }
   }
  ],
  "que_es": "Manifiesto canónico de las funciones públicas vivas de JUANPAI PROJECTS. Cada ficha se verificó como visitante contra la función viva el 20 dic 2026. Regla: ninguna función se declara lanzada sin su ficha aquí, y la ficha se actualiza en cuanto la función cambia.",
