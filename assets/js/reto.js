@@ -191,7 +191,10 @@
       salvada: "Tu comodín salvó tu racha hoy: perdiste un día y no pasó nada.",
       rota: "Tu racha de {n} días terminó — hoy empieza otra. Sin regaños: toca jugar.",
       anioTitulo: "Tu año en el periódico", anioDesc: "Tus números de EL RETO, en una tarjeta lista para compartir. Se crea en tu navegador: tus datos no salen de tu dispositivo.",
-      anioBoton: "Crear mi tarjeta «Tu año»", anioCompartir: "Compartir", anioDescargar: "Descargar imagen",
+      anioBoton: "Crear mi tarjeta «Tu año»", anioCompartir: "Compártelo en tu historia o con tus amigos", anioDescargar: "Descargar imagen",
+      anioWhatsapp: "Compartir por WhatsApp",
+      anioPista: "En Instagram: comparte la imagen, elige «Historia» y añade ahí la pegatina de enlace con juanpaiprojects.com — desde la web la pegatina no se puede pegar sola, la pone la app.",
+      anioTextoShare: "Mi año en el periódico: juego EL RETO en juanpaiprojects.com — una pregunta dura al día. ¿Te animas a retarme?",
       anioDesde: "desde que juegas"
     },
     en: {
@@ -216,7 +219,10 @@
       salvada: "Your grace day saved your streak today: you missed a day and nothing happened.",
       rota: "Your {n}-day streak ended — a new one starts today. No scolding: just play.",
       anioTitulo: "Your year in the paper", anioDesc: "Your CHALLENGE numbers on a card ready to share. It is made in your browser: your data never leaves your device.",
-      anioBoton: "Create my “Your year” card", anioCompartir: "Share", anioDescargar: "Download image",
+      anioBoton: "Create my “Your year” card", anioCompartir: "Share it to your story or with your friends", anioDescargar: "Download image",
+      anioWhatsapp: "Share on WhatsApp",
+      anioPista: "On Instagram: share the image, choose “Story” and add the link sticker there with juanpaiprojects.com — a web page cannot attach the sticker by itself, the app does it.",
+      anioTextoShare: "My year in the paper: I play THE CHALLENGE at juanpaiprojects.com — one hard question a day. Fancy challenging me?",
       anioDesde: "since you started playing"
     }
   };
@@ -462,57 +468,125 @@
   }
 
   function generarTarjeta(est, lang, T) {
+    var logo = new Image();
+    var listo = false;
+    var arrancar = function () {
+      if (listo) return; listo = true;
+      pintarTarjeta(est, lang, T, logo && logo.complete && logo.naturalWidth ? logo : null);
+    };
+    logo.onload = arrancar;
+    logo.onerror = arrancar;
+    logo.src = "/assets/img/logo-sm.jpg";
+    setTimeout(arrancar, 1200); // si el logo tarda, la tarjeta sale sin él
+  }
+
+  function pintarTarjeta(est, lang, T, logo) {
     var W = 1080, H = 1920;
     var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
     var x = cv.getContext("2d");
     if (!x) return;
-    x.fillStyle = "#062A33"; x.fillRect(0, 0, W, H);
-    x.fillStyle = "#6B1F2A"; x.fillRect(0, 0, W, 26);
-    x.fillStyle = "#EFE6D5"; x.fillRect(0, H - 26, W, 26);
-    var crema = "#EFE6D5", suave = "#C9D8CE", acento = "#E79AAB";
+    // Fondo: degradado de la casa (teal profundo a vino), con la regla
+    // tricolor del logo (teal, verde, coral) arriba y abajo.
+    var grad = x.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#07303C"); grad.addColorStop(0.55, "#062A33"); grad.addColorStop(1, "#2A121E");
+    x.fillStyle = grad; x.fillRect(0, 0, W, H);
+    // Círculos de color de las casas (decoración, sin texto encima).
+    var circulos = [[930, 240, 300, "#1D6A4A"], [120, 1620, 260, "#6B1F2A"], [960, 1180, 170, "#0A5E73"], [80, 620, 120, "#7C5A0B"]];
+    circulos.forEach(function (c) {
+      x.globalAlpha = 0.35; x.fillStyle = c[3];
+      x.beginPath(); x.arc(c[0], c[1], c[2], 0, Math.PI * 2); x.fill();
+    });
+    x.globalAlpha = 1;
+    // Confeti determinista (puntos en los acentos claros de la casa).
+    var acentos = ["#63D199", "#DFA92E", "#6FD3E7", "#E79AAB", "#FF8A70"];
+    var semilla = 23;
+    var rnd = function () { semilla = (semilla * 1103515245 + 12345) % 2147483648; return semilla / 2147483648; };
+    for (var i = 0; i < 46; i++) {
+      x.globalAlpha = 0.5 + rnd() * 0.5;
+      x.fillStyle = acentos[i % acentos.length];
+      x.beginPath(); x.arc(40 + rnd() * (W - 80), 60 + rnd() * (H - 120), 4 + rnd() * 7, 0, Math.PI * 2); x.fill();
+    }
+    x.globalAlpha = 1;
+    // Regla tricolor (como la del blog: teal 55%, verde 84%, coral).
+    x.fillStyle = "#00343F"; x.fillRect(0, 0, W * 0.55, 22);
+    x.fillStyle = "#1D6A4A"; x.fillRect(W * 0.55, 0, W * 0.29, 22);
+    x.fillStyle = "#D73119"; x.fillRect(W * 0.84, 0, W * 0.16, 22);
+    x.fillStyle = "#00343F"; x.fillRect(0, H - 22, W * 0.55, 22);
+    x.fillStyle = "#1D6A4A"; x.fillRect(W * 0.55, H - 22, W * 0.29, 22);
+    x.fillStyle = "#D73119"; x.fillRect(W * 0.84, H - 22, W * 0.16, 22);
+
+    var crema = "#EFE6D5", suave = "#C9D8CE";
+    // Logo en pastilla redondeada + nombre de la casa.
+    var lx = 80, ly = 92, ls = 132;
+    if (logo) {
+      x.save();
+      x.beginPath();
+      var r = 30;
+      x.moveTo(lx + r, ly); x.arcTo(lx + ls, ly, lx + ls, ly + ls, r); x.arcTo(lx + ls, ly + ls, lx, ly + ls, r);
+      x.arcTo(lx, ly + ls, lx, ly, r); x.arcTo(lx, ly, lx + ls, ly, r); x.closePath();
+      x.clip(); x.drawImage(logo, lx, ly, ls, ls); x.restore();
+      x.strokeStyle = crema; x.lineWidth = 4;
+      x.beginPath(); x.roundRect ? x.roundRect(lx, ly, ls, ls, r) : x.rect(lx, ly, ls, ls); x.stroke();
+    }
     x.textAlign = "left";
-    x.fillStyle = acento;
-    x.font = "700 44px Arial, sans-serif";
-    x.fillText(lang === "en" ? "JUANPERIODICO · THE CHALLENGE" : "JUANPERIODICO · EL RETO", 80, 150);
-    x.fillStyle = crema;
-    x.font = "900 104px Arial, sans-serif";
-    var titulo = lang === "en" ? ["YOUR YEAR", "IN THE PAPER"] : ["TU AÑO EN", "EL PERIÓDICO"];
-    x.fillText(titulo[0], 80, 300); x.fillText(titulo[1], 80, 425);
+    x.fillStyle = crema; x.font = "900 52px Arial, sans-serif";
+    x.fillText("JUANPAI PROJECTS", lx + ls + 34, ly + 62);
+    x.fillStyle = "#E79AAB"; x.font = "700 38px Arial, sans-serif";
+    x.fillText(lang === "en" ? "JUANPERIODICO · THE CHALLENGE" : "JUANPERIODICO · EL RETO", lx + ls + 34, ly + 116);
+
+    x.fillStyle = crema; x.font = "900 116px Arial, sans-serif";
+    x.fillText(lang === "en" ? "YOUR YEAR" : "TU AÑO EN", 80, 400);
+    x.fillStyle = "#DFA92E";
+    x.fillText(lang === "en" ? "IN THE PAPER" : "EL PERIÓDICO", 80, 528);
     var anio = new Date().getFullYear();
     var fechas = (est.visitas || []).concat(Object.keys(est.respuestas || {}));
     fechas.sort();
     var desde = fechas.length ? fechas[0] : null;
-    x.fillStyle = suave; x.font = "400 42px Arial, sans-serif";
-    x.fillText(anio + (desde ? " · " + T.anioDesde + ": " + desde : ""), 80, 505);
+    x.fillStyle = suave; x.font = "400 40px Arial, sans-serif";
+    x.fillText(anio + (desde ? " · " + T.anioDesde + ": " + desde : ""), 80, 596);
 
     var jugados = Object.keys(est.respuestas || {}).length;
     var aciertos = 0, conResultado = 0;
     Object.keys(est.resultados || {}).forEach(function (k) { conResultado++; if (est.resultados[k]) aciertos++; });
     var filas = [];
-    filas.push([lang === "en" ? "CHALLENGES PLAYED" : "RETOS JUGADOS", String(jugados)]);
-    if (conResultado > 0) filas.push([lang === "en" ? "RIGHT ANSWERS" : "ACIERTOS", aciertos + " / " + conResultado]);
-    if ((est.mejorRacha || 0) > 0) filas.push([lang === "en" ? "BEST STREAK" : "MEJOR RACHA", (est.mejorRacha || 0) + (lang === "en" ? (est.mejorRacha === 1 ? " day" : " days") : (est.mejorRacha === 1 ? " día" : " días"))]);
-    if ((est.visitas || []).length > 0) filas.push([lang === "en" ? "DAYS VISITING" : "DÍAS VISITANDO", String(est.visitas.length)]);
-    if ((est.puntos || 0) > 0) filas.push([lang === "en" ? "POINTS" : "PUNTOS", String(est.puntos)]);
+    filas.push([lang === "en" ? "CHALLENGES PLAYED" : "RETOS JUGADOS", String(jugados), "#63D199"]);
+    if (conResultado > 0) filas.push([lang === "en" ? "RIGHT ANSWERS" : "ACIERTOS", aciertos + " / " + conResultado, "#6FD3E7"]);
+    if ((est.mejorRacha || 0) > 0) filas.push([lang === "en" ? "BEST STREAK" : "MEJOR RACHA", (est.mejorRacha || 0) + (lang === "en" ? (est.mejorRacha === 1 ? " day" : " days") : (est.mejorRacha === 1 ? " día" : " días")), "#E79AAB"]);
+    if ((est.visitas || []).length > 0) filas.push([lang === "en" ? "DAYS VISITING" : "DÍAS VISITANDO", String(est.visitas.length), "#DFA92E"]);
+    if ((est.puntos || 0) > 0) filas.push([lang === "en" ? "POINTS" : "PUNTOS", String(est.puntos), "#FF8A70"]);
     var radar = lugarRadar();
-    if (radar) filas.push(["MI RADAR", radar]);
+    if (radar) filas.push(["MI RADAR", radar, "#63D199"]);
 
-    var y = 650;
+    // Píldoras por dato: fondo crema translúcido, etiqueta en su acento
+    // (todos ≥5.7:1 sobre el fondo de la píldora, medidos por fórmula)
+    // y la cifra en crema (10.6:1).
+    var y = 668;
     filas.forEach(function (f) {
-      x.fillStyle = acento; x.font = "700 40px Arial, sans-serif";
-      x.fillText(f[0], 80, y);
-      x.fillStyle = crema; x.font = "900 88px Arial, sans-serif";
-      // Ajuste simple: si el valor es largo (un lugar), baja el tamaño.
-      if (f[1].length > 14) x.font = "900 64px Arial, sans-serif";
-      x.fillText(f[1], 80, y + 100);
-      y += 208;
+      x.fillStyle = "rgba(239,230,213,0.09)";
+      x.beginPath(); if (x.roundRect) x.roundRect(64, y, W - 128, 168, 28); else x.rect(64, y, W - 128, 168);
+      x.fill();
+      x.strokeStyle = f[2]; x.lineWidth = 3;
+      x.beginPath(); if (x.roundRect) x.roundRect(64, y, W - 128, 168, 28); else x.rect(64, y, W - 128, 168);
+      x.stroke();
+      x.fillStyle = f[2]; x.font = "700 38px Arial, sans-serif";
+      x.fillText(f[0], 104, y + 58);
+      x.fillStyle = crema; x.font = "900 84px Arial, sans-serif";
+      if (f[1].length > 14) x.font = "900 60px Arial, sans-serif";
+      x.fillText(f[1], 104, y + 140);
+      y += 192;
     });
 
     x.fillStyle = suave; x.font = "400 36px Arial, sans-serif";
-    x.fillText(lang === "en" ? "Made in your browser · your data stays with you" : "Hecha en tu navegador · tus datos se quedan contigo", 80, H - 190);
-    x.textAlign = "right";
-    x.fillStyle = crema; x.font = "900 54px Arial, sans-serif";
-    x.fillText("juanpaiprojects.com", W - 80, H - 100);
+    x.fillText(lang === "en" ? "Made in your browser · your data stays with you" : "Hecha en tu navegador · tus datos se quedan contigo", 80, H - 196);
+    // Pastilla-enlace con la marca, como la pegatina de una historia.
+    var marca = "juanpaiprojects.com";
+    x.font = "900 56px Arial, sans-serif";
+    var mw = x.measureText(marca).width + 96;
+    x.fillStyle = "#1D6A4A";
+    x.beginPath(); if (x.roundRect) x.roundRect(W - 80 - mw, H - 168, mw, 92, 46); else x.rect(W - 80 - mw, H - 168, mw, 92);
+    x.fill();
+    x.fillStyle = crema; x.textAlign = "center";
+    x.fillText(marca, W - 80 - mw / 2, H - 104);
     x.textAlign = "left";
 
     cv.toBlob(function (blob) {
@@ -528,12 +602,24 @@
         var acciones = document.createElement("div"); acciones.className = "tu-anio-acciones";
         var archivo = null;
         try { archivo = new File([blob], "tu-anio-en-el-periodico.png", { type: "image/png" }); } catch (e) {}
-        if (archivo && navigator.canShare && navigator.canShare({ files: [archivo] })) {
-          var bS = document.createElement("button");
-          bS.type = "button"; bS.className = "reto-opcion tu-anio-btn"; bS.textContent = T.anioCompartir;
-          bS.addEventListener("click", function () { navigator.share({ files: [archivo] }).catch(function () {}); });
-          acciones.appendChild(bS);
-        }
+        var bS = document.createElement("button");
+        bS.type = "button"; bS.className = "reto-opcion tu-anio-btn tu-anio-btn-principal"; bS.textContent = T.anioCompartir;
+        bS.addEventListener("click", function () {
+          if (archivo && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+            navigator.share({ files: [archivo], title: T.anioTitulo, text: T.anioTextoShare }).catch(function () {});
+          } else if (navigator.share) {
+            navigator.share({ title: T.anioTitulo, text: T.anioTextoShare, url: "https://juanpaiprojects.com" }).catch(function () {});
+          } else {
+            var a = document.createElement("a"); a.href = url; a.download = "tu-anio-en-el-periodico.png"; a.click();
+          }
+        });
+        acciones.appendChild(bS);
+        var bW = document.createElement("a");
+        bW.className = "reto-opcion tu-anio-btn tu-anio-enlace";
+        bW.href = "https://wa.me/?text=" + encodeURIComponent(T.anioTextoShare);
+        bW.target = "_blank"; bW.rel = "noopener";
+        bW.textContent = T.anioWhatsapp;
+        acciones.appendChild(bW);
         var bD = document.createElement("button");
         bD.type = "button"; bD.className = "reto-opcion tu-anio-btn"; bD.textContent = T.anioDescargar;
         bD.addEventListener("click", function () {
@@ -541,6 +627,9 @@
         });
         acciones.appendChild(bD);
         vista.appendChild(acciones);
+        var pista = document.createElement("p");
+        pista.className = "reto-nota"; pista.textContent = T.anioPista;
+        vista.appendChild(pista);
       }
     }, "image/png");
   }

@@ -161,3 +161,11 @@ html[data-tema="oscuro"] .reto-sello { color: #062A33; }
 .tu-anio-vista[hidden] { display: none; }
 .tu-anio-img { width: min(270px, 80vw); height: auto; border-radius: 12px; border: 1px solid var(--borde); }
 .tu-anio-acciones { display: grid; gap: 0.55rem; width: 100%; }
+
+/* TARJETA v2 (23 dic 2026): botón principal de compartir y enlace
+   de WhatsApp con la anatomía de las opciones del reto (mismos
+   pares medidos en la cabecera de esta hoja). */
+.tu-anio-btn-principal { background: var(--acento, var(--tinta)); border-color: var(--acento, var(--tinta)); color: var(--crema-2); font-size: 1.05rem; }
+html[data-tema="oscuro"] .tu-anio-btn-principal { color: #062A33; }
+@media (prefers-color-scheme: dark) { html[data-tema="sistema"] .tu-anio-btn-principal { color: #062A33; } }
+.tu-anio-enlace { display: block; text-decoration: none; text-align: center; }
