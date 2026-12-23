@@ -1,11 +1,10 @@
 {
- "actualizado": "2026-12-23T14:46:35Z",
- "hora_mx": "2026-12-23 08:46",
+ "actualizado": "2026-12-23T14:50:59Z",
+ "hora_mx": "2026-12-23 08:50",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
-   "MI RADAR: check-radar.py reprobó —  - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion",
-   "RSI — FALLA SIN PUERTA EJERCIDA: «Hoy en…» sirve piezas de ayer o irrelevantes (recibo .github/hoy-en-salud.json sin sello legible)"
+   "MI RADAR: check-radar.py reprobó —  - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion"
   ],
   "avisos": [
    "en-desarrollo.json en su límite de cadencia (1 d)",
@@ -20,7 +19,7 @@
  },
  "chequeos": {
   "json_validos": {
-   "total": 202,
+   "total": 205,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -164,8 +163,8 @@
    "fallos": []
   },
   "rsi": {
-   "con_puerta": 12,
-   "sin_puerta": 1
+   "con_puerta": 14,
+   "sin_puerta": 0
   }
  }
 }
