@@ -475,15 +475,15 @@
     x.font = "700 44px Arial, sans-serif";
     x.fillText(lang === "en" ? "JUANPERIODICO · THE CHALLENGE" : "JUANPERIODICO · EL RETO", 80, 150);
     x.fillStyle = crema;
-    x.font = "900 118px Arial, sans-serif";
+    x.font = "900 104px Arial, sans-serif";
     var titulo = lang === "en" ? ["YOUR YEAR", "IN THE PAPER"] : ["TU AÑO EN", "EL PERIÓDICO"];
-    x.fillText(titulo[0], 80, 310); x.fillText(titulo[1], 80, 440);
+    x.fillText(titulo[0], 80, 300); x.fillText(titulo[1], 80, 425);
     var anio = new Date().getFullYear();
     var fechas = (est.visitas || []).concat(Object.keys(est.respuestas || {}));
     fechas.sort();
     var desde = fechas.length ? fechas[0] : null;
     x.fillStyle = suave; x.font = "400 42px Arial, sans-serif";
-    x.fillText(anio + (desde ? " · " + T.anioDesde + ": " + desde : ""), 80, 520);
+    x.fillText(anio + (desde ? " · " + T.anioDesde + ": " + desde : ""), 80, 505);
 
     var jugados = Object.keys(est.respuestas || {}).length;
     var aciertos = 0, conResultado = 0;
@@ -497,19 +497,19 @@
     var radar = lugarRadar();
     if (radar) filas.push(["MI RADAR", radar]);
 
-    var y = 700;
+    var y = 650;
     filas.forEach(function (f) {
       x.fillStyle = acento; x.font = "700 40px Arial, sans-serif";
       x.fillText(f[0], 80, y);
-      x.fillStyle = crema; x.font = "900 96px Arial, sans-serif";
+      x.fillStyle = crema; x.font = "900 88px Arial, sans-serif";
       // Ajuste simple: si el valor es largo (un lugar), baja el tamaño.
       if (f[1].length > 14) x.font = "900 64px Arial, sans-serif";
-      x.fillText(f[1], 80, y + 105);
-      y += 235;
+      x.fillText(f[1], 80, y + 100);
+      y += 208;
     });
 
     x.fillStyle = suave; x.font = "400 36px Arial, sans-serif";
-    x.fillText(lang === "en" ? "Made in your browser · your data stays on your device" : "Hecha en tu navegador · tus datos no salen de tu dispositivo", 80, H - 190);
+    x.fillText(lang === "en" ? "Made in your browser · your data stays with you" : "Hecha en tu navegador · tus datos se quedan contigo", 80, H - 190);
     x.textAlign = "right";
     x.fillStyle = crema; x.font = "900 54px Arial, sans-serif";
     x.fillText("juanpaiprojects.com", W - 80, H - 100);
