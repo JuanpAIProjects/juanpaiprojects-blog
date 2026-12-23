@@ -1,11 +1,11 @@
 {
- "generado": "2026-12-22",
- "hora": "20:36",
+ "generado": "2026-12-23",
+ "hora": "03:02",
  "sesion": "2026-12-21",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-21",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "9 empresas con noticia verificada del día; 62 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 25 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
@@ -64,6 +64,60 @@
   },
   {
    "rango": 3,
+   "simbolo": "VSNT",
+   "nombre": "Versant Media Group, Inc.",
+   "precio": 39.33,
+   "variacion_dia_pct": 5.75,
+   "volumen": 2283000,
+   "volumen_promedio_20d": 1938432,
+   "volumen_relativo": 1.18,
+   "sparkline": [
+    36.32,
+    36.49,
+    36.39,
+    37.19,
+    39.33
+   ],
+   "score": 34.98,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 5.75% en la sesión, con volumen de 1.2× su promedio de 20 días.",
+    "fuente": "StockTitan",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNaDgxd091QVVUbkNxTnExR0l0XzJqbUhwbk4wMk5xd25jLUQwTFNrNnJ6SUNuVVd1Z3pucTJQTlZ2ZndiUEFXX1g2NFdhanl2OHdla3lNZ2gwQ0NkbjBlajZwOTMwNVBILTdOYk9ub09KZjdqYVZKQ0VpcVR6TG44bnQyR0hSZVRnSFU4c0RQVWJKczNPcVo0bFUzVGxKaGNIcWxJbWNxV0xTWktkNUd2YldTNUFEdlktYkVmOEVGVjMwcDZm?oc=5"
+   },
+   "que_hace": "Versant Media Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 4,
+   "simbolo": "MSTR",
+   "nombre": "Strategy Inc",
+   "precio": 57.98,
+   "variacion_dia_pct": -1.98,
+   "volumen": 28424400,
+   "volumen_promedio_20d": 37774811,
+   "volumen_relativo": 0.75,
+   "sparkline": [
+    56.76,
+    53.63,
+    58.8,
+    59.15,
+    57.98
+   ],
+   "score": 29.8,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 1.98% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "Webull",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1yd3ZWOXo4VEQzREFJWEpZanN0TE55eC00MkV0Q3kta1NHRjVEaG82RTBad0hzbnRZb0x2eDN6OFR3akFkVlY0SjZ6aVYyelRlbW16TnhXZFM?oc=5"
+   },
+   "que_hace": "Empresa de software convertida en la mayor tesorería corporativa de bitcoin del mundo."
+  },
+  {
+   "rango": 5,
    "simbolo": "INTC",
    "nombre": "Intel Corporation",
    "precio": 59.2,
@@ -83,14 +137,14 @@
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 0.68% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Sube 0.68% en la sesión, con volumen de 0.7× su promedio de 20 días.",
     "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdzk1OGNBdTJnTmdsWEFsUV9QbDBYLVJpcGY0dFI2N3dZYmFIV3pVVk55WEpRWTBTTkMzSlA0U1pFdlRiQ19YRGdOZ2pBMWFoQ1psQlNOamhrc181aTRCNVpkVUYtYjhya0xRV24wS1JuLU1sU2podnRranRYMnc2ME9VcDgyUWlTQjA1WWNLQ2ZvblR4ODBzZVljVkZpWEhDb2pSbmNR?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNcEJaMC1ZOElDMVBPU3lkd2xaNDFFVjc5SUJTVlc3NXQwWTI4a3EydTMyZVYzQVE0bnBHT2tIanBHd2d5Vy1uTkNqQ3lCLWZkMFlqeHBoNWI1bEdVOEFob21wYVdmVk51N2NWa3U0OWk5YlhlTUw1VUx0RnVKaTQxQ0ZjYjZmTTNtUVhMb19tWTZSNmNDRXMzMTV3?oc=5"
    },
    "que_hace": "Intel Corporation: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 4,
+   "rango": 6,
    "simbolo": "NU",
    "nombre": "Nu Holdings Ltd.",
    "precio": 12.87,
@@ -117,7 +171,7 @@
    "que_hace": "Nu Holdings Ltd.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 5,
+   "rango": 7,
    "simbolo": "EQT",
    "nombre": "EQT Corporation",
    "precio": 46.35,
@@ -144,7 +198,34 @@
    "que_hace": "EQT Corporation: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
+   "rango": 8,
+   "simbolo": "BBD",
+   "nombre": "Banco Bradesco S.A.",
+   "precio": 2.51,
+   "variacion_dia_pct": 1.62,
+   "volumen": 29512100,
+   "volumen_promedio_20d": 48520521,
+   "volumen_relativo": 0.61,
+   "sparkline": [
+    2.31,
+    2.39,
+    2.47,
+    2.47,
+    2.51
+   ],
+   "score": 26.69,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 1.62% en la sesión, con volumen de 0.6× su promedio de 20 días.",
+    "fuente": "Nasdaq",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOOFI1b1RnRHRJdUlSRHNlZm1VelFiMDM3LVk5YnQ3RHVFbWctYURGaDhPN0piMTZodENaVEQ2VWVxNXBPZ3dNMm1vcG00UlJGVEdIR3J1V2VVSk1lclhTVkVLZ1U3THVBel90SG03MXpyczNuc0tTMHFJajVjQl9RakZvaV9acnpYc2pSakphVUoydmxrTkFmNDRUZkRqeDlhazg4cGZR?oc=5"
+   },
+   "que_hace": "Banco Bradesco S.A.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 9,
    "simbolo": "CRWV",
    "nombre": "CoreWeave, Inc.",
    "precio": 54.86,
@@ -171,85 +252,31 @@
    "que_hace": "CoreWeave, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 7,
-   "simbolo": "GILD",
-   "nombre": "Gilead Sciences, Inc.",
-   "precio": 155.66,
-   "variacion_dia_pct": -0.57,
-   "volumen": 5759100,
-   "volumen_promedio_20d": 8370789,
+   "rango": 10,
+   "simbolo": "AAOI",
+   "nombre": "Applied Optoelectronics, Inc.",
+   "precio": 34.4,
+   "variacion_dia_pct": -2.82,
+   "volumen": 7180700,
+   "volumen_promedio_20d": 10412874,
    "volumen_relativo": 0.69,
    "sparkline": [
-    154.43,
-    155.24,
-    154.56,
-    156.56,
-    155.66
+    31.72,
+    33.25,
+    37.24,
+    35.4,
+    34.4
    ],
-   "score": 20.71,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 0.57% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "TIKR.com",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcjV2MzFOUjRzOWpLYWRVekFoMU5zZkxaSzg5ZDNtYkUxNl9MVTc1RDh4S0w0UTRCUzFNcjh5WXk3VUJtaVFRMnRjQ2RHR3JfYWdvd18zVHdiejgtZEJyTWdiZ0ltNkpQbWM4M2VWMC1ZTTBIOUtqZFRURGplMFZTMFVLS2VxRjctZWphU0lMejVWLTAzRWRpZDQ1RjF0Qi1CbUJ0N1ZtWmJoT3BRemd1UA?oc=5"
-   },
-   "que_hace": "Gilead Sciences, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 8,
-   "simbolo": "RRC",
-   "nombre": "Range Resources Corporation",
-   "precio": 45.5,
-   "variacion_dia_pct": -1.11,
-   "volumen": 3212100,
-   "volumen_promedio_20d": 4412416,
-   "volumen_relativo": 0.73,
-   "sparkline": [
-    45.44,
-    44.55,
-    44.9,
-    46.01,
-    45.5
-   ],
-   "score": 20.63,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 1.11% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPb2FsaXdONGxxeXRTQU1wY2ozRWM5VkptcEdVblZZQkVhelBpTU9WSlgzNUNRcWNJYXVhT19yd213d1VYMUhRU3B2QnE3RUtMRE1hdURleGlmNkE5YmwtM1lvbGczUHdYcFhHRWZ6SUJqMkZsdGRlREw1R2UzZmVFNVZUeG1FSVJVRlVablFQNVNLaS1vdmJSTEhZVGpLbTVWeUdQam84aUttNUhuQng1dXp3X2ozb2M4VERrbw?oc=5"
-   },
-   "que_hace": "Range Resources Corporation: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 9,
-   "simbolo": "SNPS",
-   "nombre": "Synopsys, Inc.",
-   "precio": 472.57,
-   "variacion_dia_pct": -1.73,
-   "volumen": 1351500,
-   "volumen_promedio_20d": 2245047,
-   "volumen_relativo": 0.6,
-   "sparkline": [
-    447.22,
-    451.12,
-    474.32,
-    480.88,
-    472.57
-   ],
-   "score": 16.79,
+   "score": 26.12,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 1.73% en la sesión, con volumen de 0.6× su promedio de 20 días.",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOdi1hSVhoNTdsd0F3NE5lOHlNa3pJTW0tSTQyU003d2llYmNLVFBZVXBhVVJLejJKZzBxYndUT0swR2J2ci01MmR5cFhvUkN4cllQdHVRbWVfTGFfUHR0TEpCMC1tZ2hhMjc5bXR4OHU0UjVsM192blRuZDNOWmRoTzgtdnVXcUF4VEZZU1hDWUphY01tTjhZUUNrSHJNVGRaV3J5azVMb3lmRkROQnloUHN0QU11STBPUXZNZVF5bUxNdFo1dVhFXzZCaklmbWhKQkpmUEk3UjVHaUUwU1Z5SEJ3?oc=5"
+    "texto": "Applied Optoelectronics Inc (Coinbase Tokenized Stock) - CryptoRank",
+    "fuente": "CryptoRank · 20/12",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOaEplX21JaGdGMEZwN0REMmhQUDkzRWctdDJrSFRRekJoel9jV2FOa0NqMGxNV00tRTlnZUd1VGE1N0tUSEx0aDdKTmZPN2RxamExSVB4aXJidlBfNllzT2ZERTc3VTgzbHZuNmdfVGRaWWZ3b0dIWC1JQThTbWc4dV85LWZXX2MtdWdkbA?oc=5"
    },
-   "que_hace": "Synopsys, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Applied Optoelectronics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
