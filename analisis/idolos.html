@@ -154,8 +154,9 @@
 <!-- ÍDOLOS EN VIVO (23 dic 2026): carril horizontal con UNA cifra viva
      por ídolo — Musk, Messi y Benito (Marvel queda fuera del carril
      por decisión expresa de Juanpa; sigue como miembro con sus
-     especiales abajo). Siluetas SVG originales de la casa, sin fotos
-     ni caras reales. Los datos los caza a diario el productor
+     especiales abajo). Retratos en línea originales de la casa, dibujados
+     desde fotografía de prensa: la cara de cada ídolo en trazo de tinta sobre placa crema,
+     igual en claro y en oscuro. Los datos los caza a diario el productor
      determinista .github/scripts/producir-idolos.py dentro de
      Superficies editoriales vivas y los pinta el script al pie de
      esta sección desde idolos-vivo.json (raw primero, copia local
@@ -170,8 +171,10 @@
 .idolos-carril{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .idolo-card{flex:0 0 min(78vw,300px);scroll-snap-align:start;background:var(--crema-2);border:1px solid var(--borde-suave);border-top:3px solid var(--casa-a,var(--tinta));border-radius:16px;padding:16px 16px 12px;box-sizing:border-box}
 .idolo-kicker{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--casa-a-txt,var(--tinta));margin:0 0 10px;text-align:left}
-.idolo-sil{height:92px;display:flex;align-items:flex-end;justify-content:center;color:var(--casa-a,var(--tinta));margin:0 0 10px}
-.idolo-sil svg{height:92px;width:auto;max-width:100%}
+.idolo-retrato{height:180px;background-color:#F8F3E6;border:1px solid var(--borde-suave);border-radius:12px;background-size:auto 96%;background-position:center bottom;background-repeat:no-repeat;margin:0 0 12px}
+.retrato-musk{background-image:url("/assets/img/retrato-musk.webp")}
+.retrato-messi{background-image:url("/assets/img/retrato-messi.webp")}
+.retrato-benito{background-image:url("/assets/img/retrato-benito.webp")}
 .idolo-etiqueta{font-size:.85rem;color:var(--tinta-suave);margin:0 0 2px;line-height:1.35}
 .idolo-cifra{font-family:'Archivo',sans-serif;font-size:1.72rem;font-weight:800;line-height:1.12;color:var(--tinta);margin:0 0 4px;overflow-wrap:anywhere}
 .idolo-var{font-size:.92rem;font-weight:700;margin:0 0 10px;line-height:1.35}
@@ -192,7 +195,7 @@
   <div class="idolos-carril" id="idolos-carril" role="list" aria-label="Ídolos en vivo">
     <article class="idolo-card casa-a" role="listitem" data-idolo="musk">
       <p class="idolo-kicker">Elon Musk</p>
-      <div class="idolo-sil" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="Silueta de perfil"><path d="M56 6c13 1 22 11 22 24 0 5-1 9-3 13l7 10c1 2 0 4-2 4h-6c-1 5-4 9-8 12l1 9c10 2 17 6 20 12v4H14v-4c3-7 11-11 22-13l2-13c-5-4-8-10-8-17 1-4 3-6 5-7-1-3-1-7 1-11C40 13 47 5 56 6z"/></svg></div>
+      <div class="idolo-retrato retrato-musk" role="img" aria-label="Retrato en línea de Elon Musk"></div>
       <p class="idolo-etiqueta"><span class="lg-es">Patrimonio neto de hoy</span><span class="lg-en">Net worth today</span></p>
       <p class="idolo-cifra" data-cifra>US$943,900 millones</p>
       <p class="idolo-var flat" data-var><span class="lg-es">Primera lectura — la variación nace mañana</span><span class="lg-en">First reading — the daily change starts tomorrow</span></p>
@@ -200,7 +203,7 @@
     </article>
     <article class="idolo-card casa-a" role="listitem" data-idolo="messi">
       <p class="idolo-kicker">Messi</p>
-      <div class="idolo-sil" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="Silueta de futbolista"><path d="M44 8a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM58 30l14 6-3 7-13-6-4 10 10 14 12 4-2 8-15-5c-2-1-4-2-5-4L43 52l-3 16 8 14-6 5-10-15c-1-2-1-4-1-6l4-20-8-9c-1-2-2-4-1-6l6-12c1-2 3-3 5-2l9 3 6 2z"/><circle cx="84" cy="86" r="9"/></svg></div>
+      <div class="idolo-retrato retrato-messi" role="img" aria-label="Retrato en línea de Messi"></div>
       <p class="idolo-etiqueta"><span class="lg-es">Goles oficiales de carrera</span><span class="lg-en">Official career goals</span></p>
       <p class="idolo-cifra" data-cifra>937</p>
       <p class="idolo-var flat" data-var><span class="lg-es">Primera lectura — la variación nace mañana</span><span class="lg-en">First reading — the daily change starts tomorrow</span></p>
@@ -208,7 +211,7 @@
     </article>
     <article class="idolo-card casa-a" role="listitem" data-idolo="benito">
       <p class="idolo-kicker">Benito · Bad Bunny</p>
-      <div class="idolo-sil" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="Silueta de cantante con micrófono"><path d="M50 6a11 11 0 1 1 0 22 11 11 0 0 1 0-22zM34 34c3-2 7-3 16-3s13 1 16 3l4 26h-9l-3-16v50H42V44l-3 16h-9z"/><rect x="66" y="52" width="6" height="26" rx="3" transform="rotate(24 69 65)"/><circle cx="76" cy="48" r="7"/></svg></div>
+      <div class="idolo-retrato retrato-benito" role="img" aria-label="Retrato en línea de Benito, Bad Bunny"></div>
       <p class="idolo-etiqueta"><span class="lg-es">Reproducciones totales en Spotify</span><span class="lg-en">Total Spotify streams</span></p>
       <p class="idolo-cifra" data-cifra>133,974,098,155</p>
       <p class="idolo-var flat" data-var><span class="lg-es">Primera lectura — la variación nace mañana</span><span class="lg-en">First reading — the daily change starts tomorrow</span></p>
