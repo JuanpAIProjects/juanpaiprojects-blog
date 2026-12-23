@@ -89,6 +89,8 @@
   <style>
   /* CSS CRITICO DE PORTADA (12 dic 2026, 2a pasada de rendimiento):
      lo above-the-fold de estilos.css?v=107 en linea (variables y base,
+  <link rel="preload" as="style" href="assets/css/formato-editorial.css?v=5" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/formato-editorial.css?v=5"></noscript>
      cabecera, masthead, mapa Juanp, cinta, historia principal y
      su reserva anti-CLS, en claro y en oscuro) para pintar sin esperar
      la hoja completa, que carga diferida justo despues. Las reglas son
@@ -321,16 +323,19 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 /* R3 CLS (14 dic): controles de cabecera (copia exacta de estilos.css y buscador.css: antes solo vivian en hojas diferidas y la cabecera nacia ~110px mas alta hasta que llegaban) y reserva del masthead con la racha pintada, por idioma y banda, para que #racha no mueva el heroe. */.ajustes-control{position:relative;display:inline-flex;align-items:center;order:4;flex:none}.ajustes-btn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;border:1px solid color-mix(in srgb,var(--dorado) 50%,transparent);border-radius:12px;background:color-mix(in srgb,var(--dorado) 13%,transparent);color:var(--dorado);cursor:pointer}.ajustes-btn svg{width:20px;height:20px;display:block}.ajustes-panel{position:fixed;z-index:220;display:flex;align-items:center;gap:1rem;padding:.45rem .7rem;background:var(--crema-2);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra)}.ajustes-panel[hidden]{display:none}.ajustes-panel .tema-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:transparent;color:var(--tinta-suave);cursor:pointer}.ajustes-panel .tema-btn svg{width:18px;height:18px}.ajustes-panel .tema-btn[aria-pressed="true"]{background:var(--tinta);color:var(--crema)}.buscador-lupa{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;margin-left:0;border:1px solid color-mix(in srgb,var(--verde) 45%,transparent);border-radius:12px;background:color-mix(in srgb,var(--verde) 12%,transparent);cursor:pointer;color:var(--verde);vertical-align:middle;order:3;flex:none}.buscador-lupa:hover,.buscador-lupa:focus-visible{background:var(--hover,#F4EDDB);color:var(--verde-oscuro,#144E35);outline:2px solid var(--verde,#1D6A4A);outline-offset:1px}.buscador-lupa svg{width:20px;height:20px;display:block}@media (max-width:620px){.cabecera .ajustes-control{margin-left:0}.nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}}.masthead-tag{min-height:4.75rem}html[data-lang="en"] .masthead-tag{min-height:7.2rem}@media (max-width:920px){.masthead-tag{min-height:6.35rem}html[data-lang="en"] .masthead-tag{min-height:8.8rem}}@media (max-width:620px){.masthead-tag{min-height:7.85rem}html[data-lang="en"] .masthead-tag{min-height:11.75rem}}@media (max-width:430px){.masthead-tag{min-height:9.55rem}html[data-lang="en"] .masthead-tag{min-height:13.25rem}}.lang-control{display:inline-flex;align-items:center;gap:.45rem;flex:none}.lang-btn{border:0;background:transparent;border-radius:10px;padding:.3rem;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}.lang-bandera svg{width:30px;height:22px;display:block;border-radius:4px;box-shadow:0 0 0 1px var(--borde)}.lang-btn[aria-pressed="false"]{opacity:.45}.lang-btn[aria-pressed="true"]{opacity:1}.ajustes-panel .lang-btn[aria-pressed="true"] svg{box-shadow:0 0 0 2px var(--verde)}@media (max-width:620px){.nav{flex-wrap:wrap;overflow-x:visible;overflow-y:visible;row-gap:.45rem;padding-right:0;-webkit-mask-image:none;mask-image:none}.nav a{display:inline-flex;align-items:center;min-height:44px}.nav-menu-boton{display:inline-flex;align-items:center;min-height:44px}.cabecera .tema-control{order:2;margin-left:0}.cabecera .lang-control{flex-direction:row;flex-wrap:nowrap}.cabecera .lang-btn{display:inline-flex;align-items:center;min-height:44px}.cabecera .buscador-lupa{width:44px;height:44px;margin-left:0}.nav .nov-campana{width:44px;height:44px}.cabecera.compacto .cabecera-interna{flex-wrap:nowrap}.cabecera.compacto .tema-control{order:2;margin-left:auto}.cabecera.compacto .nav{order:4;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-right:0;scrollbar-width:none;-webkit-mask-image:none;mask-image:none}.cabecera.compacto .nav::-webkit-scrollbar{display:none}.cabecera.compacto .nav-boton{order:6;margin-left:auto}html{scroll-padding-top:10rem}}</style><style>.ed-lista li,.ed-tambien-lista li{gap:0}.ed-hora{flex:none;min-width:3.6rem;margin-right:0.9rem}</style>
   <link rel="preload" as="style" href="assets/css/estilos.css?v=108" onload="this.onload=null;this.rel='stylesheet'">
   <link rel="preload" as="style" href="assets/css/idioma.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" as="style" href="assets/css/paso-asi.css?v=5" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/estilos.css?v=108">
-  <link rel="stylesheet" href="assets/css/paso-asi.css?v=4">
+    <link rel="stylesheet" href="assets/css/paso-asi.css?v=5">
   <link rel="stylesheet" href="assets/css/idioma.css?v=3"></noscript>
   <link rel="preload" as="style" href="assets/css/movimientos.css?v=9" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/movimientos.css?v=9"></noscript>
   <link rel="preload" as="style" href="assets/css/del-dia.css?v=7" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/del-dia.css?v=7"></noscript>
   <link rel="stylesheet" href="assets/css/radar.css?v=5">
-  <link rel="preload" as="style" href="assets/css/reto.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/reto.css?v=2"></noscript>
+  <link rel="preload" as="style" href="assets/css/reto.css?v=4" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/reto.css?v=4"></noscript>
+  <link rel="preload" as="style" href="assets/css/casas-carriles.css?v=1" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/casas-carriles.css?v=1"></noscript>
   <link rel="preload" as="style" href="assets/css/termometros.css?v=9" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="assets/css/termometros.css?v=9"></noscript>
   <link rel="preload" as="style" href="assets/css/fuentes.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
@@ -499,7 +504,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
       <p class="lg-en lang-honestidad">Posts and audio are published in Spanish. <a href="/en/">Money pages in English &rarr;</a></p>
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
-    </div>
 
     
 
@@ -524,7 +528,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     <div class="hojeo-ind"><button type="button" class="hojeo-flecha" id="hojeo-ant" aria-label="Página anterior">‹</button><span class="hojeo-guia"><span class="lg-es">Hojea el periódico · desliza o toca</span><span class="lg-en">Flip the paper · swipe or tap</span></span><span class="hojeo-txt"><span class="lg-es">Página <b id="hojeo-x">1</b> de <b id="hojeo-n">8</b></span><span class="lg-en">Page <b id="hojeo-x-en">1</b> of <b id="hojeo-n-en">8</b></span></span><span class="hojeo-puntos"><span class="hojeo-punto activo"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span><span class="hojeo-punto"></span></span><button type="button" class="hojeo-flecha" id="hojeo-sig" aria-label="Página siguiente">›</button></div>
     <div class="hojeo" id="hojeo"><div class="hojeo-pagina"><section class="contenedor seccion-marco acento-vino" aria-label="Historia principal">
       <article class="principal" id="principal">
-        <p class="principal-sello"><span class="principal-punto"></span><span id="principal-sello">Post del día</span><span class="principal-hora" id="principal-hora"> · miércoles 23 de diciembre</span></p>
+        <p class="seccion-kicker heroe-kicker"><span class="principal-punto"></span><span id="principal-sello">Post del día</span><span class="principal-hora" id="principal-hora"></span></p>
         <h1 class="principal-titulo" id="principal-titulo">El PCE subyacente subió a 3.4% anual, su máximo en tres años</h1>
         <p class="principal-bajada" id="principal-bajada">El PCE general bajó a 3.8% anual porque la energía cayó 4.6% en el mes, pero el subyacente — el que la Fed mira — subió a 3.4% anual, su máximo en tres años. La Fed decide el 27 de enero sin ver el dato de diciembre, que sale el 28.</p>
         <p class="principal-leer" id="principal-leer"><a class="enlace-leer" id="principal-enlace" href="/posts/2026-12-23-pce-subyacente-3-4.html">Leer el post completo →</a></p>
@@ -606,13 +610,13 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     var anuncio=!banda&&!edHoy&&!pvHoy&&horaMX<"07:00";
     var heroeTit=anuncio?"La Previa de hoy sale a más tardar a las 7:00":(banda?uhHoy.titulo:(edHoy?edUsar.titulo:(pvHoy?pvHoy.titulo:edUsar.titulo)));
     var heroeFecha=(banda||edHoy||pvHoy||anuncio||!edUsar)?hoy:edUsar.fecha;
-    var heroeSello=(banda||edHoy)?"Post del día":(pvHoy?"La Previa de hoy":(anuncio?"El día de hoy":"Lo más reciente"));
+    var heroeSello=(banda||edHoy)?"Post del día":(pvHoy?"La previa":(anuncio?"El día de hoy":"Lo más reciente"));
     var titHor=heroeTit;
-    var horaHor=" · "+larga(heroeFecha);
+    var horaHor="";
     var yaHorneado=!caja.hidden&&document.getElementById("principal-titulo").textContent===titHor&&document.getElementById("principal-hora").textContent===horaHor;
     if(!yaHorneado){
     document.getElementById("principal-sello").textContent=heroeSello;
-    document.getElementById("principal-hora").textContent=" · "+larga(heroeFecha);
+    document.getElementById("principal-hora").textContent="";
     document.getElementById("principal-titulo").textContent=heroeTit;
     var baj=banda?"":(anuncio?"La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Hoy en… y Mercados se actualizan a todas horas, el post del día trae su bitácora al día, y cada sección trae su fecha y hora.":(edHoy?(edUsar.resumen||""):(pvHoy?(pvHoy.resumen||""):(edUsar.resumen||""))));
     var bajEl=document.getElementById("principal-bajada");
@@ -689,9 +693,9 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
          Termómetro dentro del Tablero. -->
     <div class="hojeo-pagina"><section class="seccion contenedor revelar seccion-marco acento-vino" id="mi-radar" aria-label="Mi Radar">
       <div class="seccion-encabezado">
-        <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · tu radar</span><span class="lg-en">JUANPERIODICO · your radar</span></p>
-        <h2 class="seccion-titulo"><span class="lg-es">Mi Radar</span><span class="lg-en">My Radar</span></h2>
+        <h2><span class="lg-es">Mi Radar</span><span class="lg-en">My Radar</span></h2>
         <p class="seccion-desc"><span class="lg-es">Lo que pasa en <strong>tus lugares</strong>: elige hasta 3 y sigue su hoy, su semana y su mes con noticias verificadas. Sin cuentas: tu radar vive en tu dispositivo.</span><span class="lg-en">What happens in <strong>your places</strong>: pick up to 3 and follow their today, week and month with verified news. No accounts: your radar lives on your device.</span></p>
+        <p class="sello-vivo" data-radar-sello></p>
       </div>
       <div data-radar>
         <div data-radar-cab class="radar-cab"></div>
@@ -700,7 +704,8 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
       </div>
     </section></div>
     <div class="hojeo-pagina"><section class="contenedor revelar seccion-marco acento-vino" id="lo-de-ayer" aria-label="Lo de ayer">
-          <div class="seccion-encabezado"><div><p class="seccion-kicker"><span class="lg-es">El día anterior, completo</span><span class="lg-en">Yesterday, complete</span></p><h2><span class="lg-es">Lo de ayer</span><span class="lg-en">Yesterday</span></h2><span class="regla"></span><span class="mosaico-nota"><span class="lg-es">El post de ayer y las piezas de ayer, tal como salieron. Lo de hoy se cuenta dentro del post de hoy, en su bitácora.</span><span class="lg-en">Yesterday's post and yesterday's pieces, as they ran. Today's developments are told inside today's post, in its log.</span></span></div></div>
+          <div class="seccion-encabezado">
+<h2><span class="lg-es">Lo de ayer</span><span class="lg-en">Yesterday</span></h2><p class="seccion-desc"><span class="lg-es">El post de ayer y las piezas de ayer, tal como salieron. Lo de hoy se cuenta dentro del post de hoy, en su bitácora.</span><span class="lg-en">Yesterday's post and yesterday's pieces, as they ran. Today's developments are told inside today's post, in its log.</span></p></div>
       <!-- LO DE AYER (19 dic 2026, orden de Juanpa): esta página del
            hojeo era «Actualizaciones» — el registro interno del
            sistema disfrazado de río (jerga pública y cada entrada
@@ -711,7 +716,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
            (bitacora-hoy.json + bitacora.js), cortas y en lenguaje
            humano, con la puerta check-jerga-publica.py. -->
       <div class="rio-dia" id="lo-de-ayer-vivo" hidden>
-          <p class="rio-dia-sello" id="lo-de-ayer-sello"></p>
+          <p class="sello-vivo" id="lo-de-ayer-sello"></p>
           <ul class="ed-lista" id="lo-de-ayer-lista"></ul>
         </div>
     </section></div>
@@ -719,14 +724,13 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     <div class="hojeo-pagina"><section class="seccion contenedor revelar seccion-marco acento-vino" id="mosaico" hidden>
       <div class="seccion-encabezado">
         <h2><span class="lg-es">Hoy en…</span><span class="lg-en">Today in…</span></h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota">El escritorio de hoy: seis rubros, cada uno con mínimo tres piezas verificadas del día, cada una con su fuente enlazada.</span> <span class="vivo-sello" id="mosaico-sello"></span>
+        <p class="seccion-desc">El escritorio de hoy: seis rubros, cada uno con mínimo tres piezas verificadas del día, cada una con su fuente enlazada.</p> <span class="sello-vivo" id="mosaico-sello"></span>
       </div>
-      <div class="mosaico-grid" id="mosaico-grid"></div>
       <div class="temas-grid" id="temas-grid" aria-label="Escritorio Hoy en…"></div>
+      <div class="mosaico-grid" id="mosaico-grid"></div>
       <aside id="del-autor-inicio" hidden>
         <div class="da-inicio">
-          <p class="seccion-kicker"><span class="lg-es">Ídolos · especial de la semana</span><span class="lg-en">Idols · special of the week</span></p>
+          
           <p class="da-inicio-texto" id="del-autor-inicio-texto"></p>
           <a class="enlace-leer" href="/analisis/idolos">Ver el especial en Ídolos →</a>
         </div>
@@ -758,9 +762,8 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     <div class="hojeo-pagina"><section class="seccion contenedor revelar seccion-marco acento-vino" id="termometros" hidden aria-label="Termómetros del mercado">
       <div class="seccion-encabezado">
         <h2><span class="lg-es">Termómetros</span><span class="lg-en">Thermometers</span></h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota" id="termometros-sello"></span>
-        <span class="mosaico-nota"><span class="lg-es">Medidores del clima del mercado: se refrescan en cada corte del día y cada uno pinta la fecha de su dato</span><span class="lg-en">Gauges of the market mood: refreshed at every cut of the day, each showing its data date</span></span>
+        <p class="seccion-desc"><span class="lg-es">Medidores del clima del mercado: se refrescan en cada corte del día y cada uno pinta la fecha de su dato</span><span class="lg-en">Gauges of the market mood: refreshed at every cut of the day, each showing its data date</span></p>
+        <span class="sello-vivo" id="termometros-sello"></span>
       </div>
       <div class="tm-rejilla">
         <article class="tm-tarjeta" id="tm-fed" hidden>
@@ -858,12 +861,11 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 <section class="contenedor revelar seccion-marco acento-vino" aria-label="Mercados hoy" id="mercados-hoy">
       <div class="seccion-encabezado">
         <h2><span class="lg-es">Mercados hoy</span><span class="lg-en">Markets today</span></h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota"><span class="lg-es">Las cifras del día y, a un toque, el detalle</span><span class="lg-en">The day's figures, with the details one tap away</span></span> <span class="vivo-sello" id="mercado-sello"></span>
+        <p class="seccion-desc"><span class="lg-es">Las cifras del día y, a un toque, el detalle</span><span class="lg-en">The day's figures, with the details one tap away</span></p> <span class="sello-vivo" id="mercado-sello"></span>
       </div>
       <div class="sesion-reloj" id="sesion-reloj">
         <p class="sesion-reloj-linea"><span class="sesion-reloj-etq"><span class="lg-es">Sesión en Nueva York</span><span class="lg-en">New York session</span></span> <strong class="sesion-reloj-nombre" id="sesion-nombre">Calculando…</strong> <span class="sesion-reloj-detalle" id="sesion-detalle"></span></p>
-        <p class="sesion-reloj-sub" id="sesion-horas"></p>
+        <p class="seccion-meta" id="sesion-horas"></p>
         <p class="sesion-reloj-nota"><span class="lg-es">Precios del último refresco, con retraso: no son tiempo real.</span><span class="lg-en">Prices from the last refresh, delayed: not real-time.</span></p>
       </div>
       <div class="mercado" id="mercado" hidden>
@@ -893,8 +895,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 <section class="seccion contenedor revelar seccion-marco acento-vino" aria-label="Los 10 que mueven el día">
       <div class="seccion-encabezado">
         <h2><span class="lg-es">Los 10 que mueven el día</span><span class="lg-en">The 10 movers of the day</span></h2>
-        <span class="regla"></span>
-        <span class="mosaico-nota" data-movimientos-nota><span class="lg-es">Ranking por volumen relativo, movimiento del día y volumen total · Se recalcula en cada corte del día; desliza para ver las 10 y toca una tarjeta para su porqué</span><span class="lg-en">Recalculated at every cut of the day; swipe to see all 10 and tap a card for its why</span></span>
+        <p class="seccion-desc" data-movimientos-nota><span class="lg-es">Ranking por volumen relativo, movimiento del día y volumen total · Se recalcula en cada corte del día; desliza para ver las 10 y toca una tarjeta para su porqué</span><span class="lg-en">Recalculated at every cut of the day; swipe to see all 10 and tap a card for its why</span></p>
       </div>
       <div class="mv-rejilla" data-movimientos>
         <p>El ranking del día se arma con cada refresco del blog: volumen relativo contra el promedio de 20 días, movimiento del día y volumen total, con la noticia que lo explica. Si estás leyendo esto sin que la lista cargue, el dato sellado más reciente está en camino: vuelve en unos minutos.</p>
@@ -903,59 +904,108 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </section></div>
     <div class="hojeo-pagina"><section class="seccion contenedor revelar anota-compacta seccion-marco acento-vino" id="del-dia" hidden>
       <div class="seccion-encabezado">
-        <div>
-          <p class="seccion-kicker"><span class="lg-es">La pausa del día · dato, curiosidad, efeméride, frase, tip y la palabra del día · una nueva cada mañana</span><span class="lg-en">The day's pause · fact, curiosity, anniversary, quote, tip and the word of the day</span></p>
-          <h2><span class="lg-es">La nota del día</span><span class="lg-en">The day's note</span></h2>
-          <span class="regla"></span>
-        </div>
+          <h2><span class="lg-es">La nota del día</span><span class="lg-en">The day's note</span></h2><p class="seccion-desc"><span class="lg-es">Dato, curiosidad, efeméride, frase, tip y la palabra del día: una nueva cada mañana.</span><span class="lg-en">Fact, curiosity, anniversary, quote, tip and the word of the day: a new one every morning.</span></p>
+        <p class="sello-vivo" id="del-dia-sello"></p>
       </div>
-      <p class="vivo-sello" id="del-dia-sello"></p>
       <div class="dd-rejilla" id="dd-rejilla"></div>
       <p class="anota-enlace"><a class="enlace-leer" href="/nota-del-dia"><span class="lg-es">Todas las notas, día por día, en La nota del día →</span><span class="lg-en">Every note, day by day, in La nota del día →</span></a></p>
     </section>
+    </div><div class="hojeo-pagina">
+    <!-- PASÓ ASÍ, PÁGINA 9 DEL PERIÓDICO (22 dic 2026, orden de Juanpa):
+         la serie es una sección del periódico y vive como página
+         del hojeo, no como bloque suelto bajo el hojeo. -->
+    <section class="seccion contenedor revelar seccion-marco acento-vino" id="paso-asi" aria-label="PASÓ ASÍ, la serie de historias de JUANPERIODICO" hidden>
+      <div class="seccion-encabezado">
+        <h2><span class="lg-es">PASÓ ASÍ</span><span class="lg-en">THAT'S HOW IT HAPPENED</span></h2>
+        <p class="seccion-desc"><span class="lg-es">Historias reales reconstruidas paso a paso, con el mecanismo a la vista. La tarjeta es la entrada: al picarla ves el post completo del episodio, con su video y su texto.</span><span class="lg-en">True stories rebuilt step by step, mechanism in plain sight. The card is the door: tap it to read the episode's full post, video and text included.</span></p>
+      </div>
+      <div class="mosaico-grid mosa-compacto" id="paso-asi-carril"></div>
+      <p class="anota-enlace"><a class="enlace-leer" href="/paso-asi"><span class="lg-es">Ver todos los episodios →</span><span class="lg-en">See all episodes →</span></a></p>
+    </section>
+    </div>
+    <div class="hojeo-pagina">
     <!-- EL RETO (17 dic 2026): juego diario al CIERRE de la página de La nota del día (P7 del hojeo). Se pinta de reto.json, JSON vivo leído desde el repo público con respaldo local y excluido del disparador de builds (netlify.toml): actualizar el reto no paga build. La respuesta correcta de hoy NUNCA viaja en el JSON de hoy; llega mañana como «respuesta de ayer». Puntos y racha viven solo en el dispositivo (localStorage), sin cuentas ni ranking. Puerta de frescura: check-reto.py + check_reto_fresco en qc-visible — reto viejo o mal emparejado, el bloque no se pinta. -->
     <section class="seccion contenedor seccion-marco acento-vino reto" id="reto" hidden aria-label="El reto del día">
       <div class="seccion-encabezado">
-        <div>
-          <p class="seccion-kicker"><span class="lg-es">El cierre del periódico · una pregunta dura al día y la predicción de la semana</span><span class="lg-en">The paper's closer · one hard question a day and the week's prediction</span></p>
-          <h2><span class="lg-es">El reto</span><span class="lg-en">The challenge</span></h2>
-          <span class="regla"></span>
+          <h2><span class="lg-es">El reto</span><span class="lg-en">The challenge</span></h2><p class="seccion-desc"><span class="lg-es">El cierre del periódico, en colaboración con JUANPINGENIO, la casa de los juegos.</span><span class="lg-en">The paper's closer, in collaboration with JUANPINGENIO, the games house.</span></p>
         </div>
-      </div>
+      <p style="margin:.1rem 0 .4rem;"><span class="lg-es">El examen del día: las preguntas salen de lo que trajo el periódico de hoy. Si lo leíste, lo pasas.</span><span class="lg-en">The day's exam: the questions come from what today's paper brought. If you read it, you pass.</span></p>
       <div class="reto-cuerpo" id="reto-cuerpo"></div>
       <p class="reto-marcador" id="reto-marcador" hidden></p>
-    </section></div></div>
+      <div class="tu-anio" id="tu-anio" hidden></div>
+    </section>
+    </div>
+    </div>
 
         
 
-    <!-- PASÓ ASÍ (19 dic 2026): carril propio de la serie de historias
-         de historias de JUANPERIODICO, bajo la cadena del héroe (el
-         hojeo de arriba NO se toca: ni su contador ni sus páginas).
-         Lo pinta main.js (pintarPasoAsi) desde posts.json filtrando
-         serie == "PASÓ ASÍ" Y la PUERTA DE ESTRENO (corrección
-         19 dic 2026 tras la captura de Juanpa: la portada anticipaba
-         el Ep.2 de Kodak): solo episodios ESTRENADOS — fecha del
-         manifiesto (campo «estreno») a las 19:30 America/Mexico_City
-         ya pasada. Antes de eso el episodio no aparece aquí ni en
-         ningún listado público. Carril horizontal SIEMPRE (también
-         a ≤620 px, reglas en assets/css/paso-asi.css v2): tarjetas
-         horizontales en fila con snap (miniatura recortada + título
-         + fecha), jamás un muro vertical. LA SECCIÓN VIVE SIEMPRE
-         (corrección de Juanpa 19 dic 21:07): su cabecera, con el
-         horario de la serie, se ve haya o no episodios estrenados;
-         la puerta bloquea solo las tarjetas y enlaces sin estrenar
-         — sin estrenados, el carril queda vacío bajo la cabecera. -->
-    <section class="paso-asi contenedor revelar" id="paso-asi" aria-label="PASÓ ASÍ, la serie de historias de JUANPERIODICO" hidden>
-      <p class="pa-kicker"><span class="lg-es">JUANPERIODICO · Historias que no caducan · lunes, miércoles y domingo, 19:30</span><span class="lg-en">JUANPERIODICO · Stories that never expire · Mon, Wed &amp; Sun, 7:30 pm</span></p>
-      <h2><span class="lg-es">PASÓ ASÍ</span><span class="lg-en">THAT'S HOW IT HAPPENED</span></h2>
-      <p class="pa-sub"><span class="lg-es">Historias reales reconstruidas paso a paso, con el mecanismo a la vista: el video arriba y el texto completo en cada post, para que la historia se quede.</span><span class="lg-en">True stories rebuilt step by step, mechanism in plain sight: the video up top and the full text in every post.</span></p>
-      <div class="pa-carril" id="paso-asi-carril"></div>
-      <p style="margin:0;"><a class="pa-ver-todos" href="/paso-asi"><span class="lg-es">Ver todos los episodios →</span><span class="lg-en">See all episodes →</span></a></p>
+    
+
+    <!-- HOME HÍBRIDA (22 dic 2026, decisión de Juanpa): la portada viva
+         del día (héroe + hojeo, arriba) NO se toca; debajo nace el
+         escaparate de las 5 casas: un carril horizontal por casa, en
+         el color/kicker de SU casa, con sneak peek de lo que cada
+         casa ya publica. JUANPERIODICO se pinta en vivo de posts.json;
+         las demás casas enlazan solo a sus páginas reales. Carriles
+         SIEMPRE horizontales (casas-carriles.css), jamás muros.
+         Lo pinta assets/js/casas-carriles.js. -->
+    <section class="casas-hibrida contenedor revelar" id="casas" aria-label="Las cinco casas">
+      <div class="ch-espectro" aria-hidden="true"><a class="esp-e" href="#casa-e" tabindex="-1"></a><a class="esp-a" href="#casa-a" tabindex="-1"></a><a class="esp-i" href="#casa-i" tabindex="-1"></a><a class="esp-o" href="#casa-o" tabindex="-1"></a><a class="esp-u" href="#casa-u" tabindex="-1"></a></div>
+      <div class="ch-intro seccion-encabezado">
+        <p class="seccion-kicker"><span class="lg-es">LAS CINCO CASAS</span><span class="lg-en">THE FIVE HOUSES</span></p><h2><span class="lg-es">Las cinco casas, de un vistazo</span><span class="lg-en">The five houses, at a glance</span></h2>
+        <p class="seccion-desc"><span class="lg-es">Arriba leíste el día. Aquí abajo, cada casa se asoma con lo suyo: desliza cada carril y entra a la que te llame.</span><span class="lg-en">Above, you read the day. Down here, each house shows its own: slide each rail and enter the one that calls you.</span></p>
+      </div>
+
+      <div class="ch-casa casa-e" id="casa-e">
+        <div class="ch-cab">
+          <h3><a href="/"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-periodico"></use></svg>JUANPERIODICO</a></h3>
+          <span class="ch-desc"><span class="lg-es">leer el día · estás en su portada: sus series y secciones de cada día</span><span class="lg-en">read the day · you're on its front page: its everyday series and sections</span></span>
+        </div>
+        <div class="ch-carril" id="ch-carril-e" aria-label="Las series y secciones de JUANPERIODICO"></div>
+      </div>
+
+      <div class="ch-casa casa-a" id="casa-a">
+        <div class="ch-cab">
+          <h3><a href="/analisis"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-analisis"></use></svg>JUANPANALISIS</a></h3>
+          <span class="ch-desc"><span class="lg-es">analizar y decidir con datos · lo esencial de la casa</span><span class="lg-en">analyze and decide with data · the house essentials</span></span>
+          <a class="ch-entrar" href="/analisis"><span class="lg-es">Entrar a la casa →</span><span class="lg-en">Enter the house →</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-a" aria-label="Lo esencial de JUANPANALISIS"></div>
+      </div>
+
+      <div class="ch-casa casa-i" id="casa-i">
+        <div class="ch-cab">
+          <h3><a href="/ingenio"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-ingenio"></use></svg>JUANPINGENIO</a></h3>
+          <span class="ch-desc"><span class="lg-es">jugar y entrenar el criterio · lo esencial de la casa</span><span class="lg-en">play and train your judgment · the house essentials</span></span>
+          <a class="ch-entrar" href="/ingenio"><span class="lg-es">Entrar a la casa →</span><span class="lg-en">Enter the house →</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-i" aria-label="Lo esencial de JUANPINGENIO"></div>
+      </div>
+
+      <div class="ch-casa casa-o" id="casa-o">
+        <div class="ch-cab">
+          <h3><a href="/opera"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-opera"></use></svg>JUANPOPERA</a></h3>
+          <span class="ch-desc"><span class="lg-es">que tu proyecto opere solo · lo esencial de la casa</span><span class="lg-en">make your project run itself · the house essentials</span></span>
+          <a class="ch-entrar" href="/opera"><span class="lg-es">Entrar a la casa →</span><span class="lg-en">Enter the house →</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-o" aria-label="Lo esencial de JUANPOPERA"></div>
+      </div>
+
+      <div class="ch-casa casa-u" id="casa-u">
+        <div class="ch-cab">
+          <h3><a href="/universo"><svg class="icono-casa" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#ico-universo"></use></svg>JUANPUNIVERSO</a></h3>
+          <span class="ch-desc"><span class="lg-es">todo el mapa en un lugar · lo esencial de la casa</span><span class="lg-en">the whole map in one place · the house essentials</span></span>
+          <a class="ch-entrar" href="/universo"><span class="lg-es">Entrar a la casa →</span><span class="lg-en">Enter the house →</span></a>
+        </div>
+        <div class="ch-carril" id="ch-carril-u" aria-label="Lo esencial de JUANPUNIVERSO"></div>
+      </div>
     </section>
 
     <section class="buscador buscador-compacto seccion-acento acento-verde revelar" data-buscador data-modo="soluciones" data-compacto="1" aria-label="Buscador de soluciones">
-      <h2><span class="lg-es">¿Qué necesitas solucionar?</span><span class="lg-en">What do you need to solve?</span></h2>
-      <p class="buscador-sub">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
+      <div class="seccion-encabezado">
+<h2><span class="lg-es">¿Qué necesitas solucionar?</span><span class="lg-en">What do you need to solve?</span></h2>
+      <p class="seccion-desc">Escribe tu problema o toca una etiqueta: el buscador cruza todo el universo de la casa — servicios, herramientas gratis, análisis y artículos — y te lleva exacto a lo que lo resuelve.</p>
+</div>
       <div class="buscador-campo">
         <label class="sr-solo" for="buscador-input-compacto" style="position:absolute;left:-9999px;">¿Qué necesitas solucionar?</label>
         <input class="buscador-input" id="buscador-input-compacto" type="search" autocomplete="off"
@@ -1229,10 +1279,11 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=105"></script>
+  <script defer src="assets/js/main.js?v=108"></script>
+  <script defer src="assets/js/casas-carriles.js?v=4"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
-  <script defer src="assets/js/reto.js?v=3"></script>
-  <script defer src="assets/js/radar.js?v=3"></script>
+  <script defer src="assets/js/reto.js?v=5"></script>
+  <script defer src="assets/js/radar.js?v=4"></script>
   <script src="assets/js/novedades.js?v=10" defer></script>
   <script defer src="assets/js/movimientos.js?v=11"></script>
   <script defer src="assets/js/termometros.js?v=11"></script>
@@ -1304,7 +1355,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 <script defer src="assets/js/prefetch.js?v=1"></script>
   <script src="assets/js/buscador.js?v=3" defer></script>
 <script src="assets/js/tema.js?v=7" defer></script>
-<script src="assets/js/idioma.js?v=9" defer></script>
+<script src="assets/js/idioma.js?v=10" defer></script>
 <!-- omega-api-check 2026-12-19 -->
 </body>
 </html>

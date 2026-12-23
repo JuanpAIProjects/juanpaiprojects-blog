@@ -455,6 +455,34 @@ for rel in SUPERFICIES:
             if '" · "+larga(' in html or '" · " + larga(' in html:
                 hallazgos.append("index.html · hojeo pág. 1 (héroe): el pintor temprano sigue escribiendo la fecha en #principal-hora (« · »+larga(…)) (v4)")
 
+    # ---------- HOME HÍBRIDA: las casas en la portada (23 dic 2026) ----------
+    # Regresión del 23 dic: el post del día (d6a5bf07) empujó index.html
+    # desde una base vieja y borró la home híbrida entera — carriles de
+    # casas fuera, PASÓ ASÍ suelto bajo el hojeo, EL RETO dentro de la
+    # Nota — y ninguna puerta lo acusó: el hojeo y PASÓ ASÍ ya se
+    # revisaban, las CASAS no. Esta puerta cierra ese hueco: sin la
+    # sección #casas con sus 5 carriles, su hoja/script vivos y PASÓ
+    # ASÍ DENTRO de su página del hojeo, la portada REPRUEBA.
+    if rel == "index.html":
+        casas = next((n for n in dom.todos() if n.attrs.get("id") == "casas"), None)
+        if casas is None:
+            hallazgos.append("index.html · home híbrida: AUSENTE la sección #casas (un carril por casa bajo el hojeo) — la regresión del 23 dic 2026 (empuje desde base vieja) no puede volver en silencio")
+        else:
+            for cid in ("ch-carril-e", "ch-carril-a", "ch-carril-i", "ch-carril-o", "ch-carril-u"):
+                if not any(n.attrs.get("id") == cid for n in casas.todos()):
+                    hallazgos.append(f"index.html · home híbrida: falta el carril #{cid} en #casas")
+            for casa in ("casa-e", "casa-a", "casa-i", "casa-o", "casa-u"):
+                if not any(n.attrs.get("id") == casa for n in casas.todos()):
+                    hallazgos.append(f"index.html · home híbrida: falta la casa #{casa} en #casas")
+        _sin_ns_h = re.sub(r"<noscript>.*?</noscript>", "", html, flags=re.S)
+        if "assets/css/casas-carriles.css" not in _sin_ns_h:
+            hallazgos.append("index.html · home híbrida: casas-carriles.css sin ruta VIVA fuera de <noscript> (una hoja solo en noscript no carga para nadie con JS)")
+        if "assets/js/casas-carriles.js" not in html:
+            hallazgos.append("index.html · home híbrida: falta el script casas-carriles.js (los carriles no se pintan)")
+        _pa_h = next((n for n in dom.todos() if n.tag == "section" and n.attrs.get("id") == "paso-asi"), None)
+        if _pa_h is not None and not dentro_de(_pa_h, "hojeo-pagina"):
+            hallazgos.append("index.html · home híbrida: PASÓ ASÍ está SUELTO fuera del hojeo; su lugar es la página 9 DENTRO del hojeo (y el carril de su casa), nunca una sección grande bajo el hojeo")
+
 # ---------- SW acoplado (v4.1) ----------
 # El SW NO cachea páginas (su fetch pasa a la red): por eso un cambio
 # de post no lo invalida. Pero la hoja del estándar y el SW van

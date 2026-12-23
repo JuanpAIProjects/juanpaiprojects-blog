@@ -79,6 +79,9 @@ window.addEventListener('error', (e) => errores.push('window.onerror: ' + e.mess
 
   try { window.eval(mainJs); } catch (e) { errores.push('main.js THROW al evaluar: ' + e.message); }
   if (radarJs) { try { window.eval(radarJs); } catch (e) { errores.push('radar.js THROW al evaluar: ' + e.message); } }
+  const casasPath = path.join(DIR, 'assets/js/casas-carriles.js');
+  const casasJs = fs.existsSync(casasPath) ? fs.readFileSync(casasPath, 'utf8') : null;
+  if (casasJs) { try { window.eval(casasJs); } catch (e) { errores.push('casas-carriles.js THROW al evaluar: ' + e.message); } }
 
   setTimeout(() => {
     const d = window.document;
@@ -145,9 +148,25 @@ window.addEventListener('error', (e) => errores.push('window.onerror: ' + e.mess
       const t = card.querySelector('.tarjeta-titulo, h3, h4');
       if (k && t && normT(k.textContent) && normT(k.textContent) === normT(t.textContent)) fallos.push('DOM PINTADO v4.1: tarjeta con kicker == título: «' + k.textContent.trim().slice(0, 40) + '»');
     });
+    // ---- HOME HÍBRIDA (23 dic 2026): las casas pintan en la portada ----
+    // Regresión del 23 dic: un empuje desde base vieja borró #casas y
+    // PASÓ ASÍ volvió suelto bajo el hojeo; el DOM estático no lo vio.
+    // Aquí se EJERCE: cada carril de casa debe pintar tarjetas reales.
+    const casasSec = d.getElementById('casas');
+    if (!casasSec) fallos.push('HOME HÍBRIDA: la portada no tiene la sección #casas (carriles por casa) — regresión del 23 dic');
+    else {
+      ['e', 'a', 'i', 'o', 'u'].forEach((k) => {
+        const c = d.getElementById('ch-carril-' + k);
+        const n = c ? c.querySelectorAll('.ch-tarjeta').length : 0;
+        console.log('Casa ' + k.toUpperCase() + ': ' + n + ' tarjeta(s) pintadas en #ch-carril-' + k);
+        if (!c || n < 3) fallos.push('HOME HÍBRIDA: #ch-carril-' + k + ' pintó ' + n + ' tarjetas (mínimo 3)');
+      });
+    }
+    const paSec = d.getElementById('paso-asi');
+    if (paSec && !paSec.closest('.hojeo-pagina')) fallos.push('HOME HÍBRIDA: PASÓ ASÍ quedó SUELTO fuera del hojeo (debe ser la página 9)');
     errores.forEach((e) => console.log('ERROR CAPTURADO:', e));
     if (fallos.length) { fallos.forEach((f) => console.log('✗', f)); process.exit(1); }
     console.log('HARNESS PINTORES OK: las páginas dependientes de pintor pintan su contenido');
     process.exit(0);
-  }, 4000);
+  }, 7000);
 })();
