@@ -94,6 +94,20 @@ def bundle_functions(fn_paths):
         fuentes[os.path.basename(p)[:-3]] = data.decode("utf-8", "replace")
         with open(os.path.join(src_dir, os.path.basename(p)), "wb") as f:
             f.write(data)
+    # DATOS HERMANOS (paridad con el publicador de la VM, 22 dic 2026):
+    # una función puede importar un JSON vecino (reto-calificar importa
+    # reto-respuestas.json). Sin escenificarlo, esbuild no lo resuelve y
+    # el deploy muere ANTES de crearse — así falló el vigía de Actions
+    # del blog el 22–23 dic (RuntimeError: Could not resolve
+    # "./reto-respuestas.json") mientras el de la VM sí publicaba.
+    fn_dir_abs = os.path.join(SITE_DIR, FUNC_DIR)
+    if os.path.isdir(fn_dir_abs):
+        for fn in os.listdir(fn_dir_abs):
+            if fn.endswith(".json"):
+                with open(os.path.join(fn_dir_abs, fn), "rb") as f:
+                    data = f.read()
+                with open(os.path.join(src_dir, fn), "wb") as f:
+                    f.write(data)
     # AUTOCONTENIDAS (20 dic 2026): esbuild empaqueta cada función en UN
     # solo archivo con sus dependencias dentro antes de zip-it; el zip
     # final no lleva node_modules ni symlinks (la raíz de la caída).
