@@ -1,3 +1,9 @@
+/* v4.1 (23 dic 2026): «UN NOMBRE, UNA VEZ» — si el título de la
+   sección ES el nombre de la sección, la sección no lleva kicker;
+   el kicker solo vive cuando el título es un titular distinto
+   (la anatomía de La Previa). Y el título nunca va nowrap:
+   estilos.css lo dejaba en una línea y los títulos largos se
+   cortaban a 390px. */
 /* ============================================================
    ESTÁNDAR EDITORIAL IMPERIAL — juanpaiprojects.com (22 dic 2026)
    UNA anatomía de encabezado para las 5 casas. Puerta permanente:
@@ -62,7 +68,7 @@ section .seccion-encabezado>.seccion-kicker{
 }
 .seccion-kicker::after{content:"";flex:0 0 2.2rem;height:2px;background:var(--acento,var(--tinta));border-radius:2px}
 section .seccion-encabezado>h1,section .seccion-encabezado>h2{
-  flex:0 0 100%;order:2;font-size:var(--fs-seccion);line-height:1.15;margin:0;
+  flex:0 0 100%;order:2;font-size:var(--fs-seccion);line-height:1.15;margin:0;white-space:normal;
 }
 section .seccion-encabezado>.seccion-desc{
   flex:0 0 100%;order:3;font-size:var(--fs-desc);line-height:1.5;

@@ -112,6 +112,19 @@ FECHA_KICKER = re.compile(
     r"\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|"
     r"(january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}|"
     r"\d{4}-\d{2}-\d{2})", re.I)
+def _norm41(s):
+    import unicodedata as _u
+    s = _u.normalize("NFKD", s or "")
+    s = "".join(c for c in s if not _u.combining(c))
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", s.lower())).strip()
+
+def _spans41(nodo):
+    ss = [x for x in nodo.todos() if x.tag == "span" and x.texto().strip()]
+    if ss:
+        return [s.texto().strip() for s in ss]
+    t = nodo.texto().strip()
+    return [t] if t else []
+
 SUPERFICIES = [
     "index.html", "analisis/index.html", "ingenio/index.html",
     "opera/index.html", "universo/index.html", "paso-asi.html",
@@ -319,8 +332,10 @@ for rel in SUPERFICIES:
         head = heads[0]
         encs = [n for n in todos if "seccion-encabezado" in n.clases()]
         kicks = [n for n in todos if "seccion-kicker" in n.clases()]
-        if not kicks:
-            hallazgos.append(f"{rel} · sección «{nombre}»: SIN kicker estándar (.seccion-kicker)")
+        if not kicks and not encs:
+            hallazgos.append(f"{rel} · sección «{nombre}»: SIN kicker estándar (.seccion-kicker) y sin .seccion-encabezado")
+        # v4.1 «un nombre, una vez»: la forma TÍTULO SOLO es válida —
+        # si el título es el nombre de la sección, no lleva kicker.
         if not encs:
             hallazgos.append(f"{rel} · sección «{nombre}»: SIN .seccion-encabezado (kicker/título sin la anatomía única; la disposición no está garantizada)")
         else:
@@ -368,6 +383,25 @@ for rel in SUPERFICIES:
                     hallazgos.append(f"{rel} · sección «{nombre}»: kicker con FECHA («{t[:60]}»): la fecha vive una vez por página, en la cabecera/mancheta (v4)")
                 if re.search(r"[a-záéíóúñü]", t):
                     hallazgos.append(f"{rel} · sección «{nombre}»: kicker fuera de formato (versalitas, solo el nombre de la sección): «{t[:60]}»")
+        # v4.1: DOBLE TÍTULO (kicker == título, normalizado, por idioma)
+        # y descripción que repite kicker o título — lo que Juanpa cazó
+        # en su iPhone el 23 dic: «dobles títulos o subtítulos redundantes».
+        if kicks and head is not None:
+            for a, b in zip(_spans41(kicks[0]), _spans41(head)):
+                if _norm41(a) and _norm41(a) == _norm41(b):
+                    hallazgos.append(f"{rel} · sección «{nombre}»: DOBLE TÍTULO — el kicker y el título dicen lo mismo («{a[:50]}»): un nombre, una vez; si el título es el nombre de la sección, la sección no lleva kicker (v4.1)")
+        _descs41 = [n for n in todos if "seccion-desc" in n.clases()]
+        if _descs41:
+            d0 = _spans41(_descs41[0])
+            nd = _norm41(d0[0]) if d0 else ""
+            pares = []
+            if kicks:
+                k0 = _spans41(kicks[0]); pares.append(("kicker", _norm41(k0[0]) if k0 else ""))
+            if head is not None:
+                t0 = _spans41(head); pares.append(("título", _norm41(t0[0]) if t0 else ""))
+            for lbl, nv in pares:
+                if nd and nv and (nd == nv or (len(nv) > 3 and nd.startswith(nv))):
+                    hallazgos.append(f"{rel} · sección «{nombre}»: la descripción REPITE el {lbl} («{d0[0][:60]}»): la descripción aporta lo que el {lbl} no dice (v4.1)")
         descs = [n for n in todos if "seccion-desc" in n.clases()]
         if len(descs) > 1:
             hallazgos.append(f"{rel} · sección «{nombre}»: {len(descs)} descripciones .seccion-desc (la estándar es UNA)")
@@ -420,6 +454,29 @@ for rel in SUPERFICIES:
                 hallazgos.append(f"index.html · hojeo pág. 1 (héroe): #principal-hora sigue pintando la fecha junto al kicker («{hora_heroe.texto().strip()[:40]}»): el kicker del héroe va sin fecha (v4)")
             if '" · "+larga(' in html or '" · " + larga(' in html:
                 hallazgos.append("index.html · hojeo pág. 1 (héroe): el pintor temprano sigue escribiendo la fecha en #principal-hora (« · »+larga(…)) (v4)")
+
+# ---------- SW acoplado (v4.1) ----------
+# El SW NO cachea páginas (su fetch pasa a la red): por eso un cambio
+# de post no lo invalida. Pero la hoja del estándar y el SW van
+# acoplados: si formato-editorial.css cambia de pin y el SW no se
+# bumpea en la misma pasada, los teléfonos instalados no corren la
+# purga de activación y pueden seguir viendo el formato viejo.
+_sw_p = ROOT / "sw.js"
+_idx_p = ROOT / "index.html"
+if _sw_p.exists() and _idx_p.exists():
+    _swt = _sw_p.read_text(encoding="utf-8")
+    _mpin = re.search(r"formato-editorial\.css\?v=(\d+)", _idx_p.read_text(encoding="utf-8"))
+    _mver = re.search(r"VERSION_SW\s*=\s*'jp-sw-\d{8}-v(\d+)'", _swt)
+    if "caches.match" in _swt:
+        hallazgos.append("sw.js: el SW CACHEA páginas (caches.match): el estándar es fetch directo a la red, sin caché de páginas (v4.1)")
+    if "skipWaiting" not in _swt or "clients.claim" not in _swt:
+        hallazgos.append("sw.js: el SW no toma control al activarse (skipWaiting/clients.claim): una versión nueva no llegaría sola a los teléfonos instalados (v4.1)")
+    if not _mver:
+        hallazgos.append("sw.js: VERSION_SW ausente o fuera del formato jp-sw-<fecha>-v<pin> (v4.1)")
+    elif _mpin and _mver.group(1) != _mpin.group(1):
+        hallazgos.append(f"sw.js: SW SIN BUMP acoplado — VERSION_SW va en v{_mver.group(1)} y la hoja del estándar ya va en el pin v{_mpin.group(1)}: bumpea el SW en la misma pasada (v4.1)")
+    if _mpin and f"formato-editorial: v{_mpin.group(1)}" not in _swt:
+        hallazgos.append(f"sw.js: falta el sello «formato-editorial: v{_mpin.group(1)}» que acopla el SW a la hoja del estándar (v4.1)")
 
 # ---------- Pintores JS ----------
 main_js = ROOT / "assets/js/main.js"
@@ -513,6 +570,15 @@ if UNIVERSAL:
         except Exception:
             continue
         d = parse(h)
+        for enc in d.todos():
+            if "seccion-encabezado" not in enc.clases():
+                continue
+            kk = [x for x in enc.hijos if isinstance(x, Nodo) and "seccion-kicker" in x.clases()]
+            tt = [x for x in enc.hijos if isinstance(x, Nodo) and x.tag in ("h1", "h2")]
+            if kk and tt:
+                for a, b in zip(_spans41(kk[0]), _spans41(tt[0])):
+                    if _norm41(a) and _norm41(a) == _norm41(b):
+                        hallazgos.append(f"UNIVERSAL · {relp}: DOBLE TÍTULO — kicker y título dicen lo mismo («{a[:50]}»): un nombre, una vez (v4.1)")
         for n in d.todos():
             if not any("kicker" in c for c in n.clases()):
                 continue

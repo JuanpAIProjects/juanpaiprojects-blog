@@ -4,8 +4,12 @@
    una página («ya leí»). Sin caché de páginas: este worker existe para los avisos y
    para que el sitio se pueda instalar; la navegación sigue yendo a la red como siempre. */
 
+/* formato-editorial: v5 — sello de acoplamiento: si la hoja
+   del estándar cambia de pin, este SW se bumpea en la misma pasada
+   (la puerta lo exige). Este SW NO cachea páginas: su fetch pasa
+   siempre a la red y al activarse purga toda caché ajena al globo. */
 var CACHE_CONTEO = 'jp-globo-v1';
-var VERSION_SW = 'jp-sw-20261217-02';
+var VERSION_SW = 'jp-sw-20261223-v5';
 var CLAVE_CONTEO = 'conteo';
 
 function leerConteo() {

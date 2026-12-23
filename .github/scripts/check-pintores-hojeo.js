@@ -127,6 +127,24 @@ window.addEventListener('error', (e) => errores.push('window.onerror: ' + e.mess
       if (!/prefers-reduced-motion/.test(cssFam)) fallos.push('v4: la hoja del estándar no apaga la familia con prefers-reduced-motion');
       console.log('Familia de movimiento: tokens --ease/--dur presentes en formato-editorial.css servida/de etapa');
     } catch (e) { fallos.push('v4: no se pudo leer formato-editorial.css para verificar la familia de movimiento'); }
+    // ---- v4.1 (23 dic 2026): DOBLE TÍTULO en el DOM PINTADO —
+    // kicker y título con el mismo texto (normalizado) en la misma
+    // sección o tarjeta: lo que Juanpa cazó en su iPhone a las 09:23.
+    const normT = (s) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    d.querySelectorAll('.seccion-encabezado').forEach((enc) => {
+      const k = enc.querySelector(':scope > .seccion-kicker');
+      const t = enc.querySelector(':scope > h1, :scope > h2');
+      if (k && t) {
+        const ke = (k.querySelector('.lg-es') || k).textContent;
+        const te = (t.querySelector('.lg-es') || t).textContent;
+        if (normT(ke) && normT(ke) === normT(te)) fallos.push('DOM PINTADO v4.1: DOBLE TÍTULO (kicker == título): «' + ke.trim().slice(0, 40) + '»');
+      }
+    });
+    d.querySelectorAll('.mosa-tarjeta').forEach((card) => {
+      const k = card.querySelector('.tarjeta-kicker');
+      const t = card.querySelector('.tarjeta-titulo, h3, h4');
+      if (k && t && normT(k.textContent) && normT(k.textContent) === normT(t.textContent)) fallos.push('DOM PINTADO v4.1: tarjeta con kicker == título: «' + k.textContent.trim().slice(0, 40) + '»');
+    });
     errores.forEach((e) => console.log('ERROR CAPTURADO:', e));
     if (fallos.length) { fallos.forEach((f) => console.log('✗', f)); process.exit(1); }
     console.log('HARNESS PINTORES OK: las páginas dependientes de pintor pintan su contenido');
