@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T06:43:50.155602-06:00",
+ "actualizado": "2026-12-23T08:24:26.182928-06:00",
  "hoy": "2026-12-23",
  "superficies": {
   "en-vivo": {
@@ -17,9 +17,9 @@
    "detalle": "sin breaking de hoy; el último es del 2026-12-17 y los pintores no lo pintan (guarda por fecha); si hubiera uno de hoy, pasaría la vara de temas"
   },
   "heroe-cita": {
-   "estado": "OK",
+   "estado": "FALLO",
    "fecha": "2026-12-23",
-   "detalle": "cita de las 07:30 vigente o ya sin afirmación en futuro"
+   "detalle": "FÓSIL: el héroe afirma en futuro una cita de las 07:30 ya vencida — «Antes de la apertura: el PCE de noviembre sale hoy a las 7:30; se espera 3.7% anual»"
   },
   "mi-radar": {
    "estado": "OK",
@@ -37,13 +37,16 @@
   }
  },
  "fallos": [
-  "en-vivo"
+  "en-vivo",
+  "heroe-cita"
  ],
  "acciones": [
-  "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)"
+  "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)",
+  "despacho de Mercados vivos por héroe FÓSIL (HTTP 204)"
  ],
  "despachos": {
-  "en-vivo": "2026-12-23T06:43:50.155602-06:00",
-  "hoy-en": "2026-12-23T00:39:16.440709-06:00"
+  "en-vivo": "2026-12-23T08:24:26.182928-06:00",
+  "hoy-en": "2026-12-23T00:39:16.440709-06:00",
+  "heroe": "2026-12-23T08:24:26.182928-06:00"
  }
 }
