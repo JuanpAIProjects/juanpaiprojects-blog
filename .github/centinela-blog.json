@@ -1,25 +1,18 @@
 {
- "actualizado": "2026-12-23T14:28:25Z",
- "hora_mx": "2026-12-23 08:28",
+ "actualizado": "2026-12-23T14:46:35Z",
+ "hora_mx": "2026-12-23 08:46",
  "resumen": {
   "criticos": [
-   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
-   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
-   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
-   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
-   "MI RADAR: el chequeo no corrió: expected an indented block after function definition on line 747 (producir-radar",
-   "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-22 != hoy 2026-12-23 — ayer no se sirve como hoy (22 dic)",
-   "VIGÍA DURO — heroe-cita: FÓSIL: el héroe afirma en futuro una cita de las 07:30 ya vencida — «Antes de la apertura: el PCE de noviembre sale hoy a las 7:30; se espera 3.7% anu (22 dic)"
+   "MI RADAR: check-radar.py reprobó —  - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion",
+   "RSI — FALLA SIN PUERTA EJERCIDA: «Hoy en…» sirve piezas de ayer o irrelevantes (recibo .github/hoy-en-salud.json sin sello legible)"
   ],
   "avisos": [
    "en-desarrollo.json en su límite de cadencia (1 d)",
    "ultima-hora.json sin breaking nuevo hace 6 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-22)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 6 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: posts/2026-12-23-paso-asi-fortaleza.html"
@@ -96,21 +89,20 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 6,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
-   "ia": 0,
-   "tecnologia": 0,
-   "finanzas": 0,
-   "economia": 0,
-   "politica": 0,
-   "mundo": 0,
+   "ia": 5,
+   "tecnologia": 3,
+   "finanzas": 3,
+   "economia": 5,
+   "politica": 5,
+   "mundo": 3,
    "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
@@ -143,6 +135,10 @@
    "usos_selloVivo": 3,
    "vencidos": []
   },
+  "mi_radar": {
+   "codigo": 1,
+   "salida": "FALLA RADAR — 1 hallazgos:\n - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion\n"
+  },
   "cableado_casa": {
    "huerfanas": [],
    "paginas": 164
@@ -164,11 +160,12 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-23T08:24:26.182928-06:00",
-   "fallos": [
-    "en-vivo",
-    "heroe-cita"
-   ]
+   "actualizado": "2026-12-23T08:29:38.074732-06:00",
+   "fallos": []
+  },
+  "rsi": {
+   "con_puerta": 12,
+   "sin_puerta": 1
   }
  }
 }
