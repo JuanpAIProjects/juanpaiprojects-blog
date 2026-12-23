@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-23T00:07:00Z",
- "hora_mx": "2026-12-22 18:07",
+ "actualizado": "2026-12-23T00:09:43Z",
+ "hora_mx": "2026-12-22 18:09",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
@@ -11,7 +11,7 @@
   "avisos": [
    "ultima-hora.json sin breaking nuevo hace 5 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 6 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -87,13 +87,12 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 6,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 5,
@@ -140,7 +139,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 161
+   "paginas": 162
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
