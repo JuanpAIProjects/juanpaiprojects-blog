@@ -2,7 +2,7 @@
  "version": "v1",
  "conjunto": "movedoras",
  "fuente": "JuanpAI Projects — juanpaiprojects.com",
- "actualizado": "2026-12-22 20:36",
+ "actualizado": "2026-12-23 03:02",
  "licencia": "Uso libre citando la fuente: JuanpAI Projects (juanpaiprojects.com).",
  "datos": {
   "sesion": "2026-12-21",
@@ -10,7 +10,7 @@
   "mercados_cerrados": true,
   "fuente_datos": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
   "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
-  "total": 9,
+  "total": 10,
   "movedoras": [
    {
     "rango": 1,
@@ -40,6 +40,32 @@
    },
    {
     "rango": 3,
+    "simbolo": "VSNT",
+    "nombre": "Versant Media Group, Inc.",
+    "precio": 39.33,
+    "variacion_dia_pct": 5.75,
+    "volumen": 2283000,
+    "volumen_relativo": 1.18,
+    "score": 34.98,
+    "por_que": "Una operación de compra o fusión de empresas movió la acción. Sube 5.75% en la sesión, con volumen de 1.2× su promedio de 20 días.",
+    "por_que_fuente": "StockTitan",
+    "que_hace": "Versant Media Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   },
+   {
+    "rango": 4,
+    "simbolo": "MSTR",
+    "nombre": "Strategy Inc",
+    "precio": 57.98,
+    "variacion_dia_pct": -1.98,
+    "volumen": 28424400,
+    "volumen_relativo": 0.75,
+    "score": 29.8,
+    "por_que": "Un analista bajó su recomendación o su precio objetivo. Cae 1.98% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "por_que_fuente": "Webull",
+    "que_hace": "Empresa de software convertida en la mayor tesorería corporativa de bitcoin del mundo."
+   },
+   {
+    "rango": 5,
     "simbolo": "INTC",
     "nombre": "Intel Corporation",
     "precio": 59.2,
@@ -47,12 +73,12 @@
     "volumen": 76375700,
     "volumen_relativo": 0.72,
     "score": 29.78,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 0.68% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "por_que": "Un frente legal o una investigación pesó sobre la acción en la sesión. Sube 0.68% en la sesión, con volumen de 0.7× su promedio de 20 días.",
     "por_que_fuente": "Yahoo Finance",
     "que_hace": "Intel Corporation: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 4,
+    "rango": 6,
     "simbolo": "NU",
     "nombre": "Nu Holdings Ltd.",
     "precio": 12.87,
@@ -65,7 +91,7 @@
     "que_hace": "Nu Holdings Ltd.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 5,
+    "rango": 7,
     "simbolo": "EQT",
     "nombre": "EQT Corporation",
     "precio": 46.35,
@@ -78,7 +104,20 @@
     "que_hace": "EQT Corporation: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 6,
+    "rango": 8,
+    "simbolo": "BBD",
+    "nombre": "Banco Bradesco S.A.",
+    "precio": 2.51,
+    "variacion_dia_pct": 1.62,
+    "volumen": 29512100,
+    "volumen_relativo": 0.61,
+    "score": 26.69,
+    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 1.62% en la sesión, con volumen de 0.6× su promedio de 20 días.",
+    "por_que_fuente": "Nasdaq",
+    "que_hace": "Banco Bradesco S.A.: empresa que cotiza en bolsa en Estados Unidos."
+   },
+   {
+    "rango": 9,
     "simbolo": "CRWV",
     "nombre": "CoreWeave, Inc.",
     "precio": 54.86,
@@ -91,43 +130,17 @@
     "que_hace": "CoreWeave, Inc.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 7,
-    "simbolo": "GILD",
-    "nombre": "Gilead Sciences, Inc.",
-    "precio": 155.66,
-    "variacion_dia_pct": -0.57,
-    "volumen": 5759100,
+    "rango": 10,
+    "simbolo": "AAOI",
+    "nombre": "Applied Optoelectronics, Inc.",
+    "precio": 34.4,
+    "variacion_dia_pct": -2.82,
+    "volumen": 7180700,
     "volumen_relativo": 0.69,
-    "score": 20.71,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 0.57% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "por_que_fuente": "TIKR.com",
-    "que_hace": "Gilead Sciences, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-   },
-   {
-    "rango": 8,
-    "simbolo": "RRC",
-    "nombre": "Range Resources Corporation",
-    "precio": 45.5,
-    "variacion_dia_pct": -1.11,
-    "volumen": 3212100,
-    "volumen_relativo": 0.73,
-    "score": 20.63,
-    "por_que": "Una operación de compra o fusión de empresas movió la acción. Cae 1.11% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "por_que_fuente": "StockTitan",
-    "que_hace": "Range Resources Corporation: empresa que cotiza en bolsa en Estados Unidos."
-   },
-   {
-    "rango": 9,
-    "simbolo": "SNPS",
-    "nombre": "Synopsys, Inc.",
-    "precio": 472.57,
-    "variacion_dia_pct": -1.73,
-    "volumen": 1351500,
-    "volumen_relativo": 0.6,
-    "score": 16.79,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 1.73% en la sesión, con volumen de 0.6× su promedio de 20 días.",
-    "por_que_fuente": "TradingView",
-    "que_hace": "Synopsys, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+    "score": 26.12,
+    "por_que": "Applied Optoelectronics Inc (Coinbase Tokenized Stock) - CryptoRank",
+    "por_que_fuente": "CryptoRank · 20/12",
+    "que_hace": "Applied Optoelectronics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
    }
   ]
  }
