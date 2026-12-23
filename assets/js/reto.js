@@ -491,7 +491,7 @@
     var filas = [];
     filas.push([lang === "en" ? "CHALLENGES PLAYED" : "RETOS JUGADOS", String(jugados)]);
     if (conResultado > 0) filas.push([lang === "en" ? "RIGHT ANSWERS" : "ACIERTOS", aciertos + " / " + conResultado]);
-    if ((est.mejorRacha || 0) > 0) filas.push([lang === "en" ? "BEST STREAK" : "MEJOR RACHA", (est.mejorRacha || 0) + (lang === "en" ? " days" : " días")]);
+    if ((est.mejorRacha || 0) > 0) filas.push([lang === "en" ? "BEST STREAK" : "MEJOR RACHA", (est.mejorRacha || 0) + (lang === "en" ? (est.mejorRacha === 1 ? " day" : " days") : (est.mejorRacha === 1 ? " día" : " días"))]);
     if ((est.visitas || []).length > 0) filas.push([lang === "en" ? "DAYS VISITING" : "DÍAS VISITANDO", String(est.visitas.length)]);
     if ((est.puntos || 0) > 0) filas.push([lang === "en" ? "POINTS" : "PUNTOS", String(est.puntos)]);
     var radar = lugarRadar();
