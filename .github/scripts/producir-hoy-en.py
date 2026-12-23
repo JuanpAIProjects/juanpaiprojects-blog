@@ -363,10 +363,10 @@ def clave(titulo):
 DOMINIOS_RUTA32 = {
     "ia": ["techcrunch.com", "theverge.com", "wired.com", "bloomberg.com"],
     "tecnologia": ["theverge.com", "wired.com", "techcrunch.com", "techrepublic.com", "cnbc.com"],
-    "finanzas": ["bloomberg.com", "cnbc.com", "marketwatch.com", "barrons.com", "reuters.com", "apnews.com", "wsj.com", "ft.com"],
-    "economia": ["bloomberg.com", "reuters.com", "ft.com", "elfinanciero.com.mx",
+    "finanzas": ["bloomberg.com", "cnbc.com", "marketwatch.com", "barrons.com", "reuters.com", "apnews.com", "wsj.com", "ft.com", "washingtonpost.com"],
+    "economia": ["bloomberg.com", "reuters.com", "ft.com", "washingtonpost.com", "elfinanciero.com.mx",
                  "cnbc.com", "marketwatch.com", "eleconomista.com.mx", "expansion.mx"],
-    "politica": ["reuters.com", "apnews.com", "bloomberg.com", "wsj.com"],
+    "politica": ["reuters.com", "apnews.com", "bloomberg.com", "wsj.com", "washingtonpost.com"],
     "mundo": ["dw.com", "efe.com", "infobae.com", "bbc.com"],
     "idolos": ["espn.com", "espn.com.mx", "infobae.com", "bloomberg.com"],
 }
