@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-22",
+ "generado": "2026-12-23",
  "hora": "06:40",
  "fuente": "FRED (Fed de St. Louis) vía la Terminal de la casa",
  "items": [
@@ -12,23 +12,23 @@
   },
   {
    "etiqueta": "Bono 10 años",
-   "valor": "4.98%",
-   "fecha": "2026-12-18",
-   "cambio": -0.01,
+   "valor": "5.02%",
+   "fecha": "2026-12-21",
+   "cambio": 0.04,
    "cadencia": "diaria"
   },
   {
    "etiqueta": "Bono 2 años",
-   "valor": "4.81%",
-   "fecha": "2026-12-18",
-   "cambio": 0.0,
+   "valor": "4.86%",
+   "fecha": "2026-12-21",
+   "cambio": 0.05,
    "cadencia": "diaria"
   },
   {
    "etiqueta": "Curva 10−2 años",
-   "valor": "+0.16 pp",
-   "fecha": "2026-12-21",
-   "cambio": -0.01,
+   "valor": "+0.17 pp",
+   "fecha": "2026-12-22",
+   "cambio": 0.01,
    "cadencia": "diaria"
   },
   {
@@ -47,28 +47,24 @@
   },
   {
    "etiqueta": "VIX (volatilidad)",
-   "valor": "17.39",
-   "fecha": "2026-12-18",
-   "cambio": -2.99,
+   "valor": "17.0",
+   "fecha": "2026-12-21",
+   "cambio": -0.39,
    "cadencia": "diaria"
   },
   {
    "etiqueta": "Dólar global (índice amplio)",
    "valor": "125.88",
    "fecha": "2026-12-18",
-   "cambio": 0.1,
+   "cambio": null,
    "cadencia": "diaria"
   }
  ],
  "vix": {
   "etiqueta": "VIX, últimos 30 datos",
-  "fecha": "2026-12-18",
-  "ultimo": 17.39,
+  "fecha": "2026-12-21",
+  "ultimo": 17.0,
   "serie": [
-   {
-    "fecha": "2026-11-02",
-    "valor": 21.15
-   },
    {
     "fecha": "2026-11-03",
     "valor": 20.83
@@ -204,6 +200,10 @@
    {
     "fecha": "2026-12-18",
     "valor": 17.39
+   },
+   {
+    "fecha": "2026-12-21",
+    "valor": 17.0
    }
   ]
  }
