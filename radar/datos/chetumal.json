@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Quintana Roo"
  },
- "generado": "2026-12-23 05:30 CST",
+ "generado": "2026-12-23 08:38 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Planetario Ka’Yok’ de Cancún reabrirá en enero de 2027",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMW5fakx0N09rREhjRHRTWjJyUVFXQjdJVjl2UXM1cFAtZVlWWXNDRDVXWmNpODhHN1JfRWtjRnhBVEkwbi1RZ3ZHbnR6cUNEZ3lZS1djeHVCdF91UzlnOFZDeGJaVkphSGNzTmIxVDFodzR6SWxySDdTWUpEOEVnYllGQ2tmRHUwelAxLUR3?oc=5",
+    "fuente": "Quintana Roo Hoy",
+    "dominio": "quintanaroohoy.com",
+    "fecha": "2026-12-23",
+    "hora": "07:42",
+    "bajada": "Planetario Ka’Yok’ de Cancún reabrirá en enero de 2027 Quintana Roo Hoy",
+    "titulo_en": "Cancun's Ka'Yok' Planetarium will reopen in January 2027"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima en Chetumal hoy miércoles 23 de diciembre: calor y cielos parcialmente nublados",
@@ -20,16 +31,6 @@
     "hora": "23:00",
     "bajada": "Clima en Chetumal hoy miércoles 23 de diciembre: calor y cielos parcialmente nublados El Heraldo de México",
     "titulo_en": "Weather in Chetumal today, Wednesday, December 23: heat and partly cloudy skies"
-   },
-   {
-    "titulo": "Parque de la Virgen en Chetumal quedaría listo en enero de 2027",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNSGlVY25jT3liN01CTGV1amlXZ2k2UWFEaTFtR3J2THduR3JzR2FYTlVsbXpBUExJT0VkN0RYc2JSQzg2SkFTdHdna3huUC0xc01SSFBUTDZPR1BLZmphczFDTFgzRGw1d3hyN3hqVV9EOVpTbkZWLURMT2pKd3dva0RiYktaSFhsbDdXcFktY1o1R3ZRS1h1Z3B6Q0pFSmtFQTRhZFVhR3VGdVRxYjdPWjJ3?oc=5",
-    "fuente": "Quintana Roo Hoy",
-    "dominio": "quintanaroohoy.com",
-    "fecha": "2026-12-22",
-    "hora": "21:51",
-    "bajada": "Parque de la Virgen en Chetumal quedaría listo en enero de 2027 Quintana Roo Hoy",
-    "titulo_en": "Parque de la Virgen in Chetumal would be ready in January 2027"
    },
    {
     "titulo": "Medida 8 de 8 pondrá filtro a candidatos en Quintana Roo",
@@ -60,6 +61,16 @@
     "hora": "12:38",
     "bajada": "Chetumal dice adiós al efectivo en el transporte MOBI El Heraldo de México",
     "titulo_en": "Chetumal says goodbye to cash in transportation MOBI"
+   },
+   {
+    "titulo": "Recortan presupuesto al IEQROO, pero no a los partidos",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPYUVGRG9ZUGV0RnM3aXFiZUR3bzVuOHNkWDdQbmVlZ05kMURjbHhnbzNqY0FWZlhMUVYtZFg1OG43bkRvalF6WGxWSGJzTWhWcEdBQy1jZHNobmd4SkRMME5qMjJVQi0zdlF2T0xPNG5xZ1NnbzdMX0xZRVUteDlxMzRYZmtCb1VjUG9aZmRwUW1xMlA5dU92eG5JbG1nRV9tZnV2eA?oc=5",
+    "fuente": "Quintana Roo Hoy",
+    "dominio": "quintanaroohoy.com",
+    "fecha": "2026-12-21",
+    "hora": "01:44",
+    "bajada": "Recortan presupuesto al IEQROO, pero no a los partidos Quintana Roo Hoy",
+    "titulo_en": "They cut the IEQROO budget, but not the parties"
    }
   ],
   "mes": [
@@ -117,12 +128,11 @@
  },
  "intento": {
   "consulta": "\"Chetumal\" Quintana Roo",
-  "items_leidos": 145,
+  "items_leidos": 114,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   }
