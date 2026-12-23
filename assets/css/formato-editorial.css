@@ -1,7 +1,6 @@
 /* ============================================================
    ESTÁNDAR EDITORIAL IMPERIAL — juanpaiprojects.com (22 dic 2026)
-   UNA anatomía de encabezado para las 5 casas. Lo único que cambia
-   entre casas es --acento (color) y el contenido. Puerta permanente:
+   UNA anatomía de encabezado para las 5 casas. Puerta permanente:
    .github/scripts/check-formato-editorial.py
    v3 (reparación 18:35, 22 dic 2026): la disposición del encabezado
    queda AUTORITATIVA — las reglas de anatomía van prefijadas con
@@ -11,6 +10,29 @@
    única línea) y el sello ocupa su fila completa alineado a la
    derecha, sea <p> o <span>. Sin esto, Mi Radar y las secciones
    con regla computaban disposiciones distintas.
+   v4 (23 dic 2026, orden de Juanpa 08:15/08:18): ESTÁNDAR ÚNICO
+   DEL HOJEO «tipo La Previa» + FAMILIA ÚNICA DE MOVIMIENTO.
+   - El kicker del hojeo es SOLO el nombre de la sección (sin el
+     prefijo redundante «JUANPERIODICO ·»: la casa se declara una
+     vez en la mancheta), chico (token --fs-kicker, 0.85rem ≈
+     13.6px), en el vino de la casa #6B1F2A, a la izquierda, solo
+     en su fila, encima del título. En oscuro computa el vino
+     claro de la casa (#E79AAB, el mismo volteo que .acento-vino
+     en estilos.css) para conservar el contraste.
+   - El título del hojeo es el protagonista: token --fs-seccion
+     en el teal de la casa #00343F (en oscuro, la tinta clara de
+     la casa, como todo el texto editorial del tema oscuro).
+   - Movimiento: familia única en tokens --ease/--dur/--dur-corta
+     para la entrada editorial (.revelar) y el hover de tarjetas;
+     prefers-reduced-motion la apaga. Los valores SON los del
+     sistema de movimiento de la casa (--mov-ease / --mov-dur /
+     --mov-dur-lenta de estilos.css, 14 dic): la anatomía editorial
+     no inventa una segunda física, la aplica. La capa de
+     superficies (movimiento-superficies.css) usa esos mismos
+     --mov-*; las animaciones funcionales de herramientas
+     (juegos, termómetros) viven registradas como exención
+     nombrada en la puerta — ninguna animación nueva nace fuera
+     de esta familia sin registrarse.
    ============================================================ */
 :root{
   --fs-pagina:clamp(2rem,5.4vw,3rem);
@@ -18,8 +40,11 @@
   --fs-tarjeta:1.05rem;
   --fs-desc:0.92rem;
   --fs-cuerpo:0.95rem;
-  --fs-kicker:0.78rem;
+  --fs-kicker:0.85rem;
   --fs-meta:0.8rem;
+  --ease:cubic-bezier(.2,0,0,1);
+  --dur:.65s;
+  --dur-corta:.24s;
 }
 
 /* --- Anatomía: kicker → título → descripción → sello ---
@@ -68,3 +93,40 @@ section .seccion-encabezado .regla{display:none}
 .tarjeta-titulo{font-size:var(--fs-tarjeta);line-height:1.25}
 .seccion-cuerpo{font-size:var(--fs-cuerpo)}
 .seccion-meta{font-size:var(--fs-meta);color:var(--tinta-tenue)}
+
+/* --- HOJEO «tipo La Previa» (v4, 23 dic 2026) ---
+   Dentro de #hojeo el kicker computa SIEMPRE el vino de la casa
+   y el título SIEMPRE el teal, con los tokens únicos de escala:
+   el kicker es etiqueta (chico, rojo, izquierda, su fila) y el
+   título es el protagonista. Ninguna sección del hojeo hereda
+   otro color de kicker/título por su clase de acento. */
+#hojeo .seccion-encabezado>.seccion-kicker{color:#6B1F2A}
+#hojeo .seccion-encabezado>.seccion-kicker::after{background:#6B1F2A}
+#hojeo .seccion-encabezado>h1,#hojeo .seccion-encabezado>h2{color:#00343F}
+#hojeo .tarjeta-kicker{color:#6B1F2A}
+html[data-tema="oscuro"] #hojeo .seccion-encabezado>.seccion-kicker{color:#E79AAB}
+html[data-tema="oscuro"] #hojeo .seccion-encabezado>.seccion-kicker::after{background:#E79AAB}
+html[data-tema="oscuro"] #hojeo .seccion-encabezado>h1,html[data-tema="oscuro"] #hojeo .seccion-encabezado>h2{color:#EFE6D5}
+html[data-tema="oscuro"] #hojeo .tarjeta-kicker{color:#E79AAB}
+@media (prefers-color-scheme:dark){
+  html[data-tema="sistema"] #hojeo .seccion-encabezado>.seccion-kicker{color:#E79AAB}
+  html[data-tema="sistema"] #hojeo .seccion-encabezado>.seccion-kicker::after{background:#E79AAB}
+  html[data-tema="sistema"] #hojeo .seccion-encabezado>h1,html[data-tema="sistema"] #hojeo .seccion-encabezado>h2{color:#EFE6D5}
+  html[data-tema="sistema"] #hojeo .tarjeta-kicker{color:#E79AAB}
+}
+
+/* --- FAMILIA ÚNICA DE MOVIMIENTO (v4, 23 dic 2026) ---
+   Un solo easing (--ease) y dos duraciones (--dur editorial,
+   --dur-corta de micro-interacción) para la entrada de secciones
+   y tarjetas y su hover, en TODAS las superficies que enlazan
+   esta hoja. Solo transform/opacity: cero layout shift.
+   Las reglas van con especificidad de familia (html.con-js) para
+   ganar la cascada a las transiciones sueltas heredadas. */
+html.con-js .revelar{transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.mosa-tarjeta{transition:transform var(--dur-corta) var(--ease),box-shadow var(--dur-corta) var(--ease)}
+.mosa-tarjeta:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){
+  html.con-js .revelar{transition:none}
+  .mosa-tarjeta{transition:none}
+  .mosa-tarjeta:hover{transform:none}
+}

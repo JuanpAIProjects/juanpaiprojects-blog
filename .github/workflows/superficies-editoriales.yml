@@ -216,7 +216,7 @@ jobs:
       - name: Puerta de formato editorial (check-formato-editorial)
         id: p_carriles
         continue-on-error: true
-        run: python3 .github/scripts/check-formato-editorial.py
+        run: python3 .github/scripts/check-formato-editorial.py && python3 .github/scripts/check-formato-editorial.py --universal .
 
       - name: "Puerta de carriles (check-carriles: ningún carril sin desplazamiento ni hijos sin ancho protegido)"
         id: p_movil

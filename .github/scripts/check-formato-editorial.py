@@ -2,7 +2,8 @@
 """PUERTA — Estándar Editorial Imperial (22 dic 2026; ampliada 18:18).
 
 UNA anatomía de encabezado para las 5 casas de juanpaiprojects.com:
-kicker .seccion-kicker (CASA · SECCIÓN, mayúsculas) → título →
+kicker .seccion-kicker (SOLO la sección, versalitas; desde la v4
+sin el prefijo de casa y sin fecha) → título →
 UNA .seccion-desc → .sello-vivo al final, SIEMPRE dentro de
 .seccion-encabezado y como hijos directos de él. Escala cerrada en
 tokens (--fs-*) en assets/css/formato-editorial.css, cuya CSS garantiza
@@ -62,14 +63,55 @@ no garantiza jsdom; aquí corre el equivalente estructural que SÍ
 habría cazado la causa raíz (alcance de funciones + cadena sin
 aislamiento + HTML estricto). Ambos quedan asentados, sin silencio.
 
-Uso: python3 check-formato-editorial.py [raíz]   (defecto: el repo)
+AMPLIACIÓN v4 (23 dic 2026, órdenes de Juanpa 08:15 y 08:18):
+el estándar del hojeo pasa a ser «tipo La Previa» y la puerta se
+vuelve UNIVERSAL (todo el blog, no solo las 9 superficies):
+  - HOJEO (index, secciones dentro de #hojeo): el kicker es SOLO
+    el nombre de la sección — SIN el prefijo redundante de la casa
+    («JUANPERIODICO ·»: la casa se declara una vez en la mancheta),
+    SIN fecha (la fecha vive una vez en la mancheta; la del héroe
+    salía en #principal-hora junto a «La Previa de hoy»), chico
+    (token --fs-kicker ≈ 13–14px), en el vino #6B1F2A, a la
+    izquierda y solo en su fila; el título manda en el teal
+    #00343F con el token --fs-seccion. La v3 exigía «CASA ·
+    SECCIÓN»: ese formato QUEDÓ SUSTITUIDO en todo el sitio — el
+    kicker ya no lleva la casa en ninguna superficie.
+  - UNIVERSAL (--universal): recorre TODOS los .html del repo
+    (el sitemap completo vive en el repo) y reprueba con nombre
+    de archivo cualquier kicker (seccion-kicker, tarjeta-kicker,
+    kicker de artículo, iman-kicker) con prefijo de casa o con
+    fecha, en ES y en EN. La cabecera de artículo de los posts SÍ
+    cumple esto; lo único exento en posts es la anatomía de
+    sección (ESTANDAR §4), no el kicker.
+  - MOVIMIENTO: familia única en tokens --ease/--dur/--dur-corta
+    en formato-editorial.css (entrada .revelar y hover de
+    tarjetas, solo transform/opacity, apagada con
+    prefers-reduced-motion). Registro de exenciones NOMBRADAS:
+    los @keyframes de componentes heredados de estilos.css y las
+    hojas de herramienta interactiva (reto.css, gimnasio.css,
+    termometros.css: juegos y medidores, animación funcional).
+    Cualquier @keyframes nuevo fuera del registro, o transición
+    suelta sin token en una hoja de superficie, REPRUEBA.
+
+Uso: python3 check-formato-editorial.py [--universal] [raíz]
 Sale 1 si hay hallazgos; 0 en verde.
 """
 import re, sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-ROOT = Path(sys.argv[1] if len(sys.argv) > 1 else ".")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+UNIVERSAL = "--universal" in sys.argv
+ROOT = Path(ARGS[0] if ARGS else ".")
+CASAS_NOMBRES = ["JUANPERIODICO", "JUANPANALISIS", "JUANPINGENIO",
+                 "JUANPOPERA", "JUANPUNIVERSO", "JUANPAI PROJECTS"]
+PREFIJO_CASA = re.compile(r"^\s*(?:" + "|".join(CASAS_NOMBRES) + r")\s*·")
+FECHA_KICKER = re.compile(
+    r"(lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo|"
+    r"monday|tuesday|wednesday|thursday|friday|saturday|sunday|"
+    r"\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|"
+    r"(january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}|"
+    r"\d{4}-\d{2}-\d{2})", re.I)
 SUPERFICIES = [
     "index.html", "analisis/index.html", "ingenio/index.html",
     "opera/index.html", "universo/index.html", "paso-asi.html",
@@ -207,6 +249,23 @@ else:
         hallazgos.append("CSS: .regla sigue dentro de la anatomía del encabezado (v3: «section .seccion-encabezado .regla{display:none}»; la única línea es el guion ::after del kicker)")
     if not [b for b in bloques(".seccion-encabezado>.sello-vivo") if FLEX in b and "order:4" in b]:
         hallazgos.append("CSS: el sello del encabezado sin fila propia v3 «section .seccion-encabezado>.sello-vivo{flex:0 0 100%;order:4}» (posición única: última fila, a la derecha)")
+    # ---- v4: token de kicker ≈13–14px, reglas del hojeo, movimiento ----
+    mk = re.search(r"--fs-kicker:\s*([\d.]+)rem", css)
+    if not mk or not (0.81 <= float(mk.group(1)) <= 0.88):
+        hallazgos.append("CSS v4: --fs-kicker debe medir ≈13–14px (0.81–0.88rem); el token único del kicker en todo el sitio")
+    if not [b for b in bloques("#hojeo .seccion-encabezado>.seccion-kicker") if "color:#6B1F2A" in b]:
+        hallazgos.append("CSS v4: el kicker del hojeo sin su color único «#hojeo .seccion-encabezado>.seccion-kicker{color:#6B1F2A}» (vino de la casa, igual en las 10 páginas; en oscuro manda el volteo #E79AAB de la casa)")
+    if not [b for b in bloques("#hojeo .seccion-encabezado>h2") if "color:#00343F" in b]:
+        hallazgos.append("CSS v4: el título del hojeo sin su color único «#hojeo .seccion-encabezado>h2{color:#00343F}» (teal protagonista, token --fs-seccion)")
+    if not [b for b in bloques("#hojeo .tarjeta-kicker") if "color:#6B1F2A" in b]:
+        hallazgos.append("CSS v4: el kicker de tarjeta del hojeo sin su color único «#hojeo .tarjeta-kicker{color:#6B1F2A}»")
+    for tok in ("--ease", "--dur", "--dur-corta"):
+        if tok + ":" not in css:
+            hallazgos.append(f"CSS v4: token de movimiento {tok} no definido (familia única de animación)")
+    if not [b for b in bloques(".revelar") if "var(--dur)" in b and "var(--ease)" in b]:
+        hallazgos.append("CSS v4: la entrada editorial .revelar no usa la familia de movimiento (var(--dur) + var(--ease))")
+    if "(prefers-reduced-motion:reduce)" not in css.replace(" ", ""):
+        hallazgos.append("CSS v4: formato-editorial.css sin el bloque prefers-reduced-motion que apaga la familia de movimiento")
 
 # ---------- Superficies ----------
 for rel in SUPERFICIES:
@@ -296,13 +355,19 @@ for rel in SUPERFICIES:
             if vals != sorted(vals):
                 secuencia = " → ".join(lbl for _, lbl in sorted(orden))
                 hallazgos.append(f"{rel} · sección «{nombre}»: orden DOM roto en el encabezado ({secuencia}); el estándar es kicker → título → desc → sello")
-        # formato del kicker
+        # formato del kicker (v4: SOLO el nombre de la sección, en
+        # versalitas, sin prefijo de casa y sin fecha — el formato
+        # «CASA · SECCIÓN» de la v3 quedó sustituido en todo el sitio)
         if kicks:
-            txt = kicks[0].texto().strip()
-            es = txt
-            m_es = re.search(r'class="[^"]*\bseccion-kicker\b[^"]*"[^>]*>(.*?)</p>', html, re.S)
-            if "·" not in txt or re.search(r"[a-záéíóúñ]", txt.split("·")[0]):
-                hallazgos.append(f"{rel} · sección «{nombre}»: kicker fuera de formato CASA · SECCIÓN en mayúsculas: «{txt[:60]}»")
+            spans = [n for n in kicks[0].todos() if n.tag == "span" and n.texto().strip()]
+            textos = [s.texto().strip() for s in spans] or [kicks[0].texto().strip()]
+            for t in textos:
+                if PREFIJO_CASA.match(t):
+                    hallazgos.append(f"{rel} · sección «{nombre}»: kicker con el prefijo redundante de la casa («{t[:50]}»): la casa se declara una vez en la cabecera de la página, no en cada caja (v4)")
+                if FECHA_KICKER.search(t):
+                    hallazgos.append(f"{rel} · sección «{nombre}»: kicker con FECHA («{t[:60]}»): la fecha vive una vez por página, en la cabecera/mancheta (v4)")
+                if re.search(r"[a-záéíóúñü]", t):
+                    hallazgos.append(f"{rel} · sección «{nombre}»: kicker fuera de formato (versalitas, solo el nombre de la sección): «{t[:60]}»")
         descs = [n for n in todos if "seccion-desc" in n.clases()]
         if len(descs) > 1:
             hallazgos.append(f"{rel} · sección «{nombre}»: {len(descs)} descripciones .seccion-desc (la estándar es UNA)")
@@ -331,6 +396,30 @@ for rel in SUPERFICIES:
                 hallazgos.append("index.html · sección «paso-asi»: falta el contenedor de la tarjeta del episodio (#paso-asi-carril)")
             if not any(n.tag == "a" and n.attrs.get("href") == "/paso-asi" for n in sec.todos()):
                 hallazgos.append("index.html · sección «paso-asi»: falta el enlace «Ver todos los episodios» a /paso-asi")
+
+    # ---------- HOJEO «tipo La Previa» (v4): las 10 páginas ----------
+    if rel == "index.html":
+        hojeo = next((n for n in dom.todos() if n.attrs.get("id") == "hojeo"), None)
+        if hojeo is None:
+            hallazgos.append("index.html · hojeo: AUSENTE (contenedor #hojeo)")
+        else:
+            paginas = [h for h in hojeo.hijos if isinstance(h, Nodo) and "hojeo-pagina" in h.clases()]
+            if len(paginas) != 10:
+                hallazgos.append(f"index.html · hojeo: {len(paginas)} páginas (el estándar son 10)")
+            for i, pg in enumerate(paginas, 1):
+                for k in [n for n in pg.todos() if "seccion-kicker" in n.clases() or "tarjeta-kicker" in n.clases()]:
+                    spans = [n for n in k.todos() if n.tag == "span" and n.texto().strip()]
+                    textos = [s.texto().strip() for s in spans] or [k.texto().strip()]
+                    for t in textos:
+                        if "JUANPERIODICO" in t.upper():
+                            hallazgos.append(f"index.html · hojeo pág. {i}: kicker con «JUANPERIODICO» («{t[:50]}»): redundante, la mancheta ya declara la casa (v4)")
+                        if FECHA_KICKER.search(t):
+                            hallazgos.append(f"index.html · hojeo pág. {i}: kicker con FECHA («{t[:60]}»): la fecha vive una vez, en la mancheta (v4)")
+            hora_heroe = next((n for n in hojeo.todos() if n.attrs.get("id") == "principal-hora"), None)
+            if hora_heroe is not None and hora_heroe.texto().strip():
+                hallazgos.append(f"index.html · hojeo pág. 1 (héroe): #principal-hora sigue pintando la fecha junto al kicker («{hora_heroe.texto().strip()[:40]}»): el kicker del héroe va sin fecha (v4)")
+            if '" · "+larga(' in html or '" · " + larga(' in html:
+                hallazgos.append("index.html · hojeo pág. 1 (héroe): el pintor temprano sigue escribiendo la fecha en #principal-hora (« · »+larga(…)) (v4)")
 
 # ---------- Pintores JS ----------
 main_js = ROOT / "assets/js/main.js"
@@ -389,6 +478,66 @@ if main_js.exists():
     if re.search(r"pintarRio\(posts\);\s*pintarPasoAsi", js):
         hallazgos.append("assets/js/main.js · iniciar(): la cadena de pintores de portada corre SIN aislamiento (un pintor que lanza deja en blanco a los demás y el .catch() lo traga): cada pintor va con pintaSeguro() — causa raíz sistémica de la regresión 18:35")
 
+# ---------- Pintores v4: héroe sin fecha, kickers de tarjeta sin fecha ----------
+if main_js.exists():
+    if 'horaEl.textContent = " · " + fechaDiaLarga' in js:
+        hallazgos.append("assets/js/main.js · pintarPrincipal: sigue escribiendo la FECHA en el kicker del héroe (horaEl = « · » + fechaDiaLarga): el kicker va sin fecha, la fecha vive en la mancheta (v4)")
+    if re.search(r"kicker:[^\n]*fechaDatoCorta", js):
+        hallazgos.append("assets/js/main.js: un pintor mete la FECHA de un hilo en su tarjeta-kicker (fechaDatoCorta): la fecha va en la línea de seguimiento (cuando), no en el kicker (v4)")
+    for viejo in ('"La Previa de hoy"', '"La previa de hoy"', "'La previa de hoy'"):
+        if viejo in js:
+            hallazgos.append(f"assets/js/main.js: kicker del héroe/tarjeta con «{viejo.strip(chr(34))}» — el nombre de la sección es «La previa», sin «de hoy» (v4)")
+    for mala in ("JUANPERIODICO ·", "JUANPANALISIS ·", "JUANPINGENIO ·", "JUANPOPERA ·", "JUANPUNIVERSO ·"):
+        if mala in js:
+            hallazgos.append(f"assets/js/main.js: un pintor emite un kicker con el prefijo de casa «{mala}» (v4: el kicker es solo la sección)")
+
+# ---------- UNIVERSAL (v4): todo el sitio, archivo por archivo ----------
+REGISTRO_KEYFRAMES = {
+    "estilos.css": {"movEntra", "navMenuIn", "orb-giro", "orb-luz", "pfIn", "selloPulso", "uh-pulso"},
+    "movimiento-superficies.css": {"movEntraSuperficie", "movEspera", "movProgreso", "movPulsoDato", "movSale"},
+    "en-vivo.css": {"ev-pulso"},
+    "gimnasio.css": {"piso-entra", "piso-pop-kf"},
+    "reto.css": {"reto-aparece", "reto-asienta", "reto-dibuja", "reto-enciende", "reto-sella", "reto-volteo", "reto-vuela"},
+    "termometros.css": {"tmEntra"},
+}
+REGISTRO_HOJAS_INTERACTIVAS = {"gimnasio.css", "reto.css", "termometros.css"}
+REGISTRO_HOJAS_SISTEMA = {"movimiento-superficies.css"}
+
+if UNIVERSAL:
+    for p in sorted(ROOT.rglob("*.html")):
+        relp = str(p.relative_to(ROOT))
+        if relp.startswith(".github"):
+            continue
+        try:
+            h = p.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        d = parse(h)
+        for n in d.todos():
+            if not any("kicker" in c for c in n.clases()):
+                continue
+            spans = [x for x in n.todos() if x.tag == "span" and x.texto().strip()]
+            textos = [s.texto().strip() for s in spans] or [n.texto().strip()]
+            for t in textos:
+                if not t:
+                    continue
+                if PREFIJO_CASA.match(t):
+                    hallazgos.append(f"UNIVERSAL · {relp}: kicker con prefijo redundante de casa («{t[:50]}») en .{' '.join(n.clases())}")
+                if FECHA_KICKER.search(t):
+                    hallazgos.append(f"UNIVERSAL · {relp}: kicker con FECHA («{t[:60]}») en .{' '.join(n.clases())}")
+    cssdir = ROOT / "assets/css"
+    if cssdir.exists():
+        for p in sorted(cssdir.glob("*.css")):
+            txt = p.read_text(encoding="utf-8")
+            kfs = set(re.findall(r"@keyframes\s+([A-Za-z0-9_-]+)", txt))
+            reg = REGISTRO_KEYFRAMES.get(p.name, set())
+            for k in sorted(kfs - reg):
+                hallazgos.append(f"UNIVERSAL · assets/css/{p.name}: @keyframes «{k}» FUERA de la familia de movimiento y del registro de exenciones nombradas (v4)")
+            if p.name not in ("estilos.css", "formato-editorial.css") and p.name not in REGISTRO_HOJAS_INTERACTIVAS and p.name not in REGISTRO_HOJAS_SISTEMA:
+                for m in re.finditer(r"transition:\s*([^;}]+)", txt):
+                    if "var(--" not in m.group(1) and not m.group(1).strip().startswith("none"):
+                        hallazgos.append(f"UNIVERSAL · assets/css/{p.name}: transición suelta sin token de la familia: «{m.group(1).strip()[:60]}» (v4)")
+
 # harness de pintores: puerta de las pasadas de Muse (ver docstring)
 if (ROOT / ".github").exists() and not (ROOT / ".github/scripts/check-pintores-hojeo.js").exists():
     hallazgos.append(".github/scripts/check-pintores-hojeo.js AUSENTE: el harness que ejerce los pintores del hojeo en un DOM vivo debe vivir en el repo")
@@ -398,4 +547,4 @@ if hallazgos:
     for h in hallazgos:
         print("  ✗", h)
     sys.exit(1)
-print("FORMATO-EDITORIAL OK: una anatomía, una escala, cero vocabulario jubilado")
+print("FORMATO-EDITORIAL OK: una anatomía, una escala, cero vocabulario jubilado, hojeo tipo La Previa" + (" + UNIVERSAL (todo el sitio)" if UNIVERSAL else ""))

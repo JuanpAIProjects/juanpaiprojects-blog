@@ -103,6 +103,30 @@ window.addEventListener('error', (e) => errores.push('window.onerror: ' + e.mess
       console.log(`PASÓ ASÍ: ${tarjetas} tarjeta(s) en #paso-asi-carril (episodios estrenados en posts.json: ${episodios})`);
       if (!tarjetas) fallos.push('pintor PASÓ ASÍ: #paso-asi-carril sin la tarjeta estándar habiendo episodio estrenado');
     }
+    // ---- v4 (23 dic 2026): el DOM PINTADO también cumple el
+    // estándar del hojeo — ningún kicker pintado por un pintor
+    // puede llevar el prefijo de la casa ni una fecha, y el
+    // héroe no puede pintar la fecha junto a su kicker.
+    const FECHA = /(lunes|martes|miércoles|miercoles|jueves|viernes|sábado|sabado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday|\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|(january|february|march|april|may|june|july|august|september|october|november|december) \d{1,2}|\d{4}-\d{2}-\d{2})/i;
+    const CASAS = /^\s*(JUANPERIODICO|JUANPANALISIS|JUANPINGENIO|JUANPOPERA|JUANPUNIVERSO|JUANPAI PROJECTS)\s*·/;
+    let kickersPintados = 0;
+    d.querySelectorAll('#hojeo .seccion-kicker, #hojeo .tarjeta-kicker').forEach((k) => {
+      kickersPintados++;
+      const t = (k.textContent || '').trim();
+      if (/JUANPERIODICO/i.test(t)) fallos.push('DOM PINTADO v4: kicker con «JUANPERIODICO» en el hojeo: «' + t.slice(0, 60) + '»');
+      if (CASAS.test(t)) fallos.push('DOM PINTADO v4: kicker con prefijo de casa: «' + t.slice(0, 60) + '»');
+      if (FECHA.test(t)) fallos.push('DOM PINTADO v4: kicker con FECHA en el hojeo: «' + t.slice(0, 60) + '»');
+    });
+    console.log(`Kickers pintados revisados en el hojeo: ${kickersPintados}`);
+    const ph = d.getElementById('principal-hora');
+    if (ph && ph.textContent.trim()) fallos.push('DOM PINTADO v4: #principal-hora pintó la fecha junto al kicker del héroe: «' + ph.textContent.trim().slice(0, 40) + '»');
+    // Familia de movimiento presente en la hoja del estándar
+    try {
+      const cssFam = fs.readFileSync(path.join(DIR, 'assets/css/formato-editorial.css'), 'utf8');
+      if (!cssFam.includes('--ease:') || !cssFam.includes('--dur:')) fallos.push('v4: la hoja del estándar no define la familia de movimiento (--ease/--dur)');
+      if (!/prefers-reduced-motion/.test(cssFam)) fallos.push('v4: la hoja del estándar no apaga la familia con prefers-reduced-motion');
+      console.log('Familia de movimiento: tokens --ease/--dur presentes en formato-editorial.css servida/de etapa');
+    } catch (e) { fallos.push('v4: no se pudo leer formato-editorial.css para verificar la familia de movimiento'); }
     errores.forEach((e) => console.log('ERROR CAPTURADO:', e));
     if (fallos.length) { fallos.forEach((f) => console.log('✗', f)); process.exit(1); }
     console.log('HARNESS PINTORES OK: las páginas dependientes de pintor pintan su contenido');

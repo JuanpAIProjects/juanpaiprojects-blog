@@ -23,7 +23,7 @@
     caja.setAttribute("aria-label", "Sigue esta historia");
     caja.style.cssText = "border:1.5px solid " + VINO + ";border-radius:12px;padding:18px 20px;margin:26px 0;background:var(--crema-2,#FFFDF7)";
     caja.innerHTML =
-      '<p style="font-size:11px;letter-spacing:2px;font-weight:700;color:' + VINO + ';margin:0 0 4px">JUANPERIODICO · SIGUE LA HISTORIA</p>' +
+      '<p style="font-size:11px;letter-spacing:2px;font-weight:700;color:' + VINO + ';margin:0 0 4px">SIGUE LA HISTORIA</p>' +
       '<h2 style="font-family:Georgia,serif;font-size:20px;margin:0 0 6px;color:var(--tinta)">Sigue esta historia</h2>' +
       '<p style="font-size:14.5px;line-height:1.55;margin:0 0 4px;color:var(--tinta)"><strong>' + historia.titulo + "</strong></p>" +
       (historia.descripcion ? '<p style="font-size:13.5px;line-height:1.55;margin:0 0 10px;color:var(--tinta-suave)">' + historia.descripcion + "</p>" : "") +

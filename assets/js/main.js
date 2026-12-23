@@ -712,15 +712,15 @@
           // con el termómetro de hoy (84%) en la misma portada. Si el
           // hilo no es de hoy, su fecha va en el kicker.
           tarjetas.push({ hilo: true, titulo: h.titulo, url: h.url || "",
-            kicker: "En seguimiento" + (h.fecha && h.fecha !== hoyMX ? " · " + fechaDatoCorta(h.fecha) : "") + (h.hora ? " · " + h.hora : ""),
-            linea: corta(h.estado, 190), cuando: "" });
+            kicker: "En seguimiento",
+            linea: corta(h.estado, 190), cuando: (h.fecha && h.fecha !== hoyMX ? fechaRio(h.fecha) : "") + (h.hora ? " · " + h.hora : "") });
         });
       }
       // 3) Antes de la apertura de hoy: tarjeta tipográfica (no tiene imagen
       // en ningún JSON del sistema; no se inventa ninguna).
       deHoy.forEach(function (p) {
         if (p.tipo === "previa" && p !== grande) {
-          tarjetas.push({ post: p, imagen: "", kicker: "La previa de hoy",
+          tarjetas.push({ post: p, imagen: "", kicker: "La previa",
             linea: "", cuando: "" });
         }
       });
@@ -1829,8 +1829,8 @@
         pintarBandaUH(edUsar, uhHoy, hoyMX);
         return;
       }
-      sello.textContent = (mandaBanda || edHoy) ? "Post del día" : (pvHoy ? "La Previa de hoy" : (anuncio ? "El día de hoy" : "Lo más reciente"));
-      horaEl.textContent = " · " + fechaDiaLarga(fechaSello);
+      sello.textContent = (mandaBanda || edHoy) ? "Post del día" : (pvHoy ? "La previa" : (anuncio ? "El día de hoy" : "Lo más reciente"));
+      horaEl.textContent = ""; // v4: el kicker del héroe va SIN fecha (vive en la mancheta)
       titEl.textContent = titular;
       var bajada = mandaBanda ? "" : (anuncio ? "La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Hoy en… y Mercados se actualizan a todas horas, el post del día trae su bitácora al día, y cada sección trae su fecha y hora." : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || ""))));
       if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }

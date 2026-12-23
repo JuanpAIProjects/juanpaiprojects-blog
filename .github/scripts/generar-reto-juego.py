@@ -82,7 +82,7 @@ def pregunta_confianza(previa):
             "opciones": opciones, "correcta": 0,
             "explicacion_es": f"El consenso firmado en La Previa espera {cita['esperado']} puntos. Cuando el dato se asiente, esta pregunta se califica contra ese firmado.",
             "explicacion_en": f"The consensus signed in The Preview expects {cita['esperado']} points. Once the print settles, this question is graded against that signed figure.",
-            "fuente_es": "La Previa de hoy", "fuente_en": "Today's Preview",
+            "fuente_es": "La previa", "fuente_en": "Today's Preview",
         }
     return None
 

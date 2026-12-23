@@ -781,7 +781,7 @@
     [/^\s*El marcador — contenido\s*$/g, "The scoreboard — content"],
     [/^\s*un solo resumen semanal\s*$/g, "a single weekly summary"],
     [/^\s*Recibir el dato diario\s*$/g, "Get the daily fact"],
-    [/^\s*JUANPANALISIS · Tus 10\s*$/g, "JUANPANALISIS · Your 10"],
+    [/^\s*JUANPANALISIS · Tus 10\s*$/g, "Your 10"],
     [/^\s*Costo de lo que vendes\s*$/g, "Cost of what you sell"],
     [/^\s*El JUANPANALISIS es un\s*$/g, "The JUANPANALISIS is a"],
     [/^\s*Busca dentro de las 51\s*$/g, "Search within the 51"],
@@ -907,7 +907,7 @@
     // Cotiza (21 dic 2026, pasada E8 de Auditoría): el espejo
     // EN completo de /opera/cotiza — catálogo, buscador y las
     // tres mini-guías, nodo por nodo desde el inventario real.
-    [/^\s*JUANPOPERA\ ·\ La\ puerta\ abierta\ y\ el\ centro\ de\ ayuda\s*$/g, "JUANPOPERA · The open door and the help center"],
+    [/^\s*JUANPOPERA\ ·\ La\ puerta\ abierta\ y\ el\ centro\ de\ ayuda\s*$/g, "The open door and the help center"],
     [/^\s*Pídelo\ a\ tu\ manera\s*$/g, "Order it your way"],
     [/^\s*Aquí\ se\ pide\ lo\ que\ el\s*$/g, "Here you order what the"],
     [/^\s*catálogo\ completo\s*$/g, "full catalog"],
@@ -983,7 +983,7 @@
     // tres detectores. Nombres de SKU consistentes con Cotiza.
     // «Tu proyecto en automático» se conserva como nombre.
     [/^\s*Desde (\$[\d,]+ USD)\s*$/g, "From $1"],
-    [/^\s*JUANPOPERA\ ·\ Un\ solo\ catálogo,\ dos\ puertas\s*$/g, "JUANPOPERA · One catalog, two doors"],
+    [/^\s*JUANPOPERA\ ·\ Un\ solo\ catálogo,\ dos\ puertas\s*$/g, "One catalog, two doors"],
     [/^\s*Cotiza\ tu\ proyecto:\ el\ catálogo\ completo\s*$/g, "Quote your project: the full catalog"],
     [/^\s*Un\ solo\ catálogo:\s*$/g, "One single catalog:"],
     [/^\s*los\ mismos\ servicios,\ los\ mismos\ paquetes\ y\ los\ mismos\ precios\ que\ en\ Fiverr\s*$/g, "the same services, the same packages and the same prices as on Fiverr"],
