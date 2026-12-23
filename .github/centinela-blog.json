@@ -1,9 +1,10 @@
 {
- "actualizado": "2026-12-23T02:19:11Z",
- "hora_mx": "2026-12-22 20:19",
+ "actualizado": "2026-12-23T04:14:09Z",
+ "hora_mx": "2026-12-22 22:14",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-22)",
+   "Páginas sin el color de su casa: ['posts/2026-12-23-paso-asi-fortaleza.html']",
    "MI RADAR: check-radar.py reprobó —  - chihuahua-ciudad: 2/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
    "VIGÍA DURO CALLADO: su último ciclo es 2026-12-22T18:42:44.940878-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
    "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-22 15:29 CST (>3 h sin corrida del productor) (22 dic)"
@@ -11,7 +12,7 @@
   "avisos": [
    "ultima-hora.json sin breaking nuevo hace 5 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 6 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -87,13 +88,12 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 6,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 5,
@@ -119,7 +119,9 @@
    "dias": 4
   },
   "casas_color": {
-   "malas": []
+   "malas": [
+    "posts/2026-12-23-paso-asi-fortaleza.html"
+   ]
   },
   "movimientos_puerta": {
    "malas": []
@@ -128,7 +130,7 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 20
+   "hora_mx": 22
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -136,11 +138,11 @@
   },
   "mi_radar": {
    "codigo": 1,
-   "salida": "FALLA RADAR — 1 hallazgos:\n - chihuahua-ciudad: 2/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n"
+   "salida": "FALLA RADAR — 2 hallazgos:\n - nayarit: 2/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - chihuahua-ciudad: 2/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n"
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 162
+   "paginas": 163
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
