@@ -23,7 +23,7 @@ REG = RAIZ / ".github" / "registro-fallas-puertas.json"
 
 def _sello(doc):
     if isinstance(doc, dict):
-        for k in ("actualizado", "generado", "fecha_hora", "hora_mx"):
+        for k in ("actualizado", "generado", "fecha_hora", "hora_mx", "sello", "fecha"):
             v = doc.get(k)
             if isinstance(v, str) and v:
                 return v
@@ -31,6 +31,8 @@ def _sello(doc):
             s = _sello(v)
             if s:
                 return s
+    if isinstance(doc, str) and len(doc) >= 10 and doc[:4].isdigit():
+        return doc
     return None
 
 
