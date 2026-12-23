@@ -3,6 +3,14 @@
    UNA anatomía de encabezado para las 5 casas. Lo único que cambia
    entre casas es --acento (color) y el contenido. Puerta permanente:
    .github/scripts/check-formato-editorial.py
+   v3 (reparación 18:35, 22 dic 2026): la disposición del encabezado
+   queda AUTORITATIVA — las reglas de anatomía van prefijadas con
+   «section» para ganar la cascada a estilos.css (que carga después
+   y redefinía .seccion-encabezado con align-items/gap propios), la
+   .regla sale de la anatomía (el guion del kicker ::after es la
+   única línea) y el sello ocupa su fila completa alineado a la
+   derecha, sea <p> o <span>. Sin esto, Mi Radar y las secciones
+   con regla computaban disposiciones distintas.
    ============================================================ */
 :root{
   --fs-pagina:clamp(2rem,5.4vw,3rem);
@@ -15,31 +23,38 @@
 }
 
 /* --- Anatomía: kicker → título → descripción → sello ---
-   DISPOSICIÓN (adición 18:18, 22 dic 2026): el kicker y el título
-   son hijos directos del encabezado y cada uno ocupa su fila
-   completa (flex 0 0 100%): el kicker va SOLO encima, el título
-   debajo, jamás en la misma fila. La puerta lo verifica en el DOM
-   y en esta hoja. */
-.seccion-encabezado{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem}
-.seccion-encabezado>h1,.seccion-encabezado>h2{flex:0 0 100%}
-.seccion-kicker{
+   DISPOSICIÓN (adición 18:18 + reparación 18:35, 22 dic 2026):
+   cada hijo del encabezado ocupa su fila completa (flex 0 0 100%)
+   y su orden es fijo: kicker (1) SOLO encima, título (2) debajo,
+   descripción (3), sello (4) al final. Ningún otro elemento vive
+   dentro del encabezado. La puerta lo verifica en el DOM, en esta
+   hoja y con el harness de pintores. */
+section .seccion-encabezado{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem}
+section .seccion-encabezado>.seccion-kicker{
   flex:0 0 100%;order:1;display:flex;align-items:center;gap:.6rem;
   font-size:var(--fs-kicker);font-weight:700;letter-spacing:.14em;
   text-transform:uppercase;color:var(--acento,var(--tinta));margin:0 0 .35rem;
 }
 .seccion-kicker::after{content:"";flex:0 0 2.2rem;height:2px;background:var(--acento,var(--tinta));border-radius:2px}
-.seccion-encabezado h1,.seccion-encabezado h2,.seccion-titulo{
-  order:2;font-size:var(--fs-seccion);line-height:1.15;margin:0;
+section .seccion-encabezado>h1,section .seccion-encabezado>h2{
+  flex:0 0 100%;order:2;font-size:var(--fs-seccion);line-height:1.15;margin:0;
 }
-.seccion-desc{
+section .seccion-encabezado>.seccion-desc{
   flex:0 0 100%;order:3;font-size:var(--fs-desc);line-height:1.5;
   color:var(--tinta-suave);margin:.45rem 0 0;max-width:65ch;
 }
-.sello-vivo{
-  order:4;margin-left:auto;font-size:var(--fs-meta);font-weight:600;
-  color:var(--tinta-tenue);white-space:nowrap;
+section .seccion-encabezado>.sello-vivo{
+  flex:0 0 100%;order:4;text-align:right;font-size:var(--fs-meta);font-weight:600;
+  color:var(--tinta-tenue);white-space:nowrap;margin:.35rem 0 0;
 }
-p.sello-vivo{flex:0 0 100%;text-align:right;margin-top:.35rem}
+/* La regla decorativa NO es parte de la anatomía: fuera del flujo
+   del encabezado en todas las secciones por igual. */
+section .seccion-encabezado .regla{display:none}
+
+/* Base tipográfica (sin disposición): descripciones y sellos que
+   viven fuera de un .seccion-encabezado conservan la escala. */
+.seccion-desc{font-size:var(--fs-desc)}
+.sello-vivo{font-size:var(--fs-meta);font-weight:600;color:var(--tinta-tenue)}
 
 /* Héroe de casa / historia principal: mismo kicker, título de página */
 .casa-heroe-titulo,.seccion-encabezado .heroe-titulo{font-size:var(--fs-pagina)}

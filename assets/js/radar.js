@@ -233,6 +233,12 @@
       cab.innerHTML = '<span class="radar-estado">' + esc(esEjemplo ? t.ejemplo : t.tuyo) + "</span>" +
         '<span class="radar-sello">' + esc(sello(indice && indice.generado)) + "</span>";
     }
+    // SELLO EN EL ENCABEZADO ESTÁNDAR (reparación 18:35, 22 dic
+    // 2026): el sello de frescura de Mi Radar también vive en el
+    // .sello-vivo de su .seccion-encabezado, en la posición única
+    // del estándar (última fila), con el mismo generado del índice.
+    var encSello = raiz.parentNode ? raiz.parentNode.querySelector("[data-radar-sello]") : null;
+    if (encSello) encSello.textContent = sello(indice && indice.generado);
     var rejilla = raiz.querySelector("[data-radar-rejilla]");
     if (rejilla) {
       rejilla.innerHTML = lugares.map(function (l, i) {

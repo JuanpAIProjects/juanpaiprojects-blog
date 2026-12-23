@@ -89,8 +89,8 @@
   <style>
   /* CSS CRITICO DE PORTADA (12 dic 2026, 2a pasada de rendimiento):
      lo above-the-fold de estilos.css?v=107 en linea (variables y base,
-  <link rel="preload" as="style" href="assets/css/formato-editorial.css?v=2" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="assets/css/formato-editorial.css?v=2"></noscript>
+  <link rel="preload" as="style" href="assets/css/formato-editorial.css?v=3" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/formato-editorial.css?v=3"></noscript>
      cabecera, masthead, mapa Juanp, cinta, historia principal y
      su reserva anti-CLS, en claro y en oscuro) para pintar sin esperar
      la hoja completa, que carga diferida justo despues. Las reglas son
@@ -504,7 +504,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
       <p class="lg-en lang-honestidad">Posts and audio are published in Spanish. <a href="/en/">Money pages in English &rarr;</a></p>
       <p class="hero-racha mast-racha" id="racha" hidden></p>
     </div>
-    </div>
 
     
 
@@ -695,8 +694,9 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     <div class="hojeo-pagina"><section class="seccion contenedor revelar seccion-marco acento-vino" id="mi-radar" aria-label="Mi Radar">
       <div class="seccion-encabezado">
         <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · MI RADAR</span><span class="lg-en">JUANPERIODICO · MY RADAR</span></p>
-        <h2 class="seccion-titulo"><span class="lg-es">Mi Radar</span><span class="lg-en">My Radar</span></h2>
+        <h2><span class="lg-es">Mi Radar</span><span class="lg-en">My Radar</span></h2>
         <p class="seccion-desc"><span class="lg-es">Lo que pasa en <strong>tus lugares</strong>: elige hasta 3 y sigue su hoy, su semana y su mes con noticias verificadas. Sin cuentas: tu radar vive en tu dispositivo.</span><span class="lg-en">What happens in <strong>your places</strong>: pick up to 3 and follow their today, week and month with verified news. No accounts: your radar lives on your device.</span></p>
+        <p class="sello-vivo" data-radar-sello></p>
       </div>
       <div data-radar>
         <div data-radar-cab class="radar-cab"></div>
@@ -706,7 +706,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </section></div>
     <div class="hojeo-pagina"><section class="contenedor revelar seccion-marco acento-vino" id="lo-de-ayer" aria-label="Lo de ayer">
           <div class="seccion-encabezado">
-<p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · LO DE AYER</span><span class="lg-en">JUANPERIODICO · YESTERDAY</span></p><h2><span class="lg-es">Lo de ayer</span><span class="lg-en">Yesterday</span></h2><span class="regla"></span><p class="seccion-desc"><span class="lg-es">El post de ayer y las piezas de ayer, tal como salieron. Lo de hoy se cuenta dentro del post de hoy, en su bitácora.</span><span class="lg-en">Yesterday's post and yesterday's pieces, as they ran. Today's developments are told inside today's post, in its log.</span></p></div>
+<p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · LO DE AYER</span><span class="lg-en">JUANPERIODICO · YESTERDAY</span></p><h2><span class="lg-es">Lo de ayer</span><span class="lg-en">Yesterday</span></h2><p class="seccion-desc"><span class="lg-es">El post de ayer y las piezas de ayer, tal como salieron. Lo de hoy se cuenta dentro del post de hoy, en su bitácora.</span><span class="lg-en">Yesterday's post and yesterday's pieces, as they ran. Today's developments are told inside today's post, in its log.</span></p></div>
       <!-- LO DE AYER (19 dic 2026, orden de Juanpa): esta página del
            hojeo era «Actualizaciones» — el registro interno del
            sistema disfrazado de río (jerga pública y cada entrada
@@ -725,7 +725,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     <div class="hojeo-pagina"><section class="seccion contenedor revelar seccion-marco acento-vino" id="mosaico" hidden>
       <div class="seccion-encabezado">
         <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · HOY EN…</span><span class="lg-en">JUANPERIODICO · TODAY IN…</span></p><h2><span class="lg-es">Hoy en…</span><span class="lg-en">Today in…</span></h2>
-        <span class="regla"></span>
         <p class="seccion-desc">El escritorio de hoy: seis rubros, cada uno con mínimo tres piezas verificadas del día, cada una con su fuente enlazada.</p> <span class="sello-vivo" id="mosaico-sello"></span>
       </div>
       <div class="temas-grid" id="temas-grid" aria-label="Escritorio Hoy en…"></div>
@@ -764,7 +763,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     <div class="hojeo-pagina"><section class="seccion contenedor revelar seccion-marco acento-vino" id="termometros" hidden aria-label="Termómetros del mercado">
       <div class="seccion-encabezado">
         <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · TERMÓMETROS</span><span class="lg-en">JUANPERIODICO · THERMOMETERS</span></p><h2><span class="lg-es">Termómetros</span><span class="lg-en">Thermometers</span></h2>
-        <span class="regla"></span>
         <p class="seccion-desc"><span class="lg-es">Medidores del clima del mercado: se refrescan en cada corte del día y cada uno pinta la fecha de su dato</span><span class="lg-en">Gauges of the market mood: refreshed at every cut of the day, each showing its data date</span></p>
         <span class="sello-vivo" id="termometros-sello"></span>
       </div>
@@ -864,7 +862,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 <section class="contenedor revelar seccion-marco acento-vino" aria-label="Mercados hoy" id="mercados-hoy">
       <div class="seccion-encabezado">
         <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · MERCADOS HOY</span><span class="lg-en">JUANPERIODICO · MARKETS TODAY</span></p><h2><span class="lg-es">Mercados hoy</span><span class="lg-en">Markets today</span></h2>
-        <span class="regla"></span>
         <p class="seccion-desc"><span class="lg-es">Las cifras del día y, a un toque, el detalle</span><span class="lg-en">The day's figures, with the details one tap away</span></p> <span class="sello-vivo" id="mercado-sello"></span>
       </div>
       <div class="sesion-reloj" id="sesion-reloj">
@@ -899,7 +896,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 <section class="seccion contenedor revelar seccion-marco acento-vino" aria-label="Los 10 que mueven el día">
       <div class="seccion-encabezado">
         <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · LOS 10 QUE MUEVEN EL DÍA</span><span class="lg-en">JUANPERIODICO · THE 10 MOVERS OF THE DAY</span></p><h2><span class="lg-es">Los 10 que mueven el día</span><span class="lg-en">The 10 movers of the day</span></h2>
-        <span class="regla"></span>
         <p class="seccion-desc" data-movimientos-nota><span class="lg-es">Ranking por volumen relativo, movimiento del día y volumen total · Se recalcula en cada corte del día; desliza para ver las 10 y toca una tarjeta para su porqué</span><span class="lg-en">Recalculated at every cut of the day; swipe to see all 10 and tap a card for its why</span></p>
       </div>
       <div class="mv-rejilla" data-movimientos>
@@ -911,7 +907,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
       <div class="seccion-encabezado">
 <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · LA NOTA DEL DÍA</span><span class="lg-en">JUANPERIODICO · THE DAY'S NOTE</span></p>
           <h2><span class="lg-es">La nota del día</span><span class="lg-en">The day's note</span></h2><p class="seccion-desc"><span class="lg-es">Dato, curiosidad, efeméride, frase, tip y la palabra del día: una nueva cada mañana.</span><span class="lg-en">Fact, curiosity, anniversary, quote, tip and the word of the day: a new one every morning.</span></p>
-          <span class="regla"></span>
         <p class="sello-vivo" id="del-dia-sello"></p>
       </div>
       <div class="dd-rejilla" id="dd-rejilla"></div>
@@ -937,7 +932,6 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
       <div class="seccion-encabezado">
 <p class="seccion-kicker"><span class="lg-es">JUANPERIODICO · EL RETO</span><span class="lg-en">JUANPERIODICO · THE CHALLENGE</span></p>
           <h2><span class="lg-es">El reto</span><span class="lg-en">The challenge</span></h2><p class="seccion-desc"><span class="lg-es">El cierre del periódico, en colaboración con JUANPINGENIO, la casa de los juegos.</span><span class="lg-en">The paper's closer, in collaboration with JUANPINGENIO, the games house.</span></p>
-          <span class="regla"></span>
         </div>
       <p style="margin:.1rem 0 .4rem;"><span class="lg-es">El examen del día: las preguntas salen de lo que trajo el periódico de hoy. Si lo leíste, lo pasas.</span><span class="lg-en">The day's exam: the questions come from what today's paper brought. If you read it, you pass.</span></p>
       <div class="reto-cuerpo" id="reto-cuerpo"></div>
@@ -1288,11 +1282,11 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=106"></script>
+  <script defer src="assets/js/main.js?v=107"></script>
   <script defer src="assets/js/casas-carriles.js?v=4"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=3"></script>
-  <script defer src="assets/js/radar.js?v=3"></script>
+  <script defer src="assets/js/radar.js?v=4"></script>
   <script src="assets/js/novedades.js?v=10" defer></script>
   <script defer src="assets/js/movimientos.js?v=11"></script>
   <script defer src="assets/js/termometros.js?v=11"></script>

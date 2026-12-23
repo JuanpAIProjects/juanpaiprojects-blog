@@ -378,6 +378,20 @@
       .replace(/"/g, "&quot;");
   }
 
+  // CORTA COMPARTIDA (reparación 18:35, 22 dic 2026): la adición
+  // 18:18 reescribió pintarPasoAsi copiando la tarjeta de
+  // pintarMosaico, que usa corta() — pero corta vivía SOLO como
+  // anidada dentro de pintarMosaico. El ReferenceError abortó la
+  // cadena de pintores y la página 4 del hojeo salió en blanco.
+  // Desde hoy corta vive a nivel del IIFE, para TODOS los
+  // pintores; la puerta check-formato-editorial reprueba cualquier
+  // llamada a una anidada ajena. (La copia anidada de
+  // pintarMosaico queda: sombrea a esta con la misma conducta.)
+  function corta(texto, n) {
+    texto = String(texto || "").replace(/\s+/g, " ").trim();
+    return texto.length > n ? texto.slice(0, n - 1).trim() + "…" : texto;
+  }
+
   // "2026-11-15" -> { dia: 15, mes: 10, anio: 2026 } sin problemas de zona horaria.
   function partirFecha(iso) {
     var p = String(iso).split("-");
@@ -3192,6 +3206,16 @@
     });
   }
 
+  // AISLAMIENTO DE PINTORES (reparación 18:35, 22 dic 2026):
+  // los pintores de portada corrían en UNA sola sentencia dentro
+  // de un .then() con .catch() mudo: un pintor que lanzaba dejaba
+  // en blanco a TODOS los siguientes (así murió la página 4).
+  // Desde hoy cada pintor corre en su propio try/catch que NOMBRA
+  // la falla en consola; ningún pintor tumba a otro.
+  function pintaSeguro(nombre, fn) {
+    try { fn(); } catch (e) { if (window.console && console.warn) console.warn("pintor " + nombre + " falló:", e); }
+  }
+
   function iniciar() {
     var anio = document.getElementById("anio");
     if (anio) anio.textContent = new Date().getFullYear();
@@ -3231,11 +3255,11 @@
           // post del día y el exprés); el análisis, el módulo
           // rotante, los rieles y la racha se pintan de la misma
           // carga de posts.json.
-          pintarRio(posts); pintarPasoAsi(posts); pintarMosaico(posts); pintarEscritorioTemas(posts); pintarLoDeAyer(posts); pintarDelAutorInicio(posts); pintarAnalisis(posts); pintarModulo(); pintarRieles(posts); pintarVitrina(posts); pintarRacha(posts); pintarAplicable(posts);
+          pintaSeguro("pintarRio", function () { pintarRio(posts); }); pintaSeguro("pintarPasoAsi", function () { pintarPasoAsi(posts); }); pintaSeguro("pintarMosaico", function () { pintarMosaico(posts); }); pintaSeguro("pintarEscritorioTemas", function () { pintarEscritorioTemas(posts); }); pintaSeguro("pintarLoDeAyer", function () { pintarLoDeAyer(posts); }); pintaSeguro("pintarDelAutorInicio", function () { pintarDelAutorInicio(posts); }); pintaSeguro("pintarAnalisis", function () { pintarAnalisis(posts); }); pintaSeguro("pintarModulo", function () { pintarModulo(); }); pintaSeguro("pintarRieles", function () { pintarRieles(posts); }); pintaSeguro("pintarVitrina", function () { pintarVitrina(posts); }); pintaSeguro("pintarRacha", function () { pintarRacha(posts); }); pintaSeguro("pintarAplicable", function () { pintarAplicable(posts); });
         }
         if (hayArchivo) pintarArchivo(posts);
         if (hayPasoAsi) pintarPasoAsiArchivo(posts);
-      }).catch(function () { /* si falla, las secciones quedan en su estado neutro de carga, sin afirmar nada */ });
+      }).catch(function (e) { if (window.console && console.warn) console.warn("posts.json no cargó; las secciones quedan en su estado neutro, sin afirmar nada:", e); });
     }
 
     if (document.getElementById("sigue-leyendo")) {

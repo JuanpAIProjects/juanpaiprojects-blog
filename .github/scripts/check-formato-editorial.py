@@ -31,6 +31,37 @@ Reprueba CON NOMBRE:
     en una superficie, con font-size fuera de los tokens, o sin las
     reglas de disposición (kicker/título en fila propia)
 
+AMPLIACIÓN v3 (reparación 18:35, 22 dic 2026 — la pág. 4 del hojeo
+salió EN BLANCO en el iPhone de Juanpa con la v2 en verde):
+la v2 validaba DOM estático y el pintor de PASÓ ASÍ llamaba a
+«corta()», definida SOLO dentro de pintarMosaico (fuera de alcance):
+el ReferenceError abortó la cadena secuencial de pintores de
+iniciar() y su .catch() lo tragó en silencio — Hoy en… jamás se
+pintó. La v3 reprueba CON NOMBRE, además:
+  - HTML malformado en las superficies (parser estricto: cierres
+    huérfanos y cierres que saltan etiquetas no opcionales; el
+    auto-cierre legal de <p>/<li> no cuenta) — cazó el </div>
+    huérfano del index, el </span> huérfano de Ópera y el
+    <div class="sobre-texto"> sin cerrar de Universo
+  - contenedores de pintor (#temas-grid, #mosaico-grid,
+    #paso-asi-carril, #lo-de-ayer-lista) dentro de un ancestro
+    oculto por idioma (.lg-es/.lg-en)
+  - en main.js: un pintor que llama a una función definida SOLO
+    como anidada dentro de OTRO pintor (fuera de alcance =
+    ReferenceError en vivo), y la cadena de pintores de portada
+    sin aislamiento por pintor (pintaSeguro): un pintor que lanza
+    NO puede volver a dejar en blanco a los demás
+  - encabezado con elementos ajenos a la anatomía (p. ej. .regla)
+    o título con clase propia (p. ej. seccion-titulo en Mi Radar),
+    y la CSS sin las reglas AUTORITATIVAS de disposición v3
+    (prefijo «section», orden 1→4, regla fuera, sello en su fila)
+El ejercicio REAL de los pintores (DOM vivo) corre en
+.github/scripts/check-pintores-hojeo.js (node + jsdom): es la
+puerta de las pasadas de Muse, porque el runner de Superficies
+no garantiza jsdom; aquí corre el equivalente estructural que SÍ
+habría cazado la causa raíz (alcance de funciones + cadena sin
+aislamiento + HTML estricto). Ambos quedan asentados, sin silencio.
+
 Uso: python3 check-formato-editorial.py [raíz]   (defecto: el repo)
 Sale 1 si hay hallazgos; 0 en verde.
 """
@@ -96,6 +127,44 @@ class Parser(HTMLParser):
 def parse(html):
     p = Parser(); p.feed(html); return p.raiz
 
+# ---------- Parser ESTRICTO (v3): HTML malformado ----------
+VOID_ESTRICTO = VOID | {"col", "area", "base", "embed", "track", "param"}
+OPCIONALES = {"p", "li"}  # auto-cierre legal en HTML5: no es daño
+
+class ParserEstricto(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.pila = []; self.errores = []
+    def handle_starttag(self, tag, attrs):
+        if tag not in VOID_ESTRICTO:
+            self.pila.append((tag, self.getpos()[0]))
+    def handle_startendtag(self, tag, attrs):
+        pass
+    def handle_endtag(self, tag):
+        if tag in VOID_ESTRICTO:
+            return
+        if self.pila and self.pila[-1][0] == tag:
+            self.pila.pop(); return
+        nombres = [t for t, _ in self.pila]
+        if tag in nombres:
+            while self.pila and self.pila[-1][0] != tag:
+                t, ln = self.pila.pop()
+                if t not in OPCIONALES:
+                    self.errores.append(f"línea {self.getpos()[0]}: <{t}> abierto en línea {ln} quedó sin cerrar (lo cierra </{tag}>)")
+            if self.pila:
+                self.pila.pop()
+        else:
+            self.errores.append(f"línea {self.getpos()[0]}: cierre huérfano </{tag}>")
+
+def errores_estrictos(html):
+    p = ParserEstricto(); p.feed(html)
+    for t, ln in p.pila:
+        if t not in OPCIONALES and t not in ("html", "body"):
+            p.errores.append(f"<{t}> abierto en línea {ln} nunca se cierra")
+    return p.errores
+
+CONTENEDORES_PINTOR = {"temas-grid", "mosaico-grid", "paso-asi-carril", "lo-de-ayer-lista"}
+
 def dentro_de(n, clase):
     """Ancestro más cercano (sin contar la sección) con la clase dada."""
     x = n.padre
@@ -121,16 +190,23 @@ else:
     for m in re.finditer(r"font-size:\s*([^;]+);", cuerpo):
         if not m.group(1).strip().startswith("var(--fs-"):
             hallazgos.append(f"CSS: font-size fuera de la escala en formato-editorial.css: {m.group(1).strip()}")
-    mk = re.search(r"\.seccion-kicker\s*\{([^}]*)\}", css)
-    if not mk or "flex:0 0 100%" not in mk.group(1).replace(" ", " ").replace("flex: 0 0 100%", "flex:0 0 100%"):
-        hallazgos.append("CSS: .seccion-kicker sin «flex:0 0 100%» (el kicker debe ir SOLO en su fila, encima del título)")
-    mt = re.search(r"\.seccion-encabezado>h1[^{]*\{([^}]*)\}|\.seccion-encabezado > h1[^{]*\{([^}]*)\}", css)
-    bloque_tit = ""
-    for m in re.finditer(r"([^{}]*\.seccion-encabezado[^{}]*h[12][^{}]*)\{([^}]*)\}", css):
-        if "flex:0 0 100%" in m.group(2).replace("flex: 0 0 100%", "flex:0 0 100%"):
-            bloque_tit = m.group(2)
-    if not bloque_tit:
-        hallazgos.append("CSS: el título del .seccion-encabezado sin «flex:0 0 100%» (debe ir en su propia fila, debajo del kicker)")
+    def bloques(sel_parcial):
+        out = []
+        for m in re.finditer(r"([^{}]+)\{([^}]*)\}", css):
+            if sel_parcial in m.group(1):
+                out.append(re.sub(r"\s+", "", m.group(2)))
+        return out
+    FLEX = "flex:00100%"
+    bk = [b for b in bloques(".seccion-encabezado>.seccion-kicker") if FLEX in b and "order:1" in b]
+    if not bk:
+        hallazgos.append("CSS: el kicker del encabezado sin la regla autoritativa v3 «section .seccion-encabezado>.seccion-kicker{flex:0 0 100%;order:1}» (debe ir SOLO en su fila, encima del título, y ganar la cascada a estilos.css)")
+    bt = [b for b in bloques(".seccion-encabezado>h2") if FLEX in b and "order:2" in b]
+    if not bt:
+        hallazgos.append("CSS: el título del encabezado sin la regla autoritativa v3 «section .seccion-encabezado>h2{flex:0 0 100%;order:2}» (fila propia, debajo del kicker)")
+    if not [b for b in bloques(".seccion-encabezado .regla") if "display:none" in b]:
+        hallazgos.append("CSS: .regla sigue dentro de la anatomía del encabezado (v3: «section .seccion-encabezado .regla{display:none}»; la única línea es el guion ::after del kicker)")
+    if not [b for b in bloques(".seccion-encabezado>.sello-vivo") if FLEX in b and "order:4" in b]:
+        hallazgos.append("CSS: el sello del encabezado sin fila propia v3 «section .seccion-encabezado>.sello-vivo{flex:0 0 100%;order:4}» (posición única: última fila, a la derecha)")
 
 # ---------- Superficies ----------
 for rel in SUPERFICIES:
@@ -140,6 +216,20 @@ for rel in SUPERFICIES:
         continue
     html = p.read_text(encoding="utf-8")
     dom = parse(html)
+
+    # HTML malformado (parser estricto, v3)
+    for e in errores_estrictos(html)[:4]:
+        hallazgos.append(f"{rel}: HTML malformado — {e}")
+
+    # contenedores de pintor dentro de un ancestro oculto por idioma (v3)
+    for n in dom.todos():
+        if n.attrs.get("id") in CONTENEDORES_PINTOR:
+            x = n.padre
+            while x is not None and x.tag != "root":
+                if "lg-es" in x.clases() or "lg-en" in x.clases():
+                    hallazgos.append(f"{rel}: el contenedor de pintor #{n.attrs['id']} vive dentro de un elemento oculto por idioma (.{'lg-es' if 'lg-es' in x.clases() else 'lg-en'}): el pintor pinta donde un idioma no se ve")
+                    break
+                x = x.padre
 
     # hoja viva fuera de noscript
     sin_noscript = re.sub(r"<noscript>.*?</noscript>", "", html, flags=re.S)
@@ -181,6 +271,16 @@ for rel in SUPERFICIES:
                 hallazgos.append(f"{rel} · sección «{nombre}»: el kicker NO es hijo directo de .seccion-encabezado (anidado en <{kicks[0].padre.tag} class=\"{' '.join(kicks[0].padre.clases())}\">): comparte fila o columna ajena")
             if head.padre is not enc:
                 hallazgos.append(f"{rel} · sección «{nombre}»: el título NO es hijo directo de .seccion-encabezado (anidado en <{head.padre.tag} class=\"{' '.join(head.padre.clases())}\">): la disposición difiere de las demás secciones")
+            # pureza de la anatomía (v3): SOLO kicker/título/desc/sello
+            for h in enc.hijos:
+                if not isinstance(h, Nodo):
+                    continue
+                cls = h.clases()
+                if "seccion-kicker" in cls or "seccion-desc" in cls or "sello-vivo" in cls or h.tag in ("h1", "h2"):
+                    continue
+                hallazgos.append(f"{rel} · sección «{nombre}»: elemento AJENO a la anatomía dentro de .seccion-encabezado: <{h.tag} class=\"{' '.join(cls)}\"> (la anatomía es solo kicker → título → desc → sello; fue la queja de Mi Radar/regla de Juanpa, 18:35)")
+            if head.clases():
+                hallazgos.append(f"{rel} · sección «{nombre}»: el título lleva clase propia «{' '.join(head.clases())}» (los demás títulos no llevan ninguna: disposición distinta — caso Mi Radar/seccion-titulo, 18:35)")
             # orden DOM dentro del encabezado: kicker → título → desc → sello
             dentro = [n for n in enc.todos()]
             def pos(nodo):
@@ -251,6 +351,47 @@ if main_js.exists():
             hallazgos.append("assets/js/main.js · pintarPasoAsi: emite video/iframe en el hojeo; el episodio se ve en su post, no desplegado en la página")
         if "mosa-tarjeta" not in cuerpo or "tarjeta-kicker" not in cuerpo:
             hallazgos.append("assets/js/main.js · pintarPasoAsi: no emite la tarjeta estándar (.mosa-tarjeta / .tarjeta-kicker) del post del día")
+
+# ---------- Alcance de funciones y cadena de pintores (v3) ----------
+# La causa raíz de la pág. 4 en blanco (18:35): pintarPasoAsi llamaba
+# a corta(), definida SOLO como anidada dentro de pintarMosaico.
+if main_js.exists():
+    lineas = js.split("\n")
+    top = []  # (nombre, línea_inicio)
+    for i, ln in enumerate(lineas):
+        m = re.match(r"^  function (\w+)\s*\(", ln)
+        if m:
+            top.append((m.group(1), i))
+    rangos = {}
+    for idx, (nombre, ini) in enumerate(top):
+        fin = top[idx + 1][1] if idx + 1 < len(top) else len(lineas)
+        rangos[nombre] = (ini, fin)
+    nombres_top = {n for n, _ in top}
+    anidadas = {}  # nombre -> {funciones padre donde se define}
+    for i, ln in enumerate(lineas):
+        if re.match(r"^  function \w+\s*\(", ln):
+            continue
+        m = re.search(r"function (\w+)\s*\(", ln)
+        if m and m.group(1) not in nombres_top:
+            for nombre, (a, b) in rangos.items():
+                if a < i < b:
+                    anidadas.setdefault(m.group(1), set()).add(nombre)
+    def sin_comentarios(txt):
+        txt = re.sub(r"/\*.*?\*/", "", txt, flags=re.S)
+        return "\n".join(l for l in txt.split("\n") if not l.strip().startswith("//"))
+    for nombre, (a, b) in rangos.items():
+        cuerpo = sin_comentarios("\n".join(lineas[a:b]))
+        for anid, padres in anidadas.items():
+            if nombre in padres:
+                continue  # la define ella misma: en alcance
+            if re.search(r"(?<![\w.])" + re.escape(anid) + r"\s*\(", cuerpo):
+                hallazgos.append(f"assets/js/main.js · {nombre}: llama a «{anid}()», definida SOLO como anidada dentro de {'/'.join(sorted(padres))} (fuera de alcance): ReferenceError en vivo que aborta la cadena de pintores — LA causa raíz de la página 4 en blanco (18:35)")
+    if re.search(r"pintarRio\(posts\);\s*pintarPasoAsi", js):
+        hallazgos.append("assets/js/main.js · iniciar(): la cadena de pintores de portada corre SIN aislamiento (un pintor que lanza deja en blanco a los demás y el .catch() lo traga): cada pintor va con pintaSeguro() — causa raíz sistémica de la regresión 18:35")
+
+# harness de pintores: puerta de las pasadas de Muse (ver docstring)
+if (ROOT / ".github").exists() and not (ROOT / ".github/scripts/check-pintores-hojeo.js").exists():
+    hallazgos.append(".github/scripts/check-pintores-hojeo.js AUSENTE: el harness que ejerce los pintores del hojeo en un DOM vivo debe vivir en el repo")
 
 if hallazgos:
     print(f"FORMATO-EDITORIAL: {len(hallazgos)} hallazgos")
