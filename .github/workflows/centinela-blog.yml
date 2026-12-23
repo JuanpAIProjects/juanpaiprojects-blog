@@ -69,7 +69,7 @@ jobs:
       - name: Commit del tablero (siempre)
         if: always()
         run: |
-          git add .github/centinela-blog.json en-desarrollo.json
+          git add .github/centinela-blog.json .github/registro-fallas-puertas.json en-desarrollo.json
           if git diff --cached --quiet; then
             echo "Tablero sin cambios: sin commit."
             exit 0
@@ -84,3 +84,12 @@ jobs:
         run: |
           echo "::error::El centinela encontró críticos — ver .github/centinela-blog.json"
           exit 1
+
+      # RSI A1 P1 (23 dic 2026): el rojo del Centinela con críticos
+      # es la ALARMA funcionando; el resumen lo dice tal cual para
+      # que ningún lector (humano o pulso) lo cuente como flujo roto.
+      - name: Rojo por diseño — resumen de la alarma
+        if: always()
+        run: |
+          n=$(python3 -c "import json;d=json.load(open('.github/centinela-blog.json'));print(len(d['resumen']['criticos']))" 2>/dev/null || echo "?")
+          echo "CENTINELA-ROJO-POR-DISENO criticos=$n — la corrida funcionó; el rojo ES la alarma." >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,106 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-23",
+ "estandar": "RSI universal de la casa (23 dic 2026): toda falla mapea a una puerta mecánica ejercida; entrada sin puerta o sin ejercicio en su cadencia = crítico. Registro maestro de la casa: registro-no-recurrencia.md (hidden_files del goal JUANPAVERSE); este archivo es su espejo ejercitable por el Centinela.",
+ "entradas": [
+  {
+   "clase": "en-vivo fósil (superficie viva con fecha de ayer)",
+   "puerta": ".github/scripts/check-en-vivo.py",
+   "recibo": {
+    "archivo": ".github/en-vivo-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "página sellada anti-teaser acusada sin color de casa (falso positivo)",
+   "puerta": ".github/scripts/centinela-blog.py",
+   "recibo": {
+    "archivo": ".github/centinela-blog.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "«Hoy en…» sirve piezas de ayer o irrelevantes",
+   "puerta": ".github/scripts/vigia-duro.py",
+   "recibo": {
+    "archivo": ".github/hoy-en-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "radar-salud vencida (Mi Radar sin corrida)",
+   "puerta": ".github/scripts/producir-radar.py",
+   "recibo": {
+    "archivo": ".github/radar-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "vigía duro callado (frescura sin vigilante)",
+   "puerta": ".github/scripts/centinela-blog.py",
+   "recibo": {
+    "archivo": ".github/centinela-blog.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "héroe-cita fósil (La Previa afirma en futuro tras el dato)",
+   "puerta": ".github/scripts/resolver-heroe.py",
+   "recibo": {
+    "archivo": ".github/heroe-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "movimientos.json con sesión vieja servida en verde",
+   "puerta": ".github/scripts/puerta-sesion-movedoras.py",
+   "recibo": {
+    "archivo": ".github/movedoras-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "buscador-total: presupuesto fijo tumba Superficies al crecer el archivo",
+   "puerta": ".github/scripts/producir-buscador-total.py",
+   "recibo": {
+    "modo": "existencia"
+   }
+  },
+  {
+   "clase": "check-movil: falso positivo del pie canónico («trae 19» de 19)",
+   "puerta": ".github/scripts/check-movil.py",
+   "recibo": {
+    "modo": "existencia"
+   }
+  },
+  {
+   "clase": "Mi Radar: una cifra con formato mixto tumba al productor entero",
+   "puerta": ".github/scripts/producir-radar.py",
+   "recibo": {
+    "modo": "existencia"
+   }
+  },
+  {
+   "clase": "Superficies muere en la primera puerta y no reporta las demás",
+   "puerta": ".github/workflows/superficies-editoriales.yml",
+   "recibo": {
+    "modo": "existencia"
+   }
+  },
+  {
+   "clase": "Vigía Omega: trigger sin filtro amplifica rojos transitorios",
+   "puerta": ".github/workflows/vigia-omega.yml",
+   "recibo": {
+    "modo": "existencia"
+   }
+  },
+  {
+   "clase": "Vigía duro: carrera de pushes pierde el commit del recibo",
+   "puerta": ".github/workflows/vigia-duro.yml",
+   "recibo": {
+    "archivo": ".github/vigia-duro.json",
+    "max_horas": 24
+   }
+  }
+ ]
+}

@@ -297,31 +297,63 @@ def chart_1mo(simbolo):
     return barras, pendientes
 
 
-def completar_barra_hoy(simbolo, barras, pendientes):
-    """Si la última barra asentada es anterior a hoy (ET) y Yahoo ya
-    trae la barra de hoy pendiente, la barra de hoy se completa con
-    la cotización de Finnhub (la ruta de la casa para el precio de
-    hoy; Yahoo manda en cierres asentados). Se valida que el cierre
-    previo de Finnhub (pc) sea el último cierre asentado de Yahoo:
-    si no cuadra, no se inventa la barra y la sesión queda en la
-    última asentada (falla visible en la corrida, no silenciosa)."""
-    hoy_et = datetime.now(ET).strftime("%Y-%m-%d")
-    if not barras or barras[-1][0] >= hoy_et or hoy_et not in pendientes:
-        return barras
+def _cierre_externo(simbolo, fecha_pendiente, barras):
+    """Cierre de la barra pendiente desde una ruta que SÍ existe en
+    cualquier máquina: (1) Finnhub por el helper de la casa, solo si
+    el archivo existe (en el runner no vive, por diseño); (2) Stooq
+    EOD público sin llave (conector custom.stooq). La validación es
+    la de siempre: el cierre de la última sesión asentada debe
+    cuadrar entre fuentes (±0.1%); sin cuadre no hay barra."""
+    ultimo = barras[-1][1]
+    if FINNHUB.exists():
+        try:
+            q = finnhub("quote", simbolo)
+            c, pc = q.get("c"), q.get("pc")
+            if (c and pc and fecha_pendiente ==
+                    datetime.now(ET).strftime("%Y-%m-%d")
+                    and abs(pc - ultimo) <= max(0.02, 0.001 * ultimo)):
+                return round(float(c), 4)
+        except Exception as exc:
+            print(f"  quote Finnhub falló {simbolo}: {str(exc)[:120]}")
     try:
-        q = finnhub("quote", simbolo)
+        url = (f"https://stooq.com/q/d/l/?s="
+               f"{simbolo_yahoo(simbolo).lower()}.us&i=d")
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=25) as r:
+            filas = r.read().decode("utf-8", "replace").strip().splitlines()
+        datos = {}
+        for fila in filas[1:]:
+            p = fila.split(",")
+            if len(p) >= 5 and p[4] not in ("", "N/D"):
+                datos[p[0]] = float(p[4])
+        if datos.get(fecha_pendiente) and datos.get(barras[-1][0]):
+            if abs(datos[barras[-1][0]] - ultimo) <= max(0.02, 0.001 * ultimo):
+                return round(datos[fecha_pendiente], 4)
     except Exception as exc:
-        print(f"  quote Finnhub falló {simbolo}: {str(exc)[:120]}")
-        return barras
-    c, pc = q.get("c"), q.get("pc")
-    if not c or not pc:
-        return barras
-    if abs(pc - barras[-1][1]) > max(0.02, 0.001 * barras[-1][1]):
-        print(f"  barra de hoy NO completada {simbolo}: pc Finnhub {pc} "
-              f"!= último cierre Yahoo {barras[-1][1]}")
-        return barras
-    return barras + [(hoy_et, round(float(c), 4), pendientes[hoy_et])]
+        print(f"  Stooq falló {simbolo}: {str(exc)[:120]}")
+    return None
 
+
+def completar_barras_pendientes(simbolo, barras, pendientes):
+    """PUERTA A4 (23 dic 2026): completa la barra pendiente MÁS
+    RECIENTE que sea sesión de bolsa esperada — hoy o ayer ET. La
+    versión anterior solo completaba la de hoy: tras la medianoche
+    ET la de ayer quedaba incompletable y la sesión amanecía vieja
+    (tercera recurrencia de la ola DATOS DE PORTADA)."""
+    if not barras or not pendientes:
+        return barras
+    candidatas = sorted(f for f in pendientes if f > barras[-1][0])
+    if not candidatas:
+        return barras
+    fecha = candidatas[-1]
+    cierre = _cierre_externo(simbolo, fecha, barras)
+    if cierre is None:
+        print(f"  barra pendiente NO completada {simbolo} ({fecha}): "
+              f"ninguna ruta externa validó contra el último cierre "
+              f"asentado {barras[-1][1]} — la sesión queda en "
+              f"{barras[-1][0]} y la puerta de sesión lo nombrará")
+        return barras
+    return barras + [(fecha, cierre, pendientes[fecha])]
 
 def finnhub(*args, timeout=60):
     out = subprocess.run(
@@ -631,7 +663,7 @@ def construir_candidatos():
     for sim, c in candidatos.items():
         try:
             barras, pendientes = chart_1mo(sim)
-            barras = completar_barra_hoy(sim, barras, pendientes)
+            barras = completar_barras_pendientes(sim, barras, pendientes)
         except AltoTotal:
             raise
         except Exception as exc:
@@ -663,7 +695,7 @@ def construir_candidatos():
     var_mercado = None
     try:
         barras_spy, pend_spy = chart_1mo("SPY")
-        barras_spy = completar_barra_hoy("SPY", barras_spy, pend_spy)
+        barras_spy = completar_barras_pendientes("SPY", barras_spy, pend_spy)
         if barras_spy:
             sesion = barras_spy[-1][0]
             if len(barras_spy) >= 2 and barras_spy[-2][1]:
@@ -895,7 +927,7 @@ def escribir_valuacion(top, candidatos, ahora, sesion):
         if precio is None:
             try:
                 barras, _pend = chart_1mo(sim)
-                barras = completar_barra_hoy(sim, barras, _pend)
+                barras = completar_barras_pendientes(sim, barras, _pend)
                 precio = barras[-1][1] if barras else None
             except AltoTotal:
                 raise

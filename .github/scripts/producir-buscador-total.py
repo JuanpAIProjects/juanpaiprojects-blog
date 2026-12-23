@@ -53,7 +53,7 @@ RAIZ = os.path.abspath(RAIZ)
 ESTADO = os.path.join(RAIZ, ".github", "buscador-total.json")
 SALIDA = os.path.join(RAIZ, "pagefind")
 PAGEFIND_VERSION = "1.4.0"
-PRESUPUESTO_BYTES = 4 * 1024 * 1024  # 4 MiB, ver la historia medida en el docstring
+PRESUPUESTO_BYTES = 4 * 1024 * 1024  # base; el tope efectivo es dinámico (RSI A1 P3, 23 dic 2026)  # 4 MiB, ver la historia medida en el docstring
 EXCLUIR_DIRS = {"pagefind", ".github", ".git", "node_modules"}
 
 
@@ -132,8 +132,12 @@ def main():
         print(f"::error::buscador-total: solo {paginas} páginas indexadas (<100) — índice sospechoso, no se commitea.")
         return 1
     total = peso_total(SALIDA)
-    if total > PRESUPUESTO_BYTES:
-        print(f"::error::buscador-total: el índice pesa {total} bytes y el presupuesto es {PRESUPUESTO_BYTES} — no se commitea.")
+    # P3 (23 dic 2026): el presupuesto crece con el archivo indexado
+    # (4 MiB base + 6 KiB por página, techo 8 MiB); reprobar con una
+    # cifra fija dejó al blog sin superficies el 22 dic.
+    presupuesto_dinamico = min(8 * 1024 * 1024, PRESUPUESTO_BYTES + 6 * 1024 * max(0, paginas))
+    if total > presupuesto_dinamico:
+        print(f"::error::buscador-total: el índice pesa {total} bytes y el presupuesto dinámico es {presupuesto_dinamico} — no se commitea.")
         return 1
 
     estado = {

@@ -20,6 +20,9 @@ on:
   schedule:
     - cron: "35 14 * * 1-5"
     - cron: "20 22 * * 1-5"
+    # RESCATE A4 (23 dic 2026): 01:05 CST mar-sáb, tras el lote
+    # nocturno de Yahoo y antes del pulso de las 07:16.
+    - cron: "5 7 * * 2-6"
     # RESCATE (22 dic 2026): el slot del viernes 19 dic 22:20 UTC
     # nunca corrió (GitHub tira programadas de este repo; verificado
     # contra la lista de corridas: solo 5 en la historia del flujo)
@@ -67,10 +70,31 @@ jobs:
       - name: Puerta de movedoras sobre el archivo (omite y nombra sin-porqué)
         run: python3 .github/scripts/puerta-movedoras.py
 
+      # PUERTA DE SESIÓN A4 (23 dic 2026): exit 10 = sesión vieja;
+      # rescate en la MISMA corrida y degradación honesta si sigue.
+      - name: Puerta de sesión de movimientos (con rescate)
+        id: puerta_sesion
+        run: |
+          set +e
+          python3 .github/scripts/puerta-sesion-movedoras.py
+          code=$?
+          if [ "$code" -eq 10 ]; then
+            echo "Sesión vieja: rescate en la misma corrida…"
+            python3 generar-movimientos.py
+            python3 .github/scripts/puerta-sesion-movedoras.py
+            code=$?
+            if [ "$code" -eq 10 ]; then
+              python3 .github/scripts/puerta-sesion-movedoras.py --degradar
+              echo "degradado=true" >> "$GITHUB_OUTPUT"
+            fi
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+
       - name: Commit de datos (solo si hay diff)
         if: always()
         run: |
-          git add movimientos.json animo.json .github/movedoras-salud.json
+          git add movimientos.json animo.json .github/movedoras-salud.json .github/movedoras-salud.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0

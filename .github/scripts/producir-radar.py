@@ -436,7 +436,10 @@ def _numero_crudo(s):
         return float(re.sub(r"[.,]", "", s))
     if re.fullmatch(r"\d+[.,]\d+", s):
         return float(s.replace(",", "."))
-    return float(s)
+    try:
+        return float(s)
+    except ValueError:
+        return None  # PUERTA A1 P5: número no interpretable = se descarta ESA pieza
 
 
 _ESCALAS = {
@@ -741,7 +744,13 @@ def fase_traduccion(resultados, previos):
     stats["sin_traducir"] += len(cola) - len(nuevas)
     if nuevas:
         with ThreadPoolExecutor(max_workers=MT_HILOS) as ex:
-            for p, r in ex.map(lambda p: (p, _traducir_una(p["titulo"])), nuevas):
+            def _segura(p):
+            try:
+                return (p, _traducir_una(p["titulo"]))
+            except Exception as e:  # UNA cifra/título jamás tumba al productor (RSI A1 P5, 23 dic 2026)
+                print(f"radar: pieza descartada por error de traducción/puerta: {repr(e)[:120]}")
+                return (p, None)
+        for p, r in ex.map(_segura, nuevas):
                 stats["intentados"] += 1
                 for ruta, res in r["intentos"]:
                     if res == "error":

@@ -1,12 +1,12 @@
 {
  "version": "1",
- "fecha": "2026-12-22",
- "generado": "2026-12-22 11:21",
+ "fecha": "2026-12-23",
+ "generado": "2026-12-23 08:27",
  "zona": "America/Mexico_City",
  "ahora": {
   "hora": "06:40",
-  "titulo": "El reto de hoy: bajar y subir no se cancelan",
-  "texto": "El acertijo diario al cierre de La nota del día: una acción cae 20% un día y sube 20% al siguiente, ¿en cuánto queda?",
+  "titulo": "El reto de hoy: ganar y perder tampoco se cancelan",
+  "texto": "El acertijo diario al cierre de La nota del día: ganas 10% un año y pierdes 10% al siguiente, ¿quedas igual?",
   "url": "/nota-del-dia",
   "tipo": "reto"
  },
@@ -19,7 +19,7 @@
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
    "estado": "publicado",
-   "url": "posts/2026-12-22-la-previa.html"
+   "url": "posts/2026-12-23-la-previa.html"
   },
   {
    "id": "post",
@@ -31,12 +31,12 @@
    "estado": "proximo"
   },
   {
-   "id": "lemas",
-   "hora": "11:30",
-   "titulo": "Tus lemas, en serio",
-   "titulo_en": "Your mottos, seriously",
-   "detalle": "Un lema de la casa, con su matemática y su acción.",
-   "detalle_en": "One house motto, with its math and its action.",
+   "id": "finanzas",
+   "hora": "16:00",
+   "titulo": "Finanzas personales",
+   "titulo_en": "Personal finance",
+   "detalle": "Un concepto del dinero, explicado para cualquiera.",
+   "detalle_en": "One money concept, explained for anyone.",
    "estado": "proximo"
   },
   {
@@ -47,22 +47,31 @@
    "detalle": "El marcador de La Previa y las cifras del cierre.",
    "detalle_en": "The Preview's scorecard and the closing numbers.",
    "estado": "proximo"
+  },
+  {
+   "id": "paso-asi",
+   "hora": "19:30",
+   "titulo": "PASÓ ASÍ",
+   "titulo_en": "PASÓ ASÍ",
+   "detalle": "La historia animada de la casa, en video.",
+   "detalle_en": "The house animated story, on video.",
+   "estado": "proximo"
   }
  ],
  "ya_salio": [
   {
    "hora": "06:40",
-   "titulo": "Antes de la apertura: la confianza del consumidor sale hoy a las 9:00",
-   "texto": "Edición del martes: la confianza del consumidor de diciembre sale a las 9:00 con 101.5 puntos esperados, Nvidia cae cerca de 4% en el premercado por la ley de chips y mañana llegan PCE y PIB.",
-   "url": "posts/2026-12-22-la-previa.html",
+   "titulo": "Antes de la apertura: el PCE de noviembre sale hoy a las 7:30",
+   "texto": "Edición del miércoles: el PCE de noviembre sale a las 7:30 con 3.7% anual esperado, la confianza del consumidor cayó a 92.2 y el termómetro de la Fed sigue en 84% y 84.5%.",
+   "url": "posts/2026-12-23-la-previa.html",
    "tipo": "post",
    "serie": "Antes de la apertura",
    "tema": "Economía y mercados"
   },
   {
    "hora": "06:40",
-   "titulo": "El reto de hoy: bajar y subir no se cancelan",
-   "texto": "El acertijo diario al cierre de La nota del día: una acción cae 20% un día y sube 20% al siguiente, ¿en cuánto queda?",
+   "titulo": "El reto de hoy: ganar y perder tampoco se cancelan",
+   "texto": "El acertijo diario al cierre de La nota del día: ganas 10% un año y pierdes 10% al siguiente, ¿quedas igual?",
    "url": "/nota-del-dia",
    "tipo": "reto"
   }
@@ -71,103 +80,30 @@
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 11:20",
+   "sello": "hoy, 00:55",
    "url": "/#hoy-en"
-  },
-  {
-   "superficie": "Termómetros",
-   "superficie_en": "Thermometers",
-   "sello": "hoy, 06:40",
-   "url": "/#termometros"
-  },
-  {
-   "superficie": "Mercados hoy",
-   "superficie_en": "Markets today",
-   "sello": "hoy, 10:21",
-   "url": "/#mercados"
-  },
-  {
-   "superficie": "Mi Radar",
-   "superficie_en": "My Radar",
-   "sello": "hoy, 09:54",
-   "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
    "sello": "hoy, 06:40",
    "url": "/#novedades"
-  },
-  {
-   "superficie": "El reto",
-   "superficie_en": "The challenge",
-   "sello": "hoy, 06:40",
-   "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
-   "hora": "11:08",
-   "titulo": "Nvidia se enriquece vendiendo chips de IA; Huang quiere rentarlos",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQcWdjeUVPNDZ2YTBHRmstS1o1eTB4S1ZTRUNXVnFLNnEzZk12VHRWMEdjdkliMVlWNTBFWTdlQk84bEd6MjkwTXBQc3lhM1U3Vzg2dS11eDh0M3hZQURod3pFaDh3SkdsZEY2dG9XYVVGZnZNT0YwOEV1eXlCbnhnMENTQWNRMGZLek9UWkxtUGNjWW8xTGJaaXg0am5hQzA4VVBqVEJla0FzcFczeGZjQXNnMTdhQkdMQ3NYZQ?oc=5",
-   "fuente": "Hoy en… · Investing.com México - Finanzas, Bolsa y Forex",
-   "fuente_en": "Today in… · Investing.com México - Finanzas, Bolsa y Forex"
-  },
-  {
-   "hora": "11:03",
-   "titulo": "La Bolsa española sube un 0,84 % hasta los 19.300 puntos, frente a la caída de Wall Street",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMVZSTDA0cG8za2ZYWURwLVZSRUJZOUN4NVZnT3dYTlNOTXMzTFdMMTJFcVJQYjZBa2llNGlsTjRwVC1Va1lwRlR5T0VURkNqTlQtZXNhWUl4cWh5V05IUGxnVUk4MzBSTWpZdDl1RWwxdmgwNUkyTGN1amZGU1BxNFlRTDllMFNRWFpBSHVjR0hkUU05R2NsTExrTDRtY1BIY2IyVC1qOWpmeFlzZTJReXZnd2ZJRzg4Z09rejBxQWVYZXhENGRabEhsczVRS0RDTE9V0gHuAUFVX3lxTE5rSEp3eEoxSS1KTlFFTkpYZDV5ckg2My10THE3dlVnOHJYOG1HTTh4ZzkyM0s0SDU5RFExdDR1UnhwR3JlV01QU1docWtGU3NHbTAtRDF5ZE1PZUVzNGxmYTB1SjhmRFp5NmRvOXBSM0FHbHlNUDJzcXlhVlgzdGdZQVhYM1lweWZjUEp0RWtDNC1udmw3eDJZaHVWTGN2R1pfalBzM2ttNVVZRHlVOS16bXZnMm13ZzFqX09seW82UnNlTHYtbmp3U0VHMjNyX0xBR0VqWW14VUNlY0liaGZMYkd3ck5Pbnp3V3pSVEE?oc=5",
-   "fuente": "Hoy en… · Infobae",
-   "fuente_en": "Today in… · Infobae"
-  },
-  {
-   "hora": "10:49",
-   "titulo": "El dólar australiano se mantiene en 0,6500 mientras el RBA advierte sobre una inflación persistente",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPOE1FM01PTTFoeVZTNU43MG5tRHFSSjNkTWZWbFFTenZaSWdkZEl2a2paNlFhdzNpUWxRZVBGd1pIbnJOMVRzbkhoOElhR0dzdXpiTm1HamVyakh4cnROamFvcWhPVkZwaGtFUHBMb1ptbGtBeXYtcXoweXVhYXpoR0lwaTEzYTBMQmdYVHczeTJJM19Jd0pISVktZ2ZxU0ZVWTlEbFVGM0JKWnRXcXB0UEF1QWlkWGZwOG9YazI0U29OTGhV?oc=5",
-   "fuente": "Hoy en… · FXStreet",
-   "fuente_en": "Today in… · FXStreet"
-  },
-  {
-   "hora": "10:21",
-   "titulo": "Mercados: S&P 500 −0.8% · Nasdaq −1.6% · Dow Jones −0.2%",
-   "url": "/#mercados-hoy",
-   "fuente": "Mercados",
-   "fuente_en": "Markets"
-  },
-  {
-   "hora": "10:15",
-   "titulo": "Trump anuncia arancel del 100% sobre importaciones de antracita",
-   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTmxhZFhqWVJDcGZXeVBxcnJSSVdZai03al9WZVIwdjRrbklOSmFCbmptQ1ZxVUxqTTMycF84NEtWS0Y3eXdNRzZ3WFdEaWw1VzVwTHgwajhmRmtSSURXWlEwNzcwRjhVbzlJa2JxMWFtWTlGSkRnc3F2RFk0Z19DYVNvd24xZUQtQkE3TDhn?oc=5",
-   "fuente": "Hoy en… · Forbes México",
-   "fuente_en": "Today in… · Forbes México"
-  },
-  {
-   "hora": "09:58",
-   "titulo": "Falla de Xbox Live deja a jugadores sin acceso tres días antes de Navidad",
-   "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPR2FHU1dXakl1dmhoMmtPbDhxWHQzekJSb1poOVJoRXhIaHFVT3J5YnJoSVFvQXNUalY5QW9jTDhBZzNUMTZTdTEwUGJiZm9rR2cwaGpCd29abjJCeWlWbmk2TGsyaHFLWnBvdjg0bjYwaWV0SlF2MzNoUGh3ajhqVXhha2Q1Wmt3RkluMWlyemtUbW1GVm1DQ2RGRXZyakphalZONkp3elJxXzdGVFRyQ1gzbkdjb3l1Tm9r?oc=5",
-   "fuente": "Hoy en… · Investing.com México - Finanzas, Bolsa y Forex",
-   "fuente_en": "Today in… · Investing.com México - Finanzas, Bolsa y Forex"
-  },
-  {
    "hora": "06:40",
-   "titulo": "Antes de la apertura: la confianza del consumidor sale hoy a las 9:00",
-   "url": "posts/2026-12-22-la-previa.html",
+   "titulo": "Antes de la apertura: el PCE de noviembre sale hoy a las 7:30",
+   "url": "posts/2026-12-23-la-previa.html",
    "fuente": "",
    "fuente_en": ""
   },
   {
    "hora": "06:40",
-   "titulo": "El reto de hoy: bajar y subir no se cancelan",
-   "url": "/nota-del-dia",
+   "titulo": "El reto de hoy: ganar y perder tampoco se cancelan",
+   "url": "",
    "fuente": "",
    "fuente_en": ""
-  },
-  {
-   "hora": "06:04",
-   "titulo": "La economía libanesa se contraerá un 7,2 % en 2026 por la guerra, según el Banco Mundial",
-   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSmM1Rmk2REF3aEtxUVRCU2ZJLVJwQ3FzUU0yWGczd2hqLUtEWFAzWUFNSGxYRE5jMnA3T2x1RmNXMUdqZFRWN3hIS0k2VE1qdkw4MUk4NFV5dGJiZ0N4OE50Z3I2MWp1d1pHZVp5Ym1yNFNpOUkxMElhQlZpZXRRNGhyWEhpdGpXOUpkMF9xRHVjZURyMVRGUVRnVzVpUTFEaVJsUG9NYTdBYjhRWnZtdkpocUlVbjFzOFdwUDM3MDFfSjl5aS1GU1VFS2dfdTFXOUxB0gHuAUFVX3lxTE5kNWIwM2lqcV9CY1BUVmJiM2tHemdwandCc3BEbFdFSmc5aHR5Mk9kWTRqUjJQcEhFZmx0TWhHb3RVcktuZUdqR0RGTndvN0VFNk1RTVZrMFhiaW5oaUpaOWJCaGRBak5UUU1fOV9la3NyMUdoRkJET1BOb09DalA2aHBzUUNXVy11Tm1fRmtsUVJsVGhrQnNfbWNWUUU3b3F6dkpNeWRic2FCay1jdlpxMzlIVEloQlMwMEhtV0tfVTBWbkxIYUV0VXR0QkhQZVM1Nmd4aFVpWWk0cnFwTnZkdWNGSElZWDVHQ3FvaHc?oc=5",
-   "fuente": "Hoy en… · Infobae",
-   "fuente_en": "Today in… · Infobae"
   }
  ],
  "preguntale": {

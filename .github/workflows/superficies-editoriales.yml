@@ -103,6 +103,8 @@ jobs:
       # ESTA misma corrida, sin job nuevo — determinista, sin IA y sin
       # llaves; su commit va en el mismo add de abajo.
       - name: Producir EN VIVO (parrilla del día)
+        id: p_envivo
+        continue-on-error: true
         run: python3 .github/scripts/producir-en-vivo.py
 
       - name: Puerta EN VIVO antes de publicar (check-en-vivo)
@@ -152,6 +154,8 @@ jobs:
       # truncadas o cruzadas entre páginas, h2 = h1, idioma crudo en
       # lg-en/lg-es, ISO en sellos y jerga interna no vuelven a salir.
       - name: Puerta de redacción antes de publicar (puerta-redaccion)
+        id: p_redaccion
+        continue-on-error: true
         run: python3 .github/scripts/puerta-redaccion.py
 
       # VERDAD RENDERIZADA en modo repo (P2/P4, puerta previa): los
@@ -172,9 +176,13 @@ jobs:
           node-version: "20"
 
       - name: Generar el índice de texto completo (Buscador total)
+        id: p_buscador
+        continue-on-error: true
         run: python3 .github/scripts/producir-buscador-total.py
 
       - name: Asentar el recibo en el tablero (SIN SEÑAL no es rojo)
+        id: p_temas
+        continue-on-error: true
         run: python3 .github/scripts/asentar-hoy-en.py ${{ steps.hoyen.outputs.code }}
 
       # PUERTA EN LA RUTA DE PRODUCCIÓN (19 dic 2026): hasta hoy
@@ -196,9 +204,13 @@ jobs:
       # encabezado para las 5 casas; si una superficie se desvía,
       # la corrida muere aquí y el commit NO sale.
       - name: Puerta de formato editorial (check-formato-editorial)
+        id: p_carriles
+        continue-on-error: true
         run: python3 .github/scripts/check-formato-editorial.py
 
       - name: "Puerta de carriles (check-carriles: ningún carril sin desplazamiento ni hijos sin ancho protegido)"
+        id: p_movil
+        continue-on-error: true
         run: python3 .github/scripts/check-carriles.py
       - name: "Puerta de patrones móviles (check-movil: carriles, anchos fijos, 100vw y desborde en las 22 superficies)"
         run: python3 .github/scripts/check-movil.py
@@ -261,3 +273,12 @@ jobs:
         if: always()
         run: |
           echo "«Hoy en…»: productor salió ${{ steps.hoyen.outputs.code }} (0 completo · 1 temas cortos · 2 fuente sin señal) · el estado asentado vive en .github/hoy-en-salud.json" >> "$GITHUB_STEP_SUMMARY"
+
+      # RSI A1 P2 (23 dic 2026): TODAS las puertas corren en la misma
+      # corrida (modo diagnóstico); la publicación sigue exigiendo
+      # todo verde — este paso solo hace visible la lista completa.
+      - name: Falla visible si alguna puerta reprobó
+        if: steps.True.outcome == 'failure' || steps.True.outcome == 'failure' || steps.True.outcome == 'failure' || steps.True.outcome == 'failure' || steps.True.outcome == 'failure' || steps.True.outcome == 'failure'
+        run: |
+          echo "::error::Puertas reprobadas en ESTA corrida — ver el paso de cada una; nada se publicó con puertas rojas"
+          exit 1

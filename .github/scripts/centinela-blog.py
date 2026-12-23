@@ -553,7 +553,24 @@ def main():
                     malas.append(rel)
             if rel.startswith("posts/") and "longcat" not in rel:
                 if 'class="articulo acento-vino"' not in txt:
-                    malas.append(rel)
+                    # EXENCIÓN RSI/A2 (23 dic 2026): página SELLADA
+                    # anti-teaser (noindex + marcador) no es defecto
+                    # de color: es aviso, y se invierte a crítico si
+                    # tras las 19:30 del día de su URL sigue sellada.
+                    _sellada = ("noindex" in txt and
+                                "SELLADA HASTA EL ESTRENO" in txt)
+                    if _sellada:
+                        _f = re.search(r"(\d{4}-\d{2}-\d{2})", rel)
+                        _tarde = (_f and _f.group(1) == hoy_mx and
+                                  ahora.astimezone(MX).hour >= 20) or \
+                                 (_f and _f.group(1) < hoy_mx)
+                        if _tarde:
+                            malas.append(rel)
+                            criticos.append(f"SELLADA SIN ABRIR: {rel} sigue sellada tras su estreno (19:30)")
+                        else:
+                            avisos.append(f"Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: {rel}")
+                    else:
+                        malas.append(rel)
         if malas:
             criticos.append(f"Páginas sin el color de su casa: {malas[:6]}")
         chequeos["casas_color"] = {"malas": malas}
@@ -850,6 +867,20 @@ def main():
 
     SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1),
                       encoding="utf-8")
+    # RSI (23 dic 2026): puerta «falla sin puerta» — toda entrada del
+    # registro vivo debe tener puerta existente y EJERCIDA (recibo
+    # fresco); si no, es crítico nuevo aquí mismo, el mismo día.
+    try:
+        import subprocess as _sp
+        _r = _sp.run([sys.executable, str(RAIZ / ".github/scripts/puerta-rsi.py"), "--json"],
+                     capture_output=True, text=True, timeout=60)
+        _rsi = json.loads(_r.stdout or "{}")
+        for _e in _rsi.get("malas", []):
+            criticos.append(f"RSI — FALLA SIN PUERTA EJERCIDA: {_e.get('clase')} ({_e.get('detalle','')})")
+        chequeos["rsi"] = {"con_puerta": _rsi.get("con_puerta"), "sin_puerta": _rsi.get("sin_puerta")}
+    except Exception as e:
+        avisos.append(f"Puerta RSI no corrió: {str(e)[:80]}")
+
     print(f"Centinela: {len(criticos)} críticos, {len(avisos)} avisos")
     for c in criticos:
         print("CRITICO:", c)

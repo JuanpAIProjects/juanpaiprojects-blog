@@ -164,6 +164,14 @@
       if (!lista.length) return;
       if (nota) {
         var cerrada = sesionCerradaAhora(d);
+        if (d.degradado) {
+          // DATO VENCIDO (puerta A4, 23 dic 2026): se dice tal cual.
+          nota.textContent = "Dato vencido: la actualización de la " +
+            "última sesión cerrada (" + fechaLarga(d.degradado.sesion_esperada) +
+            ") no llegó; se muestra la sesión anterior, " +
+            fechaLarga(d.sesion) + ", con sus datos reales.";
+          nota.classList.add("mv-nota-vencida");
+        } else
         nota.textContent = "Ranking por volumen relativo, movimiento del " +
           "día y volumen total · " +
           (cerrada

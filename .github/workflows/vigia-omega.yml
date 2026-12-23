@@ -9,6 +9,13 @@ name: Vigía Omega (deploy por API)
 on:
   push:
     branches: [main]
+    paths-ignore:
+      # RSI A1 P6 (23 dic 2026): estos cambios ya se clasifican
+      # «solo-datos» dentro del propio vigía; disparar el flujo por
+      # ellos quema el setup completo para asentar un latido. El
+      # respaldo horario sigue cazando lo que el push no vio.
+      - "**.json"
+      - ".github/**"
   schedule:
     # Respaldo: el disparo real es el push; esto caza lo que el push no vio.
     - cron: "7 * * * *"
@@ -35,6 +42,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+          cache: npm
+          cache-dependency-path: .github/vigia/package-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
