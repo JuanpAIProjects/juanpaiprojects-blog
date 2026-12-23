@@ -19,6 +19,23 @@ movimiento de mercados de la sesión (índice + puntos/%), el dato de
 calendario genérico (solsticio, «día más corto», «hoy es el día de…»),
 la repetición de tema entre Dato y ¿Sabías? del mismo día y el reciclaje
 contra el día anterior del archivo.
+
+PUERTA ANTI-DUPLICACIÓN ENTRE BLOQUES (23 dic 2026, RSI — la cazó Juanpa:
+el Dato y la Efeméride del 23 dic contaban EL MISMO hecho, el transistor
+de Bell Labs de 1947): los tres bloques de curiosidad de la Nota — dato,
+¿sabías? y efeméride — se comparan ENTRE SÍ, par por par, y la Nota NO se
+publica si dos bloques comparten el mismo hecho. Señales medibles
+(función `mismo_hecho`, umbrales fijos):
+  · años-evento: años calendario de 4 dígitos (1500–2099) en tema+texto;
+  · entidades nombradas: las de `entidades()` menos los genéricos, más
+    sus tokens sueltos (≥4 letras) — «Bell» suelto y «Bell de Nueva
+    Jersey» cuentan como la misma entidad;
+  · palabras sustantivas: las de `palabras_contenido()` (≥5 letras).
+Un par es EL MISMO HECHO si cumple cualquiera de:
+  (a) comparte ≥1 año-evento Y ≥1 entidad nombrada;
+  (b) comparte ≥1 año-evento Y ≥6 palabras sustantivas;
+  (c) comparte ≥2 entidades nombradas (aunque difiera el año);
+  (d) comparte ≥8 palabras sustantivas (aunque difiera el año).
 """
 import json, re, sys, unicodedata
 from pathlib import Path
@@ -165,6 +182,50 @@ def palabras_contenido(texto):
     return out
 
 
+PATRON_ANIO = re.compile(r"(?<!\d)(1[5-9]\d{2}|20\d{2})(?!\d)")
+
+
+def anios_evento(texto):
+    """Años calendario de 4 dígitos (1500–2099) mencionados en el texto."""
+    return set(PATRON_ANIO.findall(texto or ""))
+
+
+def tokens_entidad(texto):
+    """Tokens sueltos de las entidades nombradas (norm, ≥4 letras, fuera
+    del stoplist y de los genéricos). Necesario porque la misma entidad
+    aparece con formas distintas: «los laboratorios Bell de Nueva
+    Jersey» en un bloque y «Bell» en el otro son la misma entidad."""
+    toks = set()
+    for e in entidades(texto):
+        for t in norm(e).split():
+            if len(t) >= 4 and t not in {norm(s) for s in STOP} \
+               and t not in {norm(g) for g in GENERICOS} \
+               and t not in ("nueva", "york"):
+                toks.add(t)
+    return toks
+
+
+def mismo_hecho(bloque_a, bloque_b):
+    """¿Dos bloques de la Nota cuentan el mismo hecho? Umbrales en el
+    docstring del módulo (puerta anti-duplicación, 23 dic 2026).
+    Devuelve la señal que disparó, o None si son hechos distintos."""
+    ta = f"{bloque_a.get('tema','')} {bloque_a.get('texto','')}"
+    tb = f"{bloque_b.get('tema','')} {bloque_b.get('texto','')}"
+    anios = anios_evento(ta) & anios_evento(tb)
+    ents = (entidades(ta) & entidades(tb)) - GENERICOS
+    toks = tokens_entidad(ta) & tokens_entidad(tb)
+    pals = palabras_contenido(ta) & palabras_contenido(tb)
+    if anios and (ents or toks):
+        return f"mismo año-evento {sorted(anios)} y misma(s) entidad(es) {sorted(ents | toks)}"
+    if anios and len(pals) >= 6:
+        return f"mismo año-evento {sorted(anios)} y {len(pals)} palabras sustantivas comunes {sorted(pals)[:6]}"
+    if len(ents) >= 2 or len(toks) >= 2:
+        return f"entidades nombradas comunes {sorted(ents | toks)}"
+    if len(pals) >= 8:
+        return f"{len(pals)} palabras sustantivas comunes {sorted(pals)[:6]}"
+    return None
+
+
 def evaluar_bloque(bloque, etiqueta, fecha, superficies_txt):
     texto = f"{bloque.get('tema','')} — {bloque.get('texto','')}"
     motivos = []
@@ -195,10 +256,25 @@ def evaluar_nota(deldia):
     motivos = []
     dato = deldia.get("dato", {}) or {}
     sabias = deldia.get("sabias", {}) or {}
+    efemeride = deldia.get("efemeride", {}) or {}
     if dato:
         motivos += evaluar_bloque(dato, "dato", fecha, sup)
     if sabias:
         motivos += evaluar_bloque(sabias, "sabías", fecha, sup)
+    if efemeride:
+        motivos += evaluar_bloque(efemeride, "efeméride", fecha, sup)
+    # ANTI-DUPLICACIÓN ENTRE BLOQUES (23 dic 2026): dato, ¿sabías? y
+    # efeméride, par por par — dos bloques con el mismo hecho = REPRUEBA
+    # y la Nota no se publica hasta sustituir uno de los dos.
+    for et_a, et_b, ba, bb in (
+        ("dato", "efeméride", dato, efemeride),
+        ("dato", "¿sabías?", dato, sabias),
+        ("¿sabías?", "efeméride", sabias, efemeride),
+    ):
+        if ba and bb:
+            senal = mismo_hecho(ba, bb)
+            if senal:
+                motivos.append(f"{et_a} y {et_b} cuentan EL MISMO HECHO ({senal}) — la Nota no se publica hasta sustituir uno de los dos bloques")
     if dato and sabias:
         t_dato = f"{dato.get('tema','')} {dato.get('texto','')}"
         t_sab = f"{sabias.get('tema','')} {sabias.get('texto','')}"

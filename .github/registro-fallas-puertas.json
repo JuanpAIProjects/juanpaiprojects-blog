@@ -109,6 +109,13 @@
     "archivo": ".github/idolos-salud.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "Nota del día: dato y efeméride cuentan el mismo hecho (duplicación entre bloques de la Nota)",
+   "puerta": "chequeo-dato-dia.py",
+   "recibo": {
+    "modo": "existencia"
+   }
   }
  ]
 }
