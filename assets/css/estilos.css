@@ -2423,6 +2423,7 @@ html[data-lang="en"] .masthead-tag { min-height: 7.2rem; }
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.1rem;
+  align-items: start;
 }
 
 /* HIDDEN MANDA (16 dic 2026, registro #95): el atributo hidden debe

@@ -572,6 +572,16 @@ if _radar_css_p.exists():
     _rc = _radar_css_p.read_text(encoding="utf-8")
     if not re.search(r"\.radar-rejilla\{[^}]*align-items:start", _rc):
         hallazgos.append("assets/css/radar.css: .radar-rejilla sin «align-items:start»: las tarjetas del radar se estiran a la altura de la más alta (huecos y estirones en escritorio, 23 dic 2026)")
+_dd_p = ROOT / "assets/css/del-dia.css"
+if _dd_p.exists():
+    _dd = _dd_p.read_text(encoding="utf-8")
+    if not re.search(r"@media \(min-width:621px\)\{[^}]*\.dd-rejilla\{[^}]*align-items:start", _dd):
+        hallazgos.append("assets/css/del-dia.css: .dd-rejilla sin «align-items:start» en ≥621px: las tarjetas de La Nota se estiran a la altura de la más alta (pág. 8 del hojeo, 23 dic 2026)")
+_es_p = ROOT / "assets/css/estilos.css"
+if _es_p.exists():
+    _es = _es_p.read_text(encoding="utf-8")
+    if not re.search(r"\.mosaico-grid\s*\{[^}]*align-items:\s*start", _es):
+        hallazgos.append("assets/css/estilos.css: .mosaico-grid sin «align-items:start»: las tarjetas del mosaico se estiran a la altura de la más alta de su fila (23 dic 2026)")
 _idx_h = ROOT / "index.html"
 if _idx_h.exists():
     _ih = _idx_h.read_text(encoding="utf-8")
