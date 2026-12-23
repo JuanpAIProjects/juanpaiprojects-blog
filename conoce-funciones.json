@@ -202,31 +202,35 @@
   {
    "boton": "Jugar el reto de hoy",
    "boton_en": "Play today's challenge",
-   "capacidad": "Juega la ronda de hoy en menos de un minuto, suma puntos por acertar rápido y cuida tu racha diaria.",
-   "capacidad_en": "Play today's round in under a minute, score points for being right fast and keep your daily streak alive.",
+   "capacidad": "Juega la ronda de hoy en menos de un minuto, suma puntos por acertar rápido, cuida tu racha diaria con su comodín semanal y comparte tu tarjeta «Tu año» con tus números del año.",
+   "capacidad_en": "Play today's round in under a minute, score points for being right fast, keep your daily streak alive with its weekly grace day and share your “Your year” card with your numbers of the year.",
    "casa": "JUANPERIODICO",
-   "descripcion": "Una ronda diaria de 3 preguntas con opciones y timer de 10 segundos, sobre el contenido de hoy del propio periódico: el resultado de la cita de La Previa, el post del día y los temas fuertes. El servidor califica (la respuesta nunca está en la página), los puntos premian acertar rápido y tu racha vive en tu dispositivo, sin cuentas. Cierra con la respuesta de ayer y la predicción de la semana; el domingo la ronda es semanal.",
-   "descripcion_en": "A daily round of 3 multiple-choice questions with a 10-second timer, built from today's own newspaper content: the result of The Preview's appointment, the day's post and the big topics. The server grades (the answer is never on the page), points reward being right fast, and your streak lives on your device, no accounts. It closes with yesterday's answer and the week's prediction; on Sunday the round is weekly.",
+   "descripcion": "Una ronda diaria de 3 preguntas con opciones y timer de 10 segundos, sobre el contenido de hoy del propio periódico: el resultado de la cita de La Previa, el post del día y los temas fuertes. El servidor califica (la respuesta nunca está en la página), los puntos premian acertar rápido y tu racha vive en tu dispositivo, sin cuentas, con un comodín semanal que perdona un día perdido sin romperla. Al cierre puedes crear «Tu año en el periódico»: una tarjeta vertical con tus retos jugados, aciertos, mejor racha y días de visita, generada en tu navegador para compartirla. Cierra con la respuesta de ayer y la predicción de la semana; el domingo la ronda es semanal.",
+   "descripcion_en": "A daily round of 3 multiple-choice questions with a 10-second timer, built from today's own newspaper content: the result of The Preview's appointment, the day's post and the big topics. The server grades (the answer is never on the page), points reward being right fast, and your streak lives on your device, no accounts, with a weekly grace day that forgives one missed day without breaking it. At the close you can create “Your year in the paper”: a vertical card with your challenges played, right answers, best streak and visiting days, generated in your browser to share. It closes with yesterday's answer and the week's prediction; on Sunday the round is weekly.",
    "enlace": "https://juanpaiprojects.com/#reto",
    "id": "el-reto",
    "nombre": "EL RETO",
    "nombre_en": "THE CHALLENGE",
    "pitch": "Tres preguntas de hoy, diez segundos cada una: tu criterio, contra reloj.",
    "pitch_en": "Three questions from today, ten seconds each: your judgment, against the clock.",
-   "verificado": "2026-12-22: ronda de hoy servida y pintada como visitante frío; la función calificadora responde sin que la respuesta viaje en la página; puertas check-reto-juego y check-movil en verde.",
+   "verificado": "2026-12-23: racha con comodín semanal y tarjeta «Tu año en el periódico» ejercidas sobre lo servido como visitante (jugar deja la racha y el comodín pintados; la tarjeta se genera en el navegador con datos locales de prueba).",
    "guia": {
     "pasos": [
      "En la portada, baja hasta EL RETO, al cierre de la página del periódico.",
      "Responde la pregunta del día eligiendo una de las tres opciones.",
-     "Suma tu predicción semanal sobre el dato grande y vuelve mañana por la respuesta y la explicación."
+     "Suma tu predicción semanal sobre el dato grande y vuelve mañana por la respuesta y la explicación.",
+     "Cuida tu racha: tienes un comodín por semana que perdona un día perdido; si la racha se rompe, empieza otra sin castigo.",
+     "Toca «Crear mi tarjeta Tu año» y compártela: la imagen se genera en tu navegador con tus datos locales."
     ],
     "pasos_en": [
      "On the front page, scroll down to THE CHALLENGE, at the close of the paper's page.",
      "Answer the day's question by choosing one of the three options.",
-     "Add your weekly prediction on the big number and come back tomorrow for the answer and the explanation."
+     "Add your weekly prediction on the big number and come back tomorrow for the answer and the explanation.",
+     "Mind your streak: you get one grace day per week that forgives a missed day; if the streak breaks, a new one starts with no penalty.",
+     "Tap “Create my Your year card” and share it: the image is generated in your browser from your local data."
     ],
-    "limites": "La respuesta correcta de hoy nunca viaja en el reto de hoy: llega mañana, con su explicación — es diseño, no defecto, porque la gracia es que aciertes antes de saberla. Los puntos (10 por el reto diario, 30 por la predicción) y tu racha viven solo en tu dispositivo: sin cuentas, sin ranking y sin premios.",
-    "limites_en": "Today's correct answer never travels inside today's challenge: it arrives tomorrow, with its explanation — that is by design, not a bug, because the point is guessing before you know. Points (10 for the daily challenge, 30 for the prediction) and your streak live only on your device: no accounts, no ranking and no prizes.",
+    "limites": "La respuesta correcta de hoy nunca viaja en el reto de hoy: llega mañana, con su explicación — es diseño, no defecto, porque la gracia es que aciertes antes de saberla. Los puntos (10 por el reto diario, 30 por la predicción) y tu racha viven solo en tu dispositivo: sin cuentas, sin ranking y sin premios. La racha, el comodín, tus resultados y los días de visita viven solo en tu dispositivo. La tarjeta «Tu año» se genera en tu navegador (sin costo de servidor), solo incluye los datos que tu navegador ya tiene — si un dato no existe, la tarjeta lo omite — y cuenta desde que empezaste a jugar, sin fingir un año completo.",
+    "limites_en": "Today's correct answer never travels inside today's challenge: it arrives tomorrow, with its explanation — that is by design, not a bug, because the point is guessing before you know. Points (10 for the daily challenge, 30 for the prediction) and your streak live only on your device: no accounts, no ranking and no prizes. The streak, the grace day, your results and visiting days live only on your device. The “Your year” card is generated in your browser (no server cost), only includes data your browser already has — if a figure does not exist, the card leaves it out — and counts from when you started playing, never faking a full year.",
     "ejemplo": "El lunes predices el dato de inflación de la semana; el día que se publica, tu predicción se califica sola contra el dato real.",
     "ejemplo_en": "On Monday you predict the week's inflation number; the day it is published, your prediction grades itself against the real figure."
    }

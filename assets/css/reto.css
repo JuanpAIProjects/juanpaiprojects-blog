@@ -148,3 +148,16 @@ html[data-tema="oscuro"] .reto-sello { color: #062A33; }
 .reto-timer-barra { height: 100%; width: 100%; background: var(--acento, var(--tinta)); transition: width 100ms linear; }
 .reto-timer-txt { font-size: 0.9rem; font-weight: 700; color: var(--tinta-suave); margin: 0 0 0.7rem; }
 @media (prefers-reduced-motion: reduce) { .reto-timer-barra { transition: none; } }
+
+/* RACHA CON COMODÍN + TARJETA «TU AÑO» (23 dic 2026). Solo tokens ya
+   medidos en la cabecera de esta hoja (mismos pares tinta/crema y
+   acento/crema-2, sobre la vara 4.5:1 en claro y oscuro). */
+.reto-comodin { display: block; font-weight: 400; font-size: 0.86rem; color: var(--tinta-suave); margin-top: 0.3rem; }
+.reto-aviso { font-weight: 700; color: var(--acento, var(--tinta)); }
+.tu-anio { margin-top: 1rem; border: 1px solid var(--borde-suave); border-radius: 12px; padding: 0.95rem 1rem; background: var(--crema-2); }
+.tu-anio[hidden] { display: none; }
+.tu-anio-btn { margin-top: 0.7rem; text-align: center; font-weight: 700; }
+.tu-anio-vista { margin-top: 0.85rem; display: grid; gap: 0.7rem; justify-items: center; }
+.tu-anio-vista[hidden] { display: none; }
+.tu-anio-img { width: min(270px, 80vw); height: auto; border-radius: 12px; border: 1px solid var(--borde); }
+.tu-anio-acciones { display: grid; gap: 0.55rem; width: 100%; }

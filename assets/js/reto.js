@@ -9,6 +9,19 @@
      acierto diario = 10, predicción en el rango ganador = 30,
      racha = días seguidos respondiendo. Sin cuentas, sin ranking,
      sin premios: nada que prometer que no se pueda cumplir.
+   - RACHA CON COMODÍN (23 dic 2026, mecánica tipo Duolingo pedida
+     por Juanpa): un día de gracia por semana (lunes a domingo) que
+     perdona UN día perdido sin romper la racha; visible en el
+     marcador. Si la racha se rompe, el mensaje invita a empezar
+     otra, sin regaño. Se guardan también mejor racha, resultados
+     por día y días de visita — todo local, nada sale del navegador.
+   - TARJETA «TU AÑO EN EL PERIÓDICO» (23 dic 2026, tipo Wrapped):
+     tarjeta vertical 1080×1920 generada EN el navegador con los
+     datos locales del lector (retos jugados, aciertos, mejor racha,
+     días de visita y, si existe en su navegador, su lugar de
+     Mi Radar). Dato que no existe, dato que se omite: nada de
+     ceros inventados. Se comparte con la hoja nativa (Web Share
+     API) o se descarga como imagen; la marca va en la esquina.
    - PUERTA DE FRESCURA (familia check_heroe_fresco): si reto.json
      no es de hoy (hora de México), o la respuesta de ayer no viene
      emparejada (su fecha no es ayer), el bloque NO se pinta:
@@ -42,7 +55,8 @@
 
   // ---------- estado local ----------
   function estadoVacio() {
-    return { puntos: 0, racha: 0, ultimoDia: null, respuestas: {}, predicciones: {}, premios: {} };
+    return { puntos: 0, racha: 0, mejorRacha: 0, ultimoDia: null, respuestas: {}, predicciones: {}, premios: {},
+             resultados: {}, visitas: [], comodinSemana: null, rachaSalvada: null, ruptura: null };
   }
   function leerEstado() {
     try {
@@ -51,19 +65,78 @@
       var e = JSON.parse(crudo);
       if (!e || typeof e !== "object") return estadoVacio();
       e.puntos = e.puntos || 0; e.racha = e.racha || 0; e.ultimoDia = e.ultimoDia || null;
+      e.mejorRacha = e.mejorRacha || e.racha || 0;
       e.respuestas = e.respuestas || {}; e.predicciones = e.predicciones || {}; e.premios = e.premios || {};
+      e.resultados = e.resultados || {}; e.visitas = Array.isArray(e.visitas) ? e.visitas : [];
+      e.comodinSemana = e.comodinSemana || null; e.rachaSalvada = e.rachaSalvada || null; e.ruptura = e.ruptura || null;
       return e;
     } catch (err) { return estadoVacio(); }
   }
   function guardarEstado(e) {
     try { localStorage.setItem(CLAVE, JSON.stringify(e)); } catch (err) { /* sin almacenamiento: se juega sin marcador */ }
   }
-  // Racha: responder hoy suma si ayer también se respondió; si el
-  // último día jugado no es hoy ni ayer, la racha vuelve a 1.
+  // ---------- racha con comodín semanal (23 dic 2026) ----------
+  function diasEntre(a, b) { // b - a en días, sobre fechas YYYY-MM-DD
+    var pa = a.split("-"), pb = b.split("-");
+    return Math.round((Date.UTC(+pb[0], +pb[1] - 1, +pb[2]) - Date.UTC(+pa[0], +pa[1] - 1, +pa[2])) / 86400000);
+  }
+  function semanaDe(fecha) { // clave ISO de la semana (lunes) de esa fecha
+    var p = fecha.split("-");
+    var d = new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]));
+    var dow = (d.getUTCDay() + 6) % 7; // lunes = 0
+    d.setUTCDate(d.getUTCDate() - dow);
+    return d.toISOString().slice(0, 10);
+  }
+  function comodinDisponible(e, hoy) { return e.comodinSemana !== semanaDe(hoy); }
+  // Racha: responder hoy suma si ayer también se respondió. Si se
+  // perdió UN solo día y el comodín de esta semana sigue libre, el
+  // comodín lo perdona y la racha sigue. Si no, vuelve a 1 y se
+  // anota la ruptura para invitar (sin regaño) a empezar otra.
   function tocarRacha(e, hoy, ayer) {
     if (e.ultimoDia === hoy) return;
-    e.racha = (e.ultimoDia === ayer) ? (e.racha || 0) + 1 : 1;
+    if (!e.ultimoDia) { e.racha = 1; }
+    else {
+      var gap = diasEntre(e.ultimoDia, hoy);
+      if (gap === 1) { e.racha = (e.racha || 0) + 1; }
+      else if (gap === 2 && comodinDisponible(e, hoy)) {
+        e.comodinSemana = semanaDe(hoy); e.rachaSalvada = hoy;
+        e.racha = (e.racha || 0) + 1;
+      } else {
+        if ((e.racha || 0) >= 2) e.ruptura = { fecha: hoy, anterior: e.racha };
+        e.racha = 1;
+      }
+    }
     e.ultimoDia = hoy;
+    if (e.racha > (e.mejorRacha || 0)) e.mejorRacha = e.racha;
+  }
+  function registrarVisita(e, hoy) {
+    if (e.visitas.indexOf(hoy) === -1) { e.visitas.push(hoy); e.visitas.sort(); guardarEstado(e); }
+  }
+  // Lugar de Mi Radar SOLO si el navegador del lector ya lo guarda:
+  // se buscan claves locales de radar con un nombre de lugar; si no
+  // hay ninguna, la tarjeta lo omite (nada se inventa).
+  function lugarRadar() {
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || !/radar/i.test(k)) continue;
+        var v = localStorage.getItem(k);
+        if (!v) continue;
+        try {
+          var o = JSON.parse(v);
+          var pila = [o];
+          while (pila.length) {
+            var n = pila.pop();
+            if (n && typeof n === "object") {
+              var cand = n.lugar || n.nombre || n.ciudad || n.place || n.name;
+              if (typeof cand === "string" && cand.trim()) return cand.trim();
+              for (var kk in n) pila.push(n[kk]);
+            }
+          }
+        } catch (err) { if (v.length < 80 && !/[{[]/.test(v)) return v; }
+      }
+    } catch (err) {}
+    return null;
   }
 
   function idioma() {
@@ -112,7 +185,14 @@
       predPerdiste: "Tu rango no fue el ganador esta vez.",
       fuente: "Fuente: ",
       racha: "Racha: {n} días · {p} puntos", racha1: "Racha: 1 día · {p} puntos",
-      juega: "Toca una opción para jugar. Sin cuentas ni registro: tu avance vive en este dispositivo."
+      juega: "Toca una opción para jugar. Sin cuentas ni registro: tu avance vive en este dispositivo.",
+      comodinLibre: "Comodín de la semana: 1 disponible — perdona un día perdido sin romper tu racha.",
+      comodinUsado: "Comodín de la semana: ya usado — vuelve el lunes.",
+      salvada: "Tu comodín salvó tu racha hoy: perdiste un día y no pasó nada.",
+      rota: "Tu racha de {n} días terminó — hoy empieza otra. Sin regaños: toca jugar.",
+      anioTitulo: "Tu año en el periódico", anioDesc: "Tus números de EL RETO, en una tarjeta lista para compartir. Se crea en tu navegador: tus datos no salen de tu dispositivo.",
+      anioBoton: "Crear mi tarjeta «Tu año»", anioCompartir: "Compartir", anioDescargar: "Descargar imagen",
+      anioDesde: "desde que juegas"
     },
     en: {
       ayerEtiq: "Yesterday's challenge", acertaste: "You got it! +10 points.",
@@ -130,7 +210,14 @@
       predPerdiste: "Your range was not the winner this time.",
       fuente: "Source: ",
       racha: "Streak: {n} days · {p} points", racha1: "Streak: 1 day · {p} points",
-      juega: "Tap an option to play. No accounts, no sign-up: your progress lives on this device."
+      juega: "Tap an option to play. No accounts, no sign-up: your progress lives on this device.",
+      comodinLibre: "This week's grace day: 1 available — it forgives one missed day without breaking your streak.",
+      comodinUsado: "This week's grace day: already used — it is back on Monday.",
+      salvada: "Your grace day saved your streak today: you missed a day and nothing happened.",
+      rota: "Your {n}-day streak ended — a new one starts today. No scolding: just play.",
+      anioTitulo: "Your year in the paper", anioDesc: "Your CHALLENGE numbers on a card ready to share. It is made in your browser: your data never leaves your device.",
+      anioBoton: "Create my “Your year” card", anioCompartir: "Share", anioDescargar: "Download image",
+      anioDesde: "since you started playing"
     }
   };
 
@@ -164,6 +251,7 @@
 
     var lang = idioma(), T = TEXTOS[lang];
     var est = leerEstado();
+    registrarVisita(est, hoy);
     var html = "";
 
     // ----- resultado de ayer (y su premio, una sola vez) -----
@@ -171,6 +259,7 @@
     if (ay && Array.isArray(ay.opciones) && typeof ay.correcta === "number") {
       var miAyer = est.respuestas[ay.fecha];
       var ganeAyer = (typeof miAyer === "number" && miAyer === ay.correcta);
+      if (typeof miAyer === "number" && est.resultados[ay.fecha] !== ganeAyer) { est.resultados[ay.fecha] = ganeAyer; guardarEstado(est); }
       var premioNuevo = false;
       if (ganeAyer && !est.premios["dia-" + ay.fecha]) {
         est.puntos += PUNTOS_DIA; est.premios["dia-" + ay.fecha] = 1; guardarEstado(est);
@@ -294,7 +383,13 @@
           }
           puntosHtml += "</span>";
         }
-        marcador.innerHTML = esc(textoMarcador) + puntosHtml;
+        var extra = "";
+        if (est.rachaSalvada === hoy) extra = T.salvada;
+        else if (est.ruptura && est.ruptura.fecha === hoy) extra = T.rota.replace("{n}", est.ruptura.anterior);
+        var comodinTxt = comodinDisponible(est, hoy) ? T.comodinLibre : T.comodinUsado;
+        marcador.innerHTML = esc(textoMarcador) + puntosHtml
+          + (extra ? '<span class="reto-comodin reto-aviso">' + esc(extra) + "</span>" : "")
+          + '<span class="reto-comodin">' + esc(comodinTxt) + "</span>";
         // 3 · reto-volteo (segunda mitad): si los puntos subieron en
         // este pintado, el marcador los cuenta hasta el total.
         if (puntosMostrados !== null && est.puntos > puntosMostrados && !sinMovimiento()) {
@@ -313,6 +408,7 @@
     }
 
     seccion.hidden = false;
+    pintarTuAnio(est, hoy, lang, T);
 
     // 5 · reto-sello en vivo: si la ventana de la predicción cierra
     // con la página abierta, el bloque se re-pinta en ese momento y
@@ -350,6 +446,105 @@
     });
   }
 
+  // ---------- TARJETA «TU AÑO» (23 dic 2026) ----------
+  function pintarTuAnio(est, hoy, lang, T) {
+    var caja = document.getElementById("tu-anio");
+    if (!caja) return;
+    var jugados = Object.keys(est.respuestas || {}).length;
+    if (!jugados) { caja.hidden = true; return; }
+    caja.hidden = false;
+    caja.innerHTML = '<p class="reto-etq">' + esc(T.anioTitulo) + "</p>"
+      + '<p class="reto-explica">' + esc(T.anioDesc) + "</p>"
+      + '<button type="button" class="reto-opcion tu-anio-btn" id="tu-anio-btn">' + esc(T.anioBoton) + "</button>"
+      + '<div class="tu-anio-vista" id="tu-anio-vista" hidden></div>';
+    var btn = document.getElementById("tu-anio-btn");
+    if (btn) btn.addEventListener("click", function () { generarTarjeta(est, lang, T); });
+  }
+
+  function generarTarjeta(est, lang, T) {
+    var W = 1080, H = 1920;
+    var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+    var x = cv.getContext("2d");
+    if (!x) return;
+    x.fillStyle = "#062A33"; x.fillRect(0, 0, W, H);
+    x.fillStyle = "#6B1F2A"; x.fillRect(0, 0, W, 26);
+    x.fillStyle = "#EFE6D5"; x.fillRect(0, H - 26, W, 26);
+    var crema = "#EFE6D5", suave = "#C9D8CE", acento = "#E79AAB";
+    x.textAlign = "left";
+    x.fillStyle = acento;
+    x.font = "700 44px Arial, sans-serif";
+    x.fillText(lang === "en" ? "JUANPERIODICO · THE CHALLENGE" : "JUANPERIODICO · EL RETO", 80, 150);
+    x.fillStyle = crema;
+    x.font = "900 118px Arial, sans-serif";
+    var titulo = lang === "en" ? ["YOUR YEAR", "IN THE PAPER"] : ["TU AÑO EN", "EL PERIÓDICO"];
+    x.fillText(titulo[0], 80, 310); x.fillText(titulo[1], 80, 440);
+    var anio = new Date().getFullYear();
+    var fechas = (est.visitas || []).concat(Object.keys(est.respuestas || {}));
+    fechas.sort();
+    var desde = fechas.length ? fechas[0] : null;
+    x.fillStyle = suave; x.font = "400 42px Arial, sans-serif";
+    x.fillText(anio + (desde ? " · " + T.anioDesde + ": " + desde : ""), 80, 520);
+
+    var jugados = Object.keys(est.respuestas || {}).length;
+    var aciertos = 0, conResultado = 0;
+    Object.keys(est.resultados || {}).forEach(function (k) { conResultado++; if (est.resultados[k]) aciertos++; });
+    var filas = [];
+    filas.push([lang === "en" ? "CHALLENGES PLAYED" : "RETOS JUGADOS", String(jugados)]);
+    if (conResultado > 0) filas.push([lang === "en" ? "RIGHT ANSWERS" : "ACIERTOS", aciertos + " / " + conResultado]);
+    if ((est.mejorRacha || 0) > 0) filas.push([lang === "en" ? "BEST STREAK" : "MEJOR RACHA", (est.mejorRacha || 0) + (lang === "en" ? " days" : " días")]);
+    if ((est.visitas || []).length > 0) filas.push([lang === "en" ? "DAYS VISITING" : "DÍAS VISITANDO", String(est.visitas.length)]);
+    if ((est.puntos || 0) > 0) filas.push([lang === "en" ? "POINTS" : "PUNTOS", String(est.puntos)]);
+    var radar = lugarRadar();
+    if (radar) filas.push(["MI RADAR", radar]);
+
+    var y = 700;
+    filas.forEach(function (f) {
+      x.fillStyle = acento; x.font = "700 40px Arial, sans-serif";
+      x.fillText(f[0], 80, y);
+      x.fillStyle = crema; x.font = "900 96px Arial, sans-serif";
+      // Ajuste simple: si el valor es largo (un lugar), baja el tamaño.
+      if (f[1].length > 14) x.font = "900 64px Arial, sans-serif";
+      x.fillText(f[1], 80, y + 105);
+      y += 235;
+    });
+
+    x.fillStyle = suave; x.font = "400 36px Arial, sans-serif";
+    x.fillText(lang === "en" ? "Made in your browser · your data stays on your device" : "Hecha en tu navegador · tus datos no salen de tu dispositivo", 80, H - 190);
+    x.textAlign = "right";
+    x.fillStyle = crema; x.font = "900 54px Arial, sans-serif";
+    x.fillText("juanpaiprojects.com", W - 80, H - 100);
+    x.textAlign = "left";
+
+    cv.toBlob(function (blob) {
+      if (!blob) return;
+      var vista = document.getElementById("tu-anio-vista");
+      var url = URL.createObjectURL(blob);
+      if (vista) {
+        vista.hidden = false;
+        vista.innerHTML = "";
+        var img = document.createElement("img");
+        img.src = url; img.alt = T.anioTitulo; img.className = "tu-anio-img";
+        vista.appendChild(img);
+        var acciones = document.createElement("div"); acciones.className = "tu-anio-acciones";
+        var archivo = null;
+        try { archivo = new File([blob], "tu-anio-en-el-periodico.png", { type: "image/png" }); } catch (e) {}
+        if (archivo && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+          var bS = document.createElement("button");
+          bS.type = "button"; bS.className = "reto-opcion tu-anio-btn"; bS.textContent = T.anioCompartir;
+          bS.addEventListener("click", function () { navigator.share({ files: [archivo] }).catch(function () {}); });
+          acciones.appendChild(bS);
+        }
+        var bD = document.createElement("button");
+        bD.type = "button"; bD.className = "reto-opcion tu-anio-btn"; bD.textContent = T.anioDescargar;
+        bD.addEventListener("click", function () {
+          var a = document.createElement("a"); a.href = url; a.download = "tu-anio-en-el-periodico.png"; a.click();
+        });
+        acciones.appendChild(bD);
+        vista.appendChild(acciones);
+      }
+    }, "image/png");
+  }
+
   function cargar() {
     fetch(RAW, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("raw reto.json");
@@ -382,6 +577,6 @@
 
   // Ganchos de prueba (sin efecto en el navegador).
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { fechaCST: fechaCST, tocarRacha: tocarRacha, estadoVacio: estadoVacio };
+    module.exports = { fechaCST: fechaCST, tocarRacha: tocarRacha, estadoVacio: estadoVacio, semanaDe: semanaDe, comodinDisponible: comodinDisponible, diasEntre: diasEntre };
   }
 })();
