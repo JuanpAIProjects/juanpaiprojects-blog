@@ -865,8 +865,6 @@ def main():
     except Exception as e:
         avisos.append(f"Chequeo VIGÍA DURO (15) no corrió: {str(e)[:80]}")
 
-    SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1),
-                      encoding="utf-8")
     # RSI (23 dic 2026): puerta «falla sin puerta» — toda entrada del
     # registro vivo debe tener puerta existente y EJERCIDA (recibo
     # fresco); si no, es crítico nuevo aquí mismo, el mismo día.
@@ -881,6 +879,8 @@ def main():
     except Exception as e:
         avisos.append(f"Puerta RSI no corrió: {str(e)[:80]}")
 
+    SALIDA.write_text(json.dumps(doc, ensure_ascii=False, indent=1),
+                      encoding="utf-8")
     print(f"Centinela: {len(criticos)} críticos, {len(avisos)} avisos")
     for c in criticos:
         print("CRITICO:", c)
