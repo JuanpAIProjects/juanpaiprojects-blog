@@ -102,7 +102,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "cierre: movimientos/animo $(date -u +%Y-%m-%dT%H:%MZ) (sin build)"
-          git push || (git pull --rebase origin main && git push)
+          git push || (git pull --rebase --autostash origin main && git push)
 
       - name: Falla visible si ambos generadores cayeron
         if: steps.animo.outcome == 'failure' && steps.movimientos.outcome == 'failure'

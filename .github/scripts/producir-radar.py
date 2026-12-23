@@ -745,12 +745,12 @@ def fase_traduccion(resultados, previos):
     if nuevas:
         with ThreadPoolExecutor(max_workers=MT_HILOS) as ex:
             def _segura(p):
-            try:
-                return (p, _traducir_una(p["titulo"]))
-            except Exception as e:  # UNA cifra/título jamás tumba al productor (RSI A1 P5, 23 dic 2026)
-                print(f"radar: pieza descartada por error de traducción/puerta: {repr(e)[:120]}")
-                return (p, None)
-        for p, r in ex.map(_segura, nuevas):
+                try:
+                    return (p, _traducir_una(p["titulo"]))
+                except Exception as e:  # UNA cifra/título jamás tumba al productor (RSI A1 P5, 23 dic 2026)
+                    print(f"radar: pieza descartada por error de traducción/puerta: {repr(e)[:120]}")
+                    return (p, {"intentos": [], "titulo_en": None, "ruta": "error"})
+            for p, r in ex.map(_segura, nuevas):
                 stats["intentados"] += 1
                 for ruta, res in r["intentos"]:
                     if res == "error":

@@ -68,7 +68,7 @@ def main():
             salud_ruta.write_text(json.dumps(salud, ensure_ascii=False, indent=1), encoding="utf-8")
         except Exception:
             pass
-        print(f"PUERTA SESIÓN: OK — sesión {sesion} = esperada {esperada}")
+        print(f"PUERTA SESIÓN: OK — sesión {sesion} >= esperada {esperada}")
         return 0
     recibo = (f"movimientos.json quedó en la sesión {sesion} y la última "
               f"sesión cerrada esperada es {esperada}")
