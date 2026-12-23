@@ -151,6 +151,139 @@
         <summary>Detalle: cómo entra un especial aquí</summary>
         <p>Solo entran miembros por orden expresa de Juanpa y solo cuando hay un evento real en la semana — un estreno, un récord, un hito verificable. Cada semana el especial compite como candidato en el Top 3 del día del generador de las 10:16; si Juanpa lo elige, todo el contenido del día sale de ese especial y la pieza vive aquí, en su hogar permanente. Elon Musk solo entra cuando el especial es un deep dive sobre él en sí: sus apariciones normales de negocios, finanzas o política siguen en sus secciones de siempre.</p>
       </details>
+<!-- ÍDOLOS EN VIVO (23 dic 2026): carril horizontal con UNA cifra viva
+     por ídolo — Musk, Messi y Benito (Marvel queda fuera del carril
+     por decisión expresa de Juanpa; sigue como miembro con sus
+     especiales abajo). Siluetas SVG originales de la casa, sin fotos
+     ni caras reales. Los datos los caza a diario el productor
+     determinista .github/scripts/producir-idolos.py dentro de
+     Superficies editoriales vivas y los pinta el script al pie de
+     esta sección desde idolos-vivo.json (raw primero, copia local
+     de respaldo). Anatomía del estándar editorial: kicker chico a
+     la izquierda en su fila, cifra protagonista, variación contra
+     ayer y, al pie, fuente + fecha del dato. -->
+<style id="idolos-vivo-style">
+.idolos-vivo{margin:0 0 8px}
+.idolos-vivo-cab{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.idolos-vivo-cab h2{margin:0}
+.idolos-vivo-sello{font-size:.78rem;color:var(--tinta-tenue)}
+.idolos-carril{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.idolo-card{flex:0 0 min(78vw,300px);scroll-snap-align:start;background:var(--crema-2);border:1px solid var(--borde-suave);border-top:3px solid var(--casa-a,var(--tinta));border-radius:16px;padding:16px 16px 12px;box-sizing:border-box}
+.idolo-kicker{font-size:.68rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--casa-a-txt,var(--tinta));margin:0 0 10px;text-align:left}
+.idolo-sil{height:92px;display:flex;align-items:flex-end;justify-content:center;color:var(--casa-a,var(--tinta));margin:0 0 10px}
+.idolo-sil svg{height:92px;width:auto;max-width:100%}
+.idolo-etiqueta{font-size:.85rem;color:var(--tinta-suave);margin:0 0 2px;line-height:1.35}
+.idolo-cifra{font-family:'Archivo',sans-serif;font-size:1.72rem;font-weight:800;line-height:1.12;color:var(--tinta);margin:0 0 4px;overflow-wrap:anywhere}
+.idolo-var{font-size:.92rem;font-weight:700;margin:0 0 10px;line-height:1.35}
+.idolo-var.up{color:var(--verde)}
+.idolo-var.down{color:var(--coral)}
+.idolo-var.flat{color:var(--tinta-suave)}
+.idolo-pie{font-size:.72rem;color:var(--tinta-tenue);line-height:1.45;margin:0;border-top:1px solid var(--borde-suave);padding-top:8px}
+.idolo-pie a{color:inherit;text-decoration:underline}
+.idolo-degradada{font-size:.78rem;font-weight:700;color:var(--coral);margin:0 0 6px}
+@media (prefers-reduced-motion:reduce){.idolos-carril{scroll-behavior:auto}}
+</style>
+<div class="idolos-vivo" id="idolos-vivo">
+  <div class="idolos-vivo-cab">
+    <h2 style="font-family:'Archivo',sans-serif;"><span class="lg-es">Ídolos en vivo</span><span class="lg-en">Idols, live</span></h2>
+    <span class="idolos-vivo-sello" id="idolos-sello"><span class="lg-es">Cifras cazadas a diario · 23 de diciembre de 2026</span><span class="lg-en">Figures tracked daily · December 23, 2026</span></span>
+  </div>
+  <p class="seccion-intro"><span class="lg-es">Una cifra por ídolo, actualizada a diario con su fuente declarada y su variación contra ayer. Sin farándula: solo el número que mueve a cada fenómeno.</span><span class="lg-en">One figure per idol, updated daily with its declared source and its change versus yesterday. No gossip: just the number that moves each phenomenon.</span></p>
+  <div class="idolos-carril" id="idolos-carril" role="list" aria-label="Ídolos en vivo">
+    <article class="idolo-card casa-a" role="listitem" data-idolo="musk">
+      <p class="idolo-kicker">Elon Musk</p>
+      <div class="idolo-sil" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="Silueta de perfil"><path d="M56 6c13 1 22 11 22 24 0 5-1 9-3 13l7 10c1 2 0 4-2 4h-6c-1 5-4 9-8 12l1 9c10 2 17 6 20 12v4H14v-4c3-7 11-11 22-13l2-13c-5-4-8-10-8-17 1-4 3-6 5-7-1-3-1-7 1-11C40 13 47 5 56 6z"/></svg></div>
+      <p class="idolo-etiqueta"><span class="lg-es">Patrimonio neto de hoy</span><span class="lg-en">Net worth today</span></p>
+      <p class="idolo-cifra" data-cifra>US$943,900 millones</p>
+      <p class="idolo-var flat" data-var><span class="lg-es">Primera lectura — la variación nace mañana</span><span class="lg-en">First reading — the daily change starts tomorrow</span></p>
+      <p class="idolo-pie" data-pie><span class="lg-es">Fuente: <a href="https://www.forbes.com/profile/elon-musk/" rel="noopener">Forbes · Real-Time Billionaires</a> · Dato del 23 de diciembre de 2026</span><span class="lg-en">Source: <a href="https://www.forbes.com/profile/elon-musk/" rel="noopener">Forbes · Real-Time Billionaires</a> · Figure as of December 23, 2026</span></p>
+    </article>
+    <article class="idolo-card casa-a" role="listitem" data-idolo="messi">
+      <p class="idolo-kicker">Messi</p>
+      <div class="idolo-sil" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="Silueta de futbolista"><path d="M44 8a7 7 0 1 1 0 14 7 7 0 0 1 0-14zM58 30l14 6-3 7-13-6-4 10 10 14 12 4-2 8-15-5c-2-1-4-2-5-4L43 52l-3 16 8 14-6 5-10-15c-1-2-1-4-1-6l4-20-8-9c-1-2-2-4-1-6l6-12c1-2 3-3 5-2l9 3 6 2z"/><circle cx="84" cy="86" r="9"/></svg></div>
+      <p class="idolo-etiqueta"><span class="lg-es">Goles oficiales de carrera</span><span class="lg-en">Official career goals</span></p>
+      <p class="idolo-cifra" data-cifra>937</p>
+      <p class="idolo-var flat" data-var><span class="lg-es">Primera lectura — la variación nace mañana</span><span class="lg-en">First reading — the daily change starts tomorrow</span></p>
+      <p class="idolo-pie" data-pie><span class="lg-es">Fuente: <a href="https://www.messivsronaldo.app/" rel="noopener">messivsronaldo.app</a> · Conteo All Time Career: club + selección en competencias oficiales, sin amistosos de clubes · Dato del 23 de diciembre de 2026</span><span class="lg-en">Source: <a href="https://www.messivsronaldo.app/" rel="noopener">messivsronaldo.app</a> · All Time Career count: club + national team in official competitions, excluding club friendlies · Figure as of December 23, 2026</span></p>
+    </article>
+    <article class="idolo-card casa-a" role="listitem" data-idolo="benito">
+      <p class="idolo-kicker">Benito · Bad Bunny</p>
+      <div class="idolo-sil" aria-hidden="true"><svg viewBox="0 0 100 100" fill="currentColor" role="img" aria-label="Silueta de cantante con micrófono"><path d="M50 6a11 11 0 1 1 0 22 11 11 0 0 1 0-22zM34 34c3-2 7-3 16-3s13 1 16 3l4 26h-9l-3-16v50H42V44l-3 16h-9z"/><rect x="66" y="52" width="6" height="26" rx="3" transform="rotate(24 69 65)"/><circle cx="76" cy="48" r="7"/></svg></div>
+      <p class="idolo-etiqueta"><span class="lg-es">Reproducciones totales en Spotify</span><span class="lg-en">Total Spotify streams</span></p>
+      <p class="idolo-cifra" data-cifra>133,974,098,155</p>
+      <p class="idolo-var flat" data-var><span class="lg-es">Primera lectura — la variación nace mañana</span><span class="lg-en">First reading — the daily change starts tomorrow</span></p>
+      <p class="idolo-pie" data-pie><span class="lg-es">Fuente: <a href="https://kworb.net/spotify/artist/4q3ewBCX7sLwd24euuV69X_songs.html" rel="noopener">Kworb</a> · Conteo de Kworb: Spotify no publica el total oficial · Dato del 23 de diciembre de 2026 (fuente actualizada el 2026/12/22)</span><span class="lg-en">Source: <a href="https://kworb.net/spotify/artist/4q3ewBCX7sLwd24euuV69X_songs.html" rel="noopener">Kworb</a> · Kworb count: Spotify does not publish an official total · Figure as of December 23, 2026 (source updated 2026/12/22)</span></p>
+    </article>
+  </div>
+</div>
+<script>
+(function(){
+  var carril = document.getElementById("idolos-carril");
+  if (!carril || !window.fetch) return;
+  var RAW = "https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/idolos-vivo.json";
+  function traer(url){ return fetch(url, {cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); }); }
+  traer(RAW).catch(function(){ return traer("/idolos-vivo.json"); }).then(function(d){
+    if (!d || !Array.isArray(d.tarjetas)) return;
+    var en = (document.documentElement.getAttribute("data-lang") === "en");
+    var MESES_ES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+    var MESES_EN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    function fechaLarga(iso){
+      var p=String(iso||"").split("-"); if(p.length!==3) return iso||"";
+      var dia=parseInt(p[2],10), mes=parseInt(p[1],10)-1;
+      return en ? (MESES_EN[mes]+" "+dia+", "+p[0]) : (dia+" de "+MESES_ES[mes]+" de "+p[0]);
+    }
+    function fmt(id, v){
+      if (v == null) return "—";
+      if (id === "musk") return en ? ("US$"+(v/1e9).toLocaleString("en-US",{maximumFractionDigits:1})+" billion") : ("US$"+Math.round(v/1e6).toLocaleString("es-MX")+" millones");
+      return Math.round(v).toLocaleString(en ? "en-US" : "es-MX");
+    }
+    function fmtDelta(id, v){
+      var signo = v > 0 ? "+" : "−";
+      if (id === "musk") return signo + (en ? ("US$"+(Math.abs(v)/1e9).toLocaleString("en-US",{maximumFractionDigits:1})+" billion") : ("US$"+Math.round(Math.abs(v)/1e6).toLocaleString("es-MX")+" millones"));
+      return signo + Math.round(Math.abs(v)).toLocaleString(en ? "en-US" : "es-MX");
+    }
+    function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    var pintadas = 0;
+    d.tarjetas.forEach(function(t){
+      var card = carril.querySelector('[data-idolo="'+t.id+'"]');
+      if (!card) return;
+      var cifra = card.querySelector("[data-cifra]"), varEl = card.querySelector("[data-var]"), pie = card.querySelector("[data-pie]");
+      if (t.valor == null) {
+        if (cifra) cifra.textContent = "—";
+        if (varEl) { varEl.className = "idolo-var flat"; varEl.textContent = en ? "No verified reading yet" : "Sin lectura verificada todavía"; }
+      } else {
+        if (cifra) cifra.textContent = fmt(t.id, t.valor);
+        if (varEl) {
+          if (t.estado_variacion === "primera_lectura" || t.delta == null) {
+            varEl.className = "idolo-var flat";
+            varEl.textContent = en ? "First reading — the daily change starts tomorrow" : "Primera lectura — la variación nace mañana";
+          } else if (t.delta === 0) {
+            varEl.className = "idolo-var flat";
+            varEl.textContent = en ? "No change vs yesterday" : "Sin cambio contra ayer";
+          } else {
+            varEl.className = "idolo-var " + (t.delta > 0 ? "up" : "down");
+            varEl.textContent = (t.delta > 0 ? "▲ " : "▼ ") + fmtDelta(t.id, t.delta) + (en ? " vs yesterday" : " contra ayer");
+          }
+        }
+      }
+      if (pie) {
+        var criterio = "";
+        if (t.id === "messi") criterio = en ? " · All Time Career count: club + national team in official competitions, excluding club friendlies" : " · Conteo All Time Career: club + selección en competencias oficiales, sin amistosos de clubes";
+        if (t.id === "benito") criterio = en ? " · Kworb count: Spotify does not publish an official total" : " · Conteo de Kworb: Spotify no publica el total oficial";
+        var fuenteCorta = String(t.fuente||"").split("·")[0].trim();
+        pie.innerHTML = (en ? "Source: " : "Fuente: ") + '<a href="'+esc(t.url_fuente||"#")+'" rel="noopener">'+esc(fuenteCorta)+"</a>" + esc(criterio) +
+          (en ? " · Figure as of " : " · Dato del ") + esc(fechaLarga(t.fecha_dato)) +
+          (t.fecha_fuente ? esc(en ? " (source dated " : " (fuente fechada el ") + esc(t.fecha_fuente) + ")" : "") +
+          (t.degradada ? esc(en ? " · Last verified figure: its source did not respond today" : " · Última cifra verificada: su fuente no respondió hoy") : "");
+      }
+      pintadas++;
+    });
+    carril.setAttribute("data-pintadas", String(pintadas));
+    var sello = document.getElementById("idolos-sello");
+    if (sello && d.fecha) sello.textContent = (en ? "Figures tracked daily · " : "Cifras cazadas a diario · ") + fechaLarga(d.fecha);
+  }).catch(function(){ /* queda el respaldo estático, con su fecha real */ });
+})();
+</script>
       <hr class="da-divisor">
       <h2 style="font-family:'Archivo',sans-serif;">Los miembros</h2>
       <p class="seccion-intro">Cuatro nombres, y ningún otro entra sin orden expresa.</p>

@@ -101,6 +101,14 @@
     "archivo": ".github/vigia-duro.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "ídolos en vivo: fuente caída o formato cambiado sirve la cifra vieja como fresca (idolos-salud)",
+   "puerta": ".github/scripts/producir-idolos.py",
+   "recibo": {
+    "archivo": ".github/idolos-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }

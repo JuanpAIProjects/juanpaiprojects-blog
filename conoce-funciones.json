@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-23",
  "funciones": [
   {
    "boton": "Leer el día",
@@ -1221,6 +1221,38 @@
     "limites_en": "The rails only show pieces and sections that already exist in each house, with their real date when the piece carries one. The JUANPERIODICO rail brings its series and sections and does not repeat the paper you just read. Nothing is made up as filler: if a house has nothing new, its rail shows its everyday essentials, labelled as such.",
     "ejemplo": "Terminaste el periódico y te llama la casa de los juegos: deslizas el carril de JUANPINGENIO y entras directo a su juego del día, sin abrir el menú.",
     "ejemplo_en": "You finished the paper and the games house calls you: you slide the JUANPINGENIO rail and jump straight into its game of the day, without opening the menu."
+   }
+  },
+  {
+   "boton": "Ver Ídolos en vivo",
+   "boton_en": "See Idols, live",
+   "capacidad": "Ver de un vistazo cómo se mueve hoy el número que define a cada ídolo, sin farándula y con la fuente a la vista.",
+   "capacidad_en": "See at a glance how the number that defines each idol moves today, with no gossip and the source in plain sight.",
+   "casa": "JUANPANALISIS",
+   "descripcion": "En la página de Ídolos de JUANPANALISIS, un carril horizontal con una cifra viva por ídolo, cazada a diario con su fuente declarada: el patrimonio neto de Elon Musk según Forbes, los goles oficiales de carrera de Messi y las reproducciones totales de Benito (Bad Bunny) en Spotify según Kworb, cada una con su variación contra ayer.",
+   "descripcion_en": "On the JUANPANALISIS Idols page, a horizontal rail with one live figure per idol, tracked daily from its declared source: Elon Musk's net worth according to Forbes, Messi's official career goals, and Benito's (Bad Bunny's) total Spotify streams according to Kworb, each with its change versus yesterday.",
+   "enlace": "https://juanpaiprojects.com/analisis/idolos",
+   "id": "idolos-en-vivo",
+   "nombre": "Ídolos en vivo",
+   "nombre_en": "Idols, live",
+   "pitch": "Tus ídolos, por sus números de hoy: una cifra viva por cada uno, con su fuente y su variación diaria.",
+   "pitch_en": "Your idols, by today's numbers: one live figure each, with its source and its daily change.",
+   "verificado": "2026-12-23: carril servido en https://juanpaiprojects.com/analisis/idolos con las tres tarjetas pintadas desde idolos-vivo.json; primera corrida del productor con las tres fuentes en LEÍDA (Forbes US$943,900 millones con espejo Bloomberg US$942 mil millones; Messi 937 goles, conteo All Time Career de messivsronaldo.app; Benito 133,974,098,155 reproducciones, conteo de Kworb).",
+   "guia": {
+    "pasos": [
+     "Entra a Ídolos desde JUANPANALISIS.",
+     "Desliza el carril «Ídolos en vivo»: una tarjeta por ídolo con su silueta.",
+     "Lee la cifra de hoy, su variación contra ayer y, al pie de la tarjeta, la fuente y la fecha del dato."
+    ],
+    "pasos_en": [
+     "Open Idols from JUANPANALISIS.",
+     "Swipe the “Idols, live” rail: one card per idol with its silhouette.",
+     "Read today's figure, its change versus yesterday and, at the foot of the card, the source and the date of the figure."
+    ],
+    "limites": "Se actualiza una vez al día con la corrida de Superficies editoriales vivas. Si una fuente no responde, la tarjeta conserva la última cifra verificada con su fecha real y lo declara; nunca se inventa una variación: el primer día de cada serie se lee «primera lectura».",
+    "limites_en": "It updates once a day with the Live Editorial Surfaces run. If a source does not respond, the card keeps the last verified figure with its real date and says so; a change is never invented: the first day of each series reads “first reading”.",
+    "ejemplo": "Tu empresa reportó anoche: en la mañana su examen te dice en minutos si batió lo esperado y qué guió para el siguiente trimestre.",
+    "ejemplo_en": "Your company reported last night: in the morning its exam tells you in minutes whether it beat expectations and what it guided for next quarter."
    }
   }
  ],
