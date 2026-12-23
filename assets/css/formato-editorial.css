@@ -1,0 +1,49 @@
+/* ============================================================
+   ESTÁNDAR EDITORIAL IMPERIAL — juanpaiprojects.com (22 dic 2026)
+   UNA anatomía de encabezado para las 5 casas. Lo único que cambia
+   entre casas es --acento (color) y el contenido. Puerta permanente:
+   .github/scripts/check-formato-editorial.py
+   ============================================================ */
+:root{
+  --fs-pagina:clamp(2rem,5.4vw,3rem);
+  --fs-seccion:1.4rem;
+  --fs-tarjeta:1.05rem;
+  --fs-desc:0.92rem;
+  --fs-cuerpo:0.95rem;
+  --fs-kicker:0.78rem;
+  --fs-meta:0.8rem;
+}
+
+/* --- Anatomía: kicker → título → descripción → sello --- */
+.seccion-encabezado{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem}
+.seccion-kicker{
+  flex:0 0 100%;order:1;display:flex;align-items:center;gap:.6rem;
+  font-size:var(--fs-kicker);font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--acento,var(--tinta));margin:0 0 .35rem;
+}
+.seccion-kicker::after{content:"";flex:0 0 2.2rem;height:2px;background:var(--acento,var(--tinta));border-radius:2px}
+.seccion-encabezado h1,.seccion-encabezado h2,.seccion-titulo{
+  order:2;font-size:var(--fs-seccion);line-height:1.15;margin:0;
+}
+.seccion-desc{
+  flex:0 0 100%;order:3;font-size:var(--fs-desc);line-height:1.5;
+  color:var(--tinta-suave);margin:.45rem 0 0;max-width:65ch;
+}
+.sello-vivo{
+  order:4;margin-left:auto;font-size:var(--fs-meta);font-weight:600;
+  color:var(--tinta-tenue);white-space:nowrap;
+}
+p.sello-vivo{flex:0 0 100%;text-align:right;margin-top:.35rem}
+
+/* Héroe de casa / historia principal: mismo kicker, título de página */
+.casa-heroe-titulo,.seccion-encabezado .heroe-titulo{font-size:var(--fs-pagina)}
+.heroe-kicker{color:var(--coral)}
+
+/* Tarjetas: una sola escala */
+.tarjeta-kicker{
+  font-size:var(--fs-kicker);font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--acento,var(--tinta));
+}
+.tarjeta-titulo{font-size:var(--fs-tarjeta);line-height:1.25}
+.seccion-cuerpo{font-size:var(--fs-cuerpo)}
+.seccion-meta{font-size:var(--fs-meta);color:var(--tinta-tenue)}

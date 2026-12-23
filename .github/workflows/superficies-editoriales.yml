@@ -192,6 +192,12 @@ jobs:
       - name: Puerta de jerga publica antes de publicar
         run: python3 check-jerga-publica.py
 
+      # ESTÁNDAR EDITORIAL IMPERIAL (22 dic 2026): una anatomía de
+      # encabezado para las 5 casas; si una superficie se desvía,
+      # la corrida muere aquí y el commit NO sale.
+      - name: Puerta de formato editorial (check-formato-editorial)
+        run: python3 .github/scripts/check-formato-editorial.py
+
       - name: "Puerta de carriles (check-carriles: ningún carril sin desplazamiento ni hijos sin ancho protegido)"
         run: python3 .github/scripts/check-carriles.py
       - name: "Puerta de patrones móviles (check-movil: carriles, anchos fijos, 100vw y desborde en las 22 superficies)"

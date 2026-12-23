@@ -772,7 +772,7 @@
           html += '<span class="mosa-img"><img src="' + esc(base() + t.imagen) + '" alt="" loading="lazy" decoding="async"></span>';
         }
         html += '<span class="mosa-cuerpo">' +
-          '<span class="mosa-kicker">' + esc(t.kicker) + "</span>" +
+          '<span class="tarjeta-kicker">' + esc(t.kicker) + "</span>" +
           '<span class="mosa-titulo">' + esc(titulo) + "</span>" +
           (t.post && t.post.resumen && !t.linea ? '<span class="mosa-resumen">' + esc(corta(t.post.resumen, 150)) + "</span>" : "") +
           (t.linea ? '<span class="mosa-linea"><span class="mosa-linea-etq">Seguimiento' +
@@ -1726,7 +1726,7 @@
       if (/^https?:\/\//.test(uh.url) && !/^https?:\/\/juanpaiprojects\.com\//.test(uh.url)) { bEl.target = "_blank"; bEl.rel = "noopener"; }
       else { bEl.removeAttribute("target"); bEl.removeAttribute("rel"); }
       bEl.innerHTML = "";
-      var sB = document.createElement("span"); sB.className = "banda-uh-sello"; sB.textContent = "Última hora" + (uh.hora ? " · " + uh.hora : "");
+      var sB = document.createElement("span"); sB.className = "sello-vivo"; sB.textContent = "Última hora" + (uh.hora ? " · " + uh.hora : "");
       var tB = document.createElement("span"); tB.className = "banda-uh-titulo"; tB.textContent = uh.titulo;
       var fB = document.createElement("span"); fB.className = "banda-uh-flecha"; fB.setAttribute("aria-hidden", "true"); fB.textContent = "→";
       bEl.appendChild(sB); bEl.appendChild(tB); bEl.appendChild(fB);
