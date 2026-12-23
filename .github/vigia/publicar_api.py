@@ -12,6 +12,14 @@ y function_schedules explícito en createSiteDeploy.
 Env requeridas: NETLIFY_AUTH_TOKEN, OMEGA_SITE.
 Env opcionales: SITE_DIR (checkout; def: $GITHUB_WORKSPACE o cwd),
 VIGIA_DEPS (carpeta con node_modules de zip-it; def: junto a este script).
+
+REGLA DE LA CASA (22 dic 2026, orden de Juanpa): la verificación de un
+despliegue SOLO lee el DOMINIO CANÓNICO del sitio — NUNCA la URL única
+por despliegue (deploy_ssl_url): cada lectura de esa dirección dispara
+una tarjeta de aprobación nueva. El fin del despliegue se confirma por
+su ESTADO vía API y porque el published_deploy del sitio ya apunta a él;
+el contenido se lee del dominio canónico con reintentos acotados y, si
+no voltea, se reporta REZAGO DE PROPAGACIÓN (jamás la URL única).
 """
 import hashlib, json, os, subprocess, sys, time, urllib.request, urllib.error
 
@@ -191,29 +199,66 @@ def main():
     HUMO_ESPERADO = {"push-avisar": 401, "push-suscribir": 405,
                      "push-barrido": 403, "watchlist-guardar": 405,
                      "watchlist-recuperar": 405, "error-beacon": 405}
-    if zips and final.get("state") == "ready":
-        url = final.get("deploy_ssl_url")
+    if zips and final.get("state") == "ready" and not draft:
+        # Dominio canónico DEL SITIO vía API (custom_domain / ssl_url /
+        # url del sitio: estables). Prohibido deploy_ssl_url del deploy.
+        url = None
+        try:
+            _st, sitio = req("GET", f"/api/v1/sites/{SITE}")
+            if sitio.get("custom_domain"):
+                url = "https://" + sitio["custom_domain"]
+            else:
+                url = sitio.get("ssl_url") or sitio.get("url")
+        except Exception as e:
+            print(f"::error::no se pudo leer el dominio canónico del sitio vía API: {e}")
+            return 1
+        print("dominio_canonico:", url, flush=True)
+        # Que el canónico ya sirve ESTE deploy: published_deploy vía API,
+        # con reintentos acotados (propagación).
+        publicado = False
+        for _i in range(9):
+            try:
+                _st, sitio = req("GET", f"/api/v1/sites/{SITE}")
+                pub = sitio.get("published_deploy") or {}
+                if pub.get("id") == dep_id and pub.get("state") == "ready":
+                    publicado = True
+                    break
+            except Exception:
+                pass
+            time.sleep(20)
+        if not publicado:
+            print(f"::error::REZAGO DE PROPAGACIÓN — el deploy {dep_id} está ready vía API pero el dominio canónico {url} no volteó a él tras los reintentos acotados")
+            return 1
         es_blog = os.environ.get("GITHUB_REPOSITORY", "").endswith("juanpaiprojects-blog")
         def _sonda(nombre):
+            # curl: urllib recibe IncompleteRead del borde de Netlify.
+            r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}",
+                                "--max-time", "60", "-H", "Cache-Control: no-cache",
+                                url + f"/.netlify/functions/{nombre}"],
+                               capture_output=True, text=True, timeout=90)
             try:
-                with urllib.request.urlopen(url + f"/.netlify/functions/{nombre}", timeout=60) as r:
-                    return r.status
-            except urllib.error.HTTPError as e:
-                return e.code
-            except Exception as e:
-                return f"ERROR {e}"
+                return int(r.stdout.strip())
+            except Exception:
+                return f"ERROR {r.returncode}"
         fallas_humo = []
-        for nombre, esperado in HUMO_ESPERADO.items():
-            if nombre not in zips:
-                if es_blog:
-                    fallas_humo.append(f"{nombre}: AUSENTE del deploy")
-                continue
-            got = _sonda(nombre)
-            print(f"puerta de humo: {nombre} sin llave -> {got} (esperado {esperado})", flush=True)
-            if got != esperado:
-                fallas_humo.append(f"{nombre}: respondió {got}, no {esperado}")
+        for ronda in range(6):
+            fallas_humo = []
+            for nombre, esperado in HUMO_ESPERADO.items():
+                if nombre not in zips:
+                    if es_blog:
+                        fallas_humo.append(f"{nombre}: AUSENTE del deploy")
+                    continue
+                got = _sonda(nombre)
+                print(f"puerta de humo: {nombre} sin llave -> {got} (esperado {esperado})", flush=True)
+                if got != esperado:
+                    fallas_humo.append(f"{nombre}: respondió {got}, no {esperado}")
+            if not fallas_humo:
+                break
+            if ronda < 5:
+                print("puerta de humo: reintento en 20 s (posible rezago de propagación)", flush=True)
+                time.sleep(20)
         if fallas_humo:
-            print(f"::error::puerta de humo FALLÓ — funciones muertas o ausentes en el deploy {dep_id}: " + "; ".join(fallas_humo))
+            print(f"::error::puerta de humo FALLÓ tras los reintentos por el dominio canónico — funciones muertas o ausentes en el deploy {dep_id}: " + "; ".join(fallas_humo))
             return 1
     print("RESULTADO_E3:", json.dumps({"draft": draft, "deploy_id": dep_id,
           "state": final.get("state"), "deploy_time": final.get("deploy_time"),
