@@ -14,8 +14,14 @@
   --fs-meta:0.8rem;
 }
 
-/* --- Anatomía: kicker → título → descripción → sello --- */
+/* --- Anatomía: kicker → título → descripción → sello ---
+   DISPOSICIÓN (adición 18:18, 22 dic 2026): el kicker y el título
+   son hijos directos del encabezado y cada uno ocupa su fila
+   completa (flex 0 0 100%): el kicker va SOLO encima, el título
+   debajo, jamás en la misma fila. La puerta lo verifica en el DOM
+   y en esta hoja. */
 .seccion-encabezado{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:1rem}
+.seccion-encabezado>h1,.seccion-encabezado>h2{flex:0 0 100%}
 .seccion-kicker{
   flex:0 0 100%;order:1;display:flex;align-items:center;gap:.6rem;
   font-size:var(--fs-kicker);font-weight:700;letter-spacing:.14em;

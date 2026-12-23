@@ -1322,12 +1322,13 @@
     carril.innerHTML = eps.map(function (p) {
       var fp = partirFecha(p.estreno || p.fecha);
       var fecha = fp ? (fp.dia + " de " + MESES[fp.mes] + " de " + fp.anio) : (p.estreno || p.fecha || "");
-      return '<a class="pa-tarjeta" href="' + esc(p.url || "#") + '">' +
-        (p.videoCover ? '<img loading="lazy" width="160" height="90" style="aspect-ratio:16/9;object-fit:cover;object-position:top center" src="' + esc(p.videoCover) + '" alt=""><span class="pa-play" aria-hidden="true">▶</span>' : "") +
-        '<span class="pa-tarjeta-cuerpo">' +
-        '<span class="pa-chip">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
-        "<h3>" + esc(p.titulo || "") + "</h3>" +
-        '<p class="pa-meta">' + esc(fecha) + (p.lectura ? " · " + esc(p.lectura) + " de lectura" : "") + "</p>" +
+      return '<a class="mosa-tarjeta" href="' + esc(p.url || "#") + '">' +
+        (p.videoCover ? '<span class="mosa-img"><img loading="lazy" width="160" height="90" src="' + esc(p.videoCover) + '" alt=""></span>' : "") +
+        '<span class="mosa-cuerpo">' +
+        '<span class="tarjeta-kicker">PASÓ ASÍ' + (p.videoDuracion ? " · " + esc(p.videoDuracion) : "") + "</span>" +
+        '<span class="mosa-titulo">' + esc(p.titulo || "") + "</span>" +
+        (p.resumen ? '<span class="mosa-resumen">' + esc(corta(p.resumen, 150)) + "</span>" : "") +
+        '<span class="seccion-meta">' + esc(fecha) + (p.lectura ? " · " + esc(p.lectura) + " de lectura" : "") + "</span>" +
         "</span></a>";
     }).join("");
     sec.hidden = false;
