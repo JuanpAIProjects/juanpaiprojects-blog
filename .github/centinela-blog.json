@@ -1,13 +1,18 @@
 {
- "actualizado": "2026-12-23T13:57:50Z",
- "hora_mx": "2026-12-23 07:57",
+ "actualizado": "2026-12-23T14:28:25Z",
+ "hora_mx": "2026-12-23 08:28",
  "resumen": {
   "criticos": [
-   "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "Páginas sin el color de su casa: ['posts/2026-12-23-paso-asi-fortaleza.html']",
-   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-22 y se sirve como línea de hoy (2026-12-23) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-23T06:43:50.155602-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
-   "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-22 != hoy 2026-12-23 — ayer no se sirve como hoy (22 dic)"
+   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
+   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
+   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
+   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
+   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
+   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
+   "MI RADAR: el chequeo no corrió: expected an indented block after function definition on line 747 (producir-radar",
+   "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-22 != hoy 2026-12-23 — ayer no se sirve como hoy (22 dic)",
+   "VIGÍA DURO — heroe-cita: FÓSIL: el héroe afirma en futuro una cita de las 07:30 ya vencida — «Antes de la apertura: el PCE de noviembre sale hoy a las 7:30; se espera 3.7% anu (22 dic)"
   ],
   "avisos": [
    "en-desarrollo.json en su límite de cadencia (1 d)",
@@ -15,20 +20,14 @@
    "universo.json en su limite de sesion (2026-12-22)",
    "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 1 de 6 revisados",
-   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23) — en ventana del productor (aún no exigible)",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
+   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
+   "Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: posts/2026-12-23-paso-asi-fortaleza.html"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 201,
+   "total": 202,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -40,7 +39,7 @@
    "movimientos.json": "sello 2026-12-23 (0 d naturales, 0 de sesion)",
    "previa-hoy.json": "sello 2026-12-23 (0 d)",
    "reto.json": "sello 2026-12-23 (0 d)",
-   "en-vivo.json": "sello 2026-12-22 (1 d)",
+   "en-vivo.json": "sello 2026-12-23 (0 d)",
    "temas-hoy.json": "sello 2026-12-23 (0 d)",
    "terminal.json": "sello 2026-12-23 (0 d)",
    "termometros.json": "sello 2026-12-23 (0 d)",
@@ -116,7 +115,7 @@
    "finanzas-personales": 0,
    "motivacion": 0
   },
-  "hoy_en_exigible": false,
+  "hoy_en_exigible": true,
   "hoy_en_consejo_sin_senal": [
    "finanzas-personales",
    "motivacion"
@@ -129,9 +128,7 @@
    "dias": 5
   },
   "casas_color": {
-   "malas": [
-    "posts/2026-12-23-paso-asi-fortaleza.html"
-   ]
+   "malas": []
   },
   "movimientos_puerta": {
    "malas": []
@@ -140,15 +137,11 @@
    "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 7
+   "hora_mx": 8
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
    "vencidos": []
-  },
-  "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (115 lugares), archivos vivos frescos, sin duplicados de historia.\n"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -164,16 +157,17 @@
    ]
   },
   "en_vivo_14": {
-   "fecha": "2026-12-22",
-   "generado": "2026-12-22 11:21"
+   "fecha": "2026-12-23",
+   "generado": "2026-12-23 08:27"
   },
   "curaduria_14": {
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-23T06:43:50.155602-06:00",
+   "actualizado": "2026-12-23T08:24:26.182928-06:00",
    "fallos": [
-    "en-vivo"
+    "en-vivo",
+    "heroe-cita"
    ]
   }
  }
