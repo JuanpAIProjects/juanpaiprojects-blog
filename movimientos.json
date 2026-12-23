@@ -1,256 +1,201 @@
 {
  "generado": "2026-12-23",
- "hora": "08:39",
+ "hora": "10:25",
  "sesion": "2026-12-23",
  "mercadosCerrados": false,
  "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-23",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "9 empresas con noticia verificada del día; 22 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "7 empresas con noticia verificada del día; 62 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "NVDA",
-   "nombre": "NVIDIA Corporation",
-   "precio": 134.57,
-   "variacion_dia_pct": -4.86,
-   "volumen": 22007227,
-   "volumen_promedio_20d": 313777805,
-   "volumen_relativo": 0.07,
+   "simbolo": "QBTS",
+   "nombre": "D-Wave Quantum Inc.",
+   "precio": 9.0494,
+   "variacion_dia_pct": -13.73,
+   "volumen": 5433807,
+   "volumen_promedio_20d": 22759510,
+   "volumen_relativo": 0.24,
    "sparkline": [
-    123.28,
-    137.77,
-    141.22,
-    141.44,
-    134.57
+    8.69,
+    9.32,
+    10.42,
+    10.49,
+    9.0494
    ],
-   "score": 45.93,
+   "score": 47.16,
    "listas": [
-    "most_actives"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 4.86% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOeTNiYlAxNHlvbmFwbzhYWU94NUxBMEtlck1Bejl5UGVldGFveXhXVUMzRHVOb1hENk5RN1ZMUlIyQlBNcV83d1VTZF9UeThRRWlkOENWSzZPVTNwdnRuaFdEajVWd1JxN0NqdkQ1czFpTmltQVdOd0FKUGd6MVlEYTZ5TFU?oc=5"
+    "texto": "D-Wave's $15 Million Quantum Breakthrough Still Leaves One Big Question - MarketBeat",
+    "fuente": "MarketBeat",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOUVMdjhLX1FEdnA5cnoyUnFuSUt2cjhVNXJUQ3lkeFJKMlotUGZrNUJ6TUR4aTBlSjBuUklqN3VseW5Wd2ZwTmpDR1haX2dCN2hlV0VOWG1iR0t1YlJwZkZwbUhNb0FUV3QxY0g2eXd3Q2taUGtwMHUtTkJSZ0ExZWpqXzNyZHhxSVNxZ1BNWkEzb2NDdlU4clIzZlpEWXJyRXRlRVgwQ25Odw?oc=5"
    },
-   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
+   "que_hace": "D-Wave Quantum Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "MSTR",
-   "nombre": "Strategy Inc",
-   "precio": 59.26,
-   "variacion_dia_pct": 2.21,
-   "volumen": 5923461,
-   "volumen_promedio_20d": 37307290,
-   "volumen_relativo": 0.16,
+   "simbolo": "MU",
+   "nombre": "Micron Technology, Inc.",
+   "precio": 763.3846,
+   "variacion_dia_pct": -4.58,
+   "volumen": 11423262,
+   "volumen_promedio_20d": 41475390,
+   "volumen_relativo": 0.28,
    "sparkline": [
-    53.63,
-    58.8,
-    59.15,
-    57.98,
-    59.26
+    801.79,
+    859.81,
+    806.37,
+    800.0,
+    763.3846
    ],
-   "score": 45.11,
-   "listas": [
-    "most_actives",
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 2.21% en la sesión, con volumen de 0.2× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPX0Q2X1JNc0JXZGtSV0xiRXV5Und6VG54UmFYMGJlNHN1U2FQNWhLNTczVV9fSUhWMU1JMmdxenhwQUNPTVRTX3EzWmU2YTY0YVZSdTlvNVNlQVRoVTNXdnRkS3Y1R2Q1SjZVRlIzTTFHZUVoVFpaTXRMWmF5NVZETFBGNkJmVzR5Vndlc3F1VkZKTVhsTnc3dzFjaTRnN0NiVkJwR1pqOVlCWC1STjJPRWt6cDduY0s4VXU1VC1qSEY?oc=5"
-   },
-   "que_hace": "Empresa de software convertida en la mayor tesorería corporativa de bitcoin del mundo."
-  },
-  {
-   "rango": 3,
-   "simbolo": "SA",
-   "nombre": "Seabridge Gold Inc.",
-   "precio": 23.01,
-   "variacion_dia_pct": 5.84,
-   "volumen": 164907,
-   "volumen_promedio_20d": 859210,
-   "volumen_relativo": 0.19,
-   "sparkline": [
-    20.43,
-    21.48,
-    21.54,
-    21.74,
-    23.01
-   ],
-   "score": 39.93,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 5.84% en la sesión, con volumen de 0.2× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQdGxJd1BQdjU5OUtDQ3loQTh2b0hLQmRWYkYxMjh6OFFRakJkQzJ1eEphZFh2endQaEJBSHNiZGR0d3p5MV9kUm9RU1RxdTVnQVlLVlpsZEdiTWMyRFdoLTdWc2Z1azg2dGlHMTZYbGI2VGd0cEpyMTJyMzRhQ0Q5a2tBSTlla210U2NSQXhmUF9TcjRRbzhWYS1EbzltU1AzSGc?oc=5"
-   },
-   "que_hace": "Seabridge Gold Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 4,
-   "simbolo": "SPCX",
-   "nombre": "Space Exploration Technologies Corp.",
-   "precio": 153.07,
-   "variacion_dia_pct": 0.86,
-   "volumen": 10906801,
-   "volumen_promedio_20d": 115590835,
-   "volumen_relativo": 0.09,
-   "sparkline": [
-    147.21,
-    152.41,
-    154.0,
-    151.77,
-    153.07
-   ],
-   "score": 39.11,
+   "score": 39.03,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 0.86% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "TipRanks",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOUHFoNFlwOWxLaFdJLUJPMVg1ZENZM3Y2aXFlel9aSUt3YXFoY2pXRVJLcWIzYkEzVWtjdG5kanVlRzc5TkozXzlMZFVtOHVETTBpME0yWUNsM050NGJJeTJkZk9KRS1KZUk1VkpMbjF5eFQ4QnZIZGl6N2xoajQ3MU5nblh4bmhkT1NKWlFuSVpXZ3pqZmtob1p5NjdWWmcwYnNlSDRYd3RHNHFFY1pZZkMzWUJjXzlkNC0wOVFB?oc=5"
-   },
-   "que_hace": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink)."
-  },
-  {
-   "rango": 5,
-   "simbolo": "XPEV",
-   "nombre": "XPeng Inc.",
-   "precio": 9.595,
-   "variacion_dia_pct": -4.81,
-   "volumen": 870296,
-   "volumen_promedio_20d": 10126095,
-   "volumen_relativo": 0.09,
-   "sparkline": [
-    8.62,
-    8.82,
-    9.35,
-    10.08,
-    9.595
-   ],
-   "score": 36.56,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 4.81% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 4.58% en la sesión, con volumen de 0.3× su promedio de 20 días.",
     "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVWp4X182TmhtNy1ybTMyQnZ3WDBSbVU1U19KOTdncmx4M2ptMjBaSHBxSlNvRl9EMEE2eGlpNm9TQUxzS3BFOGhVYk9FVUJMUi11VURPRllwd3d3X1M3TFlZRVZMZkN0Z2Z6Wk1PVlhwTW44MkpfbjlpaXFsUExQbWN1Vy1VbHROSDR4aXpvTnVYbWpiUmh5RnRLWF8yZktZN0xQazNQS212Zko4?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVG5zZUYtMlJFTkdxcy1xTDN2VkZPTlUySHZ4N25mMmVCQ0hGdzlnQUVwYy1xdFNSMUF0Y1NOYThoYVdPX1hMRTd4YzNGT05ocThMLWM0ZGVaYzY3dUpHRVlYWW9PZUVCc1lqUWhsd29zSTlnOGpJa2Mwb3M3N293RzNRQmpfbVduSW1JcTA4UWR1MkxFY2xuLTFkVDdXTXd5S0otSXF0bHlDUENW?oc=5"
    },
-   "que_hace": "Fabricante chino de autos eléctricos con fuerte apuesta en conducción autónoma."
+   "que_hace": "Fabrica chips de memoria (DRAM y NAND) que usan centros de datos, computadoras y teléfonos."
   },
   {
-   "rango": 6,
-   "simbolo": "ASX",
-   "nombre": "ASE Technology Holding Co., Ltd.",
-   "precio": 30.585,
-   "variacion_dia_pct": -7.29,
-   "volumen": 407718,
-   "volumen_promedio_20d": 10391580,
-   "volumen_relativo": 0.04,
+   "rango": 3,
+   "simbolo": "STLA",
+   "nombre": "Stellantis N.V.",
+   "precio": 3.125,
+   "variacion_dia_pct": 1.13,
+   "volumen": 18555029,
+   "volumen_promedio_20d": 52223565,
+   "volumen_relativo": 0.36,
    "sparkline": [
-    31.12,
-    33.84,
-    33.46,
-    32.99,
-    30.585
+    2.73,
+    2.82,
+    2.87,
+    3.09,
+    3.125
    ],
-   "score": 29.63,
+   "score": 38.71,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Empire Metals Limited Announces ASX Listing Conditional Approval & Timetable Update - Yahoo Finance",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQlZYM0ExWkVIZEh5RXhMb0kxN1kzM1NHVm1lcldfclhCYTBSbzhDME9FalpKdFBnUDUyR0FDbkx2eF9YV21UOGdCSmZsaC1jaW1jTVB5bHd0UXFJWmxObFAwcHhzWEZ3aXZHMDhyU3V4NWdmM3VfN2FpRXhBOWJzZ3FMRFpIWHZQakZTSVVmYm14SmNWbUFmU3RGWlhHZFRPcVE?oc=5"
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 1.13% en la sesión, con volumen de 0.4× su promedio de 20 días.",
+    "fuente": "www.marketscreener.com",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWkUtZG1PY2pXWlZuQi1SNVhnOVp4LVdmMElUa0tIVlN0V053aHBTMjQyNDdFRGwtVGdkcjZLampoNlF2cE81Y3RiWndIM3FPRTFlTlkxaWNGS2NBSlotRFBTLUNNRjBkMmlnRVlBaTczRFdOLUoySDJxX2FqbE43bHp4YXVwTlRJSzBDTi1Ea2REWklxTTNnejZsSXdsN1dXWERjeEQ1WlZhRDlER2Y1TDRRZVV5OFZ2ekVER0QzYVJlWkhIVjBz?oc=5"
    },
-   "que_hace": "ASE Technology Holding Co., Ltd.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Stellantis N.V.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 7,
+   "rango": 4,
    "simbolo": "MRP",
    "nombre": "Millrose Properties, Inc.",
-   "precio": 23.73,
-   "variacion_dia_pct": 4.22,
-   "volumen": 158632,
+   "precio": 23.525,
+   "variacion_dia_pct": 3.32,
+   "volumen": 1049595,
    "volumen_promedio_20d": 2402370,
-   "volumen_relativo": 0.07,
+   "volumen_relativo": 0.44,
    "sparkline": [
     22.85,
     22.18,
     22.26,
     22.77,
-    23.73
+    23.525
    ],
-   "score": 26.7,
+   "score": 34.05,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 4.22% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.32% en la sesión, con volumen de 0.4× su promedio de 20 días.",
     "fuente": "MarketBeat",
     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQV1FHLWU5ZFNOQnBGdW9BazdGczJrN3BseUJUeU0wcUNHZnZiR1FPN3JuX2prYWJtVVktdDdLMjE0VlE0VDJBUGtNV1E3WVR4V1gtSThSdGVyd3FlUEk1cHZVMFpNdDU3THY3WmJBVm9KSl9aQmJRNFdWUEpoOXBuaTV3TGNOeG5ObFVxUVBPNTl5Z1FRQ0FBcWJPeUc0bWVnSDdnODVFd2Jvb2R3OUQxa180Qmdjd1BnYkQxMkRqRTI2OTdIaW9yY0owWQ?oc=5"
    },
    "que_hace": "Millrose Properties, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 8,
-   "simbolo": "PENG",
-   "nombre": "Penguin Solutions, Inc.",
-   "precio": 38.4499,
-   "variacion_dia_pct": -8.45,
-   "volumen": 68198,
-   "volumen_promedio_20d": 2127780,
-   "volumen_relativo": 0.03,
+   "rango": 5,
+   "simbolo": "CRWV",
+   "nombre": "CoreWeave, Inc.",
+   "precio": 53.33,
+   "variacion_dia_pct": -2.79,
+   "volumen": 11573342,
+   "volumen_promedio_20d": 58140635,
+   "volumen_relativo": 0.2,
    "sparkline": [
-    37.95,
-    43.29,
-    43.42,
-    42.0,
-    38.4499
+    47.16,
+    51.61,
+    55.51,
+    54.86,
+    53.33
    ],
-   "score": 22.07,
+   "score": 33.09,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 8.45% en la sesión, con volumen de 0.0× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPRGFIR2tGdW5PNnBidldUeVhiSlh6Q0VzZ3M4NHFGQ2lHNjEwLXV5ZjhqSTBvUVdGa29IeWhMZUlUWVQxeFhWcVlzNFNqSGRzR1hia3FpUW5HajR6ZUNmd1VVNHhZamlwUzV0TThaMkh5U3h5V1hLZHdqMGZoYU53dzJDMkotUllFTkI1RVdFYllKZnZaU3hveUdvTVJlZ1RQYktMcldyYS1KeFY2czE1aVhkTXVwbXRUb0RtUlRaVFdlUlc0RVdjYldUU01SUHNkN3d0Zjk3ejQ?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 2.79% en la sesión, con volumen de 0.2× su promedio de 20 días.",
+    "fuente": "Trefis",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNMHZRdDBrWTlsZjNlX29GZ1N3N0hnX3hkVmdVOWRpUVNDb25SZGV0X3hKM0VRdnlxV0JsTjh5OGk0bm9MTEpVcUNnR05pMTZBVE5iUlVvODlaRjNyQkdsdkoybVFlektKYWxaNnNLanpYdjhfMWRJVWVOTUYxblVCYS05cGlNVmdERFFaNG54c2lHMDVuQThYems4R3Y1ZDI0?oc=5"
    },
-   "que_hace": "Penguin Solutions, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "CoreWeave, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 9,
-   "simbolo": "DMRA",
-   "nombre": "Damora Therapeutics, Inc.",
-   "precio": 34.06,
-   "variacion_dia_pct": 1.58,
-   "volumen": 24918,
-   "volumen_promedio_20d": 820960,
-   "volumen_relativo": 0.03,
+   "rango": 6,
+   "simbolo": "FTAI",
+   "nombre": "FTAI Aviation Ltd.",
+   "precio": 201.29,
+   "variacion_dia_pct": 3.63,
+   "volumen": 508477,
+   "volumen_promedio_20d": 1417845,
+   "volumen_relativo": 0.36,
    "sparkline": [
-    31.95,
-    33.96,
-    33.27,
-    33.53,
-    34.06
+    179.14,
+    183.51,
+    190.84,
+    194.23,
+    201.29
    ],
-   "score": 6.63,
+   "score": 29.87,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Sube 1.58% en la sesión, con volumen de 0.0× su promedio de 20 días.",
-    "fuente": "Nasdaq",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVXdfS1RKS3pERlF3dk0wVUREakxhM1VteDhUMU1OZ0pLZTN0N0lTV1NLMzViRlluWkNxN013amFTa2g1T3BSYVpodlJsNFhuajdyZ1Nwb3d5QTlhUHEzVnBRTXRaTFU4Wk5hdFFOUlpFQzJRMlNrNExHWF9aV2JSdW9RZEV6bkcxZVlvbW5WVkxXbU5Vb2tSSkI1UmRBdXVXWV94eUc0WEt5a0dEX19JUVRIQVh1WUds?oc=5"
+    "texto": "Cathie Wood’s ARK Buys Archer Aviation Again, Cuts Palantir Stake - TipRanks",
+    "fuente": "TipRanks",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSFlka2lWUnZNLWp4c255eDFfMDBISms2akp0VUNIUS1lU2pvd3Y1MEVxY0I5Q1ZwWDh4MU1yLVJiM1hBWEFDR2FZUXZxSTVEQTUwby1mLW9QQUpvdTR6UWtiSTRaS1k5VmJZS21mWHJZZzNOdjlsTnlabjk4bmZVeF9DVFE5Zl9VdGxEdkdwbVFUamlFM21CSQ?oc=5"
    },
-   "que_hace": "Damora Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "FTAI Aviation Ltd.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "OLLI",
+   "nombre": "Ollie's Bargain Outlet Holdings, Inc.",
+   "precio": 99.06,
+   "variacion_dia_pct": 0.9,
+   "volumen": 230375,
+   "volumen_promedio_20d": 1824505,
+   "volumen_relativo": 0.13,
+   "sparkline": [
+    93.88,
+    95.65,
+    98.55,
+    98.18,
+    99.06
+   ],
+   "score": 12.69,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 0.90% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "AOL.com",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdVdoMlM5TjFWbVg4amJ3SUpuNXJlUHZJQ2cwUGN2ejJlSWRWQ1BIbTBWdGY0OHdfSm0tVnFET1MydkpZZWszVTZSdjV2QlNWbGpyeE4wV1BXZmQ0aVA0TkZzQ1g4eHhua3I2QVJyeU5rUzdVLWRQTHBhNTFzVE1wcQ?oc=5"
+   },
+   "que_hace": "Ollie's Bargain Outlet Holdings, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
