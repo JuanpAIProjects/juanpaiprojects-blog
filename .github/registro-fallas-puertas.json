@@ -169,6 +169,14 @@
    "puerta": "check-movil clases cromo/suscripcion/hud-netlify (existente, bloquea el commit) + corrector mecánico parche-cromo aplicado al repo y a la copia local de trabajo de donde se clonan los posts; ningún post nuevo entra sin pasar check-movil en Superficies",
    "recibo": "conclusión success de Superficies editoriales vivas leída por API de Actions",
    "vigencia_horas": 24
+  },
+  {
+   "n": 23,
+   "fecha": "2026-12-24",
+   "falla": "Los dos mp4 del desenlace SpaceX del 22 dic entraron al repo sin faststart (moov tras el mdat): subidos fuera de la fábrica, ningún paso les aplicó -movflags +faststart; la puerta faststart de Superficies reprobó desde entonces y el commit de superficies quedó bloqueado tras ella",
+   "puerta": "check-faststart (existente, clase P6) bloqueando el commit + remux mecánico -c copy -movflags +faststart verificado (misma duración y mismo tamaño, 0 fallos); todo mp4 que entre al repo por cualquier ruta pasa por esta puerta en Superficies antes de publicarse",
+   "recibo": "conclusión success de Superficies editoriales vivas leída por API de Actions",
+   "vigencia_horas": 24
   }
  ]
 }
