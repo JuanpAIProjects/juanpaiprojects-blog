@@ -1,7 +1,7 @@
 {
  "productor": "la Terminal de JUANPANALISIS, con datos de mercado del día y su gráfica propia",
  "generado": "2026-12-24",
- "hora": "14:12",
+ "hora": "15:54",
  "zona": "America/Mexico_City",
  "retraso_es": "Precios de Yahoo Finance, la fuente pública de la casa: son el último cierre o la última lectura disponible, con su nivel de sesión y su hora a la vista. No son tiempo real.",
  "retraso_en": "Prices from Yahoo Finance, the house's public source: they are the latest close or latest available reading, with their session level and time shown. They are not real time.",
@@ -9,19 +9,19 @@
   {
    "simbolo": "NVDA",
    "nombre": "NVIDIA",
-   "precio": 140.42,
-   "precio_nivel": "En la sesión",
+   "precio": 141.83,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "14:10",
-   "variacion_dia_pct": -0.28,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": 0.72,
    "cierre_anterior": 140.81,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
     "fecha": "2026-12-24",
     "cierre": 141.83,
-    "coincide": false,
-    "diferencia": 1.41
+    "coincide": true,
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
@@ -547,11 +547,11 @@
   {
    "simbolo": "SPCX",
    "nombre": "SpaceX",
-   "precio": 154.7834,
-   "precio_nivel": "En la sesión",
+   "precio": 155.15,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "14:10",
-   "variacion_dia_pct": -0.08,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": 0.15,
    "cierre_anterior": 154.91,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -559,7 +559,7 @@
     "fecha": "2026-12-24",
     "cierre": 155.15,
     "coincide": true,
-    "diferencia": 0.37
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
@@ -849,11 +849,11 @@
   {
    "simbolo": "GOOGL",
    "nombre": "Alphabet · Google",
-   "precio": 291.72,
-   "precio_nivel": "En la sesión",
+   "precio": 292.91,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "14:10",
-   "variacion_dia_pct": 0.79,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": 1.21,
    "cierre_anterior": 289.42,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -861,7 +861,7 @@
     "fecha": "2026-12-24",
     "cierre": 292.91,
     "coincide": true,
-    "diferencia": 1.19
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
@@ -1382,11 +1382,11 @@
   {
    "simbolo": "TSM",
    "nombre": "TSMC",
-   "precio": 346.6,
-   "precio_nivel": "En la sesión",
+   "precio": 348.11,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "14:10",
-   "variacion_dia_pct": -0.93,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": -0.5,
    "cierre_anterior": 349.85,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -1394,7 +1394,7 @@
     "fecha": "2026-12-24",
     "cierre": 348.11,
     "coincide": true,
-    "diferencia": 1.51
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
@@ -1915,11 +1915,11 @@
   {
    "simbolo": "WMT",
    "nombre": "Walmart",
-   "precio": 124.4271,
-   "precio_nivel": "En la sesión",
+   "precio": 124.71,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "14:05",
-   "variacion_dia_pct": 0.87,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": 1.1,
    "cierre_anterior": 123.35,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -1927,7 +1927,7 @@
     "fecha": "2026-12-24",
     "cierre": 124.71,
     "coincide": true,
-    "diferencia": 0.28
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
@@ -2448,19 +2448,19 @@
   {
    "simbolo": "QTUM",
    "nombre": "ETF cuántico Defiance",
-   "precio": 127.0,
+   "precio": 128.4497,
    "precio_nivel": "En la sesión",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "13:50",
-   "variacion_dia_pct": -0.72,
+   "precio_hora": "14:30",
+   "variacion_dia_pct": 0.41,
    "cierre_anterior": 127.92,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
     "fecha": "2026-12-24",
     "cierre": 128.68,
-    "coincide": false,
-    "diferencia": 1.68
+    "coincide": true,
+    "diferencia": 0.23
    },
    "historia": {
     "fechas": [
@@ -2981,11 +2981,11 @@
   {
    "simbolo": "META",
    "nombre": "Meta Platforms",
-   "precio": 735.75,
-   "precio_nivel": "En la sesión",
+   "precio": 736.89,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "14:10",
-   "variacion_dia_pct": 0.76,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": 0.91,
    "cierre_anterior": 730.22,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -2993,7 +2993,7 @@
     "fecha": "2026-12-24",
     "cierre": 736.89,
     "coincide": true,
-    "diferencia": 1.14
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
@@ -3519,11 +3519,11 @@
   {
    "simbolo": "APP",
    "nombre": "AppLovin",
-   "precio": 505.0,
-   "precio_nivel": "En la sesión",
+   "precio": 505.65,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "13:30",
-   "variacion_dia_pct": 1.71,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": 1.84,
    "cierre_anterior": 496.49,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -3531,7 +3531,7 @@
     "fecha": "2026-12-24",
     "cierre": 505.65,
     "coincide": true,
-    "diferencia": 0.65
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
@@ -4590,11 +4590,11 @@
   {
    "simbolo": "CIBR",
    "nombre": "ETF ciberseguridad First Trust",
-   "precio": 119.07,
-   "precio_nivel": "En la sesión",
+   "precio": 119.2,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-24",
-   "precio_hora": "14:05",
-   "variacion_dia_pct": 0.73,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": 0.84,
    "cierre_anterior": 118.21,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -4602,7 +4602,7 @@
     "fecha": "2026-12-24",
     "cierre": 119.2,
     "coincide": true,
-    "diferencia": 0.13
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
