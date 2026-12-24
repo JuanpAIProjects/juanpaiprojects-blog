@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T14:07:44.603695-06:00",
+ "actualizado": "2026-12-23T18:20:08.639380-06:00",
  "hoy": "2026-12-23",
  "superficies": {
   "en-vivo": {
@@ -21,19 +21,13 @@
    "detalle": "cita resuelta por el resolvedor con el resultado verificado"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 4,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria"
-    ],
-    "fuentes_sin_rendimiento": []
-   }
+   "estado": "FALLO",
+   "detalle": "radar-salud vencida: 2026-12-23 13:01 CST (>3 h sin corrida del productor)"
   }
  },
- "fallos": [],
+ "fallos": [
+  "mi-radar"
+ ],
  "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-23T08:24:26.182928-06:00",
