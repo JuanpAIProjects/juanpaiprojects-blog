@@ -1,18 +1,12 @@
 {
- "actualizado": "2026-12-24T14:23:58Z",
- "hora_mx": "2026-12-24 08:23",
+ "actualizado": "2026-12-24T14:48:49Z",
+ "hora_mx": "2026-12-24 08:48",
  "resumen": {
   "criticos": [
-   "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
-   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
    "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
-   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
    "MI RADAR: check-radar.py reprobó —  - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion",
-   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-23 y se sirve como línea de hoy (2026-12-24) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-24T08:21:55.721143-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-23 != hoy 2026-12-24 — ayer no se sirve como hoy (22 dic)"
   ],
   "avisos": [
@@ -20,14 +14,14 @@
    "ultima-hora.json sin breaking nuevo hace 7 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-23)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
  },
  "chequeos": {
   "json_validos": {
-   "total": 205,
+   "total": 206,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -39,7 +33,7 @@
    "movimientos.json": "sello 2026-12-24 (0 d naturales, 0 de sesion)",
    "previa-hoy.json": "sello 2026-12-24 (0 d)",
    "reto.json": "sello 2026-12-24 (0 d)",
-   "en-vivo.json": "sello 2026-12-23 (1 d)",
+   "en-vivo.json": "sello 2026-12-24 (0 d)",
    "temas-hoy.json": "sello 2026-12-24 (0 d)",
    "terminal.json": "sello 2026-12-24 (0 d)",
    "termometros.json": "sello 2026-12-24 (0 d)",
@@ -96,20 +90,21 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 7,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
-   "ia": 0,
-   "tecnologia": 0,
-   "finanzas": 0,
-   "economia": 0,
+   "ia": 5,
+   "tecnologia": 4,
+   "finanzas": 3,
+   "economia": 4,
    "politica": 0,
-   "mundo": 0,
+   "mundo": 3,
    "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
@@ -160,8 +155,8 @@
    ]
   },
   "en_vivo_14": {
-   "fecha": "2026-12-23",
-   "generado": "2026-12-23 08:27"
+   "fecha": "2026-12-24",
+   "generado": "2026-12-24 08:46"
   },
   "curaduria_14": {
    "irrelevantes": []
