@@ -76,7 +76,7 @@ section .seccion-encabezado>.seccion-desc{
 }
 section .seccion-encabezado>.sello-vivo{
   flex:0 0 100%;order:4;text-align:right;font-size:var(--fs-meta);font-weight:600;
-  color:var(--tinta-tenue);white-space:nowrap;margin:.35rem 0 0;
+  color:var(--tinta-tenue);margin:.35rem 0 0;min-width:0;overflow-wrap:anywhere;
 }
 /* La regla decorativa NO es parte de la anatomía: fuera del flujo
    del encabezado en todas las secciones por igual. */

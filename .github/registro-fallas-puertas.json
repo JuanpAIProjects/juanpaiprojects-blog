@@ -257,6 +257,22 @@
     "archivo": ".github/frescura-visible-salud.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "hilos «En seguimiento» sin ciclo de vida: se pintaban como vivos hilos ya resueltos y nada los cerraba (24 dic 2026)",
+   "puerta": "check-frescura-visible.py --seguimientos (pintor con ciclo de vida en main.js: cierre/vence/ventana)",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "bloque «Siguiente paso» fuera de su sección contenedor (pegado al borde) y sello de sección con nowrap cortado contra el borde (24 dic 2026)",
+   "puerta": "check-frescura-visible.py --estructura",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }

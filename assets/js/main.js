@@ -747,7 +747,19 @@
       // 2) Los hilos en seguimiento de la historia principal
       // (en-desarrollo.json): título, estado y hora reales.
       if (ed && ed.fecha && ed.fecha <= hoyMX && Array.isArray(ed.seguimiento)) {
-        ed.seguimiento.slice(0, 3).forEach(function (h) {
+        // CICLO DE VIDA DEL HILO (24 dic 2026, corrección de Juanpa):
+        // un hilo CERRADO (campo cierre) jamás se pinta como vivo, y
+        // un hilo abierto solo se pinta si sigue vigente: nació hoy o
+        // ayer, o trae fecha de resolución futura (vence). El hilo
+        // vencido sin cierre NO se disfraza de vivo: deja de pintarse
+        // y la puerta --seguimientos lo nombra a diario hasta que su
+        // dueño lo cierre o lo refresque.
+        var hilosVivos = ed.seguimiento.filter(function (h) {
+          if (!h || !h.titulo || h.cierre) return false;
+          if (h.vence && h.vence >= hoyMX) return true;
+          return h.fecha && h.fecha >= ayerMX;
+        });
+        hilosVivos.slice(0, 3).forEach(function (h) {
           if (!h || !h.titulo) return;
           // UN HECHO, UNA CASA (15 dic 2026): si el hilo ES un post
           // publicado hoy, su casa es su propia tarjeta de post —

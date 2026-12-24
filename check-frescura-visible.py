@@ -22,6 +22,13 @@ flujo, sin rehenes):
                calendario): eso es solo de la efeméride.
   --reto       la ronda de EL RETO no es monotemática: máximo 1
                pregunta de la familia ídolos (idolo-*).
+  --seguimientos ciclo de vida de los hilos «En seguimiento»:
+               hilo abierto sin cierre con la ventana vencida
+               (o historia de seguimientos.json sin mover >7 días)
+               = abandonado, nombrado a diario.
+  --estructura todo .sig-paso del index vive dentro de una
+               sección contenedor y el sello de sección no lleva
+               white-space:nowrap (se cortaba contra el borde).
 Sin banderas corre TODO. Salida != 0 nombra cada defecto.
 El recibo de ejercicio lo asienta el Vigía duro en
 .github/frescura-visible-salud.json en cada ciclo completo.
@@ -203,10 +210,76 @@ def sec_reto(d):
         return [f"reto: la ronda trae {len(idolos)} preguntas de ídolos de 3 — ronda monotemática; ídolos rellena máximo 1 y el resto sale del contenido del día"]
     return []
 
+def sec_seguimientos(d):
+    """Ciclo de vida de los hilos «En seguimiento» (24 dic 2026,
+    corrección de Juanpa: se pintaban como vivos hilos ya resueltos
+    del 21/22 dic y nada los cerraba). Un hilo nace con fecha y, si
+    su desenlace tiene día, con vence; se cierra con el campo
+    cierre cuando el desenlace se publica. Abierto sin cierre y
+    fuera de ventana (fecha anterior a ayer sin vence vigente, o
+    vence ya pasado) = abandonado: se nombra a diario hasta que su
+    dueño lo cierre o lo refresque. Misma vara en seguimientos.json:
+    historia sin cierre sin moverse >7 días = abandonada."""
+    defs = []
+    hoy = datetime.now(MX).date()
+    ayer = (hoy - timedelta(days=1)).isoformat()
+    hoy = hoy.isoformat()
+    ed = cargar("en-desarrollo.json")
+    if "__error__" not in ed:
+        for h in ed.get("seguimiento") or []:
+            if not isinstance(h, dict) or h.get("cierre"):
+                continue
+            vence, fecha = h.get("vence"), h.get("fecha") or ""
+            if vence and vence >= hoy:
+                continue
+            if not vence and fecha >= ayer:
+                continue
+            motivo = (f"su vence ({vence}) ya pasó" if vence
+                      else f"nació el {fecha}, sin vence ni cierre")
+            defs.append(f"seguimientos: hilo abandonado «{h.get('titulo', '?')}» — {motivo}; su dueño debe cerrarlo con el desenlace o refrescarlo")
+    sg = cargar("seguimientos.json")
+    if isinstance(sg, dict) and "__error__" not in sg:
+        for clave, s in sg.items():
+            if not isinstance(s, dict) or s.get("cierre"):
+                continue
+            acts = s.get("actualizaciones") or []
+            ult = acts[-1].get("fecha") if acts else None
+            if not ult or (datetime.fromisoformat(hoy) - datetime.fromisoformat(ult)).days > 7:
+                defs.append(f"seguimientos: historia abierta abandonada «{clave}» (última actualización {ult or 'nunca'}); su dueño debe cerrarla o moverla")
+    return defs
+
+
+def sec_estructura(d):
+    """Estructura de la portada (24 dic 2026, captura de Juanpa):
+    el «Siguiente paso» de Termómetros vivía fuera de su sección
+    contenedor y se pintaba pegado al borde del teléfono; el sello
+    de la sección llevaba white-space:nowrap y su texto largo se
+    cortaba contra el borde («08:3…»)."""
+    defs = []
+    try:
+        html = (RAIZ / "index.html").read_text(encoding="utf-8", errors="replace")
+        for m in re.finditer(r'<p class="sig-paso">', html):
+            antes = html[:m.start()]
+            sec, cie = antes.rfind("<section"), antes.rfind("</section>")
+            if sec < 0 or cie > sec or "contenedor" not in antes[sec:sec + 300]:
+                defs.append("estructura: un bloque «Siguiente paso» (.sig-paso) vive fuera de una sección contenedor — se pinta pegado al borde")
+    except Exception as e:
+        defs.append(f"estructura: index.html ilegible ({e})")
+    try:
+        css = (RAIZ / "assets/css/formato-editorial.css").read_text(encoding="utf-8", errors="replace")
+        m = re.search(r"section \.seccion-encabezado>\.sello-vivo\{([^}]*)\}", css)
+        if m and "white-space:nowrap" in m.group(1).replace(" ", ""):
+            defs.append("estructura: el sello de sección (.sello-vivo) lleva white-space:nowrap en formato-editorial.css — su texto se corta contra el borde")
+    except Exception as e:
+        defs.append(f"estructura: formato-editorial.css ilegible ({e})")
+    return defs
+
+
 SECCIONES = {
     "--ayer": sec_ayer, "--temas": sec_temas, "--glosario": sec_glosario,
     "--mercados": sec_mercados, "--movedores": sec_movedores,
     "--dato": sec_dato, "--reto": sec_reto,
+    "--seguimientos": sec_seguimientos, "--estructura": sec_estructura,
 }
 
 def main():
