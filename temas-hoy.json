@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-24",
- "generado": "2026-12-24 08:50 CST",
+ "generado": "2026-12-24 08:57 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "temas": {
@@ -43,12 +43,13 @@
      "titulo_es": "Cómo Nvidia cayó de su posición como la empresa más valiosa del mundo: en un gráfico"
     },
     {
-     "titulo": "OpenAI reanudará el uso interno del modelo de IA cuyos agentes organizaron una boda virtual",
-     "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPUHBiSnEwM1o3ZklHN2JtZHkzdmFqVDFDUG1KRTdOTHM0ckZ3RV9VakdlbXV0d0taTVlkazM3VzNRY3ktcEV4c0YwN2prX2Q5TzdPd2JWbnp1VXJoaXdaZFdTZEZLRkpTVk9oRDZvMWhuTjFnUmdCTEZ5MHhXUkVYZFMwcFBGdFhUV2NjcTA0QjBMZ0hfTHg1d1JPV0xoSVAzVVV4V2huMHl4LWZhbkV5QTZpaHhzb0J5cUQ1eDh0cXZmNU5GYUhDRnM3eWVZSktwdUl4UUtNZkdsUdIB9AFBVV95cUxPbXhFaEFydm5SWlkxX1hnRFEza0liYVE4U1psNnJpdFV2cDJfQ0hoTmYwVm9qSlUtZmtibVVyN0p0bk1SWXROWGJSTmR2ajVhT090bWtZVURkNkRWcXktMnpLVWJfMmgzQVdnWTViSEVlMl8yZkRISk9wVTFWbGYzS2NfZkx1WG9HakRpVW5mdVNQb0xzVGJZQnNqM0pyckNDNXEzcHR4YXQtOWk1UFhkUWdmaWo1QW9nbWR5QnV4QmNyZFkxa19rVDh0dFBuNUdzZmJXR25INm1peG1FWDV4WWtiQjhhX2FLM0VfRnFnQXFIcXdD?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "06:04",
-     "fecha": "2026-12-24"
+     "titulo": "Former Nvidia customer Megaspeed to face criminal charges in Singapore",
+     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPV1ROb0w5OHlzTjRwc01zR2VoU2lpVGJwSG9DcW1SNG5uMGs0a0xXb1dtenRYSWUzMTJwTk5ic3c2cVFpU3NaN1NrV0VOSVk5TnlPa09PU09TYV9lQks3SUFOa05OWHlab2Q4ZXNGTlA4Wi1CQ285UTBQaXkzVGM0MjhVazExeGVu?oc=5",
+     "fuente": "CNN",
+     "dominio": "cnn.com",
+     "hora": "06:31",
+     "fecha": "2026-12-24",
+     "titulo_es": "Megaspeed, ex cliente de Nvidia, enfrentará cargos penales en Singapur"
     }
    ]
   },
@@ -78,6 +79,15 @@
      "dominio": "infobae.com",
      "hora": "05:45",
      "fecha": "2026-12-24"
+    },
+    {
+     "titulo": "Renesas and robotics startup Atom agree to develop humanoid robot chips",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNR3ozQmRMS0x6ay0xLWt6RFA0aFl5THB1a0VydTVxNDFZM1MxLUU5RnZQRkh1VFVwaENlei11OENSQ1cxNWhDNzNocmpHRndrXy1tb09TWXlDYjhOMUJ5UVlkTjdkRXBsYXdBcDFWa1VpNzMza1dtQS1DT192VFVlMlljU0RsOG5aZ19uU1BkMmJaNDVCV2xpb1VLN0dwWWV0WWZZaVJwYUhFN25yQ2hOMA?oc=5",
+     "fuente": "Reuters",
+     "dominio": "reuters.com",
+     "hora": "01:34",
+     "fecha": "2026-12-24",
+     "titulo_es": "Renesas y la startup de robótica Atom acuerdan desarrollar chips de robots humanoides"
     }
    ]
   },
@@ -190,7 +200,7 @@
      "https://news.google.com/rss/search?q=Trump%20OR%20%22Casa%20Blanca%22%20OR%20%22Kim%20Jong-un%22%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
      "https://news.google.com/rss/search?q=Trump%20OR%20aranceles%20OR%20gobierno%20OR%20Congreso%20site%3Areuters.com%20OR%20site%3Aapnews.com%20OR%20site%3Abloomberg.com%20OR%20site%3Awsj.com%20OR%20site%3Awashingtonpost.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
     ],
-    "items_hoy": 23,
+    "items_hoy": 22,
     "errores": [],
     "rutas": {
      "google-news": {
@@ -198,7 +208,7 @@
       "errores": []
      },
      "ruta32-dominio": {
-      "items_hoy": 23,
+      "items_hoy": 22,
       "errores": []
      },
      "ruta33-cnbc": {
@@ -219,19 +229,15 @@
      "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20tour%20revenue%20OR%20Messi%20deal%20OR%20Marvel%20box%20office%20OR%20Avengers%20Disney%20business%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
      "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20site%3Aespn.com%20OR%20site%3Aespn.com.mx%20OR%20site%3Ainfobae.com%20OR%20site%3Abloomberg.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
     ],
-    "items_hoy": 15,
-    "errores": [
-     "\"Bad Bunny\" OR Messi OR Marvel OR Avenge…: HTTP Error 429: Too Many Requests"
-    ],
+    "items_hoy": 12,
+    "errores": [],
     "rutas": {
      "google-news": {
       "items_hoy": 4,
-      "errores": [
-       "\"Bad Bunny\" OR Messi OR Marvel OR Avenge…: HTTP Error 429: Too Many Requests"
-      ]
+      "errores": []
      },
      "ruta32-dominio": {
-      "items_hoy": 15,
+      "items_hoy": 12,
       "errores": []
      },
      "ruta33-cnbc": {
@@ -261,10 +267,10 @@
   }
  ],
  "traduccion": {
-  "ok": 2,
+  "ok": 1,
   "puerta_descartes": 12,
   "errores": 0,
-  "desde_cache": 21,
+  "desde_cache": 25,
   "tope_por_corrida": 40
  },
  "cache_traducciones": {
@@ -285,7 +291,8 @@
   "watch stocks pare gains after final inflation print of the year": "Observe cómo las acciones reducen sus ganancias después de la última cifra de inflación del año",
   "treasury yields move lower as investors weigh the state of the economy": "Los rendimientos de los bonos del Tesoro bajan a medida que los inversores sopesan el estado de la economía",
   "wall street keeps cutting nvidias price target so why are analysts still recomme": "Wall Street sigue recortando el precio objetivo de Nvidia. Entonces, ¿por qué los analistas siguen recomendando la acción?",
-  "treasury yields are little changed as investors weigh the level of inflation and": "Los rendimientos de los bonos del Tesoro apenas cambian mientras los inversores sopesan el nivel de inflación y el estado de la economía."
+  "treasury yields are little changed as investors weigh the level of inflation and": "Los rendimientos de los bonos del Tesoro apenas cambian mientras los inversores sopesan el nivel de inflación y el estado de la economía.",
+  "former nvidia customer megaspeed to face criminal charges in singapore": "Megaspeed, ex cliente de Nvidia, enfrentará cargos penales en Singapur"
  },
  "rechazadas_relevancia": [
   {
@@ -349,11 +356,6 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "China extiende tregua comercial con EE.UU. pese a amenaza de nuevas restricciones a chips",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "Afganistán dice que atacó una instalación de inteligencia paquistaní. Pakistán lo niega",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
@@ -449,11 +451,6 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "China extiende tregua comercial con EE.UU. pese a amenaza de nuevas restricciones a chips",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "Afganistán dice que atacó una instalación de inteligencia paquistaní. Pakistán lo niega",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
@@ -524,17 +521,12 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Último discurso navideño de Steinmeier destaca fortalezas de la democracia alemana",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "Bélgica no puede \"permitirse una crisis prolongada\", advierte el rey Felipe en su discurso de Navidad",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Ucrania y Rusia inician breve tregua navideña tras bombardeos rusos y más noticias",
+   "titulo": "Un joven fue asesinado de un tiro por la espalda en Rosario tras una pelea barrial",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -549,7 +541,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Preocupación por la brutal caída del argentino Leandro Bolmaro: nuevo parte médico tras la conmoción que sufrió y las disculpas de un rival",
+   "titulo": "Sebastián Marset quedó más cerca del juicio en Estados Unidos: la nueva acusación detalla los cuatro cargos",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -569,7 +561,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Los rebeldes hutíes reivindicaron cuatro ataques contra instalaciones energéticas en Arabia Saudita",
+   "titulo": "Investigadores prueban por primera vez que los neandertales usaban ocre rojo para trabajar pieles hace 51.000 años",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -584,12 +576,12 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Trump anuncia prórroga de la tregua comercial con China hasta el 10 de julio",
+   "titulo": "Wanda, Icardi y los papeles que se firman tarde",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Wanda, Icardi y los papeles que se firman tarde",
+   "titulo": "¿Mesa adentro o mesa afuera?: qué dice el pronóstico para el 24 y 25 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -599,7 +591,12 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Francia: entrenan a perros para saltar en paracaídas desde 4.000 metros y los describen como “atletas de primer nivel”",
+   "titulo": "Por qué la grasa abdominal puede resistirse al ejercicio y la dieta, según los expertos",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Cómo un modelo digital resolvió un misterio de 242 millones de años sobre un temido depredador marino",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -614,7 +611,22 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
+   "titulo": "A casi un año de las masivas protestas contra el régimen, la Policía iraní amenazó con reprimir nuevas concentraciones",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La Fiscalía de Paraguay imputó a Santiago Peña por presunta coacción a una ex empleada de la residencia presidencial",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
    "titulo": "Del asilo a la ciudadanía: ¿es cada vez más difícil para los migrantes quedarse en Europa?",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La desaparición misteriosa de una mujer embarazada, el affaire que destruyó la coartada de su esposo y una condena a perpetua",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -674,37 +686,22 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Berazategui vs. Luján (19 de Jun., 2027) Resultados en Vivo",
+   "titulo": "Armenio vs. Berazategui (24 de Jul., 2027) Resultados en Vivo",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Armenio vs. Dock Sud (27 de Mar., 2027) Resultados en Vivo",
+   "titulo": "San Carlos vs. Real Pilar (10 de Abr., 2027) Resultados en Vivo",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Liniers vs. Real Pilar (9 de Oct., 2027) Resultados en Vivo",
+   "titulo": "Comunicaciones vs. San Carlos (24 de Abr., 2027) Resultados en Vivo",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Laferrere vs. Luján (13 de Feb., 2027) Resultados en Vivo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Dock Sud vs. Liniers (13 de Feb., 2027) Resultados en Vivo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Merlo vs. Comunicaciones (26 de Jun., 2027) Resultados en Vivo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Dock Sud vs. Laferrere (24 de Jul., 2027) Resultados en Vivo",
+   "titulo": "Real Pilar vs. Luján (12 de Jun., 2027) Resultados en Vivo",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -749,37 +746,22 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Berazategui vs. Luján (19 de Jun., 2027) Resultados en Vivo",
+   "titulo": "Armenio vs. Berazategui (24 de Jul., 2027) Resultados en Vivo",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Armenio vs. Dock Sud (27 de Mar., 2027) Resultados en Vivo",
+   "titulo": "San Carlos vs. Real Pilar (10 de Abr., 2027) Resultados en Vivo",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Liniers vs. Real Pilar (9 de Oct., 2027) Resultados en Vivo",
+   "titulo": "Comunicaciones vs. San Carlos (24 de Abr., 2027) Resultados en Vivo",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Laferrere vs. Luján (13 de Feb., 2027) Resultados en Vivo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Dock Sud vs. Liniers (13 de Feb., 2027) Resultados en Vivo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Merlo vs. Comunicaciones (26 de Jun., 2027) Resultados en Vivo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Dock Sud vs. Laferrere (24 de Jul., 2027) Resultados en Vivo",
+   "titulo": "Real Pilar vs. Luján (12 de Jun., 2027) Resultados en Vivo",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -789,17 +771,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Último discurso navideño de Steinmeier destaca fortalezas de la democracia alemana",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "Bélgica no puede \"permitirse una crisis prolongada\", advierte el rey Felipe en su discurso de Navidad",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Ucrania y Rusia inician breve tregua navideña tras bombardeos rusos y más noticias",
+   "titulo": "Un joven fue asesinado de un tiro por la espalda en Rosario tras una pelea barrial",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -814,7 +791,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Preocupación por la brutal caída del argentino Leandro Bolmaro: nuevo parte médico tras la conmoción que sufrió y las disculpas de un rival",
+   "titulo": "Sebastián Marset quedó más cerca del juicio en Estados Unidos: la nueva acusación detalla los cuatro cargos",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -834,7 +811,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Los rebeldes hutíes reivindicaron cuatro ataques contra instalaciones energéticas en Arabia Saudita",
+   "titulo": "Investigadores prueban por primera vez que los neandertales usaban ocre rojo para trabajar pieles hace 51.000 años",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -849,12 +826,12 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Trump anuncia prórroga de la tregua comercial con China hasta el 10 de julio",
+   "titulo": "Wanda, Icardi y los papeles que se firman tarde",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Wanda, Icardi y los papeles que se firman tarde",
+   "titulo": "¿Mesa adentro o mesa afuera?: qué dice el pronóstico para el 24 y 25 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -864,7 +841,12 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Francia: entrenan a perros para saltar en paracaídas desde 4.000 metros y los describen como “atletas de primer nivel”",
+   "titulo": "Por qué la grasa abdominal puede resistirse al ejercicio y la dieta, según los expertos",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Cómo un modelo digital resolvió un misterio de 242 millones de años sobre un temido depredador marino",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -879,7 +861,22 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
+   "titulo": "A casi un año de las masivas protestas contra el régimen, la Policía iraní amenazó con reprimir nuevas concentraciones",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La Fiscalía de Paraguay imputó a Santiago Peña por presunta coacción a una ex empleada de la residencia presidencial",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
    "titulo": "Del asilo a la ciudadanía: ¿es cada vez más difícil para los migrantes quedarse en Europa?",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La desaparición misteriosa de una mujer embarazada, el affaire que destruyó la coartada de su esposo y una condena a perpetua",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   }
