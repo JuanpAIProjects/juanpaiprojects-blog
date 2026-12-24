@@ -105,21 +105,31 @@ jobs:
       # puerta posterior. (Re-cableado: el recableado de Conoce
       # 3d399680, hecho desde una base sin este paso, lo había tirado.)
       - name: Asegurar la caja de preguntas en cada post
+        id: p_caja
+        continue-on-error: true
         run: |
-          python3 .github/scripts/asegurar-pregunta-caja.py
-          git add posts/
-          if git diff --cached --quiet; then
-            echo "Caja ya en todos los posts: sin commit."
-            exit 0
-          fi
+          # 24 dic 2026: su commit propio ya no congela la corrida (corrida
+          # 51598323037 murió aquí y en-vivo/temas-hoy no se produjeron). Si el
+          # push es rechazado por una carrera, se regenera sobre la cabeza
+          # fresca y se reintenta (patrón del commit principal), y el paso
+          # queda contenido: su falla se asienta en el paso final visible.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "pregunta-caja: asegurar la caja en los posts (sin build)"
-          for i in 1 2 3; do
-            git push && break
-            git pull --rebase origin main
+          for ciclo in 1 2 3; do
+            python3 .github/scripts/asegurar-pregunta-caja.py
+            git add posts/
+            if git diff --cached --quiet; then
+              echo "Caja ya en todos los posts: sin commit."
+              exit 0
+            fi
+            git commit -m "pregunta-caja: asegurar la caja en los posts (sin build)"
+            if git push; then exit 0; fi
+            git fetch origin main
+            git reset --hard origin/main
             sleep 5
           done
+          echo "::error::pregunta-caja: push rechazado tras 3 ciclos de regeneración"
+          exit 1
 
       - name: Regenerar «Conoce JUANPAI» y la Guía desde su manifiesto
         continue-on-error: true
@@ -321,7 +331,7 @@ jobs:
       # corrida (modo diagnóstico); la publicación sigue exigiendo
       # todo verde — este paso solo hace visible la lista completa.
       - name: Falla visible si alguna puerta reprobó
-        if: steps.p_conoce.outcome == 'failure' || steps.p_redaccion.outcome == 'failure' || steps.p_carriles.outcome == 'failure' || steps.p_movil.outcome == 'failure' || steps.p_buscador.outcome == 'failure' || steps.p_idolos.outcome == 'failure' || steps.p_temas.outcome == 'failure'
+        if: always() && (steps.p_conoce.outcome == 'failure' || steps.p_redaccion.outcome == 'failure' || steps.p_carriles.outcome == 'failure' || steps.p_movil.outcome == 'failure' || steps.p_buscador.outcome == 'failure' || steps.p_idolos.outcome == 'failure' || steps.p_temas.outcome == 'failure' || steps.p_caja.outcome == 'failure')
         run: |
           echo "::error::Puertas reprobadas en ESTA corrida — ver el paso de cada una; nada se publicó con puertas rojas"
           exit 1
