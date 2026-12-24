@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-23T06:40:00-06:00",
+ "actualizado": "2026-12-24T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-22",
-  "pregunta_es": "Compras una acción en $100, cae 20% un día y al siguiente sube 20%. ¿En cuánto queda?",
-  "pregunta_en": "You buy a stock at $100, it falls 20% one day and rises 20% the next. Where does it end up?",
-  "tema_es": "Bajar y subir no se cancelan",
-  "tema_en": "Down and up do not cancel out",
-  "opciones": [
-   {
-    "es": "$100 — lo que bajó, lo recuperó",
-    "en": "$100 — what it lost, it got back"
-   },
-   {
-    "es": "$96 — la subida rinde sobre un precio ya menor",
-    "en": "$96 — the rise earns on an already lower price"
-   },
-   {
-    "es": "$104 — la subida gana por cuatro",
-    "en": "$104 — the rise wins by four"
-   }
-  ],
-  "correcta": 1,
-  "explicacion_es": "La caída deja la acción en $80 y la subida del 20% rinde sobre esos $80, no sobre los $100 originales: $80 por 1.2 deja $96. Bajar y subir el mismo porcentaje no se cancela: siempre quedas un poco abajo.",
-  "explicacion_en": "The fall leaves the stock at $80 and the 20% rise earns on those $80, not on the original $100: $80 times 1.2 leaves $96. Falling and rising by the same percentage does not cancel out: you always end up a little behind."
- },
- "fecha": "2026-12-23",
- "hoy": {
+  "fecha": "2026-12-23",
   "pregunta_es": "Inviertes $100: el primer año ganas 10% y el segundo pierdes 10%. ¿En cuánto terminas?",
   "pregunta_en": "You invest $100: the first year you gain 10% and the second you lose 10%. Where do you end up?",
   "tema_es": "Ganar y perder tampoco se cancelan",
@@ -42,6 +18,30 @@
    {
     "es": "$101 — la ganancia gana por uno",
     "en": "$101 — the gain wins by one"
+   }
+  ],
+  "correcta": 1,
+  "explicacion_es": "El primer año deja el saldo en $110 y la pérdida del 10% cae sobre esos $110, no sobre los $100 originales: $110 por 0.9 deja $99. Ganar y perder el mismo porcentaje tampoco se cancela.",
+  "explicacion_en": "The first year leaves the balance at $110 and the 10% loss falls on those $110, not on the original $100: $110 times 0.9 leaves $99. Gaining and losing the same percentage does not cancel out either."
+ },
+ "fecha": "2026-12-24",
+ "hoy": {
+  "pregunta_es": "Dejas $1,000 a una tasa de 10% anual compuesta por dos años. ¿Cuánto tienes al final?",
+  "pregunta_en": "You leave $1,000 at a 10% annual compound rate for two years. How much do you have at the end?",
+  "tema_es": "El interés compuesto suma sobre lo sumado",
+  "tema_en": "Compound interest earns on what it already earned",
+  "opciones": [
+   {
+    "es": "$1,200 — 10% de $1,000, dos veces",
+    "en": "$1,200 — 10% of $1,000, twice"
+   },
+   {
+    "es": "$1,210 — el segundo año rinde también sobre el interés del primero",
+    "en": "$1,210 — the second year also earns on the first year's interest"
+   },
+   {
+    "es": "$1,100 — solo se suma un año de interés",
+    "en": "$1,100 — only one year of interest is added"
    }
   ]
  },
