@@ -1,11 +1,10 @@
 {
- "actualizado": "2026-12-24T08:21:55.721143-06:00",
+ "actualizado": "2026-12-24T09:40:44.117048-06:00",
  "hoy": "2026-12-24",
  "superficies": {
   "en-vivo": {
-   "estado": "FALLO",
-   "fecha": "2026-12-23",
-   "detalle": "check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-23 != hoy 2026-12-24 — ayer no se sirve como hoy"
+   "estado": "OK",
+   "fecha": "2026-12-24"
   },
   "hoy-en": {
    "estado": "OK",
@@ -20,6 +19,11 @@
    "estado": "OK",
    "fecha": "2026-12-24",
    "detalle": "La Previa de hoy no encabeza con una cita con hora"
+  },
+  "frescura-visible": {
+   "estado": "FALLO",
+   "fecha": "2026-12-24",
+   "detalle": " - mercados: sello 03:31 vencido en plena sesión (369 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta ·  - mercados: la sesión está abierta y los tres índices siguen rotulados «cierre» del día anterior — dato viejo disfrazado de hoy ·  - movedores: el destacado de Mercados Hoy es RLAY pero el #1 de la lista es AGLT — deben ser el mismo (misma fuente, mismo dataset) ·  - movedores: el destacado RLAY no trae porqué verificado con enlace (por_que.url vacío) — sin catalizador veri"
   },
   "mi-radar": {
    "estado": "OK",
@@ -38,13 +42,16 @@
   }
  },
  "fallos": [
-  "en-vivo"
+  "frescura-visible"
  ],
- "acciones": [],
+ "acciones": [
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)"
+ ],
  "despachos": {
   "en-vivo": "2026-12-24T07:50:42.836558-06:00",
   "hoy-en": "2026-12-24T00:31:04.075179-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
-  "mi-radar": "2026-12-24T07:50:42.836558-06:00"
+  "mi-radar": "2026-12-24T07:50:42.836558-06:00",
+  "mercados": "2026-12-24T09:40:44.117048-06:00"
  }
 }
