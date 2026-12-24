@@ -1,19 +1,18 @@
 {
- "actualizado": "2026-12-24T00:13:50Z",
- "hora_mx": "2026-12-23 18:13",
+ "actualizado": "2026-12-24T02:42:52Z",
+ "hora_mx": "2026-12-23 20:42",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-23)",
-   "MI RADAR: check-radar.py reprobó —  - venezuela: 9/14 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-23T14:07:44.603695-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)"
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-23T18:20:08.639380-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
+   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-23 13:01 CST (>3 h sin corrida del productor) (22 dic)"
   ],
   "avisos": [
    "ultima-hora.json sin breaking nuevo hace 6 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 6 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: posts/2026-12-23-paso-asi-fortaleza.html"
+   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
  },
  "chequeos": {
@@ -87,17 +86,16 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 6,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 5,
-   "tecnologia": 4,
+   "tecnologia": 5,
    "finanzas": 5,
    "economia": 5,
    "politica": 5,
@@ -128,15 +126,15 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 18
+   "hora_mx": 20
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 1,
-   "salida": "FALLA RADAR — 80 hallazgos:\n - aguascalientes: 9/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 4/14 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - campeche: 6/15 ítems locales sin titul"
+   "codigo": 0,
+   "salida": "RADAR OK: catálogo íntegro (115 lugares), archivos vivos frescos, sin duplicados de historia.\n"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -159,8 +157,10 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-23T14:07:44.603695-06:00",
-   "fallos": []
+   "actualizado": "2026-12-23T18:20:08.639380-06:00",
+   "fallos": [
+    "mi-radar"
+   ]
   },
   "rsi": {
    "con_puerta": 18,
