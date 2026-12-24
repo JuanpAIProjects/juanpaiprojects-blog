@@ -177,6 +177,14 @@
    "puerta": "check-faststart (existente, clase P6) bloqueando el commit + remux mecánico -c copy -movflags +faststart verificado (misma duración y mismo tamaño, 0 fallos); todo mp4 que entre al repo por cualquier ruta pasa por esta puerta en Superficies antes de publicarse",
    "recibo": "conclusión success de Superficies editoriales vivas leída por API de Actions",
    "vigencia_horas": 24
+  },
+  {
+   "n": 24,
+   "fecha": "2026-12-24",
+   "falla": "EL RETO solo sabía construir las 3 preguntas del 22 dic (cita de confianza, SpaceX Ship 43, ley de chips): un día sin cita firmada ni deep dive con dato sellado (24 dic, Nochebuena) producía una ronda de 0 preguntas y check-reto-juego la mataba — el juego diario quedaba caído aunque la contención ya salvaba al resto de superficies",
+   "puerta": "generar-reto-juego.py completa la ronda hasta 3 con preguntas_idolos(): indicadores de ÍDOLOS EN VIVO del mismo día (idolos-vivo.json con fecha de hoy y tarjetas LEÍDA, fuente nombrada); sin lectura de hoy, la pregunta no nace — ejercido local con los archivos reales del 24 dic: ronda de 3 y check-reto-juego en verde, y en la corrida real con reto-salud en OK",
+   "recibo": ".github/reto-salud.json con estado OK y fecha del día",
+   "vigencia_horas": 24
   }
  ]
 }

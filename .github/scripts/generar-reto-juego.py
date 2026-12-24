@@ -151,6 +151,72 @@ def pregunta_chips(previa):
     }
 
 
+def _fmt_idolo(tid, v):
+    if tid == "musk":
+        return (f"US${v/1e6:,.0f} millones", f"US${v/1e6:,.0f} million")
+    if tid == "benito":
+        return (f"{v:,.0f} reproducciones", f"{v:,.0f} streams")
+    return (f"{v:,.0f} goles", f"{v:,.0f} goals")
+
+
+_PREG_IDOLO = {
+    "musk": ("Según ÍDOLOS EN VIVO de hoy, ¿en cuánto está el patrimonio neto de Elon Musk?",
+             "According to today's IDOLS LIVE, what is Elon Musk's net worth?"),
+    "messi": ("Según ÍDOLOS EN VIVO de hoy, ¿cuántos goles oficiales de carrera lleva Messi?",
+              "According to today's IDOLS LIVE, how many official career goals does Messi have?"),
+    "benito": ("Según ÍDOLOS EN VIVO de hoy, ¿cuántas reproducciones totales suma Benito (Bad Bunny) en Spotify?",
+               "According to today's IDOLS LIVE, how many total Spotify streams does Benito (Bad Bunny) have?"),
+}
+
+
+def preguntas_idolos(hoy, faltan):
+    """Completar la ronda con dato verificado del propio periódico
+    (24 dic 2026): los constructores específicos dependen de la cita
+    firmada del día, de un deep dive con dato sellado o de una causa
+    concreta — un día sin ninguno (Nochebuena: sin cita, sin SpaceX,
+    sin chips) dejaba la ronda en 0 y la puerta la mataba. ÍDOLOS EN
+    VIVO (idolos-vivo.json, lectura del mismo día, estado LEÍDA)
+    siempre trae tres indicadores verificados: la ronda se completa
+    con ellos, con su fuente nombrada. Si el archivo no es de hoy o
+    una tarjeta no está LEÍDA, esa pregunta no nace."""
+    try:
+        datos = json.loads((RAIZ / "idolos-vivo.json").read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    if datos.get("fecha") != hoy:
+        return []
+    out = []
+    for t in datos.get("tarjetas") or []:
+        if len(out) >= faltan:
+            break
+        tid = t.get("id")
+        if tid not in _PREG_IDOLO or t.get("estado") != "LEÍDA" or t.get("fecha_dato") != hoy:
+            continue
+        v = _num(t.get("valor"))
+        if v is None:
+            continue
+        if tid == "messi":
+            ds = [v + 14, v - 11]
+        elif tid == "musk":
+            ds = [v * 1.06, v * 0.94]
+        else:
+            ds = [v * 1.04, v * 0.96]
+        textos = [_fmt_idolo(tid, v), _fmt_idolo(tid, ds[0]), _fmt_idolo(tid, ds[1])]
+        if len({x[0] for x in textos}) < 3:
+            continue
+        preg_es, preg_en = _PREG_IDOLO[tid]
+        out.append({
+            "id": f"idolo-{tid}",
+            "pregunta_es": preg_es, "pregunta_en": preg_en,
+            "opciones": [{"es": a, "en": b} for a, b in textos], "correcta": 0,
+            "explicacion_es": f"La lectura de hoy de Ídolos en vivo marca {textos[0][0]}. Fuente: {t.get('fuente')}.",
+            "explicacion_en": f"Today's Idols Live reading shows {textos[0][1]}. Source: {t.get('fuente')}.",
+            "fuente_es": f"Ídolos en vivo de hoy · {t.get('fuente')}",
+            "fuente_en": f"Today's Idols Live · {t.get('fuente')}",
+        })
+    return out
+
+
 def main():
     ahora = datetime.now(CST)
     hoy = ahora.strftime("%Y-%m-%d")
@@ -171,6 +237,14 @@ def main():
             "opciones": ops, "fuente_es": q["fuente_es"], "fuente_en": q["fuente_en"],
         })
         respuestas[q["id"]] = {"correcta": idx, "explicacion_es": q["explicacion_es"], "explicacion_en": q["explicacion_en"]}
+    if len(preguntas) < 3:
+        for q in preguntas_idolos(hoy, 3 - len(preguntas)):
+            ops, idx = barajar(q["opciones"], q["correcta"], f"{hoy}:{q['id']}")
+            preguntas.append({
+                "id": q["id"], "pregunta_es": q["pregunta_es"], "pregunta_en": q["pregunta_en"],
+                "opciones": ops, "fuente_es": q["fuente_es"], "fuente_en": q["fuente_en"],
+            })
+            respuestas[q["id"]] = {"correcta": idx, "explicacion_es": q["explicacion_es"], "explicacion_en": q["explicacion_en"]}
     tipo = "semanal" if es_domingo else "diaria"
     tipo_en = "weekly" if tipo == "semanal" else "daily"
     if len(preguntas) == 3:
