@@ -89,9 +89,15 @@ if html_ev is not None:
         criticos.append("EN VIVO: la página no trae el módulo de línea de tiempo (ev-yasalio)")
     if "data-pregunta-caja" not in html_ev:
         criticos.append("EN VIVO: falta la caja de Pregúntale (data-pregunta-caja)")
-    m = re.search(r'<p class="lede">(.*?)</p>', html_ev, re.S)
+    # 24 dic 2026: la página EN VIVO adoptó la anatomía editorial vigente
+    # (kicker, título, descripción .seccion-desc, sello) y la clase .lede
+    # desapareció del HTML: esta puerta buscaba la marca extinta y reprobaba
+    # TODAS las corridas, congelando en-vivo.json desde el 23 dic. Se acepta
+    # la descripción vigente (o la .lede legada si volviera).
+    m = (re.search(r'<p class="lede">(.*?)</p>', html_ev, re.S)
+         or re.search(r'<p class="seccion-desc">(.*?)</p>', html_ev, re.S))
     if not m or len(re.sub(r"<[^>]+>", "", m.group(1)).strip()) < 10:
-        criticos.append("EN VIVO: el héroe no trae su línea (lede vacío o ausente)")
+        criticos.append("EN VIVO: el héroe no trae su línea (descripción vacía o ausente)")
 if ev is not None:
     if ev.get("fecha") != hoy and MODO == "--live":
         criticos.append(f"EN VIVO: el archivo servido es de {ev.get('fecha')}, no de hoy ({hoy})")

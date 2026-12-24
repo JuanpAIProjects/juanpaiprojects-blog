@@ -153,6 +153,14 @@
     "archivo": ".github/vigia-duro.json",
     "max_horas": 24
    }
+  },
+  {
+   "id": 21,
+   "fecha": "2026-12-24",
+   "falla": "verdad-renderizada buscaba la clase .lede, extinta desde que EN VIVO adoptó la anatomía editorial vigente (.seccion-desc): reprobaba todas las corridas de Superficies y congeló en-vivo.json el 23-24 dic",
+   "puerta": "la misma puerta, corregida a la anatomía vigente (acepta .seccion-desc o .lede legada) — ejercida en la corrida de verificación de la reparación del pulso",
+   "recibo": ".github/en-vivo-salud.json",
+   "recibo_max_h": 24
   }
  ]
 }
