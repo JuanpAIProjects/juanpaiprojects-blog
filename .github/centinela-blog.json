@@ -1,19 +1,17 @@
 {
- "actualizado": "2026-12-24T18:53:58Z",
- "hora_mx": "2026-12-24 12:53",
+ "actualizado": "2026-12-24T23:02:18Z",
+ "hora_mx": "2026-12-24 17:02",
  "resumen": {
   "criticos": [
-   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-24)",
    "MI RADAR: check-radar.py reprobó —  - baja-california-sur: 2/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-24T10:22:23.865923-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
-   "VIGÍA DURO — frescura-visible: --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - mercados: sello 09:41 vencido en plena sesión (41 min > 40) — el lector ve «PREMERCADO/cierre» con  (22 dic)"
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-24T14:11:25.918233-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
+   "VIGÍA DURO — frescura-visible:  - mercados: sello 12:55 vencido en plena sesión (76 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta ·  - seguimientos: hilo abiert (22 dic)"
   ],
   "avisos": [
    "ultima-hora.json sin breaking nuevo hace 7 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
-   "universo.json en su limite de sesion (2026-12-23)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -40,7 +38,7 @@
    "tickers.json": "sello 2026-12-24 (0 d)",
    "tiktok.json": "sin sello legible",
    "ultima-hora.json": "sello 2026-12-17 (7 d)",
-   "universo.json": "sello 2026-12-23 (1 d naturales, 1 de sesion)",
+   "universo.json": "sello 2026-12-24 (0 d naturales, 0 de sesion)",
    "x.json": "sin sello legible",
    "youtube.json": "sin sello legible"
   },
@@ -89,19 +87,20 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 7,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 5,
-   "tecnologia": 4,
-   "finanzas": 3,
-   "economia": 4,
-   "politica": 0,
+   "tecnologia": 5,
+   "finanzas": 5,
+   "economia": 5,
+   "politica": 4,
    "mundo": 3,
    "idolos": 0,
    "finanzas-personales": 0,
@@ -129,7 +128,7 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 12
+   "hora_mx": 17
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -160,7 +159,7 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-24T10:22:23.865923-06:00",
+   "actualizado": "2026-12-24T14:11:25.918233-06:00",
    "fallos": [
     "frescura-visible"
    ]
