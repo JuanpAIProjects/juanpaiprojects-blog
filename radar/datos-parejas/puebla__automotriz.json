@@ -18,10 +18,21 @@
   "nombre_en": "Automotive"
  },
  "entidad": null,
- "generado": "2026-12-23 13:01 CST",
+ "generado": "2026-12-23 18:24 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Tres robos de autopartes en las últimas 24 horas en la capital poblana",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOWDdHNjVidDdGclhubFFUT1RrclVJUFQzckQ4ZG52anNMamFMTjNoaUVPbFhrZ1NsazA5UjlteHo4M2ZDVE9tQWZ6d2Y3a3I4VkY1NHNTWUxpM3ltVzBSNHh2X2xqaTR1djBXTmNjS2plOTJGUGJOMmozYjFsR0VhSFhUVXM2UkZMZTduUDBUaDZFYzdSblBqb0Q1RVZxM3Z0OVB6dEM0QmxTeW5FOEdra1l1Q1YtcXhrbHc?oc=5",
+    "fuente": "El Sol de México",
+    "dominio": "oem.com.mx",
+    "fecha": "2026-12-23",
+    "hora": "18:10",
+    "bajada": "Tres robos de autopartes en las últimas 24 horas en la capital poblana El Sol de México",
+    "titulo_en": "Three thefts of auto parts in the last 24 hours in the capital of Puebla"
+   }
+  ],
   "semana": [
    {
     "titulo": "Competencia china y falta de proveeduría desafiarán al sector automotriz de Puebla en 2027",
@@ -30,7 +41,8 @@
     "dominio": "lajornadadeoriente.com.mx",
     "fecha": "2026-12-22",
     "hora": "09:30",
-    "bajada": "Competencia china y falta de proveeduría desafiarán al sector automotriz de Puebla en 2027 La Jornada de Oriente"
+    "bajada": "Competencia china y falta de proveeduría desafiarán al sector automotriz de Puebla en 2027 La Jornada de Oriente",
+    "titulo_en": "Chinese competition and lack of supplies will challenge Puebla's automotive sector in 2027"
    }
   ],
   "mes": [
@@ -41,17 +53,18 @@
     "dominio": "oem.com.mx",
     "fecha": "2026-11-24",
     "hora": "02:00",
-    "bajada": "Cateos en la 46 Poniente dejan aseguramiento de llantas, cofres y otras autopartes El Sol de México"
+    "bajada": "Cateos en la 46 Poniente dejan aseguramiento de llantas, cofres y otras autopartes El Sol de México",
+    "titulo_en": "Searches on 46 Poniente leave the seizure of tires, hoods and other auto parts"
    }
   ]
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla (automotriz OR autopartes OR armadora OR planta de autos OR vehículos eléctricos OR automóvil)",
-  "items_leidos": 94,
+  "items_leidos": 108,
   "errores": [],
   "ronda_sitios": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 1,
    "mes": 1
   },
