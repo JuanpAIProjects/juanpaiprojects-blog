@@ -25,6 +25,9 @@ on:
       - "radar/**"
       - ".github/radar-salud.json"
       - ".github/scripts/vigia-duro.py"
+      - "check-frescura-visible.py"
+      - "mercado.json"
+      - "movimientos.json"
       - ".github/workflows/vigia-duro.yml"
   workflow_dispatch:
 
@@ -54,7 +57,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add .github/vigia-duro.json .github/vigia-radar-ayer.json
+          git add .github/vigia-duro.json .github/vigia-radar-ayer.json .github/frescura-visible-salud.json
           if git diff --cached --quiet; then
             echo "Recibo sin cambios: sin commit."
             exit 0
@@ -68,12 +71,14 @@ jobs:
           for i in 1 2 3 4 5; do
             git push && break
             cp .github/vigia-duro.json /tmp/vd.json
+            cp .github/frescura-visible-salud.json /tmp/vf.json 2>/dev/null || true
             cp .github/vigia-radar-ayer.json /tmp/vr.json 2>/dev/null || true
             git fetch origin main
             git reset --hard origin/main
             cp /tmp/vd.json .github/vigia-duro.json
+            if [ -f /tmp/vf.json ]; then cp /tmp/vf.json .github/frescura-visible-salud.json; fi
             if [ -f /tmp/vr.json ]; then cp /tmp/vr.json .github/vigia-radar-ayer.json; fi
-            git add .github/vigia-duro.json .github/vigia-radar-ayer.json
+            git add .github/vigia-duro.json .github/vigia-radar-ayer.json .github/frescura-visible-salud.json
             if git diff --cached --quiet; then
               echo "La cabeza ya trae este recibo: sin commit."
               break
