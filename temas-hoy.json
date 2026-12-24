@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-24",
- "generado": "2026-12-24 08:37 CST",
+ "generado": "2026-12-24 08:45 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "temas": {
@@ -118,6 +118,45 @@
     }
    ]
   },
+  "economia": {
+   "piezas": [
+    {
+     "titulo": "Watch Stocks pare gains after final inflation print of the year",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPM3VFZ3VrV193bVd5VHp2RDk3M1BLdFRLMG1OeTQ5bjdGMy0xR0U3WG9GLUpOZ2VMVmVHbmd6akwwU1dQd3BvQUVaMjl3eE05Ul90WlptS1BfNzVLODFBOWoxdUlNYjU4QnFidnFrMXp2dm84S1kyMy1YZFdqc3UwNmNtR0JTRTdqRzBhN19KMzJycGJLREFmWmxGa2FQN2hhdUdmTXZOX3ZhUQ?oc=5",
+     "fuente": "Bloomberg.com",
+     "dominio": "bloomberg.com",
+     "hora": "08:38",
+     "fecha": "2026-12-24",
+     "titulo_es": "Observe cómo las acciones reducen sus ganancias después de la última cifra de inflación del año"
+    },
+    {
+     "titulo": "AI-driven inflation, Fed policy are key 2027 wild cards: Fort Washington Investment Advisors' Carter",
+     "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQTExaVGVma0MyaDJOUF8ybVQwN1JXeW1sTzgtOHY2TTZNYjJGM3dGZG42SjhnNl9DTDlDMk1GOXV1SVhSaXlaMFFiYjRIM1FDcGtTNWJDQ2xOY3NHYlo2bjFBcS13RU5SUG9fLW51WXpYNTY4SUtCMlhEaUI5NnpZYzUtVzVwTE5DT2FxWVdKazlJRTUzMnRreE02QUdSV1lnUWI2TmZZbTNhLXFfenZVeWtJRHNhc3VNZVpaMVg1RTA3ekdOcUV4RFhZaUtHbVE1ZGNXbDdQcw?oc=5",
+     "fuente": "CNBC",
+     "dominio": "cnbc.com",
+     "hora": "06:27",
+     "fecha": "2026-12-24"
+    },
+    {
+     "titulo": "Gold prices rise as dollar retreats, investors assess U.S. inflation outlook By Investing.com",
+     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOS29tclNmQnNlaHNzR1lDMEtuWVR3LWcyTi1jU2RyM3RsSExuV2JfTEpZVDhQcFFmSkdxUWRlWVFmX25EbV91aVVSTF9JTzAwWFpUNS1lSWw1UVMzWHdSOExFMFhBcTdfVG9BeFg2aFFLRFhpQWZoWjdPb0FITmtTOHU1VENhZWZLb1k2U21jNkNUYmJ3SHAwUkxSWVlXQjRPWUV0SlppTlRZSHdHR3ZldnptUEMtU3lWWXB1OW03OGRaQ3J6TkVWcl9HaS1kLXc?oc=5",
+     "fuente": "Investing.com",
+     "dominio": "investing.com",
+     "hora": "03:17",
+     "fecha": "2026-12-24",
+     "titulo_es": "Los precios del oro suben a medida que el dólar retrocede; los inversores evalúan las perspectivas de inflación de EE.UU. Por Investing.com"
+    },
+    {
+     "titulo": "Treasury yields move lower as investors weigh the state of the economy",
+     "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9vV2szSFF6UGU5SkdzWldrOG9sQlU5bnRoMkRteEZmVXVTWkM1d0QyQWtFamlvSW42OFE1V3BaRU95WV9ucGVBNjBZYW5xd0xjcEdSU2lfb1l6VTNtY2luSzRWTUtmQjVNOXVrOWZTcUl2QXRGVXpn0gF8QVVfeXFMTWRVSkhlaGlhTWs3bl9TTmdoVV8wN1N6TF9XMzNkSnY3UGFPYnRmVWdBTWVyNHdLMGlGRzRiMU1DeGpKdjlGTjhMNE90VjRnMTFFMUxQeWhJUkhwbmdRbG02N2xsd01YNExvMmJSODB4NGNqSkJXQU90a3VjWQ?oc=5",
+     "fuente": "CNBC",
+     "dominio": "cnbc.com",
+     "hora": "02:28",
+     "fecha": "2026-12-24",
+     "titulo_es": "Los rendimientos de los bonos del Tesoro bajan a medida que los inversores sopesan el estado de la economía"
+    }
+   ]
+  },
   "mundo": {
    "piezas": [
     {
@@ -150,37 +189,6 @@
  },
  "fallos": [
   {
-   "tema": "economia",
-   "piezas_hoy": 2,
-   "intento": {
-    "consultas": [
-     "https://news.google.com/rss/search?q=inflaci%C3%B3n%20OR%20%22Banco%20de%20M%C3%A9xico%22%20OR%20PIB%20OR%20empleo%20M%C3%A9xico%20OR%20econom%C3%ADa%20mexicana%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
-     "https://news.google.com/rss/search?q=inflation%20OR%20%22Federal%20Reserve%22%20OR%20%22jobs%20report%22%20OR%20GDP%20OR%20%22interest%20rates%22%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
-     "https://news.google.com/rss/search?q=Banxico%20OR%20peso%20mexicano%20OR%20d%C3%B3lar%20OR%20%22econom%C3%ADa%20mundial%22%20OR%20bancos%20centrales%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
-     "https://news.google.com/rss/search?q=%22global%20economy%22%20OR%20%22central%20banks%22%20OR%20ECB%20OR%20%22Bank%20of%20Japan%22%20OR%20%22interest%20rate%22%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
-     "https://news.google.com/rss/search?q=remesas%20OR%20T-MEC%20OR%20comercio%20exterior%20OR%20nearshoring%20OR%20precio%20gasolina%20OR%20canasta%20b%C3%A1sica%20econom%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
-     "https://news.google.com/rss/search?q=remittances%20OR%20trade%20deficit%20OR%20oil%20prices%20economy%20OR%20consumer%20prices%20OR%20wages%20economy%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
-     "https://news.google.com/rss/search?q=inflaci%C3%B3n%20OR%20econom%C3%ADa%20OR%20tasas%20OR%20empleo%20site%3Abloomberg.com%20OR%20site%3Areuters.com%20OR%20site%3Aft.com%20OR%20site%3Awashingtonpost.com%20OR%20site%3Aelfinanciero.com.mx%20OR%20site%3Acnbc.com%20OR%20site%3Amarketwatch.com%20OR%20site%3Aeleconomista.com.mx%20OR%20site%3Aexpansion.mx%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
-    ],
-    "items_hoy": 25,
-    "errores": [],
-    "rutas": {
-     "google-news": {
-      "items_hoy": 17,
-      "errores": []
-     },
-     "ruta32-dominio": {
-      "items_hoy": 25,
-      "errores": []
-     },
-     "ruta33-cnbc": {
-      "items_hoy": 0,
-      "errores": []
-     }
-    }
-   }
-  },
-  {
    "tema": "politica",
    "piezas_hoy": 2,
    "intento": {
@@ -190,15 +198,15 @@
      "https://news.google.com/rss/search?q=Trump%20OR%20%22Casa%20Blanca%22%20OR%20%22Kim%20Jong-un%22%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
      "https://news.google.com/rss/search?q=Trump%20OR%20aranceles%20OR%20gobierno%20OR%20Congreso%20site%3Areuters.com%20OR%20site%3Aapnews.com%20OR%20site%3Abloomberg.com%20OR%20site%3Awsj.com%20OR%20site%3Awashingtonpost.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
     ],
-    "items_hoy": 23,
+    "items_hoy": 22,
     "errores": [],
     "rutas": {
      "google-news": {
-      "items_hoy": 10,
+      "items_hoy": 9,
       "errores": []
      },
      "ruta32-dominio": {
-      "items_hoy": 23,
+      "items_hoy": 22,
       "errores": []
      },
      "ruta33-cnbc": {
@@ -257,10 +265,10 @@
   }
  ],
  "traduccion": {
-  "ok": 1,
-  "puerta_descartes": 16,
+  "ok": 2,
+  "puerta_descartes": 12,
   "errores": 0,
-  "desde_cache": 20,
+  "desde_cache": 22,
   "tope_por_corrida": 40
  },
  "cache_traducciones": {
@@ -277,7 +285,9 @@
   "tom lee defends 188 million bitmine pay package as shares and ether suffer steep": "Tom Lee defiende el paquete de pago Bitmine de 188 millones de dólares mientras las acciones y el ether sufren grandes pérdidas",
   "gold prices rise as dollar retreats investors assess us inflation outlook by inv": "Los precios del oro suben a medida que el dólar retrocede; los inversores evalúan las perspectivas de inflación de EE.UU. Por Investing.com",
   "us china agree to extend trade truce for six months despite chip tensions": "Estados Unidos y China acuerdan extender la tregua comercial por seis meses a pesar de las tensiones en los chips",
-  "wall street expects amd stock to jump 33 by the end of 2027 can it deliver": "Wall Street espera que las acciones de AMD aumenten un 33% para fines de 2027. ¿Podrá cumplirlo?"
+  "wall street expects amd stock to jump 33 by the end of 2027 can it deliver": "Wall Street espera que las acciones de AMD aumenten un 33% para fines de 2027. ¿Podrá cumplirlo?",
+  "watch stocks pare gains after final inflation print of the year": "Observe cómo las acciones reducen sus ganancias después de la última cifra de inflación del año",
+  "treasury yields move lower as investors weigh the state of the economy": "Los rendimientos de los bonos del Tesoro bajan a medida que los inversores sopesan el estado de la economía"
  },
  "rechazadas_relevancia": [
   {
@@ -302,11 +312,6 @@
   },
   {
    "titulo": "Gas europeo cae a mínimos de 4 meses tras comentarios de Trump sobre Irán",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Kim Jong-un, 15 años de líder supremo de Corea del Norte",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -382,11 +387,6 @@
   },
   {
    "titulo": "Gas europeo cae a mínimos de 4 meses tras comentarios de Trump sobre Irán",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Kim Jong-un, 15 años de líder supremo de Corea del Norte",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -482,11 +482,6 @@
   },
   {
    "titulo": "Gas europeo cae a mínimos de 4 meses tras comentarios de Trump sobre Irán",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Kim Jong-un, 15 años de líder supremo de Corea del Norte",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -537,11 +532,6 @@
   },
   {
    "titulo": "Qué significa que no te guste festejar la Nochebuena ni la Navidad, según los especialistas en psicología",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "10 recetas de ensaladas para Navidad que no pueden faltar en la mesa de Nochebuena",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -617,6 +607,11 @@
   },
   {
    "titulo": "A casi un año de las masivas protestas contra el régimen, la Policía iraní amenazó con reprimir nuevas concentraciones",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La Fiscalía de Paraguay imputó a Santiago Peña por presunta coacción a una ex empleada de la residencia presidencial",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -801,11 +796,6 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "10 recetas de ensaladas para Navidad que no pueden faltar en la mesa de Nochebuena",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "El \"divorcio del siglo\" en Corea del Sur llega a su fin tras la confirmación judicial de un acuerdo de US$700 millones",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
@@ -877,6 +867,11 @@
   },
   {
    "titulo": "A casi un año de las masivas protestas contra el régimen, la Policía iraní amenazó con reprimir nuevas concentraciones",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La Fiscalía de Paraguay imputó a Santiago Peña por presunta coacción a una ex empleada de la residencia presidencial",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
