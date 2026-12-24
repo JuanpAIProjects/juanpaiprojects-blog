@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T09:44:49.973815-06:00",
+ "actualizado": "2026-12-24T09:59:21.104103-06:00",
  "hoy": "2026-12-24",
  "superficies": {
   "en-vivo": {
@@ -21,8 +21,9 @@
    "detalle": "La Previa de hoy no encabeza con una cita con hora"
   },
   "frescura-visible": {
-   "estado": "OK",
-   "fecha": "2026-12-24"
+   "estado": "FALLO",
+   "fecha": "2026-12-24",
+   "detalle": "--seguimientos: 3 defecto(s) · --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - seguimientos: hilo abandonado «La ley de chips espera la firma de Trump» — nació el 2026-12-22, sin vence ni cierre; su dueño debe cerrarlo con el desenlace o refrescarlo ·  - seguimientos: historia abierta abandonada «2026-11-17-nvidia-primer-reporte-sin-huang» (última actualización 2026-11-23); su dueño debe cerrarla o moverla ·  - seguimientos: historia abierta abandonada «2026-11-19-anthropic-ipo-mas-grande» (ú"
   },
   "mi-radar": {
    "estado": "OK",
@@ -40,7 +41,9 @@
    }
   }
  },
- "fallos": [],
+ "fallos": [
+  "frescura-visible"
+ ],
  "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-24T07:50:42.836558-06:00",
