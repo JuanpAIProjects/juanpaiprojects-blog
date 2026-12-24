@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""PUERTA DE FRESCURA VISIBLE (24 dic 2026, correcciones de Juanpa).
+
+Lo que el lector VE debe poder verificarse en la misma pantalla:
+hora por pieza, frescura real en sesión, movedor coherente con su
+porqué, Dato sin ancla de fecha y traducción sin literales falsos.
+Cada sección es independiente y se puede correr sola (dueño por
+flujo, sin rehenes):
+  --ayer       posts.json: toda pieza de ayer trae hora; el pintor
+               de «Lo de ayer» (main.js) usa p.hora.
+  --temas      temas-hoy.json: fecha de hoy, hora+fecha por pieza;
+               el pintor de «Hoy en…» pinta p.hora.
+  --glosario   ningún titulo_es traduce «chips» como «fichas».
+  --mercados   mercado.json: en sesión el sello no envejece >40 min
+               ni disfraza el cierre de ayer como dato de hoy.
+  --movedores  el protagonista de mercado.json ES el #1 de
+               movimientos.json de la misma sesión, con porqué
+               verificado (texto + fuente + URL) y cifras que
+               cuadran entre sus propios campos.
+  --dato       del-dia.json: el Dato NO trae ancla de fecha
+               (año, «un día como hoy», aniversario, fecha del
+               calendario): eso es solo de la efeméride.
+  --reto       la ronda de EL RETO no es monotemática: máximo 1
+               pregunta de la familia ídolos (idolo-*).
+Sin banderas corre TODO. Salida != 0 nombra cada defecto.
+El recibo de ejercicio lo asienta el Vigía duro en
+.github/frescura-visible-salud.json en cada ciclo completo.
+"""
+import json, re, sys
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+RAIZ = Path(__file__).resolve().parent
+MX = ZoneInfo("America/Mexico_City")
+ET = ZoneInfo("America/New_York")
+HORA_RE = re.compile(r"^\d{2}:\d{2}$")
+
+def cargar(nombre):
+    try:
+        return json.loads((RAIZ / nombre).read_text(encoding="utf-8"))
+    except Exception as e:
+        return {"__error__": str(e)}
+
+def mins(h):
+    try:
+        a, b = str(h).split(":")
+        return int(a) * 60 + int(b)
+    except Exception:
+        return None
+
+def sec_ayer(d):
+    posts = cargar("posts.json")
+    if "__error__" in posts:
+        return [f"ayer: posts.json ilegible ({posts['__error__']})"]
+    hoy = datetime.now(MX).strftime("%Y-%m-%d")
+    ayer = (datetime.now(MX) - timedelta(days=1)).strftime("%Y-%m-%d")
+    defs = []
+    de_ayer = [p for p in posts if isinstance(p, dict) and p.get("fecha") == ayer]
+    if not de_ayer:
+        defs.append(f"ayer: posts.json no trae ninguna pieza de ayer ({ayer}) — la caja saldría vacía o con fósiles")
+    for p in de_ayer:
+        if not HORA_RE.match(str(p.get("hora") or "")):
+            defs.append(f"ayer: «{str(p.get('titulo'))[:60]}» ({ayer}) no trae hora de publicación — el lector no puede verificar que sea de ayer")
+    main = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8") if (RAIZ / "assets/js/main.js").exists() else ""
+    i = main.find("function pintarLoDeAyer")
+    seg = main[i:i + 4000] if i >= 0 else ""
+    if "p.hora" not in seg:
+        defs.append("ayer: el pintor pintarLoDeAyer no pinta p.hora — la hora existe en el dato pero no en la pantalla")
+    return defs
+
+def sec_temas(d):
+    th = cargar("temas-hoy.json")
+    if "__error__" in th:
+        return [f"temas: temas-hoy.json ilegible ({th['__error__']})"]
+    hoy = datetime.now(MX).strftime("%Y-%m-%d")
+    defs = []
+    if th.get("fecha") != hoy:
+        defs.append(f"temas: temas-hoy.json es de {th.get('fecha')}, no de hoy ({hoy})")
+    for tema, bloque in (th.get("temas") or {}).items():
+        for p in bloque.get("piezas") or []:
+            if not HORA_RE.match(str(p.get("hora") or "")):
+                defs.append(f"temas/{tema}: «{str(p.get('titulo'))[:50]}» sin hora verificable")
+            if p.get("fecha") != hoy:
+                defs.append(f"temas/{tema}: «{str(p.get('titulo'))[:50]}» trae fecha {p.get('fecha')} != hoy {hoy}")
+    main = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8") if (RAIZ / "assets/js/main.js").exists() else ""
+    i = main.find("function pintarDesdeTemasHoy")
+    seg = main[i:i + 6000] if i >= 0 else ""
+    if "p.hora" not in seg:
+        defs.append("temas: el pintor pintarDesdeTemasHoy no pinta p.hora — la pieza sale como «Hoy · fuente» sin hora")
+    return defs
+
+def sec_glosario(d):
+    th = cargar("temas-hoy.json")
+    defs = []
+    if "__error__" in th:
+        return [f"glosario: temas-hoy.json ilegible ({th['__error__']})"]
+    for tema, bloque in (th.get("temas") or {}).items():
+        for p in bloque.get("piezas") or []:
+            es = str(p.get("titulo_es") or "")
+            en = str(p.get("titulo") or "")
+            if re.search(r"\bfichas?\b", es, re.I):
+                defs.append(f"glosario/{tema}: «{es[:70]}» usa «fichas» — chips se dice chips en español financiero (original: «{en[:50]}»)")
+    return defs
+
+def sec_mercados(d):
+    m = cargar("mercado.json")
+    if "__error__" in m:
+        return [f"mercados: mercado.json ilegible ({m['__error__']})"]
+    defs = []
+    ahora_mx = datetime.now(MX)
+    ahora_et = datetime.now(ET)
+    hoy_mx = ahora_mx.strftime("%Y-%m-%d")
+    if m.get("mercadosCerrados"):
+        return defs
+    # Sesión regular ET 09:30–16:00 (con cierre temprano el reloj real
+    # manda: fuera de esa ventana no se exige frescura de sesión).
+    en_sesion = ahora_et.weekday() < 5 and 570 <= ahora_et.hour * 60 + ahora_et.minute < 960
+    sello = mins(m.get("hora"))
+    if m.get("actualizado") == hoy_mx and en_sesion and sello is not None:
+        ahora_min = ahora_mx.hour * 60 + ahora_mx.minute
+        if ahora_min - sello > 40:
+            defs.append(f"mercados: sello {m.get('hora')} vencido en plena sesión ({ahora_min - sello} min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta")
+        indices = [i for i in m.get("items") or [] if i.get("etiqueta") in ("S&P 500", "Nasdaq", "Dow Jones")]
+        if indices and all(i.get("nivel_tipo") == "cierre" for i in indices):
+            defs.append("mercados: la sesión está abierta y los tres índices siguen rotulados «cierre» del día anterior — dato viejo disfrazado de hoy")
+    return defs
+
+def sec_movedores(d):
+    m = cargar("mercado.json")
+    mv = cargar("movimientos.json")
+    defs = []
+    if "__error__" in m or "__error__" in mv:
+        return ["movedores: mercado.json o movimientos.json ilegibles"]
+    prot = next((i for i in m.get("items") or [] if i.get("protagonista")), None)
+    lista = mv.get("movimientos") or []
+    if not lista:
+        if prot:
+            defs.append("movedores: hay protagonista en Mercados Hoy pero la lista de movedores está vacía — incoherencia")
+        return defs
+    n1 = lista[0]
+    pqn = n1.get("por_que_hoy") or {}
+    if mv.get("sesion") != m.get("actualizado"):
+        if prot:
+            defs.append(f"movedores: protagonista de Mercados Hoy convive con una lista de otra sesión ({mv.get('sesion')} vs {m.get('actualizado')})")
+        return defs
+    if not prot:
+        # Sin destacado SOLO es válido si el #1 tampoco trae porqué
+        # verificado (regla de Juanpa: sin catalizador verificado no
+        # se destaca a nadie). Si el #1 sí lo trae y Mercados Hoy no
+        # lo destaca, las superficies se contradicen.
+        if pqn.get("url") and pqn.get("texto"):
+            defs.append("movedores: la lista del día existe, su #1 trae porqué verificado y Mercados Hoy no lo destaca — superficies incoherentes")
+        return defs
+    if str(prot.get("etiqueta")) != str(n1.get("simbolo")):
+        defs.append(f"movedores: el destacado de Mercados Hoy es {prot.get('etiqueta')} pero el #1 de la lista es {n1.get('simbolo')} — deben ser el mismo (misma fuente, mismo dataset)")
+    pq = prot.get("por_que") or {}
+    if not pq.get("url") or not pq.get("texto"):
+        defs.append(f"movedores: el destacado {prot.get('etiqueta')} no trae porqué verificado con enlace (por_que.url vacío) — sin catalizador verificado no se destaca como el más relevante")
+    elif pq.get("url") != pqn.get("url"):
+        defs.append("movedores: el porqué del destacado no es el porqué verificado del #1 de la lista")
+    # Coherencia interna del destacado: su % de portada y el % de su
+    # motivo deben ser el mismo número (RLAY salió +4.8% con motivo
+    # de +16.5% el 24 dic 2026).
+    def nums(s):
+        return [float(x.replace(",", ".")) for x in re.findall(r"[+−-]?\s?(\d+(?:[.,]\d+)?)\s?%", str(s or ""))]
+    vm = nums(prot.get("valor"))
+    mm = nums(prot.get("motivo"))
+    if vm and mm and abs(vm[0] - mm[0]) > 0.15:
+        defs.append(f"movedores: el destacado {prot.get('etiqueta')} dice {prot.get('valor')} en la tabla pero su motivo habla de {mm[0]}% — cifras que se contradicen")
+    if vm and n1.get("variacion_dia_pct") is not None and abs(vm[0] - abs(float(n1["variacion_dia_pct"]))) > 0.15:
+        defs.append(f"movedores: el destacado marca {prot.get('valor')} y el #1 de la lista marca {n1['variacion_dia_pct']}% — no salieron del mismo dataset")
+    return defs
+
+ANCLA = [
+    (r"un día como hoy", "«un día como hoy»"),
+    (r"\b(1[0-9]{3}|20[0-9]{2})\b", "un año"),
+    (r"aniversario", "«aniversario»"),
+    (r"hace\s+\d+\s+(años|meses|décadas)", "«hace X años»"),
+    (r"\b(el|la|en la|en el)\s+(nochebuena|navidad|año nuevo|día de)", "una fecha del calendario"),
+    (r"\b\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b", "una fecha del calendario"),
+]
+
+def sec_dato(d):
+    dd = cargar("del-dia.json")
+    if "__error__" in dd:
+        return [f"dato: del-dia.json ilegible ({dd['__error__']})"]
+    dato = dd.get("dato") or {}
+    texto = f"{dato.get('tema') or ''} {dato.get('texto') or ''}"
+    defs = []
+    for patron, nombre in ANCLA:
+        if re.search(patron, texto, re.I):
+            defs.append(f"dato: el Dato trae ancla de fecha ({nombre}) — eso es efeméride; el Dato debe ser un dato WOW atemporal y «Un día como hoy» es el único bloque con fecha")
+            break
+    return defs
+
+def sec_reto(d):
+    rj = cargar("reto-juego.json")
+    if "__error__" in rj:
+        return [f"reto: reto-juego.json ilegible ({rj['__error__']})"]
+    idolos = [q for q in rj.get("preguntas") or [] if str(q.get("id", "")).startswith("idolo-")]
+    if len(idolos) > 1:
+        return [f"reto: la ronda trae {len(idolos)} preguntas de ídolos de 3 — ronda monotemática; ídolos rellena máximo 1 y el resto sale del contenido del día"]
+    return []
+
+SECCIONES = {
+    "--ayer": sec_ayer, "--temas": sec_temas, "--glosario": sec_glosario,
+    "--mercados": sec_mercados, "--movedores": sec_movedores,
+    "--dato": sec_dato, "--reto": sec_reto,
+}
+
+def main():
+    flags = [a for a in sys.argv[1:] if a in SECCIONES]
+    activas = flags or list(SECCIONES)
+    todos = []
+    for f in activas:
+        defs = SECCIONES[f](None)
+        for x in defs:
+            todos.append(x)
+        print(f"{f}: {'OK' if not defs else str(len(defs)) + ' defecto(s)'}")
+    if todos:
+        print("DEFECTOS FRESCURA VISIBLE:")
+        for x in todos:
+            print(" -", x)
+        return 1
+    print("PUERTA FRESCURA VISIBLE: sin defectos en", ", ".join(activas))
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())

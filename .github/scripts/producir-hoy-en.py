@@ -521,6 +521,27 @@ def _mt_una_es(titulo):
     except Exception:
         return None
 
+# GLOSARIO QUE NO SE TRADUCE LITERAL (24 dic 2026, cazado por
+# Juanpa: «Google apuesta fuerte por las fichas» — chips NO es
+# «fichas» en español financiero; se dice chips). La MT gratuita
+# traduce palabra por palabra: esta corrección mecánica corre
+# DESPUÉS de cualquier traducción (nueva o de caché) y la puerta
+# check-frescura-visible (--glosario) reprueba lo servido si un
+# titulo_es vuelve a traer el término prohibido.
+_GLOSARIO_NO_LITERAL = [
+    (r"\blas fichas\b", "los chips"), (r"\bLas fichas\b", "Los chips"),
+    (r"\bla ficha\b", "el chip"), (r"\bLa ficha\b", "El chip"),
+    (r"\bfichas\b", "chips"), (r"\bFichas\b", "Chips"),
+    (r"\bficha\b", "chip"), (r"\bFicha\b", "Chip"),
+]
+
+def corregir_glosario_es(t):
+    if not t:
+        return t
+    for patron, bueno in _GLOSARIO_NO_LITERAL:
+        t = re.sub(patron, bueno, t)
+    return t
+
 def traducir_es(pieza):
     """Rellena pieza['titulo_es'] si el titular es inglés y la
     traducción pasa la puerta (cifras exactas, acrónimos exactos,
@@ -530,7 +551,7 @@ def traducir_es(pieza):
         return
     k = clave(titulo)
     if k in _cache_traducciones:
-        pieza["titulo_es"] = _cache_traducciones[k]
+        pieza["titulo_es"] = corregir_glosario_es(_cache_traducciones[k])
         _mt["cache"] += 1
         return
     if _mt["restantes"] <= 0:
@@ -550,6 +571,7 @@ def traducir_es(pieza):
     if len(t) > 1.6 * len(titulo):
         _mt["puerta"] += 1
         return
+    t = corregir_glosario_es(t)
     pieza["titulo_es"] = t
     _cache_traducciones[k] = t
     _mt["ok"] += 1
@@ -603,7 +625,7 @@ def main():
     try:
         previo = json.loads(SALIDA.read_text(encoding="utf-8"))
         if previo.get("fecha") == hoy:
-            _cache_traducciones = dict(previo.get("cache_traducciones") or {})
+            _cache_traducciones = {kk: corregir_glosario_es(vv) for kk, vv in dict(previo.get("cache_traducciones") or {}).items()}
     except Exception:
         _cache_traducciones = {}
     # ANTI-REPETICIÓN ENTRE DÍAS (22 dic 2026): el archivo vigente,

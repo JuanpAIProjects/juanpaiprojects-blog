@@ -201,6 +201,62 @@
    "puerta": "puerta-redaccion (reglas 5 y P6 de paridad ES↔EN, ya en la corrida); la corrección va en la superficie: nombre de la casa en inglés «The note of the day» en el span lg-en y marcador restaurado con la fecha de su pasada real (2026-12-20, en par con su espejo en/index.html) — ejercido local: puerta-redaccion OK en 72 superficies",
    "recibo": "conclusión success de Superficies editoriales vivas leída por API de Actions",
    "vigencia_horas": 24
+  },
+  {
+   "clase": "«Lo de ayer» sin hora por pieza: el lector no puede verificar que todo sea de ayer (24 dic 2026)",
+   "puerta": "check-frescura-visible.py",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "«Hoy en…» pinta «Hoy · fuente» sin la hora de la pieza aunque el dato la trae (24 dic 2026)",
+   "puerta": "check-frescura-visible.py",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "traducción por script con literales falsos: «chips» traducido como «fichas» (24 dic 2026)",
+   "puerta": "check-frescura-visible.py",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "Mercados Hoy congelado en sesión: el programador de GitHub se salta los slots de Mercados vivos y el sello envejece sin rescate (24 dic 2026)",
+   "puerta": "check-frescura-visible.py",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "movedor destacado de Mercados Hoy distinto del #1 de la lista, sin porqué verificado o con cifras contradictorias entre sus campos (24 dic 2026)",
+   "puerta": "check-frescura-visible.py",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "el Dato de la Nota del día con ancla de fecha: parece efeméride y compite con «Un día como hoy» (24 dic 2026)",
+   "puerta": "check-frescura-visible.py",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "ronda de EL RETO monotemática: el relleno de ídolos toma la ronda entera (24 dic 2026)",
+   "puerta": "check-reto-juego.py",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }

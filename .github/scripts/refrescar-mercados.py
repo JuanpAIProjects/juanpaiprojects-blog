@@ -451,7 +451,40 @@ def main():
     viejo_m = json.loads(mpath.read_text(encoding="utf-8"))
     items_viejos = viejo_m.get("items", [])
     cerrados = [i for i in items_viejos if i.get("cerrado")]
-    protagonista = next((i for i in items_viejos if i.get("protagonista")), None)
+    # PROTAGONISTA = #1 DE LA LISTA, POR CONSTRUCCIÓN (24 dic 2026,
+    # corrección de Juanpa): antes el protagonista se CONSERVABA del
+    # archivo viejo y Mercados Hoy destacaba a otra empresa que la
+    # lista de «los que mueven el día» (RLAY +4.8% con motivo de
+    # +16.5% contra AGLT #1: dos datasets, cifras contradictorias).
+    # Ahora se computa de movimientos.json — LA MISMA fuente que la
+    # lista — y solo si es de ESTA sesión y su #1 trae porqué
+    # verificado con enlace; sin eso NO hay protagonista, jamás uno
+    # heredado de otra sesión. Puerta: check-frescura-visible
+    # (--movedores).
+    protagonista = None
+    try:
+        mov = json.loads((RAIZ / "movimientos.json").read_text(encoding="utf-8"))
+        lista_mov = mov.get("movimientos") or []
+        if mov.get("sesion") == hoy and lista_mov:
+            m1 = lista_mov[0]
+            pq1 = m1.get("por_que_hoy") or {}
+            if pq1.get("url") and pq1.get("texto"):
+                protagonista = {
+                    "etiqueta": m1.get("simbolo"), "valor": fmt_pct(float(m1.get("variacion_dia_pct") or 0)),
+                    "nivel": f"${float(m1.get('precio') or 0):,.2f}", "nivel_tipo": "sesion",
+                    "hora": hora, "protagonista": True,
+                    "motivo": pq1.get("texto"), "fuente": "En la sesión",
+                    "nombre": m1.get("nombre") or "", "que_hace": m1.get("que_hace") or "",
+                    "volumen": m1.get("volumen"), "volumen_relativo": m1.get("volumen_relativo"),
+                    "por_que": {"texto": pq1.get("texto"), "fuente": pq1.get("fuente") or "", "url": pq1.get("url")},
+                }
+                print(f"protagonista: {m1.get('simbolo')} (#1 de movimientos de hoy, con porqué verificado)")
+            else:
+                print("protagonista: el #1 de movimientos no trae porqué verificado con enlace — no se destaca a nadie")
+        else:
+            print(f"protagonista: movimientos.json es de {mov.get('sesion')}, no de hoy ({hoy}) — no se destaca a nadie")
+    except Exception as e:
+        print(f"protagonista: sin lista legible ({e}) — no se destaca a nadie")
 
     items = []
 

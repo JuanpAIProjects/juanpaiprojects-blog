@@ -255,6 +255,9 @@ jobs:
       # ESTÁNDAR EDITORIAL IMPERIAL (22 dic 2026): una anatomía de
       # encabezado para las 5 casas; si una superficie se desvía,
       # la corrida muere aquí y el commit NO sale.
+      - name: Puerta de frescura visible (check-frescura-visible: hora por pieza, glosario, Dato, reto)
+        run: python3 check-frescura-visible.py --ayer --temas --glosario --dato --reto
+
       - name: Puerta de formato editorial (check-formato-editorial)
         id: p_carriles
         continue-on-error: true

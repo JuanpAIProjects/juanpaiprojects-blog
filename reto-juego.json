@@ -1,8 +1,50 @@
 {
  "fecha": "2026-12-24",
  "tipo": "diaria",
- "generado": "2026-12-24 08:58 CST",
+ "generado": "2026-12-24 09:38 CST",
  "preguntas": [
+  {
+   "id": "pce-resultado",
+   "pregunta_es": "El PCE de noviembre — el dato de inflación que mira la Fed — ya salió y La Previa de hoy lo trae en su recibo. ¿En cuánto quedó la inflación PCE anual?",
+   "pregunta_en": "November PCE — the inflation gauge the Fed watches — is out and today's Preview carries it in its receipt. Where did annual PCE inflation land?",
+   "opciones": [
+    {
+     "es": "3.8% anual — el dato real",
+     "en": "3.8% year over year — the actual print"
+    },
+    {
+     "es": "4.1% anual",
+     "en": "4.1% year over year"
+    },
+    {
+     "es": "3.7% anual — lo que se esperaba",
+     "en": "3.7% year over year — what was expected"
+    }
+   ],
+   "fuente_es": "La Previa de hoy + BEA",
+   "fuente_en": "Today's Preview + BEA"
+  },
+  {
+   "id": "fed-termometro",
+   "pregunta_es": "El Termómetro de la Fed de hoy sigue este evento: «Decisión de la Fed, 27 ene 2027: alza de 25 puntos base». ¿Qué probabilidad le da Kalshi?",
+   "pregunta_en": "Today's Fed Thermometer tracks this event: “Decisión de la Fed, 27 ene 2027: alza de 25 puntos base”. What probability does Kalshi give it?",
+   "opciones": [
+    {
+     "es": "84% — la lectura de hoy",
+     "en": "84% — today's reading"
+    },
+    {
+     "es": "91%",
+     "en": "91%"
+    },
+    {
+     "es": "74%",
+     "en": "74%"
+    }
+   ],
+   "fuente_es": "Termómetro de la Fed de hoy · Kalshi",
+   "fuente_en": "Today's Fed Thermometer · Kalshi"
+  },
   {
    "id": "idolo-musk",
    "pregunta_es": "Según ÍDOLOS EN VIVO de hoy, ¿en cuánto está el patrimonio neto de Elon Musk?",
@@ -23,48 +65,6 @@
    ],
    "fuente_es": "Ídolos en vivo de hoy · Forbes · Real-Time Billionaires",
    "fuente_en": "Today's Idols Live · Forbes · Real-Time Billionaires"
-  },
-  {
-   "id": "idolo-messi",
-   "pregunta_es": "Según ÍDOLOS EN VIVO de hoy, ¿cuántos goles oficiales de carrera lleva Messi?",
-   "pregunta_en": "According to today's IDOLS LIVE, how many official career goals does Messi have?",
-   "opciones": [
-    {
-     "es": "926 goles",
-     "en": "926 goals"
-    },
-    {
-     "es": "951 goles",
-     "en": "951 goals"
-    },
-    {
-     "es": "937 goles",
-     "en": "937 goals"
-    }
-   ],
-   "fuente_es": "Ídolos en vivo de hoy · messivsronaldo.app · conteo All Time Career, sin amistosos de clubes",
-   "fuente_en": "Today's Idols Live · messivsronaldo.app · conteo All Time Career, sin amistosos de clubes"
-  },
-  {
-   "id": "idolo-benito",
-   "pregunta_es": "Según ÍDOLOS EN VIVO de hoy, ¿cuántas reproducciones totales suma Benito (Bad Bunny) en Spotify?",
-   "pregunta_en": "According to today's IDOLS LIVE, how many total Spotify streams does Benito (Bad Bunny) have?",
-   "opciones": [
-    {
-     "es": "139,384,640,167 reproducciones",
-     "en": "139,384,640,167 streams"
-    },
-    {
-     "es": "134,023,692,468 reproducciones",
-     "en": "134,023,692,468 streams"
-    },
-    {
-     "es": "128,662,744,769 reproducciones",
-     "en": "128,662,744,769 streams"
-    }
-   ],
-   "fuente_es": "Ídolos en vivo de hoy · Kworb · conteo de Kworb (Spotify no publica el total oficial)",
-   "fuente_en": "Today's Idols Live · Kworb · conteo de Kworb (Spotify no publica el total oficial)"
   }
  ],
  "declarado_es": "Ronda diaria completa: 3 preguntas verificadas del contenido de hoy.",

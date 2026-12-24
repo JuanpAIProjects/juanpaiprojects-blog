@@ -67,6 +67,9 @@ def main():
                 defectos.append(f"reto-juego: opción sin par ES/EN en {q.get('id')}")
     if len(set(ids)) != len(ids):
         defectos.append("reto-juego: ids de pregunta repetidos")
+    idolos = [i for i in ids if str(i or "").startswith("idolo-")]
+    if len(idolos) > 1:
+        defectos.append(f"reto-juego: ronda monotemática — {len(idolos)} preguntas de ídolos (idolo-*); ídolos rellena máximo 1 y el resto sale del contenido del día (24 dic 2026)")
     respuestas = srv.get("respuestas") or {}
     if set(respuestas) != set(ids):
         defectos.append(f"reto-juego: el servidor califica {sorted(respuestas)} y el público pregunta {sorted(ids)} — deben ser los mismos ids")

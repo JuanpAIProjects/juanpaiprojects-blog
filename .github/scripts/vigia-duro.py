@@ -272,6 +272,52 @@ def main():
         superficies["heroe-cita"] = {"estado": "AVISO", "fecha": pv.get("fecha"),
                                      "detalle": "previa-hoy.json no es de hoy; el pintor no lo presenta como héroe de hoy"}
 
+    # ---- FRESCURA VISIBLE (24 dic 2026, las 7 correcciones de
+    # Juanpa): la puerta check-frescura-visible corre COMPLETA como
+    # subproceso — hora por pieza en «Lo de ayer» y «Hoy en…»,
+    # glosario de traducción, sello de Mercados en sesión,
+    # protagonista = #1 con porqué, Dato sin ancla de fecha y ronda
+    # de EL RETO no monotemática. Su recibo de ejercicio vive en
+    # .github/frescura-visible-salud.json (lo lee puerta-rsi).
+    # Si lo que reprueba es el sello de Mercados/movedores, se
+    # despacha Mercados vivos (tope 1/hora, llave propia): el
+    # programador de GitHub se salta slots de ese flujo y el sello
+    # quedó congelado a las 03:31 con la sesión abierta.
+    ok_f, detalle_f = correr_puerta("check-frescura-visible.py")
+    salud_f = {"actualizado": ahora.isoformat(),
+               "estado": "OK" if ok_f else "FALLÓ",
+               "detalle": detalle_f}
+    try:
+        with open(os.path.join(RAIZ, ".github", "frescura-visible-salud.json"), "w", encoding="utf-8") as f:
+            json.dump(salud_f, f, ensure_ascii=False, indent=1)
+    except Exception as e:
+        acciones.append(f"frescura-visible: no pude asentar su salud ({e})")
+    if ok_f:
+        superficies["frescura-visible"] = {"estado": "OK", "fecha": hoy}
+    else:
+        superficies["frescura-visible"] = {
+            "estado": "FALLO", "fecha": hoy,
+            "detalle": " · ".join(detalle_f)[:500]}
+        if any(("mercados:" in l or "movedores:" in l) for l in detalle_f):
+            ultimo_m = despachos_prev.get("mercados")
+            puede_m = True
+            if ultimo_m:
+                try:
+                    puede_m = (ahora - datetime.fromisoformat(ultimo_m)) >= timedelta(hours=1)
+                except Exception:
+                    puede_m = True
+            token_m = os.environ.get("GITHUB_TOKEN")
+            repo_m = os.environ.get("GITHUB_REPOSITORY")
+            if puede_m and not SIN_ACCIONES and token_m and repo_m:
+                try:
+                    st_m = despachar_workflow(repo_m, token_m, "mercados-vivos.yml")
+                    acciones.append(f"despacho de Mercados vivos por frescura-visible (HTTP {st_m})")
+                    despachos_prev["mercados"] = ahora.isoformat()
+                except Exception as e:
+                    acciones.append(f"despacho de Mercados vivos por frescura FALLÓ: {e}")
+            elif puede_m and not SIN_ACCIONES:
+                acciones.append("frescura-visible en FALLO de mercados sin despacho (sin token/repo en este entorno)")
+
     # ---- MI RADAR (excepción: su barra es verificar/rotar/no reciclar)
     radar = {"estado": "OK"}
     salud = cargar(os.path.join(RAIZ, ".github", "radar-salud.json"), {}) or {}

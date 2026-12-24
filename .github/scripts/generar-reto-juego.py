@@ -31,6 +31,7 @@ fecha + id de pregunta) para que la corrida sea reproducible.
 """
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -169,6 +170,67 @@ _PREG_IDOLO = {
 }
 
 
+def pregunta_pce_resumen(previa):
+    """Candidata genérica (24 dic 2026): si La Previa de hoy trae el
+    PCE ya resuelto en su resumen («quedó en X% anual contra Y%
+    esperado», asentado por el resolvedor contra BEA), la ronda
+    pregunta por ESE dato del día — no por una cita fija. Sin ese
+    patrón verificado en el texto, no nace."""
+    resumen = previa.get("resumen") or ""
+    m = re.search(r"PCE[^.]*?(\d+[.,]\d+)\s?% anual contra (\d+[.,]\d+)\s?% esperad", resumen)
+    if not m:
+        return None
+    real = m.group(1).replace(",", ".")
+    esp = m.group(2).replace(",", ".")
+    otra = f"{float(real) + 0.3:.1f}"
+    return {
+        "id": "pce-resultado",
+        "pregunta_es": "El PCE de noviembre — el dato de inflación que mira la Fed — ya salió y La Previa de hoy lo trae en su recibo. ¿En cuánto quedó la inflación PCE anual?",
+        "pregunta_en": "November PCE — the inflation gauge the Fed watches — is out and today's Preview carries it in its receipt. Where did annual PCE inflation land?",
+        "opciones": [
+            {"es": f"{esp}% anual — lo que se esperaba", "en": f"{esp}% year over year — what was expected"},
+            {"es": f"{real}% anual — el dato real", "en": f"{real}% year over year — the actual print"},
+            {"es": f"{otra}% anual", "en": f"{otra}% year over year"},
+        ], "correcta": 1,
+        "explicacion_es": f"El PCE de noviembre quedó en {real}% anual, contra {esp}% esperado. Fuente: BEA, asentado en el recibo de La Previa de hoy.",
+        "explicacion_en": f"November PCE landed at {real}% year over year, versus {esp}% expected. Source: BEA, settled in today's Preview receipt.",
+        "fuente_es": "La Previa de hoy + BEA", "fuente_en": "Today's Preview + BEA",
+    }
+
+
+def pregunta_fed_termometro(hoy):
+    """Candidata genérica (24 dic 2026): el Termómetro de la Fed de
+    hoy (termometros.json, leído de Kalshi/Polymarket) trae evento y
+    probabilidad: la pregunta sale de ese archivo del día, con su
+    evento nombrado. Archivo de otro día o sin lectura = no nace."""
+    try:
+        term = json.loads((RAIZ / "termometros.json").read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    fed = term.get("fed") or {}
+    v = fed.get("kalshi")
+    if term.get("fecha") != hoy or not isinstance(v, (int, float)):
+        return None
+    evento = fed.get("evento") or "la próxima decisión de la Fed"
+    baja = max(1, int(v) - 10)
+    alta = min(99, int(v) + 7)
+    if alta == int(v):
+        alta = min(99, int(v) + 5)
+    return {
+        "id": "fed-termometro",
+        "pregunta_es": f"El Termómetro de la Fed de hoy sigue este evento: «{evento}». ¿Qué probabilidad le da Kalshi?",
+        "pregunta_en": f"Today's Fed Thermometer tracks this event: “{evento}”. What probability does Kalshi give it?",
+        "opciones": [
+            {"es": f"{baja}%", "en": f"{baja}%"},
+            {"es": f"{int(v)}% — la lectura de hoy", "en": f"{int(v)}% — today's reading"},
+            {"es": f"{alta}%", "en": f"{alta}%"},
+        ], "correcta": 1,
+        "explicacion_es": f"Kalshi le da {int(v)}% a ese evento en la lectura de hoy del Termómetro (Polymarket marca {fed.get('polymarket')}%). Fuente: Kalshi y Polymarket vía el Termómetro de la casa.",
+        "explicacion_en": f"Kalshi gives that event {int(v)}% in today's Thermometer reading (Polymarket shows {fed.get('polymarket')}%). Source: Kalshi and Polymarket via the house Thermometer.",
+        "fuente_es": "Termómetro de la Fed de hoy · Kalshi", "fuente_en": "Today's Fed Thermometer · Kalshi",
+    }
+
+
 def preguntas_idolos(hoy, faltan):
     """Completar la ronda con dato verificado del propio periódico
     (24 dic 2026): los constructores específicos dependen de la cita
@@ -226,7 +288,8 @@ def main():
     if previa.get("fecha") != hoy:
         print(f"FALLÓ: previa-hoy.json es de {previa.get('fecha')}, no de hoy {hoy} — la ronda no se fabrica con datos viejos")
         return 1
-    candidatas = [pregunta_confianza(previa), pregunta_spacex(posts, hoy), pregunta_chips(previa)]
+    candidatas = [pregunta_confianza(previa), pregunta_spacex(posts, hoy), pregunta_chips(previa),
+                  pregunta_pce_resumen(previa), pregunta_fed_termometro(hoy)]
     preguntas, respuestas = [], {}
     for q in candidatas:
         if q is None:
@@ -238,7 +301,12 @@ def main():
         })
         respuestas[q["id"]] = {"correcta": idx, "explicacion_es": q["explicacion_es"], "explicacion_en": q["explicacion_en"]}
     if len(preguntas) < 3:
-        for q in preguntas_idolos(hoy, 3 - len(preguntas)):
+        # ÍDOLOS RELLENA MÁXIMO 1 (24 dic 2026): el 24 dic las tres
+        # candidatas específicas fallaron y la ronda salió con 3
+        # preguntas de ídolos — monotemática. Ídolos es UN comodín
+        # verificado, no la ronda entera; si el día no junta más,
+        # la ronda sale corta y lo declara, jamás rellena en silencio.
+        for q in preguntas_idolos(hoy, min(1, 3 - len(preguntas))):
             ops, idx = barajar(q["opciones"], q["correcta"], f"{hoy}:{q['id']}")
             preguntas.append({
                 "id": q["id"], "pregunta_es": q["pregunta_es"], "pregunta_en": q["pregunta_en"],

@@ -68,6 +68,9 @@ jobs:
 
       - name: Producir La Terminal (JUANPANALISIS, misma pasada)
         run: python3 .github/scripts/producir-terminal.py
+      - name: Puerta de frescura visible de mercados (sello en sesión + protagonista = #1 con porqué)
+        run: python3 check-frescura-visible.py --mercados --movedores
+
       - name: Commit solo si el contenido cambió
         run: |
           git config user.name "github-actions[bot]"

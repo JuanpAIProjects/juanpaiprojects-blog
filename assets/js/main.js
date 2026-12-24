@@ -949,7 +949,16 @@
         var tituloHtml = p.url
           ? '<a href="' + esc(p.url) + '"><span class="lg-es">' + tituloEs + '</span><span class="lg-en">' + tituloEn + "</span></a>"
           : '<span class="tema-titulo"><span class="lg-es">' + tituloEs + '</span><span class="lg-en">' + tituloEn + "</span></span>";
-        return '<li class="tema-nota"><span class="tema-meta"><span class="lg-es">Hoy · ' + esc(p.fuente || "Fuente viva") + '</span><span class="lg-en">Today · ' + esc(p.fuente || "Live source") + "</span></span>" +
+        // HORA POR PIEZA (24 dic 2026, orden de Juanpa): «Hoy ·
+        // fuente» no dejaba verificar nada; la pieza pinta su hora
+        // real de publicación (p.hora del productor, verificada
+        // contra la fuente). Sin hora no se inventa: se pinta la
+        // fecha real de la pieza. La puerta check-frescura-visible
+        // (--temas) reprueba pieza de hoy sin hora y pintor sin
+        // p.hora.
+        var metaEs = (p.hora ? "Hoy · " + p.hora + " · " : (p.fecha ? esc(p.fecha) + " · " : "Hoy · ")) + esc(p.fuente || "Fuente viva");
+        var metaEn = (p.hora ? "Today · " + p.hora + " · " : (p.fecha ? esc(p.fecha) + " · " : "Today · ")) + esc(p.fuente || "Live source");
+        return '<li class="tema-nota"><span class="tema-meta"><span class="lg-es">' + metaEs + '</span><span class="lg-en">' + metaEn + "</span></span>" +
           tituloHtml + (p.resumen ? '<p class="tema-estado">' + esc(p.resumen) + "</p>" : "") + "</li>";
       }).join("");
       return '<article class="tema-bloque"><h3><span class="lg-es">' + esc(tema.nombre) + '</span><span class="lg-en">' + esc(tema.nombreEn || tema.nombre) + "</span></h3>" +
@@ -1133,7 +1142,12 @@
       return pa - pb;
     });
     lista.innerHTML = deAyer.map(function (p) {
-      return '<li><span class="ed-hora">' + esc(p.tipo === "previa" ? "La Previa" : "El post") + "</span>" +
+      // HORA POR PIEZA (24 dic 2026): «Lo de ayer» sin horas no se
+      // podía verificar; cada pieza pinta la hora en que salió
+      // (p.hora, asentada por su productor y rellenada desde el
+      // commit real del post). Puerta: check-frescura-visible
+      // (--ayer).
+      return '<li><span class="ed-hora">' + esc((p.tipo === "previa" ? "La Previa" : "El post") + (p.hora ? " · " + p.hora : "")) + "</span>" +
         '<span><a class="ed-t-titulo" href="' + esc(base() + p.url) + '">' + esc(p.titulo) + "</a>" +
         (p.resumen ? '<br><span class="ed-t-estado">' + esc(p.resumen) + "</span>" : "") + "</span></li>";
     }).join("");
@@ -2475,6 +2489,21 @@
         document.getElementById("mercado-fecha").textContent =
           "Último cierre · " + f.dia + " " + MESES_CORTOS[f.mes] +
           (d.hora ? " · actualizado a las " + d.hora : "");
+      } else if (sesAhora === "Sesión regular" && d.hora && (function () {
+        // SELLO VENCIDO EN SESIÓN (24 dic 2026): la sesión regular
+        // lleva abierta y el último refresco es de hace más de
+        // 40 min (medido contra el reloj del lector en hora MX):
+        // la cabecera lo dice tal cual, jamás «PREMERCADO» ni un
+        // cierre disfrazado. La puerta check-frescura-visible
+        // (--mercados) reprueba el archivo en origen.
+        try {
+          var aMx = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Mexico_City", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date());
+          var pa = aMx.split(":"), ps = String(d.hora).split(":");
+          return (pa.length === 2 && ps.length === 2) && (((+pa[0]) * 60 + (+pa[1])) - ((+ps[0]) * 60 + (+ps[1])) > 40);
+        } catch (e) { return false; }
+      })()) {
+        document.getElementById("mercado-fecha").textContent =
+          "Datos de hoy · último dato sellado a las " + d.hora + " · la sesión sigue abierta";
       } else if (sesAhora === "Sesión regular" && d.hora && d.hora < "08:30") {
         // La sesión regular ya abrió (08:30 MX) y el último dato
         // sellado es de premercado: se dice tal cual, no se disfraza.
