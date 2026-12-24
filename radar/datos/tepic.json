@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Nayarit"
  },
- "generado": "2026-12-24 11:17 CST",
+ "generado": "2026-12-24 16:57 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Crisis en el centro de Tepic: caen ventas y viajes en turibuses",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPeWY1Vkxmdm1QbGtUa1lqckJwQ2xxVHdtUkwxRG1oN0lIbEp2Z1NObkwtNm1LSl9kR041RW15SGQ1d0dJOVFLVnR2dHNKWTJOX0NpbDhVQXBobmpzNGNtdE9NZEtybnJpakVOdlluUERBWENmYk05QnllbkhVZjB1bmx3djFmWjMzQXVYcEhZWXZuenpBaDZMYkYtM0RnRTBQSC1XOUNlWmFza0JCczhhRVZGU21qODRnYnFaWXU0MUpoZkRE?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2026-12-24",
+    "hora": "14:47",
+    "bajada": "Crisis en el centro de Tepic: caen ventas y viajes en turibuses El Heraldo de México",
+    "titulo_en": "Crisis in the center of Tepic: sales and trips in tour buses fall"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima en Tepic: Pronóstico de cielo claro y mañanas frescas este jueves 24 de diciembre",
@@ -116,12 +127,11 @@
  },
  "intento": {
   "consulta": "\"Tepic\" Nayarit",
-  "items_leidos": 49,
+  "items_leidos": 41,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   }
