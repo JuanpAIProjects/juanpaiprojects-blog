@@ -714,7 +714,9 @@
         if (h.vivo) {
           var e = term && term[h.vivo];
           if (!e || !term || term.fecha !== hoyMX) return;
-          texto = e.evento + ": " + e.kalshi + "% en Kalshi y " + e.polymarket + "% en Polymarket";
+          var ev = String(e.evento || "");
+          var corte = ev.indexOf(": ");
+          texto = (corte > 0 ? ev.slice(corte + 2) : ev) + ": " + e.kalshi + "% en Kalshi y " + e.polymarket + "% en Polymarket";
           cuando = "hoy · " + (e.hora || term.hora || "");
         } else {
           if (!h.fecha || h.fecha < hace7) return;
