@@ -1,25 +1,6 @@
 {
- "actualizado": "2026-12-23T20:46:49.294848-06:00",
- "hoy": "2026-12-23",
- "cita": {
-  "id": "confianza-consumidor",
-  "nombre": "la confianza del consumidor",
-  "fecha": "2026-12-23",
-  "hora": "07:30",
-  "esperado": 3.7,
-  "unidad": "puntos",
-  "fuente": "registro de eventos de la casa + calendario.json"
- },
- "estado": "RESUELTO",
- "detalle": "la cita ya estaba resuelta",
- "resolucion": {
-  "valor": 92.2,
-  "esperado": 3.7,
-  "previo": 102.4,
-  "hora_real": "7:30",
-  "fuentes": [
-   "Conference Board (fuente oficial)"
-  ],
-  "resuelto_en": "2026-12-23T08:25:36.878257-06:00"
- }
+ "actualizado": "2026-12-24T03:31:35.621107-06:00",
+ "hoy": "2026-12-24",
+ "estado": "SIN CITA",
+ "detalle": "previa-hoy.json es del 2026-12-23, no de hoy"
 }
