@@ -1,228 +1,228 @@
 {
  "generado": "2026-12-24",
- "hora": "08:43",
+ "hora": "14:13",
  "sesion": "2026-12-24",
- "mercadosCerrados": false,
- "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-24",
+ "mercadosCerrados": true,
+ "rotulo": "Última sesión cerrada: 2026-12-24",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "8 empresas con noticia verificada del día; 21 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "8 empresas con noticia verificada del día; 62 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
    "simbolo": "AGLT",
    "nombre": "Agility Robotics, Inc.",
-   "precio": 16.86,
-   "variacion_dia_pct": 15.96,
-   "volumen": 1629535,
-   "volumen_promedio_20d": 5384355,
-   "volumen_relativo": 0.3,
+   "precio": 17.86,
+   "variacion_dia_pct": 22.83,
+   "volumen": 12906560,
+   "volumen_promedio_20d": 5386035,
+   "volumen_relativo": 2.4,
    "sparkline": [
     13.49,
     16.17,
     15.82,
     14.54,
-    16.86
+    17.86
    ],
-   "score": 86.92,
+   "score": 92.64,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "AGLT Form 3 - Agility Robotics Inc. sec form 3 initial... - Quantisnow",
-    "fuente": "Quantisnow",
-    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvRlVNSHBkRkNPLWt0OUUwQlNONmNGVGpuYmdicF9wTWIzM1lMckxyam5Ta2I0M2F1M2tHR3RSdXpvOGJ0Z3V1dE9BUm44d0RESHRWTUt3VG5GUQ?oc=5"
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Sube 22.83% en la sesión, con volumen de 2.4× su promedio de 20 días.",
+    "fuente": "Howl.link",
+    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE03aWNZMWNuS0RYZE9JSU1ZUlJYZTBoRDAzUUItNTNxVWxTNWVHTFZPSjU0WkpDNHNGZU5V?oc=5"
    },
    "que_hace": "Agility Robotics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "CWEN",
-   "nombre": "Clearway Energy, Inc.",
-   "precio": 34.31,
-   "variacion_dia_pct": 6.19,
-   "volumen": 154052,
-   "volumen_promedio_20d": 1301080,
-   "volumen_relativo": 0.12,
-   "sparkline": [
-    32.46,
-    32.78,
-    32.19,
-    32.31,
-    34.31
-   ],
-   "score": 46.53,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 6.19% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Investing.com India",
-    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPMVk1cmJUUGc2NU8wdjMwaU1mMlpoc0lzNW41VE5rNTFqZ0ZDVjZ2QkpRQTZqMFZqcElVaEdKYVhZU19ORkNZZElZeHNhVWpNLUVaZjJZelNBZFoxNEY0QjRQQTVyd2NtRlZmLUVsZW5OLWpSODFKdzVVa2hJWmZGSjRCTkFQank2STBfaFo5b0dJOVp1QjlCY3BMWEZuT3VaUktwaThSbFBrNm9mZTJHaWhjSk95Z0NPazcydDlpOHhUSmp0clNfSldlOFlSMWNEbWl6aXJJdV96QzVvbUd6QS0tMS1RMmct?oc=5"
-   },
-   "que_hace": "Clearway Energy, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 3,
-   "simbolo": "IREN",
-   "nombre": "IREN Limited",
-   "precio": 12.848,
-   "variacion_dia_pct": 1.57,
-   "volumen": 6460119,
-   "volumen_promedio_20d": 75429480,
-   "volumen_relativo": 0.09,
-   "sparkline": [
-    14.18,
-    13.5,
-    12.34,
-    12.65,
-    12.848
-   ],
-   "score": 45.92,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 1.57% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRURfTHhwVU5SVXVJbnFBWFhUeWwzMlU5amZORnltU1BsRF9WNm1uamVPUmk0Sk42ZTItSGRYTFBsQWdCVTlEcnFxS080aHo4dnVvcU5hWjZkUTd0U0dWZkVnR2Rod2F5bVRvWkVRbDBxeVY3dU4yN29kT3BRWEJzSERxUjh3bXZ2LTBqakwya3VtSEY5ZDg4Sl9nODZCMGM?oc=5"
-   },
-   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
-  },
-  {
-   "rango": 4,
-   "simbolo": "GNRC",
-   "nombre": "Generac Holdings Inc.",
-   "precio": 233.715,
-   "variacion_dia_pct": 3.82,
-   "volumen": 117470,
-   "volumen_promedio_20d": 874495,
-   "volumen_relativo": 0.13,
-   "sparkline": [
-    232.65,
-    228.43,
-    221.53,
-    225.12,
-    233.715
-   ],
-   "score": 41.0,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "GNRC: DOE Foreign-Equipment Rule Less Restrictive Than Feared - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcUNmSUxUOXpBUTBVUXdZTnpkTW9Mc3Zia0NHNHRXRjFtZEpOZTlRV2hBUmxvcU5MejJKSGxJYWtoQm5BZ3R0OWVSNHRwYmNDU0UyT2twN1JnQUhtQkozZFFUMXVZYjVYV2RUSlBEOXVzME1xd2tET0JtRldPcUhWcVBIc1hXak0wLTFjd2dtUW9kczFxTkxvWEdFdl9tS28?oc=5"
-   },
-   "que_hace": "Generac Holdings Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
    "simbolo": "XE",
    "nombre": "X-Energy, Inc.",
-   "precio": 10.345,
-   "variacion_dia_pct": 3.35,
-   "volumen": 571913,
-   "volumen_promedio_20d": 9465270,
-   "volumen_relativo": 0.06,
+   "precio": 10.75,
+   "variacion_dia_pct": 7.39,
+   "volumen": 7805632,
+   "volumen_promedio_20d": 9466505,
+   "volumen_relativo": 0.82,
    "sparkline": [
     9.51,
     10.39,
     9.84,
     10.01,
-    10.345
+    10.75
    ],
-   "score": 37.22,
+   "score": 50.93,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 3.35% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Investing.com India",
-    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPMVk1cmJUUGc2NU8wdjMwaU1mMlpoc0lzNW41VE5rNTFqZ0ZDVjZ2QkpRQTZqMFZqcElVaEdKYVhZU19ORkNZZElZeHNhVWpNLUVaZjJZelNBZFoxNEY0QjRQQTVyd2NtRlZmLUVsZW5OLWpSODFKdzVVa2hJWmZGSjRCTkFQank2STBfaFo5b0dJOVp1QjlCY3BMWEZuT3VaUktwaThSbFBrNm9mZTJHaWhjSk95Z0NPazcydDlpOHhUSmp0clNfSldlOFlSMWNEbWl6aXJJdV96QzVvbUd6QS0tMS1RMmct?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 7.39% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "TIKR.com",
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQN0M3UENsWGM2YVdTSDRvM09DTkdpcUNac1RxRVphSElkVkVibDhJV2tMVTMyVHJBb0o4bGZkRUVoRjFMQ2xUTTJzU0RXU1ZSRjYzT2VYcWxVenhvWERzNjVMWGgzSEp3TVBBSGNZaWxGSlNyVGprM2NvaE5zWkVqZXB4S3lLTUppT2l4emZTUHR2bURfcG9OWG9hNEZ4UDk0NEg3a05VRzV6M0cyVFdHZkNQYi1VS1Jsci1BTlNBbFJka0YwT0U3Z3ltdk5VcXdJVVNYcmJzMm1yOFZ5bi1LN0ZoQXU4WlVMY2xRcjJaczdUcVY1SlBFNWdB?oc=5"
    },
    "que_hace": "X-Energy, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
-   "simbolo": "GRAL",
-   "nombre": "GRAIL, Inc.",
-   "precio": 90.4,
-   "variacion_dia_pct": 3.31,
-   "volumen": 103686,
-   "volumen_promedio_20d": 1131745,
-   "volumen_relativo": 0.09,
+   "rango": 3,
+   "simbolo": "BEP",
+   "nombre": "Brookfield Renewable Partners L.P.",
+   "precio": 34.61,
+   "variacion_dia_pct": -3.59,
+   "volumen": 1383769,
+   "volumen_promedio_20d": 1511830,
+   "volumen_relativo": 0.92,
    "sparkline": [
-    90.335,
-    91.65,
-    86.96,
-    87.5,
-    90.4
+    36.37,
+    36.29,
+    36.46,
+    35.9,
+    34.61
    ],
-   "score": 35.48,
+   "score": 40.99,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 3.59% en la sesión, con volumen de 0.9× su promedio de 20 días.",
+    "fuente": "The Motley Fool",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPQWhIUVQyM1MwenJubmFGNmw4RFVnS1ZjdXN3QldMOXJPV3dNZWJ3TjcyRmlEdUxfTmZoN0FBZzkzd3RfTUQ3RFFiSkVOQzcxeVNraWc4c3l3RDB1aG1OZkp3dUZZWmtJX1hzSTQwODB2UWpkTWdvRE5CcW9zUHFrVXRUcHJlRGxVUnVQazcyYWc2aWN0TTQ4MlRmR1dfajFZOV96NlJ4WFl6RlA2Y0tQbQ?oc=5"
+   },
+   "que_hace": "Brookfield Renewable Partners L.P.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 4,
+   "simbolo": "VSNT",
+   "nombre": "Versant Media Group, Inc.",
+   "precio": 42.74,
+   "variacion_dia_pct": 3.74,
+   "volumen": 1762013,
+   "volumen_promedio_20d": 2079350,
+   "volumen_relativo": 0.85,
+   "sparkline": [
+    37.19,
+    39.33,
+    41.52,
+    41.2,
+    42.74
+   ],
+   "score": 40.84,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 3.31% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Simply Wall St",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdFdLNlBMQlktV2FNRVAxRWlCelMyUTJrWXBIajQwVnd4MTN0aWppZlJjWk1FT2xxM0liSFVkbkZjTjROZnhCTjd4R0QtX1R2THRORmFRNnhHaUNWSzVvZkg0M0RTTF9ReVViRUthYUU1cTZnQlRubTRlZXllczdya0RpWUZVcHpfQm9DbjM4cTU4RElBY3l4NGVkMWNqZWZ3Qkpab1FqOUdiMmpfbkQwemFtaTM4MGl6OXIxUmdiNVdNMi00bzN6Yk00SW9heHg5Z0w5S9IB2gFBVV95cUxNdGtqbEpTVzFIaEZkanlJaEswa0NwWGZ3dWxya3lZdHdKcUJFcS1PeHZDOFcxLXF0Sks5Z0NaZWpBczVNUDYzZGpXeEVCSmJUOFRzTlVmam51TWpXdHpieTQzR2pwX1I1WE05X3A2c1lfNUROZmhtR1JTdk0xcWlrd0FsbEFWNXhBWGtMT1hoSUFRNVFWbmVDdDhPODFVa2xjay1UVWxuUkRXWEU0YktmT1l5cEZvZk5rWDVnWm45a0VXUmxuR2FxQWFZMlh6dXhUY2tqQ1pmY1Nzdw?oc=5"
+    "texto": "Top Versant (VSNT) Competitors 2026 - MarketBeat",
+    "fuente": "MarketBeat",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQREZ6VlFmTk5RdEZ6alJDbzNKWG94SVhoZ1JUbDJhVlp2MmpwXzRiTDFBVXEydWZPUm11SnRBeU5nNEZMdVV3RjdrbGdjSGF3bzFvZmJpOGdiUTluRGIwYThKOEpoU0lKWVNaR0dMbFNfOWs5RHJiUWdXamxWNGhuRA?oc=5"
    },
-   "que_hace": "GRAIL, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Versant Media Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "FIVE",
+   "nombre": "Five Below, Inc.",
+   "precio": 171.35,
+   "variacion_dia_pct": -2.73,
+   "volumen": 1330328,
+   "volumen_promedio_20d": 1620970,
+   "volumen_relativo": 0.82,
+   "sparkline": [
+    195.02,
+    182.93,
+    175.45,
+    176.16,
+    171.35
+   ],
+   "score": 37.79,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 2.73% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZ1FjcXczY0lwaUNZTW9kTS1oMGRFR2pUVzNaZXhWWFJDNmJXZGxZbEVVaEh0c3RDcE14YXpweUpfZnlEQ3BPdjJ1VXg5bUxEWTVRSjJKS056ZjJmb1JqMkJnSnkycGdGZzNfOE9ZdGJoMXEwMTZaU3hyUHFVUXBpMEIzcHgzS1BsSFIzN0tfaEdEdmdLeVM4VGJn?oc=5"
+   },
+   "que_hace": "Five Below, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 6,
+   "simbolo": "AXON",
+   "nombre": "Axon Enterprise, Inc.",
+   "precio": 440.53,
+   "variacion_dia_pct": 3.92,
+   "volumen": 769543,
+   "volumen_promedio_20d": 1503450,
+   "volumen_relativo": 0.51,
+   "sparkline": [
+    440.81,
+    445.76,
+    431.99,
+    423.93,
+    440.53
+   ],
+   "score": 30.61,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.92% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "fuente": "TIKR.com",
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQN0M3UENsWGM2YVdTSDRvM09DTkdpcUNac1RxRVphSElkVkVibDhJV2tMVTMyVHJBb0o4bGZkRUVoRjFMQ2xUTTJzU0RXU1ZSRjYzT2VYcWxVenhvWERzNjVMWGgzSEp3TVBBSGNZaWxGSlNyVGprM2NvaE5zWkVqZXB4S3lLTUppT2l4emZTUHR2bURfcG9OWG9hNEZ4UDk0NEg3a05VRzV6M0cyVFdHZkNQYi1VS1Jsci1BTlNBbFJka0YwT0U3Z3ltdk5VcXdJVVNYcmJzMm1yOFZ5bi1LN0ZoQXU4WlVMY2xRcjJaczdUcVY1SlBFNWdB?oc=5"
+   },
+   "que_hace": "Axon Enterprise, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 7,
-   "simbolo": "U",
-   "nombre": "Unity Software Inc.",
-   "precio": 53.07,
-   "variacion_dia_pct": 3.29,
-   "volumen": 476324,
-   "volumen_promedio_20d": 9892205,
-   "volumen_relativo": 0.05,
+   "simbolo": "TER",
+   "nombre": "Teradyne, Inc.",
+   "precio": 220.35,
+   "variacion_dia_pct": -2.67,
+   "volumen": 1307142,
+   "volumen_promedio_20d": 3295355,
+   "volumen_relativo": 0.4,
    "sparkline": [
-    49.94,
-    54.13,
-    51.5,
-    51.38,
-    53.07
+    245.48,
+    244.31,
+    223.92,
+    226.39,
+    220.35
    ],
-   "score": 34.51,
+   "score": 26.8,
    "listas": [
-    "day_gainers"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 3.29% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Simply Wall St",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdnB2S08zMG96RXNaTHlRUkxOUmdhaGRTZ1BvcXNzNF9HaW1tM19IUlR4WERUdFBSdXZ5aXhlOHdxOUk5bGRjcGprMWNiZGowRWVSbzlEOHpocDNEamNLdW04RVhIQUtUTWQ1OW9BeTIyN2h5NjRBSzM1TXNjV0Nob2l6OU54NEtpOXJmNWhScmkwVEdWeXhjV19oTjNDWEZVS0dUa2tPalEyVlBpNXY3OTNvWmFXMDhWREhKRTY5NTNJYk91Yzkw0gHMAUFVX3lxTE5CTVVybmhZaTBaUUt4SjJnWkprNVBGV0o3WUZkcHo5OHVCX2loMnN4bmxOMkV1LWN2OU92aVhjejA4YVE5a0JvTlJqaW5sVkgzTHRzUGlwc1pINWRHdy1hbk45V1JSemt5OTJsdnY1WHpVbVltTmJxcHFxVlBvR1FReXl6cmt3RGdZa1FQTDRfdUxBbUZfWElFa2dPbVdScFQwcmFRcjVNQ09LUURMcEtFLVpteFFSU1NLMnBMYUpaZGNxWDlranh2eG8wMA?oc=5"
+    "texto": "Teradyne Expands Memory Test Portfolio: Can it Beat KLAC & COHU? - TradingView",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZWJ1bVhmRWtnVzlpYk1zcVFUUjBHTW56aERLckJXN3FiWkVieWxZUzBqWm41ZHpPQ3hpOWpxTXBqQUFtMUhHNmpmVUtPMGFZdG1Kb19McE9YVXZkelJaRlZJTmUtVnpadi1WSDduTGx4SEI0VW11bHhmLU5qd1hVMXZZWnJscGN6WnpoWEtIWURlSlJUYVdUeXBUR21xWmI2dmhmVm02Q05UaEM1Z1BocmQtemdkb0E?oc=5"
    },
-   "que_hace": "Unity Software Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Teradyne, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 8,
-   "simbolo": "YOU",
-   "nombre": "Clear Secure, Inc.",
-   "precio": 54.565,
-   "variacion_dia_pct": 3.05,
-   "volumen": 40084,
-   "volumen_promedio_20d": 1922700,
-   "volumen_relativo": 0.02,
+   "simbolo": "CRDO",
+   "nombre": "Credo Technology Group Holding Ltd",
+   "precio": 94.15,
+   "variacion_dia_pct": -2.93,
+   "volumen": 2671347,
+   "volumen_promedio_20d": 8806995,
+   "volumen_relativo": 0.3,
    "sparkline": [
-    54.87,
-    57.14,
-    56.28,
-    52.95,
-    54.565
+    102.41,
+    100.83,
+    93.31,
+    96.99,
+    94.15
    ],
-   "score": 15.57,
+   "score": 25.26,
    "listas": [
-    "day_gainers"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.05% en la sesión, con volumen de 0.0× su promedio de 20 días.",
+    "texto": "What Makes Credo Technology (CRDO) a Compelling Opportunity? - Yahoo Finance",
     "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRW1BdnZ6ZGdmUG4yZkptT3NvTnRYaWtrT0t5cklVVGNQTDREeGhLQlVCMFF3bmtmTEZzbmszaE5GOHFrbktZU3BOX01hRVRYbFp4blQ3cVpwazZJZVBKeXFSMkx5Wm9ZSl9uZF9pWVp5OVc2bjJBNXFSSlp5RjgtVzBUQmN5M0tTNTJzajNQc1U3S1dKSmlOUUdWOE8?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLTZQX2d0QVh4a0pCeS1NZFdrMWRiSk5OTDRXYndYbHk3eXZ2ZWMxbmxGOVdRbE1WVmxrMXduOVptR3ZzcVBQd0ZOV25aRGZtYkxpWmR1QTVnbks3ZzFIdllablNEWXNHTDJMT2ZTY3JyT1VtU0IwVHptRW5HSmVhQWttRDZsYXVVZ2lKM2kwTnBDd0FXV1Bvb3BSNGNTNmZVbF9RVmpR?oc=5"
    },
-   "que_hace": "Clear Secure, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Credo Technology Group Holding Ltd: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
