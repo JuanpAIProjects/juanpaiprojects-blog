@@ -248,7 +248,7 @@ def sec_seguimientos(d):
         for marca in ('traer("seguimientos.json")', 'traer("en-desarrollo.json")', "ed.seguimiento", "lineaDe("):
             if marca in cuerpo:
                 defs.append(f"seguimientos: pintarMosaico volvió a pintar seguimiento ({marca}) — su casa es la sección #seguimiento, no el mosaico")
-        if "function pintarSeguimiento" not in mj:
+        if "function pintarSeguimientoPortada" not in mj:
             defs.append("seguimientos: no existe pintarSeguimiento en main.js — la sección propia quedó sin pintor")
         html = (RAIZ / "index.html").read_text(encoding="utf-8", errors="replace")
         ps = html.find('id="seguimiento"')

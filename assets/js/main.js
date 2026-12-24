@@ -685,7 +685,7 @@
   // sigue vigente (nació hoy/ayer, vence en el futuro, o su
   // historia se movió en los últimos 7 días); el vencido sin
   // cierre no se pinta y la puerta --seguimientos lo nombra.
-  function pintarSeguimiento(posts) {
+  function pintarSeguimientoPortada(posts) {
     var seccion = document.getElementById("seguimiento");
     if (!seccion || !Array.isArray(posts)) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
@@ -812,7 +812,7 @@
       }
       // 2) Los hilos en seguimiento YA NO se pintan aquí (24 dic
       // 2026, decisión de Juanpa): tienen su propia sección
-      // «En seguimiento» en la portada (pintarSeguimiento), un solo
+      // «En seguimiento» en la portada (pintarSeguimientoPortada), un solo
       // lugar donde converge todo el seguimiento, sin tarjetas
       // sueltas entre las noticias del día.
       // 3) Antes de la apertura de hoy: tarjeta tipográfica (no tiene imagen
@@ -834,7 +834,7 @@
         }
       });
       // 4) Las historias abiertas de días pasados tampoco van
-      // aquí: viven en la sección «En seguimiento» (pintarSeguimiento).
+      // aquí: viven en la sección «En seguimiento» (pintarSeguimientoPortada).
       // El sello #mosaico-sello NO se escribe aquí (16 dic 2026,
       // video de Juanpa): pertenece al escritorio «Hoy en…» y su
       // ÚNICO pintor es pintarDesdeTemasHoy, desde el «generado»
@@ -3355,7 +3355,7 @@
           // post del día y el exprés); el análisis, el módulo
           // rotante, los rieles y la racha se pintan de la misma
           // carga de posts.json.
-          pintaSeguro("pintarRio", function () { pintarRio(posts); }); pintaSeguro("pintarPasoAsi", function () { pintarPasoAsi(posts); }); pintaSeguro("pintarMosaico", function () { pintarMosaico(posts); }); pintaSeguro("pintarSeguimiento", function () { pintarSeguimiento(posts); }); pintaSeguro("pintarEscritorioTemas", function () { pintarEscritorioTemas(posts); }); pintaSeguro("pintarLoDeAyer", function () { pintarLoDeAyer(posts); }); pintaSeguro("pintarDelAutorInicio", function () { pintarDelAutorInicio(posts); }); pintaSeguro("pintarAnalisis", function () { pintarAnalisis(posts); }); pintaSeguro("pintarModulo", function () { pintarModulo(); }); pintaSeguro("pintarRieles", function () { pintarRieles(posts); }); pintaSeguro("pintarVitrina", function () { pintarVitrina(posts); }); pintaSeguro("pintarRacha", function () { pintarRacha(posts); }); pintaSeguro("pintarAplicable", function () { pintarAplicable(posts); });
+          pintaSeguro("pintarRio", function () { pintarRio(posts); }); pintaSeguro("pintarPasoAsi", function () { pintarPasoAsi(posts); }); pintaSeguro("pintarMosaico", function () { pintarMosaico(posts); }); pintaSeguro("pintarSeguimientoPortada", function () { pintarSeguimientoPortada(posts); }); pintaSeguro("pintarEscritorioTemas", function () { pintarEscritorioTemas(posts); }); pintaSeguro("pintarLoDeAyer", function () { pintarLoDeAyer(posts); }); pintaSeguro("pintarDelAutorInicio", function () { pintarDelAutorInicio(posts); }); pintaSeguro("pintarAnalisis", function () { pintarAnalisis(posts); }); pintaSeguro("pintarModulo", function () { pintarModulo(); }); pintaSeguro("pintarRieles", function () { pintarRieles(posts); }); pintaSeguro("pintarVitrina", function () { pintarVitrina(posts); }); pintaSeguro("pintarRacha", function () { pintarRacha(posts); }); pintaSeguro("pintarAplicable", function () { pintarAplicable(posts); });
         }
         if (hayArchivo) pintarArchivo(posts);
         if (hayPasoAsi) pintarPasoAsiArchivo(posts);
