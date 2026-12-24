@@ -1,282 +1,282 @@
 {
- "generado": "2026-12-23",
- "hora": "14:10",
+ "generado": "2026-12-24",
+ "hora": "03:16",
  "sesion": "2026-12-23",
- "mercadosCerrados": false,
- "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-23",
+ "mercadosCerrados": true,
+ "rotulo": "Última sesión cerrada: 2026-12-23",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 60 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 26 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "QBTS",
-   "nombre": "D-Wave Quantum Inc.",
-   "precio": 8.995,
-   "variacion_dia_pct": -14.25,
-   "volumen": 9885861,
-   "volumen_promedio_20d": 22759510,
-   "volumen_relativo": 0.43,
+   "simbolo": "MP",
+   "nombre": "MP Materials Corp.",
+   "precio": 40.08,
+   "variacion_dia_pct": -1.84,
+   "volumen": 48862300,
+   "volumen_promedio_20d": 8306350,
+   "volumen_relativo": 5.88,
    "sparkline": [
-    8.69,
-    9.32,
-    10.42,
-    10.49,
-    8.995
+    33.2,
+    35.11,
+    35.83,
+    40.83,
+    40.08
    ],
-   "score": 44.39,
+   "score": 63.36,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "D-Wave's $15 Million Quantum Breakthrough Still Leaves One Big Question - MarketBeat",
-    "fuente": "MarketBeat",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOOUVMdjhLX1FEdnA5cnoyUnFuSUt2cjhVNXJUQ3lkeFJKMlotUGZrNUJ6TUR4aTBlSjBuUklqN3VseW5Wd2ZwTmpDR1haX2dCN2hlV0VOWG1iR0t1YlJwZkZwbUhNb0FUV3QxY0g2eXd3Q2taUGtwMHUtTkJSZ0ExZWpqXzNyZHhxSVNxZ1BNWkEzb2NDdlU4clIzZlpEWXJyRXRlRVgwQ25Odw?oc=5"
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 1.84% en la sesión, con volumen de 5.9× su promedio de 20 días.",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObVRleXc4RTJ3ODJrSWUxQWhETnc3WV9HSUlJamRRcVN2aWktemZMTWFQdURxSFQtZC1PNFJFbEdfaUNiSnpxdzF3TFhrQ0QtQ3VhbGltTUhkbnVqN0Q2RnFpLUN2d1VWN0dDXzlockR1cHQ5UzhfcVh4c3drTmM5M3Bxd0ZyWDRCbERfMEpzcGZJYXZodFpnc250OE4?oc=5"
    },
-   "que_hace": "D-Wave Quantum Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "MP Materials Corp.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "STLA",
-   "nombre": "Stellantis N.V.",
-   "precio": 3.155,
-   "variacion_dia_pct": 2.1,
-   "volumen": 43770616,
-   "volumen_promedio_20d": 52223565,
-   "volumen_relativo": 0.84,
+   "simbolo": "AGLT",
+   "nombre": "Agility Robotics, Inc.",
+   "precio": 14.54,
+   "variacion_dia_pct": -8.09,
+   "volumen": 9827900,
+   "volumen_promedio_20d": 5004915,
+   "volumen_relativo": 1.96,
    "sparkline": [
-    2.73,
-    2.82,
-    2.87,
-    3.09,
-    3.155
+    12.73,
+    13.49,
+    16.17,
+    15.82,
+    14.54
    ],
-   "score": 42.58,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 2.10% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "www.marketscreener.com",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWkUtZG1PY2pXWlZuQi1SNVhnOVp4LVdmMElUa0tIVlN0V053aHBTMjQyNDdFRGwtVGdkcjZLampoNlF2cE81Y3RiWndIM3FPRTFlTlkxaWNGS2NBSlotRFBTLUNNRjBkMmlnRVlBaTczRFdOLUoySDJxX2FqbE43bHp4YXVwTlRJSzBDTi1Ea2REWklxTTNnejZsSXdsN1dXWERjeEQ1WlZhRDlER2Y1TDRRZVV5OFZ2ekVER0QzYVJlWkhIVjBz?oc=5"
-   },
-   "que_hace": "Stellantis N.V.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 3,
-   "simbolo": "INTC",
-   "nombre": "Intel Corporation",
-   "precio": 57.255,
-   "variacion_dia_pct": -3.29,
-   "volumen": 40602384,
-   "volumen_promedio_20d": 104041810,
-   "volumen_relativo": 0.39,
-   "sparkline": [
-    53.65,
-    58.59,
-    58.8,
-    59.2,
-    57.255
-   ],
-   "score": 35.31,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 3.29% en la sesión, con volumen de 0.4× su promedio de 20 días.",
-    "fuente": "TipRanks",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPd1pMUzFEdW9KRWh2V3hRVGtiQnYzUFF4QVFqSVUtX0N3YnpLUHYyUVhNZUlLTzM2MnUweU0ybVdCNUVYNGhNbU1ZX2owOXRWMUJfSzd2dDlIazE2N3JsODBLemVKSVFfdEZaeDhUR19hMS01Mm5oUnhtR0RVY3NGYzQyYS02U2loem9ydDZnUVgzdw?oc=5"
-   },
-   "que_hace": "Intel Corporation: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 4,
-   "simbolo": "NU",
-   "nombre": "Nu Holdings Ltd.",
-   "precio": 13.26,
-   "variacion_dia_pct": 3.03,
-   "volumen": 22792470,
-   "volumen_promedio_20d": 58825170,
-   "volumen_relativo": 0.39,
-   "sparkline": [
-    12.32,
-    12.64,
-    12.76,
-    12.87,
-    13.26
-   ],
-   "score": 33.02,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 3.03% en la sesión, con volumen de 0.4× su promedio de 20 días.",
-    "fuente": "Invezz",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSkdDSDlKU2JRWHVqVFZ3dXVBR1ExU0tTak8zZzhyX3VnTzN5MXA3cTBhVERFTmJ0dDBneE8tLXJmYk55NlluXy1IV0lhYnh1VkI4Ql8zYWJ3R2VWMDRxdkJwQnNSRzQ0VVRiVUVnWG9wRTJ3MXg4Tk5YcnJiZEtnT1loRDhhWVRWQjVwSTJpdmtJSlQzMUhPYXlLRVJaNHZGcEdsSHRSbWVKQmRNNmc?oc=5"
-   },
-   "que_hace": "Nu Holdings Ltd.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
-   "simbolo": "SEZL",
-   "nombre": "Sezzle Inc.",
-   "precio": 142.52,
-   "variacion_dia_pct": -5.08,
-   "volumen": 393098,
-   "volumen_promedio_20d": 572950,
-   "volumen_relativo": 0.69,
-   "sparkline": [
-    146.98,
-    153.44,
-    160.45,
-    150.15,
-    142.52
-   ],
-   "score": 27.72,
+   "score": 57.92,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 5.08% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "International Business Times Australia",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE94TlN4OVUtczlMRm1vbGVGanNZZXQtU01BX3VzYk1fNzBxSU02NVUzbDcxN3ljaEI5UzJZT2IycW5ndFNGdUVHU3k3dzZpdzFwRTMtSW9OS0FoMFVaUFliVFZRUzZ6dkJHTzBNYW1vRUxVdlRiUXFZ?oc=5"
+    "texto": "Agility Robotics' General Counsel Anastasia Lang Awarded 161,504 RSUs Under 2026 Incentive Plan - Kalkine Media",
+    "fuente": "Kalkine Media",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQd0pCd0dfWExudmNBV3N1OXJhUm1oUlpYTnlfTjlUUmtzd3VDQ21RUzVDZlgxMGpxanRVRHZNOTE0YmZTYzd1VThfcjBZN052WlZiYjNRUFNYWElKMWQ1dEdMR3ZJZ3pXcU9OVWlsNVF1dGx5WGtxc3I0c2lXVjZmV0stMXdMZU55R01YZ21ZVW85QjZkQjFMdDd0aHlGcWQ4MmhsOGFwS0hjQ3VMdHd3dk5QYUxScDVWZktHenJVd1JFQzdHcjhhVEVqUEw1OXo4c3JVai1Lbw?oc=5"
    },
-   "que_hace": "Sezzle Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Agility Robotics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
-   "simbolo": "WING",
-   "nombre": "Wingstop Inc.",
-   "precio": 159.54,
-   "variacion_dia_pct": 3.04,
-   "volumen": 542065,
-   "volumen_promedio_20d": 870590,
-   "volumen_relativo": 0.62,
+   "rango": 3,
+   "simbolo": "APLD",
+   "nombre": "Applied Digital Corporation",
+   "precio": 11.58,
+   "variacion_dia_pct": 8.43,
+   "volumen": 23621500,
+   "volumen_promedio_20d": 28603900,
+   "volumen_relativo": 0.83,
    "sparkline": [
-    149.08,
-    150.9,
-    157.33,
-    154.83,
-    159.54
+    11.58,
+    12.27,
+    11.38,
+    10.68,
+    11.58
    ],
-   "score": 25.26,
+   "score": 49.1,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 3.04% en la sesión, con volumen de 0.6× su promedio de 20 días.",
+    "texto": "AMTD Digital Sets 1-for-200 Reverse ADS Split Equivalent - StockTitan",
+    "fuente": "StockTitan",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTkFvMzNCRHFOdDBUM29SZEVuWWtDVDN2T3k3elN4VFRPcU5xZ2pEbkxyZzBkTkt3dTdKX2FMWW5ib2dRSkdma2RzODdfcHR0cy1jUkViS0V1M3FCRHZWTDZNY1JzbXJscmhlc3FCNTNjeUppLWtWWXp0dWUycDJNVk9nS2RTZXJnWlhrcWxuYXU1c2Iy?oc=5"
+   },
+   "que_hace": "Applied Digital Corporation: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 4,
+   "simbolo": "ABVX",
+   "nombre": "ABIVAX Société Anonyme",
+   "precio": 81.85,
+   "variacion_dia_pct": 7.75,
+   "volumen": 1535200,
+   "volumen_promedio_20d": 1334655,
+   "volumen_relativo": 1.15,
+   "sparkline": [
+    79.27,
+    77.05,
+    76.04,
+    75.96,
+    81.85
+   ],
+   "score": 43.78,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 7.75% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "fuente": "Quantisnow",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTU1lT09lVzNFU3FBZlNjSWtPaGU1Q2VHbEszaTRTWmFwd2JjcG0yb2FtdTJYaUtuS0ZMYjFHVy1OQThsejFrM2tLSGtPUmpfRkVPeTZHVnFuSEhlMV9sSTBZZ0x6V3JISGpPeXFMUUdZS2I0T0RuZVR1REpaQm12R0VRdlBUTDJjZi0yN3JWb1A1TUNKMkFoSXBQeW5vZUtMalgyV0Z3?oc=5"
+   },
+   "que_hace": "ABIVAX Société Anonyme: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "NVDA",
+   "nombre": "NVIDIA Corporation",
+   "precio": 140.81,
+   "variacion_dia_pct": 4.36,
+   "volumen": 198289500,
+   "volumen_promedio_20d": 284991840,
+   "volumen_relativo": 0.7,
+   "sparkline": [
+    137.77,
+    141.22,
+    141.44,
+    134.93,
+    140.81
+   ],
+   "score": 43.25,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Reportó resultados por encima de lo que esperaba el mercado. Sube 4.36% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYURNSmdBT2NJU2UzUW9pdEFfc2tTWkpLanJYQlZ1WTdmdXNNejJfc1RjRWRjX0ktOFpiUjYxODdHbWg1S18ydmg4c0w0cFlRenlOQnZPbG9YeG56c0JlRldieWk0WVRZRGZCZURaVTRjdUVTczB0Y0sxbnE4cDNubkRoVEtzNk1tVEFuOWpGYVJjMDA?oc=5"
+   },
+   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
+  },
+  {
+   "rango": 6,
+   "simbolo": "SMCI",
+   "nombre": "Super Micro Computer, Inc.",
+   "precio": 27.4,
+   "variacion_dia_pct": 5.47,
+   "volumen": 23001700,
+   "volumen_promedio_20d": 32661305,
+   "volumen_relativo": 0.7,
+   "sparkline": [
+    25.44,
+    26.06,
+    26.45,
+    25.98,
+    27.4
+   ],
+   "score": 39.38,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Recortó su guía de resultados y la acción lo resintió en la sesión. Sube 5.47% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "TIKR.com",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWXVWaEp2aTZpR0djclJNTnlwS0FOeE1TSzQ1akFaREVXUlQwSXVPM0c4LUZTVzhPRGFaUkp5MGdwN0N4WGdhTVd5VWFHMGoxSEFDMlhSWmg2ZWxUb1IyUkxjRHNkd1NQRExDNk5EcDI0Y1dHMjA2UzEtQU1TY242NnNIeDZNS1QtMzhTaXNYWjZzRzBhOVl0WkJRVDBjV0hPbkRWU2RB?oc=5"
+   },
+   "que_hace": "Arma servidores completos para centros de datos de IA con chips de NVIDIA y otros."
+  },
+  {
+   "rango": 7,
+   "simbolo": "FTAI",
+   "nombre": "FTAI Aviation Ltd.",
+   "precio": 199.61,
+   "variacion_dia_pct": 5.18,
+   "volumen": 1721000,
+   "volumen_promedio_20d": 1388190,
+   "volumen_relativo": 1.24,
+   "sparkline": [
+    183.51,
+    190.84,
+    194.23,
+    189.78,
+    199.61
+   ],
+   "score": 38.96,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 5.18% en la sesión, con volumen de 1.2× su promedio de 20 días.",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUWQ1X0gtbHpielprbTBIdU5TMlpYVnAwZG0wT0JocWV3SmRQZkU0ZHFxMHdfMGdyUmpZMG5BZFZhZS1tYUU0bDROd21qU3BqSUJINFhKVGdRbFhvclZPRkMzSEhTdUUtaWhMTjExblpzcjN0NHk3b0oxZTZjRnJ3eUVLc2FfNFZJNjlfVk9HeFJ2UQ?oc=5"
+   },
+   "que_hace": "FTAI Aviation Ltd.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "YOU",
+   "nombre": "Clear Secure, Inc.",
+   "precio": 52.95,
+   "variacion_dia_pct": -5.92,
+   "volumen": 1977500,
+   "volumen_promedio_20d": 1905975,
+   "volumen_relativo": 1.04,
+   "sparkline": [
+    52.22,
+    54.87,
+    57.14,
+    56.28,
+    52.95
+   ],
+   "score": 38.66,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 5.92% en la sesión, con volumen de 1.0× su promedio de 20 días.",
+    "fuente": "Barchart.com",
+    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPSGNKbUlsNE5SOFktSGY1a090eFdaOWw1bmRLZ1M4T1pzSElLVXBINm4tc1lHTDVkdVpCVlc3V2ZROTNYbVRITEtJNXpNa0taRHppS3lMZ1J2QXEzVXA4eHJtc1hPaEJ3aTVfcURxbDJBbVd6TGVMY2FLVWtDMFhrb01MZjF5b3FCemVLMFI5RXlTWTdhSDVZbDNzRDh2aUsyLWZ4bl92TFNsS09kVFl4R0RsRUVLTmZuR1BtUzJRTlROYmVaMnNJVTBGNHJpOTJqdGJuRUUxcHpjSi1LSzBZbHl2T0hPMlJVcnhmM3k3RnlTQQ?oc=5"
+   },
+   "que_hace": "Clear Secure, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 9,
+   "simbolo": "WING",
+   "nombre": "Wingstop Inc.",
+   "precio": 161.46,
+   "variacion_dia_pct": 7.15,
+   "volumen": 877900,
+   "volumen_promedio_20d": 874880,
+   "volumen_relativo": 1.0,
+   "sparkline": [
+    150.9,
+    157.33,
+    154.83,
+    150.68,
+    161.46
+   ],
+   "score": 38.61,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 7.15% en la sesión, con volumen de 1.0× su promedio de 20 días.",
     "fuente": "Seeking Alpha",
     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU3pCa3hUbnQyZzc0NVJsWVJ4ckp4MjhVQ0pmd25VWERLQ2F0ek40TzVBSzQ5WkNiQ1pjX1pwOFAzekdCWGpKVHR0UzBPWjBaS0Yyc3doU0Zac3lXY3FTanhEZlpRbUxKLUJRdjREM2V6LU5lNzNXWFJOOTR2MGxnbDE2MW92YjdteEJOdms2c05fU2dGeU1WbFVyYUV4SFFEV3YyLURTeWJJN0ZtSGJnY29BRzlYODNMMFE?oc=5"
    },
    "que_hace": "Wingstop Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 7,
-   "simbolo": "BKD",
-   "nombre": "Brookdale Senior Living Inc.",
-   "precio": 10.735,
-   "variacion_dia_pct": 2.34,
-   "volumen": 2092649,
-   "volumen_promedio_20d": 5597210,
-   "volumen_relativo": 0.37,
-   "sparkline": [
-    9.47,
-    9.7,
-    10.28,
-    10.49,
-    10.735
-   ],
-   "score": 23.42,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Sube 2.34% en la sesión, con volumen de 0.4× su promedio de 20 días.",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQUUZ6QmN6VXUyU250RjhvbjVnRUtiZ01RaktGcl9YTzE2RUhkVGljNkp6cFdhTHBNbzNGaWhZRjJrYnFLcmhpc3NCdURyOURmS3E4XzJ2VzBYenFlOXNEeURzT2swSFZBRXNfWGhocE9zazM3TzRPNjJOc0huemNyNDRGeVJGeFNTVDNDZ21WZ2tSem5hdXRiTW5sZGZxNF85OXJGaHJWZFVtWDI1N21zRllBdHIwQU5vdlNJMlFB?oc=5"
-   },
-   "que_hace": "Brookdale Senior Living Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 8,
-   "simbolo": "LYCA",
-   "nombre": "Lycia Therapeutics, Inc.",
-   "precio": 42.67,
-   "variacion_dia_pct": -5.41,
-   "volumen": 191215,
-   "volumen_promedio_20d": 660555,
-   "volumen_relativo": 0.29,
-   "sparkline": [
-    45.19,
-    46.03,
-    46.82,
-    45.11,
-    42.67
-   ],
-   "score": 16.12,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Cae 5.41% en la sesión, con volumen de 0.3× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdlA1dktGZkQyTjNza2M5OXM4N2ljRkhaQ3YwY3FZMzlid1NIcFVsYXY2Y3BkYzZPbnVMRWhGZ0VhdzhkT1VVRlluc3F3QnA2YmJnbTdKWGt6dC1ITUx3Zm1FbURtdy13V0dIbFRJdjdPcVV2RGxaeE43R1BndlU3QVhhTjUzckQ4cFhQNXdaVmZCcjVrRWs1Tnp3ejdzTVZkTFpxYTlJLW9LWXRvS2FUUG5ZX3RIQQ?oc=5"
-   },
-   "que_hace": "Lycia Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 9,
+   "rango": 10,
    "simbolo": "VERA",
    "nombre": "Vera Therapeutics, Inc.",
-   "precio": 29.85,
-   "variacion_dia_pct": 0.88,
-   "volumen": 474656,
-   "volumen_promedio_20d": 1494310,
-   "volumen_relativo": 0.32,
+   "precio": 30.46,
+   "variacion_dia_pct": 7.63,
+   "volumen": 1123600,
+   "volumen_promedio_20d": 1483865,
+   "volumen_relativo": 0.76,
    "sparkline": [
-    30.52,
     31.04,
     30.11,
     29.59,
-    29.85
+    28.3,
+    30.46
    ],
-   "score": 15.01,
+   "score": 36.6,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 0.88% en la sesión, con volumen de 0.3× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdlA1dktGZkQyTjNza2M5OXM4N2ljRkhaQ3YwY3FZMzlid1NIcFVsYXY2Y3BkYzZPbnVMRWhGZ0VhdzhkT1VVRlluc3F3QnA2YmJnbTdKWGt6dC1ITUx3Zm1FbURtdy13V0dIbFRJdjdPcVV2RGxaeE43R1BndlU3QVhhTjUzckQ4cFhQNXdaVmZCcjVrRWs1Tnp3ejdzTVZkTFpxYTlJLW9LWXRvS2FUUG5ZX3RIQQ?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 7.63% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "Investing.com",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOakZoOUZRN0RmaXp4V1hqR2ZaRFpVMEVPaEFmLTJHSElabG5FTktGXzJTMWxZcV83UkZTdEJSSDZuaXNMckkwa0lMRkp1azdCeW1CS0l1dEFQN0xERlB3eWFIM3ZPd3AzeDFKeklpSHpZS05aMWRTVnFWYWl0VUo0NDB0dDBCeExfTGZuYUxQSHVGZXBiVmFKMWxtWF9EYXBRZGs0LUViZ0V0VmhxTUpzM0NIWS03V1Q4VU0yalhYSHhfbzd6Y1JaSktSSjQ?oc=5"
    },
    "que_hace": "Vera Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 10,
-   "simbolo": "AGX",
-   "nombre": "Argan, Inc.",
-   "precio": 383.99,
-   "variacion_dia_pct": 0.98,
-   "volumen": 106644,
-   "volumen_promedio_20d": 308200,
-   "volumen_relativo": 0.35,
-   "sparkline": [
-    327.36,
-    347.33,
-    357.69,
-    380.25,
-    383.99
-   ],
-   "score": 10.98,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 0.98% en la sesión, con volumen de 0.3× su promedio de 20 días.",
-    "fuente": "Idéal Investisseur",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNV2JOSS1DaGhyUnVPNDRhcEFla0V5T0dFempzcFpfaWJIQ0p5VjQ1QjBrNEIzMVE0dEk0UHBmXzVlaUY4SzJ6d1BvSm1Wcm9tMi1QeENlcjJaclcxY2M3SWwyTkNKWTFISFduay05YU1Mcy16UmdqRHdKUW1Mc2NSWDNMaFg1NWpuZVFCNkFJNWRTb2FMMlJCR1JNUzdSMXBfM0FKWXBmUHlqd3M3VXlrczdNN0tyZG5WZl9r?oc=5"
-   },
-   "que_hace": "Argan, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
