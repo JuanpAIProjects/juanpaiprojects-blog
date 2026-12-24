@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T10:22:23.865923-06:00",
+ "actualizado": "2026-12-24T12:53:58.265670-06:00",
  "hoy": "2026-12-24",
  "superficies": {
   "en-vivo": {
@@ -23,17 +23,16 @@
   "frescura-visible": {
    "estado": "FALLO",
    "fecha": "2026-12-24",
-   "detalle": "--estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - mercados: sello 09:41 vencido en plena sesión (41 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «La ley de chips espera la firma de Trump» — no puede pintarse; su dueño le pone vence o lo cierra ·  - seguimientos: historia abierta abandonada «2026-11-17-nvidia-primer-reporte-sin-huang» (última actualización 2026-11-23); su dueño debe cerrarla o moverla ·  -"
+   "detalle": " - movedores: el destacado marca +4.8% y el #1 de la lista marca 15.96% — no salieron del mismo dataset ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Decisión de la Fed del 27 de enero de 2027 (alza de 25 pb)» — no puede pintarse; su dueño le pone vence o lo cierra ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Veredicto de la ventana de Santa Claus contra la vara 7,378.44» — no puede pintarse; su dueño le pone vence o lo cierra ·  - seguimientos: h"
   },
   "mi-radar": {
    "estado": "OK",
    "parejas": {
     "activas": 6,
-    "con_hoy": 1,
+    "con_hoy": 2,
     "sin_novedades_hoy": [
      "puebla::automotriz",
      "san-pedro-cholula::mineria",
-     "puebla::ent:volkswagen",
      "ent:volkswagen",
      "ent:tata"
     ],
@@ -44,12 +43,14 @@
  "fallos": [
   "frescura-visible"
  ],
- "acciones": [],
+ "acciones": [
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)"
+ ],
  "despachos": {
   "en-vivo": "2026-12-24T07:50:42.836558-06:00",
   "hoy-en": "2026-12-24T00:31:04.075179-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
   "mi-radar": "2026-12-24T07:50:42.836558-06:00",
-  "mercados": "2026-12-24T09:40:44.117048-06:00"
+  "mercados": "2026-12-24T12:53:58.265670-06:00"
  }
 }
