@@ -185,6 +185,14 @@
    "puerta": "generar-reto-juego.py completa la ronda hasta 3 con preguntas_idolos(): indicadores de ÍDOLOS EN VIVO del mismo día (idolos-vivo.json con fecha de hoy y tarjetas LEÍDA, fuente nombrada); sin lectura de hoy, la pregunta no nace — ejercido local con los archivos reales del 24 dic: ronda de 3 y check-reto-juego en verde, y en la corrida real con reto-salud en OK",
    "recibo": ".github/reto-salud.json con estado OK y fecha del día",
    "vigencia_horas": 24
+  },
+  {
+   "n": 25,
+   "fecha": "2026-12-24",
+   "falla": "Dos contenidos nacidos contra una vara ya jubilada dejaban roja cada corrida de Superficies vía la Falla visible: la ficha idolos-en-vivo de conoce-funciones.json traía la jerga interna «corrida» en su guía (PUERTA CONOCE reprobaba en cada regeneración) y los 4 posts del 23 dic traían el kicker con prefijo de casa «JUANPERIODICO · …» que la v4.1 (un nombre, una vez) había jubilado el mismo 23 (check-formato-editorial --universal reprobaba)",
+   "puerta": "producir-conoce.py (lista de palabras prohibidas en público y guía) y check-formato-editorial --universal, ambos ya en la corrida y nombrados por la Falla visible; la corrección va en la FUENTE (manifiesto y posts), no en la puerta — ejercido local: PUERTA CONOCE regenera 39 tarjetas/entradas y el universal queda en 0 hallazgos",
+   "recibo": "conclusión success de Superficies editoriales vivas leída por API de Actions",
+   "vigencia_horas": 24
   }
  ]
 }
