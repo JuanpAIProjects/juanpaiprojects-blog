@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T07:50:42.836558-06:00",
+ "actualizado": "2026-12-24T08:08:10.412451-06:00",
  "hoy": "2026-12-24",
  "superficies": {
   "en-vivo": {
@@ -19,21 +19,28 @@
   "heroe-cita": {
    "estado": "OK",
    "fecha": "2026-12-24",
-   "detalle": "cita de las 12:00 vigente o ya sin afirmación en futuro"
+   "detalle": "La Previa de hoy no encabeza con una cita con hora"
   },
   "mi-radar": {
-   "estado": "FALLO",
-   "detalle": "radar-salud vencida: 2026-12-24 02:54 CST (>3 h sin corrida del productor)"
+   "estado": "OK",
+   "parejas": {
+    "activas": 6,
+    "con_hoy": 1,
+    "sin_novedades_hoy": [
+     "puebla::automotriz",
+     "san-pedro-cholula::mineria",
+     "puebla::ent:volkswagen",
+     "ent:volkswagen",
+     "ent:tata"
+    ],
+    "fuentes_sin_rendimiento": []
+   }
   }
  },
  "fallos": [
-  "en-vivo",
-  "mi-radar"
+  "en-vivo"
  ],
- "acciones": [
-  "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)",
-  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
- ],
+ "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-24T07:50:42.836558-06:00",
   "hoy-en": "2026-12-24T00:31:04.075179-06:00",
