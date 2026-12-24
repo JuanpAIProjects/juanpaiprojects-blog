@@ -1,282 +1,228 @@
 {
  "generado": "2026-12-24",
- "hora": "03:16",
- "sesion": "2026-12-23",
- "mercadosCerrados": true,
- "rotulo": "Última sesión cerrada: 2026-12-23",
+ "hora": "08:43",
+ "sesion": "2026-12-24",
+ "mercadosCerrados": false,
+ "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-24",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 26 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "8 empresas con noticia verificada del día; 21 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "MP",
-   "nombre": "MP Materials Corp.",
-   "precio": 40.08,
-   "variacion_dia_pct": -1.84,
-   "volumen": 48862300,
-   "volumen_promedio_20d": 8306350,
-   "volumen_relativo": 5.88,
-   "sparkline": [
-    33.2,
-    35.11,
-    35.83,
-    40.83,
-    40.08
-   ],
-   "score": 63.36,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 1.84% en la sesión, con volumen de 5.9× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxObVRleXc4RTJ3ODJrSWUxQWhETnc3WV9HSUlJamRRcVN2aWktemZMTWFQdURxSFQtZC1PNFJFbEdfaUNiSnpxdzF3TFhrQ0QtQ3VhbGltTUhkbnVqN0Q2RnFpLUN2d1VWN0dDXzlockR1cHQ5UzhfcVh4c3drTmM5M3Bxd0ZyWDRCbERfMEpzcGZJYXZodFpnc250OE4?oc=5"
-   },
-   "que_hace": "MP Materials Corp.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 2,
    "simbolo": "AGLT",
    "nombre": "Agility Robotics, Inc.",
-   "precio": 14.54,
-   "variacion_dia_pct": -8.09,
-   "volumen": 9827900,
-   "volumen_promedio_20d": 5004915,
-   "volumen_relativo": 1.96,
+   "precio": 16.86,
+   "variacion_dia_pct": 15.96,
+   "volumen": 1629535,
+   "volumen_promedio_20d": 5384355,
+   "volumen_relativo": 0.3,
    "sparkline": [
-    12.73,
     13.49,
     16.17,
     15.82,
-    14.54
+    14.54,
+    16.86
    ],
-   "score": 57.92,
+   "score": 86.92,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Agility Robotics' General Counsel Anastasia Lang Awarded 161,504 RSUs Under 2026 Incentive Plan - Kalkine Media",
-    "fuente": "Kalkine Media",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQd0pCd0dfWExudmNBV3N1OXJhUm1oUlpYTnlfTjlUUmtzd3VDQ21RUzVDZlgxMGpxanRVRHZNOTE0YmZTYzd1VThfcjBZN052WlZiYjNRUFNYWElKMWQ1dEdMR3ZJZ3pXcU9OVWlsNVF1dGx5WGtxc3I0c2lXVjZmV0stMXdMZU55R01YZ21ZVW85QjZkQjFMdDd0aHlGcWQ4MmhsOGFwS0hjQ3VMdHd3dk5QYUxScDVWZktHenJVd1JFQzdHcjhhVEVqUEw1OXo4c3JVai1Lbw?oc=5"
+    "texto": "AGLT Form 3 - Agility Robotics Inc. sec form 3 initial... - Quantisnow",
+    "fuente": "Quantisnow",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvRlVNSHBkRkNPLWt0OUUwQlNONmNGVGpuYmdicF9wTWIzM1lMckxyam5Ta2I0M2F1M2tHR3RSdXpvOGJ0Z3V1dE9BUm44d0RESHRWTUt3VG5GUQ?oc=5"
    },
    "que_hace": "Agility Robotics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
+   "rango": 2,
+   "simbolo": "CWEN",
+   "nombre": "Clearway Energy, Inc.",
+   "precio": 34.31,
+   "variacion_dia_pct": 6.19,
+   "volumen": 154052,
+   "volumen_promedio_20d": 1301080,
+   "volumen_relativo": 0.12,
+   "sparkline": [
+    32.46,
+    32.78,
+    32.19,
+    32.31,
+    34.31
+   ],
+   "score": 46.53,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 6.19% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Investing.com India",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPMVk1cmJUUGc2NU8wdjMwaU1mMlpoc0lzNW41VE5rNTFqZ0ZDVjZ2QkpRQTZqMFZqcElVaEdKYVhZU19ORkNZZElZeHNhVWpNLUVaZjJZelNBZFoxNEY0QjRQQTVyd2NtRlZmLUVsZW5OLWpSODFKdzVVa2hJWmZGSjRCTkFQank2STBfaFo5b0dJOVp1QjlCY3BMWEZuT3VaUktwaThSbFBrNm9mZTJHaWhjSk95Z0NPazcydDlpOHhUSmp0clNfSldlOFlSMWNEbWl6aXJJdV96QzVvbUd6QS0tMS1RMmct?oc=5"
+   },
+   "que_hace": "Clearway Energy, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
    "rango": 3,
-   "simbolo": "APLD",
-   "nombre": "Applied Digital Corporation",
-   "precio": 11.58,
-   "variacion_dia_pct": 8.43,
-   "volumen": 23621500,
-   "volumen_promedio_20d": 28603900,
-   "volumen_relativo": 0.83,
+   "simbolo": "IREN",
+   "nombre": "IREN Limited",
+   "precio": 12.848,
+   "variacion_dia_pct": 1.57,
+   "volumen": 6460119,
+   "volumen_promedio_20d": 75429480,
+   "volumen_relativo": 0.09,
    "sparkline": [
-    11.58,
-    12.27,
-    11.38,
-    10.68,
-    11.58
+    14.18,
+    13.5,
+    12.34,
+    12.65,
+    12.848
    ],
-   "score": 49.1,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "AMTD Digital Sets 1-for-200 Reverse ADS Split Equivalent - StockTitan",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNTkFvMzNCRHFOdDBUM29SZEVuWWtDVDN2T3k3elN4VFRPcU5xZ2pEbkxyZzBkTkt3dTdKX2FMWW5ib2dRSkdma2RzODdfcHR0cy1jUkViS0V1M3FCRHZWTDZNY1JzbXJscmhlc3FCNTNjeUppLWtWWXp0dWUycDJNVk9nS2RTZXJnWlhrcWxuYXU1c2Iy?oc=5"
-   },
-   "que_hace": "Applied Digital Corporation: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 4,
-   "simbolo": "ABVX",
-   "nombre": "ABIVAX Société Anonyme",
-   "precio": 81.85,
-   "variacion_dia_pct": 7.75,
-   "volumen": 1535200,
-   "volumen_promedio_20d": 1334655,
-   "volumen_relativo": 1.15,
-   "sparkline": [
-    79.27,
-    77.05,
-    76.04,
-    75.96,
-    81.85
-   ],
-   "score": 43.78,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 7.75% en la sesión, con volumen de 1.1× su promedio de 20 días.",
-    "fuente": "Quantisnow",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTU1lT09lVzNFU3FBZlNjSWtPaGU1Q2VHbEszaTRTWmFwd2JjcG0yb2FtdTJYaUtuS0ZMYjFHVy1OQThsejFrM2tLSGtPUmpfRkVPeTZHVnFuSEhlMV9sSTBZZ0x6V3JISGpPeXFMUUdZS2I0T0RuZVR1REpaQm12R0VRdlBUTDJjZi0yN3JWb1A1TUNKMkFoSXBQeW5vZUtMalgyV0Z3?oc=5"
-   },
-   "que_hace": "ABIVAX Société Anonyme: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
-   "simbolo": "NVDA",
-   "nombre": "NVIDIA Corporation",
-   "precio": 140.81,
-   "variacion_dia_pct": 4.36,
-   "volumen": 198289500,
-   "volumen_promedio_20d": 284991840,
-   "volumen_relativo": 0.7,
-   "sparkline": [
-    137.77,
-    141.22,
-    141.44,
-    134.93,
-    140.81
-   ],
-   "score": 43.25,
+   "score": 45.92,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Reportó resultados por encima de lo que esperaba el mercado. Sube 4.36% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYURNSmdBT2NJU2UzUW9pdEFfc2tTWkpLanJYQlZ1WTdmdXNNejJfc1RjRWRjX0ktOFpiUjYxODdHbWg1S18ydmg4c0w0cFlRenlOQnZPbG9YeG56c0JlRldieWk0WVRZRGZCZURaVTRjdUVTczB0Y0sxbnE4cDNubkRoVEtzNk1tVEFuOWpGYVJjMDA?oc=5"
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 1.57% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQRURfTHhwVU5SVXVJbnFBWFhUeWwzMlU5amZORnltU1BsRF9WNm1uamVPUmk0Sk42ZTItSGRYTFBsQWdCVTlEcnFxS080aHo4dnVvcU5hWjZkUTd0U0dWZkVnR2Rod2F5bVRvWkVRbDBxeVY3dU4yN29kT3BRWEJzSERxUjh3bXZ2LTBqakwya3VtSEY5ZDg4Sl9nODZCMGM?oc=5"
    },
-   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
+   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
+  },
+  {
+   "rango": 4,
+   "simbolo": "GNRC",
+   "nombre": "Generac Holdings Inc.",
+   "precio": 233.715,
+   "variacion_dia_pct": 3.82,
+   "volumen": 117470,
+   "volumen_promedio_20d": 874495,
+   "volumen_relativo": 0.13,
+   "sparkline": [
+    232.65,
+    228.43,
+    221.53,
+    225.12,
+    233.715
+   ],
+   "score": 41.0,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "GNRC: DOE Foreign-Equipment Rule Less Restrictive Than Feared - GuruFocus",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOcUNmSUxUOXpBUTBVUXdZTnpkTW9Mc3Zia0NHNHRXRjFtZEpOZTlRV2hBUmxvcU5MejJKSGxJYWtoQm5BZ3R0OWVSNHRwYmNDU0UyT2twN1JnQUhtQkozZFFUMXVZYjVYV2RUSlBEOXVzME1xd2tET0JtRldPcUhWcVBIc1hXak0wLTFjd2dtUW9kczFxTkxvWEdFdl9tS28?oc=5"
+   },
+   "que_hace": "Generac Holdings Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "XE",
+   "nombre": "X-Energy, Inc.",
+   "precio": 10.345,
+   "variacion_dia_pct": 3.35,
+   "volumen": 571913,
+   "volumen_promedio_20d": 9465270,
+   "volumen_relativo": 0.06,
+   "sparkline": [
+    9.51,
+    10.39,
+    9.84,
+    10.01,
+    10.345
+   ],
+   "score": 37.22,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 3.35% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Investing.com India",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPMVk1cmJUUGc2NU8wdjMwaU1mMlpoc0lzNW41VE5rNTFqZ0ZDVjZ2QkpRQTZqMFZqcElVaEdKYVhZU19ORkNZZElZeHNhVWpNLUVaZjJZelNBZFoxNEY0QjRQQTVyd2NtRlZmLUVsZW5OLWpSODFKdzVVa2hJWmZGSjRCTkFQank2STBfaFo5b0dJOVp1QjlCY3BMWEZuT3VaUktwaThSbFBrNm9mZTJHaWhjSk95Z0NPazcydDlpOHhUSmp0clNfSldlOFlSMWNEbWl6aXJJdV96QzVvbUd6QS0tMS1RMmct?oc=5"
+   },
+   "que_hace": "X-Energy, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 6,
-   "simbolo": "SMCI",
-   "nombre": "Super Micro Computer, Inc.",
-   "precio": 27.4,
-   "variacion_dia_pct": 5.47,
-   "volumen": 23001700,
-   "volumen_promedio_20d": 32661305,
-   "volumen_relativo": 0.7,
+   "simbolo": "GRAL",
+   "nombre": "GRAIL, Inc.",
+   "precio": 90.4,
+   "variacion_dia_pct": 3.31,
+   "volumen": 103686,
+   "volumen_promedio_20d": 1131745,
+   "volumen_relativo": 0.09,
    "sparkline": [
-    25.44,
-    26.06,
-    26.45,
-    25.98,
-    27.4
+    90.335,
+    91.65,
+    86.96,
+    87.5,
+    90.4
    ],
-   "score": 39.38,
+   "score": 35.48,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Recortó su guía de resultados y la acción lo resintió en la sesión. Sube 5.47% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "TIKR.com",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWXVWaEp2aTZpR0djclJNTnlwS0FOeE1TSzQ1akFaREVXUlQwSXVPM0c4LUZTVzhPRGFaUkp5MGdwN0N4WGdhTVd5VWFHMGoxSEFDMlhSWmg2ZWxUb1IyUkxjRHNkd1NQRExDNk5EcDI0Y1dHMjA2UzEtQU1TY242NnNIeDZNS1QtMzhTaXNYWjZzRzBhOVl0WkJRVDBjV0hPbkRWU2RB?oc=5"
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 3.31% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPdFdLNlBMQlktV2FNRVAxRWlCelMyUTJrWXBIajQwVnd4MTN0aWppZlJjWk1FT2xxM0liSFVkbkZjTjROZnhCTjd4R0QtX1R2THRORmFRNnhHaUNWSzVvZkg0M0RTTF9ReVViRUthYUU1cTZnQlRubTRlZXllczdya0RpWUZVcHpfQm9DbjM4cTU4RElBY3l4NGVkMWNqZWZ3Qkpab1FqOUdiMmpfbkQwemFtaTM4MGl6OXIxUmdiNVdNMi00bzN6Yk00SW9heHg5Z0w5S9IB2gFBVV95cUxNdGtqbEpTVzFIaEZkanlJaEswa0NwWGZ3dWxya3lZdHdKcUJFcS1PeHZDOFcxLXF0Sks5Z0NaZWpBczVNUDYzZGpXeEVCSmJUOFRzTlVmam51TWpXdHpieTQzR2pwX1I1WE05X3A2c1lfNUROZmhtR1JTdk0xcWlrd0FsbEFWNXhBWGtMT1hoSUFRNVFWbmVDdDhPODFVa2xjay1UVWxuUkRXWEU0YktmT1l5cEZvZk5rWDVnWm45a0VXUmxuR2FxQWFZMlh6dXhUY2tqQ1pmY1Nzdw?oc=5"
    },
-   "que_hace": "Arma servidores completos para centros de datos de IA con chips de NVIDIA y otros."
+   "que_hace": "GRAIL, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 7,
-   "simbolo": "FTAI",
-   "nombre": "FTAI Aviation Ltd.",
-   "precio": 199.61,
-   "variacion_dia_pct": 5.18,
-   "volumen": 1721000,
-   "volumen_promedio_20d": 1388190,
-   "volumen_relativo": 1.24,
+   "simbolo": "U",
+   "nombre": "Unity Software Inc.",
+   "precio": 53.07,
+   "variacion_dia_pct": 3.29,
+   "volumen": 476324,
+   "volumen_promedio_20d": 9892205,
+   "volumen_relativo": 0.05,
    "sparkline": [
-    183.51,
-    190.84,
-    194.23,
-    189.78,
-    199.61
+    49.94,
+    54.13,
+    51.5,
+    51.38,
+    53.07
    ],
-   "score": 38.96,
+   "score": 34.51,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 5.18% en la sesión, con volumen de 1.2× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOUWQ1X0gtbHpielprbTBIdU5TMlpYVnAwZG0wT0JocWV3SmRQZkU0ZHFxMHdfMGdyUmpZMG5BZFZhZS1tYUU0bDROd21qU3BqSUJINFhKVGdRbFhvclZPRkMzSEhTdUUtaWhMTjExblpzcjN0NHk3b0oxZTZjRnJ3eUVLc2FfNFZJNjlfVk9HeFJ2UQ?oc=5"
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 3.29% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQdnB2S08zMG96RXNaTHlRUkxOUmdhaGRTZ1BvcXNzNF9HaW1tM19IUlR4WERUdFBSdXZ5aXhlOHdxOUk5bGRjcGprMWNiZGowRWVSbzlEOHpocDNEamNLdW04RVhIQUtUTWQ1OW9BeTIyN2h5NjRBSzM1TXNjV0Nob2l6OU54NEtpOXJmNWhScmkwVEdWeXhjV19oTjNDWEZVS0dUa2tPalEyVlBpNXY3OTNvWmFXMDhWREhKRTY5NTNJYk91Yzkw0gHMAUFVX3lxTE5CTVVybmhZaTBaUUt4SjJnWkprNVBGV0o3WUZkcHo5OHVCX2loMnN4bmxOMkV1LWN2OU92aVhjejA4YVE5a0JvTlJqaW5sVkgzTHRzUGlwc1pINWRHdy1hbk45V1JSemt5OTJsdnY1WHpVbVltTmJxcHFxVlBvR1FReXl6cmt3RGdZa1FQTDRfdUxBbUZfWElFa2dPbVdScFQwcmFRcjVNQ09LUURMcEtFLVpteFFSU1NLMnBMYUpaZGNxWDlranh2eG8wMA?oc=5"
    },
-   "que_hace": "FTAI Aviation Ltd.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Unity Software Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 8,
    "simbolo": "YOU",
    "nombre": "Clear Secure, Inc.",
-   "precio": 52.95,
-   "variacion_dia_pct": -5.92,
-   "volumen": 1977500,
-   "volumen_promedio_20d": 1905975,
-   "volumen_relativo": 1.04,
+   "precio": 54.565,
+   "variacion_dia_pct": 3.05,
+   "volumen": 40084,
+   "volumen_promedio_20d": 1922700,
+   "volumen_relativo": 0.02,
    "sparkline": [
-    52.22,
     54.87,
     57.14,
     56.28,
-    52.95
+    52.95,
+    54.565
    ],
-   "score": 38.66,
+   "score": 15.57,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 5.92% en la sesión, con volumen de 1.0× su promedio de 20 días.",
-    "fuente": "Barchart.com",
-    "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPSGNKbUlsNE5SOFktSGY1a090eFdaOWw1bmRLZ1M4T1pzSElLVXBINm4tc1lHTDVkdVpCVlc3V2ZROTNYbVRITEtJNXpNa0taRHppS3lMZ1J2QXEzVXA4eHJtc1hPaEJ3aTVfcURxbDJBbVd6TGVMY2FLVWtDMFhrb01MZjF5b3FCemVLMFI5RXlTWTdhSDVZbDNzRDh2aUsyLWZ4bl92TFNsS09kVFl4R0RsRUVLTmZuR1BtUzJRTlROYmVaMnNJVTBGNHJpOTJqdGJuRUUxcHpjSi1LSzBZbHl2T0hPMlJVcnhmM3k3RnlTQQ?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.05% en la sesión, con volumen de 0.0× su promedio de 20 días.",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRW1BdnZ6ZGdmUG4yZkptT3NvTnRYaWtrT0t5cklVVGNQTDREeGhLQlVCMFF3bmtmTEZzbmszaE5GOHFrbktZU3BOX01hRVRYbFp4blQ3cVpwazZJZVBKeXFSMkx5Wm9ZSl9uZF9pWVp5OVc2bjJBNXFSSlp5RjgtVzBUQmN5M0tTNTJzajNQc1U3S1dKSmlOUUdWOE8?oc=5"
    },
    "que_hace": "Clear Secure, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 9,
-   "simbolo": "WING",
-   "nombre": "Wingstop Inc.",
-   "precio": 161.46,
-   "variacion_dia_pct": 7.15,
-   "volumen": 877900,
-   "volumen_promedio_20d": 874880,
-   "volumen_relativo": 1.0,
-   "sparkline": [
-    150.9,
-    157.33,
-    154.83,
-    150.68,
-    161.46
-   ],
-   "score": 38.61,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 7.15% en la sesión, con volumen de 1.0× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQU3pCa3hUbnQyZzc0NVJsWVJ4ckp4MjhVQ0pmd25VWERLQ2F0ek40TzVBSzQ5WkNiQ1pjX1pwOFAzekdCWGpKVHR0UzBPWjBaS0Yyc3doU0Zac3lXY3FTanhEZlpRbUxKLUJRdjREM2V6LU5lNzNXWFJOOTR2MGxnbDE2MW92YjdteEJOdms2c05fU2dGeU1WbFVyYUV4SFFEV3YyLURTeWJJN0ZtSGJnY29BRzlYODNMMFE?oc=5"
-   },
-   "que_hace": "Wingstop Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 10,
-   "simbolo": "VERA",
-   "nombre": "Vera Therapeutics, Inc.",
-   "precio": 30.46,
-   "variacion_dia_pct": 7.63,
-   "volumen": 1123600,
-   "volumen_promedio_20d": 1483865,
-   "volumen_relativo": 0.76,
-   "sparkline": [
-    31.04,
-    30.11,
-    29.59,
-    28.3,
-    30.46
-   ],
-   "score": 36.6,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 7.63% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "Investing.com",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOakZoOUZRN0RmaXp4V1hqR2ZaRFpVMEVPaEFmLTJHSElabG5FTktGXzJTMWxZcV83UkZTdEJSSDZuaXNMckkwa0lMRkp1azdCeW1CS0l1dEFQN0xERlB3eWFIM3ZPd3AzeDFKeklpSHpZS05aMWRTVnFWYWl0VUo0NDB0dDBCeExfTGZuYUxQSHVGZXBiVmFKMWxtWF9EYXBRZGs0LUViZ0V0VmhxTUpzM0NIWS03V1Q4VU0yalhYSHhfbzd6Y1JaSktSSjQ?oc=5"
-   },
-   "que_hace": "Vera Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
