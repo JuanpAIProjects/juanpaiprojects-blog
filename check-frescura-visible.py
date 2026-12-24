@@ -237,6 +237,25 @@ def sec_seguimientos(d):
             motivo = (f"su vence ({vence}) ya pasó" if vence
                       else f"nació el {fecha}, sin vence ni cierre")
             defs.append(f"seguimientos: hilo abandonado «{h.get('titulo', '?')}» — {motivo}; su dueño debe cerrarlo con el desenlace o refrescarlo")
+    # Convergencia (24 dic 2026, decisión de Juanpa): el seguimiento
+    # vive en SU sección de la portada (pintarSeguimiento), no como
+    # tarjetas sueltas al fondo del mosaico de Hoy en….
+    try:
+        mj = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8", errors="replace")
+        i = mj.find("function pintarMosaico")
+        j = mj.find("\n  function ", i + 10)
+        cuerpo = mj[i:j] if i >= 0 and j > i else ""
+        for marca in ('traer("seguimientos.json")', 'traer("en-desarrollo.json")', "ed.seguimiento", "lineaDe("):
+            if marca in cuerpo:
+                defs.append(f"seguimientos: pintarMosaico volvió a pintar seguimiento ({marca}) — su casa es la sección #seguimiento, no el mosaico")
+        if "function pintarSeguimiento" not in mj:
+            defs.append("seguimientos: no existe pintarSeguimiento en main.js — la sección propia quedó sin pintor")
+        html = (RAIZ / "index.html").read_text(encoding="utf-8", errors="replace")
+        ps = html.find('id="seguimiento"')
+        if ps < 0 or ps < html.find('id="hojeo"'):
+            defs.append("seguimientos: la sección #seguimiento no existe en index.html o no va tras el hojeo")
+    except Exception as e:
+        defs.append(f"seguimientos: convergencia ilegible ({e})")
     sg = cargar("seguimientos.json")
     if isinstance(sg, dict) and "__error__" not in sg:
         for clave, s in sg.items():

@@ -674,6 +674,91 @@
   // pieza («Publicada hoy», «Abierta») —; sin dato de evolución no
   // se inventa historial. Sin historias que pintar, la sección
   // queda oculta.
+  // EN SEGUIMIENTO — SECCIÓN PROPIA (24 dic 2026, decisión de
+  // Juanpa): todo el seguimiento del periódico converge en UNA
+  // sección de la portada, fuera del hojeo y fuera del mosaico de
+  // Hoy en…: las historias abiertas con su última actualización o
+  // su fecha de resolución, y las cerradas de la semana con su
+  // desenlace. El expediente completo de cada historia sigue en
+  // su post; esta sección es el índice vivo. Ciclo de vida: hilo
+  // cerrado jamás se pinta como vivo; abierto solo se pinta si
+  // sigue vigente (nació hoy/ayer, vence en el futuro, o su
+  // historia se movió en los últimos 7 días); el vencido sin
+  // cierre no se pinta y la puerta --seguimientos lo nombra.
+  function pintarSeguimiento(posts) {
+    var seccion = document.getElementById("seguimiento");
+    if (!seccion || !Array.isArray(posts)) return;
+    var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
+    var fH = partirFecha(hoyMX);
+    function isoMenos(dias) {
+      var d = new Date(Date.UTC(fH.anio, fH.mes, fH.dia)); d.setUTCDate(d.getUTCDate() - dias);
+      var mm = String(d.getUTCMonth() + 1), dd = String(d.getUTCDate());
+      return d.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
+    }
+    var ayerMX = isoMenos(1), hace7 = isoMenos(7);
+    function traer(n) { return cargarJSON(n).catch(function () { return null; }); }
+    function corta(texto, n) {
+      texto = String(texto || "").replace(/\s+/g, " ").trim();
+      return texto.length > n ? texto.slice(0, n - 1).trim() + "…" : texto;
+    }
+    function slugDe(post) { return String(post.url || "").replace(/^posts\//, "").replace(/\.html$/, ""); }
+    Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json")]).then(function (rs) {
+      var ed = rs[0], segs = rs[1] || {};
+      var porSlug = {};
+      posts.forEach(function (p) { if (p && p.url) porSlug[slugDe(p)] = p; });
+      function postDe(clave) {
+        if (porSlug[clave]) return porSlug[clave];
+        var tokens = clave.toLowerCase().split(/[^a-z0-9]+/).filter(function (x) { return x.length >= 6; });
+        var mejor = null;
+        posts.forEach(function (p) {
+          if (!p || !p.url) return;
+          var sl = slugDe(p).toLowerCase();
+          if (tokens.some(function (x) { return sl.indexOf(x) !== -1; }) && (!mejor || String(p.fecha) > String(mejor.fecha))) mejor = p;
+        });
+        return mejor;
+      }
+      var abiertas = [], cerradas = [];
+      if (ed && Array.isArray(ed.seguimiento)) {
+        ed.seguimiento.forEach(function (h) {
+          if (!h || !h.titulo) return;
+          if (h.cierre) {
+            var m = /CERRADA (\d{4}-\d{2}-\d{2})/.exec(h.cierre);
+            var fc = m ? m[1] : h.fecha;
+            if (fc && fc >= hace7) cerradas.push({ titulo: h.titulo, url: h.url || "", texto: corta(String(h.cierre).replace(/^CERRADA [^:]+:\s*/, ""), 190), cuando: fechaRio(fc) });
+            return;
+          }
+          var vigente = (h.vence && h.vence >= hoyMX) || (h.fecha && h.fecha >= ayerMX);
+          if (!vigente) return;
+          abiertas.push({ titulo: h.titulo, url: h.url || "", texto: corta(h.estado, 190) + (h.vence ? " Se resuelve el " + fechaRio(h.vence) + "." : ""), cuando: (h.fecha ? fechaRio(h.fecha) : "") + (h.hora ? " · " + h.hora : "") });
+        });
+      }
+      Object.keys(segs).forEach(function (clave) {
+        var s = segs[clave];
+        if (!s) return;
+        var post = postDe(clave);
+        if (!post) return;
+        if (s.cierre && s.cierre.desenlace) {
+          if (s.cierre.fecha && s.cierre.fecha >= hace7) cerradas.push({ titulo: post.titulo, url: post.url, texto: corta(s.cierre.desenlace, 190), cuando: fechaRio(s.cierre.fecha) });
+          return;
+        }
+        var acts = Array.isArray(s.actualizaciones) ? s.actualizaciones : [];
+        if (!acts.length) return;
+        var u = acts[acts.length - 1];
+        if (!u || !u.fecha || u.fecha < hace7) return;
+        abiertas.push({ titulo: post.titulo, url: post.url, texto: corta(u.texto, 190), cuando: fechaRio(u.fecha) + (u.hora ? " · " + u.hora : "") });
+      });
+      function fila(r) {
+        var tit = r.url ? '<a class="ed-t-titulo" href="' + esc(base() + String(r.url).replace(/^\//, "")) + '">' + esc(r.titulo) + "</a>" : '<span class="ed-t-titulo">' + esc(r.titulo) + "</span>";
+        return '<li><span class="ed-hora">' + esc(r.cuando) + '</span><span>' + tit + " — " + esc(r.texto) + "</span></li>";
+      }
+      var bA = document.getElementById("seg-abiertas-bloque"), lA = document.getElementById("seg-abiertas");
+      var bC = document.getElementById("seg-cerradas-bloque"), lC = document.getElementById("seg-cerradas");
+      if (abiertas.length && bA && lA) { lA.innerHTML = abiertas.map(fila).join(""); bA.hidden = false; }
+      if (cerradas.length && bC && lC) { lC.innerHTML = cerradas.map(fila).join(""); bC.hidden = false; }
+      seccion.hidden = !(abiertas.length || cerradas.length);
+    });
+  }
+
   function pintarMosaico(posts) {
     var seccion = document.getElementById("mosaico");
     /* SU GRID, EL DE SIEMPRE (20 dic 22:26, corrección de la de las
@@ -696,8 +781,8 @@
     }
     var ayerMX = isoDe(dAyer);
     function traer(nombre) { return cargarJSON(nombre).catch(function () { return null; }); }
-    Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json"), traer("ig.json")]).then(function (rs) {
-      var ed = rs[0], segs = rs[1] || {}, ig = rs[2];
+    Promise.all([traer("ig.json")]).then(function (rs) {
+      var ig = rs[0];
       // Portadas por título exacto desde ig.json: la imagen que el
       // sistema ya generó para esa pieza en redes.
       var igPorTitulo = {};
@@ -715,23 +800,6 @@
         texto = String(texto || "").replace(/\s+/g, " ").trim();
         return texto.length > n ? texto.slice(0, n - 1).trim() + "…" : texto;
       }
-      // Línea de seguimiento de una pieza desde seguimientos.json:
-      // cierre asentado, última actualización fechada, o nada.
-      function lineaDe(post) {
-        var s = segs[slugDe(post)];
-        if (!s) return "";
-        if (s.cierre && s.cierre.desenlace) {
-          return { estado: "Cerrada", texto: corta(s.cierre.desenlace, 170),
-                   cuando: (s.cierre.fecha ? fechaRio(s.cierre.fecha) : "") + (s.cierre.hora ? " · " + s.cierre.hora : "") };
-        }
-        var acts = Array.isArray(s.actualizaciones) ? s.actualizaciones : [];
-        if (acts.length) {
-          var u = acts[acts.length - 1];
-          return { estado: "En seguimiento", texto: corta(u.texto, 170),
-                   cuando: (u.fecha ? fechaRio(u.fecha) : "") + (u.hora ? " · " + u.hora : "") };
-        }
-        return "";
-      }
       var tarjetas = [];
       // 1) La pieza del día, GRANDE: la primera pieza de hoy que
       // no es el exprés (la principal) ni Antes de la apertura.
@@ -739,42 +807,14 @@
       var grande = null;
       deHoy.forEach(function (p) { if (!grande && p.tipo !== "previa") grande = p; });
       if (grande) {
-        var lg = lineaDe(grande);
         tarjetas.push({ grande: true, post: grande, imagen: imagenDe(grande),
-          kicker: lg ? lg.estado : "Publicada hoy",
-          linea: lg ? lg.texto : "", cuando: lg ? lg.cuando : "" });
+          kicker: "Publicada hoy", linea: "", cuando: "" });
       }
-      // 2) Los hilos en seguimiento de la historia principal
-      // (en-desarrollo.json): título, estado y hora reales.
-      if (ed && ed.fecha && ed.fecha <= hoyMX && Array.isArray(ed.seguimiento)) {
-        // CICLO DE VIDA DEL HILO (24 dic 2026, corrección de Juanpa):
-        // un hilo CERRADO (campo cierre) jamás se pinta como vivo, y
-        // un hilo abierto solo se pinta si sigue vigente: nació hoy o
-        // ayer, o trae fecha de resolución futura (vence). El hilo
-        // vencido sin cierre NO se disfraza de vivo: deja de pintarse
-        // y la puerta --seguimientos lo nombra a diario hasta que su
-        // dueño lo cierre o lo refresque.
-        var hilosVivos = ed.seguimiento.filter(function (h) {
-          if (!h || !h.titulo || h.cierre) return false;
-          if (h.vence && h.vence >= hoyMX) return true;
-          return h.fecha && h.fecha >= ayerMX;
-        });
-        hilosVivos.slice(0, 3).forEach(function (h) {
-          if (!h || !h.titulo) return;
-          // UN HECHO, UNA CASA (15 dic 2026): si el hilo ES un post
-          // publicado hoy, su casa es su propia tarjeta de post —
-          // no se duplica como hilo.
-          if (deHoy.some(function (p) { return String(p.url || "") === String(h.url || "").replace(/^\//, ""); })) return;
-          // FECHA DEL HILO A LA VISTA (D10 resto, 20 dic 2026): el
-          // kicker solo llevaba la HORA — un hilo del 19 a las 10:35
-          // se leía como de hoy y su cifra (Polymarket 82.5%) chocaba
-          // con el termómetro de hoy (84%) en la misma portada. Si el
-          // hilo no es de hoy, su fecha va en el kicker.
-          tarjetas.push({ hilo: true, titulo: h.titulo, url: h.url || "",
-            kicker: "En seguimiento",
-            linea: corta(h.estado, 190), cuando: (h.fecha && h.fecha !== hoyMX ? fechaRio(h.fecha) : "") + (h.hora ? " · " + h.hora : "") });
-        });
-      }
+      // 2) Los hilos en seguimiento YA NO se pintan aquí (24 dic
+      // 2026, decisión de Juanpa): tienen su propia sección
+      // «En seguimiento» en la portada (pintarSeguimiento), un solo
+      // lugar donde converge todo el seguimiento, sin tarjetas
+      // sueltas entre las noticias del día.
       // 3) Antes de la apertura de hoy: tarjeta tipográfica (no tiene imagen
       // en ningún JSON del sistema; no se inventa ninguna).
       deHoy.forEach(function (p) {
@@ -793,36 +833,8 @@
             linea: "", cuando: "" });
         }
       });
-      // 4) Historias vivas de ayer: abiertas en seguimientos.json
-      // (sin cierre), con última actualización de ayer u hoy, y
-      // emparejadas con su post — slug exacto o, si no, el post
-      // más reciente (≤3 días) que comparta un token distintivo
-      // (≥6 letras) con la clave. Sin pareja verificable, la
-      // historia no se pinta: no se inventa titular.
-      var porSlug = {};
-      posts.forEach(function (p) { if (p && p.url) porSlug[slugDe(p)] = p; });
-      Object.keys(segs).forEach(function (clave) {
-        var s = segs[clave];
-        if (!s || s.cierre || !Array.isArray(s.actualizaciones) || !s.actualizaciones.length) return;
-        var u = s.actualizaciones[s.actualizaciones.length - 1];
-        if (!u || (u.fecha !== hoyMX && u.fecha !== ayerMX)) return;
-        var post = porSlug[clave] || null;
-        if (!post) {
-          var tokens = clave.toLowerCase().split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 6; });
-          posts.forEach(function (p) {
-            if (!p || !p.url || !p.fecha) return;
-            var dias = Math.round((Date.parse(hoyMX + "T00:00:00Z") - Date.parse(p.fecha + "T00:00:00Z")) / 86400000);
-            if (dias < 0 || dias > 3) return;
-            var sl = slugDe(p).toLowerCase();
-            var comparte = tokens.some(function (t) { return sl.indexOf(t) !== -1; });
-            if (comparte && (!post || String(p.fecha) > String(post.fecha))) post = p;
-          });
-        }
-        if (!post || post === grande) return;
-        tarjetas.push({ post: post, imagen: imagenDe(post), kicker: "Abierta · sigue viva",
-          linea: corta(u.texto, 170),
-          cuando: (u.fecha ? fechaRio(u.fecha) : "") + (u.hora ? " · " + u.hora : "") });
-      });
+      // 4) Las historias abiertas de días pasados tampoco van
+      // aquí: viven en la sección «En seguimiento» (pintarSeguimiento).
       // El sello #mosaico-sello NO se escribe aquí (16 dic 2026,
       // video de Juanpa): pertenece al escritorio «Hoy en…» y su
       // ÚNICO pintor es pintarDesdeTemasHoy, desde el «generado»
@@ -3343,7 +3355,7 @@
           // post del día y el exprés); el análisis, el módulo
           // rotante, los rieles y la racha se pintan de la misma
           // carga de posts.json.
-          pintaSeguro("pintarRio", function () { pintarRio(posts); }); pintaSeguro("pintarPasoAsi", function () { pintarPasoAsi(posts); }); pintaSeguro("pintarMosaico", function () { pintarMosaico(posts); }); pintaSeguro("pintarEscritorioTemas", function () { pintarEscritorioTemas(posts); }); pintaSeguro("pintarLoDeAyer", function () { pintarLoDeAyer(posts); }); pintaSeguro("pintarDelAutorInicio", function () { pintarDelAutorInicio(posts); }); pintaSeguro("pintarAnalisis", function () { pintarAnalisis(posts); }); pintaSeguro("pintarModulo", function () { pintarModulo(); }); pintaSeguro("pintarRieles", function () { pintarRieles(posts); }); pintaSeguro("pintarVitrina", function () { pintarVitrina(posts); }); pintaSeguro("pintarRacha", function () { pintarRacha(posts); }); pintaSeguro("pintarAplicable", function () { pintarAplicable(posts); });
+          pintaSeguro("pintarRio", function () { pintarRio(posts); }); pintaSeguro("pintarPasoAsi", function () { pintarPasoAsi(posts); }); pintaSeguro("pintarMosaico", function () { pintarMosaico(posts); }); pintaSeguro("pintarSeguimiento", function () { pintarSeguimiento(posts); }); pintaSeguro("pintarEscritorioTemas", function () { pintarEscritorioTemas(posts); }); pintaSeguro("pintarLoDeAyer", function () { pintarLoDeAyer(posts); }); pintaSeguro("pintarDelAutorInicio", function () { pintarDelAutorInicio(posts); }); pintaSeguro("pintarAnalisis", function () { pintarAnalisis(posts); }); pintaSeguro("pintarModulo", function () { pintarModulo(); }); pintaSeguro("pintarRieles", function () { pintarRieles(posts); }); pintaSeguro("pintarVitrina", function () { pintarVitrina(posts); }); pintaSeguro("pintarRacha", function () { pintarRacha(posts); }); pintaSeguro("pintarAplicable", function () { pintarAplicable(posts); });
         }
         if (hayArchivo) pintarArchivo(posts);
         if (hayPasoAsi) pintarPasoAsiArchivo(posts);

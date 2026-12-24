@@ -943,7 +943,25 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
 
     
 
-    <!-- HOME HÍBRIDA (22 dic 2026, decisión de Juanpa): la portada viva
+        <!-- EN SEGUIMIENTO (24 dic 2026, decisión de Juanpa): sección
+         propia de la portada, entre el hojeo y las casas — todo el
+         seguimiento converge aquí y sale del mosaico de Hoy en…,
+         donde quedaba como tarjetas sueltas entre las noticias. -->
+    <section class="contenedor revelar seccion-marco acento-vino" id="seguimiento" hidden aria-label="En seguimiento">
+      <div class="seccion-encabezado">
+        <h2><span class="lg-es">En seguimiento</span><span class="lg-en">Tracking</span></h2>
+        <p class="seccion-desc"><span class="lg-es">Las historias que el periódico dejó abiertas, en un solo lugar: cómo van, cuándo se resuelven y cómo cerraron las de esta semana.</span><span class="lg-en">The stories the paper left open, in one place: how they are going, when they resolve, and how this week's closed.</span></p>
+      </div>
+      <div id="seg-abiertas-bloque" hidden>
+        <p class="ed-tambien-titulo"><span class="lg-es">Siguen abiertas</span><span class="lg-en">Still open</span></p>
+        <ul class="ed-lista" id="seg-abiertas"></ul>
+      </div>
+      <div id="seg-cerradas-bloque" hidden>
+        <p class="ed-tambien-titulo"><span class="lg-es">Cerradas esta semana</span><span class="lg-en">Closed this week</span></p>
+        <ul class="ed-lista" id="seg-cerradas"></ul>
+      </div>
+    </section>
+<!-- HOME HÍBRIDA (22 dic 2026, decisión de Juanpa): la portada viva
          del día (héroe + hojeo, arriba) NO se toca; debajo nace el
          escaparate de las 5 casas: un carril horizontal por casa, en
          el color/kicker de SU casa, con sneak peek de lo que cada
@@ -1284,7 +1302,7 @@ html{ scroll-behavior: smooth; scroll-padding-top: 160px; }.contenedor{
     </div>
   </footer>
 
-  <script defer src="assets/js/main.js?v=110"></script>
+  <script defer src="assets/js/main.js?v=111"></script>
   <script defer src="assets/js/casas-carriles.js?v=4"></script>
   <script defer src="assets/js/palabra-dia.js?v=1"></script>
   <script defer src="assets/js/reto.js?v=5"></script>

@@ -273,6 +273,14 @@
     "archivo": ".github/frescura-visible-salud.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "seguimiento como tarjetas sueltas al fondo del mosaico de Hoy en… (mezclado con las noticias del día y duplicado con la línea de las tarjetas) (24 dic 2026)",
+   "puerta": "check-frescura-visible.py --seguimientos (convergencia: sección propia #seguimiento con pintarSeguimiento; el mosaico no pinta seguimiento)",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }
