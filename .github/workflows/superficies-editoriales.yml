@@ -59,9 +59,41 @@ jobs:
       # archivos (público sin respuestas + respuestas del servidor)
       # van en el mismo add de abajo.
       - name: Generar EL RETO juego diario (ronda de 3 preguntas)
+        id: p_reto
+        continue-on-error: true
         run: |
           python3 .github/scripts/generar-reto-juego.py
           python3 check-reto-juego.py
+
+      # CONTENCIÓN EL RETO (24 dic 2026, reparación del pulso): este
+      # paso corría SIN continue-on-error y su falla mataba la corrida
+      # ENTERA antes del commit — temas-hoy y en-vivo quedaron
+      # congelados y el sitio sirvió en-vivo.json del 23 como línea
+      # del 24 (9 rojos de Superficies en 24 h, todos en este paso).
+      # Desde hoy EL RETO es un productor contenido, como Conoce,
+      # En Vivo e Ídolos: si reprueba, su salud queda FALLÓ en
+      # .github/reto-salud.json (el Centinela lo levanta el mismo
+      # día), la ronda vieja NO se republica como nueva y las demás
+      # superficies SÍ salen en el commit de abajo.
+      - name: Asentar EL RETO (salud siempre, OK o FALLÓ)
+        if: always()
+        run: |
+          python3 - <<'PYEOF'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+          ahora = datetime.now(ZoneInfo("America/Mexico_City"))
+          ok = "${{ steps.p_reto.outcome }}" == "success"
+          salud = {"fecha": ahora.strftime("%Y-%m-%d"),
+                   "generado": ahora.strftime("%Y-%m-%d %H:%M"),
+                   "estado": "OK" if ok else "FALLÓ",
+                   "motivo": "ronda del día generada y su puerta en verde" if ok else
+                             "generar-reto-juego o check-reto-juego reprobó; la ronda anterior no se republica como nueva y el resto de superficies sí sale"}
+          Path(".github/reto-salud.json").write_text(
+              json.dumps(salud, ensure_ascii=False, indent=1), encoding="utf-8")
+          print("reto-salud:", salud["estado"])
+          PYEOF
 
       - name: Reconstruir el índice de PREGÚNTALE (archivo publicado)
         run: python3 .github/scripts/producir-preguntale.py
@@ -237,7 +269,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          ADDS="reto-juego.json netlify/functions/reto-respuestas.json temas-hoy.json en-desarrollo.json .github/hoy-en-ayer.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json conoce-funciones.json idolos-vivo.json idolos-historial.json .github/idolos-salud.json"
+          ADDS="reto-juego.json netlify/functions/reto-respuestas.json .github/reto-salud.json temas-hoy.json en-desarrollo.json .github/hoy-en-ayer.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json conoce-funciones.json idolos-vivo.json idolos-historial.json .github/idolos-salud.json"
           # MITIGACIÓN DE CONCURRENCIA v2 (20 dic 2026): el rebase de un
           # commit de datos contra otra corrida que regeneró los MISMOS
           # JSON cae en conflicto de contenido (visto en los logs de
@@ -289,7 +321,7 @@ jobs:
       # corrida (modo diagnóstico); la publicación sigue exigiendo
       # todo verde — este paso solo hace visible la lista completa.
       - name: Falla visible si alguna puerta reprobó
-        if: steps.True.outcome == 'failure' || steps.True.outcome == 'failure' || steps.True.outcome == 'failure' || steps.True.outcome == 'failure' || steps.True.outcome == 'failure' || steps.True.outcome == 'failure'
+        if: steps.p_conoce.outcome == 'failure' || steps.p_redaccion.outcome == 'failure' || steps.p_carriles.outcome == 'failure' || steps.p_movil.outcome == 'failure' || steps.p_buscador.outcome == 'failure' || steps.p_idolos.outcome == 'failure' || steps.p_temas.outcome == 'failure'
         run: |
           echo "::error::Puertas reprobadas en ESTA corrida — ver el paso de cada una; nada se publicó con puertas rojas"
           exit 1

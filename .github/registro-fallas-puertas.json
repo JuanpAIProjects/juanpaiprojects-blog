@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-23",
+ "actualizado": "2026-12-24",
  "estandar": "RSI universal de la casa (23 dic 2026): toda falla mapea a una puerta mecánica ejercida; entrada sin puerta o sin ejercicio en su cadencia = crítico. Registro maestro de la casa: registro-no-recurrencia.md (hidden_files del goal JUANPAVERSE); este archivo es su espejo ejercitable por el Centinela.",
  "entradas": [
   {
@@ -136,6 +136,22 @@
    "puerta": ".github/scripts/check-formato-editorial.py",
    "recibo": {
     "modo": "existencia"
+   }
+  },
+  {
+   "clase": "Superficies: un paso productor sin contención (EL RETO) tumba la corrida entera y congela en-vivo/temas-hoy (en-vivo fósil al día siguiente; 24 dic 2026)",
+   "puerta": ".github/workflows/superficies-editoriales.yml",
+   "recibo": {
+    "archivo": ".github/reto-salud.json",
+    "max_horas": 24
+   }
+  },
+  {
+   "clase": "Mi Radar vencido sin rescate: el Vigía duro lo reportaba pero no despachaba a su productor (24 dic 2026)",
+   "puerta": ".github/scripts/vigia-duro.py",
+   "recibo": {
+    "archivo": ".github/vigia-duro.json",
+    "max_horas": 24
    }
   }
  ]

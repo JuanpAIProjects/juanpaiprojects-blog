@@ -47,6 +47,17 @@ def barajar(opciones, correcta_idx, semilla):
     return nuevas, orden.index(correcta_idx)
 
 
+def _num(v):
+    """Número o None: la cita de La Previa puede traer el esperado
+    como texto («3.7») y la aritmética de opciones reventaba la
+    corrida (24 dic 2026). Sin número no hay pregunta de esperado:
+    se omite, jamás se fabrica ni se tumba la ronda."""
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return None
+
+
 def pregunta_confianza(previa):
     cita = previa.get("cita") or {}
     res = previa.get("resolucion") or {}
@@ -69,11 +80,12 @@ def pregunta_confianza(previa):
             "fuente_es": "La Previa de hoy + Conference Board",
             "fuente_en": "Today's Preview + Conference Board",
         }
-    if cita.get("esperado") is not None:
+    esperado_n = _num(cita.get("esperado"))
+    if esperado_n is not None:
         opciones = [
             {"es": f"{cita['esperado']} puntos", "en": f"{cita['esperado']} points"},
-            {"es": f"{cita['esperado'] + 9.3} puntos", "en": f"{cita['esperado'] + 9.3} points"},
-            {"es": f"{cita['esperado'] - 1.8} puntos", "en": f"{cita['esperado'] - 1.8} points"},
+            {"es": f"{esperado_n + 9.3:g} puntos", "en": f"{esperado_n + 9.3:g} points"},
+            {"es": f"{esperado_n - 1.8:g} puntos", "en": f"{esperado_n - 1.8:g} points"},
         ]
         return {
             "id": "confianza-esperado",

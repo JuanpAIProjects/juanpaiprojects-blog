@@ -379,6 +379,32 @@ def main():
                                 " Huella de reciclaje sembrada hoy; el cruce entre días muerde desde mañana.").strip()
     superficies["mi-radar"] = radar
 
+    # RESCATE MI RADAR (24 dic 2026, reparación del pulso): el vigía
+    # duro solo REPORTABA el radar vencido — nadie lo re-despachaba y
+    # GitHub tira programadas de este repo, así que radar-salud
+    # envejeció >3 h dos días seguidos con el productor sano. Desde
+    # hoy, radar vencido = despacho de su productor (radar.yml), con
+    # el mismo tope de 1/hora de los demás rescates.
+    if radar.get("estado") == "FALLO" and "vencida" in (radar.get("detalle") or ""):
+        ultimo_r = despachos_prev.get("mi-radar")
+        puede_r = True
+        if ultimo_r:
+            try:
+                puede_r = (ahora - datetime.fromisoformat(ultimo_r)) >= timedelta(hours=1)
+            except Exception:
+                puede_r = True
+        token_r = os.environ.get("GITHUB_TOKEN")
+        repo_r = os.environ.get("GITHUB_REPOSITORY")
+        if puede_r and not SIN_ACCIONES and token_r and repo_r:
+            try:
+                st_r = despachar_workflow(repo_r, token_r, "radar.yml")
+                acciones.append(f"despacho de Mi Radar por radar-salud vencida (HTTP {st_r})")
+                despachos_prev["mi-radar"] = ahora.isoformat()
+            except Exception as e:
+                acciones.append(f"despacho de Mi Radar FALLÓ: {e}")
+        elif puede_r and not SIN_ACCIONES:
+            acciones.append("mi-radar en FALLÓ sin despacho (sin token/repo en este entorno)")
+
     fallos = [n for n, s in superficies.items() if s.get("estado") == "FALLO"]
     recibo = {
         "actualizado": ahora.isoformat(),
