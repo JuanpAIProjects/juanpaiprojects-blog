@@ -1,14 +1,16 @@
 {
- "actualizado": "2026-12-23T18:20:08.639380-06:00",
- "hoy": "2026-12-23",
+ "actualizado": "2026-12-24T00:31:04.075179-06:00",
+ "hoy": "2026-12-24",
  "superficies": {
   "en-vivo": {
-   "estado": "OK",
-   "fecha": "2026-12-23"
+   "estado": "FALLO",
+   "fecha": "2026-12-23",
+   "detalle": "check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-23 != hoy 2026-12-24 — ayer no se sirve como hoy"
   },
   "hoy-en": {
-   "estado": "OK",
-   "fecha": "2026-12-23"
+   "estado": "FALLO",
+   "fecha": "2026-12-23",
+   "detalle": "  - tema «politica» pieza 3: fecha 2026-12-23 ≠ hoy 2026-12-24 ·   - tema «politica» pieza 4: fecha 2026-12-23 ≠ hoy 2026-12-24 ·   - tema «politica» pieza 5: fecha 2026-12-23 ≠ hoy 2026-12-24 ·   - tema «mundo» pieza 1: fecha 2026-12-23 ≠ hoy 2026-12-24 ·   - tema «mundo» pieza 2: fecha 2026-12-23 ≠ hoy 2026-12-24 ·   - tema «mundo» pieza 3: fecha 2026-12-23 ≠ hoy 2026-12-24"
   },
   "ultima-hora": {
    "estado": "AVISO",
@@ -16,22 +18,26 @@
    "detalle": "sin breaking de hoy; el último es del 2026-12-17 y los pintores no lo pintan (guarda por fecha); si hubiera uno de hoy, pasaría la vara de temas"
   },
   "heroe-cita": {
-   "estado": "OK",
+   "estado": "AVISO",
    "fecha": "2026-12-23",
-   "detalle": "cita resuelta por el resolvedor con el resultado verificado"
+   "detalle": "previa-hoy.json no es de hoy; el pintor no lo presenta como héroe de hoy"
   },
   "mi-radar": {
    "estado": "FALLO",
-   "detalle": "radar-salud vencida: 2026-12-23 13:01 CST (>3 h sin corrida del productor)"
+   "detalle": "radar-salud vencida: 2026-12-23 18:24 CST (>3 h sin corrida del productor)"
   }
  },
  "fallos": [
+  "en-vivo",
+  "hoy-en",
   "mi-radar"
  ],
- "acciones": [],
+ "acciones": [
+  "despacho de Superficies editoriales vivas por en-vivo, hoy-en (HTTP 204)"
+ ],
  "despachos": {
-  "en-vivo": "2026-12-23T08:24:26.182928-06:00",
-  "hoy-en": "2026-12-23T00:39:16.440709-06:00",
+  "en-vivo": "2026-12-24T00:31:04.075179-06:00",
+  "hoy-en": "2026-12-24T00:31:04.075179-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00"
  }
 }
