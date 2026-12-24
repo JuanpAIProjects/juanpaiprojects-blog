@@ -161,6 +161,14 @@
    "puerta": "la misma puerta, corregida a la anatomía vigente (acepta .seccion-desc o .lede legada) — ejercida en la corrida de verificación de la reparación del pulso",
    "recibo": ".github/en-vivo-salud.json",
    "recibo_max_h": 24
+  },
+  {
+   "n": 22,
+   "fecha": "2026-12-24",
+   "falla": "Los posts nacen clonando la copia servida del post anterior: heredan el HUD de Netlify inyectado al servir, el comentario loops de Netlify en el head y el pie viejo de 15 enlaces (JUANPERIODICO a / en vez de /en-vivo; sin /paso-asi, /universo/conoce, /universo/guia ni /datos-abiertos), y enlazan #suscripcion sin cargar suscripcion.js; check-movil reprobó 21 y el commit de Superficies quedó bloqueado, congelando en-vivo y temas-hoy",
+   "puerta": "check-movil clases cromo/suscripcion/hud-netlify (existente, bloquea el commit) + corrector mecánico parche-cromo aplicado al repo y a la copia local de trabajo de donde se clonan los posts; ningún post nuevo entra sin pasar check-movil en Superficies",
+   "recibo": "conclusión success de Superficies editoriales vivas leída por API de Actions",
+   "vigencia_horas": 24
   }
  ]
 }
