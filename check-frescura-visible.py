@@ -211,51 +211,68 @@ def sec_reto(d):
     return []
 
 def sec_seguimientos(d):
-    """Ciclo de vida de los hilos «En seguimiento» (24 dic 2026,
-    corrección de Juanpa: se pintaban como vivos hilos ya resueltos
-    del 21/22 dic y nada los cerraba). Un hilo nace con fecha y, si
-    su desenlace tiene día, con vence; se cierra con el campo
-    cierre cuando el desenlace se publica. Abierto sin cierre y
-    fuera de ventana (fecha anterior a ayer sin vence vigente, o
-    vence ya pasado) = abandonado: se nombra a diario hasta que su
-    dueño lo cierre o lo refresque. Misma vara en seguimientos.json:
-    historia sin cierre sin moverse >7 días = abandonada."""
+    """Ciclo de vida DURO de «En seguimiento» (24 dic 2026,
+    propuesta aprobada por Juanpa: «pura cosa viva útil sin
+    redundancias convergiendo»). La sección pinta SOLO hilos
+    abiertos, máximo 3, cada uno con su dato más reciente
+    verificado y su fecha de resolución; las cerradas NO se
+    listan (su desenlace vive en el post/El Cierre que lo
+    resolvió). Esta puerta reprueba, nombrando al hilo:
+      - elegibles para pintar más de 3 (el tope es 3);
+      - hilo abierto sin fecha de resolución (sin vence);
+      - hilo abierto sin dato nuevo en más de 7 días (degrada
+        fuera solo; si sigue en el archivo, se nombra);
+      - hilo con dato vivo (vivo) cuya fuente no es de hoy;
+      - hilo cerrado que seguiría visible: el pintor debe
+        excluirlo por su campo cierre (guarda en el código);
+      - historia de seguimientos.json sin cierre y sin moverse
+        en más de 7 días (abandonada en su archivo)."""
     defs = []
-    hoy = datetime.now(MX).date()
-    ayer = (hoy - timedelta(days=1)).isoformat()
-    hoy = hoy.isoformat()
+    hoy_d = datetime.now(MX).date()
+    hoy = hoy_d.isoformat()
+    hace7 = (hoy_d - timedelta(days=7)).isoformat()
     ed = cargar("en-desarrollo.json")
+    term = cargar("termometros.json")
+    elegibles = 0
     if "__error__" not in ed:
         for h in ed.get("seguimiento") or []:
-            if not isinstance(h, dict) or h.get("cierre"):
+            if not isinstance(h, dict) or not h.get("titulo"):
                 continue
-            vence, fecha = h.get("vence"), h.get("fecha") or ""
-            if vence and vence >= hoy:
+            tit = h.get("titulo", "?")
+            if h.get("cierre"):
+                # Cerrado = fuera de la sección por construcción: el
+                # pintor lo excluye por este campo y la guarda se
+                # verifica abajo sobre el código del pintor. El hilo
+                # cerrado que queda en el archivo es el expediente,
+                # no un defecto.
                 continue
-            if not vence and fecha >= ayer:
+            if not h.get("vence"):
+                defs.append(f"seguimientos: hilo abierto sin fecha de resolución (sin vence): «{tit}» — no puede pintarse; su dueño le pone vence o lo cierra")
                 continue
-            motivo = (f"su vence ({vence}) ya pasó" if vence
-                      else f"nació el {fecha}, sin vence ni cierre")
-            defs.append(f"seguimientos: hilo abandonado «{h.get('titulo', '?')}» — {motivo}; su dueño debe cerrarlo con el desenlace o refrescarlo")
-    # Convergencia (24 dic 2026, decisión de Juanpa): el seguimiento
-    # vive en SU sección de la portada (pintarSeguimiento), no como
-    # tarjetas sueltas al fondo del mosaico de Hoy en….
+            if h["vence"] < hoy:
+                defs.append(f"seguimientos: hilo abierto con la resolución vencida ({h['vence']}) y sin cierre: «{tit}» — su dueño debe cerrarlo con el desenlace")
+                continue
+            if h.get("vivo"):
+                e = term.get(h["vivo"]) if isinstance(term, dict) else None
+                if not e or term.get("fecha") != hoy:
+                    defs.append(f"seguimientos: el dato vivo de «{tit}» no es de hoy (termometros.json: {term.get('fecha') if isinstance(term, dict) else 'ilegible'}) — la línea pintaría un dato vencido")
+                    continue
+            elif (h.get("fecha") or "") < hace7:
+                defs.append(f"seguimientos: hilo abierto sin dato nuevo en más de 7 días: «{tit}» (último dato {h.get('fecha')}) — degrada fuera de la sección; su dueño lo refresca o lo cierra")
+                continue
+            elegibles += 1
+        if elegibles > 3:
+            defs.append(f"seguimientos: {elegibles} hilos elegibles para pintar y el tope de la sección es 3 — el dueño debe cerrar o diferir hilos")
+    # La guarda del pintor: sin ella, un hilo cerrado se pinta.
     try:
         mj = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8", errors="replace")
-        i = mj.find("function pintarMosaico")
+        i = mj.find("function pintarSeguimientoPortada")
         j = mj.find("\n  function ", i + 10)
         cuerpo = mj[i:j] if i >= 0 and j > i else ""
-        for marca in ('traer("seguimientos.json")', 'traer("en-desarrollo.json")', "ed.seguimiento", "lineaDe("):
-            if marca in cuerpo:
-                defs.append(f"seguimientos: pintarMosaico volvió a pintar seguimiento ({marca}) — su casa es la sección #seguimiento, no el mosaico")
-        if "function pintarSeguimientoPortada" not in mj:
-            defs.append("seguimientos: no existe pintarSeguimiento en main.js — la sección propia quedó sin pintor")
-        html = (RAIZ / "index.html").read_text(encoding="utf-8", errors="replace")
-        ps = html.find('id="seguimiento"')
-        if ps < 0 or ps < html.find('id="hojeo"'):
-            defs.append("seguimientos: la sección #seguimiento no existe en index.html o no va tras el hojeo")
+        if "h.cierre" not in cuerpo or "slice(0, 3)" not in cuerpo:
+            defs.append("seguimientos: pintarSeguimientoPortada perdió la guarda de cierre o el tope de 3 — un hilo cerrado podría pintarse como vivo")
     except Exception as e:
-        defs.append(f"seguimientos: convergencia ilegible ({e})")
+        defs.append(f"seguimientos: pintor ilegible ({e})")
     sg = cargar("seguimientos.json")
     if isinstance(sg, dict) and "__error__" not in sg:
         for clave, s in sg.items():

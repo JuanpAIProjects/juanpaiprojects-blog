@@ -674,20 +674,21 @@
   // pieza («Publicada hoy», «Abierta») —; sin dato de evolución no
   // se inventa historial. Sin historias que pintar, la sección
   // queda oculta.
-  // EN SEGUIMIENTO — SECCIÓN PROPIA (24 dic 2026, decisión de
-  // Juanpa): todo el seguimiento del periódico converge en UNA
-  // sección de la portada, fuera del hojeo y fuera del mosaico de
-  // Hoy en…: las historias abiertas con su última actualización o
-  // su fecha de resolución, y las cerradas de la semana con su
-  // desenlace. El expediente completo de cada historia sigue en
-  // su post; esta sección es el índice vivo. Ciclo de vida: hilo
-  // cerrado jamás se pinta como vivo; abierto solo se pinta si
-  // sigue vigente (nació hoy/ayer, vence en el futuro, o su
-  // historia se movió en los últimos 7 días); el vencido sin
-  // cierre no se pinta y la puerta --seguimientos lo nombra.
+  // EN SEGUIMIENTO — SECCIÓN MÍNIMA (24 dic 2026, propuesta
+  // aprobada por Juanpa: «pura cosa viva útil sin redundancias
+  // convergiendo»): SOLO hilos abiertos, máximo 3, una línea por
+  // hilo con su dato más reciente verificado y su fecha de
+  // resolución. Sin bloque de cerradas: el desenlace vive una
+  // sola vez en el post o El Cierre que lo resolvió, y el hilo
+  // sale de aquí en el mismo ciclo en que eso se publica.
+  // Ciclo de vida duro: sin fecha de resolución (vence) no se
+  // pinta; con dato vivo (vivo = clave de termometros.json) la
+  // línea se pinta SIEMPRE desde la lectura de hoy, con su hora;
+  // sin dato vivo, el hilo degrada fuera solo a los 7 días sin un
+  // dato nuevo. La puerta --seguimientos nombra lo que no cumpla.
   function pintarSeguimientoPortada(posts) {
     var seccion = document.getElementById("seguimiento");
-    if (!seccion || !Array.isArray(posts)) return;
+    if (!seccion) return;
     var hoyMX = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Mexico_City" }).format(new Date());
     var fH = partirFecha(hoyMX);
     function isoMenos(dias) {
@@ -695,67 +696,41 @@
       var mm = String(d.getUTCMonth() + 1), dd = String(d.getUTCDate());
       return d.getUTCFullYear() + "-" + (mm.length < 2 ? "0" + mm : mm) + "-" + (dd.length < 2 ? "0" + dd : dd);
     }
-    var ayerMX = isoMenos(1), hace7 = isoMenos(7);
+    var hace7 = isoMenos(7);
     function traer(n) { return cargarJSON(n).catch(function () { return null; }); }
     function corta(texto, n) {
       texto = String(texto || "").replace(/\s+/g, " ").trim();
       return texto.length > n ? texto.slice(0, n - 1).trim() + "…" : texto;
     }
-    function slugDe(post) { return String(post.url || "").replace(/^posts\//, "").replace(/\.html$/, ""); }
-    Promise.all([traer("en-desarrollo.json"), traer("seguimientos.json")]).then(function (rs) {
-      var ed = rs[0], segs = rs[1] || {};
-      var porSlug = {};
-      posts.forEach(function (p) { if (p && p.url) porSlug[slugDe(p)] = p; });
-      function postDe(clave) {
-        if (porSlug[clave]) return porSlug[clave];
-        var tokens = clave.toLowerCase().split(/[^a-z0-9]+/).filter(function (x) { return x.length >= 6; });
-        var mejor = null;
-        posts.forEach(function (p) {
-          if (!p || !p.url) return;
-          var sl = slugDe(p).toLowerCase();
-          if (tokens.some(function (x) { return sl.indexOf(x) !== -1; }) && (!mejor || String(p.fecha) > String(mejor.fecha))) mejor = p;
-        });
-        return mejor;
-      }
-      var abiertas = [], cerradas = [];
-      if (ed && Array.isArray(ed.seguimiento)) {
-        ed.seguimiento.forEach(function (h) {
-          if (!h || !h.titulo) return;
-          if (h.cierre) {
-            var m = /CERRADA (\d{4}-\d{2}-\d{2})/.exec(h.cierre);
-            var fc = m ? m[1] : h.fecha;
-            if (fc && fc >= hace7) cerradas.push({ titulo: h.titulo, url: h.url || "", texto: corta(String(h.cierre).replace(/^CERRADA [^:]+:\s*/, ""), 190), cuando: fechaRio(fc) });
-            return;
-          }
-          var vigente = (h.vence && h.vence >= hoyMX) || (h.fecha && h.fecha >= ayerMX);
-          if (!vigente) return;
-          abiertas.push({ titulo: h.titulo, url: h.url || "", texto: corta(h.estado, 190) + (h.vence ? " Se resuelve el " + fechaRio(h.vence) + "." : ""), cuando: (h.fecha ? fechaRio(h.fecha) : "") + (h.hora ? " · " + h.hora : "") });
-        });
-      }
-      Object.keys(segs).forEach(function (clave) {
-        var s = segs[clave];
-        if (!s) return;
-        var post = postDe(clave);
-        if (!post) return;
-        if (s.cierre && s.cierre.desenlace) {
-          if (s.cierre.fecha && s.cierre.fecha >= hace7) cerradas.push({ titulo: post.titulo, url: post.url, texto: corta(s.cierre.desenlace, 190), cuando: fechaRio(s.cierre.fecha) });
-          return;
+    Promise.all([traer("en-desarrollo.json"), traer("termometros.json")]).then(function (rs) {
+      var ed = rs[0], term = rs[1];
+      var lista = document.getElementById("seg-abiertas");
+      if (!ed || !Array.isArray(ed.seguimiento) || !lista) { seccion.hidden = true; return; }
+      var vivas = [];
+      ed.seguimiento.forEach(function (h) {
+        if (!h || !h.titulo || h.cierre) return;
+        if (!h.vence || h.vence < hoyMX) return;
+        var texto, cuando;
+        if (h.vivo) {
+          var e = term && term[h.vivo];
+          if (!e || !term || term.fecha !== hoyMX) return;
+          texto = e.evento + ": " + e.kalshi + "% en Kalshi y " + e.polymarket + "% en Polymarket";
+          cuando = "hoy · " + (e.hora || term.hora || "");
+        } else {
+          if (!h.fecha || h.fecha < hace7) return;
+          texto = corta(h.estado, 170);
+          cuando = fechaRio(h.fecha) + (h.hora ? " · " + h.hora : "");
         }
-        var acts = Array.isArray(s.actualizaciones) ? s.actualizaciones : [];
-        if (!acts.length) return;
-        var u = acts[acts.length - 1];
-        if (!u || !u.fecha || u.fecha < hace7) return;
-        abiertas.push({ titulo: post.titulo, url: post.url, texto: corta(u.texto, 190), cuando: fechaRio(u.fecha) + (u.hora ? " · " + u.hora : "") });
+        vivas.push({ titulo: h.titulo, url: h.url || "", texto: texto + " Se resuelve el " + fechaRio(h.vence) + ".", cuando: cuando, vence: h.vence });
       });
-      function fila(r) {
+      vivas.sort(function (a, b) { return a.vence < b.vence ? -1 : 1; });
+      vivas = vivas.slice(0, 3);
+      if (!vivas.length) { seccion.hidden = true; return; }
+      lista.innerHTML = vivas.map(function (r) {
         var tit = r.url ? '<a class="ed-t-titulo" href="' + esc(base() + String(r.url).replace(/^\//, "")) + '">' + esc(r.titulo) + "</a>" : '<span class="ed-t-titulo">' + esc(r.titulo) + "</span>";
         return '<li><span class="ed-hora">' + esc(r.cuando) + '</span><span>' + tit + " — " + esc(r.texto) + "</span></li>";
-      }
-      var bA = document.getElementById("seg-abiertas-bloque"), lA = document.getElementById("seg-abiertas");
-      var bC = document.getElementById("seg-cerradas-bloque"), lC = document.getElementById("seg-cerradas");
-      if (abiertas.length && bA && lA) { lA.innerHTML = abiertas.map(fila).join(""); bA.hidden = false; }
-      if (cerradas.length && bC && lC) { lC.innerHTML = cerradas.map(fila).join(""); bC.hidden = false; }
-      seccion.hidden = !(abiertas.length || cerradas.length);
+      }).join("");
+      seccion.hidden = false;
     });
   }
 

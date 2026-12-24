@@ -281,6 +281,14 @@
     "archivo": ".github/frescura-visible-salud.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "sección «En seguimiento» con museo de cerradas y sin ciclo de vida duro (24 dic 2026)",
+   "puerta": "check-frescura-visible.py --seguimientos (sección mínima: solo abiertas, máx 3, dato vivo fresco y vence obligatorio; cerradas viven en su post)",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }
