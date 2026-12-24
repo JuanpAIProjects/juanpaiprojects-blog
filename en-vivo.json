@@ -1,12 +1,12 @@
 {
  "version": "1",
- "fecha": "2026-12-23",
- "generado": "2026-12-23 08:27",
+ "fecha": "2026-12-24",
+ "generado": "2026-12-24 08:30",
  "zona": "America/Mexico_City",
  "ahora": {
   "hora": "06:40",
-  "titulo": "El reto de hoy: ganar y perder tampoco se cancelan",
-  "texto": "El acertijo diario al cierre de La nota del día: ganas 10% un año y pierdes 10% al siguiente, ¿quedas igual?",
+  "titulo": "El reto de hoy: el interés compuesto suma sobre lo sumado",
+  "texto": "El acertijo diario al cierre de La nota del día: $1,000 al 10% anual compuesto por dos años, ¿cuánto es al final?",
   "url": "/nota-del-dia",
   "tipo": "reto"
  },
@@ -19,7 +19,7 @@
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
    "estado": "publicado",
-   "url": "posts/2026-12-23-la-previa.html"
+   "url": "posts/2026-12-24-la-previa.html"
   },
   {
    "id": "post",
@@ -31,12 +31,12 @@
    "estado": "proximo"
   },
   {
-   "id": "finanzas",
-   "hora": "16:00",
-   "titulo": "Finanzas personales",
-   "titulo_en": "Personal finance",
-   "detalle": "Un concepto del dinero, explicado para cualquiera.",
-   "detalle_en": "One money concept, explained for anyone.",
+   "id": "lemas",
+   "hora": "11:30",
+   "titulo": "Tus lemas, en serio",
+   "titulo_en": "Your mottos, seriously",
+   "detalle": "Un lema de la casa, con su matemática y su acción.",
+   "detalle_en": "One house motto, with its math and its action.",
    "estado": "proximo"
   },
   {
@@ -47,31 +47,22 @@
    "detalle": "El marcador de La Previa y las cifras del cierre.",
    "detalle_en": "The Preview's scorecard and the closing numbers.",
    "estado": "proximo"
-  },
-  {
-   "id": "paso-asi",
-   "hora": "19:30",
-   "titulo": "PASÓ ASÍ",
-   "titulo_en": "PASÓ ASÍ",
-   "detalle": "La historia animada de la casa, en video.",
-   "detalle_en": "The house animated story, on video.",
-   "estado": "proximo"
   }
  ],
  "ya_salio": [
   {
    "hora": "06:40",
-   "titulo": "Antes de la apertura: el PCE de noviembre sale hoy a las 7:30",
-   "texto": "Edición del miércoles: el PCE de noviembre sale a las 7:30 con 3.7% anual esperado, la confianza del consumidor cayó a 92.2 y el termómetro de la Fed sigue en 84% y 84.5%.",
-   "url": "posts/2026-12-23-la-previa.html",
+   "titulo": "Antes de la apertura: hoy la bolsa cierra a las 12:00",
+   "texto": "Edición de Nochebuena: sesión corta hasta las 12:00, el PCE salió 3.8% anual contra 3.7% esperado y el termómetro de la Fed subió a 88% y 87.5%.",
+   "url": "posts/2026-12-24-la-previa.html",
    "tipo": "post",
    "serie": "Antes de la apertura",
    "tema": "Economía y mercados"
   },
   {
    "hora": "06:40",
-   "titulo": "El reto de hoy: ganar y perder tampoco se cancelan",
-   "texto": "El acertijo diario al cierre de La nota del día: ganas 10% un año y pierdes 10% al siguiente, ¿quedas igual?",
+   "titulo": "El reto de hoy: el interés compuesto suma sobre lo sumado",
+   "texto": "El acertijo diario al cierre de La nota del día: $1,000 al 10% anual compuesto por dos años, ¿cuánto es al final?",
    "url": "/nota-del-dia",
    "tipo": "reto"
   }
@@ -80,30 +71,89 @@
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 00:55",
+   "sello": "hoy, 08:29",
    "url": "/#hoy-en"
+  },
+  {
+   "superficie": "Termómetros",
+   "superficie_en": "Thermometers",
+   "sello": "hoy, 06:40",
+   "url": "/#termometros"
+  },
+  {
+   "superficie": "Mercados hoy",
+   "superficie_en": "Markets today",
+   "sello": "hoy, 03:31",
+   "url": "/#mercados"
+  },
+  {
+   "superficie": "Mi Radar",
+   "superficie_en": "My Radar",
+   "sello": "hoy, 07:51",
+   "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
    "sello": "hoy, 06:40",
    "url": "/#novedades"
+  },
+  {
+   "superficie": "El reto",
+   "superficie_en": "The challenge",
+   "sello": "hoy, 06:40",
+   "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
+   "hora": "07:43",
+   "titulo": "Tom Lee defiende el paquete de pago Bitmine de 188 millones de dólares mientras las acciones y el ether sufren grandes pérdidas",
+   "url": "https://www.cnbc.com/2026/12/23/tom-lee-bitmine-pay-package.html",
+   "fuente": "Hoy en… · CNBC",
+   "fuente_en": "Today in… · CNBC"
+  },
+  {
+   "hora": "07:32",
+   "titulo": "Google apuesta fuerte por las fichas mientras los ingresos por búsquedas están bajo presión",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPREtjZWZVQmliNVRSbTRBaWlLUHFtYWhqRnZJQWlZUW9OLVBDNTRhdjdMUzllZXJvOFF3MUY0VnpLWUhNNURWa1R0bGpNQTdBWlVFbE05Z1BVNnl5Z1NRSENGaGhyX2xOaUlESGp0ZFZsQmFUVmgwRlRFM3FtS0JTRldKSDZDODVsNU9yVDZvM1AtSW1PRWM5NmtrSEpBRmN6UVZ0azZCaENSV2oxLVZwajVB?oc=5",
+   "fuente": "Hoy en… · Bloomberg.com",
+   "fuente_en": "Today in… · Bloomberg.com"
+  },
+  {
+   "hora": "06:52",
+   "titulo": "SpaceX de Musk dice que restringió las velocidades de los satélites en Ucrania por la guerra con drones",
+   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA5VVBhT21nN2paU2lsNHQ5QV9MN3UxVENLaGhzbERObUs2R3JGR21RaHlCbktTMG1VenBRbUZ0ZHlPZjlJZ19MT2NCOWpaTWV1UzNyUVpsZVNKTzg?oc=5",
+   "fuente": "Hoy en… · BBC",
+   "fuente_en": "Today in… · BBC"
+  },
+  {
+   "hora": "06:42",
+   "titulo": "Estados Unidos y China acuerdan extender la tregua comercial por seis meses a pesar de las tensiones en los chips",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSU9ady1hTzdBNUE3cnp3SXNCd1JhV3BhX2g2RUg5ZG81RXZVTC13V0xTOElyMUNzcUp3bzhxUG8zYWVxX2JtUHU4UnllY3dEVXFMcHRHVEVKaGJjRTFJYlFXM0dINjVUdG0weTRPdE9ZVkp0M2VxTzBRTHBZSXlQOFFKTWJ1STBRS3FnVlpoV1ZUYVk5VXZ5WDJyZEJKZw?oc=5",
+   "fuente": "Hoy en… · Reuters",
+   "fuente_en": "Today in… · Reuters"
+  },
+  {
    "hora": "06:40",
-   "titulo": "Antes de la apertura: el PCE de noviembre sale hoy a las 7:30",
-   "url": "posts/2026-12-23-la-previa.html",
+   "titulo": "Antes de la apertura: hoy la bolsa cierra a las 12:00",
+   "url": "posts/2026-12-24-la-previa.html",
    "fuente": "",
    "fuente_en": ""
   },
   {
    "hora": "06:40",
-   "titulo": "El reto de hoy: ganar y perder tampoco se cancelan",
-   "url": "",
+   "titulo": "El reto de hoy: el interés compuesto suma sobre lo sumado",
+   "url": "/nota-del-dia",
    "fuente": "",
    "fuente_en": ""
+  },
+  {
+   "hora": "03:31",
+   "titulo": "Mercados: S&P 500 +0.8% · Nasdaq +1.1% · Dow Jones +0.7%",
+   "url": "/#mercados-hoy",
+   "fuente": "Mercados",
+   "fuente_en": "Markets"
   }
  ],
  "preguntale": {

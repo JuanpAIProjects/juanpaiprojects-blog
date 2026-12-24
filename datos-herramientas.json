@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generado": "2026-12-22",
- "hora": "09:28",
+ "generado": "2026-12-24",
+ "hora": "08:30",
  "que_es": "Datos de mercado sellados por fecha con los que abren las calculadoras conectadas de la casa. Cada dato trae su fecha y su fuente; si una fuente no responde, queda el último dato sellado con su fecha.",
  "datos": {
   "inflacion_eeuu_yoy": {
@@ -22,13 +22,13 @@
    "fuente": "FRED vía macro.json de la casa (sellado)"
   },
   "bono_10y": {
-   "valor": 4.98,
-   "fecha": "2026-12-18",
+   "valor": 5.02,
+   "fecha": "2026-12-22",
    "fuente": "FRED vía macro.json de la casa (sellado)"
   },
   "bono_2y": {
-   "valor": 4.81,
-   "fecha": "2026-12-18",
+   "valor": 4.85,
+   "fecha": "2026-12-22",
    "fuente": "FRED vía macro.json de la casa (sellado)"
   },
   "inflacion_eeuu_mensual": {
@@ -37,8 +37,8 @@
    "fuente": "FRED vía macro.json de la casa (sellado)"
   },
   "spread_credito_hy": {
-   "valor": 3.65,
-   "fecha": "2026-12-18",
+   "valor": 3.58,
+   "fecha": "2026-12-22",
    "fuente": "FRED (serie BAMLH0A0HYM2) vía termometros.json de la casa"
   }
  },
@@ -50,9 +50,9 @@
    "explicacion": "La calculadora abre con la tasa interbancaria de México como referencia; el visitante puede escribir cualquier otra."
   },
   "tasa_descuento_dcf": {
-   "valor": 11.63,
-   "fecha": "2026-12-18",
-   "formula": "bono a 10 años 4.98% (dato 2026-12-18) + spread de crédito 3.65 pp (dato 2026-12-18) + prima fija declarada de empresa privada 3.00 pp",
+   "valor": 11.6,
+   "fecha": "2026-12-22",
+   "formula": "bono a 10 años 5.02% (dato 2026-12-22) + spread de crédito 3.58 pp (dato 2026-12-22) + prima fija declarada de empresa privada 3.00 pp",
    "prima_fija_pp": 3.0
   }
  },
