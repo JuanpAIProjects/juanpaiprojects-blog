@@ -297,6 +297,14 @@
     "archivo": ".github/frescura-visible-salud.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "post de Buffer en status «error» desde su creación (límite diario de YouTube) reportado como «verificado programado» por dos corridas que leyeron solo su existencia y su dueAt, nunca su status (24 dic 2026, Short del PCE)",
+   "puerta": "canon-post-auto §DIETA-2026-12-24.9-bis PUERTA DE STATUS EN BUFFER: toda verificación (al crear, al heredar un pendiente, al cerrar la corrida) lee el status con get_post — solo scheduled/sent cuenta como programado; un error dispara en la misma corrida la recuperación del conector (externalLink nulo → edit_post shareNow → si falla, customScheduled al día siguiente 07:05 CST, verificado por get_post); el asiento de cada post incluye su status leído, sin status no hay verificado",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }
