@@ -1,42 +1,61 @@
 {
- "actualizado": "2026-12-25",
- "hora": "03:15",
+ "actualizado": "2026-12-24",
+ "hora": "12:22",
  "items": [
   {
    "etiqueta": "S&P 500",
    "valor": "+0.7%",
    "nivel": "7,430.93",
-   "nivel_tipo": "cierre",
-   "hora": "cierre 24/12 · 15:00",
-   "fuente": "Cierre del día"
+   "nivel_tipo": "sesion",
+   "hora": "12:22",
+   "fuente": "Cierre de hoy (sesión corta, cerró 12:00)"
   },
   {
    "etiqueta": "Nasdaq",
    "valor": "+0.6%",
    "nivel": "25,187.15",
-   "nivel_tipo": "cierre",
-   "hora": "cierre 24/12 · 15:00",
-   "fuente": "Cierre del día"
+   "nivel_tipo": "sesion",
+   "hora": "12:22",
+   "fuente": "Cierre de hoy (sesión corta, cerró 12:00)"
   },
   {
    "etiqueta": "Dow Jones",
    "valor": "+0.9%",
    "nivel": "50,539.15",
-   "nivel_tipo": "cierre",
-   "hora": "cierre 24/12 · 15:00",
-   "fuente": "Cierre del día"
+   "nivel_tipo": "sesion",
+   "hora": "12:22",
+   "fuente": "Cierre de hoy (sesión corta, cerró 12:00)"
   },
   {
    "etiqueta": "VIX",
-   "valor": "14.82 · −5.5% contra el cierre anterior (15.68)",
-   "hora": "cierre 24/12 · 15:00",
-   "fuente": "Cierre del día"
+   "valor": "16.19 · -4.8% contra el cierre anterior (17.00)",
+   "hora": "12:24",
+   "fuente": "En la sesión"
   },
   {
    "etiqueta": "Bono EE. UU. 10 años",
-   "valor": "5.03% · +0.00 pp contra el cierre anterior",
-   "hora": "cierre 24/12 · 15:00",
-   "fuente": "Cierre del día"
+   "valor": "5.03% · +0.02 pp contra el cierre anterior",
+   "hora": "12:24",
+   "fuente": "En la sesión"
+  },
+  {
+   "etiqueta": "RLAY",
+   "valor": "+4.8%",
+   "nivel": "$24.70",
+   "nivel_tipo": "sesion",
+   "hora": "08:03",
+   "protagonista": true,
+   "motivo": "La que más se movió y más se operó de la sesión: subió 16.5% con 4.3× su volumen normal.",
+   "fuente": "En la sesión",
+   "nombre": "Relay Therapeutics, Inc.",
+   "que_hace": "Relay Therapeutics, Inc.: empresa del sector de biotecnología que cotiza en bolsa en Estados Unidos.",
+   "volumen": 13254044,
+   "volumen_relativo": 4.26,
+   "por_que": {
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Sube 16.50% en la sesión, con volumen de 4.3× su promedio de 20 días.",
+    "fuente": "Yahoo",
+    "url": null
+   }
   },
   {
    "etiqueta": "Inflación (IPC) nov.",
@@ -66,5 +85,7 @@
    "publicado": "2026-12-15 07:30",
    "mes_dato": "2026-10"
   }
- ]
+ ],
+ "mercadosCerrados": true,
+ "ultimoCierre": "2026-12-24"
 }
