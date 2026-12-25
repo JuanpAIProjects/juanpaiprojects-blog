@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T07:21:36.911284-06:00",
+ "actualizado": "2026-12-25T07:49:20.882916-06:00",
  "hoy": "2026-12-25",
  "superficies": {
   "en-vivo": {
@@ -24,7 +24,7 @@
   "frescura-visible": {
    "estado": "FALLO",
    "fecha": "2026-12-25",
-   "detalle": " - dato: el Dato trae ancla de fecha (un año) — eso es efeméride; el Dato debe ser un dato WOW atemporal y «Un día como hoy» es el único bloque con fecha ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Decisión de la Fed del 27 de enero de 2027 (alza de 25 pb)» — no puede pintarse; su dueño le pone vence o lo cierra ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Veredicto de la ventana de Santa Claus contra la vara 7,378.44» — no puede pintarse; su du"
+   "detalle": "Traceback (most recent call last): ·   File \"/home/runner/work/juanpaiprojects-blog/juanpaiprojects-blog/check-frescura-visible.py\", line 316, in <module> ·     \"--dato\": sec_dato, \"--reto\": sec_reto, \"--meme\": sec_meme, ·                                   ^^^^^^^^ · NameError: name 'sec_reto' is not defined. Did you mean: 'sec_dato'?"
   },
   "mi-radar": {
    "estado": "OK",
