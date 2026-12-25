@@ -6,10 +6,31 @@
   "tipo": "ciudad",
   "estado": "Nayarit"
  },
- "generado": "2026-12-25 07:50 CST",
+ "generado": "2026-12-25 13:15 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Vuelos en el AIFA: reporte actualizado a las 06:01 horas",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOb0lTaE5jNE9HQ3h0c1YtdVBlVVluYXZLWXZNbTJWdjE5clRINC10YmJhSEg5YVBhVFNwejl5bXlQTzNJNklIZjNCRXBvRE4yUFVkZm9HLW8tcmh4NkpWNjhnb003YUh3VEc0TmlJNGUzcHpjUmc1eFk1QjVGVmlSN0RobHp3V0VaM0ZpcWp5UTJVOTFrWXdJdDRLdVdhMWF0dnR5YXBMZWJiQVJfc3JndVNja3Zpd0ZqbkE?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2026-12-25",
+    "hora": "06:01",
+    "bajada": "Vuelos en el AIFA: reporte actualizado a las 06:01 horas El Heraldo de México",
+    "titulo_en": "Flights at AIFA: Report updated at 6:01 a.m."
+   },
+   {
+    "titulo": "¿Viajas hoy desde el Bajío? Consulta el estado de los vuelos",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOM0RpZU1yZzZkMzBub2NITzZjRWF6U2dvTEI3T1F2cmZhSlFQUW1MOFladTFjejNaUER3OU9WNVl3NGQ0VE0xRHpxTUZwVHVQRUlIR2N1S3Iyb2tWamlKWUtYZUx1N0dfVFhENWlQQW5DMUFnSUJKNGtuNEZlWGxidXNnWTF1NWFPT1JmeVhreW9Vc05hUnNFZjVmOWZOZEM4VzNld0ppWUNlYzJ1N0dWY3g5MXZjdDNUUkRRY0lRUQ?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2026-12-25",
+    "hora": "06:01",
+    "bajada": "¿Viajas hoy desde el Bajío? Consulta el estado de los vuelos El Heraldo de México",
+    "titulo_en": "Are you traveling from the Bajío region today? Check flight status"
+   }
+  ],
   "semana": [
    {
     "titulo": "Presidenta inaugura Hospital Regional Docente del IMSS Bienestar de Tepic, Nayarit, con el mejor sistema de atención en el país",
@@ -68,7 +89,7 @@
     "fuente": "El Universal",
     "dominio": "eluniversal.com.mx",
     "fecha": "2026-12-17",
-    "hora": "17:49",
+    "hora": "02:00",
     "bajada": "Detienen a neurocirujano por homicidio doloso tras muerte de niño El Universal",
     "titulo_en": "Neurosurgeon arrested for intentional homicide after child's death"
    },
@@ -116,12 +137,11 @@
  },
  "intento": {
   "consulta": "\"Tepic\" Nayarit",
-  "items_leidos": 96,
+  "items_leidos": 97,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   }

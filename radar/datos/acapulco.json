@@ -6,19 +6,30 @@
   "tipo": "ciudad",
   "estado": "Guerrero"
  },
- "generado": "2026-12-25 07:50 CST",
+ "generado": "2026-12-25 13:15 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Sismo de magnitud 3.6 sacude las cercanías de Acapulco, Guerrero",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQd3NSVElJV0VOS0JJcDZ3bHV6RlB0VVhGT0VmM0RxbDFHSUx0Nkk3YWJiVmNwZDRCN1B5dnhuUDVNdnZiRFNhS1A4ZVRnM1JCR0tFZm0zYjZpcFg2aGtnUVp5NUNKU1JJR3dfVEFtcUVUVVlTRG8wZ1F2VkRGSnBNQVFDR3hyME8yWXYzM21kTGxvVG9ab0ZVSGx2bk5OMnF1QUFDX2dDLU56UjZUZzIyblQxU0NiXzBpYjRsODdpd0laczdBZ2c?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2026-12-25",
+    "hora": "08:22",
+    "bajada": "Sismo de magnitud 3.6 sacude las cercanías de Acapulco, Guerrero El Heraldo de México",
+    "titulo_en": "A 3.6-magnitude earthquake shakes the vicinity of Acapulco, Guerrero"
+   }
+  ],
   "semana": [
    {
     "titulo": "¿Cómo llegar a Acapulco desde CdMx con menos de 500 pesos? Esta es la opción más económica",
     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNR19ZUXRLZS12Qi0weDBDOF92eUw1ekNSa3BMTnRZWXFjNlZyZ1d5UWVNUm4yS3g4Smh4Smx2dXVmNG1CNG44M2ZJQWowWE03WHRua00ySzZzTDBycWlHalBIanZlUlZkNE1DeDRhZFRCdHl5YmZ1TFdJYjBtdHE0Q2RBUXVPcnhpXzcxaDhUNlYydHFQM25JMFln0gGaAUFVX3lxTE1FMnMzM1dkZUpMNGhTQlRCOXRVMWZVT2FnZGNxNDU0cmtNbUxXMG5FOC1IdEpQbHZkakJ3WGZwaFlqMkxrcGppTEdPSllQQzV4VjJRTW5JMy1jVGFwWXFnaUVjem5sYjI0eDNXTWQ0VnpUWDVrU1NuZy0zUlkzYVpTcV90LUxveWU1U0xyYkE2WHp4VmdVWWxIbWc?oc=5",
-    "fuente": "Milenio",
+    "fuente": "MILENIO",
     "dominio": "milenio.com",
     "fecha": "2026-12-23",
     "hora": "14:38",
-    "bajada": "¿Cómo llegar a Acapulco desde CdMx con menos de 500 pesos? Esta es la opción más económica Milenio",
+    "bajada": "¿Cómo llegar a Acapulco desde CdMx con menos de 500 pesos? Esta es la opción más económica MILENIO",
     "titulo_en": "How to get to Acapulco from CdMx with less than 500 pesos? This is the most economical option"
    },
    {
@@ -117,12 +128,11 @@
  },
  "intento": {
   "consulta": "\"Acapulco\" Guerrero",
-  "items_leidos": 96,
+  "items_leidos": 69,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   }
