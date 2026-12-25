@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T10:39:08.635723-06:00",
+ "actualizado": "2026-12-25T10:43:44.222529-06:00",
  "hoy": "2026-12-25",
  "superficies": {
   "en-vivo": {
@@ -23,7 +23,7 @@
   "frescura-visible": {
    "estado": "FALLO",
    "fecha": "2026-12-25",
-   "detalle": "--meme: OK · --seguimientos: OK · --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - mercados: sello 03:15 vencido en plena sesión (444 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta ·  - mercados: la sesión está abierta y los tres índices siguen rotulados «cierre» del día anterior — dato viejo disfrazado de hoy"
+   "detalle": "--movedores: OK · --seguimientos: OK · --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - mercados: sello 03:15 vencido en plena sesión (448 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta ·  - mercados: la sesión está abierta y los tres índices siguen rotulados «cierre» del día anterior — dato viejo disfrazado de hoy"
   },
   "mi-radar": {
    "estado": "OK",
@@ -46,9 +46,7 @@
  "fallos": [
   "frescura-visible"
  ],
- "acciones": [
-  "despacho de Mercados vivos por frescura-visible (HTTP 204)"
- ],
+ "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-25T08:38:30.669419-06:00",
   "hoy-en": "2026-12-24T00:31:04.075179-06:00",
