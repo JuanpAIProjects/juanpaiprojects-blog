@@ -1,12 +1,12 @@
 {
  "version": "1",
- "fecha": "2026-12-24",
- "generado": "2026-12-24 08:58",
+ "fecha": "2026-12-25",
+ "generado": "2026-12-25 08:40",
  "zona": "America/Mexico_City",
  "ahora": {
   "hora": "06:40",
-  "titulo": "El reto de hoy: el interés compuesto suma sobre lo sumado",
-  "texto": "El acertijo diario al cierre de La nota del día: $1,000 al 10% anual compuesto por dos años, ¿cuánto es al final?",
+  "titulo": "El reto de hoy: la ganancia se mide sobre lo que pagaste",
+  "texto": "El acertijo diario al cierre de La nota del día: compras en $80 y vendes en $100, ¿de cuánto fue tu ganancia porcentual?",
   "url": "/nota-del-dia",
   "tipo": "reto"
  },
@@ -19,7 +19,7 @@
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
    "estado": "publicado",
-   "url": "posts/2026-12-24-la-previa.html"
+   "url": "posts/2026-12-25-la-previa.html"
   },
   {
    "id": "post",
@@ -28,15 +28,6 @@
    "titulo_en": "The post of the day",
    "detalle": "La historia principal del día, a fondo.",
    "detalle_en": "The day's main story, in depth.",
-   "estado": "proximo"
-  },
-  {
-   "id": "lemas",
-   "hora": "11:30",
-   "titulo": "Tus lemas, en serio",
-   "titulo_en": "Your mottos, seriously",
-   "detalle": "Un lema de la casa, con su matemática y su acción.",
-   "detalle_en": "One house motto, with its math and its action.",
    "estado": "proximo"
   },
   {
@@ -52,17 +43,17 @@
  "ya_salio": [
   {
    "hora": "06:40",
-   "titulo": "Antes de la apertura: hoy la bolsa cierra a las 12:00",
-   "texto": "Edición de Nochebuena: sesión corta hasta las 12:00, el PCE salió 3.8% anual contra 3.7% esperado y el termómetro de la Fed subió a 88% y 87.5%.",
-   "url": "posts/2026-12-24-la-previa.html",
+   "titulo": "Antes de la apertura: las minutas de la Fed mandan en la última semana de 2026",
+   "texto": "Edición sin bolsa de Navidad: cuatro sesiones la semana que viene, minutas de la Fed el miércoles 30 a las 13:00 y el termómetro de enero en 88% y 88.5%.",
+   "url": "posts/2026-12-25-la-previa.html",
    "tipo": "post",
    "serie": "Antes de la apertura",
    "tema": "Economía y mercados"
   },
   {
    "hora": "06:40",
-   "titulo": "El reto de hoy: el interés compuesto suma sobre lo sumado",
-   "texto": "El acertijo diario al cierre de La nota del día: $1,000 al 10% anual compuesto por dos años, ¿cuánto es al final?",
+   "titulo": "El reto de hoy: la ganancia se mide sobre lo que pagaste",
+   "texto": "El acertijo diario al cierre de La nota del día: compras en $80 y vendes en $100, ¿de cuánto fue tu ganancia porcentual?",
    "url": "/nota-del-dia",
    "tipo": "reto"
   }
@@ -71,7 +62,7 @@
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 08:57",
+   "sello": "hoy, 08:28",
    "url": "/#hoy-en"
   },
   {
@@ -83,13 +74,13 @@
   {
    "superficie": "Mercados hoy",
    "superficie_en": "Markets today",
-   "sello": "hoy, 03:31",
+   "sello": "hoy, 03:15",
    "url": "/#mercados"
   },
   {
    "superficie": "Mi Radar",
    "superficie_en": "My Radar",
-   "sello": "hoy, 07:51",
+   "sello": "hoy, 07:50",
    "url": "/mi-radar.html"
   },
   {
@@ -107,57 +98,64 @@
  ],
  "linea": [
   {
-   "hora": "08:38",
-   "titulo": "Observe cómo las acciones reducen sus ganancias después de la última cifra de inflación del año",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPM3VFZ3VrV193bVd5VHp2RDk3M1BLdFRLMG1OeTQ5bjdGMy0xR0U3WG9GLUpOZ2VMVmVHbmd6akwwU1dQd3BvQUVaMjl3eE05Ul90WlptS1BfNzVLODFBOWoxdUlNYjU4QnFidnFrMXp2dm84S1kyMy1YZFdqc3UwNmNtR0JTRTdqRzBhN19KMzJycGJLREFmWmxGa2FQN2hhdUdmTXZOX3ZhUQ?oc=5",
-   "fuente": "Hoy en… · Bloomberg.com",
-   "fuente_en": "Today in… · Bloomberg.com"
-  },
-  {
-   "hora": "08:30",
-   "titulo": "Wall Street espera que las acciones de AMD aumenten un 33% para fines de 2027. ¿Podrá cumplirlo?",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOczJwazFldWZBcWlwYlIwQk9HVWhKcmRfcEtBcEpySGR6VlpOazhkcWpHVUxic2RNM0FNd3RtV1pLNnBucHBsUTJ5VjlMSUpQLTFXVC1sQU9OamQ4ZFhkMDBTVUVYN2p0SVJUVTB6MUR0UkV0QUEwTE55emduLXZBcjlZajU5VGlSQUlYRDNNOTk1YXFiaGRaRzM0TnhvNHprLV9iZkl2Y29oakMxS2oyWVd1T0dOQkc5?oc=5",
+   "hora": "08:00",
+   "titulo": "Se informa que SpaceX está comprando chips de inteligencia artificial (IA) por valor de 250 mil millones de dólares a Nvidia. He aquí por qué no me gusta el trato.",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNaVBhUEQzUExMWjhnR2MzcUpxVGVrcjlkVWZSZ01hUTZHS0FxMF9YeFFKWHhwOGd4Y3FLbVJmRHdRMHBUUEhMcWNQdl9mTXpkcEgtOTJSOEFFVk9WVDAxZHN4aDJ4ZWQ4bGQtR2UySmNKbjFZaVNOTkQ1SmVTTHRTcXI2d0c1RVdEU2J2cy1QVWV5MWJFal85cjFQbnlMWVE1Rl9neWtVSWRyaldYSDBDOFp6aFVabU1ZVEFKS0VrVE41YXo2MzBKZUZvNEtQeFNWUjhr?oc=5",
    "fuente": "Hoy en… · The Motley Fool",
    "fuente_en": "Today in… · The Motley Fool"
   },
   {
-   "hora": "08:28",
-   "titulo": "Wall Street sigue recortando el precio objetivo de Nvidia. Entonces, ¿por qué los analistas siguen recomendando la acción?",
-   "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQcXpROEtLTmxyR0h2N3JDYVJlVTRHN09OcVIwM3h4TmVJOTYxdnlLUWRDS3d5WDRtS2w3MlNVVE4wV3BTZ3NDekhybjdPR01ZWlBQejFLTUExUkVONlRsMmxGWFBYNkpmVUxZNEFYVG1kczNleEFCaVBLLVBEaTdpcU80QkNJNHQ5bkY2WEJ4VG5NZnptU1ZOUGVycG9SdlBzQlU0aUhaVXRKTTFPdEotU3ZOYTdTS3RkSk01V1FQZlhlNkRLaXBkQWdsZzY1Z1lqNE5Rb3VR?oc=5",
-   "fuente": "Hoy en… · The Motley Fool",
-   "fuente_en": "Today in… · The Motley Fool"
-  },
-  {
-   "hora": "06:52",
-   "titulo": "SpaceX de Musk dice que restringió las velocidades de los satélites en Ucrania por la guerra con drones",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA5VVBhT21nN2paU2lsNHQ5QV9MN3UxVENLaGhzbERObUs2R3JGR21RaHlCbktTMG1VenBRbUZ0ZHlPZjlJZ19MT2NCOWpaTWV1UzNyUVpsZVNKTzg?oc=5",
-   "fuente": "Hoy en… · BBC",
-   "fuente_en": "Today in… · BBC"
-  },
-  {
-   "hora": "06:42",
-   "titulo": "Estados Unidos y China acuerdan extender la tregua comercial por seis meses a pesar de las tensiones en los chips",
-   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSU9ady1hTzdBNUE3cnp3SXNCd1JhV3BhX2g2RUg5ZG81RXZVTC13V0xTOElyMUNzcUp3bzhxUG8zYWVxX2JtUHU4UnllY3dEVXFMcHRHVEVKaGJjRTFJYlFXM0dINjVUdG0weTRPdE9ZVkp0M2VxTzBRTHBZSXlQOFFKTWJ1STBRS3FnVlpoV1ZUYVk5VXZ5WDJyZEJKZw?oc=5",
-   "fuente": "Hoy en… · Reuters",
-   "fuente_en": "Today in… · Reuters"
+   "hora": "07:02",
+   "titulo": "La Legión desfila el sábado en el Paseo de Almería por el 'Día del Pendón', que cerrará con un espectáculo de 300 drones",
+   "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOMUowZ1dxOTlRVExjZmhVcG4xT3NPSmdZWUxCeHpSX2pTWmxSSlh3b1cxdEVZcXFXWmlFcHVMSlpiRm5WNllqQ3Bmb3pjdExzY25MQ1E1bHFlOGR2UnBTdFNoV3VHT1hyV2Zmd29vaTV0YmhKU3lrWjFRWGpKT0NjcDZZWDJTdFI0Ulc0bHRGaWxRa0o2TFQ2bkh0YUdwT1Q4dl9fbHl6TC1ZeDZ3a2ZCaDJaQXNuUTJZU1ZLVF8yaU1zQXQ3cGxxWHZnYno2MUR2cllJUDR1MVYzcThwRWRuVkF2bW5WMThab1FsanhVRU1IQ0dyUHQwMDR1MTFfd9IBmAJBVV95cUxOeVNhNFJnc25oSGlJMk9JTmVFZ2hqZmFSeUNBNjVyZTQ0N0k0T01sUGF5MFNuSFhjTjlVbjl5eDBjVXlORE9vMWVUMks1Rk5vQk52WmpxMFpzSWktLTI0M1JNTHdmcHdmYmF2cWFfT2NwSE8zUUFYU0p1eVNmQUw5cFJQemdLSU1xdEsyLU9vQ2kwUGhNY3NGWGlEcjhvMS1QODVoRF9uY0FfcUlmdnJoOFRKRkVUeDNnTVNZaUliZGYxUk1jWnRYUklzWEdaR25XdkhJY09ZNzJueE9XcUMtX3VoQTdBdldLTVFjQWlLcjZETk9BdUZIUk5xUGprUUJmbTR4aHUyeGtIVnRhVWlKeTQxd3l4QUR5?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
   },
   {
    "hora": "06:40",
-   "titulo": "Antes de la apertura: hoy la bolsa cierra a las 12:00",
-   "url": "posts/2026-12-24-la-previa.html",
+   "titulo": "Antes de la apertura: las minutas de la Fed mandan en la última semana de 2026",
+   "url": "posts/2026-12-25-la-previa.html",
    "fuente": "",
    "fuente_en": ""
   },
   {
    "hora": "06:40",
-   "titulo": "El reto de hoy: el interés compuesto suma sobre lo sumado",
+   "titulo": "El reto de hoy: la ganancia se mide sobre lo que pagaste",
    "url": "/nota-del-dia",
    "fuente": "",
    "fuente_en": ""
   },
   {
-   "hora": "03:31",
-   "titulo": "Mercados: S&P 500 +0.8% · Nasdaq +1.1% · Dow Jones +0.7%",
+   "hora": "06:11",
+   "titulo": "Wall Street cierra al alza en la víspera de Navidad",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOejA1ZTlwWURkRHVYRjBRb0NrZ0xENlhkT19TT05kTXB3QVRNLWZ1NXZmQnY3V3dVTXQxMXhuRF92Wl9qUjJTTVVCOTFFeEE3UTY5cER4aXJOanVSMlRZWUtkR1FtVDZsUlFiU201TFgxNVRVN0NsNklpN2ZoakR6N3didGk5dzI3QTB2YU1tRWlIQU3SAZMBQVVfeXFMTkw3MEktak5xSUp5NzRRczY0ZDg1UTdJNmk0YXhQb1VQdHBHMzRuVDVCMl9KYjU0MnExdkhjYnp6bXctWnotcUVvV1Vjek1uLUI0YXduazlfLXB3SHBVNHg1OEZCZ0p4WmNUR2dvbnI2Y0dWSVplcWZBWXBINFRQdjJqNzlmSlVMVUlvVzZ0MVI0Z2Nv?oc=5",
+   "fuente": "Hoy en… · DW.com",
+   "fuente_en": "Today in… · DW.com"
+  },
+  {
+   "hora": "05:16",
+   "titulo": "Precio del dólar hoy en Chile: cotización de apertura del 25 de diciembre",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPb0FYU3pscE9IOWhZT2JOSTJzdkVQV1lsRVV3WUpHNUhGSk9FTU9TX2g1RWF1UnEtRU5UaVlKVk1ORDNQS2o5RklvMkZWeHF5WmU2ekhNU2pubXNHTmtjYlV0ckMyOW5VSXVIbXZ3d3lLemhDNVhOWkZ2eE5tSmRoY2lZVzRZTHJJRUpaQk1WZlU1dmdkemlnamJlYk95RjlCS2dhbGZkMGxBeWI5Y1EyYS1Ga1Nwb2lp0gHTAUFVX3lxTE43UWdyLV9XbW1CR1BWZ09rM0QyY3hOdFFYaTlZYjIyT0pBNUNTY0tVbjVGLTdmU3RvOHl6MTZvSWl1RnBmb25WZTEtc09oT2djWWhaNzVVUWxTR0gwRUlGUmJDMHhSbzFMTWVZWlNsMFRaOFBsTUpwZ1pNanpYSndPTmJHMDhYSFpBbHlKQ3JrbzFWRTJ3UmltN2QyMU1fV1d0WS0zM1JGQi1WVjJNV2tGQnU5QV8xSjIyckVuS3pudWxYOWtSWEhIc2tZSk85Nkswblk?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "05:07",
+   "titulo": "Trump dice que firmará el proyecto de ley que restringe la exportación de chips avanzados",
+   "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQaFhaWW1BblJCUVlhdHpGb191OUZUUXRrX2xibUhMLUFLT3dQMWFUekNZbkx5V09ZQzVBa3ZGd2ZYSEJBTnZMOFZXb0lidzhtWXVjZmZoenFSMk9hbG1RZjFQVDNCOHlxN2hudFl6RFRBdTcycGNWTHl6M1Y5ZmREUTFkN0ZVbF9TN2swT0V3a3E0NEtrOUpSaXRCd1hRdw?oc=5",
+   "fuente": "Hoy en… · CNN en Español",
+   "fuente_en": "Today in… · CNN en Español"
+  },
+  {
+   "hora": "05:06",
+   "titulo": "Tokio prevé 13 billones de yenes para defensa en su presupuesto récord de 2027",
+   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR3ZlaHBoeUxlSFdONzRYSm5IRkdtMGJtaTJla3Z2bm92LXQ2S1MyMFV1Y29UQ1ZlV3dqWGtBa0RGY2FqNnFycmpnd1pQZkJuWHhoOHFSOGx2RHdtY3dnWWQ1dmdHTXBmcE5kMi03QmZzY1VzLVRHdDlkb0xrR01BbmpySGxqZU9UQWNMQU1qU3k4T3lfM0RKZXh0RXpaSTN4dVUtekR6b3pQSnZKVm16WTFxc9IBswFBVV95cUxQVmswbEdUdHlqVzJJY2ZaNU1uYnBxNXFuTzhaSWEzRThhNUxEa1RKWFFic3dqazBlcjRkZm5rclJGTldUUE9hdWltYUdBNDk0ZzlZeE5HdG9CWGctZjFfUE1vZ25lM1AxVGRNR3JpczRUX1ZnWlZHVm0tZ3hvWGgxM3V1TFRHelFPcDZXWlBZdDJ6Nmt2am0zczFZMmNzRFdRM190UTdNZzBfUXZzeWxyMVNyaw?oc=5",
+   "fuente": "Hoy en… · DW.com",
+   "fuente_en": "Today in… · DW.com"
+  },
+  {
+   "hora": "03:15",
+   "titulo": "Mercados: S&P 500 +0.7% · Nasdaq +0.6% · Dow Jones +0.9%",
    "url": "/#mercados-hoy",
    "fuente": "Mercados",
    "fuente_en": "Markets"

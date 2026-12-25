@@ -246,3 +246,5 @@ PUERTA UNIVERSAL DE FUENTES (17 dic 2026): toda fuente debida cierra LEÍDA, LE�
 | 2026-12-24 08:57 | hoy-en | motivacion | SIN SEÑAL CON PRUEBA | banco de la casa: 1 piezas leídas de bancos-hoy-en.json (se exigen ≥3) |
 
 - 2026-12-24 08:58 · Ídolos en vivo (producir-idolos.py): Musk=LEÍDA · Messi=LEÍDA · Benito=LEÍDA · espejo Bloomberg Musk: SIN SEÑAL CON PRUEBA: HTTPError: HTTP Error 403: Forbidden
+
+- 2026-12-25 08:40 · Ídolos en vivo (producir-idolos.py): Musk=LEÍDA · Messi=LEÍDA · Benito=LEÍDA · espejo Bloomberg Musk: SIN SEÑAL CON PRUEBA: HTTPError: HTTP Error 403: Forbidden
