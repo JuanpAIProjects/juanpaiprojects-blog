@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Sinaloa"
  },
- "generado": "2026-12-25 00:03 CST",
+ "generado": "2026-12-25 06:45 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "A Saúl Francisco le ilusiona pasar Navidad y Día de Reyes con juguetes y su hermanita",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQUjlWb2U3OHZyNlE3QVF3dFRsdTVudGViSG04MVpFRnAtcTB1VVJjcENNcjZ4dkc0b2FDak5RdXlGN1ZnSHVFaXhnTE1IM0RoWXc0N1pjV3hTM1hkMUpNMERWbWRrS3BhSmJpbUpyY1dqZHVPT24xRjlDVEQyUHNUQTk4dHoxMk9USFRxMndhMy1NZUJQY3pST19VekFYZmJJc0JFUnppWHVwNnFHT0VDeVRkUDUybmx6Qy1pcXpkdW4taTVOeDcxSE5ibUo?oc=5",
+    "fuente": "Noroeste",
+    "dominio": "noroeste.com.mx",
+    "fecha": "2026-12-25",
+    "hora": "05:00",
+    "bajada": "A Saúl Francisco le ilusiona pasar Navidad y Día de Reyes con juguetes y su hermanita Noroeste",
+    "titulo_en": "Saúl Francisco is excited to spend Christmas and Three Kings Day with toys and his little sister"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima en Culiacán: viernes 25 de diciembre con cielo despejado y ambiente templado",
@@ -117,12 +128,11 @@
  },
  "intento": {
   "consulta": "\"Culiacán\" Sinaloa",
-  "items_leidos": 129,
+  "items_leidos": 80,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   }

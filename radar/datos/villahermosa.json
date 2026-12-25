@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Tabasco"
  },
- "generado": "2026-12-25 00:03 CST",
+ "generado": "2026-12-25 06:45 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "¿A qué hora alcanza su punto máximo HOY la Superluna de Nochebuena en México?; guía de horarios en México",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOVGR6b01nYmU0Nl9lTG9FaVhEMXlZbThINFZ6QTRYRXZxcE9BdFZRcVpCR3R2OEtwYjJ5aTNMUEp0NFBpUEhOOHFiR3BVZmdabnVoa0JBd2hMTUtpd2FHOVVaM1N3akFrY2o0RG85cUNhaDVxWGI1SzVjSTFCZDQ3eXdWNHJob1FENlp4Ty1uQlFNc0tTVDYwNW5scG45YTFmNDRpTFNrREltaTdJNmxvQzc2MUppLWJaNjk5dUhOaEVvT2pYemtTWU50eTFFdlVKTGtkMHUxR3lMZnp2WXc?oc=5",
+    "fuente": "El Universal",
+    "dominio": "eluniversal.com.mx",
+    "fecha": "2026-12-25",
+    "hora": "01:15",
+    "bajada": "¿A qué hora alcanza su punto máximo HOY la Superluna de Nochebuena en México?; guía de horarios en México El Universal",
+    "titulo_en": "At what time does the Christmas Eve Supermoon reach its peak TODAY in Mexico?; schedule guide in Mexico"
+   }
+  ],
   "semana": [
    {
     "titulo": "Alertan por lluvias intensas en la zona serrana de Tabasco",
@@ -94,16 +105,6 @@
     "titulo_en": "Molotov will arrive in Villahermosa with a concert in February 2027"
    },
    {
-    "titulo": "Videos nacimientos Villahermosa",
-    "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE54dkZDTmxUSWt6UEFmOGFHMy11dU9UX2d2THJqM3IxMS05M0ZXYV9ubVBzQ0YzdTY2WE55LWg4QWRBc1Z5SzVoSGh1VTNLdV9wdEtCSkIxMDFzQzQ2VnBtNE9BVEluWVdqM2YtUA?oc=5",
-    "fuente": "Tabasco HOY",
-    "dominio": "tabascohoy.com",
-    "fecha": "2026-12-14",
-    "hora": "14:23",
-    "bajada": "Videos nacimientos Villahermosa Tabasco HOY",
-    "titulo_en": "Birth videos Villahermosa"
-   },
-   {
     "titulo": "Bicampeonato de Cruz Azul desata la fiesta celeste en Villahermosa",
     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPdHpVam4tRTI1b29hWFVxZWNBZWRuUm9RN3AyQV9nYTQ1Wm9RaWh5Rzh5T3JaR0UzVmF4aEJRRGJndzRYb29SZWJUeVprTGp0bUV1cGotNFhwd1ZCek1rUXlvMGdhNkJmQ1dzaDh2NGdrbThPY2F0bUpGZGVuY1VyU3lYYXljaVZTZkc1S3RGXzU2b0FUZEU4NUN3?oc=5",
     "fuente": "Tabasco HOY",
@@ -112,17 +113,26 @@
     "hora": "02:00",
     "bajada": "Bicampeonato de Cruz Azul desata la fiesta celeste en Villahermosa Tabasco HOY",
     "titulo_en": "Cruz Azul's two-time championship unleashes the celestial party in Villahermosa"
+   },
+   {
+    "titulo": "ISSSTE Villahermosa participa en jornada internacional de donación hemática",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPNFNBQldBUUdXSlJQTDdnb0F2X2pSRGNqNjBzRU41bF90VW95Y3ZWZzdGMXlxN3hCSEM4UFpVM0gwUFdVMUJ2a3VXeUdQQkJxVkYwVllwTHY4cG4yUmdTNFlMM2RJMW51QzFTY2NIUWxoLUliS0NXVjBUajJmSkRYUjduSnUtNGllUl9QRk5FaFRHUHNaYWNKeEdMLS1rc01WMDdsaFV3?oc=5",
+    "fuente": "Tabasco HOY",
+    "dominio": "tabascohoy.com",
+    "fecha": "2026-12-13",
+    "hora": "02:00",
+    "bajada": "ISSSTE Villahermosa participa en jornada internacional de donación hemática Tabasco HOY",
+    "titulo_en": "ISSSTE Villahermosa participates in international blood donation day"
    }
   ]
  },
  "intento": {
   "consulta": "\"Villahermosa\" Tabasco",
-  "items_leidos": 84,
+  "items_leidos": 73,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   }
