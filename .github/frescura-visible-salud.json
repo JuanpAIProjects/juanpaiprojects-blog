@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-25T08:22:38.769936-06:00",
- "estado": "OK",
+ "actualizado": "2026-12-25T08:30:11.959034-06:00",
+ "estado": "FALLÓ",
  "detalle": [
-  "--dato: OK",
-  "--reto: OK",
   "--meme: OK",
   "--seguimientos: OK",
   "--estructura: OK",
-  "PUERTA FRESCURA VISIBLE: sin defectos en --ayer, --temas, --glosario, --mercados, --movedores, --dato, --reto, --meme, --seguimientos, --estructura"
+  "DEFECTOS FRESCURA VISIBLE:",
+  " - mercados: sello 03:15 vencido en plena sesión (315 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta",
+  " - mercados: la sesión está abierta y los tres índices siguen rotulados «cierre» del día anterior — dato viejo disfrazado de hoy"
  ]
 }
