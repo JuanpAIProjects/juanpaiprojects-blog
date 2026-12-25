@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-24T06:40:00-06:00",
+ "actualizado": "2026-12-25T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-23",
-  "pregunta_es": "Inviertes $100: el primer año ganas 10% y el segundo pierdes 10%. ¿En cuánto terminas?",
-  "pregunta_en": "You invest $100: the first year you gain 10% and the second you lose 10%. Where do you end up?",
-  "tema_es": "Ganar y perder tampoco se cancelan",
-  "tema_en": "Gaining and losing do not cancel out either",
-  "opciones": [
-   {
-    "es": "$100 — lo ganado y lo perdido se cancelan",
-    "en": "$100 — the gain and the loss cancel out"
-   },
-   {
-    "es": "$99 — la pérdida cae sobre un saldo ya mayor",
-    "en": "$99 — the loss falls on an already larger balance"
-   },
-   {
-    "es": "$101 — la ganancia gana por uno",
-    "en": "$101 — the gain wins by one"
-   }
-  ],
-  "correcta": 1,
-  "explicacion_es": "El primer año deja el saldo en $110 y la pérdida del 10% cae sobre esos $110, no sobre los $100 originales: $110 por 0.9 deja $99. Ganar y perder el mismo porcentaje tampoco se cancela.",
-  "explicacion_en": "The first year leaves the balance at $110 and the 10% loss falls on those $110, not on the original $100: $110 times 0.9 leaves $99. Gaining and losing the same percentage does not cancel out either."
- },
- "fecha": "2026-12-24",
- "hoy": {
+  "fecha": "2026-12-24",
   "pregunta_es": "Dejas $1,000 a una tasa de 10% anual compuesta por dos años. ¿Cuánto tienes al final?",
   "pregunta_en": "You leave $1,000 at a 10% annual compound rate for two years. How much do you have at the end?",
   "tema_es": "El interés compuesto suma sobre lo sumado",
@@ -42,6 +18,30 @@
    {
     "es": "$1,100 — solo se suma un año de interés",
     "en": "$1,100 — only one year of interest is added"
+   }
+  ],
+  "correcta": 1,
+  "explicacion_es": "El primer año deja el saldo en $1,100 y el segundo año rinde también sobre ese interés: $1,100 por 1.1 deja $1,210. El interés simple habría dado $1,200.",
+  "explicacion_en": "The first year leaves the balance at $1,100 and the second year also earns on that interest: $1,100 times 1.1 leaves $1,210. Simple interest would have given $1,200."
+ },
+ "fecha": "2026-12-25",
+ "hoy": {
+  "pregunta_es": "Compras una acción en $80 y la vendes en $100. ¿De cuánto fue tu ganancia porcentual?",
+  "pregunta_en": "You buy a stock at $80 and sell it at $100. What was your percentage gain?",
+  "tema_es": "La ganancia se mide sobre lo que pagaste",
+  "tema_en": "The gain is measured on what you paid",
+  "opciones": [
+   {
+    "es": "20% — los $20 de ganancia sobre el precio de venta",
+    "en": "20% — the $20 gain over the selling price"
+   },
+   {
+    "es": "25% — los $20 de ganancia sobre los $80 que pagaste",
+    "en": "25% — the $20 gain over the $80 you paid"
+   },
+   {
+    "es": "125% — el precio de venta contra el de compra",
+    "en": "125% — the selling price against the purchase price"
    }
   ]
  },
