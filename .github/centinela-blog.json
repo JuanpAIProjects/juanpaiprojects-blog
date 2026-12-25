@@ -1,13 +1,12 @@
 {
- "actualizado": "2026-12-25T13:58:17Z",
- "hora_mx": "2026-12-25 07:58",
+ "actualizado": "2026-12-25T16:43:50Z",
+ "hora_mx": "2026-12-25 10:43",
  "resumen": {
   "criticos": [
-   "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
+   "Hoy en… incompleto: mundo con 2/3 piezas de hoy (sello temas-hoy: 2026-12-25)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25)",
    "MI RADAR: check-radar.py reprobó —  - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion",
-   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-24 y se sirve como línea de hoy (2026-12-25) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
-   "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-24 != hoy 2026-12-25 — ayer no se sirve como hoy (22 dic)",
-   "VIGÍA DURO — frescura-visible: Traceback (most recent call last): ·   File \"/home/runner/work/juanpaiprojects-blog/juanpaiprojects-blog/check-frescura-visible.py\", line 316, in <mod (22 dic)"
+   "VIGÍA DURO — frescura-visible: --meme: OK · --seguimientos: OK · --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - mercados: sello 03:15 vencido en plena sesión (444 min > 40) — el (22 dic)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
@@ -15,10 +14,7 @@
    "ultima-hora.json sin breaking nuevo hace 8 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-24)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 7 revisados",
-   "Hoy en… incompleto: tecnologia con 2/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: mundo con 2/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -37,7 +33,7 @@
    "movimientos.json": "sello 2026-12-25 (0 d naturales, 0 de sesion)",
    "previa-hoy.json": "sello 2026-12-25 (0 d)",
    "reto.json": "sello 2026-12-25 (0 d)",
-   "en-vivo.json": "sello 2026-12-24 (1 d)",
+   "en-vivo.json": "sello 2026-12-25 (0 d)",
    "temas-hoy.json": "sello 2026-12-25 (0 d)",
    "terminal.json": "sello 2026-12-25 (0 d)",
    "termometros.json": "sello 2026-12-25 (0 d)",
@@ -94,17 +90,16 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 7,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 5,
-   "tecnologia": 2,
+   "tecnologia": 3,
    "finanzas": 3,
    "economia": 3,
    "politica": 3,
@@ -113,7 +108,7 @@
    "finanzas-personales": 0,
    "motivacion": 0
   },
-  "hoy_en_exigible": false,
+  "hoy_en_exigible": true,
   "hoy_en_consejo_sin_senal": [
    "finanzas-personales",
    "motivacion"
@@ -135,7 +130,7 @@
    "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 7
+   "hora_mx": 10
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -159,16 +154,15 @@
    ]
   },
   "en_vivo_14": {
-   "fecha": "2026-12-24",
-   "generado": "2026-12-24 08:58"
+   "fecha": "2026-12-25",
+   "generado": "2026-12-25 08:40"
   },
   "curaduria_14": {
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-25T07:49:20.882916-06:00",
+   "actualizado": "2026-12-25T10:39:08.635723-06:00",
    "fallos": [
-    "en-vivo",
     "frescura-visible"
    ]
   },
