@@ -232,89 +232,6 @@ def sec_dato(d):
             break
     return defs
 
-def sec_meme(d):
-    """EL MEME DEL DÍA — FORMATO v6 (25 dic 2026; v1–v5
-    reprobadas por Juanpa: la v1 fue tarjeta de texto; la v2/v3
-    dejaron el chiste sin historia; la v4/v5 metieron la historia
-    en golpes numerados y el «meme» se volvió un ¿Sabías que?
-    ilustrado, REDUNDANTE con el Dato de la misma Nota). La
-    corrección de formato: EL MEME NO EXPLICA, REMATA — el hecho
-    y su contexto viven en el Dato; el meme es UNA escena icónica
-    que se lee al instante (el contexto necesario va EN la
-    imagen, no en rótulos) + UNA línea de remate. Puerta: (1)
-    tope de texto = protagonista + un remate ≤90, y los campos
-    de narración (golpes, chiste, referencias) están PROHIBIDOS
-    en el segmento; (2) anti-redundancia contra el Dato del día:
-    ninguna secuencia de 5 palabras del remate puede repetir la
-    NARRACIÓN del Dato (las citas marcadas como cita no son
-    narración: son el material del remate) ni compartir sus
-    anclas numéricas; (3) el meme cuelga del Dato (fuente_dato =
-    su tema), el dato va FUERA del arte y el sidecar v6 repite
-    protagonista y remate. Sin meme es un día válido
-    (anti-relleno)."""
-    import re as _re
-    from datetime import datetime as _dt
-    d = _dt.now(MX).strftime("%Y-%m-%d")
-    dd = cargar("del-dia.json")
-    if "__error__" in dd:
-        return [f"meme: del-dia.json ilegible ({dd['__error__']})"]
-    defs = []
-    if dd.get("fecha") != d:
-        defs.append(f"meme: del-dia.json es de {dd.get('fecha')}, no de hoy ({d})")
-    m = dd.get("meme")
-    if m is None:
-        return defs
-    if not isinstance(m, dict):
-        return defs + ["meme: el segmento `meme` no es un objeto"]
-    for campo in ("golpes", "chiste", "referencias"):
-        if campo in m:
-            defs.append(f"meme: el campo «{campo}» está prohibido en la v6 — el meme no explica ni narra (golpes numerados = ¿Sabías que? ilustrado, redundante con el Dato)")
-    protagonista = (m.get("protagonista") or "").strip()
-    if not protagonista or len(protagonista) > 24:
-        defs.append("meme: sin protagonista reconocible de un vistazo (nombre corto ≤24)")
-    remate = (m.get("remate") or "").strip()
-    if not remate:
-        defs.append("meme: sin remate — la v6 es una escena + UNA línea que es el chiste")
-    elif len(remate) > 90:
-        defs.append(f"meme: el remate pasa el tope de 90 ({len(remate)}) — una línea o no hay meme")
-    if m.get("dato_en_arte") is not False or not (m.get("dato") or "").strip():
-        defs.append("meme: el dato completo va FUERA del arte (pie de la tarjeta) y dato_en_arte=false es obligatorio")
-    dato = dd.get("dato") or {}
-    if (m.get("fuente_dato") or "") != (dato.get("tema") or ""):
-        defs.append("meme: fuente_dato no coincide con el tema de El Dato del día — el meme nace del Dato, no de la nada")
-    if remate and dato:
-        texto_dato = ((dato.get("texto") or "") + " " + (dato.get("tema") or "")).lower()
-        narracion = _re.sub(r"«[^»]*»|\"[^\"]*\"", " ", texto_dato)
-        narracion = _re.sub(r"(frase|cita|dijo|escribió|en sus palabras)[^.:]*:\s*[^.]+\.", " ", narracion)
-        palabras = _re.findall(r"[a-záéíóúñü]+", remate.lower())
-        for i in range(len(palabras) - 4):
-            secuencia = " ".join(palabras[i:i + 5])
-            if secuencia in narracion:
-                defs.append(f"meme REDUNDANTE: el remate repite la narración del Dato («{secuencia}…») — el hecho vive en el Dato; el meme solo aporta el remate")
-                break
-        anclas = set(_re.findall(r"\d[\d.,]*", texto_dato))
-        choque = [a for a in _re.findall(r"\d[\d.,]*", remate) if a in anclas]
-        if choque:
-            defs.append(f"meme REDUNDANTE: el remate comparte el ancla {choque} con el Dato — la cifra es del Dato, no del remate")
-    base = f"assets/img/memes/{d}-meme"
-    for ext in ("png", "json"):
-        if not (RAIZ / f"{base}.{ext}").exists():
-            defs.append(f"meme: falta {base}.{ext} en el repo — el pintor enlaza un archivo que no existe")
-    sc = cargar(f"{base}.json")
-    if "__error__" not in sc:
-        if sc.get("formato") != "v6":
-            defs.append("meme: el sidecar no es del formato v6 — v1 (tarjeta de texto), v2/v3 (chiste incompleto) y v4/v5 (historia en golpes = ¿Sabías que? redundante) están retiradas")
-        if sc.get("dato_en_arte") is not False:
-            defs.append("meme: el sidecar no declara el dato FUERA del arte")
-        if (sc.get("remate") or "") != remate:
-            defs.append("meme: el remate del sidecar no coincide con del-dia.json — el arte servido no es el del remate asentado")
-        if (sc.get("protagonista") or "") != protagonista:
-            defs.append("meme: el protagonista del sidecar no coincide con del-dia.json")
-        if isinstance(sc.get("min_contraste"), (int, float)) and sc["min_contraste"] < 3.0:
-            defs.append(f"meme: contraste mínimo del paquete {sc['min_contraste']} < 3.0")
-    return defs
-
-
 def sec_reto(d):
     rj = cargar("reto-juego.json")
     if "__error__" in rj:
@@ -428,7 +345,6 @@ def sec_estructura(d):
 SECCIONES = {
     "--ayer": sec_ayer, "--temas": sec_temas, "--glosario": sec_glosario,
     "--mercados": sec_mercados, "--movedores": sec_movedores,
-    "--dato": sec_dato, "--reto": sec_reto, "--meme": sec_meme,
     "--seguimientos": sec_seguimientos, "--estructura": sec_estructura,
 }
 
