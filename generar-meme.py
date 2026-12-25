@@ -46,8 +46,9 @@ DORADO = (185, 138, 28)      # #B98A1C
 ROJO_GRAFICA = (163, 44, 36)
 
 TOPE_CHISTE = 140
-TOPE_REMATE = 80
+TOPE_REMATE = 60
 TOPE_TEXTO_ARTE = 110
+TOPE_GOLPE = 62
 OBJETOS = ("manzana", "moneda", "globo")
 
 
@@ -100,6 +101,12 @@ def validar(m):
         raise SystemExit("MEME SIN REMATE: el arte lleva una sola línea de remate")
     if len(remate) > TOPE_REMATE:
         raise SystemExit(f"MEME: el remate pasa el tope ({len(remate)} > {TOPE_REMATE})")
+    golpes = m.get("golpes")
+    if not isinstance(golpes, list) or len(golpes) != 3 or not all(isinstance(g, str) and g.strip() for g in golpes):
+        raise SystemExit("MEME SIN LOS 3 GOLPES DE LA HISTORIA: la escena cuenta la historia ENTERA en 3 rótulos sobre la gráfica (qué hizo, cómo le fue, cómo terminó) — sin la cadena causal dentro del arte, el lector necesita el pie de página y no hay meme (puerta de legibilidad v4)")
+    for g in golpes:
+        if len(g) > TOPE_GOLPE:
+            raise SystemExit(f"MEME: un golpe pasa el tope ({len(g)} > {TOPE_GOLPE}): {g!r} — rótulo corto o no hay meme")
     if len(protagonista) + len(remate) > TOPE_TEXTO_ARTE:
         raise SystemExit(f"MEME: el texto total del arte pasa el tope ({len(protagonista) + len(remate)} > {TOPE_TEXTO_ARTE})")
     if m.get("objeto") not in OBJETOS:
@@ -113,10 +120,11 @@ def validar(m):
         if valor < 4.5:
             raise SystemExit(f"MEME: contraste insuficiente en {nombre}: {valor:.2f} < 4.5")
     return {"chiste": chiste, "protagonista": protagonista, "remate": remate,
+            "golpes": [g.strip() for g in golpes],
             "objeto": m["objeto"], "min_contraste": round(min(v for _, v in peores), 2)}
 
 
-def dibujar_escena(img, caja, protagonista, objeto):
+def dibujar_escena(img, caja, protagonista, objeto, golpes=()):
     """Escena: árbol y figura sentada a la izquierda (el protagonista,
     con su nombre grande arriba), el objeto cayendo, y a la derecha la
     gráfica que sube feliz y se desploma en picada sobre el suelo."""
@@ -156,27 +164,45 @@ def dibujar_escena(img, caja, protagonista, objeto):
             d.ellipse([px - 5, py - 5, px + 5, py + 5], fill=DORADO)
         d.ellipse([x_fin - 27, y_fin - 27, x_fin + 27, y_fin + 27], fill=(196, 30, 42))
         d.line([x_fin, y_fin - 27, x_fin + 11, y_fin - 47], fill=(101, 67, 33), width=7)
-    # la gráfica: sube en verde, se desploma en rojo hasta el suelo
-    gx0, gx1 = x0 + int(w * 0.46), x1 - int(w * 0.03)
-    pico = y0 + int(h * 0.16)
-    mitad = (gx0 + gx1) // 2 + int(w * 0.06)
-    d.line([gx0, suelo - int(h * 0.10), gx0 + int(w * 0.14), suelo - int(h * 0.30), gx0 + int(w * 0.26), suelo - int(h * 0.26), mitad, pico], fill=VERDE, width=12, joint="curve")
-    d.line([mitad, pico, gx1 - int(w * 0.05), suelo - 14], fill=ROJO_GRAFICA, width=13, joint="curve")
-    # flecha de la caída
-    ex, ey = gx1 - int(w * 0.05), suelo - 14
+    # el objeto, si no es la manzana, cae junto a la figura
+    if objeto == "moneda":
+        mx, my = fx + 130, cabeza_y - 60
+        d.ellipse([mx - 34, my - 34, mx + 34, my + 34], fill=DORADO, outline=TINTA, width=5)
+    elif objeto == "globo":
+        bx, by = fx + 130, cabeza_y - 70
+        d.ellipse([bx - 40, by - 48, bx + 40, by + 48], fill=VINO)
+        d.line([bx, by + 48, bx - 8, by + 92], fill=TINTA, width=5)
+
+
+def dibujar_grafica(img, caja, golpes):
+    """LA HISTORIA ENTERA VIAJA EN LA GRÁFICA (v4, doble feedback de
+    Juanpa 25 dic: rotular de quién es el dinero no bastó — la escena
+    cuenta QUÉ HIZO el protagonista en 3 golpes con rótulo sobre la
+    propia línea): la bolsa sube al pico con el golpe 2 y la MISMA
+    bolsa se estrella con el golpe 3, con estallido. Panel ancho
+    propio bajo el panel del genio, para que ningún rótulo se
+    encime con la línea ni con otro rótulo."""
+    from PIL import ImageDraw, ImageFont
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = caja
+    w, h = x1 - x0, y1 - y0
+    suelo = y0 + int(h * 0.90)
+    d.line([x0, suelo, x1, suelo], fill=TINTA, width=8)
+    gx0, gx1 = x0 + int(w * 0.20), x1 - int(w * 0.03)
+    pico = y0 + int(h * 0.14)
+    mitad = x0 + int(w * 0.605)
+    d.line([gx0, suelo - int(h * 0.13), x0 + int(w * 0.385), suelo - int(h * 0.42),
+            x0 + int(w * 0.50), suelo - int(h * 0.35), mitad, pico], fill=VERDE, width=12, joint="curve")
+    d.line([mitad, pico, gx1, suelo - 12], fill=ROJO_GRAFICA, width=13, joint="curve")
+    ex, ey = gx1, suelo - 12
     d.polygon([(ex, ey), (ex - 44, ey - 6), (ex - 8, ey - 40)], fill=ROJO_GRAFICA)
-    # SU FORTUNA viaja EN la gráfica (v3, feedback de Juanpa 25 dic: la
-    # gráfica sola no decía de quién era el dinero): la bolsa sube
-    # sentada en el pico verde y la MISMA bolsa queda estrellada en el
-    # suelo al final de la caída, con las monedas regadas, y el rótulo
-    # «SU FORTUNA» bajo la gráfica lo remata sin letra chica.
+
     def bolsa(cx_, cy_, volcada=False):
         if not volcada:
             d.ellipse([cx_ - 47, cy_ - 54, cx_ + 47, cy_ + 32], fill=DORADO, outline=TINTA, width=5)
             d.polygon([(cx_ - 16, cy_ - 54), (cx_ + 16, cy_ - 54), (cx_ - 9, cy_ - 78), (cx_ + 9, cy_ - 78)], fill=DORADO, outline=TINTA)
             d.line([cx_ - 13, cy_ - 66, cx_ + 13, cy_ - 66], fill=TINTA, width=4)
-            from PIL import ImageFont as _IF
-            f_signo = _IF.truetype(fuente_titulo(), 46)
+            f_signo = ImageFont.truetype(fuente_titulo(), 46)
             sw_ = d.textlength("$", font=f_signo)
             d.text((cx_ - sw_ / 2, cy_ - 32), "$", font=f_signo, fill=TINTA)
         else:
@@ -186,19 +212,34 @@ def dibujar_escena(img, caja, protagonista, objeto):
                 d.ellipse([cx_ + dx_ - r_, cy_ + dy_ - r_, cx_ + dx_ + r_, cy_ + dy_ + r_], fill=DORADO, outline=TINTA, width=3)
     bolsa(mitad, pico - 6)
     bolsa(ex - 58, ey - 8, volcada=True)
-    from PIL import ImageFont
-    f_rotulo = ImageFont.truetype(fuente_titulo(), 37)
-    rotulo = "SU FORTUNA"
-    tw_ = d.textlength(rotulo, font=f_rotulo)
-    d.text((((gx0 + gx1) / 2) - tw_ / 2, suelo + 20), rotulo, font=f_rotulo, fill=VINO)
-    # el objeto, si no es la manzana, cae junto a la gráfica
-    if objeto == "moneda":
-        mx, my = gx1 - int(w * 0.16), suelo - int(h * 0.44)
-        d.ellipse([mx - 34, my - 34, mx + 34, my + 34], fill=DORADO, outline=TINTA, width=5)
-    elif objeto == "globo":
-        bx, by = gx1 - int(w * 0.16), suelo - int(h * 0.50)
-        d.ellipse([bx - 40, by - 48, bx + 40, by + 48], fill=VINO)
-        d.line([bx, by + 48, bx - 8, by + 92], fill=TINTA, width=5)
+    import math as _m
+    for ang in range(0, 360, 45):
+        r0, r1 = 62, 84
+        x_c, y_c = ex - 58, ey - 40
+        d.line([x_c + r0 * _m.cos(_m.radians(ang)), y_c + r0 * _m.sin(_m.radians(ang)),
+                x_c + r1 * _m.cos(_m.radians(ang)), y_c + r1 * _m.sin(_m.radians(ang))], fill=ROJO_GRAFICA, width=6)
+    if len(golpes) == 3:
+        f_golpe = ImageFont.truetype(fuente_titulo(), 31)
+        f_num = ImageFont.truetype(fuente_titulo(), 30)
+
+        def golpe(n, texto, tx, ty, color, ancho_max):
+            palabras, lineas, actual = texto.split(), [], ""
+            for pal in palabras:
+                prueba = (actual + " " + pal).strip()
+                if d.textlength(prueba, font=f_golpe) <= ancho_max or not actual:
+                    actual = prueba
+                else:
+                    lineas.append(actual); actual = pal
+            if actual: lineas.append(actual)
+            d.ellipse([tx, ty, tx + 44, ty + 44], fill=TINTA)
+            nw = d.textlength(str(n), font=f_num)
+            d.text((tx + 22 - nw / 2, ty + 5), str(n), font=f_num, fill=CREMA2)
+            for i, l in enumerate(lineas):
+                d.text((tx + 58, ty + 2 + i * 40), l, font=f_golpe, fill=color)
+
+        golpe(1, golpes[0], x0 + int(w * 0.015), y0 + int(h * 0.02), TINTA, 415)
+        golpe(2, golpes[1], x0 + int(w * 0.015), y0 + int(h * 0.295), TINTA, 330)
+        golpe(3, golpes[2], x0 + int(w * 0.48), y0 + int(h * 0.63), VINO, 300)
 
 
 def pintar(m, fecha, recibo):
@@ -212,8 +253,10 @@ def pintar(m, fecha, recibo):
     nombre = recibo["protagonista"].upper()
     caja_n = d.textbbox((0, 0), nombre, font=f_nombre)
     d.text(((W - (caja_n[2] - caja_n[0])) / 2, 64), nombre, font=f_nombre, fill=TINTA)
-    # escena
-    dibujar_escena(img, (60, 300, W - 60, 1010), nombre, recibo["objeto"])
+    # escena en dos paneles: el genio arriba, la historia en la
+    # gráfica ancha abajo (v4: ningún rótulo se encima con la línea)
+    dibujar_escena(img, (60, 235, W - 60, 610), nombre, recibo["objeto"], recibo.get("golpes", ()))
+    dibujar_grafica(img, (60, 625, W - 60, 1030), recibo.get("golpes", ()))
     d = ImageDraw.Draw(img)
     # banda del remate: el remate se completa solo; cabe en una línea o
     # en dos (partido por su punto, nunca a media frase) o no se genera
@@ -221,6 +264,14 @@ def pintar(m, fecha, recibo):
     if ". " in remate:
         corte = remate.index(". ") + 1
         lineas = [remate[:corte].strip(), remate[corte:].strip()]
+    elif len(remate) > 34:
+        palabras = remate.split()
+        mejor, lineas = None, [remate]
+        for i in range(1, len(palabras)):
+            a, b = " ".join(palabras[:i]), " ".join(palabras[i:])
+            dif = abs(len(a) - len(b))
+            if mejor is None or dif < mejor:
+                mejor, lineas = dif, [a, b]
     else:
         lineas = [remate]
     f_remate = ImageFont.truetype(fuente_titulo(), 56)
@@ -258,12 +309,12 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
     pintar(m, fecha, recibo).save(salida / f"{fecha}-meme.png")
     pintar_historia(m, fecha, recibo).save(salida / f"{fecha}-meme-historia.png")
-    sidecar = {"fecha": fecha, "formato": "v3", **recibo,
+    sidecar = {"fecha": fecha, "formato": "v4", **recibo,
                "dato_en_arte": False,
                "texto_en_arte": recibo["protagonista"] + " | " + recibo["remate"],
                "dato": m["dato"], "fuente": m["fuente"]}
     (salida / f"{fecha}-meme.json").write_text(json.dumps(sidecar, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"meme v3 generado: {fecha} · contraste mínimo {recibo['min_contraste']} · chiste asentado: {recibo['chiste']}")
+    print(f"meme v4 generado: {fecha} · contraste mínimo {recibo['min_contraste']} · chiste asentado: {recibo['chiste']}")
     return 0
 
 

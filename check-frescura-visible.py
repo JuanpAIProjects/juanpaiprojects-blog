@@ -233,24 +233,28 @@ def sec_dato(d):
     return defs
 
 def sec_meme(d):
-    """EL MEME DEL DÍA — FORMATO v3 (25 dic 2026; la v1 salió como
+    """EL MEME DEL DÍA — FORMATO v4 (25 dic 2026; la v1 salió como
     tarjeta de texto y Juanpa la reprobó: «está rarísimo, no le
     entiendo nada»; la v2 dibujó la escena pero el remate no se
-    completaba solo y la gráfica no decía de quién era el dinero:
-    «no entiendo por qué el mercado le aplicó la otra»). Sin meme
-    en del-dia.json es un día válido (el día no dio chiste real;
-    anti-relleno). Con meme, la puerta de LEGIBILIDAD exige: la
-    línea del chiste asentada por el productor (de qué se ríe esto
-    y por qué se entiende sin contexto, ≤140 — si no se puede
-    escribir en simple, no hay meme), el protagonista nombrado
-    (va grande DENTRO de la escena, no en la letra chica), un solo
-    remate que se completa solo (≤80; texto total del arte ≤110),
-    la fortuna DEL PROTAGONISTA viajando en la escena (la bolsa
-    que sube con la gráfica y se estrella con ella, con su rótulo),
-    el dato FUERA del arte (lo imprime la página en el pie de la
-    tarjeta), el paquete del día completo (arte, historia y
-    sidecar v3 con su contraste ≥4.5:1) y el cruce del dato contra
-    el bloque verificado que el meme declara como base."""
+    completaba solo: «no entiendo por qué el mercado le aplicó la
+    otra»; la v3 rotuló de quién era el dinero y aun así faltaba
+    la historia: «¿dónde está el contexto de por qué el mercado se
+    lo demostró con su fortuna?»). Sin meme en del-dia.json es un
+    día válido (el día no dio chiste real; anti-relleno). Con
+    meme, la puerta de LEGIBILIDAD exige LA HISTORIA ENTERA
+    DENTRO DEL ARTE: la línea del chiste trae la CADENA CAUSAL
+    completa (protagonista + qué hizo + cómo terminó, ≤140) y los
+    3 GOLPES de esa cadena van impresos como rótulos sobre la
+    gráfica (cada uno ≤62, asentados en el segmento y repetidos
+    en el sidecar — el generador los pinta desde el segmento, así
+    que lo declarado es lo que el arte muestra); el protagonista
+    nombrado grande DENTRO de la escena; un solo remate que se
+    completa solo (≤60; texto total nombre+remate ≤110); el dato
+    FUERA del arte (el pie de la tarjeta es refuerzo, NUNCA
+    requisito para entender el chiste); el paquete del día
+    completo (arte, historia y sidecar v4 con su contraste
+    ≥4.5:1) y el cruce del dato contra el bloque verificado que
+    el meme declara como base."""
     dd = cargar("del-dia.json")
     if "__error__" in dd:
         return [f"meme: del-dia.json ilegible ({dd['__error__']})"]
@@ -268,10 +272,17 @@ def sec_meme(d):
     remate = str(m.get("remate") or "")
     if not remate.strip():
         defs.append("meme: sin remate — el arte lleva una sola línea de remate")
-    elif len(remate) > 80:
-        defs.append(f"meme: el remate pasa el tope ({len(remate)} > 80)")
+    elif len(remate) > 60:
+        defs.append(f"meme: el remate pasa el tope ({len(remate)} > 60)")
     if len(str(m.get("protagonista") or "")) + len(remate) > 110:
         defs.append("meme: el texto total del arte (nombre + remate) pasa 110 caracteres — el arte se lee de un vistazo o no es meme")
+    golpes = m.get("golpes")
+    if not isinstance(golpes, list) or len(golpes) != 3 or not all(isinstance(g, str) and g.strip() for g in golpes):
+        defs.append("meme: sin los 3 GOLPES de la historia — la cadena causal (qué hizo, cómo le fue, cómo terminó) va impresa en rótulos sobre la gráfica; si el lector necesita el pie de página, no hay meme (puerta de legibilidad v4)")
+    else:
+        for g in golpes:
+            if len(g) > 62:
+                defs.append(f"meme: un golpe pasa el tope de 62 ({len(g)}): {g[:40]!r} — rótulo corto o no hay meme")
     if not str(m.get("dato") or "").strip():
         defs.append("meme: sin dato — el dato verificado va en el pie de la tarjeta en la página")
     if not str(m.get("fuente") or "").strip():
@@ -288,10 +299,12 @@ def sec_meme(d):
     if side.exists():
         try:
             sc = json.loads(side.read_text(encoding="utf-8"))
-            if sc.get("formato") != "v3":
-                defs.append("meme: el sidecar no es del formato v3 — la v1 (tarjeta de texto) y la v2 (sin la fortuna en la escena) están retiradas")
+            if sc.get("formato") != "v4":
+                defs.append("meme: el sidecar no es del formato v4 — la v1 (tarjeta de texto), la v2 (remate sin referente) y la v3 (sin la historia en la escena) están retiradas")
             if sc.get("dato_en_arte") is not False:
-                defs.append("meme: el sidecar no declara el dato FUERA del arte — en la v3 el dato va en el pie de la tarjeta en la página, jamás dentro del meme")
+                defs.append("meme: el sidecar no declara el dato FUERA del arte — en la v4 el dato va en el pie de la tarjeta en la página, jamás dentro del meme")
+            if isinstance(golpes, list) and [str(g).strip() for g in golpes] != [str(g).strip() for g in (sc.get("golpes") or [])]:
+                defs.append("meme: los golpes del sidecar no coinciden con del-dia.json — el arte servido no es el de la historia asentada")
             if float(sc.get("min_contraste") or 0) < 4.5:
                 defs.append("meme: el sidecar trae contraste bajo la vara 4.5:1 — el arte no debió generarse")
             if str(sc.get("chiste") or "") != chiste:
