@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T14:02:39.149093-06:00",
+ "actualizado": "2026-12-25T17:56:34.732662-06:00",
  "hoy": "2026-12-25",
  "superficies": {
   "en-vivo": {
@@ -26,31 +26,26 @@
    "detalle": "--estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - movedores: el destacado de Mercados Hoy es RLAY pero el #1 de la lista es MSTR — deben ser el mismo (misma fuente, mismo dataset) ·  - movedores: el destacado RLAY no trae porqué verificado con enlace (por_que.url vacío) — sin catalizador verificado no se destaca como el más relevante ·  - movedores: el destacado RLAY dice +4.8% en la tabla pero su motivo habla de 16.5% — cifras que se contradicen ·  - movedores: el destacado marca +4.8% y el #1"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 3,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria",
-     "ent:volkswagen"
-    ],
-    "fuentes_sin_rendimiento": []
-   }
+   "estado": "FALLO",
+   "detalle": "radar-salud vencida: 2026-12-25 13:51 CST (>3 h sin corrida del productor)"
   },
   "workflows": {
    "estado": "OK"
   }
  },
  "fallos": [
-  "frescura-visible"
+  "frescura-visible",
+  "mi-radar"
  ],
- "acciones": [],
+ "acciones": [
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)",
+  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
+ ],
  "despachos": {
   "en-vivo": "2026-12-25T08:38:30.669419-06:00",
   "hoy-en": "2026-12-24T00:31:04.075179-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
-  "mi-radar": "2026-12-25T13:14:20.259139-06:00",
-  "mercados": "2026-12-25T13:14:20.259139-06:00"
+  "mi-radar": "2026-12-25T17:56:34.732662-06:00",
+  "mercados": "2026-12-25T17:56:34.732662-06:00"
  }
 }
