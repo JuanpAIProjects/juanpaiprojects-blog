@@ -233,19 +233,24 @@ def sec_dato(d):
     return defs
 
 def sec_meme(d):
-    """EL MEME DEL DÍA — FORMATO v2 (25 dic 2026; la v1 salió como
+    """EL MEME DEL DÍA — FORMATO v3 (25 dic 2026; la v1 salió como
     tarjeta de texto y Juanpa la reprobó: «está rarísimo, no le
-    entiendo nada»). Sin meme en del-dia.json es un día válido (el
-    día no dio chiste real; anti-relleno). Con meme, la puerta de
-    LEGIBILIDAD exige: la línea del chiste asentada por el productor
-    (de qué se ríe esto y por qué se entiende sin contexto, ≤140 —
-    si no se puede escribir en simple, no hay meme), el protagonista
-    nombrado (va grande DENTRO de la escena, no en la letra chica),
-    un solo remate (≤60; texto total del arte ≤90), el dato FUERA
-    del arte (lo imprime la página en el pie de la tarjeta), el
-    paquete del día completo (arte, historia y sidecar v2 con su
-    contraste ≥4.5:1) y el cruce del dato contra el bloque
-    verificado que el meme declara como base."""
+    entiendo nada»; la v2 dibujó la escena pero el remate no se
+    completaba solo y la gráfica no decía de quién era el dinero:
+    «no entiendo por qué el mercado le aplicó la otra»). Sin meme
+    en del-dia.json es un día válido (el día no dio chiste real;
+    anti-relleno). Con meme, la puerta de LEGIBILIDAD exige: la
+    línea del chiste asentada por el productor (de qué se ríe esto
+    y por qué se entiende sin contexto, ≤140 — si no se puede
+    escribir en simple, no hay meme), el protagonista nombrado
+    (va grande DENTRO de la escena, no en la letra chica), un solo
+    remate que se completa solo (≤80; texto total del arte ≤110),
+    la fortuna DEL PROTAGONISTA viajando en la escena (la bolsa
+    que sube con la gráfica y se estrella con ella, con su rótulo),
+    el dato FUERA del arte (lo imprime la página en el pie de la
+    tarjeta), el paquete del día completo (arte, historia y
+    sidecar v3 con su contraste ≥4.5:1) y el cruce del dato contra
+    el bloque verificado que el meme declara como base."""
     dd = cargar("del-dia.json")
     if "__error__" in dd:
         return [f"meme: del-dia.json ilegible ({dd['__error__']})"]
@@ -263,10 +268,10 @@ def sec_meme(d):
     remate = str(m.get("remate") or "")
     if not remate.strip():
         defs.append("meme: sin remate — el arte lleva una sola línea de remate")
-    elif len(remate) > 60:
-        defs.append(f"meme: el remate pasa el tope ({len(remate)} > 60)")
-    if len(str(m.get("protagonista") or "")) + len(remate) > 90:
-        defs.append("meme: el texto total del arte (nombre + remate) pasa 90 caracteres — el arte se lee de un vistazo o no es meme")
+    elif len(remate) > 80:
+        defs.append(f"meme: el remate pasa el tope ({len(remate)} > 80)")
+    if len(str(m.get("protagonista") or "")) + len(remate) > 110:
+        defs.append("meme: el texto total del arte (nombre + remate) pasa 110 caracteres — el arte se lee de un vistazo o no es meme")
     if not str(m.get("dato") or "").strip():
         defs.append("meme: sin dato — el dato verificado va en el pie de la tarjeta en la página")
     if not str(m.get("fuente") or "").strip():
@@ -283,10 +288,10 @@ def sec_meme(d):
     if side.exists():
         try:
             sc = json.loads(side.read_text(encoding="utf-8"))
-            if sc.get("formato") != "v2":
-                defs.append("meme: el sidecar no es del formato v2 — la v1 (tarjeta de texto) está retirada por reprobada")
+            if sc.get("formato") != "v3":
+                defs.append("meme: el sidecar no es del formato v3 — la v1 (tarjeta de texto) y la v2 (sin la fortuna en la escena) están retiradas")
             if sc.get("dato_en_arte") is not False:
-                defs.append("meme: el sidecar no declara el dato FUERA del arte — en la v2 el dato va en el pie de la tarjeta en la página, jamás dentro del meme")
+                defs.append("meme: el sidecar no declara el dato FUERA del arte — en la v3 el dato va en el pie de la tarjeta en la página, jamás dentro del meme")
             if float(sc.get("min_contraste") or 0) < 4.5:
                 defs.append("meme: el sidecar trae contraste bajo la vara 4.5:1 — el arte no debió generarse")
             if str(sc.get("chiste") or "") != chiste:
