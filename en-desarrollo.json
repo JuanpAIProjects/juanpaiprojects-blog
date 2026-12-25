@@ -18,11 +18,16 @@
  "seguimiento": [
   {
    "titulo": "Decisión de la Fed del 27 de enero de 2027 (alza de 25 pb)",
-   "estado": "abierto",
+   "estado": "cerrado",
    "fecha": "2026-12-24",
    "hora": "10:20",
    "url": "",
-   "vence": "2027-01-27"
+   "vence": "2027-01-27",
+   "cierre": {
+    "fecha": "2026-12-25",
+    "hora": "08:05",
+    "desenlace": "Cierre por duplicado: es la misma decisión del 27 de enero de 2027 que ya sigue el hilo «Decisión de la Fed — 27 de enero de 2027» (el que trae los datos de mercado de Kalshi y Polymarket). La sección pinta un hilo por evento; este queda en el archivo."
+   }
   },
   {
    "titulo": "Veredicto de la ventana de Santa Claus contra la vara 7,378.44",
