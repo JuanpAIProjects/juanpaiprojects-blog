@@ -281,8 +281,20 @@ def sec_meme(d):
         defs.append("meme: sin los 3 GOLPES de la historia — la cadena causal (qué hizo, cómo le fue, cómo terminó) va impresa en rótulos sobre la gráfica; si el lector necesita el pie de página, no hay meme (puerta de legibilidad v4)")
     else:
         for g in golpes:
-            if len(g) > 62:
-                defs.append(f"meme: un golpe pasa el tope de 62 ({len(g)}): {g[:40]!r} — rótulo corto o no hay meme")
+            if len(g) > 95:
+                defs.append(f"meme: un golpe pasa el tope de 95 ({len(g)}): {g[:40]!r} — rótulo corto o no hay meme")
+    # CONTEXTO NECESARIO (v5): cada referencia que un novato no
+    # conozca se declara con su glosa y la glosa vive DENTRO del
+    # golpe pintado; referencia desnuda = meme reprobado.
+    referencias = m.get("referencias")
+    if not isinstance(referencias, list):
+        defs.append("meme: sin la declaración de `referencias` — cada nombre propio o término que un novato no conozca lleva su micro-contexto (3–7 palabras) dentro del mismo rótulo; la lista vacía declara que no hay ninguna (contexto necesario, v5)")
+    else:
+        for r in referencias:
+            if not isinstance(r, dict) or not r.get("ref") or not r.get("glosa") or r.get("golpe") not in (1, 2, 3):
+                defs.append(f"meme: referencia mal declarada {r!r} — ref, glosa y golpe (1–3)")
+            elif isinstance(golpes, list) and len(golpes) == 3 and str(r["glosa"]).lower() not in str(golpes[r["golpe"] - 1]).lower():
+                defs.append(f"meme: la glosa de «{r['ref']}» no está dentro del golpe {r['golpe']} — el contexto va en el rótulo, no en el pie (contexto necesario)")
     if not str(m.get("dato") or "").strip():
         defs.append("meme: sin dato — el dato verificado va en el pie de la tarjeta en la página")
     if not str(m.get("fuente") or "").strip():
@@ -299,12 +311,14 @@ def sec_meme(d):
     if side.exists():
         try:
             sc = json.loads(side.read_text(encoding="utf-8"))
-            if sc.get("formato") != "v4":
-                defs.append("meme: el sidecar no es del formato v4 — la v1 (tarjeta de texto), la v2 (remate sin referente) y la v3 (sin la historia en la escena) están retiradas")
+            if sc.get("formato") != "v5":
+                defs.append("meme: el sidecar no es del formato v5 — la v1 (tarjeta de texto), la v2 (remate sin referente), la v3 (sin la historia en la escena) y la v4 (referencia desnuda sin contexto) están retiradas")
             if sc.get("dato_en_arte") is not False:
-                defs.append("meme: el sidecar no declara el dato FUERA del arte — en la v4 el dato va en el pie de la tarjeta en la página, jamás dentro del meme")
+                defs.append("meme: el sidecar no declara el dato FUERA del arte — en la v5 el dato va en el pie de la tarjeta en la página, jamás dentro del meme")
             if isinstance(golpes, list) and [str(g).strip() for g in golpes] != [str(g).strip() for g in (sc.get("golpes") or [])]:
                 defs.append("meme: los golpes del sidecar no coinciden con del-dia.json — el arte servido no es el de la historia asentada")
+            if isinstance(referencias, list) and referencias != (sc.get("referencias") or []):
+                defs.append("meme: las referencias del sidecar no coinciden con del-dia.json — el arte servido no es el del contexto asentado")
             if float(sc.get("min_contraste") or 0) < 4.5:
                 defs.append("meme: el sidecar trae contraste bajo la vara 4.5:1 — el arte no debió generarse")
             if str(sc.get("chiste") or "") != chiste:

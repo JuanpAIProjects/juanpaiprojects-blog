@@ -48,7 +48,7 @@ ROJO_GRAFICA = (163, 44, 36)
 TOPE_CHISTE = 140
 TOPE_REMATE = 60
 TOPE_TEXTO_ARTE = 110
-TOPE_GOLPE = 62
+TOPE_GOLPE = 95
 OBJETOS = ("manzana", "moneda", "globo")
 
 
@@ -107,6 +107,20 @@ def validar(m):
     for g in golpes:
         if len(g) > TOPE_GOLPE:
             raise SystemExit(f"MEME: un golpe pasa el tope ({len(g)} > {TOPE_GOLPE}): {g!r} — rótulo corto o no hay meme")
+    # CONTEXTO NECESARIO (regla permanente, feedback de Juanpa a la
+    # v4): toda referencia que un novato no conozca lleva su
+    # micro-contexto EN EL MISMO RÓTULO (aposición de 3–7 palabras
+    # que dice qué es). El productor DECLARA cada referencia con su
+    # glosa en el campo `referencias` y la glosa debe estar DENTRO
+    # del texto del golpe — referencia desnuda = meme reprobado.
+    referencias = m.get("referencias")
+    if not isinstance(referencias, list):
+        raise SystemExit("MEME SIN DECLARACIÓN DE REFERENCIAS: el campo `referencias` asienta, por golpe, cada nombre propio/término con su glosa dentro del rótulo (lista vacía = el productor declara que no hay ninguna que un novato no conozca)")
+    for r in referencias:
+        if not isinstance(r, dict) or not r.get("ref") or not r.get("glosa") or r.get("golpe") not in (1, 2, 3):
+            raise SystemExit(f"MEME: referencia mal declarada {r!r} — cada una lleva ref, glosa y golpe (1–3)")
+        if r["glosa"].lower() not in golpes[r["golpe"] - 1].lower():
+            raise SystemExit(f"MEME: la glosa de «{r['ref']}» no está dentro del golpe {r['golpe']} — el contexto va EN el rótulo, no en el pie (contexto necesario)")
     if len(protagonista) + len(remate) > TOPE_TEXTO_ARTE:
         raise SystemExit(f"MEME: el texto total del arte pasa el tope ({len(protagonista) + len(remate)} > {TOPE_TEXTO_ARTE})")
     if m.get("objeto") not in OBJETOS:
@@ -121,6 +135,7 @@ def validar(m):
             raise SystemExit(f"MEME: contraste insuficiente en {nombre}: {valor:.2f} < 4.5")
     return {"chiste": chiste, "protagonista": protagonista, "remate": remate,
             "golpes": [g.strip() for g in golpes],
+            "referencias": referencias,
             "objeto": m["objeto"], "min_contraste": round(min(v for _, v in peores), 2)}
 
 
@@ -219,7 +234,7 @@ def dibujar_grafica(img, caja, golpes):
         d.line([x_c + r0 * _m.cos(_m.radians(ang)), y_c + r0 * _m.sin(_m.radians(ang)),
                 x_c + r1 * _m.cos(_m.radians(ang)), y_c + r1 * _m.sin(_m.radians(ang))], fill=ROJO_GRAFICA, width=6)
     if len(golpes) == 3:
-        f_golpe = ImageFont.truetype(fuente_titulo(), 31)
+        f_golpe = ImageFont.truetype(fuente_titulo(), 30)
         f_num = ImageFont.truetype(fuente_titulo(), 30)
 
         def golpe(n, texto, tx, ty, color, ancho_max):
@@ -237,8 +252,8 @@ def dibujar_grafica(img, caja, golpes):
             for i, l in enumerate(lineas):
                 d.text((tx + 58, ty + 2 + i * 40), l, font=f_golpe, fill=color)
 
-        golpe(1, golpes[0], x0 + int(w * 0.015), y0 + int(h * 0.02), TINTA, 415)
-        golpe(2, golpes[1], x0 + int(w * 0.015), y0 + int(h * 0.295), TINTA, 330)
+        golpe(1, golpes[0], x0 + int(w * 0.015), y0 + int(h * 0.01), TINTA, 450)
+        golpe(2, golpes[1], x0 + int(w * 0.015), y0 + int(h * 0.36), TINTA, 330)
         golpe(3, golpes[2], x0 + int(w * 0.48), y0 + int(h * 0.63), VINO, 300)
 
 
@@ -309,12 +324,12 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
     pintar(m, fecha, recibo).save(salida / f"{fecha}-meme.png")
     pintar_historia(m, fecha, recibo).save(salida / f"{fecha}-meme-historia.png")
-    sidecar = {"fecha": fecha, "formato": "v4", **recibo,
+    sidecar = {"fecha": fecha, "formato": "v5", **recibo,
                "dato_en_arte": False,
                "texto_en_arte": recibo["protagonista"] + " | " + recibo["remate"],
                "dato": m["dato"], "fuente": m["fuente"]}
     (salida / f"{fecha}-meme.json").write_text(json.dumps(sidecar, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"meme v4 generado: {fecha} · contraste mínimo {recibo['min_contraste']} · chiste asentado: {recibo['chiste']}")
+    print(f"meme v5 generado: {fecha} · contraste mínimo {recibo['min_contraste']} · chiste asentado: {recibo['chiste']}")
     return 0
 
 
