@@ -1,10 +1,11 @@
 {
- "actualizado": "2026-12-25T18:27:36Z",
- "hora_mx": "2026-12-25 12:27",
+ "actualizado": "2026-12-25T19:14:26Z",
+ "hora_mx": "2026-12-25 13:14",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: mundo con 2/3 piezas de hoy (sello temas-hoy: 2026-12-25)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25)",
+   "Sellos vivos vencidos: ['Mercados hoy (mercado.json no es de hoy en día de bolsa)'] (SUMA 7C)",
    "MI RADAR: check-radar.py reprobó —  - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion",
    "VIGÍA DURO CALLADO: su último ciclo es 2026-12-25T10:43:44.222529-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
    "VIGÍA DURO — frescura-visible: --movedores: OK · --seguimientos: OK · --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - mercados: sello 03:15 vencido en plena sesión (448 min > 40) (22 dic)"
@@ -29,7 +30,7 @@
    "en-desarrollo.json": "sello 2026-12-25 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-25 (0 d)",
-   "mercado.json": "sello 2026-12-25 (0 d)",
+   "mercado.json": "sello 2026-12-24 (1 d)",
    "movimientos.json": "sello 2026-12-25 (0 d naturales, 0 de sesion)",
    "previa-hoy.json": "sello 2026-12-25 (0 d)",
    "reto.json": "sello 2026-12-25 (0 d)",
@@ -130,11 +131,13 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 12
+   "hora_mx": 13
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
-   "vencidos": []
+   "vencidos": [
+    "Mercados hoy (mercado.json no es de hoy en día de bolsa)"
+   ]
   },
   "mi_radar": {
    "codigo": 1,
