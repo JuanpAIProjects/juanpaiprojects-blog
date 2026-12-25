@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T08:14:25.114953-06:00",
+ "actualizado": "2026-12-25T08:15:11.894634-06:00",
  "hoy": "2026-12-25",
  "superficies": {
   "en-vivo": {
@@ -22,9 +22,8 @@
    "detalle": "La Previa de hoy no encabeza con una cita con hora"
   },
   "frescura-visible": {
-   "estado": "FALLO",
-   "fecha": "2026-12-25",
-   "detalle": "Traceback (most recent call last): ·   File \"/home/runner/work/juanpaiprojects-blog/juanpaiprojects-blog/check-frescura-visible.py\", line 316, in <module> ·     \"--dato\": sec_dato, \"--reto\": sec_reto, \"--meme\": sec_meme, ·                                   ^^^^^^^^ · NameError: name 'sec_reto' is not defined. Did you mean: 'sec_dato'?"
+   "estado": "OK",
+   "fecha": "2026-12-25"
   },
   "mi-radar": {
    "estado": "OK",
@@ -42,8 +41,7 @@
   }
  },
  "fallos": [
-  "en-vivo",
-  "frescura-visible"
+  "en-vivo"
  ],
  "acciones": [
   "despacho por ['en-vivo'] FALLÓ: HTTP Error 422: Unprocessable Entity"
