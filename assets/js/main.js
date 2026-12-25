@@ -972,7 +972,31 @@
         '<a href="' + esc(base() + "asi-verificamos.html") + '"><span class="lg-es">Cómo se verifica cada nota y de dónde sale cada dato →</span><span class="lg-en">How every story is checked and where each figure comes from →</span></a>' +
         "</p></details></article>";
     }).join("");
-    if (!html) { pintarEscritorioLegado(null); return; }
+    if (!html) {
+      // ESCRITORIO SIN MÍNIMO HOY (25 dic 2026, cazado por Juanpa
+      // en su iPhone): temas-hoy.json es válido y de hoy, pero
+      // ningún rubro juntó el mínimo de 3 piezas verificadas (día
+      // feriado, flujo bajo de agencias). Se DECLARA, jamás se
+      // rellena: ni con el legado ni con posts propios, y la
+      // descripción de la sección deja de prometer el mínimo que
+      // hoy no se cumplió. La puerta check-frescura-visible
+      // (--temas) vigila esta rama: sin ella, o con una llamada
+      // al pintor legado dentro de este pintor, reprueba.
+      var nombresTema = {};
+      TEMAS_DESK.forEach(function (t) { nombresTema[t.id] = t.nombre; });
+      var cercaEs = (th.fallos || []).filter(function (f) { return f && f.piezas_hoy > 0; })
+        .map(function (f) { return (nombresTema[f.tema] || f.tema) + " llegó a " + f.piezas_hoy; }).join("; ");
+      var cercaEn = (th.fallos || []).filter(function (f) { return f && f.piezas_hoy > 0; })
+        .map(function (f) { return (nombresTema[f.tema] || f.tema) + " reached " + f.piezas_hoy; }).join("; ");
+      var avisoEs = "Hoy ningún rubro juntó el mínimo de tres piezas verificadas del día" + (cercaEs ? " — " + cercaEs + " —" : "") + ", así que el escritorio no se pinta: rellenarlo con contenido propio sería disfrazarlo. Lo de hoy está en La Previa y en el post del día.";
+      var avisoEn = "Today no beat gathered the minimum of three verified stories of the day" + (cercaEn ? " — " + cercaEn + " —" : "") + ", so the desk is not painted: filling it with our own posts would disguise it. Today's coverage lives in La Previa and the post of the day.";
+      grid.innerHTML = '<article class="tema-bloque tema-vacio"><h3><span class="lg-es">Hoy en…</span><span class="lg-en">Today in…</span></h3>' +
+        '<p class="tema-estado"><span class="lg-es">' + esc(avisoEs) + '</span><span class="lg-en">' + esc(avisoEn) + "</span></p></article>";
+      var desc = seccion ? seccion.querySelector(".seccion-desc") : null;
+      if (desc) desc.innerHTML = '<span class="lg-es">' + esc(avisoEs) + '</span><span class="lg-en">' + esc(avisoEn) + "</span>";
+      if (seccion) seccion.hidden = false;
+      return;
+    }
     grid.innerHTML = html;
     // SIN OCULTOS CRUZADOS (20 dic 22:26): el escritorio ya NO oculta
     // #mosaico-grid — las tarjetas del día (incl. La Previa de hoy)

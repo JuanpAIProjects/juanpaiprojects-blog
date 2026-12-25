@@ -305,6 +305,14 @@
     "archivo": ".github/frescura-visible-salud.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "«Hoy en…» disfrazado: con temas-hoy.json válido pero temas vacío (ningún rubro juntó el mínimo de 3 verificadas, día feriado), el pintor dejaba la página con los posts propios del blog bajo el texto «seis rubros, cada uno con mínimo tres piezas verificadas del día» — degradación disfrazada de escritorio de noticias (25 dic 2026)",
+   "puerta": "pintor pintarDesdeTemasHoy con rama ESCRITORIO SIN MÍNIMO HOY: declara el estado con los conteos del recibo de fallos, corrige la descripción de la sección y jamás pinta posts propios como piezas del escritorio; check-frescura-visible --temas reprueba si la rama falta, si el pintor llama al legado o si la descripción no se corrige",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }

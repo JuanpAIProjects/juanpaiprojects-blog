@@ -95,6 +95,19 @@ def sec_temas(d):
     seg = main[i:i + 6000] if i >= 0 else ""
     if "p.hora" not in seg:
         defs.append("temas: el pintor pintarDesdeTemasHoy no pinta p.hora — la pieza sale como «Hoy · fuente» sin hora")
+    # ESCRITORIO VACÍO HONESTO (25 dic 2026): con temas vacío el
+    # pintor declara el estado real; jamás rellena con el legado ni
+    # con posts propios, y la descripción deja de prometer el mínimo.
+    j = main.find("\n  function ", i + 10) if i >= 0 else -1
+    seg2 = main[i:(j if j > i else i + 9000)] if i >= 0 else ""
+    if "ESCRITORIO SIN MÍNIMO HOY" not in seg2:
+        defs.append("temas: pintarDesdeTemasHoy perdió la rama honesta de escritorio vacío (ESCRITORIO SIN MÍNIMO HOY) — con temas vacío la página volvería a disfrazar contenido propio de escritorio de noticias")
+    if "pintarEscritorioLegado(" in seg2:
+        defs.append("temas: pintarDesdeTemasHoy llama al pintor legado — el escritorio se rellena minando posts.json en vez de declarar el estado real")
+    if "seccion-desc" not in seg2:
+        defs.append("temas: el pintor no corrige la descripción de la sección en el estado vacío — seguiría prometiendo «mínimo tres piezas verificadas» un día sin mínimo")
+    if not (th.get("temas") or {}) and not th.get("fallos"):
+        defs.append("temas: temas vacío SIN lista de fallos del productor — el estado honesto exige el recibo de cada intento")
     return defs
 
 def sec_glosario(d):
