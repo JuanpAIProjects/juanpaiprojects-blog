@@ -1,13 +1,12 @@
 {
- "actualizado": "2026-12-25T13:04:28Z",
- "hora_mx": "2026-12-25 07:04",
+ "actualizado": "2026-12-25T13:29:16Z",
+ "hora_mx": "2026-12-25 07:29",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
    "EN VIVO FÓSIL: en-vivo.json es del 2026-12-24 y se sirve como línea de hoy (2026-12-25) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-24 != hoy 2026-12-25 — ayer no se sirve como hoy (22 dic)",
-   "VIGÍA DURO — frescura-visible:  - dato: el Dato trae ancla de fecha (un año) — eso es efeméride; el Dato debe ser un dato WOW atemporal y «Un día como hoy» es el único bloque con fe (22 dic)",
-   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-25 00:03 CST (>3 h sin corrida del productor) (22 dic)"
+   "VIGÍA DURO — frescura-visible:  - dato: el Dato trae ancla de fecha (un año) — eso es efeméride; el Dato debe ser un dato WOW atemporal y «Un día como hoy» es el único bloque con fe (22 dic)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
@@ -16,12 +15,8 @@
    "universo.json en su limite de sesion (2026-12-24)",
    "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 1 de 7 revisados",
-   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: tecnologia con 2/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: mundo con 2/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
@@ -29,7 +24,7 @@
  },
  "chequeos": {
   "json_validos": {
-   "total": 207,
+   "total": 208,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -107,12 +102,12 @@
    ]
   },
   "hoy_en": {
-   "ia": 0,
-   "tecnologia": 0,
-   "finanzas": 0,
-   "economia": 0,
-   "politica": 0,
-   "mundo": 0,
+   "ia": 5,
+   "tecnologia": 2,
+   "finanzas": 3,
+   "economia": 3,
+   "politica": 3,
+   "mundo": 2,
    "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
@@ -170,11 +165,10 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-25T06:44:19.935770-06:00",
+   "actualizado": "2026-12-25T07:13:24.390648-06:00",
    "fallos": [
     "en-vivo",
-    "frescura-visible",
-    "mi-radar"
+    "frescura-visible"
    ]
   },
   "rsi": {
