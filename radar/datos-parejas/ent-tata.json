@@ -13,7 +13,7 @@
   "nombre_en": "Tata Group",
   "tipo": "empresa"
  },
- "generado": "2026-12-25 06:45 CST",
+ "generado": "2026-12-25 07:50 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -135,7 +135,7 @@
  },
  "intento": {
   "consulta": "\"Tata Group\" India",
-  "items_leidos": 57,
+  "items_leidos": 56,
   "errores": [],
   "ronda_sitios": 1,
   "minimos": {
@@ -147,7 +147,7 @@
   "candidatos_industria": [
    {
     "dominio": "m.economictimes.com",
-    "piezas": 10
+    "piezas": 9
    },
    {
     "dominio": "livemint.com",
@@ -162,6 +162,10 @@
     "piezas": 5
    },
    {
+    "dominio": "indianexpress.com",
+    "piezas": 4
+   },
+   {
     "dominio": "fortuneindia.com",
     "piezas": 4
    },
@@ -172,10 +176,6 @@
    {
     "dominio": "businesstoday.in",
     "piezas": 4
-   },
-   {
-    "dominio": "indianexpress.com",
-    "piezas": 3
    }
   ]
  }
