@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T00:49:43.299134-06:00",
+ "actualizado": "2026-12-25T06:44:19.935770-06:00",
  "hoy": "2026-12-25",
  "superficies": {
   "en-vivo": {
@@ -8,9 +8,8 @@
    "detalle": "check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-24 != hoy 2026-12-25 — ayer no se sirve como hoy"
   },
   "hoy-en": {
-   "estado": "FALLO",
-   "fecha": "2026-12-24",
-   "detalle": "  - tema «politica» pieza 2: fecha 2026-12-24 ≠ hoy 2026-12-25 ·   - tema «politica» pieza 3: fecha 2026-12-24 ≠ hoy 2026-12-25 ·   - tema «politica» pieza 4: fecha 2026-12-24 ≠ hoy 2026-12-25 ·   - tema «mundo» pieza 1: fecha 2026-12-24 ≠ hoy 2026-12-25 ·   - tema «mundo» pieza 2: fecha 2026-12-24 ≠ hoy 2026-12-25 ·   - tema «mundo» pieza 3: fecha 2026-12-24 ≠ hoy 2026-12-25"
+   "estado": "OK",
+   "fecha": "2026-12-25"
   },
   "ultima-hora": {
    "estado": "AVISO",
@@ -18,47 +17,34 @@
    "detalle": "sin breaking de hoy; el último es del 2026-12-17 y los pintores no lo pintan (guarda por fecha); si hubiera uno de hoy, pasaría la vara de temas"
   },
   "heroe-cita": {
-   "estado": "AVISO",
-   "fecha": "2026-12-24",
-   "detalle": "previa-hoy.json no es de hoy; el pintor no lo presenta como héroe de hoy"
+   "estado": "OK",
+   "fecha": "2026-12-25",
+   "detalle": "La Previa de hoy no encabeza con una cita con hora"
   },
   "frescura-visible": {
    "estado": "FALLO",
    "fecha": "2026-12-25",
-   "detalle": " - movedores: el destacado marca +22.8% y el #1 de la lista marca 7.31% — no salieron del mismo dataset ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Decisión de la Fed del 27 de enero de 2027 (alza de 25 pb)» — no puede pintarse; su dueño le pone vence o lo cierra ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Veredicto de la ventana de Santa Claus contra la vara 7,378.44» — no puede pintarse; su dueño le pone vence o lo cierra ·  - seguimientos: h"
+   "detalle": " - dato: el Dato trae ancla de fecha (un año) — eso es efeméride; el Dato debe ser un dato WOW atemporal y «Un día como hoy» es el único bloque con fecha ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Decisión de la Fed del 27 de enero de 2027 (alza de 25 pb)» — no puede pintarse; su dueño le pone vence o lo cierra ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Veredicto de la ventana de Santa Claus contra la vara 7,378.44» — no puede pintarse; su du"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 0,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria",
-     "puebla::ent:volkswagen",
-     "ent:volkswagen",
-     "mumbai::tecnologia-ia",
-     "ent:tata"
-    ],
-    "fuentes_sin_rendimiento": []
-   },
-   "detalle": ""
+   "estado": "FALLO",
+   "detalle": "radar-salud vencida: 2026-12-25 00:03 CST (>3 h sin corrida del productor)"
   }
  },
  "fallos": [
   "en-vivo",
-  "hoy-en",
-  "frescura-visible"
+  "frescura-visible",
+  "mi-radar"
  ],
  "acciones": [
-  "despacho por ['en-vivo', 'hoy-en'] FALLÓ: HTTP Error 422: Unprocessable Entity",
-  "despacho de Mercados vivos por frescura-visible (HTTP 204)"
+  "despacho por ['en-vivo'] FALLÓ: HTTP Error 422: Unprocessable Entity",
+  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
  ],
  "despachos": {
   "en-vivo": "2026-12-24T07:50:42.836558-06:00",
   "hoy-en": "2026-12-24T00:31:04.075179-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
-  "mi-radar": "2026-12-24T07:50:42.836558-06:00",
+  "mi-radar": "2026-12-25T06:44:19.935770-06:00",
   "mercados": "2026-12-25T00:49:43.299134-06:00"
  }
 }
