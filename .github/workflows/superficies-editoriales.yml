@@ -78,22 +78,11 @@ jobs:
       - name: Asentar EL RETO (salud siempre, OK o FALLÓ)
         if: always()
         run: |
-          python3 - <<'PYEOF'
-          import json
-          from datetime import datetime
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-          ahora = datetime.now(ZoneInfo("America/Mexico_City"))
-          ok = "${{ steps.p_reto.outcome }}" == "success"
-          salud = {"fecha": ahora.strftime("%Y-%m-%d"),
-                   "generado": ahora.strftime("%Y-%m-%d %H:%M"),
-                   "estado": "OK" if ok else "FALLÓ",
-                   "motivo": "ronda del día generada y su puerta en verde" if ok else
-                             "generar-reto-juego o check-reto-juego reprobó; la ronda anterior no se republica como nueva y el resto de superficies sí sale"}
-          Path(".github/reto-salud.json").write_text(
-              json.dumps(salud, ensure_ascii=False, indent=1), encoding="utf-8")
-          print("reto-salud:", salud["estado"])
-          PYEOF
+          if [ "${{ steps.p_reto.outcome }}" = "success" ]; then
+            python3 .github/scripts/asentar-reto.py ok
+          else
+            python3 .github/scripts/asentar-reto.py fail
+          fi
 
       - name: Reconstruir el índice de PREGÚNTALE (archivo publicado)
         run: python3 .github/scripts/producir-preguntale.py
@@ -108,27 +97,33 @@ jobs:
         id: p_caja
         continue-on-error: true
         run: |
-          # 24 dic 2026: su commit propio ya no congela la corrida (corrida
-          # 51598323037 murió aquí y en-vivo/temas-hoy no se produjeron). Si el
-          # push es rechazado por una carrera, se regenera sobre la cabeza
-          # fresca y se reintenta (patrón del commit principal), y el paso
-          # queda contenido: su falla se asienta en el paso final visible.
+          # 25 dic 2026 (RSI 48): el reset --hard de este paso, al
+          # pelear una carrera de pushes, BORRABA lo generado por los
+          # pasos previos de la misma corrida (reto, datos-herramientas
+          # y temas quedaron fósiles del 24 en plena corrida sana).
+          # Desde hoy su commit nace en un WORKTREE aparte sobre la
+          # cabeza fresca: el árbol principal jamás se reinicia.
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 .github/scripts/asegurar-pregunta-caja.py
+          if [ -z "$(git status --porcelain posts/)" ]; then
+            echo "Caja ya en todos los posts: sin commit."
+            exit 0
+          fi
           for ciclo in 1 2 3; do
-            python3 .github/scripts/asegurar-pregunta-caja.py
-            git add posts/
-            if git diff --cached --quiet; then
-              echo "Caja ya en todos los posts: sin commit."
+            git fetch origin main
+            git worktree remove --force /tmp/caja-wt 2>/dev/null || true
+            rm -rf /tmp/caja-wt
+            git worktree add /tmp/caja-wt origin/main
+            cp -r posts/. /tmp/caja-wt/posts/
+            if (cd /tmp/caja-wt && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add posts/ && git commit -m "pregunta-caja: asegurar la caja en los posts (sin build)" && git push origin HEAD:main); then
+              git worktree remove --force /tmp/caja-wt
               exit 0
             fi
-            git commit -m "pregunta-caja: asegurar la caja en los posts (sin build)"
-            if git push; then exit 0; fi
-            git fetch origin main
-            git reset --hard origin/main
+            git worktree remove --force /tmp/caja-wt 2>/dev/null || true
             sleep 5
           done
-          echo "::error::pregunta-caja: push rechazado tras 3 ciclos de regeneración"
+          echo "::error::pregunta-caja: push rechazado tras 3 ciclos (worktree)"
           exit 1
 
       - name: Regenerar «Conoce JUANPAI» y la Guía desde su manifiesto
@@ -314,9 +309,11 @@ jobs:
             python3 .github/scripts/voltear-banda.py
             python3 .github/scripts/producir-preguntale.py
             python3 .github/scripts/generar-reto-juego.py || true
+            python3 .github/scripts/asentar-reto.py auto || true
             python3 .github/scripts/producir-conoce.py .
             python3 .github/scripts/producir-en-vivo.py
             python3 .github/scripts/producir-idolos.py || true
+            python3 .github/scripts/producir-buscador-total.py || true
             python3 check-en-vivo.py || git checkout -- en-vivo.json || true
             python3 .github/scripts/asentar-hoy-en.py 0
             python3 validar-temas-hoy.py
