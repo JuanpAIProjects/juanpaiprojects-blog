@@ -19,7 +19,7 @@
   "nombre_en": "Volkswagen",
   "tipo": "empresa"
  },
- "generado": "2026-12-25 13:51 CST",
+ "generado": "2026-12-25 17:57 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -80,7 +80,7 @@
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla \"Volkswagen\"",
-  "items_leidos": 51,
+  "items_leidos": 53,
   "errores": [],
   "ronda_sitios": 2,
   "minimos": {
@@ -112,6 +112,10 @@
    },
    {
     "dominio": "elineanoticias.com",
+    "piezas": 2
+   },
+   {
+    "dominio": "cincoradio.com.mx",
     "piezas": 2
    }
   ]
