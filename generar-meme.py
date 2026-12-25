@@ -1,34 +1,35 @@
 #!/usr/bin/env python3
-"""GENERADOR — EL MEME DEL DÍA (25 dic 2026, idea y aprobación de Juanpa).
+"""GENERADOR — EL MEME DEL DÍA, FORMATO v2 (25 dic 2026, tras la firma
+REPROBADA de la v1 por Juanpa: «está rarísimo, no le entiendo nada»).
 
-Bloque de La nota del día: el hecho verificado protagonista del día
-(el Dato, el ¿Sabías?, la efeméride o la pieza principal) vuelto
-contraste expectativa-contra-realidad, en arte PROPIO de la casa
-(paneles y trazos de este script; prohibidas las plantillas de memes
-de terceros y cualquier imagen ajena). El dato dentro del meme es el
-dato verificado, sin inflarlo para que pegue el chiste.
+La v1 era una tarjeta de texto con dos paneles: el chiste exigía saber
+quién era el protagonista y conocer su frase. La v2 es un CHISTE VISUAL:
 
-Sin meme en del-dia.json = el día no dio chiste real y el bloque NO
-sale (anti-relleno): este script sale 0 sin generar nada.
+  - ESCENA DIBUJADA con trazos de la casa (nada de plantillas ni
+    imágenes ajenas): el protagonista, un objeto que cae (manzana,
+    moneda o globo) y la gráfica que sube y se desploma.
+  - El NOMBRE del protagonista va GRANDE dentro de la escena — jamás
+    en la letra chica.
+  - Texto dentro del arte: SOLO el nombre y UN remate de una línea
+    (≤60 caracteres; total en el arte ≤90). Cero párrafos, cero dato
+    dentro del arte: el dato verificado lo imprime la página en el pie
+    de la tarjeta, bajo el arte.
+  - PUERTA DE LEGIBILIDAD: el segmento exige `chiste` — una línea
+    (≤140 caracteres) donde el productor escribe de qué se ríe esto y
+    por qué se entiende sin contexto. Si esa línea no se puede
+    escribir en simple, ese día NO hay meme: el generador se niega
+    con la falla nombrada, no improvisa.
+  - Contraste WCAG por fórmula ≥ 4.5:1 en cada par texto/fondo o el
+    arte no se genera.
 
-Si hay meme, exige:
-  - textos dentro de tope (expectativa/realidad ≤100 caracteres,
-    dato ≤180) — un novato lo entiende en 3 segundos;
-  - contraste WCAG por fórmula de cada par texto/fondo ≥ 4.5:1 —
-    si un par no pasa, NO se genera el arte;
-  - fuente nombrada (el dato se cruza contra su bloque en la puerta
-    check-frescura-visible --meme).
+Sin segmento `meme` en del-dia.json, el día no dio chiste y el bloque
+no sale (anti-relleno): salida 0 sin generar nada.
 
-La composición se MIDE antes de pintarse (líneas envueltas con la
-fuente real → alto de panel calculado): ningún texto se sale de su
-panel ni del marco, con auto-ajuste de cuerpo si el total no cabe.
+Salidas en assets/img/memes/: <fecha>-meme.png (1080×1350),
+<fecha>-meme-historia.png (1080×1920) y <fecha>-meme.json (sidecar
+con el chiste asentado, los textos y el recibo de contraste).
 
-Salidas (junto a del-dia.json, en assets/img/memes/):
-  <fecha>-meme.png          1080×1350 (4:5) — el bloque del blog y el feed
-  <fecha>-meme-historia.png 1080×1920 — historia/WhatsApp, mismo arte
-  <fecha>-meme.json         sidecar: textos + recibo de contraste
-
-Uso: python3 generar-meme.py
+Uso: python3 generar-meme.py [ruta-a-del-dia.json]
 """
 import json
 import sys
@@ -36,14 +37,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
-CREMA = (239, 230, 213)      # #EFE6D5 fondo de la casa
-CREMA2 = (248, 243, 230)     # #F8F3E6 tarjetas
-TINTA = (0, 52, 63)          # #00343F texto
-VINO = (107, 31, 42)         # #6B1F2A acento JUANPERIODICO
-VERDE = (29, 106, 74)        # #1D6A4A trazo expectativa
-DORADO = (185, 138, 28)      # #B98A1C trazo realidad
+CREMA = (239, 230, 213)      # #EFE6D5
+CREMA2 = (248, 243, 230)     # #F8F3E6
+TINTA = (0, 52, 63)          # #00343F
+VINO = (107, 31, 42)         # #6B1F2A
+VERDE = (29, 106, 74)        # #1D6A4A
+DORADO = (185, 138, 28)      # #B98A1C
+ROJO_GRAFICA = (163, 44, 36)
 
-CAPS = {"expectativa": 100, "realidad": 100, "dato": 180}
+TOPE_CHISTE = 140
+TOPE_REMATE = 60
+TOPE_TEXTO_ARTE = 90
+OBJETOS = ("manzana", "moneda", "globo")
 
 
 def luminancia(rgb):
@@ -61,10 +66,9 @@ def contraste(a, b):
 
 
 PARES = [
-    ("tinta sobre crema-2 (expectativa)", TINTA, CREMA2),
-    ("vino sobre crema-2 (rótulos)", VINO, CREMA2),
-    ("crema-2 sobre vino (realidad)", CREMA2, VINO),
-    ("tinta sobre crema (dato y pie)", TINTA, CREMA),
+    ("tinta sobre crema (nombre y remate)", TINTA, CREMA),
+    ("vino sobre crema (rótulo de escena)", VINO, CREMA),
+    ("crema-2 sobre tinta (banda del remate)", CREMA2, TINTA),
 ]
 
 
@@ -80,143 +84,147 @@ def fuente_titulo():
                     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"])
 
 
-def fuente_texto():
-    return _fuente(["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-                    "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"])
+def validar(m):
+    if not isinstance(m, dict):
+        raise SystemExit("MEME: el segmento no es un objeto")
+    chiste = (m.get("chiste") or "").strip()
+    if not chiste:
+        raise SystemExit("MEME SIN CHISTE ESCRITO: falta la línea que dice de qué se ríe esto y por qué se entiende sin contexto — si no se puede escribir en simple, hoy no hay meme")
+    if len(chiste) > TOPE_CHISTE:
+        raise SystemExit(f"MEME: el chiste asentado pasa el tope ({len(chiste)} > {TOPE_CHISTE}) — si no cabe en una línea simple, no se entiende en 3 segundos")
+    protagonista = (m.get("protagonista") or "").strip()
+    if not protagonista:
+        raise SystemExit("MEME SIN PROTAGONISTA: el nombre va grande dentro de la escena, no en la letra chica")
+    remate = (m.get("remate") or "").strip()
+    if not remate:
+        raise SystemExit("MEME SIN REMATE: el arte lleva una sola línea de remate")
+    if len(remate) > TOPE_REMATE:
+        raise SystemExit(f"MEME: el remate pasa el tope ({len(remate)} > {TOPE_REMATE})")
+    if len(protagonista) + len(remate) > TOPE_TEXTO_ARTE:
+        raise SystemExit(f"MEME: el texto total del arte pasa el tope ({len(protagonista) + len(remate)} > {TOPE_TEXTO_ARTE})")
+    if m.get("objeto") not in OBJETOS:
+        raise SystemExit(f"MEME: objeto {m.get('objeto')!r} fuera de las escenas de la casa {OBJETOS}")
+    if not (m.get("dato") or "").strip():
+        raise SystemExit("MEME SIN DATO: el dato verificado va en el pie de la tarjeta en la página — sin dato no hay meme")
+    if not (m.get("fuente") or "").strip():
+        raise SystemExit("MEME SIN FUENTE nombrada")
+    peores = [(nombre, contraste(a, b)) for nombre, a, b in PARES]
+    for nombre, valor in peores:
+        if valor < 4.5:
+            raise SystemExit(f"MEME: contraste insuficiente en {nombre}: {valor:.2f} < 4.5")
+    return {"chiste": chiste, "protagonista": protagonista, "remate": remate,
+            "objeto": m["objeto"], "min_contraste": round(min(v for _, v in peores), 2)}
 
 
-def envolver(d, texto, font, max_px):
-    lineas, actual = [], ""
-    for palabra in texto.split():
-        candidata = f"{actual} {palabra}".strip()
-        if actual and d.textlength(candidata, font=font) > max_px:
-            lineas.append(actual)
-            actual = palabra
-        else:
-            actual = candidata
-    if actual:
-        lineas.append(actual)
-    return lineas
+def dibujar_escena(img, caja, protagonista, objeto):
+    """Escena: árbol y figura sentada a la izquierda (el protagonista,
+    con su nombre grande arriba), el objeto cayendo, y a la derecha la
+    gráfica que sube feliz y se desploma en picada sobre el suelo."""
+    from PIL import ImageDraw
+    d = ImageDraw.Draw(img)
+    x0, y0, x1, y1 = caja
+    w, h = x1 - x0, y1 - y0
+    suelo = y0 + int(h * 0.86)
+    # suelo
+    d.line([x0, suelo, x1, suelo], fill=TINTA, width=8)
+    # árbol (solo con manzana; con moneda/globo la figura mira la gráfica)
+    cx = x0 + int(w * 0.20)
+    if objeto == "manzana":
+        d.rectangle([cx - 16, suelo - int(h * 0.52), cx + 16, suelo], fill=(101, 67, 33))
+        for dx, dy, r in [(-90, -int(h * 0.58), 105), (0, -int(h * 0.66), 120), (90, -int(h * 0.58), 105), (0, -int(h * 0.52), 110)]:
+            d.ellipse([cx + dx - r, suelo + dy - r, cx + dx + r, suelo + dy + r], fill=VERDE)
+        for dx, dy in [(-70, -int(h * 0.60)), (40, -int(h * 0.68)), (85, -int(h * 0.50))]:
+            d.ellipse([cx + dx - 22, suelo + dy - 22, cx + dx + 22, suelo + dy + 22], fill=(196, 30, 42))
+        # la manzana que cae, con su arco
+        ax, ay = cx + int(w * 0.10), suelo - int(h * 0.30)
+        for t in range(0, 9):
+            px = cx + int(w * 0.02) + t * int(w * 0.010)
+            py = suelo - int(h * 0.60) + t * t * 2
+            d.ellipse([px - 5, py - 5, px + 5, py + 5], fill=DORADO)
+        d.ellipse([ax - 30, ay - 30, ax + 30, ay + 30], fill=(196, 30, 42))
+        d.line([ax, ay - 30, ax + 12, ay - 52], fill=(101, 67, 33), width=7)
+    # figura sentada bajo el árbol / junto a la gráfica
+    fx, fy = cx + int(w * 0.02), suelo
+    d.ellipse([fx - 42, fy - int(h * 0.34) - 42, fx + 42, fy - int(h * 0.34) + 42], fill=CREMA2, outline=TINTA, width=6)  # cabeza
+    for s in (-1, 1):  # peluca rizada, trazo de época
+        for k in range(3):
+            yy = fy - int(h * 0.34) - 26 + k * 30
+            d.ellipse([fx + s * 44 - 17, yy - 17, fx + s * 44 + 17, yy + 17], fill=CREMA2, outline=TINTA, width=4)
+    d.polygon([(fx - 40, fy), (fx + 40, fy), (fx + 22, fy - int(h * 0.30)), (fx - 22, fy - int(h * 0.30))], fill=TINTA)  # cuerpo
+    d.line([fx - 40, fy, fx - 95, fy], fill=TINTA, width=12)   # pierna extendida
+    d.line([fx + 40, fy, fx + 88, fy - 6], fill=TINTA, width=12)
+    # la gráfica: sube en verde, se desploma en rojo hasta el suelo
+    gx0, gx1 = x0 + int(w * 0.46), x1 - int(w * 0.03)
+    pico = y0 + int(h * 0.16)
+    mitad = (gx0 + gx1) // 2 + int(w * 0.06)
+    d.line([gx0, suelo - int(h * 0.10), gx0 + int(w * 0.14), suelo - int(h * 0.30), gx0 + int(w * 0.26), suelo - int(h * 0.26), mitad, pico], fill=VERDE, width=12, joint="curve")
+    d.line([mitad, pico, gx1 - int(w * 0.05), suelo - 14], fill=ROJO_GRAFICA, width=13, joint="curve")
+    # flecha de la caída
+    ex, ey = gx1 - int(w * 0.05), suelo - 14
+    d.polygon([(ex, ey), (ex - 44, ey - 6), (ex - 8, ey - 40)], fill=ROJO_GRAFICA)
+    # el objeto, si no es la manzana, cae junto a la gráfica
+    if objeto == "moneda":
+        mx, my = gx1 - int(w * 0.16), suelo - int(h * 0.44)
+        d.ellipse([mx - 34, my - 34, mx + 34, my + 34], fill=DORADO, outline=TINTA, width=5)
+    elif objeto == "globo":
+        bx, by = gx1 - int(w * 0.16), suelo - int(h * 0.50)
+        d.ellipse([bx - 40, by - 48, bx + 40, by + 48], fill=VINO)
+        d.line([bx, by + 48, bx - 8, by + 92], fill=TINTA, width=5)
 
 
-def render(meme, fecha, W, H, destino):
+def pintar(m, fecha, recibo):
     from PIL import Image, ImageDraw, ImageFont
-    FT, FX = fuente_titulo(), fuente_texto()
+    W, H = 1080, 1350
     img = Image.new("RGB", (W, H), CREMA)
     d = ImageDraw.Draw(img)
-    S = H / 1350.0  # escala vertical (1.0 en el 4:5, 1.42 en historia)
+    f_nombre = ImageFont.truetype(fuente_titulo(), 118)
+    f_remate = ImageFont.truetype(fuente_titulo(), 62)
+    # nombre del protagonista, grande, arriba
+    nombre = recibo["protagonista"].upper()
+    caja_n = d.textbbox((0, 0), nombre, font=f_nombre)
+    d.text(((W - (caja_n[2] - caja_n[0])) / 2, 64), nombre, font=f_nombre, fill=TINTA)
+    # escena
+    dibujar_escena(img, (60, 300, W - 60, 1010), nombre, recibo["objeto"])
+    d = ImageDraw.Draw(img)
+    # banda del remate: una sola línea, centrada, que cabe o no se genera
+    remate = recibo["remate"]
+    while d.textlength(remate, font=f_remate) > W - 120 and f_remate.size > 40:
+        f_remate = ImageFont.truetype(fuente_titulo(), f_remate.size - 4)
+    if d.textlength(remate, font=f_remate) > W - 120:
+        raise SystemExit("MEME: el remate no cabe en una línea ni reducido — remate más corto o no hay meme")
+    d.rounded_rectangle([50, 1080, W - 50, 1240], radius=36, fill=TINTA)
+    tw = d.textlength(remate, font=f_remate)
+    d.text(((W - tw) / 2, 1160 - f_remate.size / 2), remate, font=f_remate, fill=CREMA2)
+    return img
 
-    def F(ruta, px):
-        return ImageFont.truetype(ruta, int(px))
 
-    def alto_linea(font):
-        return int(font.size * 1.32)
-
-    # --- Medición: se prueban cuerpos hasta que el total cabe. ---
-    for cuerpo in (52, 48, 44, 40, 36):
-        f_cuerpo = F(FX, cuerpo)
-        f_dato = F(FX, 34)
-        lin_exp = envolver(d, meme["expectativa"], f_cuerpo, 860)
-        lin_real = envolver(d, meme["realidad"], f_cuerpo, 860)
-        lin_dato = envolver(d, "El dato verificado: " + meme["dato"], f_dato, 900)
-        alto_panel = lambda n: (int(30 * S) + alto_linea(F(FT, 38)) + int(8 * S)
-                                + n * alto_linea(f_cuerpo) + int(58 * S) + int(26 * S))
-        total = (int(84 * S) + alto_linea(F(FT, 62)) + alto_linea(F(FX, 29))
-                 + int(34 * S) + alto_panel(len(lin_exp)) + int(30 * S)
-                 + alto_panel(len(lin_real)) + int(36 * S)
-                 + len(lin_dato) * alto_linea(f_dato) + int(10 * S) + alto_linea(F(FX, 27))
-                 + int(58 * S))
-        # Margen de seguridad: las métricas reales de la fuente
-        # avanzan un poco más que el estimado; sin este colchón el
-        # pie (dato + fuente) besaba el marco (v1 del 25 dic).
-        if total <= H - 72 - int(110 * S):
-            break
-
-    def centro(texto, y, font, fill):
-        tw = d.textlength(texto, font=font)
-        d.text(((W - tw) / 2, y), texto, font=font, fill=fill)
-        return y + alto_linea(font)
-
-    def parrafo(lineas, y, font, fill):
-        for linea in lineas:
-            y = centro(linea, y, font, fill)
-        return y
-
-    d.rectangle([36, 36, W - 36, H - 36], outline=TINTA, width=5)
-    y = int(84 * S)
-    y = centro("EL MEME DEL DÍA", y, F(FT, 62), VINO)
-    y = centro("JUANPERIODICO · LA NOTA DEL DÍA", y, F(FX, 29), TINTA)
-    y += int(34 * S)
-
-    def panel(y, rotulo, lineas, fondo, color_texto, color_rotulo, trazo, puntos_rel):
-        h = alto_panel(len(lineas))
-        if fondo:
-            d.rounded_rectangle([70, y, W - 70, y + h], radius=28, fill=fondo, outline=VINO, width=4)
-        else:
-            d.rounded_rectangle([70, y, W - 70, y + h], radius=28, fill=VINO)
-        py = y + int(30 * S)
-        py = centro(rotulo, py, F(FT, 38), color_rotulo)
-        py += int(8 * S)
-        py = parrafo(lineas, py, f_cuerpo, color_texto)
-        # Banda del trazo: puntos relativos (0..1, 0..1) dentro de la banda.
-        banda_y0 = y + h - int(84 * S)
-        banda_h = int(58 * S)
-        pts = [(120 + rx * (W - 240), banda_y0 + (1 - ry) * banda_h) for rx, ry in puntos_rel]
-        d.line(pts, fill=trazo, width=max(6, int(8 * S)), joint="curve")
-        return y + h
-
-    # Expectativa: subida suave y constante. Realidad: pico y desplome.
-    y = panel(y, "EXPECTATIVA", lin_exp, CREMA2, TINTA, VINO, VERDE,
-              [(0.0, 0.15), (0.25, 0.35), (0.5, 0.55), (0.75, 0.75), (1.0, 0.95)])
-    y += int(30 * S)
-    y = panel(y, "REALIDAD", lin_real, None, CREMA2, CREMA2, DORADO,
-              [(0.0, 0.55), (0.22, 0.95), (0.45, 0.88), (0.62, 0.30), (0.8, 0.42), (1.0, 0.12)])
-    y += int(36 * S)
-    y = parrafo(lin_dato, y, f_dato, TINTA)
-    y += int(10 * S)
-    centro(f"Fuente: {meme['fuente']} · juanpaiprojects.com", y, F(FX, 27), TINTA)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    img.save(destino)
-    return destino
+def pintar_historia(m, fecha, recibo):
+    from PIL import Image
+    base = pintar(m, fecha, recibo)
+    lienzo = Image.new("RGB", (1080, 1920), CREMA)
+    lienzo.paste(base, (0, 285))
+    return lienzo
 
 
 def main():
-    deldia = json.loads((ROOT / "del-dia.json").read_text(encoding="utf-8"))
-    meme = deldia.get("meme")
-    if not meme:
-        print("SIN MEME HOY: del-dia.json no trae bloque meme — el día no dio chiste real y el bloque no sale (anti-relleno).")
+    ruta = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "del-dia.json"
+    datos = json.loads(ruta.read_text(encoding="utf-8"))
+    m = datos.get("meme")
+    if not m:
+        print("sin meme hoy: el día no dio chiste real; el bloque no sale")
         return 0
-    for campo, tope in CAPS.items():
-        valor = str(meme.get(campo) or "").strip()
-        if not valor:
-            print(f"REPRUEBA: meme.{campo} vacío — el bloque no se genera a medias.")
-            return 1
-        if len(valor) > tope:
-            print(f"REPRUEBA: meme.{campo} pasa el tope ({len(valor)} > {tope} caracteres): «{valor[:60]}…» — un meme que hay que leer dos veces no es meme.")
-            return 1
-    if not str(meme.get("fuente") or "").strip():
-        print("REPRUEBA: meme sin fuente — el dato del meme se firma siempre.")
-        return 1
-    recibo = []
-    for nombre, fg, bg in PARES:
-        r = contraste(fg, bg)
-        recibo.append({"par": nombre, "contraste": round(r, 2)})
-        if r < 4.5:
-            print(f"REPRUEBA: contraste {nombre} = {r:.2f}:1 < 4.5:1 — el arte no se genera.")
-            return 1
-    fecha = deldia.get("fecha", "")
-    carpeta = ROOT / "assets" / "img" / "memes"
-    p1 = render(meme, fecha, 1080, 1350, carpeta / f"{fecha}-meme.png")
-    p2 = render(meme, fecha, 1080, 1920, carpeta / f"{fecha}-meme-historia.png")
-    sidecar = carpeta / f"{fecha}-meme.json"
-    sidecar.write_text(json.dumps({
-        "fecha": fecha, "base": meme.get("base", ""), "fuente": meme["fuente"],
-        "expectativa": meme["expectativa"], "realidad": meme["realidad"], "dato": meme["dato"],
-        "contraste": recibo, "paleta": ["#EFE6D5", "#F8F3E6", "#00343F", "#6B1F2A", "#1D6A4A", "#B98A1C"],
-        "arte": f"assets/img/memes/{fecha}-meme.png",
-        "historia": f"assets/img/memes/{fecha}-meme-historia.png",
-    }, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"OK meme {fecha} -> {p1} + {p2} (contraste mínimo {min(r['contraste'] for r in recibo)}:1)")
+    recibo = validar(m)
+    fecha = datos.get("fecha") or "sin-fecha"
+    salida = ROOT / "assets" / "img" / "memes"
+    salida.mkdir(parents=True, exist_ok=True)
+    pintar(m, fecha, recibo).save(salida / f"{fecha}-meme.png")
+    pintar_historia(m, fecha, recibo).save(salida / f"{fecha}-meme-historia.png")
+    sidecar = {"fecha": fecha, "formato": "v2", **recibo,
+               "dato_en_arte": False,
+               "texto_en_arte": recibo["protagonista"] + " | " + recibo["remate"],
+               "dato": m["dato"], "fuente": m["fuente"]}
+    (salida / f"{fecha}-meme.json").write_text(json.dumps(sidecar, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"meme v2 generado: {fecha} · contraste mínimo {recibo['min_contraste']} · chiste asentado: {recibo['chiste']}")
     return 0
 
 

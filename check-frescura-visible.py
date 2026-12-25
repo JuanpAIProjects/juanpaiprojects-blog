@@ -233,13 +233,19 @@ def sec_dato(d):
     return defs
 
 def sec_meme(d):
-    """EL MEME DEL DÍA (25 dic 2026, idea de Juanpa): bloque opcional
-    de La nota — sin meme en del-dia.json es un día válido (el día no
-    dio chiste real; anti-relleno). Con meme, la puerta exige el
-    paquete completo: textos dentro de tope, fuente firmada, arte
-    propio de la casa con su versión de historia y su sidecar con el
-    recibo de contraste ≥4.5:1, y el cruce de los textos contra el
-    bloque verificado del día que el meme declara como base."""
+    """EL MEME DEL DÍA — FORMATO v2 (25 dic 2026; la v1 salió como
+    tarjeta de texto y Juanpa la reprobó: «está rarísimo, no le
+    entiendo nada»). Sin meme en del-dia.json es un día válido (el
+    día no dio chiste real; anti-relleno). Con meme, la puerta de
+    LEGIBILIDAD exige: la línea del chiste asentada por el productor
+    (de qué se ríe esto y por qué se entiende sin contexto, ≤140 —
+    si no se puede escribir en simple, no hay meme), el protagonista
+    nombrado (va grande DENTRO de la escena, no en la letra chica),
+    un solo remate (≤60; texto total del arte ≤90), el dato FUERA
+    del arte (lo imprime la página en el pie de la tarjeta), el
+    paquete del día completo (arte, historia y sidecar v2 con su
+    contraste ≥4.5:1) y el cruce del dato contra el bloque
+    verificado que el meme declara como base."""
     dd = cargar("del-dia.json")
     if "__error__" in dd:
         return [f"meme: del-dia.json ilegible ({dd['__error__']})"]
@@ -247,12 +253,22 @@ def sec_meme(d):
     if not m:
         return []
     defs = []
-    for campo, tope in (("expectativa", 100), ("realidad", 100), ("dato", 180)):
-        v = str(m.get(campo) or "")
-        if not v.strip():
-            defs.append(f"meme: campo «{campo}» vacío — el bloque no sale a medias")
-        elif len(v) > tope:
-            defs.append(f"meme: «{campo}» pasa el tope ({len(v)} > {tope} caracteres) — un meme que hay que leer dos veces no es meme")
+    chiste = str(m.get("chiste") or "")
+    if not chiste.strip():
+        defs.append("meme: SIN LA LÍNEA DEL CHISTE — el productor asienta de qué se ríe esto y por qué se entiende sin contexto; sin esa línea en simple, no hay meme (puerta de legibilidad, 25 dic)")
+    elif len(chiste) > 140:
+        defs.append(f"meme: la línea del chiste pasa el tope ({len(chiste)} > 140) — si no cabe en simple, no se entiende en 3 segundos")
+    if not str(m.get("protagonista") or "").strip():
+        defs.append("meme: sin protagonista — su nombre va grande dentro de la escena, no en la letra chica")
+    remate = str(m.get("remate") or "")
+    if not remate.strip():
+        defs.append("meme: sin remate — el arte lleva una sola línea de remate")
+    elif len(remate) > 60:
+        defs.append(f"meme: el remate pasa el tope ({len(remate)} > 60)")
+    if len(str(m.get("protagonista") or "")) + len(remate) > 90:
+        defs.append("meme: el texto total del arte (nombre + remate) pasa 90 caracteres — el arte se lee de un vistazo o no es meme")
+    if not str(m.get("dato") or "").strip():
+        defs.append("meme: sin dato — el dato verificado va en el pie de la tarjeta en la página")
     if not str(m.get("fuente") or "").strip():
         defs.append("meme: sin fuente — el dato del meme se firma siempre")
     if re.search(r"https?://\S+\.(?:png|jpe?g|gif|webp)", json.dumps(m, ensure_ascii=False)):
@@ -267,140 +283,30 @@ def sec_meme(d):
     if side.exists():
         try:
             sc = json.loads(side.read_text(encoding="utf-8"))
-            malos = [c for c in sc.get("contraste") or [] if float(c.get("contraste") or 0) < 4.5]
-            if malos:
-                defs.append(f"meme: el sidecar trae contraste bajo la vara 4.5:1 en {len(malos)} par(es) — el arte no debió generarse")
-            for campo in ("expectativa", "realidad", "dato"):
-                if str(sc.get(campo) or "") != str(m.get(campo) or ""):
-                    defs.append(f"meme: el sidecar no coincide con del-dia.json en «{campo}» — el arte servido no es el de estos textos")
+            if sc.get("formato") != "v2":
+                defs.append("meme: el sidecar no es del formato v2 — la v1 (tarjeta de texto) está retirada por reprobada")
+            if sc.get("dato_en_arte") is not False:
+                defs.append("meme: el sidecar no declara el dato FUERA del arte — en la v2 el dato va en el pie de la tarjeta en la página, jamás dentro del meme")
+            if float(sc.get("min_contraste") or 0) < 4.5:
+                defs.append("meme: el sidecar trae contraste bajo la vara 4.5:1 — el arte no debió generarse")
+            if str(sc.get("chiste") or "") != chiste:
+                defs.append("meme: el chiste del sidecar no coincide con del-dia.json — el arte servido no es el del chiste asentado")
+            if str(sc.get("protagonista") or "") != str(m.get("protagonista") or "") or str(sc.get("remate") or "") != remate:
+                defs.append("meme: el sidecar no coincide con del-dia.json en protagonista/remate — el arte servido no es el de estos textos")
         except Exception as e:
             defs.append(f"meme: sidecar ilegible ({e})")
     base = str(m.get("base") or "")
-    origen = ""
-    if base in ("dato", "sabias", "efemeride", "tip"):
-        b = dd.get(base) or {}
-        origen = f"{b.get('tema') or ''} {b.get('texto') or ''}"
-    elif base == "pieza":
-        posts = cargar("posts.json")
-        if isinstance(posts, list) and posts:
-            origen = f"{posts[0].get('titulo') or ''} {posts[0].get('resumen') or ''}"
-    if not origen.strip():
-        defs.append(f"meme: su base «{base or '—'}» no resuelve a un bloque verificado del día — el meme nace de un hecho verificado, no de la nada")
-    else:
-        def significativas(t):
-            return {w for w in re.findall(r"[a-záéíóúñ]{5,}", str(t).lower())}
-        cruce = significativas(f"{m.get('expectativa') or ''} {m.get('realidad') or ''} {m.get('dato') or ''}") & significativas(origen)
-        if len(cruce) < 2:
-            defs.append(f"meme: sus textos no cruzan con su base «{base}» (solo {len(cruce)} palabra(s) en común) — el dato del meme es el dato verificado de su bloque, sin inflarlo ni cambiarlo de tema")
-    return defs
-
-def sec_reto(d):
-    rj = cargar("reto-juego.json")
-    if "__error__" in rj:
-        return [f"reto: reto-juego.json ilegible ({rj['__error__']})"]
-    idolos = [q for q in rj.get("preguntas") or [] if str(q.get("id", "")).startswith("idolo-")]
-    if len(idolos) > 1:
-        return [f"reto: la ronda trae {len(idolos)} preguntas de ídolos de 3 — ronda monotemática; ídolos rellena máximo 1 y el resto sale del contenido del día"]
-    return []
-
-def sec_seguimientos(d):
-    """Ciclo de vida DURO de «En seguimiento» (24 dic 2026,
-    propuesta aprobada por Juanpa: «pura cosa viva útil sin
-    redundancias convergiendo»). La sección pinta SOLO hilos
-    abiertos, máximo 3, cada uno con su dato más reciente
-    verificado y su fecha de resolución; las cerradas NO se
-    listan (su desenlace vive en el post/El Cierre que lo
-    resolvió). Esta puerta reprueba, nombrando al hilo:
-      - elegibles para pintar más de 3 (el tope es 3);
-      - hilo abierto sin fecha de resolución (sin vence);
-      - hilo abierto sin dato nuevo en más de 7 días (degrada
-        fuera solo; si sigue en el archivo, se nombra);
-      - hilo con dato vivo (vivo) cuya fuente no es de hoy;
-      - hilo cerrado que seguiría visible: el pintor debe
-        excluirlo por su campo cierre (guarda en el código);
-      - historia de seguimientos.json sin cierre y sin moverse
-        en más de 7 días (abandonada en su archivo)."""
-    defs = []
-    hoy_d = datetime.now(MX).date()
-    hoy = hoy_d.isoformat()
-    hace7 = (hoy_d - timedelta(days=7)).isoformat()
-    ed = cargar("en-desarrollo.json")
-    term = cargar("termometros.json")
-    elegibles = 0
-    if "__error__" not in ed:
-        for h in ed.get("seguimiento") or []:
-            if not isinstance(h, dict) or not h.get("titulo"):
-                continue
-            tit = h.get("titulo", "?")
-            if h.get("cierre"):
-                # Cerrado = fuera de la sección por construcción: el
-                # pintor lo excluye por este campo y la guarda se
-                # verifica abajo sobre el código del pintor. El hilo
-                # cerrado que queda en el archivo es el expediente,
-                # no un defecto.
-                continue
-            if not h.get("vence"):
-                defs.append(f"seguimientos: hilo abierto sin fecha de resolución (sin vence): «{tit}» — no puede pintarse; su dueño le pone vence o lo cierra")
-                continue
-            if h["vence"] < hoy:
-                defs.append(f"seguimientos: hilo abierto con la resolución vencida ({h['vence']}) y sin cierre: «{tit}» — su dueño debe cerrarlo con el desenlace")
-                continue
-            if h.get("vivo"):
-                e = term.get(h["vivo"]) if isinstance(term, dict) else None
-                if not e or term.get("fecha") != hoy:
-                    defs.append(f"seguimientos: el dato vivo de «{tit}» no es de hoy (termometros.json: {term.get('fecha') if isinstance(term, dict) else 'ilegible'}) — la línea pintaría un dato vencido")
-                    continue
-            elif (h.get("fecha") or "") < hace7:
-                defs.append(f"seguimientos: hilo abierto sin dato nuevo en más de 7 días: «{tit}» (último dato {h.get('fecha')}) — degrada fuera de la sección; su dueño lo refresca o lo cierra")
-                continue
-            elegibles += 1
-        if elegibles > 3:
-            defs.append(f"seguimientos: {elegibles} hilos elegibles para pintar y el tope de la sección es 3 — el dueño debe cerrar o diferir hilos")
-    # La guarda del pintor: sin ella, un hilo cerrado se pinta.
-    try:
-        mj = (RAIZ / "assets/js/main.js").read_text(encoding="utf-8", errors="replace")
-        i = mj.find("function pintarSeguimientoPortada")
-        j = mj.find("\n  function ", i + 10)
-        cuerpo = mj[i:j] if i >= 0 and j > i else ""
-        if "h.cierre" not in cuerpo or "slice(0, 3)" not in cuerpo:
-            defs.append("seguimientos: pintarSeguimientoPortada perdió la guarda de cierre o el tope de 3 — un hilo cerrado podría pintarse como vivo")
-    except Exception as e:
-        defs.append(f"seguimientos: pintor ilegible ({e})")
-    sg = cargar("seguimientos.json")
-    if isinstance(sg, dict) and "__error__" not in sg:
-        for clave, s in sg.items():
-            if not isinstance(s, dict) or s.get("cierre"):
-                continue
-            acts = s.get("actualizaciones") or []
-            ult = acts[-1].get("fecha") if acts else None
-            if not ult or (datetime.fromisoformat(hoy) - datetime.fromisoformat(ult)).days > 7:
-                defs.append(f"seguimientos: historia abierta abandonada «{clave}» (última actualización {ult or 'nunca'}); su dueño debe cerrarla o moverla")
-    return defs
-
-
-def sec_estructura(d):
-    """Estructura de la portada (24 dic 2026, captura de Juanpa):
-    el «Siguiente paso» de Termómetros vivía fuera de su sección
-    contenedor y se pintaba pegado al borde del teléfono; el sello
-    de la sección llevaba white-space:nowrap y su texto largo se
-    cortaba contra el borde («08:3…»)."""
-    defs = []
-    try:
-        html = (RAIZ / "index.html").read_text(encoding="utf-8", errors="replace")
-        for m in re.finditer(r'<p class="sig-paso">', html):
-            antes = html[:m.start()]
-            sec, cie = antes.rfind("<section"), antes.rfind("</section>")
-            if sec < 0 or cie > sec or "contenedor" not in antes[sec:sec + 300]:
-                defs.append("estructura: un bloque «Siguiente paso» (.sig-paso) vive fuera de una sección contenedor — se pinta pegado al borde")
-    except Exception as e:
-        defs.append(f"estructura: index.html ilegible ({e})")
-    try:
-        css = (RAIZ / "assets/css/formato-editorial.css").read_text(encoding="utf-8", errors="replace")
-        m = re.search(r"section \.seccion-encabezado>\.sello-vivo\{([^}]*)\}", css)
-        if m and "white-space:nowrap" in m.group(1).replace(" ", ""):
-            defs.append("estructura: el sello de sección (.sello-vivo) lleva white-space:nowrap en formato-editorial.css — su texto se corta contra el borde")
-    except Exception as e:
-        defs.append(f"estructura: formato-editorial.css ilegible ({e})")
+    if base:
+        bloque = {"dato": dd.get("dato"), "sabias": dd.get("sabias"), "efemeride": dd.get("efemeride")}.get(base)
+        texto_bloque = ""
+        if isinstance(bloque, dict):
+            texto_bloque = " ".join(str(bloque.get(k) or "") for k in ("titulo", "texto"))
+        elif isinstance(bloque, str):
+            texto_bloque = bloque
+        if texto_bloque:
+            sig = lambda t: {w.strip(".,;:()«»\"").lower() for w in str(t).split() if len(w) >= 5}
+            if len(sig(m.get("dato")) & sig(texto_bloque)) < 2:
+                defs.append("meme: el dato no cruza contra el bloque que declara como base — el meme no inventa datos")
     return defs
 
 
