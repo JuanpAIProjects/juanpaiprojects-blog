@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-25T18:17:01Z",
- "hora_mx": "2026-12-25 12:17",
+ "actualizado": "2026-12-25T18:20:13Z",
+ "hora_mx": "2026-12-25 12:20",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: mundo con 2/3 piezas de hoy (sello temas-hoy: 2026-12-25)",
@@ -11,11 +11,10 @@
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
-   "en-desarrollo.json en su límite de cadencia (1 d)",
    "ultima-hora.json sin breaking nuevo hace 8 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-24)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -27,7 +26,7 @@
   },
   "frescura_vivos": {
    "animo.json": "sello 2026-12-24 (1 d naturales, 1 de sesion)",
-   "en-desarrollo.json": "sello 2026-12-24 (1 d)",
+   "en-desarrollo.json": "sello 2026-12-25 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-25 (0 d)",
    "mercado.json": "sello 2026-12-25 (0 d)",
@@ -70,7 +69,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 133,
+   "urls": 134,
    "sin_archivo": [
     "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
    ]
@@ -91,12 +90,13 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 7,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 5,
@@ -128,7 +128,7 @@
    "malas": []
   },
   "heroe_suma7": {
-   "ed_hoy": false,
+   "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
    "hora_mx": 12
@@ -143,7 +143,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 171
+   "paginas": 172
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
