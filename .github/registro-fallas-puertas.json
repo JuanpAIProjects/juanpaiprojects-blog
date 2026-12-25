@@ -339,15 +339,9 @@
    }
   },
   {
-   "id": 44,
-   "fecha": "2026-12-25",
-   "falla": "Piernas de video de la pieza del día cerradas en «respaldo manual» o con el status de Buffer sin leer: auditoría 20–24 dic — el Short solo salió en su día 1 de 5 (Compound en «error» desde el 21, Doomsday subido a mano por Juanpa, PCE en «error» sin lectura, Hasbro retenido); cada falla se asentaba en un registro y el problema se le entregaba a Juanpa.",
-   "puerta": "Cola de recuperación de piernas (canon-post-auto §DIETA-2026-12-24.16): «respaldo manual» abolido como cierre — toda pierna retenida entra a la cola con dueña (la siguiente corrida del flujo dueño) y reintento el mismo día por la escalera del conector (get_post → edit_post shareNow verificado → customScheduled mañana 07:05 verificado); una pierna solo cierra enviada/programada verificada o escalada el mismo día. El reconciliador de piernas del pulso (CHEQUEO 16, canon-pulso §DIETA-2026-12-25) DISPARA la recuperación al detectar la pierna faltante o en «error», y la regla de entrega del pulso (§DIETA-2026-12-25, en canon y en el cuerpo del job) declara inválido todo cierre de anomalía sin corrección aplicada o en curso con su RSI. Primera aplicación el mismo 25 dic: Compound shareNow → sent, Hasbro TikTok y Short creados → sent, PCE verificado sent — los cuatro con status leído.",
-   "archivos": [
-    "canon-post-auto.md (§DIETA-2026-12-24.16, fuera del repo)",
-    "canon-pulso.md (§DIETA-2026-12-25, fuera del repo)",
-    "cuerpo del job seguridad-pulso-diario (fuera del repo)"
-   ]
+   "clase": "Piernas de video de la pieza del día cerradas en «respaldo manual» o con el status de Buffer sin leer (auditoría 20–24 dic 2026: el Short solo salió en su día 1 de 5 — Compound en «error» desde el 21, Doomsday subido a mano por Juanpa, PCE en «error» sin lectura, Hasbro retenido —; cada falla se asentaba en un registro y el problema se le entregaba a Juanpa).",
+   "puerta": "Cola de recuperación de piernas (canon-post-auto §DIETA-2026-12-24.16): «respaldo manual» abolido como cierre — toda pierna retenida entra a la cola con dueña (la siguiente corrida del flujo dueño) y reintento el mismo día por la escalera del conector (get_post → edit_post shareNow verificado → customScheduled mañana 07:05 verificado); una pierna solo cierra enviada/programada verificada o escalada el mismo día. El reconciliador de piernas del pulso (CHEQUEO 16, canon-pulso §DIETA-2026-12-25) DISPARA la recuperación al detectar la pierna faltante o en «error», y la regla de entrega del pulso (§DIETA-2026-12-25, en el canon y en el cuerpo del job seguridad-pulso-diario) declara inválido todo cierre de anomalía sin corrección aplicada o en curso con su RSI.",
+   "recibo": "Primera aplicación el mismo 25 dic 2026, todo con status leído en Buffer: PCE Short verificado sent (07:07, youtube.com/shorts/fq69QveL580); Compound Short recuperado por shareNow → sent (youtube.com/shorts/XGSudyl2nKU); Hasbro TikTok creado → sent y Hasbro Short creado → sent (youtube.com/shorts/QV-yDLVS7t0), tras correr la puerta de zona segura sobre los archivos finales con sus snapshots alineados (PASA en ambos cortes) y la de subtítulos (captions ≡ voz en ambas variantes)."
   }
  ]
 }
