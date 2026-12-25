@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-25T10:43:44.222529-06:00",
+ "actualizado": "2026-12-25T13:14:20.259139-06:00",
  "estado": "FALLÓ",
  "detalle": [
-  "--movedores: OK",
-  "--seguimientos: OK",
   "--estructura: OK",
   "DEFECTOS FRESCURA VISIBLE:",
-  " - mercados: sello 03:15 vencido en plena sesión (448 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta",
-  " - mercados: la sesión está abierta y los tres índices siguen rotulados «cierre» del día anterior — dato viejo disfrazado de hoy"
+  " - movedores: el destacado de Mercados Hoy es RLAY pero el #1 de la lista es MSTR — deben ser el mismo (misma fuente, mismo dataset)",
+  " - movedores: el destacado RLAY no trae porqué verificado con enlace (por_que.url vacío) — sin catalizador verificado no se destaca como el más relevante",
+  " - movedores: el destacado RLAY dice +4.8% en la tabla pero su motivo habla de 16.5% — cifras que se contradicen",
+  " - movedores: el destacado marca +4.8% y el #1 de la lista marca 7.31% — no salieron del mismo dataset"
  ]
 }
