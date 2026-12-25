@@ -232,6 +232,68 @@ def sec_dato(d):
             break
     return defs
 
+def sec_meme(d):
+    """EL MEME DEL DÍA (25 dic 2026, idea de Juanpa): bloque opcional
+    de La nota — sin meme en del-dia.json es un día válido (el día no
+    dio chiste real; anti-relleno). Con meme, la puerta exige el
+    paquete completo: textos dentro de tope, fuente firmada, arte
+    propio de la casa con su versión de historia y su sidecar con el
+    recibo de contraste ≥4.5:1, y el cruce de los textos contra el
+    bloque verificado del día que el meme declara como base."""
+    dd = cargar("del-dia.json")
+    if "__error__" in dd:
+        return [f"meme: del-dia.json ilegible ({dd['__error__']})"]
+    m = dd.get("meme")
+    if not m:
+        return []
+    defs = []
+    for campo, tope in (("expectativa", 100), ("realidad", 100), ("dato", 180)):
+        v = str(m.get(campo) or "")
+        if not v.strip():
+            defs.append(f"meme: campo «{campo}» vacío — el bloque no sale a medias")
+        elif len(v) > tope:
+            defs.append(f"meme: «{campo}» pasa el tope ({len(v)} > {tope} caracteres) — un meme que hay que leer dos veces no es meme")
+    if not str(m.get("fuente") or "").strip():
+        defs.append("meme: sin fuente — el dato del meme se firma siempre")
+    if re.search(r"https?://\S+\.(?:png|jpe?g|gif|webp)", json.dumps(m, ensure_ascii=False)):
+        defs.append("meme: trae la URL de una imagen externa — el arte es propio de la casa (generar-meme.py) o el bloque no sale")
+    fecha = str(dd.get("fecha") or "")
+    carpeta = RAIZ / "assets" / "img" / "memes"
+    arte, hist, side = (carpeta / f"{fecha}-meme.png", carpeta / f"{fecha}-meme-historia.png",
+                        carpeta / f"{fecha}-meme.json")
+    for ruta, nombre in ((arte, "el arte del bloque"), (hist, "la versión historia/WhatsApp"), (side, "el sidecar")):
+        if not ruta.exists():
+            defs.append(f"meme: falta {nombre} ({ruta.name}) — el meme nace con su arte, su versión de historia y su recibo el mismo día")
+    if side.exists():
+        try:
+            sc = json.loads(side.read_text(encoding="utf-8"))
+            malos = [c for c in sc.get("contraste") or [] if float(c.get("contraste") or 0) < 4.5]
+            if malos:
+                defs.append(f"meme: el sidecar trae contraste bajo la vara 4.5:1 en {len(malos)} par(es) — el arte no debió generarse")
+            for campo in ("expectativa", "realidad", "dato"):
+                if str(sc.get(campo) or "") != str(m.get(campo) or ""):
+                    defs.append(f"meme: el sidecar no coincide con del-dia.json en «{campo}» — el arte servido no es el de estos textos")
+        except Exception as e:
+            defs.append(f"meme: sidecar ilegible ({e})")
+    base = str(m.get("base") or "")
+    origen = ""
+    if base in ("dato", "sabias", "efemeride", "tip"):
+        b = dd.get(base) or {}
+        origen = f"{b.get('tema') or ''} {b.get('texto') or ''}"
+    elif base == "pieza":
+        posts = cargar("posts.json")
+        if isinstance(posts, list) and posts:
+            origen = f"{posts[0].get('titulo') or ''} {posts[0].get('resumen') or ''}"
+    if not origen.strip():
+        defs.append(f"meme: su base «{base or '—'}» no resuelve a un bloque verificado del día — el meme nace de un hecho verificado, no de la nada")
+    else:
+        def significativas(t):
+            return {w for w in re.findall(r"[a-záéíóúñ]{5,}", str(t).lower())}
+        cruce = significativas(f"{m.get('expectativa') or ''} {m.get('realidad') or ''} {m.get('dato') or ''}") & significativas(origen)
+        if len(cruce) < 2:
+            defs.append(f"meme: sus textos no cruzan con su base «{base}» (solo {len(cruce)} palabra(s) en común) — el dato del meme es el dato verificado de su bloque, sin inflarlo ni cambiarlo de tema")
+    return defs
+
 def sec_reto(d):
     rj = cargar("reto-juego.json")
     if "__error__" in rj:
@@ -345,7 +407,7 @@ def sec_estructura(d):
 SECCIONES = {
     "--ayer": sec_ayer, "--temas": sec_temas, "--glosario": sec_glosario,
     "--mercados": sec_mercados, "--movedores": sec_movedores,
-    "--dato": sec_dato, "--reto": sec_reto,
+    "--dato": sec_dato, "--reto": sec_reto, "--meme": sec_meme,
     "--seguimientos": sec_seguimientos, "--estructura": sec_estructura,
 }
 

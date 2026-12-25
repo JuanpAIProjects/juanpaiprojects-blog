@@ -321,6 +321,14 @@
     "archivo": ".github/frescura-visible-salud.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "riesgo de nacimiento del bloque «El meme del día»: meme forzado en un día sin chiste real, plantilla o imagen de terceros, o el dato verificado inflado para que pegue el chiste (25 dic 2026 — el bloque nace con sus puertas el día uno)",
+   "puerta": "generar-meme.py (arte propio de la casa medido antes de pintarse, topes de texto 100/100/180, contraste WCAG ≥4.5:1 por fórmula o el arte no se genera) + check-frescura-visible --meme (paquete completo el mismo día: arte 1080×1350 + versión historia 1080×1920 + sidecar con recibo de contraste, cruce de los textos contra el bloque base verificado, cero imágenes externas) + el pintor solo pinta el bloque si del-dia.json trae meme: sin meme, el día es válido y el bloque no sale",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }

@@ -25,6 +25,9 @@ ENCABEZADOS = {
     "frase": "FRASE DEL DÍA",
     "tip": "TIP DEL DÍA",
     "palabra": "PALABRA DEL DÍA",
+    # EL MEME DEL DÍA (25 dic 2026): opcional — se exige en la
+    # historia solo los días que del-dia.json lo trae.
+    "meme": "EL MEME DEL DÍA",
 }
 
 

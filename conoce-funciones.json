@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23",
+ "actualizado": "2026-12-25",
  "funciones": [
   {
    "boton": "Leer el día",
@@ -337,28 +337,30 @@
    "capacidad": "Aprende una palabra y un dato cada día, y búscalos después en el archivo cuando los necesites.",
    "capacidad_en": "Learn one word and one number every day, and find them later in the archive when you need them.",
    "casa": "JUANPERIODICO",
-   "descripcion": "Seis renglones que abren el día: el dato, la palabra del día, un sabías que, un día como hoy, una frase y un tip — con archivo acumulativo que no repite.",
-   "descripcion_en": "Six lines that open the day: the number, the word of the day, a did-you-know, an on-this-day, a quote and a tip — with a cumulative archive that never repeats.",
+   "descripcion": "Seis renglones que abren el día: el dato, la palabra del día, un sabías que, un día como hoy, una frase y un tip — con archivo acumulativo que no repite. Y los días que el día da para reírse, un séptimo bloque: El meme del día, el hecho verificado del día vuelto contraste expectativa-contra-realidad, en arte propio de la casa y listo para compartirse.",
+   "descripcion_en": "Six lines that open the day: the number, the word of the day, a did-you-know, an on-this-day, a quote and a tip — with a cumulative archive that never repeats. And on the days that earn a laugh, a seventh block: The meme of the day, the day's verified fact turned into an expectation-vs-reality contrast, in the house's own artwork, ready to share.",
    "enlace": "https://juanpaiprojects.com/nota-del-dia",
    "id": "nota-del-dia",
    "nombre": "La nota del día",
    "nombre_en": "The note of the day",
    "pitch": "El día, abierto en seis renglones.",
    "pitch_en": "The day, opened in six lines.",
-   "verificado": "2026-12-20: página servida con la nota de hoy y su archivo.",
+   "verificado": "2026-12-25: nota servida con el primer meme del día (Newton y la burbuja de 1720, desde El Dato) pintado en la portada y su arte propio verificado.",
    "guia": {
     "pasos": [
      "Entra a La nota del día desde el pie o la portada.",
      "Lee sus seis renglones: dato, palabra del día, sabías que, un día como hoy, frase y tip.",
-     "Busca en su archivo cualquier palabra o dato de días pasados."
+     "Busca en su archivo cualquier palabra o dato de días pasados.",
+     "Cuando la nota trae El meme del día, tócalo para verlo en grande y compártelo: el dato que lleva dentro es el dato verificado del día, con su fuente firmada al pie."
     ],
     "pasos_en": [
      "Open The note of the day from the footer or the front page.",
      "Read its six lines: the number, the word of the day, a did-you-know, an on-this-day, a quote and a tip.",
-     "Search its archive for any word or number from past days."
+     "Search its archive for any word or number from past days.",
+     "When the note carries The meme of the day, tap it to see it full size and share it: the fact inside it is the day's verified fact, with its source signed at the bottom."
     ],
-    "limites": "Ningún renglón se repite dentro de su ciclo: la palabra del día no vuelve en 60 días y el dato es siempre la cifra del día con su contexto, no una curiosidad reciclada.",
-    "limites_en": "No line repeats within its cycle: the word of the day does not come back for 60 days and the number is always the day's figure with its context, not a recycled curiosity.",
+    "limites": "Ningún renglón se repite dentro de su ciclo: la palabra del día no vuelve en 60 días y el dato es siempre la cifra del día con su contexto, no una curiosidad reciclada. El meme del día NO sale a diario: solo aparece cuando el hecho verificado del día da un contraste real — si no da, ese día no hay meme, jamás uno forzado; y su arte es siempre propio de la casa, nunca una plantilla ajena.",
+    "limites_en": "No line repeats within its cycle: the word of the day does not come back for 60 days and the number is always the day's figure with its context, not a recycled curiosity. The meme of the day does NOT run daily: it only appears when the day's verified fact yields a real contrast — if it doesn't, there is no meme that day, never a forced one; and its artwork is always the house's own, never someone else's template.",
     "ejemplo": "La palabra de hoy fue «inflación subyacente»: la entiendes en una línea y mañana la reconoces en cualquier nota.",
     "ejemplo_en": "Today's word was “core inflation”: you get it in one line and tomorrow you recognise it in any story."
    }

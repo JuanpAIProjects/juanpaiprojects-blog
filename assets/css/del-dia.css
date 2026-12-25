@@ -138,3 +138,8 @@ html[data-tema="oscuro"] .dd-palabra-enlace a{color:#6FD3E7}
    se cortaba en el borde sin asomo de la siguiente — sin pista
    de que se desliza. Base del 82%: siempre asoma la que sigue. */
 #dd-archivo > * { flex-basis: 82%; scroll-snap-align: start; }
+/* EL MEME DEL DÍA (25 dic 2026): la tarjeta del meme cruza la rejilla
+   completa y centra el arte propio de la casa (1080×1350, generar-meme.py). */
+.dd-tarjeta.dd-meme { border-top-color:var(--acento-vino, #6B1F2A); }
+.dd-meme { grid-column:1 / -1; text-align:center; }
+.dd-meme-img { width:min(500px,100%); height:auto; border-radius:12px; display:block; margin:.5rem auto; }

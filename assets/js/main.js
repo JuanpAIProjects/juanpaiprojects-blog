@@ -1523,7 +1523,19 @@
         (d.sabias ? tarjeta("Sabías que", "dd-sabias", d.sabias.tema, d.sabias.texto, null) : "") +
         tarjeta("Un día como hoy", "dd-efemeride", d.efemeride.tema, d.efemeride.texto, null) +
         tarjeta("Frase del día", "dd-frase", null, "«" + d.frase.texto + "»", d.frase.autor) +
-        tarjeta("Tip del día", "dd-tip", d.tip.tema, d.tip.texto, null);
+        tarjeta("Tip del día", "dd-tip", d.tip.tema, d.tip.texto, null) +
+        // EL MEME DEL DÍA (25 dic 2026, idea de Juanpa): bloque
+        // OPCIONAL de la Nota — solo existe si del-dia.json trae
+        // meme (el día dio un contraste real sobre un hecho
+        // verificado; si no dio, no hay campo y no se pinta nada:
+        // jamás meme forzado). El arte es propio de la casa
+        // (generar-meme.py) y la tarjeta firma el dato y su fuente.
+        (d.meme && d.meme.arte
+          ? '<article class="dd-tarjeta dd-meme"><p class="dd-tipo">El meme del día</p>' +
+            '<img class="dd-meme-img" src="' + esc(d.meme.arte) + '" alt="El meme del día" loading="lazy" decoding="async">' +
+            '<p class="dd-texto">' + esc(d.meme.dato || "") + "</p>" +
+            (d.meme.fuente ? '<p class="dd-autor">Dato verificado · ' + esc(d.meme.fuente) + "</p>" : "") + "</article>"
+          : "");
       sec.hidden = false;
     }).catch(function () {});
   }

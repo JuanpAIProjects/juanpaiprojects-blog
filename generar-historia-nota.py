@@ -46,10 +46,14 @@ BLOQUES = [
     ("frase", "FRASE DEL DÍA"),
     ("tip", "TIP DEL DÍA"),
     ("palabra", "PALABRA DEL DÍA"),
+    # EL MEME DEL DÍA (25 dic 2026): bloque opcional — viaja en la
+    # historia SOLO los días que del-dia.json lo trae (el día dio un
+    # contraste real); sin meme no falta nada.
+    ("meme", "EL MEME DEL DÍA"),
 ]
 
 # Recortes por bloque para que los seis apartados quepan legibles.
-CAPS = {"dato": 360, "sabias": 370, "efemeride": 280, "frase": 170, "tip": 210, "palabra": 210}
+CAPS = {"dato": 360, "sabias": 370, "efemeride": 280, "frase": 170, "tip": 210, "palabra": 210, "meme": 250}
 
 
 def recortar(texto, cap):
@@ -66,6 +70,8 @@ def recortar(texto, cap):
 
 
 def texto_bloque(clave, bloque):
+    if clave == "meme":
+        return recortar(f"Expectativa: {bloque.get('expectativa', '')} Realidad: {bloque.get('realidad', '')}", CAPS["meme"])
     if clave == "frase":
         t = bloque.get("texto", "")
         autor = bloque.get("autor", "")
@@ -84,8 +90,11 @@ def texto_bloque(clave, bloque):
 def main():
     deldia = json.loads((ROOT / "del-dia.json").read_text(encoding="utf-8"))
     fecha = deldia.get("fecha", "")
-    faltan = [k for k, _ in BLOQUES if k in deldia and not (
-        (deldia[k].get("texto") or deldia[k].get("palabra")) if isinstance(deldia[k], dict) else deldia[k])]
+    def _vacio(k, v):
+        if k == "meme":
+            return not (isinstance(v, dict) and (v.get("expectativa") or "").strip() and (v.get("realidad") or "").strip())
+        return not ((v.get("texto") or v.get("palabra")) if isinstance(v, dict) else v)
+    faltan = [k for k, _ in BLOQUES if k in deldia and _vacio(k, deldia[k])]
     if faltan:
         print(f"REPRUEBA: bloques vacíos en del-dia.json: {faltan} — la historia no se genera.")
         return 1
