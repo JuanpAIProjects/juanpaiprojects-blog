@@ -313,6 +313,14 @@
     "archivo": ".github/frescura-visible-salud.json",
     "max_horas": 24
    }
+  },
+  {
+   "clase": "mínimo rígido en día de extrema tranquilidad: el productor descartó 5 piezas verificadas del día (IA 2, finanzas 1, política 1, mundo 1) y el escritorio salió vacío, dejando la página a los posts propios bajo el reclamo del mínimo (25 dic 2026, Navidad)",
+   "puerta": "regla de día tranquilo (corrección de Juanpa): si el flujo total verificado del día no llena un escritorio normal (21 piezas), el productor publica los temas cortos con sus 1–2 piezas y marca dia_tranquilo; el pintor pinta desde 1 solo con esa marca y corrige la descripción de la sección (jamás afirma el mínimo ni pinta posts propios; el vacío total solo con cero piezas); validar-temas-hoy acepta 1–2 solo con la marca; check-frescura-visible --temas reprueba temas vacío con piezas descartadas en fallos, temas cortos sin marca, y productor o pintor sin la regla",
+   "recibo": {
+    "archivo": ".github/frescura-visible-salud.json",
+    "max_horas": 24
+   }
   }
  ]
 }

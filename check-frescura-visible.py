@@ -108,6 +108,24 @@ def sec_temas(d):
         defs.append("temas: el pintor no corrige la descripción de la sección en el estado vacío — seguiría prometiendo «mínimo tres piezas verificadas» un día sin mínimo")
     if not (th.get("temas") or {}) and not th.get("fallos"):
         defs.append("temas: temas vacío SIN lista de fallos del productor — el estado honesto exige el recibo de cada intento")
+    # DÍA TRANQUILO (25 dic 2026, corrección de Juanpa): la puerta
+    # cubre los dos lados — el productor no descarta piezas reales
+    # en un día muerto y el pintor jamás pinta posts propios.
+    if not (th.get("temas") or {}):
+        _descartadas = sum(int(f.get("piezas_hoy") or 0) for f in (th.get("fallos") or []) if isinstance(f, dict))
+        if _descartadas > 0:
+            defs.append(f"temas: el productor descartó {_descartadas} piezas verificadas del día en día tranquilo (temas vacío con piezas asentadas en fallos) — la regla del 25 dic manda publicarlas con la marca dia_tranquilo")
+    for tema, bloque in (th.get("temas") or {}).items():
+        _n = len(bloque.get("piezas") or [])
+        if 0 < _n < 3 and not th.get("dia_tranquilo"):
+            defs.append(f"temas/{tema}: {_n} piezas publicadas SIN marca de día tranquilo — o juntan el mínimo de 3 o el día se declara tranquilo")
+    if th.get("dia_tranquilo") and not (th.get("temas") or {}):
+        defs.append("temas: marca dia_tranquilo sin escritorio publicado — la marca es para salir con lo que haya, no para salir vacío")
+    if "dia_tranquilo" not in seg2:
+        defs.append("temas: el pintor no conoce la marca dia_tranquilo — un día tranquilo pintaría el reclamo del mínimo o nada")
+    _prod = RAIZ / ".github/scripts/producir-hoy-en.py"
+    if _prod.exists() and "dia_tranquilo" not in _prod.read_text(encoding="utf-8"):
+        defs.append("temas: el productor producir-hoy-en.py no trae la regla de día tranquilo — volverá a descartar las piezas de un día feriado")
     return defs
 
 def sec_glosario(d):

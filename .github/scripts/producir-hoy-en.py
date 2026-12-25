@@ -670,6 +670,7 @@ def main():
     # El primer tema que reclama una historia se la queda.
     historias_globales = []
     pendientes = {}  # tema -> (vistas, base de 3) para la fase B
+    cortos = {}  # tema -> (vistas, elegidas 1–2): se publican solo si el día sale tranquilo (regla 25 dic 2026)
 
     def elegir(vistas_t, tema_t, tope, excluidas):
         pool = sorted(vistas_t.values(), key=lambda p: p["hora"], reverse=True)
@@ -818,8 +819,40 @@ def main():
         else:
             # PUERTA 19 dic 2026: el tema corto NO se publica — vive
             # solo aquí, con el recibo completo del intento por ruta.
+            # Sus piezas se CONSERVAN en `cortos`: si el día entero
+            # sale tranquilo (regla 25 dic 2026), se publican.
+            if elegidas:
+                cortos[tema] = (vistas, elegidas)
             fallos.append({"tema": tema, "piezas_hoy": len(elegidas),
                            "intento": intento})
+    # DÍA TRANQUILO (25 dic 2026, corrección de Juanpa: «mínimo 3 en
+    # días normales, pero días de extrema tranquilidad, aunque sea
+    # uno que haya»): si el flujo TOTAL verificado del día no llena
+    # un escritorio normal (7 temas × 3 = 21 piezas) y hay piezas,
+    # el día se declara tranquilo y los temas cortos PUBLICAN sus
+    # 1–2 piezas, marcados con dia_tranquilo en el archivo. El
+    # mínimo de 3 sigue mandando en días normales (flujo ≥21); lo
+    # que jamás vuelve es descartar piezas reales en un día muerto
+    # ni rellenar con posts propios. El vacío total solo existe
+    # con cero piezas verificadas en todos los temas juntos.
+    # (Medido el 25 dic: la corrida de las 00:50 juntó 5 piezas en
+    # total; la de las 07:15, 18 — ambas bajo el umbral, ambas de
+    # feriado sin bolsa: el criterio es el flujo del día, no un
+    # tema suelto.)
+    dia_tranquilo = False
+    _total_dia = (sum(len(v[1]) for v in pendientes.values())
+                  + sum(len(v[1]) for v in cortos.values()))
+    if (pendientes or cortos) and _total_dia < 21:
+        dia_tranquilo = True
+        for _tq, _vq in cortos.items():
+            if _tq not in pendientes:
+                pendientes[_tq] = _vq
+                for _pq in _vq[1]:
+                    if _pq["titulo"] not in historias_globales:
+                        historias_globales.append(_pq["titulo"])
+        fallos = [f for f in fallos if f.get("piezas_hoy", 0) == 0]
+        print(f"DÍA TRANQUILO: flujo total {_total_dia} piezas (< 21 de un día "
+              f"normal); {len(pendientes)} temas publican con lo que hay.")
     # FASE B (19 dic 2026): con todos los mínimos asegurados, cada
     # tema se rellena hasta 5 con lo que ningún otro tema reclamó.
     for tema_b, (vistas_b, base_b) in pendientes.items():
@@ -938,6 +971,7 @@ def main():
         "generado": sello + " CST",
         "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
         "minimo_por_tema": 3,
+        "dia_tranquilo": dia_tranquilo,
         "temas": temas,
         "fallos": fallos,
         "traduccion": {"ok": _mt["ok"], "puerta_descartes": _mt["puerta"],

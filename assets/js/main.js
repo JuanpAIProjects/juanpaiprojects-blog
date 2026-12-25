@@ -939,7 +939,12 @@
       // es la defensa en profundidad si un archivo viejo o ajeno
       // llega con un tema corto. La sección promete «mínimo tres
       // piezas verificadas del día» por tema: con 1–2 no sale.
-      if (piezas.length < 3) return "";
+      // DÍA TRANQUILO (25 dic 2026, corrección de Juanpa): con la
+      // marca dia_tranquilo del productor, el mínimo del día es 1
+      // — el escritorio sale con lo que haya, y la descripción de
+      // la sección se corrige abajo para no prometer el mínimo
+      // de un día normal.
+      if (piezas.length < (th.dia_tranquilo ? 1 : 3)) return "";
       var items = piezas.map(function (p) {
         // IDIOMA (19 dic 2026): la vista en español pinta
         // `titulo_es` (traducido por el script del productor, con
@@ -996,6 +1001,16 @@
       if (desc) desc.innerHTML = '<span class="lg-es">' + esc(avisoEs) + '</span><span class="lg-en">' + esc(avisoEn) + "</span>";
       if (seccion) seccion.hidden = false;
       return;
+    }
+    if (th.dia_tranquilo) {
+      // DÍA TRANQUILO (25 dic 2026): la descripción estática de la
+      // sección promete el mínimo de un día normal («seis rubros,
+      // cada uno con mínimo tres piezas verificadas»); hoy ese
+      // mínimo no se juntó y la sección lo dice tal cual, jamás
+      // afirma un mínimo que no se cumplió. La puerta
+      // check-frescura-visible (--temas) vigila esta corrección.
+      var descT = seccion ? seccion.querySelector(".seccion-desc") : null;
+      if (descT) descT.innerHTML = '<span class="lg-es">Día tranquilo: hoy el escritorio sale con lo que las fuentes verificaron, aunque sea una pieza por rubro. En días así manda lo que hay — y jamás se rellena con contenido propio.</span><span class="lg-en">A quiet day: today the desk runs with whatever the sources verified, even a single story per beat. On days like this, what there is rules — and it is never padded with our own posts.</span>';
     }
     grid.innerHTML = html;
     // SIN OCULTOS CRUZADOS (20 dic 22:26): el escritorio ya NO oculta

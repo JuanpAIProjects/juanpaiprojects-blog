@@ -201,7 +201,11 @@ def main():
             fallas.append(f"tema «{t}»: ni publicado ni asentado en fallos — hueco sin recibo")
             continue
         piezas = ((temas.get(t) or {}).get("piezas")) or []
-        if len(piezas) < MINIMO:
+        # DÍA TRANQUILO (25 dic 2026, corrección de Juanpa): con la
+        # marca dia_tranquilo del productor, un tema publica con
+        # 1–2 piezas verificadas del día; sin la marca, el mínimo
+        # de días normales sigue siendo 3.
+        if len(piezas) < MINIMO and not d.get("dia_tranquilo"):
             fallas.append(f"tema «{t}»: {len(piezas)} piezas PUBLICADAS < mínimo {MINIMO} — un tema corto jamás entra a `temas`")
         for i, p in enumerate(piezas, 1):
             for campo in ("titulo", "fuente", "url"):
