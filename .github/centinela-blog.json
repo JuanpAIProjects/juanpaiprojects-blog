@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-25T12:44:17Z",
- "hora_mx": "2026-12-25 06:44",
+ "actualizado": "2026-12-25T13:04:28Z",
+ "hora_mx": "2026-12-25 07:04",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "MI RADAR: check-radar.py reprobó —  - mumbai: 2/10 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion",
+   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-24 y se sirve como línea de hoy (2026-12-25) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-24 != hoy 2026-12-25 — ayer no se sirve como hoy (22 dic)",
-   "VIGÍA DURO — hoy-en:   - tema «politica» pieza 2: fecha 2026-12-24 ≠ hoy 2026-12-25 ·   - tema «politica» pieza 3: fecha 2026-12-24 ≠ hoy 2026-12-25 ·   - tema «politica»  (22 dic)",
-   "VIGÍA DURO — frescura-visible:  - movedores: el destacado marca +22.8% y el #1 de la lista marca 7.31% — no salieron del mismo dataset ·  - seguimientos: hilo abierto sin fecha de r (22 dic)"
+   "VIGÍA DURO — frescura-visible:  - dato: el Dato trae ancla de fecha (un año) — eso es efeméride; el Dato debe ser un dato WOW atemporal y «Un día como hoy» es el único bloque con fe (22 dic)",
+   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-25 00:03 CST (>3 h sin corrida del productor) (22 dic)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
@@ -15,7 +15,7 @@
    "ultima-hora.json sin breaking nuevo hace 8 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-24)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
    "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
    "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
@@ -98,12 +98,13 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 7,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 0,
@@ -138,15 +139,15 @@
    "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 6
+   "hora_mx": 7
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 1,
-   "salida": "FALLA RADAR — 1 hallazgos:\n - mumbai: 2/10 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion\n"
+   "codigo": 0,
+   "salida": "RADAR OK: catálogo íntegro (115 lugares), archivos vivos frescos, sin duplicados de historia.\n"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -169,11 +170,11 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-25T00:49:43.299134-06:00",
+   "actualizado": "2026-12-25T06:44:19.935770-06:00",
    "fallos": [
     "en-vivo",
-    "hoy-en",
-    "frescura-visible"
+    "frescura-visible",
+    "mi-radar"
    ]
   },
   "rsi": {
