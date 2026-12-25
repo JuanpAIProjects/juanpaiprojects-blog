@@ -1,11 +1,11 @@
 {
  "generado": "2026-12-25",
- "hora": "08:36",
+ "hora": "14:05",
  "sesion": "2026-12-24",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-24",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "6 empresas con noticia verificada del día; 64 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "5 empresas con noticia verificada del día; 65 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
@@ -38,6 +38,33 @@
   },
   {
    "rango": 2,
+   "simbolo": "VSNT",
+   "nombre": "Versant Media Group, Inc.",
+   "precio": 42.74,
+   "variacion_dia_pct": 3.74,
+   "volumen": 1771600,
+   "volumen_promedio_20d": 2079350,
+   "volumen_relativo": 0.85,
+   "sparkline": [
+    37.19,
+    39.33,
+    41.52,
+    41.2,
+    42.74
+   ],
+   "score": 34.2,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Top Versant (VSNT) Competitors 2026 - MarketBeat",
+    "fuente": "MarketBeat",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQREZ6VlFmTk5RdEZ6alJDbzNKWG94SVhoZ1JUbDJhVlp2MmpwXzRiTDFBVXEydWZPUm11SnRBeU5nNEZMdVV3RjdrbGdjSGF3bzFvZmJpOGdiUTluRGIwYThKOEpoU0lKWVNaR0dMbFNfOWs5RHJiUWdXamxWNGhuRA?oc=5"
+   },
+   "que_hace": "Versant Media Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 3,
    "simbolo": "WIX",
    "nombre": "Wix.com Ltd.",
    "precio": 59.17,
@@ -64,61 +91,7 @@
    "que_hace": "Wix.com Ltd.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
-   "simbolo": "AAL",
-   "nombre": "American Airlines Group Inc.",
-   "precio": 12.32,
-   "variacion_dia_pct": 0.33,
-   "volumen": 18537400,
-   "volumen_promedio_20d": 55446700,
-   "volumen_relativo": 0.33,
-   "sparkline": [
-    12.35,
-    12.15,
-    12.03,
-    12.28,
-    12.32
-   ],
-   "score": 26.41,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 0.33% en la sesión, con volumen de 0.3× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQekdETU8zOGxManBTYlNHWXlUQXJEWHZJQ25VV0R3YThLM1NzTHlPRVlTWnl5bWJ6bzhaczBuZzBKS3lwOTM1X0FhTkVkNzZqclNXUlNFYkJWRDVXSVByTG9RUUdmQzNIVEMxN2JJbmZkamQ5aXhRNEN6dnZVXzdvZ3NZclVPWXo3LTM5ZmxqTUlYZHpHVXhPMlZMRWpZanM?oc=5"
-   },
-   "que_hace": "Es American Airlines, una de las aerolíneas más grandes del mundo por pasajeros y rutas."
-  },
-  {
    "rango": 4,
-   "simbolo": "TSEM",
-   "nombre": "Tower Semiconductor Ltd.",
-   "precio": 133.07,
-   "variacion_dia_pct": -3.71,
-   "volumen": 789700,
-   "volumen_promedio_20d": 2205300,
-   "volumen_relativo": 0.36,
-   "sparkline": [
-    146.83,
-    146.41,
-    133.86,
-    138.2,
-    133.07
-   ],
-   "score": 21.98,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 3.71% en la sesión, con volumen de 0.4× su promedio de 20 días.",
-    "fuente": "Kalkine",
-    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOcnpGQkZKb2hUT2hlOVRDTmpLSkNTXzRrWFc0X3BRa2YwcllNd2liOFFpZVdLM3dXWjZKQlRWZldNWWRzWks5YUxVSW1SUDl6cnZHc1Q5U05KeUVEZnBYN3FLaXI3U0IteEphNHpCOVpZdk9zZTdtamJrZk95aWVoanhCWjNNbE5telA0V2l3a2NlOGlnbU1iYWZxblh2SmpHTVZ3QTVKV19Ha0t3My1wd3Z6by04SGpTNDg1VkhzUWMyN0xlOUxTQmwwRTZSY1RwbDNnRWtON29iS3RLZ1lDenVYcmkzSjF1YWRIRmVDbXdiTGJ6Umtr?oc=5"
-   },
-   "que_hace": "Tower Semiconductor Ltd.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
    "simbolo": "LYCA",
    "nombre": "Lycia Therapeutics, Inc.",
    "precio": 46.81,
@@ -145,7 +118,7 @@
    "que_hace": "Lycia Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
+   "rango": 5,
    "simbolo": "VERA",
    "nombre": "Vera Therapeutics, Inc.",
    "precio": 29.52,
