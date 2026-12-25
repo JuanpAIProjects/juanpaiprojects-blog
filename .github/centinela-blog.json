@@ -1,12 +1,13 @@
 {
- "actualizado": "2026-12-25T13:29:16Z",
- "hora_mx": "2026-12-25 07:29",
+ "actualizado": "2026-12-25T13:54:21Z",
+ "hora_mx": "2026-12-25 07:54",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
+   "MI RADAR: check-radar.py reprobó —  - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion",
    "EN VIVO FÓSIL: en-vivo.json es del 2026-12-24 y se sirve como línea de hoy (2026-12-25) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-24 != hoy 2026-12-25 — ayer no se sirve como hoy (22 dic)",
-   "VIGÍA DURO — frescura-visible:  - dato: el Dato trae ancla de fecha (un año) — eso es efeméride; el Dato debe ser un dato WOW atemporal y «Un día como hoy» es el único bloque con fe (22 dic)"
+   "VIGÍA DURO — frescura-visible: Traceback (most recent call last): ·   File \"/home/runner/work/juanpaiprojects-blog/juanpaiprojects-blog/check-frescura-visible.py\", line 316, in <mod (22 dic)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
@@ -24,7 +25,7 @@
  },
  "chequeos": {
   "json_validos": {
-   "total": 208,
+   "total": 207,
    "invalidos": []
   },
   "frescura_vivos": {
@@ -121,8 +122,8 @@
    "mixtos": []
   },
   "seguimientos_actividad": {
-   "ultima": "2026-12-18",
-   "dias": 7
+   "ultima": "2026-12-25",
+   "dias": 0
   },
   "casas_color": {
    "malas": []
@@ -141,8 +142,8 @@
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (115 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+   "codigo": 1,
+   "salida": "FALLA RADAR — 1 hallazgos:\n - mumbai: 2/15 ítems locales sin titulo_en y el productor NO lo nombró en fallos_traduccion\n"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -165,7 +166,7 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-25T07:13:24.390648-06:00",
+   "actualizado": "2026-12-25T07:49:20.882916-06:00",
    "fallos": [
     "en-vivo",
     "frescura-visible"
