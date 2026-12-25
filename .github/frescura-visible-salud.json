@@ -1,11 +1,12 @@
 {
- "actualizado": "2026-12-25T07:49:20.882916-06:00",
- "estado": "FALLÓ",
+ "actualizado": "2026-12-25T07:59:46.198508-06:00",
+ "estado": "OK",
  "detalle": [
-  "Traceback (most recent call last):",
-  "  File \"/home/runner/work/juanpaiprojects-blog/juanpaiprojects-blog/check-frescura-visible.py\", line 316, in <module>",
-  "    \"--dato\": sec_dato, \"--reto\": sec_reto, \"--meme\": sec_meme,",
-  "                                  ^^^^^^^^",
-  "NameError: name 'sec_reto' is not defined. Did you mean: 'sec_dato'?"
+  "--dato: OK",
+  "--reto: OK",
+  "--meme: OK",
+  "--seguimientos: OK",
+  "--estructura: OK",
+  "PUERTA FRESCURA VISIBLE: sin defectos en --ayer, --temas, --glosario, --mercados, --movedores, --dato, --reto, --meme, --seguimientos, --estructura"
  ]
 }
