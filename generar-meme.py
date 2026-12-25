@@ -46,8 +46,8 @@ DORADO = (185, 138, 28)      # #B98A1C
 ROJO_GRAFICA = (163, 44, 36)
 
 TOPE_CHISTE = 140
-TOPE_REMATE = 60
-TOPE_TEXTO_ARTE = 90
+TOPE_REMATE = 80
+TOPE_TEXTO_ARTE = 110
 OBJETOS = ("manzana", "moneda", "globo")
 
 
@@ -128,31 +128,34 @@ def dibujar_escena(img, caja, protagonista, objeto):
     # suelo
     d.line([x0, suelo, x1, suelo], fill=TINTA, width=8)
     # árbol (solo con manzana; con moneda/globo la figura mira la gráfica)
-    cx = x0 + int(w * 0.20)
+    cx = x0 + int(w * 0.17)
     if objeto == "manzana":
-        d.rectangle([cx - 16, suelo - int(h * 0.52), cx + 16, suelo], fill=(101, 67, 33))
-        for dx, dy, r in [(-90, -int(h * 0.58), 105), (0, -int(h * 0.66), 120), (90, -int(h * 0.58), 105), (0, -int(h * 0.52), 110)]:
+        d.rectangle([cx - 14, suelo - int(h * 0.46), cx + 14, suelo], fill=(101, 67, 33))
+        for dx, dy, r in [(-70, -int(h * 0.62), 88), (0, -int(h * 0.70), 98), (70, -int(h * 0.62), 88), (0, -int(h * 0.55), 86)]:
             d.ellipse([cx + dx - r, suelo + dy - r, cx + dx + r, suelo + dy + r], fill=VERDE)
-        for dx, dy in [(-70, -int(h * 0.60)), (40, -int(h * 0.68)), (85, -int(h * 0.50))]:
-            d.ellipse([cx + dx - 22, suelo + dy - 22, cx + dx + 22, suelo + dy + 22], fill=(196, 30, 42))
-        # la manzana que cae, con su arco
-        ax, ay = cx + int(w * 0.10), suelo - int(h * 0.30)
-        for t in range(0, 9):
-            px = cx + int(w * 0.02) + t * int(w * 0.010)
-            py = suelo - int(h * 0.60) + t * t * 2
-            d.ellipse([px - 5, py - 5, px + 5, py + 5], fill=DORADO)
-        d.ellipse([ax - 30, ay - 30, ax + 30, ay + 30], fill=(196, 30, 42))
-        d.line([ax, ay - 30, ax + 12, ay - 52], fill=(101, 67, 33), width=7)
-    # figura sentada bajo el árbol / junto a la gráfica
-    fx, fy = cx + int(w * 0.02), suelo
-    d.ellipse([fx - 42, fy - int(h * 0.34) - 42, fx + 42, fy - int(h * 0.34) + 42], fill=CREMA2, outline=TINTA, width=6)  # cabeza
-    for s in (-1, 1):  # peluca rizada, trazo de época
+        for dx, dy in [(-58, -int(h * 0.64)), (34, -int(h * 0.70)), (72, -int(h * 0.56))]:
+            d.ellipse([cx + dx - 19, suelo + dy - 19, cx + dx + 19, suelo + dy + 19], fill=(196, 30, 42))
+    # figura sentada JUNTO al árbol, mirando la gráfica
+    fx, fy = x0 + int(w * 0.335), suelo
+    cabeza_y = fy - int(h * 0.315)
+    d.polygon([(fx - 40, fy), (fx + 40, fy), (fx + 22, cabeza_y + 46), (fx - 22, cabeza_y + 46)], fill=TINTA)  # cuerpo
+    d.line([fx - 36, fy - 4, fx - 92, fy - 4], fill=TINTA, width=13)          # pierna al suelo
+    d.line([fx + 30, fy - 6, fx + 74, fy - int(h * 0.115)], fill=TINTA, width=13)  # pierna con la rodilla arriba
+    d.ellipse([fx - 42, cabeza_y - 42, fx + 42, cabeza_y + 42], fill=CREMA2, outline=TINTA, width=6)  # cabeza
+    for s_ in (-1, 1):  # peluca rizada, trazo de época
         for k in range(3):
-            yy = fy - int(h * 0.34) - 26 + k * 30
-            d.ellipse([fx + s * 44 - 17, yy - 17, fx + s * 44 + 17, yy + 17], fill=CREMA2, outline=TINTA, width=4)
-    d.polygon([(fx - 40, fy), (fx + 40, fy), (fx + 22, fy - int(h * 0.30)), (fx - 22, fy - int(h * 0.30))], fill=TINTA)  # cuerpo
-    d.line([fx - 40, fy, fx - 95, fy], fill=TINTA, width=12)   # pierna extendida
-    d.line([fx + 40, fy, fx + 88, fy - 6], fill=TINTA, width=12)
+            yy = cabeza_y - 24 + k * 30
+            d.ellipse([fx + s_ * 45 - 17, yy - 17, fx + s_ * 45 + 17, yy + 17], fill=CREMA2, outline=TINTA, width=4)
+    if objeto == "manzana":
+        # la manzana que cae desde la copa, en arco, rumbo a la cabeza
+        x_ini, y_ini = cx + int(w * 0.085), suelo - int(h * 0.60)
+        x_fin, y_fin = fx - 6, cabeza_y - 74
+        for t in range(0, 10):
+            px = x_ini + (x_fin - x_ini) * t / 9
+            py = y_ini + (y_fin - y_ini) * (t / 9) ** 1.6
+            d.ellipse([px - 5, py - 5, px + 5, py + 5], fill=DORADO)
+        d.ellipse([x_fin - 27, y_fin - 27, x_fin + 27, y_fin + 27], fill=(196, 30, 42))
+        d.line([x_fin, y_fin - 27, x_fin + 11, y_fin - 47], fill=(101, 67, 33), width=7)
     # la gráfica: sube en verde, se desploma en rojo hasta el suelo
     gx0, gx1 = x0 + int(w * 0.46), x1 - int(w * 0.03)
     pico = y0 + int(h * 0.16)
@@ -162,6 +165,32 @@ def dibujar_escena(img, caja, protagonista, objeto):
     # flecha de la caída
     ex, ey = gx1 - int(w * 0.05), suelo - 14
     d.polygon([(ex, ey), (ex - 44, ey - 6), (ex - 8, ey - 40)], fill=ROJO_GRAFICA)
+    # SU FORTUNA viaja EN la gráfica (v3, feedback de Juanpa 25 dic: la
+    # gráfica sola no decía de quién era el dinero): la bolsa sube
+    # sentada en el pico verde y la MISMA bolsa queda estrellada en el
+    # suelo al final de la caída, con las monedas regadas, y el rótulo
+    # «SU FORTUNA» bajo la gráfica lo remata sin letra chica.
+    def bolsa(cx_, cy_, volcada=False):
+        if not volcada:
+            d.ellipse([cx_ - 47, cy_ - 54, cx_ + 47, cy_ + 32], fill=DORADO, outline=TINTA, width=5)
+            d.polygon([(cx_ - 16, cy_ - 54), (cx_ + 16, cy_ - 54), (cx_ - 9, cy_ - 78), (cx_ + 9, cy_ - 78)], fill=DORADO, outline=TINTA)
+            d.line([cx_ - 13, cy_ - 66, cx_ + 13, cy_ - 66], fill=TINTA, width=4)
+            from PIL import ImageFont as _IF
+            f_signo = _IF.truetype(fuente_titulo(), 46)
+            sw_ = d.textlength("$", font=f_signo)
+            d.text((cx_ - sw_ / 2, cy_ - 32), "$", font=f_signo, fill=TINTA)
+        else:
+            d.ellipse([cx_ - 52, cy_ - 30, cx_ + 52, cy_ + 14], fill=DORADO, outline=TINTA, width=5)
+            d.polygon([(cx_ - 52, cy_ - 12), (cx_ - 78, cy_ - 22), (cx_ - 74, cy_ + 2), (cx_ - 52, cy_ + 4)], fill=DORADO, outline=TINTA)
+            for dx_, dy_, r_ in [(66, 2, 13), (92, 8, 10), (44, 10, 9)]:
+                d.ellipse([cx_ + dx_ - r_, cy_ + dy_ - r_, cx_ + dx_ + r_, cy_ + dy_ + r_], fill=DORADO, outline=TINTA, width=3)
+    bolsa(mitad, pico - 6)
+    bolsa(ex - 58, ey - 8, volcada=True)
+    from PIL import ImageFont
+    f_rotulo = ImageFont.truetype(fuente_titulo(), 37)
+    rotulo = "SU FORTUNA"
+    tw_ = d.textlength(rotulo, font=f_rotulo)
+    d.text((((gx0 + gx1) / 2) - tw_ / 2, suelo + 20), rotulo, font=f_rotulo, fill=VINO)
     # el objeto, si no es la manzana, cae junto a la gráfica
     if objeto == "moneda":
         mx, my = gx1 - int(w * 0.16), suelo - int(h * 0.44)
@@ -178,7 +207,7 @@ def pintar(m, fecha, recibo):
     img = Image.new("RGB", (W, H), CREMA)
     d = ImageDraw.Draw(img)
     f_nombre = ImageFont.truetype(fuente_titulo(), 118)
-    f_remate = ImageFont.truetype(fuente_titulo(), 62)
+    f_remate = ImageFont.truetype(fuente_titulo(), 56)
     # nombre del protagonista, grande, arriba
     nombre = recibo["protagonista"].upper()
     caja_n = d.textbbox((0, 0), nombre, font=f_nombre)
@@ -186,15 +215,25 @@ def pintar(m, fecha, recibo):
     # escena
     dibujar_escena(img, (60, 300, W - 60, 1010), nombre, recibo["objeto"])
     d = ImageDraw.Draw(img)
-    # banda del remate: una sola línea, centrada, que cabe o no se genera
+    # banda del remate: el remate se completa solo; cabe en una línea o
+    # en dos (partido por su punto, nunca a media frase) o no se genera
     remate = recibo["remate"]
-    while d.textlength(remate, font=f_remate) > W - 120 and f_remate.size > 40:
-        f_remate = ImageFont.truetype(fuente_titulo(), f_remate.size - 4)
-    if d.textlength(remate, font=f_remate) > W - 120:
-        raise SystemExit("MEME: el remate no cabe en una línea ni reducido — remate más corto o no hay meme")
-    d.rounded_rectangle([50, 1080, W - 50, 1240], radius=36, fill=TINTA)
-    tw = d.textlength(remate, font=f_remate)
-    d.text(((W - tw) / 2, 1160 - f_remate.size / 2), remate, font=f_remate, fill=CREMA2)
+    if ". " in remate:
+        corte = remate.index(". ") + 1
+        lineas = [remate[:corte].strip(), remate[corte:].strip()]
+    else:
+        lineas = [remate]
+    f_remate = ImageFont.truetype(fuente_titulo(), 56)
+    while max(d.textlength(l, font=f_remate) for l in lineas) > W - 120 and f_remate.size > 38:
+        f_remate = ImageFont.truetype(fuente_titulo(), f_remate.size - 3)
+    if max(d.textlength(l, font=f_remate) for l in lineas) > W - 120:
+        raise SystemExit("MEME: el remate no cabe ni en dos líneas reducido — remate más corto o no hay meme")
+    d.rounded_rectangle([50, 1070, W - 50, 1255], radius=36, fill=TINTA)
+    alto = f_remate.size + 14
+    y_ini = 1162 - (alto * len(lineas)) / 2
+    for i, l in enumerate(lineas):
+        tw = d.textlength(l, font=f_remate)
+        d.text(((W - tw) / 2, y_ini + i * alto), l, font=f_remate, fill=CREMA2)
     return img
 
 
@@ -219,12 +258,12 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
     pintar(m, fecha, recibo).save(salida / f"{fecha}-meme.png")
     pintar_historia(m, fecha, recibo).save(salida / f"{fecha}-meme-historia.png")
-    sidecar = {"fecha": fecha, "formato": "v2", **recibo,
+    sidecar = {"fecha": fecha, "formato": "v3", **recibo,
                "dato_en_arte": False,
                "texto_en_arte": recibo["protagonista"] + " | " + recibo["remate"],
                "dato": m["dato"], "fuente": m["fuente"]}
     (salida / f"{fecha}-meme.json").write_text(json.dumps(sidecar, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"meme v2 generado: {fecha} · contraste mínimo {recibo['min_contraste']} · chiste asentado: {recibo['chiste']}")
+    print(f"meme v3 generado: {fecha} · contraste mínimo {recibo['min_contraste']} · chiste asentado: {recibo['chiste']}")
     return 0
 
 
