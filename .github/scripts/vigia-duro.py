@@ -451,6 +451,30 @@ def main():
         elif puede_r and not SIN_ACCIONES:
             acciones.append("mi-radar en FALLÓ sin despacho (sin token/repo en este entorno)")
 
+    # WORKFLOWS VÁLIDOS (RSI 47, 25 dic 2026): un YAML de workflow
+    # inválido muere en 0 s sin jobs y se disfraza de fallo de
+    # puertas — el 24 dic un «: » sin comillas en un nombre de paso
+    # mató Superficies y en-vivo/reto/ídolos quedaron fósiles del
+    # 24. El vigía parsea TODOS los workflows en cada ciclo: uno
+    # inválido es FALLO nombrado (archivo y error) el mismo ciclo.
+    try:
+        import yaml as _yaml
+        malos = []
+        carpeta_wf = os.path.join(RAIZ, ".github", "workflows")
+        for nombre_wf in sorted(os.listdir(carpeta_wf)):
+            if nombre_wf.endswith((".yml", ".yaml")):
+                try:
+                    with open(os.path.join(carpeta_wf, nombre_wf), encoding="utf-8") as f:
+                        _yaml.safe_load(f)
+                except Exception as e:
+                    malos.append(f"{nombre_wf}: {e}".replace("\n", " ")[:220])
+        if malos:
+            superficies["workflows"] = {"estado": "FALLO", "detalle": "workflow(s) con YAML inválido (mueren en 0 s sin jobs): " + " · ".join(malos)}
+        else:
+            superficies["workflows"] = {"estado": "OK"}
+    except ImportError:
+        superficies["workflows"] = {"estado": "FALLO", "detalle": "sin PyYAML en el runner: la validez de los workflows quedó SIN VERIFICAR (RSI 47)"}
+
     fallos = [n for n, s in superficies.items() if s.get("estado") == "FALLO"]
     recibo = {
         "actualizado": ahora.isoformat(),
