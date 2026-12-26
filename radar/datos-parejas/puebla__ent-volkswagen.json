@@ -19,7 +19,7 @@
   "nombre_en": "Volkswagen",
   "tipo": "empresa"
  },
- "generado": "2026-12-26 07:07 CST",
+ "generado": "2026-12-26 11:33 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -90,7 +90,7 @@
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla \"Volkswagen\"",
-  "items_leidos": 44,
+  "items_leidos": 46,
   "errores": [],
   "ronda_sitios": 1,
   "minimos": {
@@ -105,6 +105,10 @@
     "piezas": 3
    },
    {
+    "dominio": "elineanoticias.com",
+    "piezas": 3
+   },
+   {
     "dominio": "telediario.mx",
     "piezas": 2
    },
@@ -114,10 +118,6 @@
    },
    {
     "dominio": "vanguardia-industrial.net",
-    "piezas": 2
-   },
-   {
-    "dominio": "elineanoticias.com",
     "piezas": 2
    },
    {
