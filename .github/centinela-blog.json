@@ -1,33 +1,28 @@
 {
- "actualizado": "2026-12-26T06:04:53Z",
- "hora_mx": "2026-12-26 00:04",
+ "actualizado": "2026-12-26T12:45:26Z",
+ "hora_mx": "2026-12-26 06:45",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "temas-hoy.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "VIGÍA DURO — frescura-visible: --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - movedores: el destacado de Mercados Hoy es RLAY pero el #1 de la lista es MSTR — deben ser el mismo (22 dic)",
-   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-25 18:00 CST (>3 h sin corrida del productor) (22 dic)"
+   "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-26 — ayer no se sirve como hoy (22 dic)",
+   "VIGÍA DURO — frescura-visible:  - ayer: «Santa Claus sí llegó el primer día: la ventana abrió +0.7% y» (2026-12-25) no trae hora de publicación — el lector no puede verificar que se (22 dic)",
+   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-25 23:56 CST (>3 h sin corrida del productor) (22 dic)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
    "en-desarrollo.json en su límite de cadencia (1 d)",
-   "macro.json en su límite de cadencia (1 d)",
-   "previa-hoy.json en su límite de cadencia (1 d)",
-   "reto.json en su límite de cadencia (1 d)",
    "ultima-hora.json sin breaking nuevo hace 9 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-24)",
    "Mercados en fin de semana: mercado.json sin sello posterior al último cierre (actualizado 2026-12-24, ultimoCierre 2026-12-24, mercadosCerrados=True) — no se distingue «cerrado correcto» de «productor muerto»",
    "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 1 de 7 revisados",
-   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: finanzas-personales con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: motivacion con 0/3 piezas de hoy (sello temas-hoy: 2026-12-25) — en ventana del productor (aún no exigible)"
+   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-26) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: finanzas con 2/3 piezas de hoy (sello temas-hoy: 2026-12-26) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: politica con 2/3 piezas de hoy (sello temas-hoy: 2026-12-26) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-26) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-26) — en ventana del productor (aún no exigible)",
+   "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
+   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
  },
  "chequeos": {
@@ -39,15 +34,15 @@
    "animo.json": "sello 2026-12-24 (2 d naturales, 1 de sesion)",
    "en-desarrollo.json": "sello 2026-12-25 (1 d)",
    "ig.json": "sin sello legible",
-   "macro.json": "sello 2026-12-25 (1 d)",
+   "macro.json": "sello 2026-12-26 (0 d)",
    "mercado.json": "sello 2026-12-24 (2 d)",
-   "movimientos.json": "sello 2026-12-25 (1 d naturales, 0 de sesion)",
-   "previa-hoy.json": "sello 2026-12-25 (1 d)",
-   "reto.json": "sello 2026-12-25 (1 d)",
+   "movimientos.json": "sello 2026-12-26 (0 d naturales, 0 de sesion)",
+   "previa-hoy.json": "sello 2026-12-26 (0 d)",
+   "reto.json": "sello 2026-12-26 (0 d)",
    "en-vivo.json": "sello 2026-12-25 (1 d)",
-   "temas-hoy.json": "sello 2026-12-25 (1 d)",
+   "temas-hoy.json": "sello 2026-12-26 (0 d)",
    "terminal.json": "sello 2026-12-25 (1 d)",
-   "termometros.json": "sello 2026-12-25 (1 d)",
+   "termometros.json": "sello 2026-12-26 (0 d)",
    "threads.json": "sin sello legible",
    "tickers.json": "sello 2026-12-25 (1 d)",
    "tiktok.json": "sin sello legible",
@@ -113,18 +108,21 @@
    ]
   },
   "hoy_en": {
-   "ia": 0,
+   "ia": 3,
    "tecnologia": 0,
-   "finanzas": 0,
-   "economia": 0,
-   "politica": 0,
+   "finanzas": 2,
+   "economia": 3,
+   "politica": 2,
    "mundo": 0,
    "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
   },
   "hoy_en_exigible": false,
-  "hoy_en_consejo_sin_senal": [],
+  "hoy_en_consejo_sin_senal": [
+   "finanzas-personales",
+   "motivacion"
+  ],
   "termometros_sello": {
    "mixtos": []
   },
@@ -138,14 +136,11 @@
   "movimientos_puerta": {
    "malas": []
   },
-  "heroe_madrugada_7b": {
-   "anuncio_en_pintor": true
-  },
   "heroe_suma7": {
    "ed_hoy": false,
-   "previa_hoy": false,
+   "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 0
+   "hora_mx": 6
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -157,7 +152,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 172
+   "paginas": 173
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
@@ -176,8 +171,9 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-25T23:28:37.202402-06:00",
+   "actualizado": "2026-12-26T05:54:13.945030-06:00",
    "fallos": [
+    "en-vivo",
     "frescura-visible",
     "mi-radar"
    ]
