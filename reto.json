@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-25T06:40:00-06:00",
+ "actualizado": "2026-12-26T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-24",
-  "pregunta_es": "Dejas $1,000 a una tasa de 10% anual compuesta por dos años. ¿Cuánto tienes al final?",
-  "pregunta_en": "You leave $1,000 at a 10% annual compound rate for two years. How much do you have at the end?",
-  "tema_es": "El interés compuesto suma sobre lo sumado",
-  "tema_en": "Compound interest earns on what it already earned",
-  "opciones": [
-   {
-    "es": "$1,200 — 10% de $1,000, dos veces",
-    "en": "$1,200 — 10% of $1,000, twice"
-   },
-   {
-    "es": "$1,210 — el segundo año rinde también sobre el interés del primero",
-    "en": "$1,210 — the second year also earns on the first year's interest"
-   },
-   {
-    "es": "$1,100 — solo se suma un año de interés",
-    "en": "$1,100 — only one year of interest is added"
-   }
-  ],
-  "correcta": 1,
-  "explicacion_es": "El primer año deja el saldo en $1,100 y el segundo año rinde también sobre ese interés: $1,100 por 1.1 deja $1,210. El interés simple habría dado $1,200.",
-  "explicacion_en": "The first year leaves the balance at $1,100 and the second year also earns on that interest: $1,100 times 1.1 leaves $1,210. Simple interest would have given $1,200."
- },
- "fecha": "2026-12-25",
- "hoy": {
+  "fecha": "2026-12-25",
   "pregunta_es": "Compras una acción en $80 y la vendes en $100. ¿De cuánto fue tu ganancia porcentual?",
   "pregunta_en": "You buy a stock at $80 and sell it at $100. What was your percentage gain?",
   "tema_es": "La ganancia se mide sobre lo que pagaste",
@@ -42,6 +18,30 @@
    {
     "es": "125% — el precio de venta contra el de compra",
     "en": "125% — the selling price against the purchase price"
+   }
+  ],
+  "correcta": 1,
+  "explicacion_es": "Pagaste $80 y vendiste en $100: ganaste $20 sobre los $80 que pusiste, y 20 entre 80 es 25%. Medirla sobre el precio de venta daría 20%, pero la ganancia se mide sobre lo que costó.",
+  "explicacion_en": "You paid $80 and sold at $100: you made $20 on the $80 you put in, and 20 over 80 is 25%. Measuring it over the selling price would give 20%, but a gain is measured on what it cost."
+ },
+ "fecha": "2026-12-26",
+ "hoy": {
+  "pregunta_es": "Una acción cae 20% y al día siguiente sube 20%. ¿Cómo quedas frente a tu precio de compra?",
+  "pregunta_en": "A stock falls 20% and the next day rises 20%. Where do you stand versus your purchase price?",
+  "tema_es": "Bajar y subir el mismo porcentaje no empata",
+  "tema_en": "Falling and rising by the same percentage does not break even",
+  "opciones": [
+   {
+    "es": "Igual — lo que bajó se recupera con la misma subida",
+    "en": "Even — what fell is recovered by the same rise"
+   },
+   {
+    "es": "4% abajo — la subida del 20% se aplica sobre un precio ya menor",
+    "en": "4% down — the 20% rise applies to an already lower price"
+   },
+   {
+    "es": "4% arriba — la subida pesa más que la bajada",
+    "en": "4% up — the rise weighs more than the fall"
    }
   ]
  },
