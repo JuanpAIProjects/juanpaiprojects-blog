@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Estado de México"
  },
- "generado": "2026-12-26 11:33 CST",
+ "generado": "2026-12-26 12:54 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "EL MAYA Y EL EUSKERA SE ENCUENTRAN EN CHICHÉN ITZÁ CON LA LLEGADA DE LA VISITANTE 1.9 MILLONES",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVFJLT1BxTm95Mmd5T0N0MkVHSFRhdUZpdkxXMk1pQ0dYZTZQUWloeU8zOTh3dHhLTFMtY0c1akdBSVJqa2dnRnQ5NE03LVpYVm9FMkgzOW1zbWNfelpYOGZycHdNOExIbzBHM0ViQzZUckNDUTR3NjVUR2YtcDJHVkxOSEcwZHc5YXBEbmxMRkFIQVVqS1VGRGJsdlhPMVNya25JUGhTRG9CQWRnRzRDUDB2b1FucmtQbnZHdjVncFp0aTZkQ3o0VGVsbkdtODU1R0FV?oc=5",
+    "fuente": "Gob MX",
+    "dominio": "gob.mx",
+    "fecha": "2026-12-26",
+    "hora": "11:00",
+    "bajada": "EL MAYA Y EL EUSKERA SE ENCUENTRAN EN CHICHÉN ITZÁ CON LA LLEGADA DE LA VISITANTE 1.9 MILLONES Gob MX",
+    "titulo_en": "THE MAYAN AND THE BASQUE MEET IN CHICHÉN ITZÁ WITH THE ARRIVAL OF THE 1.9 MILLION VISITOR"
+   }
+  ],
   "semana": [
    {
     "titulo": "Reportan cinco incendios durante Navidad en municipios del Edomex",
@@ -117,12 +128,11 @@
  },
  "intento": {
   "consulta": "\"Naucalpan\" Estado de México",
-  "items_leidos": 41,
+  "items_leidos": 39,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   }
