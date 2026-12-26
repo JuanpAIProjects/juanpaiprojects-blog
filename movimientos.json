@@ -1,11 +1,11 @@
 {
- "generado": "2026-12-25",
- "hora": "20:26",
+ "generado": "2026-12-26",
+ "hora": "02:59",
  "sesion": "2026-12-24",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-24",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "6 empresas con noticia verificada del día; 64 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "4 empresas con noticia verificada del día; 66 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
@@ -38,60 +38,6 @@
   },
   {
    "rango": 2,
-   "simbolo": "VSNT",
-   "nombre": "Versant Media Group, Inc.",
-   "precio": 42.74,
-   "variacion_dia_pct": 3.74,
-   "volumen": 1771600,
-   "volumen_promedio_20d": 2079350,
-   "volumen_relativo": 0.85,
-   "sparkline": [
-    37.19,
-    39.33,
-    41.52,
-    41.2,
-    42.74
-   ],
-   "score": 34.2,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.74% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "StreetInsider",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQc3F0M1dUTzNYai1hSG1GN3k2OWtxUWh2MFRVNVhQclBOUGstUmtBQUEzR0t0R0NUU3JpMFBuVWlHWUpJUy0zdzc2VkRIY1pydjNpMVktWHJFYndkMkpjRl9lby1vMVFNZVYyX1JMQ0lkd2JhdGtZYUprX2dTSFBDUEtqeFlzeGo2TXpENm1XR0xJbWsyZ0ZIOTE2eU4zNDk2M05xOG5tcDZwdDVzeXR5YVZDWW44ZGpULURXeTU5dVh2S1FLUWlSNg?oc=5"
-   },
-   "que_hace": "Versant Media Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 3,
-   "simbolo": "FIVE",
-   "nombre": "Five Below, Inc.",
-   "precio": 171.35,
-   "variacion_dia_pct": -2.73,
-   "volumen": 1332500,
-   "volumen_promedio_20d": 1620970,
-   "volumen_relativo": 0.82,
-   "sparkline": [
-    195.02,
-    182.93,
-    175.45,
-    176.16,
-    171.35
-   ],
-   "score": 31.29,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 2.73% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOZ1FjcXczY0lwaUNZTW9kTS1oMGRFR2pUVzNaZXhWWFJDNmJXZGxZbEVVaEh0c3RDcE14YXpweUpfZnlEQ3BPdjJ1VXg5bUxEWTVRSjJKS056ZjJmb1JqMkJnSnkycGdGZzNfOE9ZdGJoMXEwMTZaU3hyUHFVUXBpMEIzcHgzS1BsSFIzN0tfaEdEdmdLeVM4VGJn?oc=5"
-   },
-   "que_hace": "Five Below, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 4,
    "simbolo": "WIX",
    "nombre": "Wix.com Ltd.",
    "precio": 59.17,
@@ -118,34 +64,34 @@
    "que_hace": "Wix.com Ltd.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 5,
-   "simbolo": "AAL",
-   "nombre": "American Airlines Group Inc.",
-   "precio": 12.32,
-   "variacion_dia_pct": 0.33,
-   "volumen": 18537400,
-   "volumen_promedio_20d": 55446700,
-   "volumen_relativo": 0.33,
+   "rango": 3,
+   "simbolo": "LYCA",
+   "nombre": "Lycia Therapeutics, Inc.",
+   "precio": 46.81,
+   "variacion_dia_pct": 10.19,
+   "volumen": 114200,
+   "volumen_promedio_20d": 657480,
+   "volumen_relativo": 0.17,
    "sparkline": [
-    12.35,
-    12.15,
-    12.03,
-    12.28,
-    12.32
+    46.82,
+    45.11,
+    44.91,
+    42.48,
+    46.81
    ],
-   "score": 26.41,
+   "score": 17.23,
    "listas": [
-    "most_actives"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 0.33% en la sesión, con volumen de 0.3× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQekdETU8zOGxManBTYlNHWXlUQXJEWHZJQ25VV0R3YThLM1NzTHlPRVlTWnl5bWJ6bzhaczBuZzBKS3lwOTM1X0FhTkVkNzZqclNXUlNFYkJWRDVXSVByTG9RUUdmQzNIVEMxN2JJbmZkamQ5aXhRNEN6dnZVXzdvZ3NZclVPWXo3LTM5ZmxqTUlYZHpHVXhPMlZMRWpZanM?oc=5"
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 10.19% en la sesión, con volumen de 0.2× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOdlhvZG10NTlFNXRvM3hzLVd0UWhIdV9pYzdydDlSUjR5R2ZNd3lONXFsTzFIbmxxSzV5YUsxU3doQWJKaG5Pc2UwVGYwak9LRmE5dDROVmxQUldFOE80d2RydWN6a09qdV9yWmM2SHQ0THRZSTRlRE1aWF93ZGszOWhRSktiLUx0dHhuQTRfWGlGWkRtRHZTTmVMMXZCM1ZMTERJa19KSC1xbkl1bFN6b1VQRzBVUEV2SUlzNVhxME53TlBxeTFuR3k2bDMydU1TRG9kZTZBLUt5MGUwTW9kVA?oc=5"
    },
-   "que_hace": "Es American Airlines, una de las aerolíneas más grandes del mundo por pasajeros y rutas."
+   "que_hace": "Lycia Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
+   "rango": 4,
    "simbolo": "VERA",
    "nombre": "Vera Therapeutics, Inc.",
    "precio": 29.52,
