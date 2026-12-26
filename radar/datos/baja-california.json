@@ -6,7 +6,7 @@
   "tipo": "estado",
   "estado": "Baja California"
  },
- "generado": "2026-12-25 17:57 CST",
+ "generado": "2026-12-25 18:00 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -108,8 +108,10 @@
  },
  "intento": {
   "consulta": "\"Baja California\" México",
-  "items_leidos": 93,
-  "errores": [],
+  "items_leidos": 91,
+  "errores": [
+   "HTTP Error 429: Too Many Requests"
+  ],
   "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
