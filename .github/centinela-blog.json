@@ -1,12 +1,13 @@
 {
- "actualizado": "2026-12-26T12:45:26Z",
- "hora_mx": "2026-12-26 06:45",
+ "actualizado": "2026-12-26T13:19:33Z",
+ "hora_mx": "2026-12-26 07:19",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
+   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-25 y se sirve como línea de hoy (2026-12-26) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-26T06:45:26.448932-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-26 — ayer no se sirve como hoy (22 dic)",
-   "VIGÍA DURO — frescura-visible:  - ayer: «Santa Claus sí llegó el primer día: la ventana abrió +0.7% y» (2026-12-25) no trae hora de publicación — el lector no puede verificar que se (22 dic)",
-   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-25 23:56 CST (>3 h sin corrida del productor) (22 dic)"
+   "VIGÍA DURO — frescura-visible:  - ayer: «Santa Claus sí llegó el primer día: la ventana abrió +0.7% y» (2026-12-25) no trae hora de publicación — el lector no puede verificar que se (22 dic)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
@@ -140,7 +141,7 @@
    "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 6
+   "hora_mx": 7
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -171,11 +172,10 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-26T05:54:13.945030-06:00",
+   "actualizado": "2026-12-26T06:45:26.448932-06:00",
    "fallos": [
     "en-vivo",
-    "frescura-visible",
-    "mi-radar"
+    "frescura-visible"
    ]
   },
   "rsi": {
