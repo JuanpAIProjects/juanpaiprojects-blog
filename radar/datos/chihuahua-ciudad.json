@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Chihuahua"
  },
- "generado": "2026-12-26 05:55 CST",
+ "generado": "2026-12-26 07:07 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Amanece Chihuahua a 2°C, prevén máxima de 20 grados",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQN2o2WHhCdG9IRlBCcGVMUENQVk10NVRSbGhGME9MSkRmSXlwdkZIQkZKNVhjNjF5TFJVb0FURi15d2lWMHR4a19rVGhkQy1Ka0RxTkVob0dfbWhOUEc2ejRPaVhZNUJKbmlBRmZzWTJrV015ckdfc2RHMXQwUkdqdm85RlRYdGgwejJOQUE4VGo4N0hQSmZrQTM0MlE5TGFQS1AxaUFKOFREc3BydjBVcklITnnSAboBQVVfeXFMTU8yTFhBbkpLZjMyMHNmWHdxcGNlR2dKMTVDM2UwRXJpWmFkam93Y202WjdhdFpPRDF3SUZlODVtUXBNRnVrbnlxdTJYdW1EbGJSSzBhRE9ncTEwbzlCSFM0SXQwdDd6cVZ6UHAtUEFMdzNrRkoyVHRyenc0clV6emFKQkhTWHBYUW14TXg1bjQzTm1QTGhscUt5NklzUzNyZERwQlJsdE9nX2RjUGpiX0J6el9WRkRtUTJB?oc=5",
+    "fuente": "El Diario de Chihuahua",
+    "dominio": "eldiariodechihuahua.mx",
+    "fecha": "2026-12-26",
+    "hora": "06:25",
+    "bajada": "Amanece Chihuahua a 2°C, prevén máxima de 20 grados El Diario de Chihuahua",
+    "titulo_en": "Chihuahua dawns at 2°C, a maximum of 20 degrees is expected"
+   }
+  ],
   "semana": [
    {
     "titulo": "Reciben cinetecas de Ciudad Juárez y Chihuahua a más de mil 300 visitantes durante 2026",
@@ -97,12 +108,11 @@
  },
  "intento": {
   "consulta": "\"Chihuahua (ciudad)\" Chihuahua",
-  "items_leidos": 42,
+  "items_leidos": 28,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 3
   }
