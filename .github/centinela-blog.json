@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-26T17:52:06Z",
- "hora_mx": "2026-12-26 11:52",
+ "actualizado": "2026-12-26T18:28:03Z",
+ "hora_mx": "2026-12-26 12:28",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "Rutas internas muertas: 1",
    "Hoy en… incompleto: tecnologia con 1/3 piezas de hoy (sello temas-hoy: 2026-12-26)",
    "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-26)",
    "Hoy en… incompleto: mundo con 1/3 piezas de hoy (sello temas-hoy: 2026-12-26)",
    "Hoy en… incompleto: idolos con 1/3 piezas de hoy (sello temas-hoy: 2026-12-26)",
    "EN VIVO FÓSIL: en-vivo.json es del 2026-12-25 y se sirve como línea de hoy (2026-12-26) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-26T11:32:10.444399-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-26 — ayer no se sirve como hoy (22 dic)",
    "VIGÍA DURO — frescura-visible:  - ayer: «Santa Claus sí llegó el primer día: la ventana abrió +0.7% y» (2026-12-25) no trae hora de publicación — el lector no puede verificar que se (22 dic)",
    "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-26 07:07 CST (>3 h sin corrida del productor) (22 dic)"
@@ -70,10 +70,8 @@
    "veredicto": "sin-sello-de-finde"
   },
   "rutas_internas": {
-   "muertas": [
-    "posts/2026-12-26-anthropic-nasdaq100-record.html → ../assets/audio/2026-12-26-anthropic-nasdaq100-record.mp3"
-   ],
-   "total_muertas": 1
+   "muertas": [],
+   "total_muertas": 0
   },
   "imagenes_locales": {
    "muertas": [],
@@ -141,7 +139,7 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 11
+   "hora_mx": 12
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
