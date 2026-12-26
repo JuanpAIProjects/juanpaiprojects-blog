@@ -4,17 +4,6 @@ PUERTA UNIVERSAL DE FUENTES (17 dic 2026): toda fuente debida cierra LEÍDA, LE�
 
 | Sello (CST) | Productor | Tema | Estado | Recibo por ruta |
 |---|---|---|---|---|
-| 2026-12-20 15:42 | hoy-en | tecnologia | LEÍDA | google-news: ok (14 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
-| 2026-12-20 15:42 | hoy-en | finanzas | LEÍDA | google-news: ok (8 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
-| 2026-12-20 15:42 | hoy-en | economia | LEÍDA | google-news: ok (16 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
-| 2026-12-20 15:42 | hoy-en | politica | LEÍDA | google-news: ok (11 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
-| 2026-12-20 15:42 | hoy-en | mundo | LEÍDA | google-news: ok (50 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
-| 2026-12-20 15:42 | hoy-en | idolos | LEÍDA | google-news: ok (13 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
-| 2026-12-20 15:42 | hoy-en | finanzas-personales | LEÍDA | banco de la casa: rotación día ordinal 739970, piezas [0, 3, 6] de 10 (sin repetir en el ciclo) |
-| 2026-12-20 15:42 | hoy-en | motivacion | LEÍDA | banco de la casa: rotación día ordinal 739970, piezas [10, 16, 3] de 20 (sin repetir en el ciclo) |
-| 2026-12-20 15:50 | hoy-en | ia | LEÍDA | google-news: ok (20 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
-| 2026-12-20 15:50 | hoy-en | tecnologia | LEÍDA | google-news: ok (14 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
-| 2026-12-20 15:50 | hoy-en | finanzas | LEÍDA | google-news: ok (9 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-20 15:50 | hoy-en | economia | LEÍDA | google-news: ok (17 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-20 15:50 | hoy-en | politica | LEÍDA | google-news: ok (11 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
 | 2026-12-20 15:50 | hoy-en | mundo | LEÍDA | google-news: ok (53 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
@@ -244,5 +233,16 @@ PUERTA UNIVERSAL DE FUENTES (17 dic 2026): toda fuente debida cierra LEÍDA, LE�
 | 2026-12-25 14:31 | hoy-en | finanzas-personales | SIN SEÑAL CON PRUEBA | banco de la casa: 2 piezas leídas de bancos-hoy-en.json (se exigen ≥3) |
 | 2026-12-25 14:31 | hoy-en | motivacion | CERCA DE ROTACIÓN | excluidas 19 sin publicar: Get dopamine from action, See problems as opportunities, Don't optimize your life for other people's approval, Protect what matters most, Learning + applying = growth, Pareto law, Parkinson's law, Easterlin paradox, Make it exist first, then make it great, Build systems that run when motivation dies, Efficiency beats effort, Consistency is the hidden multiplier, Action produces information, Risk is always better than regret, Raise your discomfort threshold daily, Few, but real, Be addicted to progress, Revenue is vanity, profit is sanity, Time is the ultimate currency |
 | 2026-12-25 14:31 | hoy-en | motivacion | SIN SEÑAL CON PRUEBA | banco de la casa: 1 piezas leídas de bancos-hoy-en.json (se exigen ≥3) |
+| 2026-12-25 18:31 | hoy-en | ia | LEÍDA | google-news: error de transporte: "artificial intelligence" OR OpenAI OR A…: HTTP Error 429: Too Many Requests · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-25 18:31 | hoy-en | tecnologia | LEÍDA | google-news: ok (6 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-25 18:31 | hoy-en | finanzas | LEÍDA | google-news: ok (11 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-25 18:31 | hoy-en | economia | LEÍDA | google-news: ok (12 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-25 18:31 | hoy-en | politica | LEÍDA POR ESPEJO | google-news: ok (23 piezas nuevas) · ruta32-dominio: ok (16 piezas nuevas) · ruta33-cnbc: ok (0 piezas del tema en el feed de hoy) |
+| 2026-12-25 18:31 | hoy-en | mundo | LEÍDA | google-news: ok (62 piezas nuevas) · ruta32-dominio: no necesaria (la principal juntó ≥3) · ruta33-cnbc: no necesaria (rutas previas juntaron ≥3) |
+| 2026-12-25 18:31 | hoy-en | idolos | LEÍDA POR ESPEJO | google-news: error de transporte: "Bad Bunny" tour revenue OR Messi deal O…: HTTP Error 429: Too Many Requests · ruta32-dominio: ok (76 piezas nuevas) · ruta33-cnbc: ok (0 piezas del tema en el feed de hoy) |
+| 2026-12-25 18:31 | hoy-en | finanzas-personales | CERCA DE ROTACIÓN | excluidas 8 sin publicar: Opportunity cost, Cash flow, Assets vs liabilities, Behavioral finance, Tax structures, Delayed gratification, Leverage: capital, code, media, Risk vs reward asymmetry |
+| 2026-12-25 18:31 | hoy-en | finanzas-personales | SIN SEÑAL CON PRUEBA | banco de la casa: 2 piezas leídas de bancos-hoy-en.json (se exigen ≥3) |
+| 2026-12-25 18:31 | hoy-en | motivacion | CERCA DE ROTACIÓN | excluidas 19 sin publicar: Get dopamine from action, See problems as opportunities, Don't optimize your life for other people's approval, Protect what matters most, Learning + applying = growth, Pareto law, Parkinson's law, Easterlin paradox, Make it exist first, then make it great, Build systems that run when motivation dies, Efficiency beats effort, Consistency is the hidden multiplier, Action produces information, Risk is always better than regret, Raise your discomfort threshold daily, Few, but real, Be addicted to progress, Revenue is vanity, profit is sanity, Time is the ultimate currency |
+| 2026-12-25 18:31 | hoy-en | motivacion | SIN SEÑAL CON PRUEBA | banco de la casa: 1 piezas leídas de bancos-hoy-en.json (se exigen ≥3) |
 
-- 2026-12-25 14:32 · Ídolos en vivo (producir-idolos.py): Musk=LEÍDA · Messi=LEÍDA · Benito=LEÍDA · espejo Bloomberg Musk: SIN SEÑAL CON PRUEBA: HTTPError: HTTP Error 403: Forbidden
+- 2026-12-25 18:32 · Ídolos en vivo (producir-idolos.py): Musk=LEÍDA · Messi=LEÍDA · Benito=LEÍDA · espejo Bloomberg Musk: SIN SEÑAL CON PRUEBA: HTTPError: HTTP Error 403: Forbidden
