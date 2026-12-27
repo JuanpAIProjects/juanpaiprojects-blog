@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-27T18:41:17Z",
- "hora_mx": "2026-12-27 12:41",
+ "actualizado": "2026-12-27T22:44:42Z",
+ "hora_mx": "2026-12-27 16:44",
  "regla_degradacion": "Dos fallos seguidos: carril 30 baja a 60 y carril 60 queda degradada y nombrada en el tablero.",
  "fuentes": [
   {
    "fuente": "Yahoo Finance (sello de mercados)",
    "carril": "VIVO 5–10 min",
-   "ultima_revision": "2026-12-27T18:41:17Z",
+   "ultima_revision": "2026-12-27T22:44:42Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
+   "ultima_lectura_buena": "2026-12-27T22:44:42Z",
    "ultimo_error": null,
    "muestra": "mercado.json sellado 2026-12-24 12:22 (hora MX)",
    "fallos_seguidos": 0
@@ -17,54 +17,54 @@
   {
    "fuente": "Google News RSS",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T18:41:17Z",
-   "ultimo_estado": "ERROR",
-   "http": 503,
-   "ultima_lectura_buena": "2026-12-27T06:13:59Z",
-   "ultimo_error": "sonda falló (HTTP 503)",
-   "muestra": "12 ítems; primero: Nvidia enfrenta a sus propios clientes mientras su acción cae 41% desde el máximo - Yahoo",
-   "fallos_seguidos": 1
+   "ultima_revision": "2026-12-27T22:44:42Z",
+   "ultimo_estado": "OK",
+   "http": 200,
+   "ultima_lectura_buena": "2026-12-27T22:44:42Z",
+   "ultimo_error": null,
+   "muestra": "9 ítems; primero: Cómo un ataque chino a Taiwán podría afectar a las acciones estadounidenses mientras la Casa Blanca da la alar",
+   "fallos_seguidos": 0
   },
   {
    "fuente": "Google Trends RSS MX",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T18:41:17Z",
+   "ultima_revision": "2026-12-27T22:44:42Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
+   "ultima_lectura_buena": "2026-12-27T22:44:42Z",
    "ultimo_error": null,
-   "muestra": "10 ítems; primero: sunderland afc vs. crystal palace",
+   "muestra": "10 ítems; primero: bennett stirtz",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Google Trends RSS US",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T18:41:17Z",
+   "ultima_revision": "2026-12-27T22:44:42Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
+   "ultima_lectura_buena": "2026-12-27T22:44:42Z",
    "ultimo_error": null,
-   "muestra": "10 ítems; primero: carson beck",
+   "muestra": "10 ítems; primero: cuba donald trump",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Hacker News Algolia",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T18:41:17Z",
+   "ultima_revision": "2026-12-27T22:44:42Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
+   "ultima_lectura_buena": "2026-12-27T22:44:42Z",
    "ultimo_error": null,
-   "muestra": "20 en portada; top: Filling arbitrary shapes with non-overlapping procedural floral patterns (507 pts)",
+   "muestra": "20 en portada; top: Pulling Up the Ladder, Locking Down the Future (705 pts)",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Kalshi",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T18:41:17Z",
+   "ultima_revision": "2026-12-27T22:44:42Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
+   "ultima_lectura_buena": "2026-12-27T22:44:42Z",
    "ultimo_error": null,
    "muestra": "3 eventos de muestra; primero: KXELONMARS-99",
    "fallos_seguidos": 0
@@ -72,10 +72,10 @@
   {
    "fuente": "Polymarket Gamma",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T18:41:17Z",
+   "ultima_revision": "2026-12-27T22:44:42Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
+   "ultima_lectura_buena": "2026-12-27T22:44:42Z",
    "ultimo_error": null,
    "muestra": "3 eventos de muestra; primero: nba-will-the-mavericks-beat-the-grizzlies-by-more-than-5pt5-points-in-their-dece",
    "fallos_seguidos": 0
@@ -83,10 +83,10 @@
   {
    "fuente": "SEC EDGAR",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T18:41:17Z",
+   "ultima_revision": "2026-12-27T22:44:42Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
+   "ultima_lectura_buena": "2026-12-27T22:44:42Z",
    "ultimo_error": null,
    "muestra": "NVIDIA CORP; último filing: 4 del 2026-12-16",
    "fallos_seguidos": 0
