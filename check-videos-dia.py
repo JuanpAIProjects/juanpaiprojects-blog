@@ -20,6 +20,13 @@ Verifica, para la fecha dada (default: hoy, America/Mexico_City):
    de posts.json (video, videoTiktok y videoCover) responden 200 con su
    tipo correcto (video/mp4 · video/mp4 · image/*) y el Content-Length
    de cada MP4 iguala el tamaño del archivo de la fábrica.
+4. SRC DEL REPRODUCTOR (27 dic 2026, RSI del play tachado): el <video> del
+   post del día puede apuntar a OTRO host (video.juanpaiprojects.com) que
+   posts.json no declara — por eso se ejerce EL SRC EXACTO del reproductor
+   en el HTML del post: petición con rango (bytes 0-99) y Content-Type
+   obligado video/*. Un 200/206 con text/html (la página de respaldo de
+   Cloudflare Pages cuando el archivo NO está en el proyecto) = FALLA:
+   iOS pinta ese «video» como reproductor en negro con el play tachado.
 
 Uso: python3 check-videos-dia.py [YYYY-MM-DD] [--factory DIR] [--sin-en-vivo]
 Exit 0 = verde · 1 = FALLÓ (la corrida NO cierra; se reporta ese mismo día).
@@ -118,6 +125,39 @@ def main():
                               f"(status={status}, tipo={ctype})")
             else:
                 print(f"en vivo OK: {cover} · {ctype}")
+
+    if en_vivo:
+        # 4. SRC DEL REPRODUCTOR: ejercer el URL exacto que el post sirve.
+        import re
+        import subprocess
+        from urllib.parse import urljoin
+        post_path = os.path.join(REPO, pieza["url"])
+        srcs = []
+        if os.path.exists(post_path):
+            html = open(post_path, encoding="utf-8", errors="replace").read()
+            for m in re.finditer(r"<(?:video|source)\b[^>]*\bsrc=\"([^\"]+)\"", html):
+                u = urljoin(BASE_URL + pieza["url"], m.group(1))
+                if u not in srcs:
+                    srcs.append(u)
+        if not srcs:
+            fallos.append(f"el post del día no trae <video src> que ejercer: {pieza['url']}")
+        for u in srcs:
+            r = subprocess.run(["curl", "-s", "-o", "/dev/null", "-D", "-",
+                                "-r", "0-99", u], capture_output=True, text=True, timeout=60)
+            heads = r.stdout.replace("\r", "")
+            status = None
+            ctype = None
+            for bloque in heads.split("\n\n"):
+                if " 200 " in bloque.split("\n")[0] or " 206 " in bloque.split("\n")[0]:
+                    status = bloque.split("\n")[0]
+                    for linea in bloque.split("\n"):
+                        if linea.lower().startswith("content-type:"):
+                            ctype = linea.split(":", 1)[1].strip()
+            if not status or not (ctype or "").startswith("video/"):
+                fallos.append(f"SRC DEL REPRODUCTOR no sirve video: {u} "
+                              f"(status={status}, tipo={ctype}) — 200 con text/html = FALLA")
+            else:
+                print(f"en vivo OK: src del reproductor {u} · {ctype} · {status}")
 
     if fallos:
         print(f"FALLÓ — puerta de videos del día {fecha}:")
