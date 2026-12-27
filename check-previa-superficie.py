@@ -24,11 +24,15 @@ reales de estilos.css:
      - el conmutador de idioma EXISTE y carga: botones
        data-lang-btn="es"/"en", assets/js/idioma.js y
        assets/css/idioma.css enlazados fuera de noscript;
-     - audio COHERENTE con posts.json: si la entrada de la pieza
-       declara «audio», la página trae .escuchar con ese MP3 y
-       escuchar.js; si NO lo declara (La Previa: «Sin audio ni
-       video: esta serie no los trae», canon-la-previa PASO 4B),
-       la página no promete ningún reproductor roto.
+     - audio según el diseño vigente: las ediciones de La Previa
+       HASTA el 27 dic 2026 no traen audio (así nacieron); desde el
+       28 dic 2026 la serie trae AUDIO NARRADO obligatorio (va de
+       Juanpa del 27 dic: «Va desde la previa de mañana») — para
+       esas ediciones esta puerta exige audio PRESENTE y sano:
+       posts.json lo declara, la página trae .escuchar con ese MP3
+       y escuchar.js, y en modo --url el MP3 responde 200 en el
+       dominio canónico. Para el resto de piezas rige la coherencia
+       de siempre: declarado ⇔ reproductor, nunca uno sin el otro.
 
 Uso:
   python3 check-previa-superficie.py [--repo RUTA] [--html ARCHIVO]
@@ -149,18 +153,46 @@ def main():
             defectos.append("conmutador de idioma: no carga assets/css/idioma.css")
         if 'data-ajustes-btn' not in html:
             defectos.append("conmutador de idioma: falta el botón de ajustes que abre su panel")
-        # C3. Audio coherente con posts.json (solo local: el servido se
-        # cruza contra el posts.json del repo, que es el mismo árbol)
+        # C3. Audio contra posts.json (el servido se cruza contra el
+        # posts.json del repo, que es el mismo árbol)
         slug = re.search(r'(posts/[^"/]+\.html)', origen or '')
         audio_decl = None
+        fecha_pieza = None
         pj = os.path.join(a.repo, 'posts.json')
         if slug and os.path.exists(pj):
             for e in json.load(open(pj, encoding='utf-8')):
                 if e.get('url') == slug.group(1):
                     audio_decl = e.get('audio')
+                    fecha_pieza = e.get('fecha')
                     break
+        if not fecha_pieza and slug:
+            m_f = re.search(r'(\d{4}-\d{2}-\d{2})', slug.group(1))
+            fecha_pieza = m_f.group(1) if m_f else None
         tiene_player = 'class="escuchar"' in html and '.mp3' in html
-        if audio_decl:
+        es_previa = bool(slug) and 'la-previa' in slug.group(1)
+        # Desde el 28 dic 2026 La Previa trae audio narrado obligatorio
+        # (va de Juanpa del 27 dic): sin audio o con audio roto, FALLA.
+        obligatoria = es_previa and bool(fecha_pieza) and fecha_pieza >= '2026-12-28'
+        if obligatoria:
+            if not audio_decl:
+                defectos.append(f"AUDIO NARRADO OBLIGATORIO (desde el 28 dic 2026): posts.json no declara audio para esta edición de La Previa — la edición no cierra sin su «Escuchar esta pieza»")
+            else:
+                if not tiene_player or audio_decl.split('/')[-1] not in html:
+                    defectos.append(f"audio declarado ({audio_decl}) pero la página no trae el reproductor .escuchar apuntando a ese MP3")
+                if 'assets/js/escuchar.js' not in html:
+                    defectos.append("audio narrado presente pero la página no carga assets/js/escuchar.js")
+                if a.url:
+                    import subprocess
+                    base = a.url.split('/posts/')[0]
+                    r = subprocess.run(['curl', '-s', '-o', '/dev/null', '-w', '%{http_code}',
+                                        f"{base}/{audio_decl}"], capture_output=True, text=True, timeout=60)
+                    if r.stdout.strip() != '200':
+                        defectos.append(f"el MP3 declarado no responde 200 en el dominio canónico: {base}/{audio_decl} -> {r.stdout.strip()}")
+                    else:
+                        print(f"  [ok ] audio: MP3 servido responde 200 ({audio_decl})")
+                if not any('audio' in d or 'AUDIO' in d for d in defectos):
+                    print(f"  [ok ] audio: edición de La Previa con audio narrado presente y coherente ({audio_decl})")
+        elif audio_decl:
             if not tiene_player:
                 defectos.append(f"audio declarado en posts.json ({audio_decl}) pero la página no trae reproductor .escuchar con ese MP3")
             if 'assets/js/escuchar.js' not in html:
@@ -169,7 +201,7 @@ def main():
             if tiene_player:
                 defectos.append("la página trae reproductor de audio pero posts.json no declara audio para esta pieza (promesa rota)")
             else:
-                print("  [ok ] audio: posts.json no declara audio para esta pieza y la página no promete reproductor (coherente; La Previa no trae audio por diseño)")
+                print("  [ok ] audio: posts.json no declara audio para esta pieza y la página no promete reproductor (coherente con su diseño)")
         print(f"  [ok ] idioma: botones es/en + idioma.js + idioma.css presentes en {origen}" if not any('idioma' in d for d in defectos) else "")
 
     if defectos:
