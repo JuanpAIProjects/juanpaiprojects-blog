@@ -284,6 +284,34 @@ _bloque620 = _bloque620[:_bloque620.find("@media (min-width")] if "@media (min-w
 if "hojeo-ind" in (leer("index.html") or ""):
     if not re.search(r"\.hojeo-puntos\s*\{[^}]*display:\s*none", _bloque620):
         critico("portada", "hojeo", "la pastilla del hojeo no esconde los puntos a ≤620: no cabe y el contador se parte")
+    # ORDEN DE CASCADA DE LA PASTILLA (27 dic 2026, captura de Juanpa:
+    # la flecha de avance caía a una segunda fila centrada bajo los
+    # puntos). La regla ≤620 de los puntos EXISTÍA desde D9 pero
+    # quedó ANTES de la regla base .hojeo-puntos{display:inline-flex}
+    # y la cascada la apagaba — esta puerta vieja medía existencia,
+    # no gobierno. Se exige la regla que GOBIERNA (la última), como
+    # ya hace la tabla D9 más abajo: (a) el último display de
+    # .hojeo-puntos del archivo es el none de ≤620, posterior a la
+    # base inline-flex; (b) el último flex-wrap ≤620 de .hojeo-ind
+    # es nowrap, posterior al wrap de la NOVENA VUELTA; (c) el
+    # markup de la pastilla trae íntegros flechas, contador y puntos.
+    _sc = sin_comentarios(_css_est)
+    def _ultima(patron):
+        _ps = [m.start() for m in re.finditer(patron, _sc)]
+        return _ps[-1] if _ps else -1
+    _p_base = _ultima(r"\.hojeo-puntos\s*\{[^}]*display:\s*inline-flex")
+    _p_none = _ultima(r"\.hojeo-puntos\s*\{[^}]*display:\s*none")
+    if not (_p_none > _p_base >= 0):
+        critico("portada", "hojeo-cascada", "la regla que esconde los puntos del hojeo a ≤620 no GOBIERNA: quedó antes de la base display:inline-flex y la cascada la apaga — los puntos se pintan a 390, la pastilla no cabe y una flecha cae a otra fila (falla del 27 dic 2026)")
+    _p_wrap = _ultima(r"\.hojeo-ind\s*\{[^}]*flex-wrap:\s*wrap")
+    _p_nowrap = _ultima(r"\.hojeo-ind\s*\{[^}]*flex-wrap:\s*nowrap")
+    if not (_p_nowrap > _p_wrap >= 0):
+        critico("portada", "hojeo-cascada", "la pastilla del hojeo no cierra en nowrap a ≤620 tras el wrap heredado: si algo no cabe, una flecha envuelve a una segunda fila en vez de quedar la fila íntegra (falla del 27 dic 2026)")
+    _idx = leer("index.html") or ""
+    _m_ind = re.search(r'<div class="hojeo-ind">(.*?)</div>', _idx, re.S)
+    _ind = _m_ind.group(1) if _m_ind else ""
+    if not all(s in _ind for s in ('id="hojeo-ant"', 'id="hojeo-sig"', "hojeo-txt", "hojeo-puntos")):
+        critico("portada", "hojeo", "la pastilla del hojeo perdió una pieza en el markup (flecha anterior, flecha siguiente, contador o puntos): el control debe pintarse íntegro en cualquier ancho")
     # La regla que GOBIERNA es la ÚLTIMA del archivo (la cascada se
     # perdió una vez por medir la primera): se exige que tras la
     # regla .dt-etq con ellipsis exista una regla ≤620 posterior

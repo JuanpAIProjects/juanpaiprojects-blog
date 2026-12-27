@@ -4495,3 +4495,27 @@ html[data-tema="oscuro"] .articulo a.boton-solido:hover,html[data-tema="oscuro"]
 .articulo .previa-tira strong,.previa-tira strong{color:#EFE6D5}
 .articulo .previa-tira h3,.previa-tira h3{color:#EFE6D5}
 .articulo .post-banda p{color:#EFE6D5}
+
+/* ================================================================
+   PASTILLA DEL HOJEO ÍNTEGRA A ≤620 (27 dic 2026, cazado por Juanpa
+   en su iPhone: la flecha de avance caía a una segunda fila,
+   centrada bajo los puntos). Causa raíz: ORDEN DE CASCADA. La
+   regla ≤620 que esconde los puntos (D9) quedó ANTES de la regla
+   base .hojeo-puntos{display:inline-flex}: a igual especificidad
+   gana la última del archivo, así que los puntos SÍ se pintaban
+   en el teléfono (10 puntos ≈ 325 px) y, con el flex-wrap:wrap de
+   la NOVENA VUELTA, la cápsula no cabía (≈471 px) y la flecha de
+   avance envolvía a una segunda fila. La puerta vieja de
+   check-movil medía que la regla EXISTÍA, no que GOBERNARA.
+   Esta guarda va AL FINAL del archivo a propósito — es la última
+   palabra de la cascada a ≤620: puntos fuera (quedan flecha +
+   contador, lo que se toca), fila en nowrap, texto y flechas
+   flex:none. Fila resultante ≈ 267 px: cabe a 390 y a 320.
+   Puerta: check-movil.py (orden de cascada del hojeo) y
+   check_formato_hojeo en qc-visible.py. */
+@media (max-width: 620px) {
+  .hojeo-ind { flex-wrap: nowrap; }
+  .hojeo-puntos { display: none; }
+  .hojeo-txt { flex: none; white-space: nowrap; }
+  .hojeo-flecha { flex: none; }
+}
