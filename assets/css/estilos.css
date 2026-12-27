@@ -4457,3 +4457,41 @@ main > .sig-paso { width: min(var(--ancho), 100% - 3rem); margin-inline: auto; }
 @media (max-width: 620px) {
   main > .sig-paso { width: calc(100% - 2.2rem); }
 }
+
+/* ================================================================
+   SUPERFICIE DEL ARTÍCULO — GUARDAS DE ESPECIFICIDAD (27 dic 2026,
+   cazado por Juanpa en su iPhone sobre La Previa de hoy).
+   Causa raíz ÚNICA de las dos fallas visibles de esa página:
+   `.articulo a{color:var(--verde)}` (0,1,1) le ganaba a
+   `.boton-solido{color:#FFF8EC}` (0,1,0) → el botón del examen era
+   verde sobre verde = 1.00:1, cápsula vacía; y `.articulo p`
+   (0,1,1) le ganaba al color heredado de `.previa-tira` → el cuerpo
+   de la tarjeta oscura era #33555F sobre #00343F = 1.67:1 en claro
+   (su enlace, 2.06:1). Las demás tarjetas oscuras (.cta-post,
+   .suscripcion, .paper-cta, .post-banda) ya traían overrides de
+   descendiente; .previa-tira y los botones <a> dentro del artículo
+   eran los únicos sin guarda. Ratios de esta guarda, por fórmula
+   WCAG: crema #FFF8EC sobre verde claro #1D6A4A = 6.19:1; sobre
+   verde-oscuro hover #144E35 = 9.16:1; #052A1E sobre verde oscuro
+   #63D199 = 8.19:1 y sobre su hover #4FBF85 = 6.73:1;
+   --sobre-tinta #C9D8CE sobre tinta #00343F = 9.08:1 y sobre
+   #0B3A45 (oscuro) = 8.32:1; enlace #7BDCA9 sobre #00343F = 8.10:1
+   y sobre #0B3A45 = 7.42:1; crema #EFE6D5 sobre ambos fondos
+   oscuros ≥ 9.94:1. Todo ≥ 4.5:1. Puerta: check-previa-superficie.py
+   en la raíz del repo + check_superficie_articulo en qc-visible.py. */
+.articulo a.boton-solido,a.boton-solido{color:#FFF8EC}
+.articulo a.boton-solido:hover,a.boton-solido:hover{color:#FFF8EC}
+html[data-tema="oscuro"] .articulo a.boton-solido,html[data-tema="oscuro"] a.boton-solido{color:#052A1E}
+html[data-tema="oscuro"] .articulo a.boton-solido:hover,html[data-tema="oscuro"] a.boton-solido:hover{color:#052A1E}
+@media (prefers-color-scheme:dark){
+  .articulo a.boton-solido,a.boton-solido{color:#052A1E}
+  html[data-tema="claro"] .articulo a.boton-solido,html[data-tema="claro"] a.boton-solido{color:#FFF8EC}
+  html[data-tema="claro"] .articulo a.boton-solido:hover,html[data-tema="claro"] a.boton-solido:hover{color:#FFF8EC}
+}
+.articulo a.boton-claro{color:#EFE6D5}
+.articulo a.boton-claro:hover{background:#EFE6D5;color:#00343F}
+.articulo .previa-tira p,.previa-tira p{color:var(--sobre-tinta)}
+.articulo .previa-tira a,.previa-tira a{color:#7BDCA9}
+.articulo .previa-tira strong,.previa-tira strong{color:#EFE6D5}
+.articulo .previa-tira h3,.previa-tira h3{color:#EFE6D5}
+.articulo .post-banda p{color:#EFE6D5}
