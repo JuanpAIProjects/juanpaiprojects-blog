@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-26T18:41:39.575565-06:00",
- "hoy": "2026-12-26",
+ "actualizado": "2026-12-27T00:41:18.909312-06:00",
+ "hoy": "2026-12-27",
  "superficies": {
   "en-vivo": {
    "estado": "FALLO",
    "fecha": "2026-12-25",
-   "detalle": "check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-26 — ayer no se sirve como hoy"
+   "detalle": "check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-27 — ayer no se sirve como hoy"
   },
   "hoy-en": {
    "estado": "OK",
-   "fecha": "2026-12-26"
+   "fecha": "2026-12-27"
   },
   "ultima-hora": {
    "estado": "AVISO",
@@ -17,29 +17,18 @@
    "detalle": "sin breaking de hoy; el último es del 2026-12-17 y los pintores no lo pintan (guarda por fecha); si hubiera uno de hoy, pasaría la vara de temas"
   },
   "heroe-cita": {
-   "estado": "OK",
+   "estado": "AVISO",
    "fecha": "2026-12-26",
-   "detalle": "La Previa de hoy no encabeza con una cita con hora"
+   "detalle": "previa-hoy.json no es de hoy; el pintor no lo presenta como héroe de hoy"
   },
   "frescura-visible": {
    "estado": "FALLO",
-   "fecha": "2026-12-26",
-   "detalle": " - ayer: «Santa Claus sí llegó el primer día: la ventana abrió +0.7% y» (2026-12-25) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: las minutas de la Fed mandan en la últ» (2026-12-25) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - movedores: el destacado de Mercados Hoy es RLAY pero el #1 de la lista es MSTR — deben ser el mismo (misma fuente, mismo dataset) ·  - movedores: el destacado RLAY no trae p"
+   "fecha": "2026-12-27",
+   "detalle": " - ayer: «Antes de la apertura: el acta de la Fed abre la última seman» (2026-12-26) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El hombre más rico de Babilonia: la moneda de cada diez» (2026-12-26) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - movedores: el destacado de Mercados Hoy es RLAY pero el #1 de la lista es MSTR — deben ser el mismo (misma fuente, mismo dataset) ·  - movedores: el destacado RLAY no trae porqué"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 1,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria",
-     "puebla::ent:volkswagen",
-     "ent:volkswagen",
-     "mumbai::tecnologia-ia"
-    ],
-    "fuentes_sin_rendimiento": []
-   }
+   "estado": "FALLO",
+   "detalle": "radar/indice.json no es de hoy: 2026-12-26"
   },
   "workflows": {
    "estado": "OK"
@@ -47,17 +36,18 @@
  },
  "fallos": [
   "en-vivo",
-  "frescura-visible"
+  "frescura-visible",
+  "mi-radar"
  ],
  "acciones": [
   "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)",
   "despacho de Mercados vivos por frescura-visible (HTTP 204)"
  ],
  "despachos": {
-  "en-vivo": "2026-12-26T18:41:39.575565-06:00",
+  "en-vivo": "2026-12-27T00:41:18.909312-06:00",
   "hoy-en": "2026-12-24T00:31:04.075179-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
   "mi-radar": "2026-12-26T11:32:10.444399-06:00",
-  "mercados": "2026-12-26T18:41:39.575565-06:00"
+  "mercados": "2026-12-27T00:41:18.909312-06:00"
  }
 }
