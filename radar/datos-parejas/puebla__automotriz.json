@@ -18,10 +18,21 @@
   "nombre_en": "Automotive"
  },
  "entidad": null,
- "generado": "2026-12-27 07:21 CST",
+ "generado": "2026-12-27 12:53 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPd0RYbThyMHVSU2ZqMzVjSWpWaHB0UE51YUpva2JYcldsSkt3RmtYSlVGTHpIX1c1dEc4T1dfRldlWGF1amRxVHFfSzlkZkhIekNGUnloYTBhdTVJcm1TZTZtLWEyXzM2QXBHTEg1cTlUbEdveW5OYm56ZDRONm5Bd285Z1pVeFRC?oc=5",
+    "fuente": "La Jornada de Oriente",
+    "dominio": "lajornadadeoriente.com.mx",
+    "fecha": "2026-12-27",
+    "hora": "08:00",
+    "bajada": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos La Jornada de Oriente",
+    "titulo_en": "Auto parts theft increases by 1.21%; five municipalities account for 95.1% of cases"
+   }
+  ],
   "semana": [
    {
     "titulo": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas - El Sol de Puebla",
@@ -31,17 +42,7 @@
     "fecha": "2026-12-23",
     "hora": "20:45",
     "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas - El Sol de Puebla El Sol de México",
-    "titulo_en": "Puebla decreases its exports by 16.19%; automotive branch concentrates losses - El Sol de Puebla"
-   },
-   {
-    "titulo": "Tres robos de autopartes en las últimas 24 horas en la capital poblana",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOWDdHNjVidDdGclhubFFUT1RrclVJUFQzckQ4ZG52anNMamFMTjNoaUVPbFhrZ1NsazA5UjlteHo4M2ZDVE9tQWZ6d2Y3a3I4VkY1NHNTWUxpM3ltVzBSNHh2X2xqaTR1djBXTmNjS2plOTJGUGJOMmozYjFsR0VhSFhUVXM2UkZMZTduUDBUaDZFYzdSblBqb0Q1RVZxM3Z0OVB6dEM0QmxTeW5FOEdra1l1Q1YtcXhrbHc?oc=5",
-    "fuente": "El Sol de México",
-    "dominio": "oem.com.mx",
-    "fecha": "2026-12-23",
-    "hora": "18:02",
-    "bajada": "Tres robos de autopartes en las últimas 24 horas en la capital poblana El Sol de México",
-    "titulo_en": "Three thefts of auto parts in the last 24 hours in the capital of Puebla"
+    "titulo_en": "Puebla sees a 16.19% drop in exports; the automotive sector accounts for the losses - El Sol de Puebla"
    }
   ],
   "mes": [
@@ -52,8 +53,7 @@
     "dominio": "oem.com.mx",
     "fecha": "2026-12-07",
     "hora": "02:00",
-    "bajada": "Industria automotriz mexicana pronuncia sus caídas previo al cierre de año El Sol de México",
-    "titulo_en": "Mexican automotive industry declines before the end of the year"
+    "bajada": "Industria automotriz mexicana pronuncia sus caídas previo al cierre de año El Sol de México"
    },
    {
     "titulo": "Se consultará a expertos para que Puebla ya no dependa del sector automotriz: CCE",
@@ -62,19 +62,18 @@
     "dominio": "milenio.com",
     "fecha": "2026-11-29",
     "hora": "02:00",
-    "bajada": "Se consultará a expertos para que Puebla ya no dependa del sector automotriz: CCE MILENIO",
-    "titulo_en": "Experts will be consulted so that Puebla no longer depends on the automotive sector: CCE"
+    "bajada": "Se consultará a expertos para que Puebla ya no dependa del sector automotriz: CCE MILENIO"
    }
   ]
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla (automotriz OR autopartes OR armadora OR planta de autos OR vehículos eléctricos OR automóvil)",
-  "items_leidos": 105,
+  "items_leidos": 111,
   "errores": [],
   "ronda_sitios": 3,
   "minimos": {
-   "hoy": 0,
-   "semana": 2,
+   "hoy": 1,
+   "semana": 1,
    "mes": 2
   },
   "edicion": "es-419/MX/MX:es-419",
