@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T08:03:54.817313-06:00",
+ "actualizado": "2026-12-27T12:52:20.337062-06:00",
  "hoy": "2026-12-27",
  "superficies": {
   "en-vivo": {
@@ -27,19 +27,8 @@
    "detalle": " - ayer: «Antes de la apertura: el acta de la Fed abre la última seman» (2026-12-26) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El hombre más rico de Babilonia: la moneda de cada diez» (2026-12-26) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - movedores: el destacado de Mercados Hoy es RLAY pero el #1 de la lista es MSTR — deben ser el mismo (misma fuente, mismo dataset) ·  - movedores: el destacado RLAY no trae porqué"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 1,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria",
-     "puebla::ent:volkswagen",
-     "mumbai::tecnologia-ia",
-     "ent:tata"
-    ],
-    "fuentes_sin_rendimiento": []
-   }
+   "estado": "FALLO",
+   "detalle": "radar-salud vencida: 2026-12-27 07:21 CST (>3 h sin corrida del productor)"
   },
   "workflows": {
    "estado": "OK"
@@ -47,17 +36,19 @@
  },
  "fallos": [
   "en-vivo",
-  "frescura-visible"
+  "frescura-visible",
+  "mi-radar"
  ],
  "acciones": [
   "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)",
-  "despacho de Mercados vivos por frescura-visible (HTTP 204)"
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)",
+  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
  ],
  "despachos": {
-  "en-vivo": "2026-12-27T08:03:54.817313-06:00",
+  "en-vivo": "2026-12-27T12:52:20.337062-06:00",
   "hoy-en": "2026-12-24T00:31:04.075179-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
-  "mi-radar": "2026-12-27T06:46:01.119752-06:00",
-  "mercados": "2026-12-27T08:03:54.817313-06:00"
+  "mi-radar": "2026-12-27T12:52:20.337062-06:00",
+  "mercados": "2026-12-27T12:52:20.337062-06:00"
  }
 }
