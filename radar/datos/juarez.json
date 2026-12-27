@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Chihuahua"
  },
- "generado": "2026-12-27 06:46 CST",
+ "generado": "2026-12-27 07:21 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Casi al doble, envíos por tierra",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdFVrNEZRNU9xek9rbzczaHBQR2lvT0liVHlGcTJwMVJzRFhaQUJ2YnRrVlotUWlxd29CQ2E4TnJQbWN2d1liT0RPd3I0d0hncVl0WVp1b0tWcVJRYllUMWpnbWtsWlc2VmtmZ2tKNzVlNEhjNFFGUTBiTXVCTlQ0UEtfRVdDaDMybXM00gGQAUFVX3lxTE1WMm9qeU00dTJQakdHRTJITGZ3YVE5RkY3NFRIaFRhdFNXUHAxRms0Y29TdHhTcVJwUTE2WEhQbHlyRzN1RXY1MXpudnFoczIwcHFtclJ1ekhaVFM0V2d5aGRaQTFUZzZSaTJUa2l6OEY1WkVxSElqbFlldWFPQUdMczJIOHpvY19IV2ctaDdpSw?oc=5",
+    "fuente": "El Diario",
+    "dominio": "diario.mx",
+    "fecha": "2026-12-27",
+    "hora": "06:00",
+    "bajada": "Casi al doble, envíos por tierra El Diario",
+    "titulo_en": "Almost doubled, ground shipments"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima en Ciudad Juárez: domingo 27 de diciembre con temperaturas frías y cielo despejado",
@@ -87,12 +98,11 @@
  },
  "intento": {
   "consulta": "\"Ciudad Juárez\" Chihuahua",
-  "items_leidos": 123,
+  "items_leidos": 116,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 3,
    "mes": 4
   }

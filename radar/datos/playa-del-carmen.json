@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Quintana Roo"
  },
- "generado": "2026-12-27 06:46 CST",
+ "generado": "2026-12-27 07:21 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Lluvias en Quintana Roo fuertes por el frente frío 15",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPRU9LNW85VHlLVnhEX2xxaC1feld5eUk2cWx4WGljODFvR0diUGVwbnNYbUlfMGNwZVVScldKMzJVd2V3TzM2cFFEUlBYd3hpQUVMSUVvRHBSQWw2REQtbk9TYnl4SHBQRUtCcEN3WWtOU3YtcjFIeXRZRGhDQ3hHZmp4Y3NFQWtzdGc3UVB4UEg?oc=5",
+    "fuente": "Quintana Roo Hoy",
+    "dominio": "quintanaroohoy.com",
+    "fecha": "2026-12-27",
+    "hora": "07:10",
+    "bajada": "Lluvias en Quintana Roo fuertes por el frente frío 15 Quintana Roo Hoy",
+    "titulo_en": "Heavy rains in Quintana Roo due to cold front 15"
+   }
+  ],
   "semana": [
    {
     "titulo": "Lluvias exhiben problemas de drenaje pluvial y colapsan vialidades en Playa del Carmen",
@@ -22,16 +33,6 @@
     "titulo_en": "Rains show storm drainage problems and collapse roads in Playa del Carmen"
    },
    {
-    "titulo": "Frente frío 14 golpeará Quintana Roo con lluvias y fuertes vientos",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPbGNSSEhOUzc0ZmtCS0twQ2lqSzBkaDBfZDNVUDR5YTViam5iZFhrYzBJYzZPMEtodVA5ZEZjcUxwMVR2dlJkekpTN0NpSmprZm1MSGZTajZ5RHRKLTZPeEo2aEVCamZfeThXVjNCbEo5Ql9ISm1vU2prWUtvV3Bna2FVQzMwTFltNl9BMjRCUDM4c0kxc1N5cFYtVTB5N21Jd2c?oc=5",
-    "fuente": "Quintana Roo Hoy",
-    "dominio": "quintanaroohoy.com",
-    "fecha": "2026-12-25",
-    "hora": "10:23",
-    "bajada": "Frente frío 14 golpeará Quintana Roo con lluvias y fuertes vientos Quintana Roo Hoy",
-    "titulo_en": "Cold front 14 will hit Quintana Roo with rain and strong winds"
-   },
-   {
     "titulo": "Clima en Cancún hoy: rachas de 90 km/h y oleaje de 4.5 m",
     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNS21VVHdNZUlraDJQWDhTVE9IelR1S0hyS3FlMk0wWGs1Qlp2eU5YdnMtc1FmMG15WTVqUDFnN1NfaVhhWkw1RFJTSi03SUREQzFBMDZZeUlUeDN4VE95dTZuU0Vud29iU1pqZzdfT1FIQk13OVVmU05mVTlqRm9XRldsSUl6SnN4SXpiTQ?oc=5",
     "fuente": "Palco Noticias",
@@ -40,6 +41,16 @@
     "hora": "06:54",
     "bajada": "Clima en Cancún hoy: rachas de 90 km/h y oleaje de 4.5 m Palco Noticias",
     "titulo_en": "Weather in Cancun today: gusts of 90 km/h and waves of 4.5 m"
+   },
+   {
+    "titulo": "Vigilan llegadas del sur por virus zika",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPMDRfcjZLNHBLV0YycnlCd1NJeGd6WnV3a3IyRE9NMEhqeHNGSGJ2Wi1fMjdxX09BVzlUMERBazVQT21JdDl5RUlPLTV5VFlGakMtaGtRZDZPUVQxVjdELXFGNjZrdFBuTEItODM4ZjBOdGtBWjhJRDliaHYxV2J2d1Q3QzVQQ1k?oc=5",
+    "fuente": "Quintana Roo Hoy",
+    "dominio": "quintanaroohoy.com",
+    "fecha": "2026-12-24",
+    "hora": "02:00",
+    "bajada": "Vigilan llegadas del sur por virus zika Quintana Roo Hoy",
+    "titulo_en": "Arrivals from the south are monitored for Zika virus"
    },
    {
     "titulo": "Punta Esmeralda reabrirá mañana su acceso público tras retrasos por condiciones climáticas",
@@ -97,12 +108,11 @@
  },
  "intento": {
   "consulta": "\"Playa del Carmen\" Quintana Roo",
-  "items_leidos": 130,
+  "items_leidos": 97,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 3
   }
