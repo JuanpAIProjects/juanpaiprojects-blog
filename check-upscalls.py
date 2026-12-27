@@ -3,19 +3,36 @@
 
 Verifica SOBRE LO SERVIDO (dominio canónico) que las piezas del día
 llevan su upscall asignado por el sistema (doc 316, canon-post-auto
-§DIETA-2026-12-24.15):
+§DIETA-2026-12-24.15) — y que la capa entera cumple la vara de Juanpa
+(27 dic 2026): orgánico, discreto, sin forzar, sin cringe, SOLO
+CUANDO APLICA. Tres desenlaces legítimos para el puente del día:
+  (i)   asignado por rotación/regla y presente = PASA;
+  (ii)  ausencia SILENCIOSA (tocaba y no está, sin asiento) = FALLA;
+  (iii) ausencia DECIDIDA con asiento válido «PUENTE DEL DÍA:
+        NO APLICA — <causa concreta>» = PASA con aviso.
+Y caza el FORCE: más de un upscall por pieza, puente en breaking
+o asiento NO APLICA contradicho por la pieza = FALLA.
+Chequeos:
   (a) tarjeta del examen («Pide tu examen» → /analisis) en La Previa
       de hoy + captura de suscripción en La Previa y en la portada;
   (b) puente del día en el post del día: destino según rotación por
-      día de semana, máximo UNO, con enlace vivo (200) y el contenido
-      nombrado presente en el destino;
+      día de semana (o el destino asentado, p. ej. MI RADAR cuando
+      la pieza encaja con lugares/local), máximo UNO, con enlace
+      vivo (200) y el contenido nombrado presente en el destino;
   (c) asiento «## Puentes» del archivo de publicaciones del día
       (PUENTE DEL DÍA / NOTA VIAJA / METACOGNICIÓN el domingo) cuando
       el archivo ya existe — si aún no existe, AVISO (la corrida del
       día no ha cerrado), no silencio;
-  (d) cero puentes en piezas breaking de hoy.
-Modo fixture: --html-file F --destino CASA ejerce (b) sobre un HTML
-local (la doble cara de la puerta: sin puente FALLA, con puente PASA).
+  (d) cero puentes en piezas breaking de hoy;
+  (e) MI RADAR como destino: bloque fijo del correo de La Previa
+      presente en la edición local del día (el envío dentro de
+      Brevo no se lee: NO VERIFICABLE EN VIVO, se dice) y el correo
+      «Tu radar de hoy» como portadora con SU upscall único
+      (examen → /analisis, exactamente uno en su plantilla).
+Modo fixture: --html-file F --destino CASA [--asiento-file F]
+ejerce (b) sobre un HTML local (tres caras: con puente PASA, sin
+puente y sin asiento FALLA, sin puente con asiento NO APLICA PASA;
+con --destino "MI RADAR": con gancho PASA, sin gancho FALLA).
 Salida: líneas OK/AVISO/FALLA; código 1 si hay alguna FALLA.
 Sin llaves; solo lectura; un 429 detiene la sonda de esa pasada.
 """
@@ -37,8 +54,30 @@ DESTINOS = {
     "JUANPOPERA": (["/opera"], ["don rosendo", "juanpopera"]),
     "JUANPUNIVERSO": (["/universo"], ["ídolos en vivo", "idolos en vivo", "juanpuniverso"]),
     "JUANPERIODICO": (["/posts/"], ["hoy en", "post del día", "post del dia", "juanperiodico"]),
+    # Destino transversal (27 dic 2026): NO entra a la rotación de
+    # casas; es elegible como puente del día SOLO cuando la pieza
+    # encaja (lugares, noticias locales, agenda, personalización) y
+    # queda asentado «→ MI RADAR». Su gancho: «elige tus 3 lugares
+    # y tu radar te llega solo».
+    "MI RADAR": (["/mi-radar"], ["elige tus 3 lugares", "tu radar te llega solo", "mi radar"]),
 }
-ORDEN = ["JUANPANALISIS", "JUANPINGENIO", "JUANPOPERA", "JUANPUNIVERSO", "JUANPERIODICO"]
+ORDEN = ["JUANPANALISIS", "JUANPINGENIO", "JUANPOPERA", "JUANPUNIVERSO", "JUANPERIODICO", "MI RADAR"]
+
+def asiento_puente(pub_path):
+    """Lee el asiento ## Puentes del día: devuelve (no_aplica_causa,
+    destino_asentado). NO APLICA válido exige causa concreta tras el
+    guion largo (≥10 caracteres); sin causa, no es asiento válido."""
+    if not pub_path.exists():
+        return None, None
+    txt = pub_path.read_text(encoding="utf-8", errors="replace")
+    m = re.search(r"PUENTE DEL DÍA:\s*NO APLICA\s*[—–-]\s*(.{10,})", txt)
+    no_aplica = m.group(1).strip() if m else None
+    destino_asentado = None
+    if not no_aplica:
+        m2 = re.search(r"PUENTE DEL DÍA:[^\n]*→\s*(MI RADAR|JUANP[A-Z]+)", txt)
+        if m2:
+            destino_asentado = m2.group(1)
+    return no_aplica, destino_asentado
 
 fallas, avisos = [], []
 def ok(m): print("OK    " + m)
@@ -100,7 +139,10 @@ def main():
     ap.add_argument("--fecha", default=None, help="AAAA-MM-DD (default: hoy MX)")
     ap.add_argument("--html-file", default=None, help="modo fixture: HTML local")
     ap.add_argument("--destino", default=None, help="modo fixture: casa destino esperada")
+    ap.add_argument("--asiento-file", default=None, help="modo fixture: archivo de asiento con la línea PUENTE DEL DÍA")
     ap.add_argument("--pub-dir", default=str(Path.home() / "workspace/goals/juanpaverse-proyectos-e-ingresos/hidden_files"))
+    ap.add_argument("--newsletter-dir", default=str(Path.home() / "workspace/goals/juanpaverse-proyectos-e-ingresos/hidden_files/newsletter"))
+    ap.add_argument("--radar-mail-file", default=str(Path.home() / "workspace/mi-radar-correo/enviar-radar.py"))
     a = ap.parse_args()
     fecha = a.fecha or datetime.now(MX).strftime("%Y-%m-%d")
     dia = datetime.strptime(fecha, "%Y-%m-%d").date()
@@ -108,7 +150,20 @@ def main():
 
     if a.html_file:
         html = Path(a.html_file).read_text(encoding="utf-8", errors="replace")
-        check_puente(html, destino, f"fixture {Path(a.html_file).name}")
+        etiqueta = f"fixture {Path(a.html_file).name}"
+        no_aplica = None
+        if a.asiento_file:
+            no_aplica, _da = asiento_puente(Path(a.asiento_file))
+        enc = puentes_en(cuerpo_articulo(html))
+        if len(enc) > 1:
+            falla(f"{etiqueta}: más de un puente en el cuerpo ({', '.join(enc)}); el sistema manda máximo 1 — eso es FORCE")
+        elif no_aplica:
+            if enc:
+                falla(f"{etiqueta}: el asiento dice NO APLICA pero la pieza lleva puente a {enc[0]} — asiento y pieza se contradicen")
+            else:
+                ok(f"{etiqueta}: ausencia DECIDIDA con asiento NO APLICA válido (causa: {no_aplica[:60]}) — desenlace legítimo")
+        else:
+            check_puente(html, destino, etiqueta)
         print(f"RESULTADO: {'FALLA' if fallas else 'PASA'}")
         return 1 if fallas else 0
 
@@ -152,6 +207,11 @@ def main():
     except Exception as e:
         falla(f"portada sin señal con prueba: {e}")
 
+    # asiento del día (se lee antes: define NO APLICA / destino asentado)
+    pub = Path(a.pub_dir) / f"publicaciones-{fecha}.md"
+    no_aplica, destino_asentado = asiento_puente(pub)
+    destino_efectivo = destino_asentado or destino
+
     # (b) puente del día en el post del día
     if posts_dia:
         p = posts_dia[0]
@@ -159,28 +219,40 @@ def main():
         if st != 200:
             falla(f"post del día {p['url']} no responde 200 ({st})")
         else:
-            check_puente(html, destino, f"post del día {p['url']}")
-            # aterrizaje del puente: destino 200 + contenido nombrado
-            rutas, palabras = DESTINOS[destino]
-            try:
-                st2, dest_html = fetch(base + rutas[0] + "?nc=upscalls")
-                if st2 == 200 and any(pal in dest_html.lower() for pal in palabras):
-                    ok(f"aterrizaje del puente: {rutas[0]} responde 200 con el contenido nombrado")
+            cuerpo = cuerpo_articulo(html)
+            enc = puentes_en(cuerpo)
+            if len(enc) > 1:
+                falla(f"post del día {p['url']}: más de un puente en el cuerpo ({', '.join(enc)}); máximo 1 — eso es FORCE")
+            elif no_aplica:
+                if enc:
+                    falla(f"post del día {p['url']}: el asiento dice NO APLICA pero la pieza lleva puente a {enc[0]} — asiento y pieza se contradicen")
                 else:
-                    falla(f"aterrizaje del puente: {rutas[0]} status={st2} o sin el contenido nombrado")
-            except Exception as e:
-                falla(f"aterrizaje del puente sin señal con prueba: {e}")
+                    aviso(f"post del día {p['url']}: puente del día NO APLICA decidido y asentado (causa: {no_aplica[:60]}) — ausencia legítima, no falla")
+            else:
+                check_puente(html, destino_efectivo, f"post del día {p['url']}")
+                if enc:
+                    # aterrizaje del puente: destino 200 + contenido nombrado
+                    rutas, palabras = DESTINOS[enc[0]]
+                    try:
+                        st2, dest_html = fetch(base + rutas[0] + "?nc=upscalls")
+                        if st2 == 200 and any(pal in dest_html.lower() for pal in palabras):
+                            ok(f"aterrizaje del puente: {rutas[0]} responde 200 con el contenido nombrado")
+                        else:
+                            falla(f"aterrizaje del puente: {rutas[0]} status={st2} o sin el contenido nombrado")
+                    except Exception as e:
+                        falla(f"aterrizaje del puente sin señal con prueba: {e}")
     else:
-        aviso(f"sin post del día de {fecha} aún en posts.json: el puente ({destino}) se verifica cuando la pieza exista")
+        aviso(f"sin post del día de {fecha} aún en posts.json: el puente ({destino_efectivo}) se verifica cuando la pieza exista")
 
     # (c) asiento ## Puentes + Nota viaja (+ metacognición el domingo)
-    pub = Path(a.pub_dir) / f"publicaciones-{fecha}.md"
     if pub.exists():
         txt = pub.read_text(encoding="utf-8", errors="replace")
-        if "PUENTE DEL DÍA:" in txt:
+        if no_aplica:
+            ok(f"asiento del día: «PUENTE DEL DÍA: NO APLICA» con causa asentada — desenlace legítimo (cuando no aplica, no va)")
+        elif "PUENTE DEL DÍA:" in txt:
             ok("asiento del día: línea «PUENTE DEL DÍA:» presente en publicaciones")
         else:
-            falla("asiento del día: falta la línea «PUENTE DEL DÍA:» en publicaciones (canon-post-auto §DIETA.15-D)")
+            falla("asiento del día: falta la línea «PUENTE DEL DÍA:» en publicaciones (canon-post-auto §DIETA.15-D) — ausencia silenciosa")
         if "NOTA VIAJA:" in txt:
             ok("asiento del día: línea «NOTA VIAJA:» presente (La Nota viaja a historia)")
         else:
@@ -204,6 +276,29 @@ def main():
                 ok(f"breaking {p['url']}: cero puentes, como manda el sistema")
     else:
         ok(f"sin piezas breaking de {fecha}: regla de cero puentes en breaking sin objeto hoy")
+
+    # (e) MI RADAR como destino y como portadora
+    edicion = Path(a.newsletter_dir) / f"la-previa-{fecha}.html"
+    if edicion.exists():
+        h = edicion.read_text(encoding="utf-8", errors="replace")
+        if "TU zona" in h and "mi-radar" in h.lower():
+            ok("correo La Previa (edición local del día): bloque fijo MI RADAR presente — el envío dentro de Brevo no se lee (NO VERIFICABLE EN VIVO, se dice)")
+        else:
+            falla("correo La Previa (edición local del día): falta el bloque fijo MI RADAR que manda el canon §2 — destino huérfano en su portadora fija")
+    else:
+        aviso(f"sin edición local del correo de La Previa de {fecha}: bloque MI RADAR NO VERIFICABLE hoy (Brevo no se lee desde la puerta)")
+    radar_mail = Path(a.radar_mail_file)
+    if radar_mail.exists():
+        t = radar_mail.read_text(encoding="utf-8", errors="replace")
+        n_ex = t.count("juanpaiprojects.com/analisis")
+        if "pide tu examen" in t and n_ex == 1:
+            ok("correo «Tu radar de hoy» (plantilla): su upscall único (examen → /analisis) presente, exactamente uno")
+        elif n_ex == 0:
+            falla("correo «Tu radar de hoy» (plantilla): sin su upscall único — la portadora quedó huérfana")
+        else:
+            falla(f"correo «Tu radar de hoy» (plantilla): {n_ex} enlaces al examen — más de un upscall es FORCE")
+    else:
+        aviso("sin plantilla local del correo de Mi Radar: su upscall NO VERIFICABLE desde la puerta")
 
     print(f"RESULTADO: {'FALLA (' + str(len(fallas)) + ')' if fallas else 'PASA'} · avisos={len(avisos)}")
     return 1 if fallas else 0
