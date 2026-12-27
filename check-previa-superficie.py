@@ -119,8 +119,16 @@ def main():
     # C. HTML de la pieza
     html, origen = None, None
     if a.url:
-        req = urllib.request.Request(a.url, headers={'User-Agent': 'Mozilla/5.0 check-previa-superficie'})
-        html = urllib.request.urlopen(req, timeout=30).read().decode('utf-8', 'ignore')
+        # curl, no urllib: el CDN sirve chunked y urllib cortaba la
+        # lectura (IncompleteRead medido en la primera corrida servida,
+        # 27 dic 2026); curl es la ruta de lectura de la casa.
+        import subprocess
+        r = subprocess.run(['curl', '-sL', '-A', 'Mozilla/5.0 check-previa-superficie', a.url],
+                           capture_output=True, timeout=60)
+        html = r.stdout.decode('utf-8', 'ignore')
+        if len(html) < 5000:
+            print(f"FALLÓ: la lectura servida de {a.url} devolvió {len(html)} bytes — sin materia para la puerta")
+            return 1
         origen = a.url
     elif a.html:
         html = open(a.html, encoding='utf-8', errors='ignore').read()
