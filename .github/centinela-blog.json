@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-27T18:05:01Z",
- "hora_mx": "2026-12-27 12:05",
+ "actualizado": "2026-12-27T18:15:54Z",
+ "hora_mx": "2026-12-27 12:15",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 2 días (cadencia 0 d)",
@@ -18,7 +18,6 @@
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
-   "en-desarrollo.json en su límite de cadencia (1 d)",
    "mercado.json en su límite de cadencia (3 d)",
    "ultima-hora.json sin breaking nuevo hace 10 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "universo.json en su limite de sesion (2026-12-24)",
@@ -37,7 +36,7 @@
   },
   "frescura_vivos": {
    "animo.json": "sello 2026-12-24 (3 d naturales, 1 de sesion)",
-   "en-desarrollo.json": "sello 2026-12-26 (1 d)",
+   "en-desarrollo.json": "sello 2026-12-27 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-27 (0 d)",
    "mercado.json": "sello 2026-12-24 (3 d)",
@@ -83,7 +82,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 135,
+   "urls": 136,
    "sin_archivo": [
     "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
    ]
@@ -142,7 +141,7 @@
    "malas": []
   },
   "heroe_suma7": {
-   "ed_hoy": false,
+   "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
    "hora_mx": 12
@@ -157,7 +156,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 177
+   "paginas": 178
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
