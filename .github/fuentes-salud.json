@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-27T06:13:59Z",
- "hora_mx": "2026-12-27 00:13",
+ "actualizado": "2026-12-27T18:41:17Z",
+ "hora_mx": "2026-12-27 12:41",
  "regla_degradacion": "Dos fallos seguidos: carril 30 baja a 60 y carril 60 queda degradada y nombrada en el tablero.",
  "fuentes": [
   {
    "fuente": "Yahoo Finance (sello de mercados)",
    "carril": "VIVO 5–10 min",
-   "ultima_revision": "2026-12-27T06:13:59Z",
+   "ultima_revision": "2026-12-27T18:41:17Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T06:13:59Z",
+   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
    "ultimo_error": null,
    "muestra": "mercado.json sellado 2026-12-24 12:22 (hora MX)",
    "fallos_seguidos": 0
@@ -17,54 +17,54 @@
   {
    "fuente": "Google News RSS",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T06:13:59Z",
-   "ultimo_estado": "OK",
-   "http": 200,
+   "ultima_revision": "2026-12-27T18:41:17Z",
+   "ultimo_estado": "ERROR",
+   "http": 503,
    "ultima_lectura_buena": "2026-12-27T06:13:59Z",
-   "ultimo_error": null,
+   "ultimo_error": "sonda falló (HTTP 503)",
    "muestra": "12 ítems; primero: Nvidia enfrenta a sus propios clientes mientras su acción cae 41% desde el máximo - Yahoo",
-   "fallos_seguidos": 0
+   "fallos_seguidos": 1
   },
   {
    "fuente": "Google Trends RSS MX",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T06:13:59Z",
+   "ultima_revision": "2026-12-27T18:41:17Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T06:13:59Z",
+   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
    "ultimo_error": null,
-   "muestra": "10 ítems; primero: ejército",
+   "muestra": "10 ítems; primero: sunderland afc vs. crystal palace",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Google Trends RSS US",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T06:13:59Z",
+   "ultima_revision": "2026-12-27T18:41:17Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T06:13:59Z",
+   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
    "ultimo_error": null,
-   "muestra": "10 ítems; primero: landman season 3",
+   "muestra": "10 ítems; primero: carson beck",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Hacker News Algolia",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T06:13:59Z",
+   "ultima_revision": "2026-12-27T18:41:17Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T06:13:59Z",
+   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
    "ultimo_error": null,
-   "muestra": "20 en portada; top: Tell HN: Everyone is building something and no one is using anything (1554 pts)",
+   "muestra": "20 en portada; top: Filling arbitrary shapes with non-overlapping procedural floral patterns (507 pts)",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Kalshi",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T06:13:59Z",
+   "ultima_revision": "2026-12-27T18:41:17Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T06:13:59Z",
+   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
    "ultimo_error": null,
    "muestra": "3 eventos de muestra; primero: KXELONMARS-99",
    "fallos_seguidos": 0
@@ -72,10 +72,10 @@
   {
    "fuente": "Polymarket Gamma",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T06:13:59Z",
+   "ultima_revision": "2026-12-27T18:41:17Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T06:13:59Z",
+   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
    "ultimo_error": null,
    "muestra": "3 eventos de muestra; primero: nba-will-the-mavericks-beat-the-grizzlies-by-more-than-5pt5-points-in-their-dece",
    "fallos_seguidos": 0
@@ -83,10 +83,10 @@
   {
    "fuente": "SEC EDGAR",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2026-12-27T06:13:59Z",
+   "ultima_revision": "2026-12-27T18:41:17Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2026-12-27T06:13:59Z",
+   "ultima_lectura_buena": "2026-12-27T18:41:17Z",
    "ultimo_error": null,
    "muestra": "NVIDIA CORP; último filing: 4 del 2026-12-16",
    "fallos_seguidos": 0
