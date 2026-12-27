@@ -13,10 +13,21 @@
   "nombre_en": "Volkswagen",
   "tipo": "empresa"
  },
- "generado": "2026-12-26 23:48 CST",
+ "generado": "2026-12-27 06:46 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Seat afronta 2027 pendiente de la crisis de VW y del futuro de su marca fundacional",
+    "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1lY1NuV2ZXbFNXZllHd3RTYWR4X0xsazRCY3pTWm9xRHdsN29iU3ZxWWdPU2tvb1h5SlFLSXBtSXNEc2JFTFIyd3lCOHJkZ0lPYk5kb2gxclpwVW1oRmRxRmQ3WQ?oc=5",
+    "fuente": "EFE - Agencia de noticias",
+    "dominio": "efe.com",
+    "fecha": "2026-12-27",
+    "hora": "03:30",
+    "bajada": "Seat afronta 2027 pendiente de la crisis de VW y del futuro de su marca fundacional EFE - Agencia de noticias",
+    "titulo_en": "Seat faces 2027 pending the VW crisis and the future of its founding brand"
+   }
+  ],
   "semana": [
    {
     "titulo": "Mercedes, BMW y Volkswagen: ¿cuánto vale dejar un puesto de trabajo?",
@@ -36,7 +47,7 @@
     "fuente": "MILENIO",
     "dominio": "milenio.com",
     "fecha": "2026-12-19",
-    "hora": "21:36",
+    "hora": "02:00",
     "bajada": "Volkswagen Puebla aplicará paro en Jetta-Tiguan al cierre de 2026 MILENIO",
     "titulo_en": "Volkswagen Puebla will apply strike in Jetta-Tiguan at the end of 2026"
    },
@@ -69,28 +80,18 @@
     "hora": "02:00",
     "bajada": "Accenture adquirirá el 70% de IAV, firma de ingeniería respaldada por VW Investing.com España",
     "titulo_en": "Accenture will acquire 70% of IAV, an engineering firm backed by VW"
-   },
-   {
-    "titulo": "Lamando, un modelo alemán de VW que habla en mandarín",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQODVEeWRFVTFocl9IajNPS3p2eFY1d003eEd0d21xbzNXdGl2c3g0Si1fckZwZ0tjYmZGUmRLOVhxRXJwaVVzNGdLTmI5QWNrLVVPVU5kT0hXemhLWHlBbXpLVExVZG9WZ0ZaLWxRTXFYN1ZrTlFVQ3NxV1gzZWc1YzFzU3hWTkJzZWhaZmNqUnhHSnhabVhyZmNieGhWYlpqWHR5VkJBTVBwcVh2a19Cd09GU1ZoM1hLSHJxNTdIdmc?oc=5",
-    "fuente": "El Heraldo de México",
-    "dominio": "heraldodemexico.com.mx",
-    "fecha": "2026-11-27",
-    "hora": "02:00",
-    "bajada": "Lamando, un modelo alemán de VW que habla en mandarín El Heraldo de México",
-    "titulo_en": "Lamando, a German VW model that speaks in Mandarin"
    }
   ]
  },
  "intento": {
   "consulta": "\"Volkswagen\" Puebla",
-  "items_leidos": 14,
+  "items_leidos": 17,
   "errores": [],
   "ronda_sitios": 2,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 1,
-   "mes": 5
+   "mes": 4
   },
   "candidatos_industria": [
    {
@@ -99,14 +100,10 @@
    },
    {
     "dominio": "diariocambio.com.mx",
-    "piezas": 6
+    "piezas": 5
    },
    {
     "dominio": "ambasmanos.mx",
-    "piezas": 3
-   },
-   {
-    "dominio": "periodicocentral.mx",
     "piezas": 3
    },
    {
@@ -114,16 +111,20 @@
     "piezas": 3
    },
    {
-    "dominio": "e-consulta.com",
-    "piezas": 3
-   },
-   {
-    "dominio": "elineanoticias.com",
-    "piezas": 3
-   },
-   {
     "dominio": "cincoradio.com.mx",
     "piezas": 3
+   },
+   {
+    "dominio": "periodicocentral.mx",
+    "piezas": 2
+   },
+   {
+    "dominio": "telediario.mx",
+    "piezas": 2
+   },
+   {
+    "dominio": "e-consulta.com",
+    "piezas": 2
    }
   ]
  }
