@@ -686,6 +686,18 @@
   // línea se pinta SIEMPRE desde la lectura de hoy, con su hora;
   // sin dato vivo, el hilo degrada fuera solo a los 7 días sin un
   // dato nuevo. La puerta --seguimientos nombra lo que no cumpla.
+  function lecturaVivaTermometros(term, clave) {
+    if (!term || !clave) return null;
+    var directo = term[clave];
+    if (directo && typeof directo === "object" && typeof directo.kalshi !== "undefined") return directo;
+    var eventos = Array.isArray(term.eventos) ? term.eventos : [];
+    var buscada = String(clave).toLowerCase();
+    for (var i = 0; i < eventos.length; i++) {
+      var nombre = String((eventos[i] && eventos[i].evento) || "").toLowerCase();
+      if (nombre.indexOf(buscada) >= 0 || (buscada === "fed" && nombre.indexOf("fed") >= 0)) return eventos[i];
+    }
+    return null;
+  }
   function pintarSeguimientoPortada(posts) {
     var seccion = document.getElementById("seguimiento");
     if (!seccion) return;
@@ -702,8 +714,8 @@
       texto = String(texto || "").replace(/\s+/g, " ").trim();
       return texto.length > n ? texto.slice(0, n - 1).trim() + "…" : texto;
     }
-    Promise.all([traer("en-desarrollo.json"), traer("termometros.json")]).then(function (rs) {
-      var ed = rs[0], term = rs[1];
+    Promise.all([traer("en-desarrollo.json"), traer("termometros.json"), traer("mercado.json")]).then(function (rs) {
+      var ed = rs[0], term = rs[1], merc = rs[2];
       var lista = document.getElementById("seg-abiertas");
       if (!ed || !Array.isArray(ed.seguimiento) || !lista) { seccion.hidden = true; return; }
       var vivas = [];
@@ -712,12 +724,29 @@
         if (!h.vence || h.vence < hoyMX) return;
         var texto, cuando;
         if (h.vivo) {
-          var e = term && term[h.vivo];
+          var e = lecturaVivaTermometros(term, h.vivo);
           if (!e || !term || term.fecha !== hoyMX) return;
-          var ev = String(e.evento || "");
+          var ev = String(e.evento || h.titulo || "");
           var corte = ev.indexOf(": ");
           texto = (corte > 0 ? ev.slice(corte + 2) : ev) + ": " + e.kalshi + "% en Kalshi y " + e.polymarket + "% en Polymarket";
           cuando = "hoy · " + (e.hora || term.hora || "");
+        } else if (h.vivo_mercado) {
+          // Hilo de mercado (28 dic 2026): se pinta desde mercado.json
+          // (el cierre vigente, con su propia fecha — nunca «hoy» si el
+          // cierre es de la última sesión) y se compara solo contra la
+          // vara que el propio título declara («…contra la vara X»).
+          var it = null;
+          ((merc && merc.items) || []).forEach(function (x) { if (x && x.etiqueta === h.vivo_mercado) it = x; });
+          if (!it || !merc || !merc.actualizado) return;
+          var varaM = /vara\s+([\d.,]+)/.exec(String(h.titulo || ""));
+          var nivelN = parseFloat(String(it.nivel || "").replace(/,/g, ""));
+          var cmp = "";
+          if (varaM && isFinite(nivelN)) {
+            var varaN = parseFloat(varaM[1].replace(/,/g, ""));
+            if (isFinite(varaN)) cmp = nivelN >= varaN ? " — arriba de la vara " + varaM[1] : " — debajo de la vara " + varaM[1];
+          }
+          texto = h.vivo_mercado + " cerró en " + it.nivel + " (" + it.valor + ", " + String(it.fuente || "última sesión") + ")" + cmp + " — el veredicto formal contra la vara es ese día";
+          cuando = fechaRio(merc.actualizado) + (merc.hora ? " · " + merc.hora : "");
         } else {
           if (!h.fecha || h.fecha < hace7) return;
           texto = corta(h.estado, 170);

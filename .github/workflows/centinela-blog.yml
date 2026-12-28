@@ -56,6 +56,12 @@ jobs:
         continue-on-error: true
         run: python3 .github/scripts/centinela-blog.py
 
+      # PUERTA «EN SEGUIMIENTO» (28 dic 2026, RSI): la frescura de los
+      # hilos abiertos se ejerce en ESTA corrida existente, sin job nuevo.
+      # Si un hilo pinta viejo, la corrida cierra en rojo el mismo día.
+      - name: Puerta «En seguimiento» (check-seguimientos)
+        run: python3 check-seguimientos.py
+
       # VERDAD RENDERIZADA (20 dic 2026, parámetros P2/P3/P4/P5):
       # lo que el lector VE — módulos que pintan, coherencia de
       # tiempo sobre lo servido, cerca de rotación en producción y
