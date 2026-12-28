@@ -18,10 +18,11 @@
   "nombre_en": "Automotive"
  },
  "entidad": null,
- "generado": "2026-12-27 17:58 CST",
+ "generado": "2026-12-28 00:40 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [
+  "hoy": [],
+  "semana": [
    {
     "titulo": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos",
     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPd0RYbThyMHVSU2ZqMzVjSWpWaHB0UE51YUpva2JYcldsSkt3RmtYSlVGTHpIX1c1dEc4T1dfRldlWGF1amRxVHFfSzlkZkhIekNGUnloYTBhdTVJcm1TZTZtLWEyXzM2QXBHTEg1cTlUbEdveW5OYm56ZDRONm5Bd285Z1pVeFRC?oc=5",
@@ -31,9 +32,7 @@
     "hora": "08:00",
     "bajada": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos La Jornada de Oriente",
     "titulo_en": "Auto parts theft increases by 1.21%; five municipalities account for 95.1% of cases"
-   }
-  ],
-  "semana": [
+   },
    {
     "titulo": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas",
     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNTYzalhvam5MSVdTRjdTTUxVOHp0SlhFalJIZmQ1V1hFR2lkQkxFY0hvbGZsS0lZWWVvSzdTUTNId09sOURCQjVCYUFPVi05bXhJTk02VFQ1UGNqamhQN0ZsNXZKMWJZLVZzVzNRbWVaVXNral9PelJaR2Z0djYxb3JrdmlKMEdGamFvUUwxNElXeldUYXpHUlg5TzdRcnlRUTdaMGVRSUduUDNqUmtUVERpZ2NVazF3X3pqZlYzeU9EQmJzYXR2b3dR?oc=5",
@@ -42,7 +41,7 @@
     "fecha": "2026-12-23",
     "hora": "20:45",
     "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas El Sol de México",
-    "titulo_en": "Puebla sees a 16.19% drop in exports; the automotive sector accounts for the losses"
+    "titulo_en": "Puebla's exports down 16.19%; automotive sector accounts for the losses"
    }
   ],
   "mes": [
@@ -68,12 +67,12 @@
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla (automotriz OR autopartes OR armadora OR planta de autos OR vehículos eléctricos OR automóvil)",
-  "items_leidos": 109,
+  "items_leidos": 105,
   "errores": [],
   "ronda_sitios": 3,
   "minimos": {
-   "hoy": 1,
-   "semana": 1,
+   "hoy": 0,
+   "semana": 2,
    "mes": 2
   },
   "edicion": "es-419/MX/MX:es-419",

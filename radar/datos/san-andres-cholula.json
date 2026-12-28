@@ -6,21 +6,10 @@
   "tipo": "ciudad",
   "estado": "Puebla"
  },
- "generado": "2026-12-27 17:58 CST",
+ "generado": "2026-12-28 00:40 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [
-   {
-    "titulo": "San Pedro Cholula realizará Feria de la Rosca de Reyes del 2 al 10 de enero",
-    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPRWlLLUFTaVdzSUNvTmczR19RVVhVMGJXc2xSUENqejdrQ2hYRnhTbmJFVDl3dUdtdXNxbVFBQW9Fd2NQZjV5U2ZQQzNpdFVWNTNTSEVzNmNJLVMzYUJmY2E0OUhyMFU3Nm5sR0VwWnlfS0cyTGxmWnduZ2ZjaTdXYnFhVWdFeDg2U25ZX2RjLXExOE1FQmFWUi1KRXdiX1d0bm1UOTJoV1VCRXUtdGxQYndFMjFDbm4yd29tOGNXR094TWVURk5UOG9JVjBUOVk2OWEyUTlMZXE0QQ?oc=5",
-    "fuente": "Diario Cambio",
-    "dominio": "diariocambio.com.mx",
-    "fecha": "2026-12-27",
-    "hora": "13:27",
-    "bajada": "San Pedro Cholula realizará Feria de la Rosca de Reyes del 2 al 10 de enero Diario Cambio",
-    "titulo_en": "San Pedro Cholula will hold the Rosca de Reyes Fair from January 2 to 10"
-   }
-  ],
+  "hoy": [],
   "semana": [
    {
     "titulo": "Otra vez Nay Salvatori: la acusan de aventar regalos en Cholula",
@@ -31,6 +20,16 @@
     "hora": "17:57",
     "bajada": "Otra vez Nay Salvatori: la acusan de aventar regalos en Cholula Mediatik",
     "titulo_en": "Nay Salvatori again: they accuse her of throwing gifts in Cholula"
+   },
+   {
+    "titulo": "Predial en San Andrés Cholula: paga en línea o en banco hasta el 31 de enero",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPODRBaHprN01RdnlGMEpEN3l2ektMVU1hUE1ZQ1pxa1pUYjN4cFAwZHlpdVRLUlJSdFViZkZEc19jblBMX0NzYU9Wd1QyYS1YUjFoUEQ1TmtrQmFSaVBRM0NHcW0yNjBNb2wxUC16M3p6QmxjZ19vcUk2SEluTmcwUHpfSUFHb1pGNEJyQ3M2ZmtIaV9odkZLbHM0d3ZUUGJ4Smc?oc=5",
+    "fuente": "Mediatik",
+    "dominio": "mediatik.com.mx",
+    "fecha": "2026-12-26",
+    "hora": "17:41",
+    "bajada": "Predial en San Andrés Cholula: paga en línea o en banco hasta el 31 de enero Mediatik",
+    "titulo_en": "Property tax in San Andrés Cholula: Pay online or at the bank by January 31"
    },
    {
     "titulo": "Lupita Cuautle prevé restablecer cobro en cajas de predial e INSABI la próxima semana",
@@ -88,12 +87,13 @@
  },
  "intento": {
   "consulta": "\"San Andrés Cholula\" Puebla",
-  "items_leidos": 273,
+  "items_leidos": 278,
   "errores": [],
+  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 1,
-   "semana": 3,
+   "hoy": 0,
+   "semana": 4,
    "mes": 3
   }
  }

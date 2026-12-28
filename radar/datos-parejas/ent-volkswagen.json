@@ -13,10 +13,11 @@
   "nombre_en": "Volkswagen",
   "tipo": "empresa"
  },
- "generado": "2026-12-27 17:58 CST",
+ "generado": "2026-12-28 00:40 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [
+  "hoy": [],
+  "semana": [
    {
     "titulo": "Seat afronta 2027 pendiente de la crisis de VW y del futuro de su marca fundacional",
     "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1lY1NuV2ZXbFNXZllHd3RTYWR4X0xsazRCY3pTWm9xRHdsN29iU3ZxWWdPU2tvb1h5SlFLSXBtSXNEc2JFTFIyd3lCOHJkZ0lPYk5kb2gxclpwVW1oRmRxRmQ3WQ?oc=5",
@@ -28,7 +29,7 @@
     "titulo_en": "SEAT faces 2027 amid the VW crisis and the future of its founding brand"
    }
   ],
-  "semana": [
+  "mes": [
    {
     "titulo": "Mercedes, BMW y Volkswagen: ¿cuánto vale dejar un puesto de trabajo?",
     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNi14anF6STBLRFR2RU9CM1FtYmpXaF92NnlCNjZmR2lhMkZSVE8yZ2M5MU1MMkl4OWw2OXhlUjl5UzNscjBKVW5BZ0IxeWh3OXJCT3NpaDFyQmtiaTJRTjl0aFRYMHhRX2p1aEhpQXpBSHlNNTBuLW5qSTBZR0p6d0ZnbEc4NXhFQUpqUjM2UWNNV0RaSUYwMnNZUzF1bm4tMFNv0gGjAUFVX3lxTE56Q3NoUEItcXBRTlgyTjRZNDZMWE5FRFFweTVFOC12Tjd6M2VhTHpaRnY5aUVjVU1QUV9VSHBkREtROFdUZ21yQ3lKRXJmZXJua3UxdC1OMDNPS2FzcXp3Slc4Rkk4WDdQYS02OVA3SVBHcXFBTWxLSzdZZ3dLbDV3MWdYZWQ2VUpfaGFqcjRfWHJTRmFVMXoxNC04eW1nblZ3SVU?oc=5",
@@ -38,9 +39,7 @@
     "hora": "10:58",
     "bajada": "Mercedes, BMW y Volkswagen: ¿cuánto vale dejar un puesto de trabajo? DW.com",
     "titulo_en": "Mercedes, BMW, and Volkswagen: How much is it worth to leave a job?"
-   }
-  ],
-  "mes": [
+   },
    {
     "titulo": "Volkswagen Puebla aplicará paro en Jetta-Tiguan al cierre de 2026",
     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxObmkwdWlsV0lLMDdzQ3V4SjQzY0NwZ2paaFYzaXZtRmotNUVoMDNBNkZ0MUJyaU1TX2F3UlpDdi10MXFfd2tLUUM2c2xpY3BqQ21ZMVlLcEFkZzJMZkNUR0Y3aDhqTlMyN0pRNG9Ja0lHQXZOSFdPR3I2YjI1Qnh2YVFpN2tKbHZZTjNxeDQyN2dFaEHSAZMBQVVfeXFMT3hjWWFqdUhvTFJkeEM2ZUlVRjB3eWVCalBKZVE5WW96MF9XdGlid3hWdUVrclprcWhUYXctRUE2c0lrX0lMTzJCMlBoSGRrbnpjU2ZZT2VoSmFEOW9zOFdzdlRJVzVORzU2bU14S0lreXFpMmJrQnlmem9OXzlpY1B2SHVqcm1oZEtXQ2JlekwwM0VV?oc=5",
@@ -85,9 +84,9 @@
   "errores": [],
   "ronda_sitios": 2,
   "minimos": {
-   "hoy": 1,
+   "hoy": 0,
    "semana": 1,
-   "mes": 4
+   "mes": 5
   },
   "candidatos_industria": [
    {
@@ -107,6 +106,10 @@
     "piezas": 3
    },
    {
+    "dominio": "e-consulta.com",
+    "piezas": 3
+   },
+   {
     "dominio": "cincoradio.com.mx",
     "piezas": 3
    },
@@ -116,10 +119,6 @@
    },
    {
     "dominio": "telediario.mx",
-    "piezas": 2
-   },
-   {
-    "dominio": "e-consulta.com",
     "piezas": 2
    }
   ]
