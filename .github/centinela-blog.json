@@ -1,19 +1,17 @@
 {
- "actualizado": "2026-12-27T22:24:28Z",
- "hora_mx": "2026-12-27 16:24",
+ "actualizado": "2026-12-28T01:26:28Z",
+ "hora_mx": "2026-12-27 19:26",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 2 días (cadencia 0 d)",
-   "Hoy en… incompleto: tecnologia con 2/3 piezas de hoy (sello temas-hoy: 2026-12-27)",
-   "Hoy en… incompleto: finanzas con 1/3 piezas de hoy (sello temas-hoy: 2026-12-27)",
-   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27)",
-   "Hoy en… incompleto: idolos con 1/3 piezas de hoy (sello temas-hoy: 2026-12-27)",
-   "MI RADAR: check-radar.py reprobó —  - venezuela: 5/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
+   "Hoy en… incompleto: politica con 1/3 piezas de hoy (sello temas-hoy: 2026-12-27)",
+   "Hoy en… incompleto: idolos con 2/3 piezas de hoy (sello temas-hoy: 2026-12-27)",
+   "MI RADAR: check-radar.py reprobó —  - venezuela: 7/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
    "EN VIVO FÓSIL: en-vivo.json es del 2026-12-25 y se sirve como línea de hoy (2026-12-27) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-27T12:52:20.337062-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-27T16:49:31.558190-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-27 — ayer no se sirve como hoy (22 dic)",
    "VIGÍA DURO — frescura-visible:  - ayer: «Antes de la apertura: el acta de la Fed abre la última seman» (2026-12-26) no trae hora de publicación — el lector no puede verificar que se (22 dic)",
-   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-27 07:21 CST (>3 h sin corrida del productor) (22 dic)"
+   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-27 12:53 CST (>3 h sin corrida del productor) (22 dic)"
   ],
   "avisos": [
    "animo.json en su limite de sesion (2026-12-24)",
@@ -22,10 +20,9 @@
    "universo.json en su limite de sesion (2026-12-24)",
    "Mercados en fin de semana: mercado.json sin sello posterior al último cierre (actualizado 2026-12-24, ultimoCierre 2026-12-24, mercadosCerrados=True) — no se distingue «cerrado correcto» de «productor muerto»",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: posts/2026-12-27-paso-asi-lego.html"
+   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
  },
  "chequeos": {
@@ -102,21 +99,22 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 7,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
-   "ia": 3,
-   "tecnologia": 2,
-   "finanzas": 1,
-   "economia": 4,
-   "politica": 0,
+   "ia": 5,
+   "tecnologia": 3,
+   "finanzas": 3,
+   "economia": 3,
+   "politica": 1,
    "mundo": 3,
-   "idolos": 1,
+   "idolos": 2,
    "finanzas-personales": 0,
    "motivacion": 0
   },
@@ -142,7 +140,7 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 16
+   "hora_mx": 19
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -150,7 +148,7 @@
   },
   "mi_radar": {
    "codigo": 1,
-   "salida": "FALLA RADAR — 48 hallazgos:\n - aguascalientes: 6/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 7/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - campeche: 4/15 ítems locales sin titul"
+   "salida": "FALLA RADAR — 40 hallazgos:\n - aguascalientes: 5/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 5/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - ciudad-de-mexico: 3/15 ítems locales s"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -173,7 +171,7 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-27T12:52:20.337062-06:00",
+   "actualizado": "2026-12-27T16:49:31.558190-06:00",
    "fallos": [
     "en-vivo",
     "frescura-visible",
