@@ -136,6 +136,36 @@ def main():
         if "vivo_mercado" not in mj:
             defectos.append("main.js: el pintor no trae la rama «vivo_mercado» — el hilo de mercado volvió a depender de escritura a mano")
 
+    # La clave «fed» de termometros.json es la que lee termometros.js para
+    # su medidor: si el refresco de mercados reconstruye el archivo solo
+    # con «eventos», el medidor Fed de Termómetros deja de pintar en
+    # silencio (misma deriva de formato del 28 dic). Se nombra aquí.
+    if term is not None:
+        tiene_eventos_fed = any("fed" in str(e.get("evento") or "").lower()
+                                for e in (term.get("eventos") or []) if isinstance(e, dict))
+        if tiene_eventos_fed and not (isinstance(term.get("fed"), dict) and "kalshi" in term["fed"]):
+            defectos.append("termometros.json: trae «eventos» de la Fed pero perdió su clave «fed» — termometros.js no puede pintar el medidor Fed (deriva de formato, falla del 28 dic 2026)")
+
+    # UBICACIÓN (28 dic 2026, decisión de Juanpa): el bloque solo vive en
+    # portada y en la Nota del día. Cualquier otra página con la sección
+    # #seguimiento — o la pérdida de la sección en una de las dos casas
+    # del bloque — es defecto nombrado el mismo día.
+    permitidas = {"index.html", "nota-del-dia.html"}
+    for html in sorted(raiz.rglob("*.html")):
+        if ".git" in html.parts:
+            continue
+        rel = html.relative_to(raiz).as_posix()
+        try:
+            trae = 'id="seguimiento"' in html.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            trae = False
+        if trae and rel not in permitidas:
+            defectos.append(f"ubicación: «En seguimiento» apareció en {rel} — solo vive en portada y en la Nota del día (decisión de Juanpa, 28 dic 2026)")
+        if not trae and rel in permitidas:
+            defectos.append(f"ubicación: {rel} perdió la sección #seguimiento — el bloque vive en portada y en la Nota del día (decisión de Juanpa, 28 dic 2026)")
+    if mj and 'getElementById("seguimiento") && !hayInicio' not in mj:
+        defectos.append("main.js: falta la invocación del pintor para la Nota del día (seguimiento sin hayInicio) — el bloque quedaría sin pintar ahí")
+
     hilos = [h for h in (ed.get("seguimiento") or []) if isinstance(h, dict)]
     abiertos = [h for h in hilos if not h.get("cierre")]
     vistos = {}

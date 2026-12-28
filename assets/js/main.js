@@ -3435,6 +3435,18 @@
       }).catch(function (e) { if (window.console && console.warn) console.warn("posts.json no cargó; las secciones quedan en su estado neutro, sin afirmar nada:", e); });
     }
 
+    // «EN SEGUIMIENTO» SOLO EN PORTADA Y EN LA NOTA DEL DÍA (28 dic
+    // 2026, decisión de Juanpa): la sección #seguimiento vive únicamente
+    // en index.html y en nota-del-dia.html. La portada la pinta en el
+    // bloque de arriba (hayInicio); la Nota del día no trae río ni
+    // principal, así que aquí se pinta directo — el pintor no usa la
+    // lista de posts, se alimenta de en-desarrollo/termometros/mercado.
+    // Sin hilos abiertos, el pintor la deja oculta: desaparece, nada
+    // forzado. La puerta check-seguimientos.py vigila la ubicación.
+    if (document.getElementById("seguimiento") && !hayInicio) {
+      pintaSeguro("pintarSeguimientoPortada", function () { pintarSeguimientoPortada([]); });
+    }
+
     if (document.getElementById("sigue-leyendo")) {
       cargarJSON("posts.json").then(function (posts) {
         // PUERTA DE ESTRENO PASÓ ASÍ también aquí: «sigue leyendo»
