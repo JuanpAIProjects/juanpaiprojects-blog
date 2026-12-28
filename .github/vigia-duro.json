@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T06:44:44.260385-06:00",
+ "actualizado": "2026-12-28T13:04:25.575912-06:00",
  "hoy": "2026-12-28",
  "superficies": {
   "en-vivo": {
@@ -24,23 +24,11 @@
   "frescura-visible": {
    "estado": "FALLO",
    "fecha": "2026-12-28",
-   "detalle": " - ayer: «Antes de la apertura: SK Hynix arranca la producción de la m» (2026-12-27) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - movedores: el destacado de Mercados Hoy es RLAY pero el #1 de la lista es MSTR — deben ser el mismo (misma fuente, mismo dataset) ·  - movedores: el destacado RLAY no trae porqué verificado con enlace (por_que.url vacío) — sin catalizador verificado no se destaca como el más relevante ·  - movedores: el destacado RLAY dice +4.8% en l"
+   "detalle": "--seguimientos: OK · --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Qué es un agente de IA y cómo funciona por dentro» (2026-12-27) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: SK Hynix arranca la producción de la m» (2026-12-27) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - movedores: protagonista de Mercados Hoy convive con una lista de otra sesión (2026-12-24 vs 2026-12-28)"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 0,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria",
-     "puebla::ent:volkswagen",
-     "ent:volkswagen",
-     "mumbai::tecnologia-ia",
-     "ent:tata"
-    ],
-    "fuentes_sin_rendimiento": []
-   }
+   "estado": "FALLO",
+   "detalle": "radar-salud vencida: 2026-12-28 04:18 CST (>3 h sin corrida del productor)"
   },
   "workflows": {
    "estado": "OK"
@@ -48,17 +36,19 @@
  },
  "fallos": [
   "en-vivo",
-  "frescura-visible"
+  "frescura-visible",
+  "mi-radar"
  ],
  "acciones": [
   "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)",
-  "despacho de Mercados vivos por frescura-visible (HTTP 204)"
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)",
+  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
  ],
  "despachos": {
-  "en-vivo": "2026-12-28T06:44:44.260385-06:00",
+  "en-vivo": "2026-12-28T13:04:25.575912-06:00",
   "hoy-en": "2026-12-28T04:17:21.728113-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
-  "mi-radar": "2026-12-28T04:17:21.728113-06:00",
-  "mercados": "2026-12-28T06:44:44.260385-06:00"
+  "mi-radar": "2026-12-28T13:04:25.575912-06:00",
+  "mercados": "2026-12-28T13:04:25.575912-06:00"
  }
 }
