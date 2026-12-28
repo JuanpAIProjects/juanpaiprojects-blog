@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Nayarit"
  },
- "generado": "2026-12-28 00:40 CST",
+ "generado": "2026-12-28 04:18 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Estados Unidos ataca Cuba; Trump anuncia ofensiva militar",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeG1DOXVPb25FTTJnV052ZW5SWjBMRGxVYTJnQk5RbUgzWk1yTWJaS3lSRjhFSFJnQjA2djJaRlhuOThqVDdBOEhZcHlER20yZk1PUExHbVBNVzRUcklIc2xKRlIxTDh5RG9XV3Y2dkNUVGg1TzBtR2t1Mm9qa2wydkIwZGh1eXYtMlRPdkdHYXVwZTlfNW9uQzdZWVE4cU51RkxiR1RXNnZWUGxza1dJRVgyTFZ2LVY3?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2026-12-28",
+    "hora": "01:33",
+    "bajada": "Estados Unidos ataca Cuba; Trump anuncia ofensiva militar El Heraldo de México",
+    "titulo_en": "The United States attacks Cuba; Trump announces military offensive"
+   }
+  ],
   "semana": [
    {
     "titulo": "Presidenta inaugura Hospital Regional Docente del IMSS Bienestar de Tepic, Nayarit, con el mejor sistema de atención en el país",
@@ -116,12 +127,11 @@
  },
  "intento": {
   "consulta": "\"Tepic\" Nayarit",
-  "items_leidos": 61,
+  "items_leidos": 53,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 5,
    "mes": 5
   }
