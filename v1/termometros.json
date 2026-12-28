@@ -2,97 +2,36 @@
  "version": "v1",
  "conjunto": "termometros",
  "fuente": "JuanpAI Projects — juanpaiprojects.com",
- "actualizado": "2026-12-24 06:40",
+ "actualizado": "2026-12-28 06:40",
  "licencia": "Uso libre citando la fuente: JuanpAI Projects (juanpaiprojects.com).",
  "datos": {
-  "fecha": "2026-12-24",
+  "fecha": "2026-12-28",
   "hora": "06:40",
   "fed": {
-   "evento": "Decisión de la Fed, 27 ene 2027: alza de 25 puntos base",
-   "kalshi": 85,
+   "evento": "Decisión de la Fed · 27 ene 2027 · alza de 25 puntos base",
+   "kalshi": 86,
    "polymarket": 87,
-   "divergencia": 2,
-   "hora": "03:15",
    "fuente": "Kalshi y Polymarket, lectura automática cada 10 minutos",
-   "kalshi_crudo": 88,
-   "polymarket_crudo": 88
+   "hora": "13:08",
+   "kalshi_crudo": 89,
+   "polymarket_crudo": 88,
+   "divergencia": 1
   },
-  "miedo": {
-   "vix": 17.35,
-   "escala_max": 100,
-   "hora": "06:40",
-   "fuente": "FRED (serie VIXCLS), dato del 2026-12-22, vía la Terminal de la casa",
-   "zonas": [
-    {
-     "hasta": 15,
-     "etiqueta": "Calma"
-    },
-    {
-     "hasta": 25,
-     "etiqueta": "Tensión"
-    },
-    {
-     "hasta": 40,
-     "etiqueta": "Miedo"
-    },
-    {
-     "hasta": 100,
-     "etiqueta": "Miedo extremo"
-    }
-   ]
-  },
-  "recesion": {
-   "spread_pp": 0.17,
-   "fecha_dato": "2026-12-23",
-   "fuente": "FRED (serie T10Y2Y) vía la Terminal de la casa"
-  },
-  "valuacion": {
-   "valor": 40.27,
-   "promedio_historico": 17.8,
-   "mediana": 16.61,
-   "corte": "octubre 2026",
-   "corte_iso": "2026-10",
-   "fuente": "Shiller PE (CAPE) de Robert Shiller (Yale), vía testfol.io — republica la serie oficial y nombra el último mes completo",
-   "ruta": "testfol"
-  },
-  "credito": {
-   "spread_pp": 3.58,
-   "fecha_dato": "2026-12-22",
-   "fuente": "FRED (ICE BofA US High Yield OAS, serie BAMLH0A0HYM2)",
-   "zonas": [
-    {
-     "hasta": 3,
-     "etiqueta": "Muy tranquilo"
-    },
-    {
-     "hasta": 4.5,
-     "etiqueta": "Tranquilo"
-    },
-    {
-     "hasta": 6,
-     "etiqueta": "Tensión"
-    },
-    {
-     "hasta": 8.5,
-     "etiqueta": "Estrés"
-    },
-    {
-     "hasta": 10,
-     "etiqueta": "Crisis"
-    }
-   ]
-  },
+  "miedo": null,
+  "recesion": null,
+  "valuacion": null,
+  "credito": null,
   "eventos_prediccion": [
    {
-    "evento": "Decisión de la Fed, 27 ene 2027: alza de 25 puntos base",
-    "kalshi": 85,
+    "evento": "Decisión de la Fed · 27 ene 2027 · alza de 25 puntos base",
+    "kalshi": 86,
     "polymarket": 87
    }
   ],
   "fecha_dato": {
-   "recesion": "2026-12-23",
-   "credito": "2026-12-22",
-   "valuacion_corte": "2026-10"
+   "recesion": null,
+   "credito": null,
+   "valuacion_corte": null
   }
  }
 }

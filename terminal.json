@@ -1,7 +1,7 @@
 {
  "productor": "la Terminal de JUANPANALISIS, con datos de mercado del día y su gráfica propia",
- "generado": "2026-12-25",
- "hora": "03:15",
+ "generado": "2026-12-28",
+ "hora": "13:10",
  "zona": "America/Mexico_City",
  "retraso_es": "Precios de Yahoo Finance, la fuente pública de la casa: son el último cierre o la última lectura disponible, con su nivel de sesión y su hora a la vista. No son tiempo real.",
  "retraso_en": "Prices from Yahoo Finance, the house's public source: they are the latest close or latest available reading, with their session level and time shown. They are not real time.",
@@ -9,23 +9,22 @@
   {
    "simbolo": "NVDA",
    "nombre": "NVIDIA",
-   "precio": 141.83,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 0.72,
-   "cierre_anterior": 140.81,
+   "precio": 140.495,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -0.94,
+   "cierre_anterior": 141.83,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 141.83,
+    "fecha": "2026-12-28",
+    "cierre": 140.49,
     "coincide": true,
     "diferencia": 0.0
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -275,10 +274,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     190.53,
      188.22,
      187.54,
      186.5,
@@ -528,7 +527,8 @@
      141.44,
      134.93,
      140.81,
-     141.83
+     141.83,
+     140.49
     ]
    },
    "examen": {
@@ -547,19 +547,19 @@
   {
    "simbolo": "SPCX",
    "nombre": "SpaceX",
-   "precio": 155.15,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 0.15,
-   "cierre_anterior": 154.91,
+   "precio": 154.5,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -0.42,
+   "cierre_anterior": 155.15,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 155.15,
+    "fecha": "2026-12-28",
+    "cierre": 154.53,
     "coincide": true,
-    "diferencia": 0.0
+    "diferencia": 0.03
    },
    "historia": {
     "fechas": [
@@ -698,7 +698,8 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
      160.95,
@@ -836,7 +837,8 @@
      151.77,
      150.35,
      154.91,
-     155.15
+     155.15,
+     154.53
     ]
    },
    "examen": {
@@ -849,23 +851,22 @@
   {
    "simbolo": "GOOGL",
    "nombre": "Alphabet · Google",
-   "precio": 292.91,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 1.21,
-   "cierre_anterior": 289.42,
+   "precio": 290.39,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -0.86,
+   "cierre_anterior": 292.91,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 292.91,
+    "fecha": "2026-12-28",
+    "cierre": 290.39,
     "coincide": true,
     "diferencia": 0.0
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -1115,10 +1116,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     313.51,
      313.56,
      313.85,
      313.0,
@@ -1368,7 +1369,8 @@
      290.16,
      289.92,
      289.42,
-     292.91
+     292.91,
+     290.39
     ]
    },
    "examen": {
@@ -1382,23 +1384,22 @@
   {
    "simbolo": "TSM",
    "nombre": "TSMC",
-   "precio": 348.11,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": -0.5,
-   "cierre_anterior": 349.85,
+   "precio": 345.495,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -0.75,
+   "cierre_anterior": 348.11,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 348.11,
+    "fecha": "2026-12-28",
+    "cierre": 345.43,
     "coincide": true,
-    "diferencia": 0.0
+    "diferencia": 0.06
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -1648,10 +1649,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     302.84,
      300.92,
      299.58,
      303.89,
@@ -1901,7 +1902,8 @@
      358.04,
      347.09,
      349.85,
-     348.11
+     348.11,
+     345.43
     ]
    },
    "examen": {
@@ -1915,23 +1917,22 @@
   {
    "simbolo": "WMT",
    "nombre": "Walmart",
-   "precio": 124.71,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 1.1,
-   "cierre_anterior": 123.35,
+   "precio": 124.58,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -0.1,
+   "cierre_anterior": 124.71,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 124.71,
+    "fecha": "2026-12-28",
+    "cierre": 124.59,
     "coincide": true,
-    "diferencia": 0.0
+    "diferencia": 0.01
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -2181,10 +2182,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     111.74,
      112.53,
      111.92,
      111.41,
@@ -2434,7 +2435,8 @@
      121.66,
      122.94,
      123.35,
-     124.71
+     124.71,
+     124.59
     ]
    },
    "examen": {
@@ -2448,23 +2450,22 @@
   {
    "simbolo": "QTUM",
    "nombre": "ETF cuántico Defiance",
-   "precio": 128.68,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 0.59,
-   "cierre_anterior": 127.92,
+   "precio": 126.8,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -1.46,
+   "cierre_anterior": 128.68,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 128.68,
+    "fecha": "2026-12-28",
+    "cierre": 126.8,
     "coincide": true,
     "diferencia": 0.0
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -2714,10 +2715,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     111.51,
      110.47,
      110.71,
      109.66,
@@ -2967,7 +2968,8 @@
      132.9,
      128.35,
      127.92,
-     128.68
+     128.68,
+     126.8
     ]
    },
    "examen": {
@@ -2981,23 +2983,22 @@
   {
    "simbolo": "META",
    "nombre": "Meta Platforms",
-   "precio": 736.89,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 0.91,
-   "cierre_anterior": 730.22,
+   "precio": 730.35,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -0.89,
+   "cierre_anterior": 736.89,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 736.89,
+    "fecha": "2026-12-28",
+    "cierre": 730.29,
     "coincide": true,
-    "diferencia": 0.0
+    "diferencia": 0.06
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -3247,10 +3248,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     663.29,
      658.69,
      665.95,
      660.09,
@@ -3500,7 +3501,8 @@
      722.49,
      732.04,
      730.22,
-     736.89
+     736.89,
+     730.29
     ]
    },
    "examen": {
@@ -3519,23 +3521,22 @@
   {
    "simbolo": "APP",
    "nombre": "AppLovin",
-   "precio": 505.65,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 1.84,
-   "cierre_anterior": 496.49,
+   "precio": 499.22,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -1.27,
+   "cierre_anterior": 505.65,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 505.65,
+    "fecha": "2026-12-28",
+    "cierre": 499.02,
     "coincide": true,
-    "diferencia": 0.0
+    "diferencia": 0.2
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -3785,10 +3786,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     714.23,
      698.82,
      693.71,
      673.82,
@@ -4038,7 +4039,8 @@
      496.16,
      497.6,
      496.49,
-     505.65
+     505.65,
+     499.02
     ]
    },
    "examen": {
@@ -4057,23 +4059,22 @@
   {
    "simbolo": "URNM",
    "nombre": "ETF uranio Sprott",
-   "precio": 38.15,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 0.39,
-   "cierre_anterior": 38.0,
+   "precio": 37.84,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:06",
+   "variacion_dia_pct": -0.81,
+   "cierre_anterior": 38.15,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 38.15,
+    "fecha": "2026-12-28",
+    "cierre": 37.78,
     "coincide": true,
-    "diferencia": 0.0
+    "diferencia": 0.06
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -4323,10 +4324,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     55.98,
      55.91,
      54.7,
      54.89,
@@ -4576,7 +4577,8 @@
      37.49,
      37.6,
      38.0,
-     38.15
+     38.15,
+     37.78
     ]
    },
    "examen": {
@@ -4590,23 +4592,22 @@
   {
    "simbolo": "CIBR",
    "nombre": "ETF ciberseguridad First Trust",
-   "precio": 119.2,
-   "precio_nivel": "Cierre de la sesión regular",
-   "precio_fecha": "2026-12-25",
-   "precio_hora": "cierre 24/12 · 15:00",
-   "variacion_dia_pct": 0.84,
-   "cierre_anterior": 118.21,
+   "precio": 118.85,
+   "precio_nivel": "En la sesión",
+   "precio_fecha": "2026-12-28",
+   "precio_hora": "13:08",
+   "variacion_dia_pct": -0.29,
+   "cierre_anterior": 119.2,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
-    "fecha": "2026-12-24",
-    "cierre": 119.2,
+    "fecha": "2026-12-28",
+    "cierre": 118.85,
     "coincide": true,
     "diferencia": 0.0
    },
    "historia": {
     "fechas": [
-     "2025-12-26",
      "2025-12-29",
      "2025-12-30",
      "2025-12-31",
@@ -4856,10 +4857,10 @@
      "2026-12-21",
      "2026-12-22",
      "2026-12-23",
-     "2026-12-24"
+     "2026-12-24",
+     "2026-12-28"
     ],
     "cierres": [
-     73.14,
      72.55,
      72.24,
      71.45,
@@ -5109,7 +5110,8 @@
      118.0,
      116.94,
      118.21,
-     119.2
+     119.2,
+     118.85
     ]
    },
    "examen": {

@@ -2,7 +2,7 @@
  "version": "v1",
  "conjunto": "movedoras",
  "fuente": "JuanpAI Projects — juanpaiprojects.com",
- "actualizado": "2026-12-24 20:40",
+ "actualizado": "2026-12-26 08:00",
  "licencia": "Uso libre citando la fuente: JuanpAI Projects (juanpaiprojects.com).",
  "datos": {
   "sesion": "2026-12-24",
@@ -10,7 +10,7 @@
   "mercados_cerrados": true,
   "fuente_datos": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
   "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
-  "total": 5,
+  "total": 4,
   "movedoras": [
    {
     "rango": 1,
@@ -27,55 +27,42 @@
    },
    {
     "rango": 2,
-    "simbolo": "XE",
-    "nombre": "X-Energy, Inc.",
-    "precio": 10.75,
-    "variacion_dia_pct": 7.39,
-    "volumen": 7859700,
-    "volumen_relativo": 0.83,
-    "score": 44.57,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 7.39% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "por_que_fuente": "Simply Wall St",
-    "que_hace": "X-Energy, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+    "simbolo": "LVS",
+    "nombre": "Las Vegas Sands Corp.",
+    "precio": 36.61,
+    "variacion_dia_pct": 3.98,
+    "volumen": 5323000,
+    "volumen_relativo": 0.73,
+    "score": 36.59,
+    "por_que": "Las Vegas Sands (LVS) Up 4.0% and Still Undervalued - GuruFocus",
+    "por_que_fuente": "GuruFocus",
+    "que_hace": "Las Vegas Sands Corp.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
     "rango": 3,
-    "simbolo": "VSNT",
-    "nombre": "Versant Media Group, Inc.",
-    "precio": 42.74,
-    "variacion_dia_pct": 3.74,
-    "volumen": 1771600,
-    "volumen_relativo": 0.85,
-    "score": 34.2,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.74% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "por_que_fuente": "StreetInsider",
-    "que_hace": "Versant Media Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+    "simbolo": "U",
+    "nombre": "Unity Software Inc.",
+    "precio": 53.49,
+    "variacion_dia_pct": 4.11,
+    "volumen": 4619300,
+    "volumen_relativo": 0.47,
+    "score": 31.47,
+    "por_que": "Un analista subió su recomendación o su precio objetivo. Sube 4.11% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "por_que_fuente": "Simply Wall St",
+    "que_hace": "Unity Software Inc.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
     "rango": 4,
-    "simbolo": "AAL",
-    "nombre": "American Airlines Group Inc.",
-    "precio": 12.32,
-    "variacion_dia_pct": 0.33,
-    "volumen": 18537400,
-    "volumen_relativo": 0.33,
-    "score": 26.41,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 0.33% en la sesión, con volumen de 0.3× su promedio de 20 días.",
-    "por_que_fuente": "TIKR.com",
-    "que_hace": "Es American Airlines, una de las aerolíneas más grandes del mundo por pasajeros y rutas."
-   },
-   {
-    "rango": 5,
-    "simbolo": "AXON",
-    "nombre": "Axon Enterprise, Inc.",
-    "precio": 440.53,
-    "variacion_dia_pct": 3.92,
-    "volumen": 769800,
-    "volumen_relativo": 0.51,
-    "score": 26.06,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.92% en la sesión, con volumen de 0.5× su promedio de 20 días.",
-    "por_que_fuente": "TIKR.com",
-    "que_hace": "Axon Enterprise, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+    "simbolo": "POWI",
+    "nombre": "Power Integrations, Inc.",
+    "precio": 44.91,
+    "variacion_dia_pct": -2.86,
+    "volumen": 274700,
+    "volumen_relativo": 0.35,
+    "score": 16.82,
+    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 2.86% en la sesión, con volumen de 0.3× su promedio de 20 días.",
+    "por_que_fuente": "Yahoo Finance",
+    "que_hace": "Power Integrations, Inc.: empresa que cotiza en bolsa en Estados Unidos."
    }
   ]
  }
