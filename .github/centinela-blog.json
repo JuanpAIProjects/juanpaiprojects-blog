@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-28T18:14:30Z",
- "hora_mx": "2026-12-28 12:14",
+ "actualizado": "2026-12-28T18:23:49Z",
+ "hora_mx": "2026-12-28 12:23",
  "resumen": {
   "criticos": [
    "animo.json VENCIDO: 2 dias de sesion sin refrescar (sello 2026-12-24)",
@@ -12,6 +12,7 @@
    "Hoy en… incompleto: mundo con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28)",
    "Hoy en… incompleto: idolos con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28)",
    "Sellos vivos vencidos: ['Mercados hoy (mercado.json no es de hoy en día de bolsa)'] (SUMA 7C)",
+   "MI RADAR: check-radar.py reprobó —  - índice de parejas vencido: generado 2026-12-28 04:18 CST",
    "EN VIVO FÓSIL: en-vivo.json es del 2026-12-25 y se sirve como línea de hoy (2026-12-28) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
    "VIGÍA DURO CALLADO: su último ciclo es 2026-12-28T06:44:44.260385-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-28 — ayer no se sirve como hoy (22 dic)",
@@ -149,15 +150,15 @@
    ]
   },
   "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (115 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+   "codigo": 1,
+   "salida": "FALLA RADAR — 2 hallazgos:\n - índice vencido: generado 2026-12-28 04:18 CST (hace 8.1 h; cadencia 2 h)\n - índice de parejas vencido: generado 2026-12-28 04:18 CST\n"
   },
   "cableado_casa": {
    "huerfanas": [],
    "paginas": 181
   },
   "jerga_purga_automatica": {
-   "entradas_fuera": 1
+   "entradas_fuera": 0
   },
   "jerga_publica": {
    "ok": true,
