@@ -1,12 +1,18 @@
 {
- "actualizado": "2026-12-28T12:48:36Z",
- "hora_mx": "2026-12-28 06:48",
+ "actualizado": "2026-12-28T14:15:30Z",
+ "hora_mx": "2026-12-28 08:15",
  "resumen": {
   "criticos": [
    "animo.json VENCIDO: 2 dias de sesion sin refrescar (sello 2026-12-24)",
    "mercado.json VENCIDO: sello de hace 4 días (cadencia 3 d)",
    "en-vivo.json VENCIDO: sello de hace 3 días (cadencia 0 d)",
    "universo.json VENCIDO: 2 dias de sesion sin refrescar (sello 2026-12-24)",
+   "Hoy en… incompleto: tecnologia con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28)",
+   "Hoy en… incompleto: politica con 2/3 piezas de hoy (sello temas-hoy: 2026-12-28)",
+   "Hoy en… incompleto: mundo con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28)",
+   "Hoy en… incompleto: idolos con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28)",
+   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-25 y se sirve como línea de hoy (2026-12-28) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-28T06:44:44.260385-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-28 — ayer no se sirve como hoy (22 dic)",
    "VIGÍA DURO — frescura-visible:  - ayer: «Antes de la apertura: SK Hynix arranca la producción de la m» (2026-12-27) no trae hora de publicación — el lector no puede verificar que se (22 dic)"
   ],
@@ -18,10 +24,6 @@
    "ultima-hora.json sin breaking nuevo hace 11 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 2 de 40 revisados",
-   "Hoy en… incompleto: tecnologia con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: politica con 2/3 piezas de hoy (sello temas-hoy: 2026-12-28) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: mundo con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: idolos con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28) — en ventana del productor (aún no exigible)",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: posts/2026-12-28-paso-asi-koepcke.html"
@@ -116,7 +118,7 @@
    "finanzas-personales": 0,
    "motivacion": 0
   },
-  "hoy_en_exigible": false,
+  "hoy_en_exigible": true,
   "hoy_en_consejo_sin_senal": [
    "finanzas-personales",
    "motivacion"
@@ -138,7 +140,7 @@
    "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 6
+   "hora_mx": 8
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
