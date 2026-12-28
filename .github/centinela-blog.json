@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-28T04:00:45Z",
- "hora_mx": "2026-12-27 22:00",
+ "actualizado": "2026-12-28T04:08:12Z",
+ "hora_mx": "2026-12-27 22:08",
  "resumen": {
   "criticos": [
    "en-vivo.json VENCIDO: sello de hace 2 días (cadencia 0 d)",
@@ -19,9 +19,10 @@
    "universo.json en su limite de sesion (2026-12-24)",
    "Mercados en fin de semana: mercado.json sin sello posterior al último cierre (actualizado 2026-12-24, ultimoCierre 2026-12-24, mercadosCerrados=True) — no se distingue «cerrado correcto» de «productor muerto»",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
+   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
+   "Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: posts/2026-12-28-paso-asi-koepcke.html"
   ]
  },
  "chequeos": {
@@ -98,12 +99,13 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 7,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 5,
@@ -150,7 +152,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 178
+   "paginas": 179
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
