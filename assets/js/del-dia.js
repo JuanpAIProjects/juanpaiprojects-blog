@@ -12,9 +12,9 @@
   function fechaBonita(iso) { var p = String(iso).split("-"); return p.length === 3 ? parseInt(p[2], 10) + " " + MESES[parseInt(p[1], 10) - 1] + " " + p[0] : iso; }
   var datos = [], tipo = "todos", q = "";
   var retoHoy = null; // EL RETO de hoy (reto.json), si su fecha casa con un día del archivo
-  function tarjeta(clase, tipoLbl, tema, texto, autor) {
+  function tarjeta(clase, tipoLbl, tema, texto, autor, bloque) {
     var icono = (window.JPPalabra && window.JPPalabra.iconoParaTipo) ? window.JPPalabra.iconoParaTipo(tipoLbl) : "";
-    return '<article class="dd-tarjeta ' + clase + '"><p class="dd-tipo">' + icono + esc(tipoLbl) + "</p>" +
+    return '<article class="dd-tarjeta ' + clase + '"' + (bloque ? ' data-bloque="' + bloque + '"' : "") + '><p class="dd-tipo">' + icono + esc(tipoLbl) + "</p>" +
       (tema ? '<p class="dd-tema">' + esc(tema) + "</p>" : "") +
       '<p class="dd-texto">' + esc(texto) + "</p>" +
       (autor ? '<p class="dd-autor">— ' + esc(autor) + "</p>" : "") + "</article>";
@@ -36,7 +36,7 @@
         if (tipo !== "todos" && tipo !== tipoItem) return;
         var todo = (tema || "") + " " + texto + " " + (autor || "");
         if (q && todo.toLowerCase().indexOf(q) < 0) return;
-        tarjetas.push(tarjeta(clase, lbl, tema, texto, autor));
+        tarjetas.push(tarjeta(clase, lbl, tema, texto, autor, tipoItem));
       }
       if (d.dato) entra("dato", "", "Dato del día", d.dato.tema, d.dato.texto, null);
       if (d.sabias) entra("sabias", "dd-sabias", "Sabías que", d.sabias.tema, d.sabias.texto, null);
@@ -46,7 +46,7 @@
       var w = palabraDe(d);
       if (w && (tipo === "todos" || tipo === "palabra")) {
         var todoW = w.palabra + " " + w.categoria + " " + w.definicion + " " + w.ejemplo + " " + w.porque;
-        if (!q || todoW.toLowerCase().indexOf(q) >= 0) tarjetas.push(window.JPPalabra.tarjetaHTML(w, datos.length && d.fecha === datos[0].fecha));
+        if (!q || todoW.toLowerCase().indexOf(q) >= 0) tarjetas.push(window.JPPalabra.tarjetaHTML(w, datos.length && d.fecha === datos[0].fecha).replace("<article", '<article data-bloque="palabra"'));
       }
       if (retoHoy && d.fecha === retoHoy.fecha && tipo === "todos") {
         var enR = document.documentElement.getAttribute("data-lang") === "en";
@@ -62,6 +62,43 @@
     });
     cont.innerHTML = html;
     vacio.hidden = alguno;
+    anexarVideosArchivo();
+  }
+  // ANEXO X7 (27 dic 2026): el video de la serie de cada bloque se
+  // anexa a su tarjeta del día que lo trae en nota-videos.json.
+  var notaVideos = null;
+  function anexarVideosArchivo() {
+    var aplicar = function () {
+      if (!notaVideos) return;
+      var raiz = document.getElementById("dd-archivo");
+      if (!raiz) return;
+      datos.forEach(function (d) {
+        var entrada = notaVideos[d.fecha];
+        if (!entrada) return;
+        Object.keys(entrada).forEach(function (bloque) {
+          var v = entrada[bloque];
+          if (!v || !v.video) return;
+          var cards = raiz.querySelectorAll('.dd-tarjeta[data-bloque="' + bloque + '"]');
+          for (var i = 0; i < cards.length; i++) {
+            var grupo = cards[i].closest(".dd-rejilla");
+            var titulo = grupo && grupo.previousElementSibling;
+            if (!titulo || titulo.textContent.indexOf(fechaBonita(d.fecha)) < 0) continue;
+            if (cards[i].querySelector(".dd-video")) return;
+            var caja = document.createElement("div");
+            caja.className = "dd-video";
+            var vid = document.createElement("video");
+            vid.controls = true; vid.preload = "none"; vid.playsInline = true;
+            if (v.poster) vid.poster = v.poster;
+            vid.src = v.video;
+            caja.appendChild(vid);
+            cards[i].appendChild(caja);
+          }
+        });
+      });
+    };
+    if (notaVideos) { aplicar(); return; }
+    fetch("nota-videos.json").then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (nv) { notaVideos = nv || {}; aplicar(); }).catch(function () {});
   }
   function cargar(quedan) {
     fetch("del-dia-archivo.json").then(function (r) { if (!r.ok) throw new Error("http " + r.status); return r.json(); }).then(function (d) {

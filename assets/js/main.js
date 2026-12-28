@@ -1509,21 +1509,49 @@
       // selle la nota de hoy, se pinta la vigente más reciente; en
       // cuanto la de hoy aterriza, manda la de hoy.
       if (!d || !d.fecha || d.fecha > hoyMX || !d.dato || !d.frase) return;
-      function tarjeta(tipo, clase, tema, texto, autor) {
-        return '<article class="dd-tarjeta ' + clase + '">' +
+      function tarjeta(tipo, clase, tema, texto, autor, bloque) {
+        return '<article class="dd-tarjeta ' + clase + '"' +
+          (bloque ? ' data-bloque="' + bloque + '"' : "") + '>' +
           '<p class="dd-tipo">' + esc(tipo) + "</p>" +
           (tema ? '<p class="dd-tema">' + esc(tema) + "</p>" : "") +
           '<p class="dd-texto">' + esc(texto) + "</p>" +
           (autor ? '<p class="dd-autor">— ' + esc(autor) + "</p>" : "") + "</article>";
       }
+      // ANEXO X7 (27 dic 2026): si nota-videos.json trae el video de la
+      // serie de un bloque para ESTA fecha, la tarjeta gana su
+      // reproductor dentro del cuadro (sin autoplay, con poster y
+      // controles nativos: tap target completo). Sin entrada, la
+      // tarjeta queda exactamente como siempre: el anexo nunca rompe
+      // la Nota ni inventa un video.
+      function anexarVideos(fechaNota) {
+        cargarJSON("nota-videos.json").then(function (nv) {
+          var entrada = nv && nv[fechaNota];
+          if (!entrada) return;
+          Object.keys(entrada).forEach(function (bloque) {
+            var v = entrada[bloque];
+            var card = document.querySelector('#dd-rejilla .dd-tarjeta[data-bloque="' + bloque + '"]');
+            if (!card || !v || !v.video) return;
+            var caja = document.createElement("div");
+            caja.className = "dd-video";
+            var vid = document.createElement("video");
+            vid.controls = true; vid.preload = "none"; vid.playsInline = true;
+            if (v.poster) vid.poster = v.poster;
+            vid.src = v.video;
+            vid.setAttribute("aria-label", "Video de la serie " + bloque + " de la Nota del día");
+            caja.appendChild(vid);
+            card.appendChild(caja);
+          });
+        }).catch(function () {});
+      }
       var selloDD = document.getElementById("del-dia-sello");
       if (selloDD) { var fp2 = partirFecha(d.fecha); selloDD.textContent = "Nota del " + fp2.dia + " de " + ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][fp2.mes] + " de " + fp2.anio + " · se renueva cada mañana con el dato del día"; }
       document.getElementById("dd-rejilla").innerHTML =
-        tarjeta("Dato del día", "", d.dato.tema, d.dato.texto, null) +
-        (d.sabias ? tarjeta("Sabías que", "dd-sabias", d.sabias.tema, d.sabias.texto, null) : "") +
-        tarjeta("Un día como hoy", "dd-efemeride", d.efemeride.tema, d.efemeride.texto, null) +
-        tarjeta("Frase del día", "dd-frase", null, "«" + d.frase.texto + "»", d.frase.autor) +
-        tarjeta("Tip del día", "dd-tip", d.tip.tema, d.tip.texto, null);
+        tarjeta("Dato del día", "", d.dato.tema, d.dato.texto, null, "dato") +
+        (d.sabias ? tarjeta("Sabías que", "dd-sabias", d.sabias.tema, d.sabias.texto, null, "sabias") : "") +
+        tarjeta("Un día como hoy", "dd-efemeride", d.efemeride.tema, d.efemeride.texto, null, "efemeride") +
+        tarjeta("Frase del día", "dd-frase", null, "«" + d.frase.texto + "»", d.frase.autor, "frase") +
+        tarjeta("Tip del día", "dd-tip", d.tip.tema, d.tip.texto, null, "tip");
+      anexarVideos(d.fecha);
       sec.hidden = false;
     }).catch(function () {});
   }

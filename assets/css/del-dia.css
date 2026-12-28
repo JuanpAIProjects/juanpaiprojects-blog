@@ -138,3 +138,12 @@ html[data-tema="oscuro"] .dd-palabra-enlace a{color:#6FD3E7}
    se cortaba en el borde sin asomo de la siguiente — sin pista
    de que se desliza. Base del 82%: siempre asoma la que sigue. */
 #dd-archivo > * { flex-basis: 82%; scroll-snap-align: start; }
+
+/* ANEXO X7 (27 dic 2026): reproductor de la serie dentro de su tarjeta
+   de la Nota. Ancho completo de la tarjeta, 9:16 con tope de alto para
+   no romper el hojeo, controles nativos (tap target completo), sin
+   autoplay. En carril móvil la tarjeta manda y el video nunca fuerza
+   scroll horizontal. */
+.dd-video { margin-top:.8rem; }
+.dd-video video { display:block; width:100%; max-height:420px; aspect-ratio:9/16; object-fit:contain; background:#00343F; border-radius:10px; }
+@media (max-width:620px){ .dd-video video { max-height:380px; } }
