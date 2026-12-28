@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-28T18:10:54Z",
- "hora_mx": "2026-12-28 12:10",
+ "actualizado": "2026-12-28T18:14:30Z",
+ "hora_mx": "2026-12-28 12:14",
  "resumen": {
   "criticos": [
    "animo.json VENCIDO: 2 dias de sesion sin refrescar (sello 2026-12-24)",
@@ -18,13 +18,12 @@
    "VIGÍA DURO — frescura-visible:  - ayer: «Antes de la apertura: SK Hynix arranca la producción de la m» (2026-12-27) no trae hora de publicación — el lector no puede verificar que se (22 dic)"
   ],
   "avisos": [
-   "en-desarrollo.json en su límite de cadencia (1 d)",
    "movimientos.json en su limite de sesion (2026-12-26)",
    "terminal.json en su límite de cadencia (3 d)",
    "tickers.json en su límite de cadencia (3 d)",
    "ultima-hora.json sin breaking nuevo hace 11 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 7 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: posts/2026-12-28-paso-asi-koepcke.html"
@@ -37,7 +36,7 @@
   },
   "frescura_vivos": {
    "animo.json": "sello 2026-12-24 (4 d naturales, 2 de sesion)",
-   "en-desarrollo.json": "sello 2026-12-27 (1 d)",
+   "en-desarrollo.json": "sello 2026-12-28 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-28 (0 d)",
    "mercado.json": "sello 2026-12-24 (4 d)",
@@ -80,7 +79,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 136,
+   "urls": 137,
    "sin_archivo": [
     "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
    ]
@@ -101,13 +100,12 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 7,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 4,
@@ -139,7 +137,7 @@
    "malas": []
   },
   "heroe_suma7": {
-   "ed_hoy": false,
+   "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
    "hora_mx": 12
@@ -156,7 +154,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 180
+   "paginas": 181
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 1
