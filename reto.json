@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-27T06:40:00-06:00",
+ "actualizado": "2026-12-28T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-26",
-  "pregunta_es": "Una acción cae 20% y al día siguiente sube 20%. ¿Cómo quedas frente a tu precio de compra?",
-  "pregunta_en": "A stock falls 20% and the next day rises 20%. Where do you stand versus your purchase price?",
-  "tema_es": "Bajar y subir el mismo porcentaje no empata",
-  "tema_en": "Falling and rising by the same percentage does not break even",
-  "opciones": [
-   {
-    "es": "Igual — lo que bajó se recupera con la misma subida",
-    "en": "Even — what fell is recovered by the same rise"
-   },
-   {
-    "es": "4% abajo — la subida del 20% se aplica sobre un precio ya menor",
-    "en": "4% down — the 20% rise applies to an already lower price"
-   },
-   {
-    "es": "4% arriba — la subida pesa más que la bajada",
-    "en": "4% up — the rise weighs more than the fall"
-   }
-  ],
-  "correcta": 1,
-  "explicacion_es": "Quedas 4% abajo: $100 cae 20% a $80, y el 20% de subida se aplica sobre $80: $80 × 1.2 = $96. La bajada y la subida no se cancelan porque parten de bases distintas.",
-  "explicacion_en": "You end 4% down: $100 falls 20% to $80, and the 20% rise applies to $80: $80 × 1.2 = $96. The fall and the rise do not cancel because they start from different bases."
- },
- "fecha": "2026-12-27",
- "hoy": {
+  "fecha": "2026-12-27",
   "pregunta_es": "Depositas $1,000 a una tasa de 10% anual compuesto. ¿Cuánto tienes al cabo de 2 años, sin tocar el dinero?",
   "pregunta_en": "You deposit $1,000 at a 10% annual compound rate. How much do you have after 2 years, without touching the money?",
   "tema_es": "El interés compuesto suma intereses sobre intereses",
@@ -42,6 +18,30 @@
    {
     "es": "$1,100 — la tasa se cobra una sola vez por el plazo completo",
     "en": "$1,100 — the rate is charged only once for the whole term"
+   }
+  ],
+  "correcta": 1,
+  "explicacion_es": "Son $1,210: el primer año el 10% se aplica sobre $1,000 y deja $1,100; el segundo año el 10% se aplica sobre $1,100 y suma $110 más. El interés compuesto gana intereses sobre los intereses.",
+  "explicacion_en": "It is $1,210: in year one the 10% applies to $1,000 and leaves $1,100; in year two the 10% applies to $1,100 and adds $110 more. Compound interest earns interest on interest."
+ },
+ "fecha": "2026-12-28",
+ "hoy": {
+  "pregunta_es": "Una acción costaba $80 y ahora cuesta $100. ¿Qué porcentaje subió?",
+  "pregunta_en": "A stock cost $80 and now costs $100. By what percentage did it rise?",
+  "tema_es": "El porcentaje se calcula sobre el precio de partida",
+  "tema_en": "Percentages are calculated on the starting price",
+  "opciones": [
+   {
+    "es": "20% — subió $20 y eso es todo el cálculo",
+    "en": "20% — it rose $20 and that is the whole calculation"
+   },
+   {
+    "es": "25% — los $20 de subida son la cuarta parte de los $80 de partida",
+    "en": "25% — the $20 rise is a quarter of the $80 starting price"
+   },
+   {
+    "es": "80% — porque partió de $80",
+    "en": "80% — because it started at $80"
    }
   ]
  },
