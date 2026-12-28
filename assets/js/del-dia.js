@@ -97,7 +97,7 @@
       });
     };
     if (notaVideos) { aplicar(); return; }
-    fetch("nota-videos.json").then(function (r) { return r.ok ? r.json() : null; })
+    fetch("https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/nota-videos.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("raw"); return r.json(); }).catch(function () { return fetch("nota-videos.json").then(function (r) { return r.ok ? r.json() : null; }); })
       .then(function (nv) { notaVideos = nv || {}; aplicar(); }).catch(function () {});
   }
   function cargar(quedan) {

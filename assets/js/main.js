@@ -467,7 +467,7 @@
   var RAW_VIVOS = "https://raw.githubusercontent.com/JuanpAIProjects/juanpaiprojects-blog/main/";
   var VIVOS = { "mercado.json": 1, "termometros.json": 1, "macro.json": 1,
     "en-desarrollo.json": 1, "ultima-hora.json": 1, "movimientos.json": 1,
-    "tickers.json": 1, "animo.json": 1, "ig.json": 1, "x.json": 1,
+    "tickers.json": 1, "animo.json": 1, "ig.json": 1, "x.json": 1, "nota-videos.json": 1,
     "threads.json": 1, "tiktok.json": 1, "youtube.json": 1,
     "temas-hoy.json": 1 };
 
