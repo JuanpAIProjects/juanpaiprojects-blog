@@ -1,17 +1,14 @@
 {
- "actualizado": "2026-12-28T12:44:41Z",
- "hora_mx": "2026-12-28 06:44",
+ "actualizado": "2026-12-28T12:48:36Z",
+ "hora_mx": "2026-12-28 06:48",
  "resumen": {
   "criticos": [
    "animo.json VENCIDO: 2 dias de sesion sin refrescar (sello 2026-12-24)",
    "mercado.json VENCIDO: sello de hace 4 días (cadencia 3 d)",
    "en-vivo.json VENCIDO: sello de hace 3 días (cadencia 0 d)",
    "universo.json VENCIDO: 2 dias de sesion sin refrescar (sello 2026-12-24)",
-   "Rutas internas muertas: 1",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-28 — ayer no se sirve como hoy (22 dic)",
-   "VIGÍA DURO — hoy-en:   - tema «economia» pieza 5: fecha 2026-12-27 ≠ hoy 2026-12-28 ·   - tema «mundo» pieza 1: fecha 2026-12-27 ≠ hoy 2026-12-28 ·   - tema «mundo» pieza  (22 dic)",
-   "VIGÍA DURO — frescura-visible:  - temas/idolos: «‘Avengers: Doomsday’ superó los 1,500 millones de » trae fecha 2026-12-27 != hoy 2026-12-28 ·  - temas/idolos: «Disney Takes 2026—Ca (22 dic)",
-   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-28 00:40 CST (>3 h sin corrida del productor) (22 dic)"
+   "VIGÍA DURO — frescura-visible:  - ayer: «Antes de la apertura: SK Hynix arranca la producción de la m» (2026-12-27) no trae hora de publicación — el lector no puede verificar que se (22 dic)"
   ],
   "avisos": [
    "en-desarrollo.json en su límite de cadencia (1 d)",
@@ -20,7 +17,7 @@
    "tickers.json en su límite de cadencia (3 d)",
    "ultima-hora.json sin breaking nuevo hace 11 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 7 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… incompleto: tecnologia con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28) — en ventana del productor (aún no exigible)",
    "Hoy en… incompleto: politica con 2/3 piezas de hoy (sello temas-hoy: 2026-12-28) — en ventana del productor (aún no exigible)",
    "Hoy en… incompleto: mundo con 1/3 piezas de hoy (sello temas-hoy: 2026-12-28) — en ventana del productor (aún no exigible)",
@@ -72,10 +69,8 @@
    "veredicto": "dia-de-sesion"
   },
   "rutas_internas": {
-   "muertas": [
-    "posts/2026-12-28-la-previa.html → ../assets/audio/2026-12-28-la-previa.mp3"
-   ],
-   "total_muertas": 1
+   "muertas": [],
+   "total_muertas": 0
   },
   "imagenes_locales": {
    "muertas": [],
@@ -103,13 +98,12 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 7,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 4,
@@ -159,7 +153,7 @@
    "paginas": 180
   },
   "jerga_purga_automatica": {
-   "entradas_fuera": 1
+   "entradas_fuera": 0
   },
   "jerga_publica": {
    "ok": true,
@@ -175,12 +169,10 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-28T04:17:21.728113-06:00",
+   "actualizado": "2026-12-28T06:44:44.260385-06:00",
    "fallos": [
     "en-vivo",
-    "hoy-en",
-    "frescura-visible",
-    "mi-radar"
+    "frescura-visible"
    ]
   },
   "rsi": {
