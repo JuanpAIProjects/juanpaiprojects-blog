@@ -1,27 +1,37 @@
 {
- "actualizado": "2026-12-28T04:08:12Z",
- "hora_mx": "2026-12-27 22:08",
+ "actualizado": "2026-12-28T06:50:35Z",
+ "hora_mx": "2026-12-28 00:50",
  "resumen": {
   "criticos": [
-   "en-vivo.json VENCIDO: sello de hace 2 días (cadencia 0 d)",
-   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27)",
-   "Hoy en… incompleto: idolos con 2/3 piezas de hoy (sello temas-hoy: 2026-12-27)",
-   "MI RADAR: check-radar.py reprobó —  - venezuela: 7/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
-   "EN VIVO FÓSIL: en-vivo.json es del 2026-12-25 y se sirve como línea de hoy (2026-12-27) — la página debe rotularlo o el productor debe regenerarlo (22 dic)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-27T20:29:32.108975-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
+   "animo.json VENCIDO: 2 dias de sesion sin refrescar (sello 2026-12-24)",
+   "mercado.json VENCIDO: sello de hace 4 días (cadencia 3 d)",
+   "en-vivo.json VENCIDO: sello de hace 3 días (cadencia 0 d)",
+   "temas-hoy.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
+   "universo.json VENCIDO: 2 dias de sesion sin refrescar (sello 2026-12-24)",
+   "MI RADAR: check-radar.py reprobó —  - venezuela: 3/10 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
    "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-27 — ayer no se sirve como hoy (22 dic)",
    "VIGÍA DURO — frescura-visible:  - ayer: «Antes de la apertura: el acta de la Fed abre la última seman» (2026-12-26) no trae hora de publicación — el lector no puede verificar que se (22 dic)"
   ],
   "avisos": [
-   "animo.json en su limite de sesion (2026-12-24)",
-   "mercado.json en su límite de cadencia (3 d)",
-   "ultima-hora.json sin breaking nuevo hace 10 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
-   "universo.json en su limite de sesion (2026-12-24)",
-   "Mercados en fin de semana: mercado.json sin sello posterior al último cierre (actualizado 2026-12-24, ultimoCierre 2026-12-24, mercadosCerrados=True) — no se distingue «cerrado correcto» de «productor muerto»",
+   "en-desarrollo.json en su límite de cadencia (1 d)",
+   "macro.json en su límite de cadencia (1 d)",
+   "movimientos.json en su limite de sesion (2026-12-26)",
+   "previa-hoy.json en su límite de cadencia (1 d)",
+   "reto.json en su límite de cadencia (1 d)",
+   "terminal.json en su límite de cadencia (3 d)",
+   "tickers.json en su límite de cadencia (3 d)",
+   "ultima-hora.json sin breaking nuevo hace 11 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 1 de 7 revisados",
-   "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
+   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: finanzas-personales con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: motivacion con 0/3 piezas de hoy (sello temas-hoy: 2026-12-27) — en ventana del productor (aún no exigible)",
    "Página sellada anti-teaser (estreno hoy 19:30), sin color de casa por diseño: posts/2026-12-28-paso-asi-koepcke.html"
   ]
  },
@@ -31,23 +41,23 @@
    "invalidos": []
   },
   "frescura_vivos": {
-   "animo.json": "sello 2026-12-24 (3 d naturales, 1 de sesion)",
-   "en-desarrollo.json": "sello 2026-12-27 (0 d)",
+   "animo.json": "sello 2026-12-24 (4 d naturales, 2 de sesion)",
+   "en-desarrollo.json": "sello 2026-12-27 (1 d)",
    "ig.json": "sin sello legible",
-   "macro.json": "sello 2026-12-27 (0 d)",
-   "mercado.json": "sello 2026-12-24 (3 d)",
-   "movimientos.json": "sello 2026-12-26 (1 d naturales, 0 de sesion)",
-   "previa-hoy.json": "sello 2026-12-27 (0 d)",
-   "reto.json": "sello 2026-12-27 (0 d)",
-   "en-vivo.json": "sello 2026-12-25 (2 d)",
-   "temas-hoy.json": "sello 2026-12-27 (0 d)",
-   "terminal.json": "sello 2026-12-25 (2 d)",
-   "termometros.json": "sello 2026-12-26 (1 d)",
+   "macro.json": "sello 2026-12-27 (1 d)",
+   "mercado.json": "sello 2026-12-24 (4 d)",
+   "movimientos.json": "sello 2026-12-26 (2 d naturales, 1 de sesion)",
+   "previa-hoy.json": "sello 2026-12-27 (1 d)",
+   "reto.json": "sello 2026-12-27 (1 d)",
+   "en-vivo.json": "sello 2026-12-25 (3 d)",
+   "temas-hoy.json": "sello 2026-12-27 (1 d)",
+   "terminal.json": "sello 2026-12-25 (3 d)",
+   "termometros.json": "sello 2026-12-26 (2 d)",
    "threads.json": "sin sello legible",
-   "tickers.json": "sello 2026-12-25 (2 d)",
+   "tickers.json": "sello 2026-12-25 (3 d)",
    "tiktok.json": "sin sello legible",
-   "ultima-hora.json": "sello 2026-12-17 (10 d)",
-   "universo.json": "sello 2026-12-24 (3 d naturales, 1 de sesion)",
+   "ultima-hora.json": "sello 2026-12-17 (11 d)",
+   "universo.json": "sello 2026-12-24 (4 d naturales, 2 de sesion)",
    "x.json": "sin sello legible",
    "youtube.json": "sin sello legible"
   },
@@ -64,10 +74,7 @@
    }
   },
   "mercado_finde": {
-   "actualizado": "2026-12-24",
-   "ultimoCierre": "2026-12-24",
-   "mercadosCerrados": true,
-   "veredicto": "sin-sello-de-finde"
+   "veredicto": "dia-de-sesion"
   },
   "rutas_internas": {
    "muertas": [],
@@ -108,27 +115,24 @@
    ]
   },
   "hoy_en": {
-   "ia": 5,
-   "tecnologia": 3,
-   "finanzas": 4,
-   "economia": 5,
+   "ia": 0,
+   "tecnologia": 0,
+   "finanzas": 0,
+   "economia": 0,
    "politica": 0,
-   "mundo": 3,
-   "idolos": 2,
+   "mundo": 0,
+   "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
   },
-  "hoy_en_exigible": true,
-  "hoy_en_consejo_sin_senal": [
-   "finanzas-personales",
-   "motivacion"
-  ],
+  "hoy_en_exigible": false,
+  "hoy_en_consejo_sin_senal": [],
   "termometros_sello": {
    "mixtos": []
   },
   "seguimientos_actividad": {
    "ultima": "2026-12-25",
-   "dias": 2
+   "dias": 3
   },
   "casas_color": {
    "malas": []
@@ -136,11 +140,14 @@
   "movimientos_puerta": {
    "malas": []
   },
+  "heroe_madrugada_7b": {
+   "anuncio_en_pintor": true
+  },
   "heroe_suma7": {
-   "ed_hoy": true,
-   "previa_hoy": true,
+   "ed_hoy": false,
+   "previa_hoy": false,
    "uh_hoy": false,
-   "hora_mx": 22
+   "hora_mx": 0
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -148,7 +155,7 @@
   },
   "mi_radar": {
    "codigo": 1,
-   "salida": "FALLA RADAR — 40 hallazgos:\n - aguascalientes: 5/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 5/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - ciudad-de-mexico: 3/15 ítems locales s"
+   "salida": "FALLA RADAR — 52 hallazgos:\n - aguascalientes: 7/10 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california: 2/9 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 3/10 ítems locales sin"
   },
   "cableado_casa": {
    "huerfanas": [],
