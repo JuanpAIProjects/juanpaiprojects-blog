@@ -6,10 +6,20 @@
   "tipo": "estado",
   "estado": "Baja California"
  },
- "generado": "2026-12-29 06:36 CST",
+ "generado": "2026-12-29 12:34 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Sismo de magnitud 3.7 sacude la región noreste de Ensenada, Baja California",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNWnF3NnJRVGNNV2FjTDB0UzZTWlpjeWJ1OEEybWJqdkVPX0F6SnB4TllOaUlHWUtiTDFwNU5IMmp4a1o0cHA3UnpwMWEwTk81UGRpc2hOTTMxcWhadmNfdmlSR2wydDQ1eUw1UlZlTjljTFJmbUVLMDZIcmY4bWlhYjVQTHRvWElNdXlwMjlPZVRyNW5tbE9LVU8xRFVRXzdpTUhLcURMTHNlWFFfaVJ0U0JzZ1pfbGtFVGpoTm00Umg5T2VFanEwWA?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2026-12-29",
+    "hora": "08:25",
+    "bajada": "Sismo de magnitud 3.7 sacude la región noreste de Ensenada, Baja California El Heraldo de México"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima en La Paz: martes 29 de diciembre con cielos despejados y ambiente templado",
@@ -20,16 +30,6 @@
     "hora": "23:00",
     "bajada": "Clima en La Paz: martes 29 de diciembre con cielos despejados y ambiente templado El Heraldo de México",
     "titulo_en": "Weather in La Paz: Tuesday, December 29 with clear skies and mild atmosphere"
-   },
-   {
-    "titulo": "Sismo de magnitud 3.6 sacude las cercanías de Guadalupe Victoria, Baja California",
-    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOXzFJMzExOVVUaEhxYWhtTWlvaG5IazFMTzBCcFh1aGF5Qjc4N1o0V2J4RUc5RGxZZm1aVnIwQi04aTd2QTMxUHZJemh0THFiOWtROU5MM3FOWjJueFhteTJWNEhfYXh2ODI3ZXRkSmZ5R002VjR4dkdQNFdRQ3k0N1VCTmQ1RnhfaTFCV0xrd0VRZU1RYXM3aXlmRFk1QlV5bWx3UkY5VGlOeGloXzJMX1JtR0JSSW1KQVNOa0hBWlA1ZWdDcUFObG1jMjJQZHVNaGZ3?oc=5",
-    "fuente": "El Heraldo de México",
-    "dominio": "heraldodemexico.com.mx",
-    "fecha": "2026-12-28",
-    "hora": "20:23",
-    "bajada": "Sismo de magnitud 3.6 sacude las cercanías de Guadalupe Victoria, Baja California El Heraldo de México",
-    "titulo_en": "3.6 magnitude earthquake shakes the vicinity of Guadalupe Victoria, Baja California"
    },
    {
     "titulo": "Clima en Cabo San Lucas: Temperaturas templadas y cielo claro este lunes 28 de diciembre",
@@ -117,13 +117,13 @@
  },
  "intento": {
   "consulta": "\"Baja California\" México",
-  "items_leidos": 98,
+  "items_leidos": 96,
   "errores": [],
   "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
-   "semana": 5,
+   "hoy": 1,
+   "semana": 4,
    "mes": 5
   }
  }

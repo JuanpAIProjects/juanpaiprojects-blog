@@ -6,10 +6,20 @@
   "tipo": "ciudad",
   "estado": "Estado de México"
  },
- "generado": "2026-12-29 06:36 CST",
+ "generado": "2026-12-29 12:34 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Tren embiste a pipa y es arrastrada en Toluca hoy 29 de diciembre",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPc0JUelUtOHhEY0dwSGNDS2Y2OVZEOFUtVHZNb1QxWHM2cWRQU0hKSkNXeXhmbUZ3dUhMel9WcGxCekFubVdoWVpaaVFvcmFGbXV2OTlLQS1HM0YzTEJDbjhvTDd3czV6blVlejJ5YnIwbkxiWks0MTF6Umw4ZjhIdTlXcWZoUDhjZGx6NmEzQ0k0Vnh5bWlmSzN4YllhWXYwMFQzQVhva3hEMXhOd2RucTVxSjN5UXVlTDhBaVlwOWRVMG1DR2Nya1EzZG1vUXpP?oc=5",
+    "fuente": "Heraldo Estado de México",
+    "dominio": "estadodemexico.heraldodemexico.com.mx",
+    "fecha": "2026-12-29",
+    "hora": "09:16",
+    "bajada": "Tren embiste a pipa y es arrastrada en Toluca hoy 29 de diciembre Heraldo Estado de México"
+   }
+  ],
   "semana": [
    {
     "titulo": "Activistas en Toluca se manifiestan en solidaridad con Cuba",
@@ -40,16 +50,6 @@
     "hora": "15:01",
     "bajada": "Hoy No Circula CDMX y Edomex: qué autos descansan y cuáles no aplican este lunes Infobae",
     "titulo_en": "CDMX and Edomex Are Not Circulating Today: which cars rest and which do not apply this Monday"
-   },
-   {
-    "titulo": "Clima en Toluca: pronóstico detallado para este domingo 27 de diciembre",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdFhKS29BeWxkNFduWHk3OU9sUXlHUUVEMzZMbFd2cXlzcnktXzlaeEN1UzVieGxScGJVcWREWTZwZWtnUkpxSUVmUzNLQUx4OTlPR1ZlX3N3cS1JNUd2WUJ1eEV2aU03WDlOOVo0dk51aGdYSUxraU5LXzVKekFSSnotcWtnNUJBZUE2STdfSVlYSVJaZEZPNlFfdWV4OUU5WjZLYXNoekpGN1RIVEpoV3N1QnJBdDQzbE9xbGlwdUJtUW9EQldZZzlFeW1wWV8wT3NfbXdJTTltNHBWLU0teE9R?oc=5",
-    "fuente": "El Heraldo de México",
-    "dominio": "heraldodemexico.com.mx",
-    "fecha": "2026-12-26",
-    "hora": "23:00",
-    "bajada": "Clima en Toluca: pronóstico detallado para este domingo 27 de diciembre El Heraldo de México",
-    "titulo_en": "Weather in Toluca: detailed forecast for this Sunday, December 27"
    },
    {
     "titulo": "Existen más gaseras clandestinas que legales en Edomex: la amenaza del gas LP a presión en los hogares",
@@ -117,13 +117,12 @@
  },
  "intento": {
   "consulta": "\"Toluca\" Estado de México",
-  "items_leidos": 53,
+  "items_leidos": 48,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
-   "semana": 5,
+   "hoy": 1,
+   "semana": 4,
    "mes": 5
   }
  }
