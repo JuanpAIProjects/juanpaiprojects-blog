@@ -18,7 +18,7 @@
   "nombre_en": "Automotive"
  },
  "entidad": null,
- "generado": "2026-12-29 12:34 CST",
+ "generado": "2026-12-29 15:16 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -30,7 +30,8 @@
     "dominio": "e-consulta.com",
     "fecha": "2026-12-28",
     "hora": "14:12",
-    "bajada": "Incendio consume automóvil en la autopista Puebla-Orizaba; familia sale ilesa e-consulta.com"
+    "bajada": "Incendio consume automóvil en la autopista Puebla-Orizaba; familia sale ilesa e-consulta.com",
+    "titulo_en": "Fire consumes car on the Puebla-Orizaba highway; family escapes unharmed"
    },
    {
     "titulo": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos",
@@ -39,7 +40,8 @@
     "dominio": "lajornadadeoriente.com.mx",
     "fecha": "2026-12-27",
     "hora": "08:00",
-    "bajada": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos La Jornada de Oriente"
+    "bajada": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos La Jornada de Oriente",
+    "titulo_en": "Auto parts theft increases 1.21%; Five municipalities concentrate 95.1% of the cases"
    },
    {
     "titulo": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas",
@@ -48,19 +50,11 @@
     "dominio": "oem.com.mx",
     "fecha": "2026-12-23",
     "hora": "20:44",
-    "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas El Sol de México"
+    "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas El Sol de México",
+    "titulo_en": "Puebla decreases its exports by 16.19%; automotive branch concentrates losses"
    }
   ],
   "mes": [
-   {
-    "titulo": "Alerta en Audi Puebla: Armadora proyecta nueva planta de 4 mil millones de dólares en Estados Unidos",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQZkIyTEQ5aG1JUmpfLVM2SDVyNlBUY2JQeThRWWQ2bUJvZFllSGg4RUd1Mk1OR1pJQVI0ZUlYSk1QVDFnZTJzcF8wWXR5QmU2Nm5QM0pObW5wWk9fTG9ZWENyOXZJSUFteU5PUnZWZWdLaXZRaGpTOFltSGZGdU44RXVmRUw3ZUsxOXNZQUc3Rl9xZVhL?oc=5",
-    "fuente": "Diario Cambio",
-    "dominio": "diariocambio.com.mx",
-    "fecha": "2026-12-08",
-    "hora": "02:00",
-    "bajada": "Alerta en Audi Puebla: Armadora proyecta nueva planta de 4 mil millones de dólares en Estados Unidos Diario Cambio"
-   },
    {
     "titulo": "Industria automotriz mexicana pronuncia sus caídas previo al cierre de año",
     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMDdVY0xWSUQ5RGFtWTZpNllKNnp1QkFPdUU5QUJ4Z2VDVDF6amNNbEZHbVhvU0dkWlp5SFBMQy1HN2NSbUVmaENVWkZfV3U4ZTZEV2U5NDM2c1BDUk1vZHdhV1U0empyWDc2UmVkR2tDTWNud3Z4dWhLZjg2VmV4bURrMWNfbXdmNTUydkcwRDFVaFZCYklObmZYaE9ZXy1LUGtpdThUMnJsUk8ySXBHUjRFWEFJaC1NZkRjMS1wNlpacXpa?oc=5",
@@ -68,28 +62,29 @@
     "dominio": "oem.com.mx",
     "fecha": "2026-12-07",
     "hora": "02:00",
-    "bajada": "Industria automotriz mexicana pronuncia sus caídas previo al cierre de año El Sol de México"
+    "bajada": "Industria automotriz mexicana pronuncia sus caídas previo al cierre de año El Sol de México",
+    "titulo_en": "Mexican automotive industry declines before the end of the year"
    }
   ]
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla (automotriz OR autopartes OR armadora OR planta de autos OR vehículos eléctricos OR automóvil)",
-  "items_leidos": 92,
+  "items_leidos": 85,
   "errores": [],
   "ronda_sitios": 2,
   "minimos": {
    "hoy": 0,
    "semana": 3,
-   "mes": 2
+   "mes": 1
   },
   "edicion": "es-419/MX/MX:es-419",
   "candidatos_industria": [
    {
-    "dominio": "meganoticias.mx",
-    "piezas": 2
+    "dominio": "cincoradio.com.mx",
+    "piezas": 3
    },
    {
-    "dominio": "cincoradio.com.mx",
+    "dominio": "meganoticias.mx",
     "piezas": 2
    }
   ]
