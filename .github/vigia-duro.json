@@ -1,11 +1,10 @@
 {
- "actualizado": "2026-12-29T06:45:54.431225-06:00",
+ "actualizado": "2026-12-29T07:47:41.662658-06:00",
  "hoy": "2026-12-29",
  "superficies": {
   "en-vivo": {
-   "estado": "FALLO",
-   "fecha": "2026-12-25",
-   "detalle": "check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-25 != hoy 2026-12-29 — ayer no se sirve como hoy"
+   "estado": "OK",
+   "fecha": "2026-12-29"
   },
   "hoy-en": {
    "estado": "OK",
@@ -24,7 +23,7 @@
   "frescura-visible": {
    "estado": "FALLO",
    "fecha": "2026-12-29",
-   "detalle": " - ayer: «Antes de la apertura: EE. UU. ataca Cuba, cierra su espacio » (2026-12-28) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El S&P 500 cerró -0.16% a 7,418.97: el golpe a Cuba se cobró» (2026-12-28) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - movedores: la lista del día existe, su #1 trae porqué verificado y Mercados Hoy no lo destaca — superficies incoherentes ·  - seguimientos: hilo abierto sin fecha de resoluc"
+   "detalle": "DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Estados Unidos atacó Cuba: el espacio aéreo cerró y el petró» (2026-12-28) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: EE. UU. ataca Cuba, cierra su espacio » (2026-12-28) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El S&P 500 cerró -0.16% a 7,418.97: el golpe a Cuba se cobró» (2026-12-28) no trae hora de publicación — el lector no puede verificar que"
   },
   "mi-radar": {
    "estado": "OK",
@@ -45,11 +44,9 @@
   }
  },
  "fallos": [
-  "en-vivo",
   "frescura-visible"
  ],
  "acciones": [
-  "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)",
   "despacho de Mercados vivos por frescura-visible (HTTP 204)"
  ],
  "despachos": {
@@ -57,6 +54,6 @@
   "hoy-en": "2026-12-29T05:40:13.310155-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
   "mi-radar": "2026-12-29T05:40:13.310155-06:00",
-  "mercados": "2026-12-29T06:45:54.431225-06:00"
+  "mercados": "2026-12-29T07:47:41.662658-06:00"
  }
 }
