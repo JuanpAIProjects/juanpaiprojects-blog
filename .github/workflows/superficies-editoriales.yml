@@ -187,6 +187,44 @@ jobs:
           print("en-vivo: FALLÓ asentado, archivo nuevo revertido")
           PYEOF
 
+      # COMMIT PROPIO DE EN VIVO (29 dic 2026, RSI del fósil del 25):
+      # hasta hoy en-vivo.json solo salía en el commit FINAL de la
+      # corrida, detrás de ~10 puertas duras ajenas (jerga, frescura
+      # visible, móvil, sitemap…); cada corrida desde el 25 dic murió
+      # en una de ellas — pasos distintos, mismo rehén — y el sitio
+      # sirvió el en-vivo del 25 por 4 días con su productor sano.
+      # Desde hoy en-vivo se commitea AQUÍ, en su propio paso
+      # contenido, con el estado que dejaron su productor, su puerta
+      # y su asentar (archivo fresco si la puerta pasó; salud FALLÓ
+      # si reprobó). Ninguna puerta ajena vuelve a tomarlo de rehén.
+      - name: Commit propio de EN VIVO (sin rehén de la cadena)
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp en-vivo.json /tmp/en-vivo-final.json
+          cp .github/en-vivo-salud.json /tmp/en-vivo-salud-final.json
+          # En worktree aparte sobre la cabeza fresca (patrón de la
+          # caja de preguntas, RSI 48): el árbol principal jamás se
+          # reinicia — aquí viven los productos de los pasos previos.
+          for ciclo in 1 2 3; do
+            git fetch origin main
+            git worktree remove --force /tmp/envivo-wt 2>/dev/null || true
+            rm -rf /tmp/envivo-wt
+            git worktree add /tmp/envivo-wt origin/main
+            cp /tmp/en-vivo-final.json /tmp/envivo-wt/en-vivo.json
+            cp /tmp/en-vivo-salud-final.json /tmp/envivo-wt/.github/en-vivo-salud.json
+            if (cd /tmp/envivo-wt && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add en-vivo.json .github/en-vivo-salud.json && (git diff --cached --quiet || git commit -m "en-vivo: commit propio $(date -u +%Y-%m-%dT%H:%MZ) (sin build)") && git push origin HEAD:main); then
+              echo "EN VIVO: commit propio confirmado en el ciclo $ciclo."
+              git worktree remove --force /tmp/envivo-wt
+              exit 0
+            fi
+            git worktree remove --force /tmp/envivo-wt 2>/dev/null || true
+            sleep 5
+          done
+          echo "::warning::EN VIVO: commit propio no confirmado tras 3 ciclos — queda para la siguiente corrida (30 min)"
+
       # PUERTA DE REDACCIÓN (20 dic 2026, redacción total): metas
       # truncadas o cruzadas entre páginas, h2 = h1, idioma crudo en
       # lg-en/lg-es, ISO en sellos y jerga interna no vuelven a salir.
