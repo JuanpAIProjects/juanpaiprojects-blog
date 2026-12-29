@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-28",
+ "generado": "2026-12-29",
  "hora": "06:40",
  "fuente": "FRED (Fed de St. Louis) vía la Terminal de la casa",
  "items": [
@@ -27,7 +27,7 @@
   {
    "etiqueta": "Curva 10−2 años",
    "valor": "+0.19 pp",
-   "fecha": "2026-12-24",
+   "fecha": "2026-12-28",
    "cambio": 0.02,
    "cadencia": "diaria"
   },
@@ -47,21 +47,24 @@
   },
   {
    "etiqueta": "VIX (volatilidad)",
-   "valor": "15.68",
-   "fecha": "2026-12-23",
+   "valor": "14.82",
+   "fecha": "2026-12-24",
+   "cambio": null,
+   "cadencia": "diaria"
+  },
+  {
+   "etiqueta": "Dólar global (índice amplio)",
+   "valor": "125.37",
+   "fecha": "2026-12-24",
    "cambio": null,
    "cadencia": "diaria"
   }
  ],
  "vix": {
   "etiqueta": "VIX, últimos 30 datos",
-  "fecha": "2026-12-23",
-  "ultimo": 15.68,
+  "fecha": "2026-12-24",
+  "ultimo": 14.82,
   "serie": [
-   {
-    "fecha": "2026-11-05",
-    "valor": 28.18
-   },
    {
     "fecha": "2026-11-06",
     "valor": 25.64
@@ -197,6 +200,10 @@
    {
     "fecha": "2026-12-23",
     "valor": 15.68
+   },
+   {
+    "fecha": "2026-12-24",
+    "valor": 14.82
    }
   ]
  }

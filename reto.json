@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-28T06:40:00-06:00",
+ "actualizado": "2026-12-29T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-27",
-  "pregunta_es": "Depositas $1,000 a una tasa de 10% anual compuesto. ¿Cuánto tienes al cabo de 2 años, sin tocar el dinero?",
-  "pregunta_en": "You deposit $1,000 at a 10% annual compound rate. How much do you have after 2 years, without touching the money?",
-  "tema_es": "El interés compuesto suma intereses sobre intereses",
-  "tema_en": "Compound interest earns interest on interest",
-  "opciones": [
-   {
-    "es": "$1,200 — 10% de $1,000 son $100 por año, dos años son $200",
-    "en": "$1,200 — 10% of $1,000 is $100 per year, two years make $200"
-   },
-   {
-    "es": "$1,210 — el segundo año el 10% se aplica sobre $1,100",
-    "en": "$1,210 — in the second year the 10% applies to $1,100"
-   },
-   {
-    "es": "$1,100 — la tasa se cobra una sola vez por el plazo completo",
-    "en": "$1,100 — the rate is charged only once for the whole term"
-   }
-  ],
-  "correcta": 1,
-  "explicacion_es": "Son $1,210: el primer año el 10% se aplica sobre $1,000 y deja $1,100; el segundo año el 10% se aplica sobre $1,100 y suma $110 más. El interés compuesto gana intereses sobre los intereses.",
-  "explicacion_en": "It is $1,210: in year one the 10% applies to $1,000 and leaves $1,100; in year two the 10% applies to $1,100 and adds $110 more. Compound interest earns interest on interest."
- },
- "fecha": "2026-12-28",
- "hoy": {
+  "fecha": "2026-12-28",
   "pregunta_es": "Una acción costaba $80 y ahora cuesta $100. ¿Qué porcentaje subió?",
   "pregunta_en": "A stock cost $80 and now costs $100. By what percentage did it rise?",
   "tema_es": "El porcentaje se calcula sobre el precio de partida",
@@ -42,6 +18,30 @@
    {
     "es": "80% — porque partió de $80",
     "en": "80% — because it started at $80"
+   }
+  ],
+  "correcta": 1,
+  "explicacion_es": "Subió 25%: los $20 de subida se dividen entre los $80 de partida, no entre los $100 de llegada. El porcentaje siempre se calcula sobre el precio desde el que se parte.",
+  "explicacion_en": "It rose 25%: the $20 rise is divided by the $80 starting price, not by the $100 it reached. Percentages are always calculated on the starting price."
+ },
+ "fecha": "2026-12-29",
+ "hoy": {
+  "pregunta_es": "Una acción bajó 20%, de $50 a $40. ¿Qué porcentaje debe subir desde $40 para volver a $50?",
+  "pregunta_en": "A stock fell 20%, from $50 to $40. By what percentage must it rise from $40 to get back to $50?",
+  "tema_es": "Para recuperar una caída hace falta subir más de lo que se bajó",
+  "tema_en": "Recovering a fall takes a bigger rise than the fall itself",
+  "opciones": [
+   {
+    "es": "25% — los $10 que faltan son la cuarta parte de los $40 desde donde parte",
+    "en": "25% — the missing $10 are a quarter of the $40 it starts from"
+   },
+   {
+    "es": "20% — el mismo porcentaje que bajó",
+    "en": "20% — the same percentage it fell"
+   },
+   {
+    "es": "10% — porque solo faltan $10",
+    "en": "10% — because only $10 are missing"
    }
   ]
  },
