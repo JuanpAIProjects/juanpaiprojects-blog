@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-29T18:32:44Z",
- "hora_mx": "2026-12-29 12:32",
+ "actualizado": "2026-12-29T19:03:31Z",
+ "hora_mx": "2026-12-29 13:03",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: tecnologia con 2/3 piezas de hoy (sello temas-hoy: 2026-12-29)",
@@ -8,13 +8,15 @@
    "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2026-12-29)",
    "Hoy en… incompleto: mundo con 1/3 piezas de hoy (sello temas-hoy: 2026-12-29)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-29)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-29T07:47:41.662658-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
-   "VIGÍA DURO — frescura-visible: DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Estados Unidos atacó Cuba: el espacio aéreo cerró y el petró» (2026-12-28) no trae hora de publicación — el lec (22 dic)"
+   "MI RADAR: check-radar.py reprobó —  - venezuela: 6/13 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-29T12:32:42.721095-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
+   "VIGÍA DURO — frescura-visible: DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Estados Unidos atacó Cuba: el espacio aéreo cerró y el petró» (2026-12-28) no trae hora de publicación — el lec (22 dic)",
+   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-29 06:36 CST (>3 h sin corrida del productor) (22 dic)"
   ],
   "avisos": [
    "ultima-hora.json sin breaking nuevo hace 12 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -90,12 +92,13 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 7,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 5,
@@ -130,15 +133,15 @@
    "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 12
+   "hora_mx": 13
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (115 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+   "codigo": 1,
+   "salida": "FALLA RADAR — 73 hallazgos:\n - aguascalientes: 6/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 8/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - campeche: 7/15 ítems locales sin titul"
   },
   "cableado_casa": {
    "huerfanas": [],
@@ -161,9 +164,10 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-29T07:47:41.662658-06:00",
+   "actualizado": "2026-12-29T12:32:42.721095-06:00",
    "fallos": [
-    "frescura-visible"
+    "frescura-visible",
+    "mi-radar"
    ]
   },
   "rsi": {
