@@ -18,10 +18,21 @@
   "nombre_en": "Automotive"
  },
  "entidad": null,
- "generado": "2026-12-28 13:04 CST",
+ "generado": "2026-12-28 20:59 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Incendio consume automóvil en la autopista Puebla-Orizaba; familia sale ilesa",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTDV0VzN5M2h3RjNtRzd1T0JTZFZ4QzBTZTlnbXRyeVpxN25rQmd5c3p4MTJNaERtVlhpQkgxSWhTT3JORUhTdlM0VFN4elh4QW5rOE1mQ2tJZk9FN3l4XzNROEhpdHJxZ0dyZm9WRGlHQ2VibGx4T09FUjlZcG5RVXhweEdGLTVEajd4YVlJdmdqSnJnbGR4SXc0RGh1dDA4djJKV2swWWZUdVFDVXZ3YzMzdXA?oc=5",
+    "fuente": "e-consulta.com",
+    "dominio": "e-consulta.com",
+    "fecha": "2026-12-28",
+    "hora": "14:12",
+    "bajada": "Incendio consume automóvil en la autopista Puebla-Orizaba; familia sale ilesa e-consulta.com",
+    "titulo_en": "Fire consumes car on the Puebla-Orizaba highway; family escapes unharmed"
+   }
+  ],
   "semana": [
    {
     "titulo": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos",
@@ -31,7 +42,7 @@
     "fecha": "2026-12-27",
     "hora": "08:00",
     "bajada": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos La Jornada de Oriente",
-    "titulo_en": "Auto parts theft increases by 1.21%; five municipalities account for 95.1% of cases"
+    "titulo_en": "Auto parts theft increases 1.21%; Five municipalities concentrate 95.1% of the cases"
    },
    {
     "titulo": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas",
@@ -41,7 +52,7 @@
     "fecha": "2026-12-23",
     "hora": "20:45",
     "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas El Sol de México",
-    "titulo_en": "Puebla sees a 16.19% drop in exports; the automotive sector accounts for the losses"
+    "titulo_en": "Puebla decreases its exports by 16.19%; automotive branch concentrates losses"
    }
   ],
   "mes": [
@@ -52,7 +63,8 @@
     "dominio": "oem.com.mx",
     "fecha": "2026-12-07",
     "hora": "02:00",
-    "bajada": "Industria automotriz mexicana pronuncia sus caídas previo al cierre de año El Sol de México"
+    "bajada": "Industria automotriz mexicana pronuncia sus caídas previo al cierre de año El Sol de México",
+    "titulo_en": "Mexican automotive industry declines before the end of the year"
    },
    {
     "titulo": "Se consultará a expertos para que Puebla ya no dependa del sector automotriz: CCE",
@@ -61,17 +73,18 @@
     "dominio": "milenio.com",
     "fecha": "2026-11-29",
     "hora": "02:00",
-    "bajada": "Se consultará a expertos para que Puebla ya no dependa del sector automotriz: CCE MILENIO"
+    "bajada": "Se consultará a expertos para que Puebla ya no dependa del sector automotriz: CCE MILENIO",
+    "titulo_en": "Experts will be consulted so that Puebla no longer depends on the automotive sector: CCE"
    }
   ]
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla (automotriz OR autopartes OR armadora OR planta de autos OR vehículos eléctricos OR automóvil)",
-  "items_leidos": 110,
+  "items_leidos": 114,
   "errores": [],
   "ronda_sitios": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 2,
    "mes": 2
   },
@@ -79,7 +92,7 @@
   "candidatos_industria": [
    {
     "dominio": "cincoradio.com.mx",
-    "piezas": 4
+    "piezas": 3
    },
    {
     "dominio": "meganoticias.mx",

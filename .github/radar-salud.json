@@ -1,41 +1,11 @@
 {
- "actualizado": "2026-12-28 13:04 CST",
+ "actualizado": "2026-12-28 20:59 CST",
  "estado": "OK",
  "fallos_minimos": [
   {
    "id": "baja-california",
    "hoy": 1,
-   "semana": 2,
-   "mes": 5
-  },
-  {
-   "id": "chiapas",
-   "hoy": 1,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "coahuila",
-   "hoy": 1,
-   "semana": 4,
-   "mes": 3
-  },
-  {
-   "id": "durango",
-   "hoy": 0,
-   "semana": 5,
-   "mes": 4
-  },
-  {
-   "id": "guerrero",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
-  },
-  {
-   "id": "queretaro-estado",
-   "hoy": 1,
-   "semana": 5,
+   "semana": 3,
    "mes": 5
   },
   {
@@ -46,1283 +16,923 @@
   },
   {
    "id": "san-andres-cholula",
-   "hoy": 0,
+   "hoy": 1,
    "semana": 3,
    "mes": 1
   },
   {
    "id": "juarez",
-   "hoy": 1,
-   "semana": 2,
-   "mes": 3
-  },
-  {
-   "id": "corea-del-sur",
    "hoy": 2,
-   "semana": 2,
-   "mes": 3
+   "semana": 1,
+   "mes": 4
   },
   {
    "id": "asia-pacifico",
    "hoy": 1,
    "semana": 3,
-   "mes": 5
-  },
-  {
-   "id": "africa",
-   "hoy": 2,
-   "semana": 5,
-   "mes": 5
+   "mes": 4
   }
  ],
  "lugares": 115,
- "con_hoy": 110,
- "items_leidos": 9775,
- "consultas_con_error": 0,
+ "con_hoy": 113,
+ "items_leidos": 9586,
+ "consultas_con_error": 8,
  "con_ventanas_en": 35,
- "fallos_traduccion": [
-  {
-   "id": "aguascalientes",
-   "items": 15,
-   "sin_en": 7,
-   "fraccion": 0.47
-  },
-  {
-   "id": "baja-california-sur",
-   "items": 14,
-   "sin_en": 5,
-   "fraccion": 0.36
-  },
-  {
-   "id": "campeche",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
-  },
-  {
-   "id": "ciudad-de-mexico",
-   "items": 15,
-   "sin_en": 6,
-   "fraccion": 0.4
-  },
-  {
-   "id": "colima",
-   "items": 13,
-   "sin_en": 2,
-   "fraccion": 0.15
-  },
-  {
-   "id": "guerrero",
-   "items": 12,
-   "sin_en": 2,
-   "fraccion": 0.17
-  },
-  {
-   "id": "hidalgo",
-   "items": 14,
-   "sin_en": 3,
-   "fraccion": 0.21
-  },
-  {
-   "id": "jalisco",
-   "items": 13,
-   "sin_en": 4,
-   "fraccion": 0.31
-  },
-  {
-   "id": "estado-de-mexico",
-   "items": 15,
-   "sin_en": 8,
-   "fraccion": 0.53
-  },
-  {
-   "id": "michoacan",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
-  },
-  {
-   "id": "morelos",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
-  },
-  {
-   "id": "nayarit",
-   "items": 15,
-   "sin_en": 5,
-   "fraccion": 0.33
-  },
-  {
-   "id": "nuevo-leon",
-   "items": 14,
-   "sin_en": 2,
-   "fraccion": 0.14
-  },
-  {
-   "id": "oaxaca",
-   "items": 15,
-   "sin_en": 5,
-   "fraccion": 0.33
-  },
-  {
-   "id": "puebla-estado",
-   "items": 14,
-   "sin_en": 5,
-   "fraccion": 0.36
-  },
-  {
-   "id": "quintana-roo",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "san-luis-potosi-estado",
-   "items": 13,
-   "sin_en": 2,
-   "fraccion": 0.15
-  },
-  {
-   "id": "sinaloa",
-   "items": 15,
-   "sin_en": 2,
-   "fraccion": 0.13
-  },
-  {
-   "id": "sonora",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "tabasco",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "tamaulipas",
-   "items": 15,
-   "sin_en": 2,
-   "fraccion": 0.13
-  },
-  {
-   "id": "tlaxcala",
-   "items": 15,
-   "sin_en": 6,
-   "fraccion": 0.4
-  },
-  {
-   "id": "veracruz",
-   "items": 15,
-   "sin_en": 7,
-   "fraccion": 0.47
-  },
-  {
-   "id": "yucatan",
-   "items": 15,
-   "sin_en": 6,
-   "fraccion": 0.4
-  },
-  {
-   "id": "puebla",
-   "items": 15,
-   "sin_en": 6,
-   "fraccion": 0.4
-  },
-  {
-   "id": "guadalajara",
-   "items": 14,
-   "sin_en": 3,
-   "fraccion": 0.21
-  },
-  {
-   "id": "monterrey",
-   "items": 14,
-   "sin_en": 7,
-   "fraccion": 0.5
-  },
-  {
-   "id": "merida",
-   "items": 15,
-   "sin_en": 7,
-   "fraccion": 0.47
-  },
-  {
-   "id": "cancun",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "morelia",
-   "items": 15,
-   "sin_en": 6,
-   "fraccion": 0.4
-  },
-  {
-   "id": "hermosillo",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
-  },
-  {
-   "id": "culiacan",
-   "items": 15,
-   "sin_en": 6,
-   "fraccion": 0.4
-  },
-  {
-   "id": "aguascalientes-ciudad",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "veracruz-puerto",
-   "items": 13,
-   "sin_en": 3,
-   "fraccion": 0.23
-  },
-  {
-   "id": "xalapa",
-   "items": 15,
-   "sin_en": 9,
-   "fraccion": 0.6
-  },
-  {
-   "id": "villahermosa",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
-  },
-  {
-   "id": "durango-ciudad",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "cuernavaca",
-   "items": 15,
-   "sin_en": 4,
-   "fraccion": 0.27
-  },
-  {
-   "id": "tlaxcala-ciudad",
-   "items": 15,
-   "sin_en": 3,
-   "fraccion": 0.2
-  },
-  {
-   "id": "la-paz",
-   "items": 10,
-   "sin_en": 2,
-   "fraccion": 0.2
-  },
-  {
-   "id": "campeche-ciudad",
-   "items": 14,
-   "sin_en": 3,
-   "fraccion": 0.21
-  },
-  {
-   "id": "chetumal",
-   "items": 12,
-   "sin_en": 2,
-   "fraccion": 0.17
-  },
-  {
-   "id": "torreon",
-   "items": 13,
-   "sin_en": 5,
-   "fraccion": 0.38
-  },
-  {
-   "id": "reynosa",
-   "items": 13,
-   "sin_en": 8,
-   "fraccion": 0.62
-  },
-  {
-   "id": "mazatlan",
-   "items": 11,
-   "sin_en": 2,
-   "fraccion": 0.18
-  },
-  {
-   "id": "playa-del-carmen",
-   "items": 13,
-   "sin_en": 6,
-   "fraccion": 0.46
-  },
-  {
-   "id": "atlixco",
-   "items": 12,
-   "sin_en": 2,
-   "fraccion": 0.17
-  },
-  {
-   "id": "tehuacan",
-   "items": 12,
-   "sin_en": 2,
-   "fraccion": 0.17
-  },
-  {
-   "id": "mexico",
-   "items": 13,
-   "sin_en": 5,
-   "fraccion": 0.38
-  },
-  {
-   "id": "espana",
-   "items": 15,
-   "sin_en": 10,
-   "fraccion": 0.67
-  },
-  {
-   "id": "argentina",
-   "items": 13,
-   "sin_en": 2,
-   "fraccion": 0.15
-  },
-  {
-   "id": "colombia",
-   "items": 15,
-   "sin_en": 7,
-   "fraccion": 0.47
-  },
-  {
-   "id": "chile",
-   "items": 15,
-   "sin_en": 8,
-   "fraccion": 0.53
-  },
-  {
-   "id": "peru",
-   "items": 14,
-   "sin_en": 6,
-   "fraccion": 0.43
-  },
-  {
-   "id": "venezuela",
-   "items": 13,
-   "sin_en": 4,
-   "fraccion": 0.31
-  }
- ],
+ "fallos_traduccion": [],
  "fuentes_sin_rendimiento": [
   {
    "lugar": "nayarit",
    "dominio": "meganoticias.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "puebla",
    "dominio": "elsoldepuebla.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "puebla",
    "dominio": "municipiospuebla.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "puebla",
-   "dominio": "pueblaonline.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "puebla",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "puebla",
    "dominio": "contigopuebla.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "puebla",
-   "dominio": "intoleranciadiario.com",
-   "corridas": 31
+   "corridas": 39
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "municipiospuebla.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "lajornadadeoriente.com.mx",
-   "corridas": 30
-  },
-  {
-   "lugar": "san-andres-cholula",
-   "dominio": "contigopuebla.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "san-andres-cholula",
-   "dominio": "alcancediario.mx",
    "corridas": 31
   },
   {
    "lugar": "san-andres-cholula",
+   "dominio": "contigopuebla.mx",
+   "corridas": 39
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "alcancediario.mx",
+   "corridas": 32
+  },
+  {
+   "lugar": "san-andres-cholula",
    "dominio": "parabolica.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "intoleranciadiario.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-martin-texmelucan",
    "dominio": "municipiospuebla.mx",
-   "corridas": 24
+   "corridas": 25
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "lajornadadeoriente.com.mx",
-   "corridas": 29
+   "corridas": 30
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "contigopuebla.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "parabolica.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "intoleranciadiario.com",
-   "corridas": 31
+   "corridas": 32
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "guadalajara",
    "dominio": "mural.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tijuana",
    "dominio": "frontera.info",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "juarez",
    "dominio": "elnorte.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "queretaro",
    "dominio": "amqueretaro.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "queretaro",
    "dominio": "diariodequeretaro.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "merida",
    "dominio": "poresto.net",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "cancun",
    "dominio": "novedadesdetabasco.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "cancun",
    "dominio": "poresto.net",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "cancun",
    "dominio": "lucesdelsiglo.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "toluca",
    "dominio": "elsoldetoluca.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "chihuahua-ciudad",
    "dominio": "elheraldodechihuahua.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "hermosillo",
    "dominio": "elsoldehermosillo.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "culiacan",
    "dominio": "eldebate.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "aguascalientes-ciudad",
    "dominio": "hidrocalidodigital.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "mexicali",
    "dominio": "lacronica.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "veracruz-puerto",
    "dominio": "diariodexalapa.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "xalapa",
    "dominio": "diariodexalapa.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "cuernavaca",
    "dominio": "elsoldecuernavaca.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "pachuca",
    "dominio": "elsoldehidalgo.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tlaxcala-ciudad",
    "dominio": "elsoldetlaxcala.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "colima-ciudad",
    "dominio": "diariodecolima.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "la-paz",
    "dominio": "elsudcaliforniano.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "los-cabos",
    "dominio": "elsudcaliforniano.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "chetumal",
    "dominio": "poresto.net",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "reynosa",
    "dominio": "elmañana.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "acapulco",
    "dominio": "elsoldeacapulco.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-luis-potosi",
    "dominio": "elsoldesanluis.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "mazatlan",
    "dominio": "eldebate.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "playa-del-carmen",
    "dominio": "poresto.net",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "atlixco",
    "dominio": "elpopular.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "atlixco",
    "dominio": "municipiospuebla.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "atlixco",
    "dominio": "mediatik.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "atlixco",
    "dominio": "alcancediario.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "atlixco",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tehuacan",
    "dominio": "mediatik.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tehuacan",
    "dominio": "contigopuebla.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tehuacan",
    "dominio": "alcancediario.mx",
-   "corridas": 27
+   "corridas": 28
   },
   {
    "lugar": "tehuacan",
    "dominio": "parabolica.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tehuacan",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "mumbai",
    "dominio": "economictimes.com",
-   "corridas": 35
+   "corridas": 36
   },
   {
    "lugar": "mumbai",
    "dominio": "freepressjournal.in",
-   "corridas": 35
+   "corridas": 36
   },
   {
    "lugar": "mumbai",
    "dominio": "business-standard.com",
-   "corridas": 35
+   "corridas": 36
   },
   {
    "lugar": "mumbai",
    "dominio": "moneycontrol.com",
-   "corridas": 35
+   "corridas": 36
+  },
+  {
+   "lugar": "mumbai",
+   "dominio": "mumbaimirror.com",
+   "corridas": 24
   },
   {
    "lugar": "mumbai",
    "dominio": "mumbailive.com",
-   "corridas": 35
+   "corridas": 36
   }
  ],
  "fuentes_contador": [
   {
    "lugar": "aguascalientes",
    "dominio": "binoticias.com",
-   "corridas": 3
+   "corridas": 4
   },
   {
    "lugar": "aguascalientes",
    "dominio": "desdelared.com.mx",
-   "corridas": 1
+   "corridas": 2
   },
   {
    "lugar": "baja-california-sur",
    "dominio": "bcsnoticias.mx",
-   "corridas": 3
+   "corridas": 4
   },
   {
    "lugar": "baja-california-sur",
    "dominio": "diariohumano.com.mx",
-   "corridas": 5
-  },
-  {
-   "lugar": "baja-california-sur",
-   "dominio": "peninsulardigital.com",
-   "corridas": 5
-  },
-  {
-   "lugar": "campeche",
-   "dominio": "lajornadamaya.mx",
-   "corridas": 3
-  },
-  {
-   "lugar": "campeche",
-   "dominio": "larevista.com.mx",
-   "corridas": 3
+   "corridas": 6
   },
   {
    "lugar": "colima",
    "dominio": "elcomentario.ucol.mx",
-   "corridas": 3
+   "corridas": 4
   },
   {
    "lugar": "nayarit",
    "dominio": "meganoticias.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "quintana-roo",
    "dominio": "poresto.com",
-   "corridas": 9
+   "corridas": 10
   },
   {
    "lugar": "quintana-roo",
    "dominio": "sipse.com",
-   "corridas": 8
-  },
-  {
-   "lugar": "sonora",
-   "dominio": "proyectopuente.com.mx",
-   "corridas": 1
+   "corridas": 9
   },
   {
    "lugar": "sonora",
    "dominio": "elimparcial.com",
-   "corridas": 2
+   "corridas": 3
   },
   {
    "lugar": "tabasco",
    "dominio": "xevt.com",
-   "corridas": 1
+   "corridas": 2
   },
   {
    "lugar": "tlaxcala",
    "dominio": "e-tlaxcala.mx",
-   "corridas": 4
+   "corridas": 5
+  },
+  {
+   "lugar": "tlaxcala",
+   "dominio": "gentetlx.com.mx",
+   "corridas": 1
   },
   {
    "lugar": "veracruz",
    "dominio": "alcalorpolitico.com",
-   "corridas": 7
+   "corridas": 8
   },
   {
    "lugar": "puebla",
    "dominio": "elpopular.mx",
-   "corridas": 4
+   "corridas": 5
   },
   {
    "lugar": "puebla",
    "dominio": "elsoldepuebla.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "puebla",
    "dominio": "municipiospuebla.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "puebla",
-   "dominio": "pueblaonline.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "puebla",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "puebla",
-   "dominio": "diariocambio.com.mx",
+   "dominio": "e-consulta.com",
    "corridas": 1
   },
   {
    "lugar": "puebla",
-   "dominio": "mediatik.com.mx",
+   "dominio": "diariocambio.com.mx",
    "corridas": 2
   },
   {
    "lugar": "puebla",
-   "dominio": "contigopuebla.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "puebla",
-   "dominio": "alcancediario.mx",
-   "corridas": 1
-  },
-  {
-   "lugar": "puebla",
-   "dominio": "parabolica.mx",
-   "corridas": 5
-  },
-  {
-   "lugar": "puebla",
-   "dominio": "angulo7.com.mx",
+   "dominio": "mediatik.com.mx",
    "corridas": 3
   },
   {
    "lugar": "puebla",
-   "dominio": "intoleranciadiario.com",
-   "corridas": 31
+   "dominio": "contigopuebla.mx",
+   "corridas": 39
+  },
+  {
+   "lugar": "puebla",
+   "dominio": "alcancediario.mx",
+   "corridas": 2
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "elpopular.mx",
+   "corridas": 1
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "municipiospuebla.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "lajornadadeoriente.com.mx",
-   "corridas": 30
-  },
-  {
-   "lugar": "san-andres-cholula",
-   "dominio": "e-consulta.com",
-   "corridas": 14
-  },
-  {
-   "lugar": "san-andres-cholula",
-   "dominio": "diariocambio.com.mx",
-   "corridas": 3
-  },
-  {
-   "lugar": "san-andres-cholula",
-   "dominio": "contigopuebla.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "san-andres-cholula",
-   "dominio": "alcancediario.mx",
    "corridas": 31
   },
   {
    "lugar": "san-andres-cholula",
+   "dominio": "e-consulta.com",
+   "corridas": 15
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "contigopuebla.mx",
+   "corridas": 39
+  },
+  {
+   "lugar": "san-andres-cholula",
+   "dominio": "alcancediario.mx",
+   "corridas": 32
+  },
+  {
+   "lugar": "san-andres-cholula",
    "dominio": "parabolica.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "angulo7.com.mx",
-   "corridas": 14
+   "corridas": 15
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "intoleranciadiario.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-andres-cholula",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-martin-texmelucan",
    "dominio": "municipiospuebla.mx",
-   "corridas": 24
+   "corridas": 25
+  },
+  {
+   "lugar": "san-pedro-cholula",
+   "dominio": "elpopular.mx",
+   "corridas": 1
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "municipiospuebla.mx",
-   "corridas": 10
+   "corridas": 11
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "lajornadadeoriente.com.mx",
-   "corridas": 29
-  },
-  {
-   "lugar": "san-pedro-cholula",
-   "dominio": "e-consulta.com",
-   "corridas": 4
+   "corridas": 30
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "contigopuebla.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "parabolica.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "angulo7.com.mx",
-   "corridas": 4
+   "corridas": 5
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "intoleranciadiario.com",
-   "corridas": 31
+   "corridas": 32
   },
   {
    "lugar": "san-pedro-cholula",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "guadalajara",
    "dominio": "mural.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "zapopan",
    "dominio": "mural.com.mx",
-   "corridas": 3
+   "corridas": 4
   },
   {
    "lugar": "monterrey",
    "dominio": "elnorte.com",
-   "corridas": 6
-  },
-  {
-   "lugar": "monterrey",
-   "dominio": "info7.mx",
-   "corridas": 10
+   "corridas": 7
   },
   {
    "lugar": "tijuana",
    "dominio": "frontera.info",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "juarez",
    "dominio": "diario.mx",
-   "corridas": 6
+   "corridas": 7
   },
   {
    "lugar": "juarez",
    "dominio": "elnorte.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "leon",
    "dominio": "heraldoleon.mx",
-   "corridas": 1
+   "corridas": 2
   },
   {
    "lugar": "queretaro",
    "dominio": "amqueretaro.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "queretaro",
    "dominio": "diariodequeretaro.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "merida",
    "dominio": "poresto.net",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "merida",
    "dominio": "sipse.com",
-   "corridas": 9
+   "corridas": 10
   },
   {
    "lugar": "cancun",
    "dominio": "novedadesdetabasco.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "cancun",
    "dominio": "poresto.net",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "cancun",
    "dominio": "sipse.com",
-   "corridas": 2
+   "corridas": 3
   },
   {
    "lugar": "cancun",
    "dominio": "lucesdelsiglo.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "toluca",
    "dominio": "elsoldetoluca.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "chihuahua-ciudad",
    "dominio": "elheraldodechihuahua.com.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "hermosillo",
-   "dominio": "elimparcial.com",
-   "corridas": 2
+   "corridas": 39
   },
   {
    "lugar": "hermosillo",
    "dominio": "elsoldehermosillo.com.mx",
-   "corridas": 38
+   "corridas": 39
+  },
+  {
+   "lugar": "hermosillo",
+   "dominio": "primeraplana.digital",
+   "corridas": 1
   },
   {
    "lugar": "culiacan",
    "dominio": "eldebate.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "aguascalientes-ciudad",
    "dominio": "hidrocalidodigital.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "mexicali",
    "dominio": "lacronica.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "veracruz-puerto",
    "dominio": "diariodexalapa.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "xalapa",
    "dominio": "diariodexalapa.com.mx",
-   "corridas": 38
+   "corridas": 39
+  },
+  {
+   "lugar": "xalapa",
+   "dominio": "alcalorpolitico.com",
+   "corridas": 1
   },
   {
    "lugar": "xalapa",
    "dominio": "imagendeveracruz.mx",
-   "corridas": 3
+   "corridas": 4
   },
   {
    "lugar": "cuernavaca",
    "dominio": "elsoldecuernavaca.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "pachuca",
    "dominio": "elsoldehidalgo.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tlaxcala-ciudad",
    "dominio": "elsoldetlaxcala.com.mx",
-   "corridas": 38
+   "corridas": 39
+  },
+  {
+   "lugar": "tlaxcala-ciudad",
+   "dominio": "e-tlaxcala.mx",
+   "corridas": 1
   },
   {
    "lugar": "tlaxcala-ciudad",
    "dominio": "gentetlx.com.mx",
-   "corridas": 5
+   "corridas": 6
   },
   {
    "lugar": "colima-ciudad",
    "dominio": "diariodecolima.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "la-paz",
    "dominio": "elsudcaliforniano.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "los-cabos",
    "dominio": "elsudcaliforniano.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "campeche-ciudad",
-   "dominio": "larevista.com.mx",
-   "corridas": 8
+   "corridas": 39
   },
   {
    "lugar": "chetumal",
    "dominio": "poresto.net",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "chetumal",
    "dominio": "sipse.com",
-   "corridas": 3
+   "corridas": 4
   },
   {
    "lugar": "chetumal",
    "dominio": "diariocambio22.mx",
-   "corridas": 5
+   "corridas": 6
   },
   {
    "lugar": "chetumal",
    "dominio": "palcoquintanarroense.com.mx",
-   "corridas": 3
+   "corridas": 4
+  },
+  {
+   "lugar": "saltillo",
+   "dominio": "elsiglodetorreon.com.mx",
+   "corridas": 1
   },
   {
    "lugar": "reynosa",
    "dominio": "elmañana.com",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "acapulco",
    "dominio": "elsoldeacapulco.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "san-luis-potosi",
    "dominio": "elsoldesanluis.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "mazatlan",
    "dominio": "eldebate.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "playa-del-carmen",
    "dominio": "poresto.net",
-   "corridas": 38
+   "corridas": 39
+  },
+  {
+   "lugar": "playa-del-carmen",
+   "dominio": "sipse.com",
+   "corridas": 1
+  },
+  {
+   "lugar": "playa-del-carmen",
+   "dominio": "noticaribe.com.mx",
+   "corridas": 1
   },
   {
    "lugar": "atlixco",
    "dominio": "elpopular.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "atlixco",
    "dominio": "municipiospuebla.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "atlixco",
    "dominio": "mediatik.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "atlixco",
    "dominio": "contigopuebla.mx",
-   "corridas": 9
-  },
-  {
-   "lugar": "atlixco",
-   "dominio": "alcancediario.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "atlixco",
-   "dominio": "parabolica.mx",
    "corridas": 10
   },
   {
    "lugar": "atlixco",
+   "dominio": "alcancediario.mx",
+   "corridas": 39
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "parabolica.mx",
+   "corridas": 11
+  },
+  {
+   "lugar": "atlixco",
    "dominio": "angulo7.com.mx",
-   "corridas": 3
+   "corridas": 4
+  },
+  {
+   "lugar": "atlixco",
+   "dominio": "intoleranciadiario.com",
+   "corridas": 1
   },
   {
    "lugar": "atlixco",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
+  },
+  {
+   "lugar": "tehuacan",
+   "dominio": "elpopular.mx",
+   "corridas": 1
   },
   {
    "lugar": "tehuacan",
    "dominio": "diariocambio.com.mx",
-   "corridas": 8
+   "corridas": 9
   },
   {
    "lugar": "tehuacan",
    "dominio": "mediatik.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tehuacan",
    "dominio": "contigopuebla.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "tehuacan",
    "dominio": "alcancediario.mx",
-   "corridas": 27
+   "corridas": 28
   },
   {
    "lugar": "tehuacan",
    "dominio": "parabolica.mx",
-   "corridas": 38
-  },
-  {
-   "lugar": "tehuacan",
-   "dominio": "angulo7.com.mx",
-   "corridas": 3
+   "corridas": 39
   },
   {
    "lugar": "tehuacan",
    "dominio": "intoleranciadiario.com",
-   "corridas": 3
+   "corridas": 4
   },
   {
    "lugar": "tehuacan",
    "dominio": "retodiario.com.mx",
-   "corridas": 38
+   "corridas": 39
   },
   {
    "lugar": "mumbai",
    "dominio": "economictimes.com",
-   "corridas": 35
+   "corridas": 36
   },
   {
    "lugar": "mumbai",
    "dominio": "hindustantimes.com",
-   "corridas": 1
+   "corridas": 2
   },
   {
    "lugar": "mumbai",
    "dominio": "livemint.com",
-   "corridas": 1
+   "corridas": 2
   },
   {
    "lugar": "mumbai",
    "dominio": "ndtv.com",
-   "corridas": 1
+   "corridas": 2
   },
   {
    "lugar": "mumbai",
    "dominio": "thehindu.com",
-   "corridas": 9
+   "corridas": 10
   },
   {
    "lugar": "mumbai",
    "dominio": "freepressjournal.in",
-   "corridas": 35
+   "corridas": 36
   },
   {
    "lugar": "mumbai",
    "dominio": "business-standard.com",
-   "corridas": 35
+   "corridas": 36
   },
   {
    "lugar": "mumbai",
    "dominio": "moneycontrol.com",
-   "corridas": 35
+   "corridas": 36
   },
   {
    "lugar": "mumbai",
    "dominio": "mumbaimirror.com",
-   "corridas": 23
+   "corridas": 24
   },
   {
    "lugar": "mumbai",
    "dominio": "mumbailive.com",
-   "corridas": 35
+   "corridas": 36
   }
  ],
  "parejas": {
   "activas": 6,
-  "con_hoy": 1,
+  "con_hoy": 3,
   "sin_novedades_hoy": [
-   "puebla::automotriz",
    "san-pedro-cholula::mineria",
-   "puebla::ent:volkswagen",
    "ent:volkswagen",
    "mumbai::tecnologia-ia"
   ],
@@ -1331,7 +941,7 @@
    {
     "pareja": "puebla::automotriz",
     "dominio": "cincoradio.com.mx",
-    "piezas": 4
+    "piezas": 3
    },
    {
     "pareja": "puebla::automotriz",
@@ -1366,11 +976,16 @@
    {
     "pareja": "ent:volkswagen",
     "dominio": "diariocambio.com.mx",
-    "piezas": 5
+    "piezas": 4
    },
    {
     "pareja": "ent:volkswagen",
     "dominio": "lajornadadeoriente.com.mx",
+    "piezas": 3
+   },
+   {
+    "pareja": "ent:volkswagen",
+    "dominio": "e-consulta.com",
     "piezas": 3
    },
    {
@@ -1390,11 +1005,6 @@
    },
    {
     "pareja": "ent:volkswagen",
-    "dominio": "ambasmanos.mx",
-    "piezas": 2
-   },
-   {
-    "pareja": "ent:volkswagen",
     "dominio": "elineanoticias.com",
     "piezas": 2
    },
@@ -1404,14 +1014,19 @@
     "piezas": 2
    },
    {
+    "pareja": "mumbai::tecnologia-ia",
+    "dominio": "imarcgroup.com",
+    "piezas": 2
+   },
+   {
     "pareja": "ent:tata",
     "dominio": "m.economictimes.com",
-    "piezas": 9
+    "piezas": 7
    },
    {
     "pareja": "ent:tata",
     "dominio": "livemint.com",
-    "piezas": 8
+    "piezas": 7
    },
    {
     "pareja": "ent:tata",
@@ -1422,6 +1037,11 @@
     "pareja": "ent:tata",
     "dominio": "financialexpress.com",
     "piezas": 5
+   },
+   {
+    "pareja": "ent:tata",
+    "dominio": "indianexpress.com",
+    "piezas": 4
    },
    {
     "pareja": "ent:tata",
@@ -1437,32 +1057,43 @@
     "pareja": "ent:tata",
     "dominio": "indiatoday.in",
     "piezas": 4
-   },
-   {
-    "pareja": "ent:tata",
-    "dominio": "indianexpress.com",
-    "piezas": 3
    }
   ],
   "fuentes_sin_rendimiento": []
  },
- "parejas_fuentes_contador": [],
+ "parejas_fuentes_contador": [
+  {
+   "pareja": "puebla::ent:volkswagen",
+   "dominio": "alcancediario.mx",
+   "corridas": 1
+  },
+  {
+   "pareja": "puebla::ent:volkswagen",
+   "dominio": "expansion.mx",
+   "corridas": 1
+  },
+  {
+   "pareja": "puebla::ent:volkswagen",
+   "dominio": "diariocambio.com.mx",
+   "corridas": 1
+  }
+ ],
  "mt": {
-  "intentados": 434,
-  "ok": 176,
-  "ok_gtx": 0,
-  "ok_mymemory": 176,
-  "ok_nombre_propio": 0,
+  "intentados": 564,
+  "ok": 560,
+  "ok_gtx": 558,
+  "ok_mymemory": 0,
+  "ok_nombre_propio": 2,
   "puerta_descartes": 8,
-  "errores": 250,
-  "errores_gtx": 434,
-  "errores_mymemory": 250,
-  "desde_cache": 638,
-  "sin_traducir": 258,
-  "items_locales": 1104,
-  "con_titulo_en": 839,
+  "errores": 0,
+  "errores_gtx": 0,
+  "errores_mymemory": 0,
+  "desde_cache": 552,
+  "sin_traducir": 4,
+  "items_locales": 1151,
+  "con_titulo_en": 1147,
   "tope_nuevas_por_corrida": 1200,
   "tolerancia": 0.1,
-  "cobertura_local": 0.76
+  "cobertura_local": 0.997
  }
 }
