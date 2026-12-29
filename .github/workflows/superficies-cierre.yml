@@ -12,9 +12,15 @@ name: Superficies de cierre (movimientos y ánimo)
 # degrada así por diseño; cuando corre en la casa, con su llave, la
 # calidad es la completa. animo.json es lectura pública pura.
 # Commits solo-datos: 0 min de Netlify (excluidos del disparador).
-# valuacion.json y movimientos-semana.json NO viajan aquí: no están
-# excluidos del disparador (sus pintores leen la copia del deploy) y
-# siguen saliendo con las corridas de la casa, como hasta hoy.
+# movimientos-semana.json SÍ viaja aquí desde el 28 dic 2026 (RSI):
+# la razón para excluirlo murió el 19 dic 2026, cuando el ignore
+# estricto OMEGA dejó TODO empuje *.json fuera del disparador de
+# build; desde entonces ningún productor lo empujaba (las «corridas
+# de la casa» ya no lo escribían) y quedó fósil en la sesión
+# 2026-12-18, citado en rojo por el vigía de olas dos días seguidos.
+# El generador ya lo escribe en cada corrida: ahora también se
+# commitea. valuacion.json sigue fuera: su productor con EPS de
+# Finnhub vive en la casa (aquí degradaría en cada corrida).
 
 on:
   schedule:
@@ -94,7 +100,7 @@ jobs:
       - name: Commit de datos (solo si hay diff)
         if: always()
         run: |
-          git add movimientos.json animo.json .github/movedoras-salud.json .github/movedoras-salud.json
+          git add movimientos.json movimientos-semana.json animo.json .github/movedoras-salud.json
           if git diff --cached --quiet; then
             echo "Sin cambios: sin commit."
             exit 0
