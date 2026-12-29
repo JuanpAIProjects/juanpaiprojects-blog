@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-28",
- "hora": "22:28",
+ "generado": "2026-12-29",
+ "hora": "03:57",
  "sesion": "2026-12-28",
  "metodo": "Score semanal = 100 × (0.60 × |variación de las últimas 5 sesiones| normalizada + 0.40 × volumen relativo normalizado), sobre los candidatos de las listas del día.",
  "fuente": "Gráficos diarios de Yahoo Finance",
@@ -39,7 +39,7 @@
     41.56,
     42.09
    ],
-   "score": 68.98
+   "score": 65.37
   },
   {
    "rango": 3,
@@ -57,7 +57,7 @@
     5.34,
     6.25
    ],
-   "score": 63.62
+   "score": 62.2
   },
   {
    "rango": 4,
@@ -75,7 +75,7 @@
     10.78,
     10.23
    ],
-   "score": 60.61
+   "score": 46.73
   },
   {
    "rango": 5,
@@ -93,82 +93,28 @@
     17.86,
     15.86
    ],
-   "score": 56.6
+   "score": 46.26
   },
   {
    "rango": 6,
-   "simbolo": "IONQ",
-   "nombre": "IonQ, Inc.",
-   "precio": 29.57,
-   "variacion_semana_pct": -19.47,
-   "variacion_dia_pct": -4.67,
-   "volumen": 21912100,
-   "volumen_relativo": 0.68,
+   "simbolo": "BILI",
+   "nombre": "Bilibili Inc.",
+   "precio": 12.3,
+   "variacion_semana_pct": -3.0,
+   "variacion_dia_pct": -8.14,
+   "volumen": 12161700,
+   "volumen_relativo": 3.51,
    "sparkline": [
-    36.23,
-    32.7,
-    31.21,
-    31.02,
-    29.57
+    13.02,
+    12.92,
+    13.06,
+    13.39,
+    12.3
    ],
-   "score": 54.51
+   "score": 41.8
   },
   {
    "rango": 7,
-   "simbolo": "LEGN",
-   "nombre": "Legend Biotech Corporation",
-   "precio": 15.99,
-   "variacion_semana_pct": -17.89,
-   "variacion_dia_pct": -5.27,
-   "volumen": 3202000,
-   "volumen_relativo": 0.79,
-   "sparkline": [
-    19.53,
-    17.16,
-    16.9,
-    16.88,
-    15.99
-   ],
-   "score": 53.34
-  },
-  {
-   "rango": 8,
-   "simbolo": "PLSE",
-   "nombre": "Pulse Biosciences, Inc.",
-   "precio": 42.53,
-   "variacion_semana_pct": -12.07,
-   "variacion_dia_pct": -4.66,
-   "volumen": 501800,
-   "volumen_relativo": 1.31,
-   "sparkline": [
-    49.36,
-    45.3,
-    44.82,
-    44.61,
-    42.53
-   ],
-   "score": 48.57
-  },
-  {
-   "rango": 9,
-   "simbolo": "QBTS",
-   "nombre": "D-Wave Quantum Inc.",
-   "precio": 8.72,
-   "variacion_semana_pct": -16.31,
-   "variacion_dia_pct": -5.01,
-   "volumen": 14156500,
-   "volumen_relativo": 0.63,
-   "sparkline": [
-    10.49,
-    9.38,
-    8.965,
-    9.18,
-    8.72
-   ],
-   "score": 48.36
-  },
-  {
-   "rango": 10,
    "simbolo": "STLA",
    "nombre": "Stellantis N.V.",
    "precio": 3.1,
@@ -183,7 +129,61 @@
     3.22,
     3.1
    ],
-   "score": 46.21
+   "score": 40.53
+  },
+  {
+   "rango": 8,
+   "simbolo": "LEGN",
+   "nombre": "Legend Biotech Corporation",
+   "precio": 15.99,
+   "variacion_semana_pct": -17.89,
+   "variacion_dia_pct": -5.27,
+   "volumen": 3202000,
+   "volumen_relativo": 0.79,
+   "sparkline": [
+    19.53,
+    17.16,
+    16.9,
+    16.88,
+    15.99
+   ],
+   "score": 39.98
+  },
+  {
+   "rango": 9,
+   "simbolo": "IONQ",
+   "nombre": "IonQ, Inc.",
+   "precio": 29.57,
+   "variacion_semana_pct": -19.47,
+   "variacion_dia_pct": -4.67,
+   "volumen": 21912100,
+   "volumen_relativo": 0.68,
+   "sparkline": [
+    36.23,
+    32.7,
+    31.21,
+    31.02,
+    29.57
+   ],
+   "score": 39.94
+  },
+  {
+   "rango": 10,
+   "simbolo": "PLSE",
+   "nombre": "Pulse Biosciences, Inc.",
+   "precio": 42.53,
+   "variacion_semana_pct": -12.07,
+   "variacion_dia_pct": -4.66,
+   "volumen": 501800,
+   "volumen_relativo": 1.31,
+   "sparkline": [
+    49.36,
+    45.3,
+    44.82,
+    44.61,
+    42.53
+   ],
+   "score": 39.29
   }
  ]
 }
