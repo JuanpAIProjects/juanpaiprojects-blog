@@ -1,306 +1,190 @@
 {
- "fecha": "2026-12-28",
- "generado": "2026-12-28 21:53 CST",
+ "fecha": "2026-12-29",
+ "generado": "2026-12-29 05:56 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
- "dia_tranquilo": false,
+ "dia_tranquilo": true,
  "temas": {
   "ia": {
    "piezas": [
     {
-     "titulo": "Forget GPUs for a Moment. Amazon Has Another Way to Profit From the AI Boom.",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcTlLUUtSU1RTSTA4VkszRm5iLU1sclBIeVVGekh0SXJWdy1ZQVhyWnFKLXhObjVnMTU3Zk9ZaXdaaVhEQXM4OXBwN3k5MVpsUjVPNEpMa2J6M3BmdjlXRmE1Rmdfa2JfOXc3X0ttWGNXMUIyZzV5TjVZUUE3TVB3OUQ3cFE3MFd1dkRRMmh1dkNoZUw3YkVSSDFQd1FGZklWMXI1QTB3M1htc0VpdjBnaXlOU05RNDhw?oc=5",
-     "fuente": "The Motley Fool",
-     "dominio": "fool.com",
-     "hora": "18:01",
-     "fecha": "2026-12-28",
-     "titulo_es": "Olvídese de las GPU por un momento. Amazon tiene otra forma de sacar provecho del auge de la IA."
+     "titulo": "SpaceX Isn’t Getting Nvidia Discounts, Musk Says. Why They Could Soon Be Rivals.",
+     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1mQU1CdkdHMWNCbUpjTVVVZGFqLW5vQXlrMnBmLXNKZjhRbW4yNnZQSWZHSXJRZkNfbHFlX25wdWw2TVN2VnhqSmxteUF4V01mMnNkS3diZDNFTjUtZTdUaXRyLUJDdG44c1c2LV9tZTNrVDdNUFNqV3ZFdw?oc=5",
+     "fuente": "Barron's",
+     "dominio": "barrons.com",
+     "hora": "05:38",
+     "fecha": "2026-12-29",
+     "titulo_es": "SpaceX no obtiene descuentos en Nvidia, dice Musk. Por qué pronto podrían ser rivales."
     },
     {
-     "titulo": "Singapur acusa a Megaspeed por delitos financieros en el caso Nvidia",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUFpRUEcwcmNfeUlZWF9YYUhDM0VfX3haRUFwcWVBbk1jQ1hyazNkVlQ3cHlDanNaY0RpWGxhdnhaWUFUU2RyV21CWTFfSVVhc1VBaUl2N3pMNU9uRTFHSXR5UHBuNWpiNWVQZ3pQOFV3Y092SENiak5IQ1Y0emkxeGxiQ0FMb3ZDMTFhNEp1QjA5YlRrU0tUSkVJZ2tia3PSAawBQVVfeXFMTUpXNV9UMFVMZUxWenh1M0JGa1hKTXpYRllZQmVycDI2eVZvUzFZdHFxSDBVa2ZJUjVYN1VCaGlXY0t0b21Lbm9mSFFBT01neUw4VTdRLVlHUWRqQXp0V0xSMnJwbTdnMFU2V19lclQ5VVg1NV82eUdyQU5sVG53NkM1bDdCQnlGeExCQzNxWjBlVW0yVEFjSmdSOFM2b2psem9WMDVZSGhDNFl5ag?oc=5",
-     "fuente": "Expansión",
-     "dominio": "expansion.mx",
-     "hora": "16:20",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "Exinvestigadores de OpenAI y Anthropic declararon que las empresas redujeron controles de seguridad de sus modelos",
-     "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQQjhkMDdlTjdWcy1PdDhObzdrcFJkMlpyWF9QbUpjOEdQVkJmMG9WZlNtSGlNalAyMXhFbXR5bFVGa0ZJdHkza2VtcHdaZXZQNEdxcGtyb2R1YVh4ejE3elN0WUVBa3RPWThRVGNvbVBHZ3BjcUNvdWxjSWRJa2pvOHc3cDluWkFJWTBPWWF2SVE3RGRoS2liRnpLd0QtOU5JVEJobDJYaU4xYldYTTVJc25qbF93M2Vad2stb3J4ZlRpbnk3dTAwTjRtY2hOeHVSVy1Nc0c5dmh1cDVCQTJDc3ZHNHN2Yk5SRUk0bGZ6MU5TbXBVSDRPONIBkwJBVV95cUxPN0xaR2VKc193V0dKQjZCZklVWUg0VGlXelhBTEhwZVE3Q2JmWnVuUzN6S0s5Ykl6SVdHWU1UUDNqdmQ5c08tcUV5MFZtREFGUEdRSkVBS1JTaUQyblhiVVlfWjRyY1dHTWt1ajZiSXd3LW9BcGxLTVdTdktYMXZwWjJFZVVaWnVKNW5KRmlSTW12NjQ3R045VTJNWmY1aTlWSWJBZktWRTM5WHlCb3d4R1c2UjRZZzZzN0VGSGlNZjJMT0lGQ21JYnZxSlhYVndYeWdXMFVzbDZVcm1ENXdpSzVRZWNhQmhLdlE3SjVIVEZLVHNNTWJ5TXgtMldXanJXdU5EdlhCX1M4NmZ1OWFfcFMwOA?oc=5",
+     "titulo": "Sony notifica con tres meses de retraso que usa los datos de los jugadores de PlayStation para entrenar su IA",
+     "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPRVZGcDBVVlc1OElaM3h0aWhHLTg3S3dxTFpQS0ZoMnZFSXVQanhBR1hOR2VKQkdqVmtjYW9HbGV4WUt5S3FRWFltOHFOb2tfUjE5eGt3T0ZGOHdCVERvM0FodklBWWFITWpodzlwWGF5MGk3XzhsZ3hrSDdMYnB6bVl6Sk4zT0ozS2lJSElMTFlDU0cwWlE3T213NXZqOG44cV9URnU3Tnc4VnFjRjBXWGxmZklWdl9Sc3l2X2hIeFJweU5Ra0IyNWZYMDdWaXNXaER1bmdPQkN4U1ZRMVJrSU1xc25ibEhfcl8ySUg3dXRSUENP0gGPAkFVX3lxTE1WTUE2cmFCQzM4dkJjdUxZZkc3RGlVeEdrY3V2bkM5Y0dKbjRnOFM0STFkd2FXNGwxYWdCc09vRFo4QUdDMFMtQVM4WlNtWHd2UFd3MWxCeEFGeUJ3TWJiZjk0NkVrdVBETDlkYzU0eFpUcTVFN0s2bDl0RVhLcFJKSFFqdktxeEtsZnlJYlJTT3RTaFprYXZicDBQS0p0RFRxQXJENk5ESk00YnlGcGlNQjUwc1UxanJxcGd3V3hEbnNFaElTdzRHbXVXTG9RLTVqdTRVV1JNMWdpTHhwY18zc1RYVnZ0SWNEYTdaZFVHN1BsbjlSRURxYVZydE5RbUJ6d1FEZGZQbzd3Mmh6bjA?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "16:17",
-     "fecha": "2026-12-28"
+     "hora": "03:31",
+     "fecha": "2026-12-29"
     },
     {
-     "titulo": "El Ejército de Israel crea una cuarta fuerza dedicada a robótica, sistemas autónomos e IA",
-     "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPTndOS0NiWUtxWVFxMlZwTlZkRnJFVGNvOHAtcndQTGpzWDBZdkU5WEFablJtbmRNejR1eFRuSEw5VDhvTDhja0ZDcFZ2dmg3Q0F0Y181Qmh3eUk1enVhNVlaTG9ueFR5T3BnRW8yQUt6clRDZEFjdDRMMEVydGhvVzB4WHVpUmo1X0RqbFZkalJZbWd3RUZucktpVW55bEF5Nk9IMEF5STZyVXJSazJtbkY2MlQ2YXZaSFR0QS1rVE1aMWg5a1BiRFhUTXJoM09UWjNocU1YMXbSAfMBQVVfeXFMUEl6QzQ4YkE1RDVkMmVYRExZb3RfNHdZRXZremFycERjOXFGd20zc3pHcTl5dDZFNjZudVZ4YWJSVHFyWkhNdDRaMk4zMUZ6ZXo1OUJOcFRHb1BpdkE2dFFZSlY2enRvWUY0MEtOOVdtc3UwQk5Zb21WdWNKdlVMOFNtR0U1WG5mT0VKMGxETGR0SlU0V3lrcG5HZGUzWVVtUFczdU5xYnYxdlJUbGlkSzVGZElESVN6TjFvUjNjUzNRQUxBc0t3ak5MTUJ4cGFIalV1QXFoQXZTNkItaTc0aHBGSDVoR3VwX1Jud3FhYlJYN2ow?oc=5",
+     "titulo": "Anthropic Faces Greater Scrutiny in Year Ahead on Sales, Safety",
+     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOU20yTl9yUm5ERy00SU5ULXB0QktVaDliaTZjRU1ORmhGeV9qTXM4TWFBV21HeF95R0RhQ0FMa3JFV181NmRhVU9DNWJUZkxTd1JPN3lIc01vbFlLSmFrMHpWNWVVSTFWLWpsYVhMRjlIcTNxWnRjaEJXYTJGOUctRzQ2TG5mcm1RRlRTcGJ5Y0M5Rmw4WFVxSGVUdnFYb2JnSzBSU1JudThGOHZWbmN4a1QxUnZVclRp?oc=5",
+     "fuente": "Bloomberg",
+     "dominio": "bloomberg.com",
+     "hora": "03:04",
+     "fecha": "2026-12-29",
+     "titulo_es": "Anthropic se enfrenta a un mayor escrutinio el próximo año en materia de ventas y seguridad"
+    },
+    {
+     "titulo": "Cómo la IA puede transformar la vida social dentro de los campus universitarios, según un estudio",
+     "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxONWdBeUd6ME1maXJEdWJhaUFzeEVaaURRUmtlNHVhSmVhSlZhcENaQ2tmakN0b1owbWdDbUNQa2NmaXNVdlE0N2VheWs2X0E4VFZQTFpmd2xFRDBXR3VXeWpLdUVsTW0xeDhjOE5ZcFJyOWxRbnBQUGM3endJMzVwV2JSTEtNZlFLNk1KaE5yZDEwOTdWN1l5V0pMdTRVUVh1SGI4cUl2am04V3BqSF9UaVFYVElrdDVlZWp6SXp6Y2x2bFVuaGxvUHR5ZVA5akgzQTk5SndDWEIyX2fSAfYBQVVfeXFMTkpRVWYtWVhjX3NlTzl4UDZuUzJiRzR4MmNRVWdxZFNZYjRYM0VOb0o4RGhmOS1rN1dPTFFtMS10Szc2ZXFYTk1ncHBDTl9YOFVnQVVVY05DblJjTlFZY1ZseUpETnhfSmJ1ZnBIWDZPcGhIQU52Z3JlVVNCeHNVWkNaSXNRemtRZUdnUUlJRFIyaWxpQTNMQXdYZDA1ZENWWm5pSnBOT3Q2RGdfUUFCV2dDdlFzYlA1cmlMZjEtQ2NJRENkWjk2U3AyQ1I4Q1F5X1gxVkRHeGQyd1pxcVJncmlzdVdmYVhJNzRpaHFFczg5X2JCSjdB?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "14:02",
-     "fecha": "2026-12-28"
+     "hora": "03:00",
+     "fecha": "2026-12-29"
     },
     {
-     "titulo": "Google implementa medidas de seguridad Gemini para frenar los riesgos criptográficos",
-     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQUmFMZXFKQXhFYTlzcXM2YldHMFByeGtPQmFWdGdDOFJUdTB1QVVydkotaWFPRDNGZUtqQjlJUGNCcjQzdTVmNWtOT2dWdld3UXhTWjhNRGUtakZoQkcybDJTaTBmOGFYM1hvSXNJQ0N4TmJocUdsYmpMeU9MaXVwaFZKRVN5MThNT2Q1V1pWTkZXOXMwT25wQnlUV05rdWlRa29JY0VlTXFuZGs?oc=5",
-     "fuente": "Forbes México",
-     "dominio": "forbes.com.mx",
-     "hora": "12:51",
-     "fecha": "2026-12-28"
-    }
-   ]
-  },
-  "tecnologia": {
-   "piezas": [
-    {
-     "titulo": "Drones usados por el ELN en Colombia tendrían similitudes con material hallado en instalaciones del régimen cubano",
-     "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQckRYWUpCd3ZyNzYwOXpzMERvaURRVzRiaVNnOW5JU25lNHZud1dJMGJhd05NQjZaSnNpZ0xjRjdlWGlteXFfVE11a3lvOHRoUG1rSTNWTUJxQU5jUFljQU9Db1UybXl4RnlpclJDU3ZyQTFNRTgwZEZhQncxUEFVZnB5Qkl4YlVhMXNoVnBLanV1YWR5QmdvLVI2RHVSRTNLOEc3dUpjTXNTQTRrRG9ubC02alFPSFJfSk9DcV9RQU1GaERzZHlIeWtnTmxNXzNoeEFwS3ZBRVNib0VpRnl1VE5Gd2wyRHgyOVFjQlBwcDXSAYsCQVVfeXFMUExkeF95R2ttYWZKXzNrdlZleGU2bWlfRk10WUpVdm5Jc210OU1yNnc5czhqRHFfMHYzbHI2eG5aeWpfNG5yZWZKUFVvVnN4Q0lVX2REZlhWWmhhVlBncGE1ZlUtdWt1QmFtbGhQOXZ6dE5vNVdDMi1vRWFGcXgzWGlkVWRxZGtoZ2E2Q2tIRllMNmwyUUtPQkx2aUx0c2dxbVZHbGRGeEdzXzQ4RWE0UXgtSVRjNHlFLTU2SU5JUWwwblNGOVE1c2gyd1cwMUJFR3lDRWp3ZVk5SDNJVXVqb0dKOFdLSEpKS3NLRkZidWdacU5hWmtyYlB5UHU1MlRwVktPamRSNFNTZVpV?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "21:39",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "‘Sugar Lies’, de Kogado Studio, llegará primero a PC y luego a Nintendo Switch",
-     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNM3JPOGtELTMycGdlaGxJRHpEZFNTaWhzN2ZCaUlscEVYZU9iV2tMbEc0MERoZ3IwbExUdmJqTFFwV2JoeXpDbEtBbGZWLUNJaDhLM1hha2JOaWIyZldTM3FPUDZKcUE1SHU3NUxGNU04T0pmc2d0RE9Ma2hQdXF2R084Yy1kRmh4cEtzdF9aN1QxdW15UXVYdGNsQjNoZTFmSmM1TWZSRXptRnJ6alNKa05ndFJ0cjdHMzBLWGpiZTdKaU3SAd4BQVVfeXFMTUh5VmxFU0dYUDVkcHhQZU8zUVc1aTBtQVNhblFsRlNCSGRJejFPR2twTkZfWUY3a1Fnam5EeGtkMG1pbUpjZmxYcGVDa1FHRU9pclB2Q1B2V2JJSG5jVllmdzNqS0NXRkVWWFcwOUFEQTlmN1Y0Z3lNOGU2OWo2YXk2U1V3ak80VEcxNnJTRzctME9yZThxWEFqU3piUkdmeXhuUWIxUlI5TXBaQWZQdW5xX0hrak9Nd1lsWk5PLWJCQjh0UHg3dVZ1SlVoQTJCaGdHVkFjS0ZpdTN4aEt3?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "21:28",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "Nintendo Switch y Switch 2: seis videojuegos que puedes conseguir por menos de 170 pesos",
-     "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQNnlnVlRVMW9hY0M0eGZvY0xkLTZlcW1vdzM1YkZIWGl0cm5uaFhjSloya0RoTGlxRkgtNnpuaDdwWkVVeEFESm5aNnY3WExaaWE4OF93ZngwVGRDXzBUOU1hMTZvVU5KQ3M2MWJ2YUZRUlZjdjN0a2ZRdmZES1htYnp5em1WbkNkdllSaWNjVVhqR0w5VVJkQXRJZE9SRjcyeFlIazdvOHhOZnJmVzVHTll0RDh0ZmF3QlBvVjVNakNENmtDY0ZFSDZ3aUdqTGNUbDlPZWRpN2tUcHRGV0tVaUR2TkR5Tm1Q?oc=5",
-     "fuente": "El Heraldo de México",
-     "dominio": "heraldodemexico.com.mx",
-     "hora": "19:50",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "VR glasses, new Xbox and 116-inch TVs - five gadgets to look out for in 2027",
-     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1tY2hNa2NveGFZX2tOVnNFSUtNRUJSS3dlVlZBWEVFMDI5eDlOemdjWk5TVWJqV0pvTkRLQXFsOFNFVGNRQnhIZzF3MFBWbW15NHBJN3lpTFJZME0?oc=5",
-     "fuente": "BBC",
-     "dominio": "bbc.com",
-     "hora": "19:44",
-     "fecha": "2026-12-28",
-     "titulo_es": "Gafas de realidad virtual, nueva Xbox y televisores de 116 pulgadas: cinco dispositivos a tener en cuenta en 2027"
-    },
-    {
-     "titulo": "La PlayStation 5 que todo fanático de Marvel quiere tener está rebajada en Walmart",
-     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNMzVISEhVVHlzR3pUN1hFZ0FGcFpzbnA4cnJDRlliVFlJNDR2THVlYlNaQzFzUmZ1bThRX2lsNDJLUzQ0RExORGM2bTZGbkRSX0kxdTUxcWc0UVB2WHVOZmUyZGpMbUN3SWprZnFyTF8wMEM5UURlYVJaWkdRc0d1VDRmeFNYRVVIWEE1dWQyVU5zTUs2bDZqcG5sSFgzM002NWRXUGZqUGtSakgtRVZWelpnNTF3dDhzVjh1cUw3eEhwX2ZXVFN3c0pyWUpBVXE3MWRTZktEZVJfLXJoZWRv?oc=5",
-     "fuente": "El Heraldo de México",
-     "dominio": "heraldodemexico.com.mx",
-     "hora": "16:11",
-     "fecha": "2026-12-28"
-    }
-   ]
-  },
-  "finanzas": {
-   "piezas": [
-    {
-     "titulo": "Wall Street cae por ataque de EU en Cuba",
-     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNVW52N2ZnYmU2dXVhZmNhUk1yQ3N3MzdQVmVWOE9XaE5zaDV4NHFacXlxUDdVc015ZHNMV0RlcWczcUF4SVlTcHRtX1VUWkdUUnRFOGV2dnBFTE02akg2TC0wWnk5SWZxVE1KcnR2TWtvZXBsWmF4Qi1fNDRtVmFsMFY5SXQ0Mmd4QmtvbWZ3OHZHbFlUbEHSAZYBQVVfeXFMTnZJRGtDMGIwVjFPU3dXNGZBS1Z6V3ZwQnlHamxLNDA2MzVxeE1PdzB0UWpzbDg0ZW5JZmdNQVBQOWtXNHZOLUlxZnlvMHFTaF9SWGFDdk0xS0ZCcjA5NlZVSW1YOGdac053d3IxdGNuNXNCVVA3TGlSRFVGczJPM1FOaG1WWEtWTVFYSl9MbHdyVmUzUW53?oc=5",
-     "fuente": "Milenio",
-     "dominio": "milenio.com",
-     "hora": "18:49",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "La BMV avanza 0.31%, contrario a EU, y supera las 71,000 unidades • Mercados",
-     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNdlZENVdLUUdSUGxZUlgtUzd5TmIyQUVjSXNVSzFlX0lwNkNBekhKVHVKUHZXVjF2VFFVa0N1d2NQbno4ejRzWVZjRGxhNGJ2aDlRTjlnYTNGcEhZeU0yczF0eWw4RHpoLXBNb1dkYV9WSlNRQkRuNk5VcW5WVkYwR2JVbnB4cl8zNG1waA?oc=5",
-     "fuente": "Forbes México",
-     "dominio": "forbes.com.mx",
-     "hora": "17:31",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "U.S. stocks edge lower as tech shares remain under pressure amid Cuba tensions",
-     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPMUdvVjN3RHJDX0VOSEhSUTY3X3ZkV0h6ZXdaTHVhTHllYXNGUjlabC1nQ3BhTGp2bEdTM2dDMVR1QlN4OElZd0xSUHN4WUFfOTBLLU1RelgwSmNfdU1GNzdyZDBCcXEwOXBpRzNsWmJHQ1ltRFE2dmZ3amJqRUkzQk5pNTVtWWc2ZXd1ek1GTGlsanhtbDRRYlVNaXAxRl9vcXVxRXh5eWNzeFluOHBWcDZQdlE?oc=5",
-     "fuente": "Investing.com",
-     "dominio": "investing.com",
-     "hora": "16:53",
-     "fecha": "2026-12-28",
-     "titulo_es": "Las acciones estadounidenses caen mientras las acciones tecnológicas siguen bajo presión en medio de las tensiones con Cuba"
-    },
-    {
-     "titulo": "Bolsa mexicana suma cuatro jornadas con ganancias y recupera la zona de 70,000 puntos",
-     "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPSzhwMmw1eERFOHI2LThranAtRnNJckRqU2dJVFduMktNY0pLenAzY085aEwzRVZMVHFFQXgwWDhOazhmSVBDTVhUcnVEZFBCQ0o5TWZtZ05Pbkp2bnM5bG9mblZFSkUyX282Q1MxRll1ODRQWXJPS2p1SmxEX2N0blR3NXFTYlgwM3VxclltRmJsNHpJTndKQzZGRDhGbkNjMXBYeW9GSGpnNjd3WDlkQTRYajFzMnZnZmllMUlJTFNRYnJSbjhNQjRFSXJhMWVn0gHWAUFVX3lxTE5OVlQ2WG95eFRjRFVVeWpRNkNCYkNRb1lLc2pnT0E2dDFfY2pLV3RPejc2SkJiR1p4bkR1STRJZ2s2M3NFdTJOWlBYS0ZUeWwycEREZmFZOVYwM3pudHEwbjhlS3Z4dGtOekhMa0NTX0c5ZmRWcmd1ZFRoaHpEdzhLb05iaXBFNE1hZks0Yk5sd0hqVlpTRHphbTFIY3lOV2xoazFQekZMejJyY1JhWVAzM2l3SElXdGwxSVVHWllEVjV0enByUjg2ZFM1Szc2Zlg0OWlzeUE?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "16:05",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "El Dow Jones, el Nasdaq 100 y S&P 500 operan mixtos, los ataques a Cuba aumentan las tensiones geopolíticas",
-     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPcXdpTG9lUmpsVEpYR0F2MXVQRlZNVU13Q1VqeGxUTjlyUDhkUFZkTFh0U1lxRVB5MDM2cEFkMkx6bUlBUjNQdXA0b0N3bl9RQ1RoS2MtaDRnMFQ2eERJYUVMbGNkeHlTeVVqS2hZb28zLW92V25RZ2lyX1hIRmtDOFNiSEI0OHlYTTJ6RUJtUGU0WGRweWp1b1N4SlR1TFJTdzlPU2t4SGtCbDhTaHBpdVkwa0dScmRaLVd2NXZjNDJEZzFQY2R2cUNuWXFZb0lyYVdSZVlRenhtSUFucDhJ?oc=5",
-     "fuente": "FXStreet",
-     "dominio": "fxstreet.es",
-     "hora": "12:21",
-     "fecha": "2026-12-28"
+     "titulo": "IA en las empresas mexicanas: falta capacitación para aprovecharla",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQYUQxWWdLV1YwenZsbmwxTjdaWVh5bUpSNklYX0F3VVBJeHZzNTZmYTV5Wjk5SGxIdndZVlRMeDN1ZElDRk1kTW00QzZuM3dfTVdlNV9zeVJQMFpGcWdSMFpXZ25VaDZuaF9ER0x5djFqNXRXNUtlNUpvdUFrc0hpbkx0V2oyTmd1aTB6NnVsdk1qVkNJd3ZVSTU1QlZLTUNYemZjSjdUcXpwVElraThQdm9ZVzJwT1I0djFEbG40eFo4VnlVTmV0RG15QQ?oc=5",
+     "fuente": "El Financiero",
+     "dominio": "elfinanciero.com.mx",
+     "hora": "01:30",
+     "fecha": "2026-12-29"
     }
    ]
   },
   "economia": {
    "piezas": [
     {
-     "titulo": "Trump Wants Lower Interest Rates. Wall Street Is Debating How High They’ll Go.",
-     "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZHV2ZnBLV2NpaExLUkJnaEFGUUpNNnQzdmhRZzNTY3F1SXp4S015ZkxRSWlvVVhZelJSZjNSV2RGbVJKMUZhV0VJRlZVb2Q1V0hrZGg0SHBobTJNYWotM1dzeDFKZ2QzSElsemdHRVV4aFFVV2tBRXhWT2h2ZUxfQUNGRWprdw?oc=5",
-     "fuente": "Barron's",
-     "dominio": "barrons.com",
-     "hora": "15:21",
-     "fecha": "2026-12-28",
-     "titulo_es": "Trump quiere tipos de interés más bajos. Wall Street está debatiendo hasta dónde llegarán."
+     "titulo": "Treasuries Fall as Attack on Cuba Fuels Fiscal, Inflation Fears",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY0pBbkhqWC1rSmhUUDVyaDhjdlpuWjVnQkJ6TXZlVHZFYU1qN0o3MTEyb2RwemJnWjhaNlVCc3NsX2lrcFZuUTFna0xQZXFUOHRhNFdWR1M3ZFYxZVRWNEExd0pHMGx5S1hJWDRvalJOODZ1clB0WndMTm5JS2V3aXoyalhHeGJsaEJJWmd4MGJXc2NDRHpMZDdvYURCdmhuNURoeUg2MTJ0dnNRLV9QbjM0TQ?oc=5",
+     "fuente": "Bloomberg",
+     "dominio": "bloomberg.com",
+     "hora": "04:42",
+     "fecha": "2026-12-29",
+     "titulo_es": "Los bonos del Tesoro caen mientras el ataque a Cuba alimenta los temores fiscales e inflacionarios"
     },
     {
-     "titulo": "Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
-     "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOek15Y281VUZsSTBqMGRkZUk2Z2RnT3BURGtHejEwMnk5MkNCNnp1RllXSU5JZ01kX241ejhIWkhwZDdUVXJ1NW45WGZkcTA2VlBRQnZmeVdKYTNSXy1hT2N6RVhlakVDcUh1ekVHb2JJQ2N6UXNYaC1HMGwzalFwaHpCYzRUQ1VjUEZhdHNKUWtlemhoOHkzT242WmpBQ3NBcTRuNEFqUlNjeVEwYTl5RXFjakpyLTE1V19sT0VOTmk2TVFDTnc?oc=5",
-     "fuente": "MarketWatch",
-     "dominio": "marketwatch.com",
-     "hora": "14:59",
-     "fecha": "2026-12-28",
-     "titulo_es": "Trump llama a la Reserva Federal el mayor enemigo de Estados Unidos. He aquí por qué... y por qué no puede detener las subidas de tipos."
+     "titulo": "Silver Falls As Persistent Inflation Concerns Strengthen Expectations Of Monetary Tightening By Kedia Advisory",
+     "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNNE5ocXhwWnIySEh1b0tLX09GWlVWOHZEN0ZQSFJEdFhZVDdDcnI0Tm55OE1ScDNWVVgwTkRHSjlZaTNiZFFQdlB4MWNKUnUxZ3BKQXoweUZIWmVfVDIwX1I1Vk1rTmZCZEdNamdEYmlVTXRoNEdObERHVEU5QjlxSllXaGlSc3ZrT3o5Q1B1RWdlY2lGb2Q4V00xTTFFSGFBUHR0bHhYZFlDVmdWUGFoV0pEMUFQZFBMd2NVTzNNMzFlNkVYTVNqOWI3R3EtLXBNWnlSZ2ZPMlUzUUFZTFppbA?oc=5",
+     "fuente": "Investing.com India",
+     "dominio": "in.investing.com",
+     "hora": "04:22",
+     "fecha": "2026-12-29",
+     "titulo_es": "La plata cae a medida que las persistentes preocupaciones sobre la inflación fortalecen las expectativas de ajuste monetario por Kedia Advisory"
     },
     {
-     "titulo": "Brazil’s Treasury sees debt-to-GDP ratio rising through 2031 By Reuters",
-     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxONnZyelZ1LThXWFRFLWFXZUx1TGtQZVZyTUV3Z1d6RTBaNFBVejVLaldEZ19DS0V1Ylp2TU5yN25HOFF4djFaV0FuQk5mNy15NVFraG1rN0pydHA4LWgyazVVZFE0MGhicFcxZ1RGaGtEZVM4OWF6YzJ1ckRMR25hdWJ6ZngwNmw5VTg1NWJ2ZEZ4SjBXUXBxSHRwRE5UTVVsTWdwb2h3RVdLb0hxcGc?oc=5",
-     "fuente": "Investing.com",
-     "dominio": "investing.com",
-     "hora": "13:01",
-     "fecha": "2026-12-28",
-     "titulo_es": "El Tesoro de Brasil prevé que la relación deuda/PIB aumentará hasta 2031 Por Reuters"
-    },
-    {
-     "titulo": "President Donald Trump Just Labeled the Federal Reserve as the Country’s ‘Most Dangerous Enemy.’ But Fed Chair Kevin Warsh Has Bigger Problems to Deal With",
-     "url": "https://news.google.com/rss/articles/CBMioAJBVV95cUxNRFpVSnB4bUFZaHlMNktVbFhWaHR6S3dCZHNuU0hiZ2s1QlpnZ05oYTFrRnlOOGpPVFFDMEs5RDF4RUFON3l4VlBleW5lTmJ1NHV6N0xyTW9HSldTbk5QX0RqTEwwMHJOaWRTQVNFX0VJTGUxUjBFTkVSbG5QRWlYajl0RzVNdUE3N0xtcE4tZVhhTVE0dlQ5SV9heXE1Mno0UnlHTEd2Ujc4aWR5Z3h6NW5SY1I1ME1WMlA5dENvM0pXcE1NcWFlVzQ5dEw2M29nRlVvcWZTZk5oN0Jabm1xZDkxQ1FrTWpLWjBoVG5vbG1yQXJvQ2h0S3VnOVZET1ZleEM2ZTVaTy1LVjNuWFRYWEJSR05RT3ZuYlpScWsxTE4?oc=5",
-     "fuente": "The Motley Fool",
-     "dominio": "fool.com",
-     "hora": "12:11",
-     "fecha": "2026-12-28",
-     "titulo_es": "El presidente Donald Trump acaba de calificar a la Reserva Federal como el “enemigo más peligroso” del país, pero el presidente de la Reserva Federal, Kevin Warsh, tiene problemas mayores que afrontar."
-    },
-    {
-     "titulo": "Jitomate, ¿el gran culpable de la inflación en México? Sheinbaum explica cómo se disparó el precio y su relación con los aranceles de EEUU",
-     "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNVExGUlRhLWNtZ3NfWVRoN3hnemtJLUtua1ZwaUlYTXVpdlRuTGZxVDBiTE9aU2dNRVRtOHFfQlFXLWdMdHJjXzhLNlhfQ3NxZnFvUnlJT3ZEN3lpa0NfSFU4cjh1ZnBFMUdtMDd2QWQza1U0R0dSTDdZeVpoVURRZ245V0VubnU2WHJJaC02QlRoZ0RBZkFtVlV5MWFfbDd6Mktybnhkem5COFo0MGdOdmNFaUo4eFphYks3YzVUWkcxcHM5QXhrNnJYaU1nQ1ZqQ1RVenlfTFZKellmaXJXdTJLcjRiU05INzJONFdFcjllWmItbHMwa0Qta1pBZ1VRUDQ1YnFOdkpOZ9IBpAJBVV95cUxNTjFYR2prWmRReHNNRFB1MnZDSmxBZDRvVkpoM0Y5UGgtUnV5eTJWR01xdXExbGthTjllYXVhU3ZTaG1Xd0RERF9tdm9uVmdwTWxkeUZkdExrb1RGN2k0NEZ4ck5mWFJCaHl2aUhpaWxBdlRIVHhCaWFzbHNGb1NQS19zZFJ0U0tybWVvanRIMEhFVnl2X1l5OTBfS1VrSlRrSHVfc2RLbU8zek45RW04SmFRWTRmcFdBMVk2VTA0SDRMS2tXMVBmZHh5WkxyLXJLSVRKSEUwZTFEUzNaTVdqOS05ZTRPVkptU1l6QzRJSk9hNWtxNlF1aGtyNW8zNWM2amlQMVRlYU0wajQ0ME16QzVaSDVDZTY3WnM5X0pEYWwwRVY1?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "08:56",
-     "fecha": "2026-12-28"
+     "titulo": "Banxico tendrá que subir su tasa si la Fed sube, dice Álvarez",
+     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdm5keFBRQ3B5REJ5WFJ0N1NzVkJyQlY2akZ2Ty02R2MyX2QxZU5vQTBQZ1Mzb3pNNFYwc1F4SGlBODFId3NISWhZVnZDSEozX3N1Y0d6LTNSOGpmUWhTbTN4OFItS3pzMTI5SThpd2NGd2xmNGRFN3NaQV9VU1ljQnhZaWxtTjZ0cmsteGRSVnN4cDVtSDJtUnZ6OHhWWnpGMXV5STdIQXR2U0Fha05LVkEzc9IBswFBVV95cUxPaGRuOC1Rd2ZhVk9DckN1V19FRnVXUzFrRDZHMnE0RWQxX2dNd3hhZ29DbFpKTVRVdG5ZMEtZMVI0SlhrdVZLR0J6QzJsODdmNUM1ejJPcEVPOEt2cVZ0QnJwd3hyNFo0Y3V1QW5waDJ3TnFEVTg1WUFjRk9FREUwakhBcWc3UHNNQlhUR3RFbTJHQW1jZENUemRKMHFwRFBwWEtfRFJqZWltM2YyZ01wZ3lwYw?oc=5",
+     "fuente": "MILENIO",
+     "dominio": "milenio.com",
+     "hora": "02:45",
+     "fecha": "2026-12-29"
     }
    ]
   },
-  "politica": {
+  "tecnologia": {
    "piezas": [
     {
-     "titulo": "Wall Street cierra ‘hibernado’ por decisiones de Donald Trump: Así operaron los mercados HOY",
-     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPaERQS2l4OFBEMVowLUlhaWRiZE1icDVjNmdyNERIaHF1cFAwc2c3eF8wVThLUTEtZHYwMlVCWmo3WkxLOE5UclhyLWcxOU5LRHAyYU4xazZXSUctc0pJdUJKZDBBRW9qQkIybFVnRUI5eXd2N2Jxd3JObmdiYjdUeDVsamVYc2VfQ3d0NERmRXJETzlSRXVCWmdPcDk?oc=5",
-     "fuente": "El Financiero",
-     "dominio": "elfinanciero.com.mx",
-     "hora": "15:33",
-     "fecha": "2026-12-28"
+     "titulo": "Computación cuántica entra a la conversación para 2027",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdnF4WHpEWGJ1Z1VIV202dm0yZGFLWmhCWjlmS1FmaTBmX3NDLXRDZFRlRHVacDFLODY4SlR6MzhERDVNc3pKVmRKdWdXVEZBdGZvdElUQ0FIa1U3a0w1UFJmWS1CbE9vUnZDei10V0xyX2NOUy1hajYzY1RIOFdocEJpYmtWQk14OF9kZFlkQ3pTVHdQU2hCRm9FclBQN2V4RDJIcjFuUEdyQ2tmemJfdzkyZE04T3hpS0k1c2pPUW02NVk?oc=5",
+     "fuente": "El Heraldo de México",
+     "dominio": "heraldodemexico.com.mx",
+     "hora": "03:46",
+     "fecha": "2026-12-29"
     },
     {
-     "titulo": "It’s not just chips — how new controls on exports to China could hit the broader AI trade",
-     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQV9HQ2w1RU9HZ1A4SFc5VjN2M3M5YjhzbFl2LUQxa25HNUFKYkVPWXVyMVdUTGF3alltdEE1eDVIbUlSZXNEZWFzODYwRW9vbVVaUEc1WTYxN1hVY21RQXdXanlwTmlYcE9ISjBNMUlBelM1T2VxYzZDdWdFMmxyVGwzYzBQXzkwUUZ1LTJiV1R2ZzdZVlRtUUkyYXU2YmdfRkN2dkY1SmR2anc1TFRZQzcxWmdkRDVSZDQzTkVaWEd4LUN5Y3BhSg?oc=5",
-     "fuente": "MarketWatch",
-     "dominio": "marketwatch.com",
-     "hora": "12:13",
-     "fecha": "2026-12-28",
-     "titulo_es": "No se trata solo de chips: cómo los nuevos controles sobre las exportaciones a China podrían afectar al comercio de IA en general"
-    },
+     "titulo": "Rusia informa del derribo de solo 20 drones ucranianos durante la noche pasada",
+     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPbTZQbkhqc18tb0RWZW14UWRpYUVuUkVncHFJNEZUOVY2YWRHcnZ0X3dQVGxOS2liZlFzb052ZkE3cXV1TkNTTVVmV3F3cXlvQVNMdmpJY3NtZUhTa0lYWVRhdHJLSy0xZUswOTc1c21KTGxhMy11NmFnR0NtbWJhMHFaYTE2TDUwMmNUQWxlbEUzOVlnZm84b2dzTzVicE9yR2VfRUhHcFlkWTEzOWVtNDhSekxmUjEwTE9WMlRFMDlUQ3dDbWw1NlpCZ9IB5gFBVV95cUxNUURWOVdPS0kwMTlEek5XclhTWmhEakZ3R2FGYXd0Q1ZCelplTmFvbC1VSUY4Zi0wLW9Fb2E2ak9LUEZfVFFNMDNiLVVOS3pwZUlYcGhDZmFPX3NqdlRoRkZudjR1ZEZEOWhUaDUxdHY1RzV4VGEtRDE4ZGlEWlRaNDNXZ29sbTdxNDdEbVJla3BaVy1MS0hPVTBaOUJwc0dHQ29iTERIMENBY0NNOHpHZG51Q3E5b055LXcwd1NFbXZ0SExwd1QzcFFWejRTc0RSc2VndlpyT0ZhZm9DRjdHRWZweHVZQQ?oc=5",
+     "fuente": "Infobae",
+     "dominio": "infobae.com",
+     "hora": "01:15",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  "finanzas": {
+   "piezas": [
     {
-     "titulo": "US strike hits Cuba as fuel shortages, blackouts and inflation deepen the island’s economic crisis",
-     "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB4OEJoczZqYlhPYnJMLUIyWGNWU09pdTI1S0RNc0JwYjBPN29qM3haaHl1b0dteWtQY09YMWdMck9fQlFJMV90djdiaUJJRDVEZW8wbmtvTUJmWm5Cby0wNUlGbkNEX0VPOEN2VFp4SHJHUdIBckFVX3lxTE12NVJab3NtWGNqYWhaemtheEhiSGwyU0gtYjloLUFDX1N0TG1wWGZ5YXVUUVJYcEtubjBjYnNlNzFKUW0xRHV2dVdIRDBya1RRXzhISDkzRFZmMkk1TDRoaUpTaEJRenIwMnhCZEhhQjZXZw?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "10:54",
-     "fecha": "2026-12-28",
-     "titulo_es": "El ataque estadounidense golpea a Cuba mientras la escasez de combustible, los apagones y la inflación profundizan la crisis económica de la isla"
-    },
-    {
-     "titulo": "Key mineral exports from Cuba",
-     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOTTdYM3hPbThqV242eENrRENZVGNFRHMydldrMU5YaGFCQWlRRmt0bU1VV2h3QzBXRXlFN3lwSUYtOFlQcFRoLVh6b25LM2d3LUdsaERqMHdVazVkX3NtQTdQa2VlY1BjbExaMDltaEtydEJIM2ZVSENzdm1pOXl1bVBlcGxMamM?oc=5",
-     "fuente": "Reuters",
-     "dominio": "reuters.com",
-     "hora": "10:09",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "AI jitters, Trump escalates China chip curbs - What’s moving markets By Investing.com",
-     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTG1uQnRUcm9YNHFwOGdHU0ZHN3pIaFZEaXlxTURKVV9XcDVQUjAxTEoyZGhMQUFodEJJWkp4Q0poQjZXN0lmbU45Tkl1R3NXYnRmNUdHbWdLZlFyc2l0WW4zMzItckxfMFh0RkVIU1prM3EyYTdjQ1dIY3h4cXl6RkhZWllobzZ0RkRSdF9sLW5xTHJRNUZOUUQ0X04xRVlfZTM2ejV2MG1MVHd6Y3p4MmdhaE0xN2c?oc=5",
-     "fuente": "Investing.com UK",
-     "dominio": "uk.investing.com",
-     "hora": "02:54",
-     "fecha": "2026-12-28",
-     "titulo_es": "La IA se pone nerviosa, Trump intensifica las restricciones a los chips en China - ¿Qué está moviendo los mercados? Por Investing.com"
+     "titulo": "Tensiones en Cuba, petróleo al alza y apuestas a la Fed: 5 claves en Wall Street",
+     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPOExaS19VUXpoYlBPa2NJd21rVjl3TlNCNTJjRlFTeDZfdUtXdnUtSmhxWEtiWFBad2Qyd3Jha0ROS0h1WE0ybXVnUHc5Wkx2Tzh6UkpXRy1pT2xGcXgyckFjRlJyNjZWc0RXT3phX1dBeVRwX21KYnc2SjdMVW4xNGQ1RlpyWFZSV2Qyb3dmR3dXdWNqYjZkWmFsMENja1dPZ3B2SnVnODh2b0lRdkdFdDUxUV9vbDd3RXh2SVplbEZjcVRscXFJVw?oc=5",
+     "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
+     "dominio": "mx.investing.com",
+     "hora": "03:04",
+     "fecha": "2026-12-29"
     }
    ]
   },
   "mundo": {
    "piezas": [
     {
-     "titulo": "Uma Thurman, a pura belleza al natural en Punta del Este: look relajado, parador y buena compañía",
-     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQWE45UERmQ0ZyQ2pXTUhuWDJEU1ItVXFBYTRRWWFWbmNUdk0taGp3aExyYS11SG01dUp6WDZhNUdVNDlDaWZNTXMzSl9DYzdvSWxhcGZfS1lPX29RRzZEbEQzUGFyNHRjYmV0cERxWEg1ajRSemVQUnpxeEU0Si1Md3hTQ1Q1WGhQMnVhX3JBSlJIcU1YR3g3TGd2Y2hodkFWV0R0c1pxTWNqc1cycjBMU20zZzlGcDRpeUF4UnR0YU1leHpYOEdSc3d0amVIMV9DQU8wYmpB0gHwAUFVX3lxTE5Ud0Z4TDloVklWZXFFbVJHd0h3MmVnaTV5YThkMmpSaDZJSFZ2Ykd4ZEU2bnEzYlBkT2dnOEdjY1N1RG9JREU1S0x0YVhvSlZYcGpWZThkUUE5SUJ0MnJzeU9XUW84U3NVWXpRUnJ0eE40RW5lME5sUmhzMk1PQ1dhRTJBNVBteUFJVV96ZWxSX0d4eWY5ejNqWk9kMTdEVVpmV1JDTy1odENYcHBaRnp4azhvZEd3LVNyVDQ0VVM1ekx0Mnl3MFZkVUZDYVlabjkyT3gzVEh0WnpES1BuRldwdV9NRlZucW5FeGJhek51WA?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "17:12",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "Las exportaciones de armas terminan 2026 marcando un nivel récord en Alemania",
-     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNMmo4eHoySDQzNkFIaDBCRkZ6QUQwZjFFX05iR1Fka2xBUElKeG5feWhKMEtIaHRWV2ZxSE93YW05S2lxR2YySzk4YUdVOE1CQ2tKQjRTYUxHU09JN0xia01YdGU1bzE0bnF2NE8yVEdiUVZPa2hsLUhYMkQ1aEFmX1VldEhYbGtrUkZFU253bFRHdG95TTYyNzM5dHBRMVo3ckpWUkp5bFBvQdIBqgFBVV95cUxQQ3UyTC1CbVM2QmM4Wk9RREl6VEtHSUFNX2lndWFHVlYzaGlnUGtuQWprNFdST3pqMEx5LXpEQ3VtLTNJZjRyWEVpMy1jbnZZYW9oWkNLa042b0JhYWJ0XzVYZ1RUdUpmNjBpTGpoM1FDT3BVajhjMmZFYWxRUzJFZml0STFTWmdCbkNTbGFiOWxFZ2Zrb1lBR3RHa2dXMzlqYjdwWHp3R1p2UQ?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "10:22",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "Los gobiernos de Brasil, México y Canadá piden evitar nuevas acciones militares en Cuba",
-     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQZlNGN1UtVW5wTEVPUGxITThnTWJHRmtSb2Ytd3pBRnlQWVhPMUlIV2xkd2VEd3dvalZuemZMc0hqbnhFRDZEcjlwWWx5eVg2c2JYck0tc3pnSHBoWGp2ZkVKVi1QbDZRQWJlVWRpaXRGNmJRajlINjg1b2xQOFlNX3RGM3ZiQVBmOHdiSE83Wjh0ZUlIN0dpUDAwYVNoZDNmNFRkTUphdFFEX29tZmlfcTc1Q1JtZw?oc=5",
-     "fuente": "DW.com",
-     "dominio": "dw.com",
-     "hora": "05:19",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "El crecimiento de la India y el mercado chino: ¿dónde están las mejores oportunidades para la Argentina?",
-     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNMEhKaTZORkctTGQxWF8xRjN4ZE5rUm5nWVkxb2dHLXpjajNlU2NyamY2UTVZNkpxSEVRYm03RGFUUk1LMEZEMG1RVVJDUFd1QVcxSV9zaHk3WkZ1NUJkMS1TT0J2cXVJOENLcE1vYTd6bEFzakEydFo1a252T25lRzVXYThOMEZicEVfelZGdVhLWFhFU2RJNnpMWTFTb3lOT1c5N1BfeWp0Uk9DQk9MbFBMd3pKcmNBUWU0ZGh0VHU5QmI5WnVDckxkVFE4dzRkYktybTIwcHdWQXBLbmJn0gH6AUFVX3lxTE11VklybU53YkhWbDB6OUNfSnpyM2ZweE9sMDhQUDJsZ2tJa1ZyZjc5VDR0UmlWRGZrWmJ0WDdtQWlQZ2xqMFdUTkVoY0RmWFM3M0VnUmpNeG55aEQ0ekhfYmdOY2dSamdEY2FtZDZiamdGUzV1dkVFdFdzbm5KeWl3Q3ZzaFZ6OVUxSkZrQ1JsaGFjNDBwMHVsODZlemhYYVlaUDNVNl9kZ240R3ZUS0UwUGpLVE1tV2d0UGNqdTQxMl9jTGVLNVhoY09yTVhSN3dqb05wS1VsQ1ViRERhNHV3UDJNaG1LMDJqV0JZQmN5T1QyMG0zcTZSdWc?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "00:16",
-     "fecha": "2026-12-28"
-    }
-   ]
-  },
-  "idolos": {
-   "piezas": [
-    {
-     "titulo": "'Avengers: Doomsday' recauda 118 mdd en taquilla en EU en un enorme fin de semana navideño",
-     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZXo2Q19JX1A4bE5VZF91OFk2T2tyWk8tQUgzTWE0Mk5FQ2JRVXJoTDhnWFY0ZG4zQUZvNW9YX1IyOVlSWHhZdmMzNG9fSEJ6RUZfSzZqNC1uY0pLTzFsUUNfTUNtMUEwcC1FWkpBUVBZZXhLektHb2RGekFEYVhRQlJkNlpISGRrOGZyNzduZldna05rUFpNVkF4Z3RKU3dqazByNG1mX2lLWS1mUVBj?oc=5",
-     "fuente": "Forbes México",
-     "dominio": "forbes.com.mx",
-     "hora": "12:06",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "“Jumanji: En el mundo real” debutó con USD 56 millones, el segundo mejor estreno de la saga",
-     "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNSE9Nb3VBazBoa2R4Yk5LZUVCRk1OZ01mcDNtV0luOVo0aHpsRkNKZmRyWlR6a1c4a1J1OWlWTEg4SUpZSkVKZWl5ODNNOEZ0VVdzRkhUUUZud1VrR3VqYTg2M1A1d2xXLXFPTXRwUFFqWFE2UFdPR0oyU2ZEendDUERrN0F2SjVIQVJqcVRfZVNTNTQzUkF2aDUtWm9YVnFHR1NaSDJQeGV1RExmTV9DV0tXbVBUdW92aXprcUw3d3hHZkw4X0VNaE1GTkIzN2FZQVZPN2Fn0gHwAUFVX3lxTFBVNXJNZ2VGN1ZPU2hNQWdOUk9UNjBneXB6QVdfUzBGRTQxVjBVY3oyZTJGOUUzek5CMko5UHFoSGNieTFtb3VCVHVCQnRTeF9YeVFvbVpxRWxzbGtZRmVFbHlna0M4YUJNcnRLbmNZaEppTVBkcGUwaktnTkZnR2I3VlpILTBScHkwR1VpRW1KVUh3RmFCZVloejRwbDJuS1JfSDB4MmZET2xlM3RJY0czcjhsU1oyMS15dklySVFZQ3dBNE5lZUMwMVhuU0tFNERJSi1hVndtVUZZRDBpTkpuVTdvOUhWeElmcVlzdEJ3Mg?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "08:18",
-     "fecha": "2026-12-28"
-    },
-    {
-     "titulo": "Caputo consiguió otros USD 250 millones de un organismo multilateral justo antes del vencimiento de enero",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOeURVQUljb1NlNjBhM3YtT3pZWm1WNUpvNGhDb1M2UDlJNTdVWUtRSUNjbWNqd202b2N2SFB5ZnBrQ2FKVzFZVEhoQlcwTU02dUVtT0prbHVWeWNOYmJ2emF0Q0xTWWJfd3hEWGtmR3BLOVVabXB4UXdETmxuY3JHVGlBRHRXUTFRZTEzRC1weDNuYWdvM3JFOWh6U2d2U3BYb2hyNk50TDk5NWZ2NWVzYTc1YUg0LXNMM3FvVFpQRTVpU2Y2OXJqN3VlQ2s0ekwyaVNHUmhnMDNWaHRpN2JhWjFLaELSAf8BQVVfeXFMTzNIaWZWM0xlaHJNOWg0RjdFaTZfNXRXOGxJNnpfVGw1Nm9aUkxoVmNZVmtRSDVxWEhCLVFJZ1FZaFlRUGV5OWJYQVRRSVAyY3BvdUtTRElvYl9ZM2F4YnViSVFOTVZLdWxEZThnU3NQbkdlMGF6ZHZ6T2llWEJvVi1jZWw4VVpma3dzZWZkUXNZXy1hZ3B6dTBKMkt2ZFBIdzM3NTVqM3ZLZGNZZmpHNEgwSzM0dHJ4MTZPU0QxVkt5WWhzVHlhWWQ3eVYzNlVteVo5VnRwTTBZNDN2ajNLQ3E5UUFFUnhWM25hS1ZfbklOUW5KaWxLMU1EYTgyblRn?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "08:00",
-     "fecha": "2026-12-28"
+     "titulo": "From the jet fuel crunch to AI frenzy: 8 charts that defined the year in global markets",
+     "url": "https://www.cnbc.com/2026/12/29/global-markets-year-in-charts.html",
+     "fuente": "CNBC",
+     "dominio": "cnbc.com",
+     "hora": "00:20",
+     "fecha": "2026-12-29",
+     "titulo_es": "De la escasez de combustible para aviones al frenesí de la IA: 8 gráficos que definieron el año en los mercados globales"
     }
    ]
   }
  },
  "fallos": [
+  {
+   "tema": "politica",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=aranceles%20OR%20Trump%20comercio%20OR%20gobierno%20mercados%20OR%20Congreso%20econom%C3%ADa%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=tariffs%20OR%20Trump%20trade%20OR%20Congress%20economy%20OR%20sanctions%20markets%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=Trump%20OR%20%22Casa%20Blanca%22%20OR%20%22Kim%20Jong-un%22%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=Trump%20OR%20aranceles%20OR%20gobierno%20OR%20Congreso%20site%3Areuters.com%20OR%20site%3Aapnews.com%20OR%20site%3Abloomberg.com%20OR%20site%3Awsj.com%20OR%20site%3Awashingtonpost.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 22,
+    "errores": [],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 14,
+      "errores": []
+     },
+     "ruta32-dominio": {
+      "items_hoy": 22,
+      "errores": []
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 1,
+      "errores": []
+     }
+    }
+   }
+  },
+  {
+   "tema": "idolos",
+   "piezas_hoy": 0,
+   "intento": {
+    "consultas": [
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20box%20office%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20gira%20OR%20Messi%20derechos%20OR%20Marvel%20taquilla%20OR%20Avengers%20streaming%20negocio%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20tour%20revenue%20OR%20Messi%20deal%20OR%20Marvel%20box%20office%20OR%20Avengers%20Disney%20business%20when%3A1d&hl=en-US&gl=US&ceid=US:en",
+     "https://news.google.com/rss/search?q=%22Bad%20Bunny%22%20OR%20Messi%20OR%20Marvel%20OR%20Avengers%20site%3Aespn.com%20OR%20site%3Aespn.com.mx%20OR%20site%3Ainfobae.com%20OR%20site%3Abloomberg.com%20when%3A1d&hl=es-419&gl=MX&ceid=MX:es-419"
+    ],
+    "items_hoy": 6,
+    "errores": [],
+    "rutas": {
+     "google-news": {
+      "items_hoy": 2,
+      "errores": []
+     },
+     "ruta32-dominio": {
+      "items_hoy": 6,
+      "errores": []
+     },
+     "ruta33-cnbc": {
+      "items_hoy": 0,
+      "errores": []
+     }
+    }
+   }
+  },
   {
    "tema": "finanzas-personales",
    "piezas_hoy": 0,
@@ -321,141 +205,52 @@
   }
  ],
  "traduccion": {
-  "ok": 12,
-  "puerta_descartes": 5,
+  "ok": 5,
+  "puerta_descartes": 11,
   "errores": 0,
-  "desde_cache": 14,
+  "desde_cache": 5,
   "tope_por_corrida": 40
  },
  "cache_traducciones": {
-  "these chip stocks offer ai rewards without all the risk": "Estas acciones de chips ofrecen recompensas de IA sin todo el riesgo",
-  "trump says he will not sign bill that puts tight limits on ai chip exports": "Trump dice que no firmará un proyecto de ley que imponga límites estrictos a las exportaciones de chips de IA",
-  "singapore prosecutors charge megaspeed in case linked to nvidia chips": "Los fiscales de Singapur acusan a Megaspeed en un caso relacionado con los chips de Nvidia",
-  "a onceinadecade investment opportunity how a 10000 investment in nvidia made now": "Una oportunidad de inversión única en una década: cómo una inversión de $10 000 en Nvidia realizada ahora podría duplicar su dinero para fines de 2027",
-  "goldman sachs sees 2 us gdp growth in 2027 one more rate hike": "Goldman Sachs prevé un crecimiento del PIB estadounidense del 2% en 2027, una subida más de tipos",
-  "forget trumpflation fed chair kevin warsh and wall street have a new worry on th": "¡Olvídese de la Trumpflación! El presidente de la Reserva Federal, Kevin Warsh, y Wall Street tienen una nueva preocupación en el frente de la inflación.",
-  "inflation is heating up again heres what history says warren buffett would recom": "La inflación se está calentando nuevamente. Esto es lo que dice la historia que Warren Buffett recomendaría a los inversores en este momento.",
-  "forget gpus for a moment amazon has another way to profit from the ai boom": "Olvídese de las GPU por un momento. Amazon tiene otra forma de sacar provecho del auge de la IA.",
-  "vr glasses new xbox and 116inch tvs  five gadgets to look out for in 2027": "Gafas de realidad virtual, nueva Xbox y televisores de 116 pulgadas: cinco dispositivos a tener en cuenta en 2027",
-  "talk softly and carry a smart ring six dictation gadgets for the new year": "¿Hablar en voz baja y llevar un anillo inteligente? Seis aparatos de dictado para el nuevo año.",
-  "us stocks edge lower as tech shares remain under pressure amid cuba tensions": "Las acciones estadounidenses caen mientras las acciones tecnológicas siguen bajo presión en medio de las tensiones con Cuba",
-  "trump wants lower interest rates wall street is debating how high theyll go": "Trump quiere tipos de interés más bajos. Wall Street está debatiendo hasta dónde llegarán.",
-  "trump calls the fed americas biggest enemy heres why  and why he cant stop rate ": "Trump llama a la Reserva Federal el mayor enemigo de Estados Unidos. He aquí por qué... y por qué no puede detener las subidas de tipos.",
-  "brazils treasury sees debttogdp ratio rising through 2031 by reuters": "El Tesoro de Brasil prevé que la relación deuda/PIB aumentará hasta 2031 Por Reuters",
-  "president donald trump just labeled the federal reserve as the countrys most dan": "El presidente Donald Trump acaba de calificar a la Reserva Federal como el “enemigo más peligroso” del país, pero el presidente de la Reserva Federal, Kevin Warsh, tiene problemas mayores que afrontar.",
-  "its not just chips  how new controls on exports to china could hit the broader a": "No se trata solo de chips: cómo los nuevos controles sobre las exportaciones a China podrían afectar al comercio de IA en general",
-  "us strike hits cuba as fuel shortages blackouts and inflation deepen the islands": "El ataque estadounidense golpea a Cuba mientras la escasez de combustible, los apagones y la inflación profundizan la crisis económica de la isla",
-  "ai jitters trump escalates china chip curbs  whats moving markets by investingco": "La IA se pone nerviosa, Trump intensifica las restricciones a los chips en China - ¿Qué está moviendo los mercados? Por Investing.com",
-  "wall street expects coreweave stock to jump 58 by the end of 2027 can it really ": "Wall Street espera que las acciones de CoreWeave aumenten un 58% para fines de 2027. ¿Realmente podrá cumplir?"
+  "spacex isnt getting nvidia discounts musk says why they could soon be rivals": "SpaceX no obtiene descuentos en Nvidia, dice Musk. Por qué pronto podrían ser rivales.",
+  "anthropic faces greater scrutiny in year ahead on sales safety": "Anthropic se enfrenta a un mayor escrutinio el próximo año en materia de ventas y seguridad",
+  "treasuries fall as attack on cuba fuels fiscal inflation fears": "Los bonos del Tesoro caen mientras el ataque a Cuba alimenta los temores fiscales e inflacionarios",
+  "silver falls as persistent inflation concerns strengthen expectations of monetar": "La plata cae a medida que las persistentes preocupaciones sobre la inflación fortalecen las expectativas de ajuste monetario por Kedia Advisory",
+  "from the jet fuel crunch to ai frenzy 8 charts that defined the year in global m": "De la escasez de combustible para aviones al frenesí de la IA: 8 gráficos que definieron el año en los mercados globales"
  },
  "rechazadas_relevancia": [
   {
-   "titulo": "Dichos de Trump sobre Cuba reavivan acusaciones de la Guerra Fría contra grupos de derechos civiles",
+   "titulo": "Ataque de Trump a Cuba pone a prueba la relación de México con Estados Unidos",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "De captura en Venezuela a intervención en Cuba: Trump cierra 2026 como un año de ataques",
+   "titulo": "El Kremlin asegura que Trump no notificó a Putin de sus planes para lanzar un ataque contra Cuba",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Congreso señala a Trump tras ataque a Cuba; demócratas pondrán freno a su temeraria política exterior",
+   "titulo": "Mientras Trump ataca Cuba, ¿está enviando también un mensaje a China sobre Taiwán?",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "De la Bahía de Cochinos al ataque de Trump: los sucesos históricos para entender el conflicto entre EU y Cuba",
+   "titulo": "Trump afirma que Cuba está “a punto del colapso”",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "EEUU ataca Cuba, en una escalada que deriva en una ruptura diplomática",
+   "titulo": "Taiwán rechaza los comentarios reiterados de Trump sobre que la isla es parte de China",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Expertos cuestionan las acusaciones de Trump sobre presuntos drones cubanos letales",
+   "titulo": "El Reino Unido \"no puede apoyar\" la ofensiva de Trump en Cuba, dice el ministro de Exteriores",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump dice que Estados Unidos está preparado para tomar medidas adicionales y que Cuba “será libre”",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Voice of America, desmantelado por Trump, convoca a sus reporteros para cubrir los ataques de EE.UU. en Cuba",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Demócratas vs Trump: Kamala Harris y Zohran Mamdami critican ataque militar de EU contra Cuba",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Trump criticó a Macron por cuestionar el ataque a Cuba y le pidió que se ocupe de la crisis política en Francia",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Trump anunció una nueva causa judicial contra Maduro en Miami que se sumará al proceso por narcotráfico en Nueva York",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Qué dicen los expertos sobre la supuesta amenaza de los drones de Cuba a EE.UU. (y cuál es la capacidad militar de la isla)",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Por qué es tan significativo el ataque de EE.UU. a Cuba más allá de los objetivos militares",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Estados Unidos ataca Cuba: qué pasó y cómo reaccionó el mundo",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Este fue el papel de Marco Rubio antes de que Trump ordenara los ataques contra instalaciones militares en Cuba",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "El que avisa no traiciona, Trump II y la dictadura cubana",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "“Aquí no se rinde nadie”: Díaz-Canel responde a Trump tras el bombardeo y rechaza negociar bajo amenazas de EU",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "\"Un disparo de advertencia\": cómo fue la decisión de Trump de atacar Cuba y qué podría pasar después",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "\"Llegaron los Estados Unidos (...) Yo me sentía como en una película\": los testimonios de los cubanos que presenciaron el ataque estadounidense en La Habana",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Ataque de Trump contra Cuba: entre la cautela del Gobierno alemán y las duras críticas en Alemania",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Los demócratas se comprometen a frenar el poder militar de Trump en el extranjero tras los ataques en Cuba",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Por qué EE.UU atacó a Cuba y otras preguntas sobre la operación militar en la isla",
+   "titulo": "China sostiene que los ataques a Cuba podrían \"socavar\" la paz en América Latina y el Caribe",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -465,1092 +260,97 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Las imágenes de la destrucción causada por el bombardeo de EE.UU. en Cuba",
+   "titulo": "Las explicaciones de Trump profundizan la confusión sobre los próximos pasos en Cuba",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Donald Trump: Cuba había creado una \"amenaza mortal\" que Estados Unidos no podía tolerar",
+   "titulo": "Trump advierte de una invasión china a Taiwán",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Compromís tacha a Feijóo de \"cobarde\" por no condenar expresamente el ataque de Trump a Cuba",
+   "titulo": "¿Por qué ahora Cuba?",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "US Hits Cuba With ‘Precision Strike’ in Dramatic Escalation",
+   "titulo": "\"Investigación 18\": Gobierno busca desenmascarar a críticos anónimos en línea de las medidas de inmigración de Trump",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump responde a Sheinbaum tras condena de México al ataque a Cuba: ‘Que se ocupe de sus asuntos’",
+   "titulo": "Trump recibe a los líderes del Escudo de las Américas en Florida tras la operación militar de EEUU contra objetivos militares en Cuba",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Donald Trump advirtió a Cuba que si responde a la operación militar sufrirá un “ataque devastador, abrumador y paralizante”",
+   "titulo": "Donald Trump podría detener el calentamiento global",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump revira a Sheinbaum por postura sobre Cuba",
+   "titulo": "Ataque de Trump a Cuba pone a prueba la relación de México con Estados Unidos",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "“Si toman represalias, se encontrarán con una fuerza que nunca han visto”: Trump habla sobre el ataque contra Cuba",
+   "titulo": "Habemus canem: El Vaticano confirma que un chow chow forma parte del hogar del papa León",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "“Cuba permitió ser usado como base de espionaje”, afirma Trump",
+   "titulo": "Una niña palestina de 10 años muere baleada en Gaza y otras noticias de Oriente Medio",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "“Se lo dije a Trump”: Sheinbaum asegura que el presidente ya conoce la postura de México sobre Cuba",
+   "titulo": "El Kremlin asegura que Trump no notificó a Putin de sus planes para lanzar un ataque contra Cuba",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump defiende el ataque a Cuba por razones estratégicas; \"esto no se acaba aquí\", amaga",
+   "titulo": "Mientras Trump ataca Cuba, ¿está enviando también un mensaje a China sobre Taiwán?",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump le respondió a Sheinbaum por su postura sobre Cuba: “Debería ocuparse de los cárteles”",
+   "titulo": "Elecciones en Ecuador 2025",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "See How Trump’s Policies Are Remaking Global Business Ties",
+   "titulo": "Rusia y Ucrania intercambiarán 700 prisioneros mientras Kiev se prepara para gran ataque de misiles",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump dice que Cuba creó una 'amenaza mortal' que EU no podía tolerar; no consultó al Congreso: líder demócrata",
+   "titulo": "Espectáculos",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Investor risk aversion flares after US attacks on Cuba",
+   "titulo": "Trump afirma que Cuba está “a punto del colapso”",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Cuba rompe relación con EU y amenaza a Trump: ‘Responderemos con fuerza a cualquier agresión’",
+   "titulo": "Taiwán rechaza los comentarios reiterados de Trump sobre que la isla es parte de China",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Al grito de \"¡Trump!\" y \"Libertad\", los cubanos en Miami celebran el \"ataque de precisión\" de EE.UU",
+   "titulo": "El Reino Unido \"no puede apoyar\" la ofensiva de Trump en Cuba, dice el ministro de Exteriores",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Por qué EE.UU. atacó a Cuba ahora y otras 3 preguntas clave sobre la operación militar contra la isla",
+   "titulo": "China sostiene que los ataques a Cuba podrían \"socavar\" la paz en América Latina y el Caribe",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Jensen Huang obligó a Washington a tomarse en serio el asunto de China. Ahora llegan las consecuencias",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Trump anuncia un ataque de Estados Unidos contra Cuba y amenaza con una ofensiva mayor",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Donald Trump arranca ofensiva contra Cuba: Confirma ataque de precisión a base militar de La Habana",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "\"Lo que ningún presidente hizo, lo está haciendo Trump\": el exilio cubano en Miami celebra el ataque de EE.UU. pese a la incertidumbre sobre lo que viene",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "El mundo del futbol mexicano se une a la pena de Julián Quiñones por el fallecimiento de su esposa",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Trump anunció una nueva causa judicial contra Maduro en Miami que se sumará al proceso por narcotráfico en Nueva York",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "De Vargas Llosa a Saramago: el largo adiós de los intelectuales de la Revolución Cubana",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Cientos de cubanos se manifestaron este lunes en un acto convocado por el gobierno",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "“Es el mejor de la historia con mucha diferencia”: el discurso del representante de Cristiano Ronaldo que generó controversia",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "EE. UU. ataca Cuba: ¿qué hay detrás de la ofensiva de Trump y qué puede pasar ahora?",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Por qué puede activarse una Alerta Amber entre padres tras caso Rubén Albarrán",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Reunión de emergencia en la ONU por la operación militar de Estados Unidos en Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Abelardo de la Espriella respaldó nuevamente el operativo de EE. UU. contra las instalaciones militares del régimen cubano: “La neutralidad frente a la tiranía es complicidad”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "\"Llegaron los Estados Unidos (...) Yo me sentía como en una película\": los testimonios de los cubanos que presenciaron el ataque estadounidense en La Habana",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Trump dice que están hablando con La Habana mientras Cuba anuncia el fin de las relaciones diplomáticas",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "“Lo que ningún presidente hizo, lo está haciendo Trump”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Ataque de Trump contra Cuba: entre la cautela del Gobierno alemán y las duras críticas en Alemania",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Ataque de EE. UU. a Cuba: ¿presión para negociar o paso hacia un cambio de régimen en La Habana?",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Estuvo en el radar de Boca, fue verdugo de River, jugó dos Mundiales y será el nuevo arquero del Inter Miami de Lionel Messi",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Messi se convirtió en propietario de un nuevo club en Europa: “¡Bienvenido, Leo!\"",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Marco Rubio exigió el inicio de un cambio político en Cuba tras la operación en La Habana: “El proceso debe comenzar”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Sheinbaum habló por teléfono con el dictador Díaz Canel y el secretario general de la ONU tras respuesta de Trump sobre Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Cuba: \"En Cuba siempre se decía que algún día iba a pasar algo... Y pasó\"",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Las imágenes de la destrucción causada por el bombardeo de EE.UU. en Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Rusia y China solicitan una reunión de emergencia del Consejo de Seguridad por los ataques de EEUU contra Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "“No hemos terminado”: Trump advierte de posibles nuevos ataques",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "El boxeador Naoya Inoue va por el récord mundialista de Julio César Chávez que permanece intacto por tres décadas",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Brasil condena en los términos \"más enérgicos\" los ataques militares de EE.UU. contra Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Un congresista de Florida habló sobre los ataques a objetivos militares en Cuba: “Es posible que haya más si no hay un cambio real\"",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Arqueólogos cartografiaron una ciudad sumergida de la Edad del Bronce en el Mediterráneo",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Ni WhatsApp ni Telegram en Cuba: la aplicación que permite enviar mensajes sin internet",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Villa Vals, la casa escondida dentro de los Alpes suizos a la que se llega por debajo de la tierra",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Cuba anuncia la ruptura de relaciones diplomáticas con EE.UU.",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Los cubanos exiliados en España celebran con cautela la intervención estadounidense: “Es la única esperanza que nos han dejado”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "“Se lo dije a Trump”: Sheinbaum asegura que el presidente ya conoce la postura de México sobre Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "La ONU “perdió su capacidad” para garantizar el diálogo y la paz: Sheinbaum tras operación de EEUU en Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Trump le respondió a Sheinbaum por su postura sobre Cuba: “Debería ocuparse de los cárteles”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Los cielos de Cuba quedaron vacíos: qué aerolíneas cancelaron vuelos tras el ataque de EEUU",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "El extraño caso del futbolista que usa guantes de arquero para jugar y se volvió viral",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Aterriza en España All’Antico Vinaio, la cadena de bocadillos italianos que forma colas en Florencia: sus primeros destinos serán Madrid y Barcelona",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Musetti, sobre su duelo ante Alcaraz en el Six Kings Slam: “Ha demostrado que fue el mejor jugador de los últimos meses”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Memorias de Biden, el nuevo fascismo según Naomi Klein y un texto inédito de Eco: los libros de no ficción que marcarán 2027",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "“Jumanji: En el mundo real” debutó con USD 56 millones, el segundo mejor estreno de la saga",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Caputo consiguió otros USD 250 millones de un organismo multilateral justo antes del vencimiento de enero",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Congresistas de EE.UU. cargan contra Trump por el ataque en Cuba sin contar con el aval del Congreso",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "¿Hay otra opción que no sea esta para democratizar Cuba?",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "La televisión estatal cubana confirma el ataque de EE.UU.",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Air Europa cancela sus vuelos entre Madrid y La Habana de este lunes y martes",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "El Gobierno de Ayuso ve la intervención militar en Cuba como una acción “en defensa de la seguridad nacional de Estados Unidos”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Alberto Núñez Feijóo pide “respeto” al Derecho Internacional tras la operación militar de EEUU en Cuba y defiende una “transición pacífica”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Alemania cree que el ataque de EE.UU. a Cuba no está justificado y Macron espera \"contención\" de Washington",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "68 años de dictadura y una misión decisiva en La Habana: qué hay detrás del operativo de Estados Unidos en Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Sheinbaum rechaza la operación militar de EEUU contra objetivos militares en Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "\"¡Cuba Libre!\": diáspora cubana en Miami celebra y agradece el ataque de Trump a la isla",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "La razón por la que Liverpool perdió su título de Patrimonio Mundial",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Gustavo Petro invitó a jóvenes a realizar un “plantón bailable” para rechazar los ataques de Estados Unidos contra el régimen cubano en La Habana: “Rechazo firme”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Cuáles son las películas más exitosas de la historia: el ranking de las 10 que más recaudaron en taquilla",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Así reaccionaron los políticos colombianos al ataque de EE. UU. contra instalaciones del régimen cubano en La Habana: “Merecen esta esperanza”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Miguel Díaz-Canel: \"Las FAR, listas para repeler cualquier agresión\"",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Cinco bromas que puedes hacer con ChatGPT y Meta AI en el Día de los Inocentes",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "La dictadura cubana detuvo al opositor Manuel Cuesta Morúa después del operativo de EEUU en La Habana",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Jensen Huang obligó a Washington a tomarse en serio el asunto de China. Ahora llegan las consecuencias",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "El escándalo que protagonizó una figura del MotoGP: chocó contra varios vehículos y dio positivo en el test de alcoholemia",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Ortografía y redacción: últimos acontecimientos entre Estados Unidos y Cuba, claves de redacción",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "\"Llegaron los EE.UU.\": testigos del ataque en La Habana",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Sigue la búsqueda en Ferrari para elegir al nuevo jefe de equipo en la F1: la \"solución interna\" para evitar una contratación millonaria",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "El mundo y la brújula moral extraviada (I), escribe José Narro Robles",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "EE.UU. ataca instalaciones militares cubanas en una ofensiva «limitada» en La Habana",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Cuba dice estar lista para repeler una \"agresión\" tras el ataque de EEUU que causó un herido",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "China quedó a un paso de superar a Brasil como principal socio comercial de la Argentina",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Petro criticó la operación de EEUU contra objetivos militares del régimen de Cuba: “Ha sido roto el derecho internacional”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "\"Esta agresión viola el derecho internacional\": el gobierno de Cuba condena el ataque de Estados Unidos contra la isla",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Rusia, Irán y China defienden a la dictadura cubana tras el ataque de EEUU: “Es una agresión no provocada”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Análisis de la BBC: \"El ataque de EE.UU. contra Cuba no tiene precedentes desde el momento más álgido de la Guerra Fría\"",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Terminar con la dictadura cubana es liberar a las Américas",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Los cristianos libaneses y su indefensión desde 1982",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Demichelis, íntimo: el emotivo regalo de su madre antes de morir y la “masterclass” de España a Argentina en el Mundial",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Para el pago de enero, el Gobierno descarta utilizar el swap con China y también otros USD 300 millones que llegan este lunes",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "“Era mi sueño que él me leyera”: la emoción de la niña que le escribió a Messi para que ayude a los evacuados en Corrientes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Joe Russo explica la escena poscréditos de ‘Avengers: Doomsday’ y adelanta detalles de ‘Scret Wars’",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Los cineastas Russo descifran los misterios de 'Avengers: Doomsday'",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Mate, reposera y sol: la foto que compartió Messi de sus vacaciones en Funes a horas de convertirse en propietario de un nuevo club",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "\"Un giro inesperado\": director de ’Avengers: Doomsday’ explica escena postcréditos y qué significa",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La PlayStation 5 que todo fanático de Marvel quiere tener está rebajada en Walmart",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Messi se convirtió en propietario de un nuevo club en Europa: “¡Bienvenido, Leo!\"",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El polémico premio que ganó Cristiano Ronaldo y su llamativa reflexión sobre su retiro y el de Lionel Messi",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Messi mandará donaciones a afectados por inundaciones en Argentina tras carta de una niña",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Boca encamina la salida de una joven promesa hacia el fútbol de Chile",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "“Era mi sueño que él me leyera”: la emoción de la niña que le escribió a Messi para que ayude a los evacuados en Corrientes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Kylian Mbappé reveló el consejo que le dio Cristiano Ronaldo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Denuncian que el régimen cubano presionó a trabajadores y estudiantes para asistir a la marcha del dictador Díaz-Canel",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Trump anunció una nueva causa judicial contra Maduro en Miami que se sumará al proceso por narcotráfico en Nueva York",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "De Vargas Llosa a Saramago: el largo adiós de los intelectuales de la Revolución Cubana",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Murió Ana Gabriela Amato, esposa de Julián Quiñones",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Cómo la Fórmula 1 de los años 90 fue la base de escenas clave en la nueva serie de Harry Potter",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Joe Russo explica la escena poscréditos de ‘Avengers: Doomsday’ y adelanta detalles de ‘Scret Wars’",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Aseguran que Elon Musk podría convertirse en propietario del Manchester United: el titánico proyecto que tendría que afrontar",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "“Es el mejor de la historia con mucha diferencia”: el discurso del representante de Cristiano Ronaldo que generó controversia",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El apodo que marcó a Felicitas Alvite: por qué le dicen “La Toretto” y qué reveló el fallo por la muerte de Walter Armand",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Un jugador de Lanús jugó un torneo de barrio por dinero en sus vacaciones y casi se lesiona: su respuesta a las críticas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Los cineastas Russo descifran los misterios de 'Avengers: Doomsday'",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Lady Gaga y Bruno Mars compartirían un solo Premio Oscar si su canción para ‘El diablo viste a la moda 2’ resulta ganadora",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Mate, reposera y sol: la foto que compartió Messi de sus vacaciones en Funes a horas de convertirse en propietario de un nuevo club",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Al Qadsiah envía condolencias a Julián Quiñones por fallecimiento de su esposa",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "\"Un giro inesperado\": director de ’Avengers: Doomsday’ explica escena postcréditos y qué significa",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La PlayStation 5 que todo fanático de Marvel quiere tener está rebajada en Walmart",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Reunión de emergencia en la ONU por la operación militar de Estados Unidos en Cuba",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Robert Downey Jr. confiesa el problema que tenía con Gwyneth Paltrow en ‘Iron Man’: “Me enfadé muchísimo”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "- ESPN México",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Cristiano Ronaldo: gol 1,000, mejor que mi primera Champions o Balón de Oro",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El video en el que La Roca Johnson se declaró hincha de Boca Juniors: la “confusión” que había vivido hace ocho años",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "The 2026 Awards Show Nobody Asked For",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Qué revelaron las autopsias de los mellizos de un mes asesinados por su padre en Misiones",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Revelaron cuáles fueron los dos problemas que afectaron a Colapinto y Alpine durante 2026 en la Fórmula 1",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Estuvo en el radar de Boca, fue verdugo de River, jugó dos Mundiales y será el nuevo arquero del Inter Miami de Lionel Messi",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Boca Juniors avanzó en las negociaciones para incorporar a un jugador del fútbol francés: “Está cada vez más cerca”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Preocupación por El Niño: cuáles son las ciudades que permanecen en alerta de evacuación por las fuertes crecidas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Messi se convirtió en propietario de un nuevo club en Europa: “¡Bienvenido, Leo!\"",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Kit Harington habla sobre la controversia de J.K. Rowling por sus declaraciones sobre la comunidad trans: “Tengo mis propias opiniones”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Rafecas quedó a cargo de la denuncia contra Maduro y Delcy Rodríguez por tormentos contra Germán Giuliani",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El polémico premio que ganó Cristiano Ronaldo y su llamativa reflexión sobre su retiro y el de Lionel Messi",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "\"Era un ser humano hermoso\": Barbara Eden se quiebra al hablar de la muerte de su único hijo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "En medio de la guerra con Rusia, Ucrania traslada en secreto 783 obras de museo al Louvre y a instituciones de Lituania e Islandia",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La inesperada oferta que recibió Mauro Icardi para volver a jugar: “El club hace un esfuerzo grande”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "OnlyFans a los 72 años: el fenómeno de los adultos mayores que ganan hasta 12.000 dólares al mes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Matías Orozco, la revelación de la Selección tras el Mundial: de dónde salió y cómo llega a 2027",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Epic Games lleva ‘El Señor de los Anillos’ a Fortnite con cuatro personajes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Mbappé fue elegido mejor jugador del año en los Globe Soccer Awards",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Sebastián Coates y lo difícil de elegir los finales",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La pasión por la música y el mensaje que su mamá nunca recibió: la historia de Walter Armand, la víctima de “La Toretto”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Predicciones Arriesgadas del Futbol Internacional para 2027",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Un congresista de Florida habló sobre los ataques a objetivos militares en Cuba: “Es posible que haya más si no hay un cambio real\"",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Arqueólogos cartografiaron una ciudad sumergida de la Edad del Bronce en el Mediterráneo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Qué hacer para que no aparezcan cucarachas en tu casa con las altas temperaturas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La razón por la que Leonardo DiCaprio no quería protagonizar Titanic, según James Cameron",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "\"Tenía entusiasmo y energía\": Juan Cruz Mallía comentó sus sensaciones de volver a las canchas, luego de su lesión en Los Pumas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Messi mandará donaciones a afectados por inundaciones en Argentina tras carta de una niña",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Ni WhatsApp ni Telegram en Cuba: la aplicación que permite enviar mensajes sin internet",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Comienza la cuenta regresiva para la renovación del Tribunal Supremo de Justicia de Venezuela",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El balance que dejó El Niño hasta ahora en Chile: récord en tornados, lluvias y aluviones",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Impacto en la Fórmula 1: los dos Grandes Premios que podrían cambiar de fecha tras el anuncio del calendario 2027",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Silvio Rodriguez denunció la operación militar de EEUU en Cuba: \"Quieren exterminarnos como pueblo\"",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La actividad económica en CABA cayó por tercer trimestre consecutivo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Venezuela: señalan crisis de capital humano en la Corporación Eléctrica por salida de 20 mil trabajadores",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Jet privado bajó sin autorización y casi choca con un avión de Delta con 111 personas sobre Kansas: la FAA investiga el incidente",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El extraño caso del futbolista que usa guantes de arquero para jugar y se volvió viral",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Emma Watson fuera del cine: estudios, escritura y vida privada",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Chile: presión a Anglo American para reparar a los agricultores afectados por la contaminación del río Mapocho",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Memorias de Biden, el nuevo fascismo según Naomi Klein y un texto inédito de Eco: los libros de no ficción que marcarán 2027",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Receta de papas rellenas con queso crema y romero, rápida y fácil",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Murió Marlin \"Boots\" Southerland, actor de 'Yellowstone'",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Quiénes son las hermanas prófugas de la \"banda del peaje\" y qué roles cumplían en la logística narco",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "¿Hay otra opción que no sea esta para democratizar Cuba?",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La contundente frase de un directivo de Fiorentina sobre el futuro de Franco Mastantuono en medio de las charlas con el Real Madrid",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Así fue el 2026 de Enzo Fernández: irregularidad y cambio de aires",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Seis personas fueron baleadas en un templo sij de California: la policía busca sospechosos",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El emblema del hockey argentino Carlos Retegui confirmó que tiene cáncer: “Quiero transitar este proceso con amor, esperanza y gratitud”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Así se vivió la operación militar de Estados Unidos en La Habana: “Esos no son truenos”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Un vuelo de United Express descendió más de 6.000 metros en pocos minutos y se desvió a Cincinnati por una falla del parabrisas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Cinco bromas que puedes hacer con ChatGPT y Meta AI en el Día de los Inocentes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Díaz-Canel amenazó con responder a la operación de EEUU: “Las Fuerzas Armadas están en completa disposición combativa”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Pete Hegseth dijo que el Ejército destruyó armas de la dictadura cubana que representaban una amenaza para EEUU",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El escándalo que protagonizó una figura del MotoGP: chocó contra varios vehículos y dio positivo en el test de alcoholemia",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Sigue la búsqueda en Ferrari para elegir al nuevo jefe de equipo en la F1: la \"solución interna\" para evitar una contratación millonaria",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Dos peatones muertos y uno herido tras un atropello seguido de fuga en el sur de Los Ángeles",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Revelaron que Estados Unidos se enteró del programa de drones de Cuba a través de fuentes de inteligencia en Venezuela",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El mensaje de Donald Trump tras los ataques contra el régimen castrista: “EEUU está listo para ayudar a Cuba a ser libre”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "11 momentos clave de la campaña de presión contra la dictadura de Cuba",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Los últimos días de 2026 tendrán grandes cambios climáticos en el AMBA: cómo estará el tiempo para Año Nuevo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Ejercicios de piernas para ganar masa muscular en las pantorrillas: cuáles son los dos más efectivos",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La FAA restringe vuelos en la región aérea de La Habana tras la ofensiva contra objetivos militares cubanos",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El caso Maradona y la doble vara en el derecho penal",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Terminar con la dictadura cubana es liberar a las Américas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Marco Rubio defendió la operación militar en Cuba y acusó al régimen de amenazar la seguridad nacional de Estados Unidos",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El sangriento origen de los santos inocentes y cómo una masacre de niños menores de dos años se convirtió en un día para hacer bromas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Fue el “jugador N°27” de Argentina en el título de Qatar 2022, pero lleva casi cuatro años sin jugar y otra vez quedaría libre",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El Gobierno encara la última semana de 2026 y se prepara para un enero electoral",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Joan Manuel Serrat (83): “Los mayores no son gilipollas, no son necesariamente tontos, me mosquea el maltrato que les dan”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Demichelis, íntimo: el emotivo regalo de su madre antes de morir y la “masterclass” de España a Argentina en el Mundial",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Dichos de Trump sobre Cuba reavivan acusaciones de la Guerra Fría contra grupos de derechos civiles",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "De captura en Venezuela a intervención en Cuba: Trump cierra 2026 como un año de ataques",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Congreso señala a Trump tras ataque a Cuba; demócratas pondrán freno a su temeraria política exterior",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "De la Bahía de Cochinos al ataque de Trump: los sucesos históricos para entender el conflicto entre EU y Cuba",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "EEUU ataca Cuba, en una escalada que deriva en una ruptura diplomática",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Expertos cuestionan las acusaciones de Trump sobre presuntos drones cubanos letales",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Trump dice que Estados Unidos está preparado para tomar medidas adicionales y que Cuba “será libre”",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Voice of America, desmantelado por Trump, convoca a sus reporteros para cubrir los ataques de EE.UU. en Cuba",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Demócratas vs Trump: Kamala Harris y Zohran Mamdami critican ataque militar de EU contra Cuba",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Trump criticó a Macron por cuestionar el ataque a Cuba y le pidió que se ocupe de la crisis política en Francia",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Trump anunció una nueva causa judicial contra Maduro en Miami que se sumará al proceso por narcotráfico en Nueva York",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Qué dicen los expertos sobre la supuesta amenaza de los drones de Cuba a EE.UU. (y cuál es la capacidad militar de la isla)",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Por qué es tan significativo el ataque de EE.UU. a Cuba más allá de los objetivos militares",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Estados Unidos ataca Cuba: qué pasó y cómo reaccionó el mundo",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Este fue el papel de Marco Rubio antes de que Trump ordenara los ataques contra instalaciones militares en Cuba",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "El que avisa no traiciona, Trump II y la dictadura cubana",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "“Aquí no se rinde nadie”: Díaz-Canel responde a Trump tras el bombardeo y rechaza negociar bajo amenazas de EU",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "\"Un disparo de advertencia\": cómo fue la decisión de Trump de atacar Cuba y qué podría pasar después",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "\"Llegaron los Estados Unidos (...) Yo me sentía como en una película\": los testimonios de los cubanos que presenciaron el ataque estadounidense en La Habana",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Ataque de Trump contra Cuba: entre la cautela del Gobierno alemán y las duras críticas en Alemania",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Por qué EE.UU atacó a Cuba y otras preguntas sobre la operación militar en la isla",
+   "titulo": "Mongolia entroniza a un niño de 11 años como su nuevo líder espiritual",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -1560,167 +360,177 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Las imágenes de la destrucción causada por el bombardeo de EE.UU. en Cuba",
+   "titulo": "Las explicaciones de Trump profundizan la confusión sobre los próximos pasos en Cuba",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Donald Trump: Cuba había creado una \"amenaza mortal\" que Estados Unidos no podía tolerar",
+   "titulo": "Trump advierte de una invasión china a Taiwán",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Compromís tacha a Feijóo de \"cobarde\" por no condenar expresamente el ataque de Trump a Cuba",
+   "titulo": "¿Por qué ahora Cuba?",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "US Hits Cuba With ‘Precision Strike’ in Dramatic Escalation",
+   "titulo": "\"Investigación 18\": Gobierno busca desenmascarar a críticos anónimos en línea de las medidas de inmigración de Trump",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Donald Trump advirtió a Cuba que si responde a la operación militar sufrirá un “ataque devastador, abrumador y paralizante”",
+   "titulo": "Trump recibe a los líderes del Escudo de las Américas en Florida tras la operación militar de EEUU contra objetivos militares en Cuba",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump revira a Sheinbaum por postura sobre Cuba",
+   "titulo": "Donald Trump podría detener el calentamiento global",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "“Si toman represalias, se encontrarán con una fuerza que nunca han visto”: Trump habla sobre el ataque contra Cuba",
+   "titulo": "Por primera vez en décadas, las adopciones extranjeras de niños surcoreanos llegan a cero",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "“Cuba permitió ser usado como base de espionaje”, afirma Trump",
+   "titulo": "Ataque de Trump a Cuba pone a prueba la relación de México con Estados Unidos",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump defiende el ataque a Cuba por razones estratégicas; \"esto no se acaba aquí\", amaga",
+   "titulo": "Habemus canem: El Vaticano confirma que un chow chow forma parte del hogar del papa León",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump le respondió a Sheinbaum por su postura sobre Cuba: “Debería ocuparse de los cárteles”",
+   "titulo": "Una niña palestina de 10 años muere baleada en Gaza y otras noticias de Oriente Medio",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "See How Trump’s Policies Are Remaking Global Business Ties",
+   "titulo": "El Kremlin asegura que Trump no notificó a Putin de sus planes para lanzar un ataque contra Cuba",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump dice que Cuba creó una 'amenaza mortal' que EU no podía tolerar; no consultó al Congreso: líder demócrata",
+   "titulo": "Trump says Cuba posed ‘direct threat to our homeland’ after U.S. attacks island",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Investor risk aversion flares after US attacks on Cuba",
+   "titulo": "Mientras Trump ataca Cuba, ¿está enviando también un mensaje a China sobre Taiwán?",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Cuba rompe relación con EU y amenaza a Trump: ‘Responderemos con fuerza a cualquier agresión’",
+   "titulo": "Elecciones en Ecuador 2025",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Al grito de \"¡Trump!\" y \"Libertad\", los cubanos en Miami celebran el \"ataque de precisión\" de EE.UU",
+   "titulo": "Rusia y Ucrania intercambiarán 700 prisioneros mientras Kiev se prepara para gran ataque de misiles",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Por qué EE.UU. atacó a Cuba ahora y otras 3 preguntas clave sobre la operación militar contra la isla",
+   "titulo": "Espectáculos",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Jensen Huang obligó a Washington a tomarse en serio el asunto de China. Ahora llegan las consecuencias",
+   "titulo": "Trump afirma que Cuba está “a punto del colapso”",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump anuncia un ataque de Estados Unidos contra Cuba y amenaza con una ofensiva mayor",
+   "titulo": "Taiwán rechaza los comentarios reiterados de Trump sobre que la isla es parte de China",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Donald Trump arranca ofensiva contra Cuba: Confirma ataque de precisión a base militar de La Habana",
+   "titulo": "El Reino Unido \"no puede apoyar\" la ofensiva de Trump en Cuba, dice el ministro de Exteriores",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "\"Lo que ningún presidente hizo, lo está haciendo Trump\": el exilio cubano en Miami celebra el ataque de EE.UU. pese a la incertidumbre sobre lo que viene",
+   "titulo": "China sostiene que los ataques a Cuba podrían \"socavar\" la paz en América Latina y el Caribe",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Mongolia entroniza a un niño de 11 años como su nuevo líder espiritual",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Ataque de EE. UU. a Cuba: ¿presión para negociar o paso hacia un cambio de régimen en La Habana?",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Las explicaciones de Trump profundizan la confusión sobre los próximos pasos en Cuba",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Trump advierte de una invasión china a Taiwán",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "¿Por qué ahora Cuba?",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "\"Investigación 18\": Gobierno busca desenmascarar a críticos anónimos en línea de las medidas de inmigración de Trump",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Trump recibe a los líderes del Escudo de las Américas en Florida tras la operación militar de EEUU contra objetivos militares en Cuba",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Donald Trump podría detener el calentamiento global",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Por primera vez en décadas, las adopciones extranjeras de niños surcoreanos llegan a cero",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "¿Le está dando Trump a China una excusa para invadir Taiwán con su ataque a Cuba?",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "El mundo del futbol mexicano se une a la pena de Julián Quiñones por el fallecimiento de su esposa",
+   "titulo": "3 posibles respuestas de Cuba al ataque de EE.UU.",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Trump anunció una nueva causa judicial contra Maduro en Miami que se sumará al proceso por narcotráfico en Nueva York",
+   "titulo": "Trump, bajo presión: crecen las dudas sobre los motivos del ataque a Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "De Vargas Llosa a Saramago: el largo adiós de los intelectuales de la Revolución Cubana",
+   "titulo": "La “reina del narco” tenía celulares, muebles y privilegios en una cárcel uruguaya con ayuda de su directora",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Cientos de cubanos se manifestaron este lunes en un acto convocado por el gobierno",
+   "titulo": "La UE expresa su preocupación por el ataque a Cuba, en una declaración sin Eslovaquia",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "“Es el mejor de la historia con mucha diferencia”: el discurso del representante de Cristiano Ronaldo que generó controversia",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "EE. UU. ataca Cuba: ¿qué hay detrás de la ofensiva de Trump y qué puede pasar ahora?",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Por qué puede activarse una Alerta Amber entre padres tras caso Rubén Albarrán",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Reunión de emergencia en la ONU por la operación militar de Estados Unidos en Cuba",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Abelardo de la Espriella respaldó nuevamente el operativo de EE. UU. contra las instalaciones militares del régimen cubano: “La neutralidad frente a la tiranía es complicidad”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "\"Llegaron los Estados Unidos (...) Yo me sentía como en una película\": los testimonios de los cubanos que presenciaron el ataque estadounidense en La Habana",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Trump dice que están hablando con La Habana mientras Cuba anuncia el fin de las relaciones diplomáticas",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "“Lo que ningún presidente hizo, lo está haciendo Trump”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Ataque de Trump contra Cuba: entre la cautela del Gobierno alemán y las duras críticas en Alemania",
+   "titulo": "Imágenes satelitales revelaron la magnitud de los daños del ataque de EEUU contra una instalación militar en La Habana",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1730,744 +540,319 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Estuvo en el radar de Boca, fue verdugo de River, jugó dos Mundiales y será el nuevo arquero del Inter Miami de Lionel Messi",
+   "titulo": "Marco Rubio, figura central en el ataque de Estados Unidos contra Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Messi se convirtió en propietario de un nuevo club en Europa: “¡Bienvenido, Leo!\"",
+   "titulo": "El Consejo de Seguridad de la ONU celebra este martes una sesión sobre los ataques de EE.UU. a Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Marco Rubio exigió el inicio de un cambio político en Cuba tras la operación en La Habana: “El proceso debe comenzar”",
+   "titulo": "Creía que sus arterias habían desaparecido y empezó a matar para beber la sangre de sus víctimas: los delirios de un asesino en serie",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Sheinbaum habló por teléfono con el dictador Díaz Canel y el secretario general de la ONU tras respuesta de Trump sobre Cuba",
+   "titulo": "Una boda civil de 20 minutos y tres hijos en cuatro años: el gran amor que un accidente náutico le arrebató a la “Princesa rebelde”",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Cuba: \"En Cuba siempre se decía que algún día iba a pasar algo... Y pasó\"",
+   "titulo": "¿Le está dando Trump a China una excusa para invadir Taiwán con su ataque a Cuba?",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Las imágenes de la destrucción causada por el bombardeo de EE.UU. en Cuba",
+   "titulo": "3 posibles respuestas de Cuba al ataque de EE.UU.",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Rusia y China solicitan una reunión de emergencia del Consejo de Seguridad por los ataques de EEUU contra Cuba",
+   "titulo": "Trump, bajo presión: crecen las dudas sobre los motivos del ataque a Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "“No hemos terminado”: Trump advierte de posibles nuevos ataques",
+   "titulo": "La “reina del narco” tenía celulares, muebles y privilegios en una cárcel uruguaya con ayuda de su directora",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "El boxeador Naoya Inoue va por el récord mundialista de Julio César Chávez que permanece intacto por tres décadas",
+   "titulo": "La UE expresa su preocupación por el ataque a Cuba, en una declaración sin Eslovaquia",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Brasil condena en los términos \"más enérgicos\" los ataques militares de EE.UU. contra Cuba",
+   "titulo": "Los 5 ejercicios que realiza Karen Gillan, protagonista de \"Jumanji\" y \"Guardianes de la Galaxia\", para fortalecer el tren inferior",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Un congresista de Florida habló sobre los ataques a objetivos militares en Cuba: “Es posible que haya más si no hay un cambio real\"",
+   "titulo": "Lalis anunció que radicará una queja disciplinaria contra Paola Holguín por foto con Ron Defensor en el Día de los Inocentes",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Arqueólogos cartografiaron una ciudad sumergida de la Edad del Bronce en el Mediterráneo",
+   "titulo": "Imágenes satelitales revelaron la magnitud de los daños del ataque de EEUU contra una instalación militar en La Habana",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Ni WhatsApp ni Telegram en Cuba: la aplicación que permite enviar mensajes sin internet",
+   "titulo": "Alemania busca a seis desaparecidos tras el derrumbe de un edificio en Leverkusen",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Villa Vals, la casa escondida dentro de los Alpes suizos a la que se llega por debajo de la tierra",
+   "titulo": "Ataque de EE. UU. a Cuba: ¿presión para negociar o paso hacia un cambio de régimen en La Habana?",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Cuba anuncia la ruptura de relaciones diplomáticas con EE.UU.",
+   "titulo": "Marco Rubio, figura central en el ataque de Estados Unidos contra Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Los cubanos exiliados en España celebran con cautela la intervención estadounidense: “Es la única esperanza que nos han dejado”",
+   "titulo": "El Consejo de Seguridad de la ONU celebra este martes una sesión sobre los ataques de EE.UU. a Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "La ONU “perdió su capacidad” para garantizar el diálogo y la paz: Sheinbaum tras operación de EEUU en Cuba",
+   "titulo": "Creía que sus arterias habían desaparecido y empezó a matar para beber la sangre de sus víctimas: los delirios de un asesino en serie",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Trump le respondió a Sheinbaum por su postura sobre Cuba: “Debería ocuparse de los cárteles”",
+   "titulo": "Una boda civil de 20 minutos y tres hijos en cuatro años: el gran amor que un accidente náutico le arrebató a la “Princesa rebelde”",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Los cielos de Cuba quedaron vacíos: qué aerolíneas cancelaron vuelos tras el ataque de EEUU",
+   "titulo": "“Continuidad vs pasado”: la consigna que imagina el Gobierno y el calendario para activar la campaña",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "El extraño caso del futbolista que usa guantes de arquero para jugar y se volvió viral",
+   "titulo": "¿Le está dando Trump a China una excusa para invadir Taiwán con su ataque a Cuba?",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Aterriza en España All’Antico Vinaio, la cadena de bocadillos italianos que forma colas en Florencia: sus primeros destinos serán Madrid y Barcelona",
+   "titulo": "3 posibles respuestas de Cuba al ataque de EE.UU.",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Musetti, sobre su duelo ante Alcaraz en el Six Kings Slam: “Ha demostrado que fue el mejor jugador de los últimos meses”",
+   "titulo": "Trump, bajo presión: crecen las dudas sobre los motivos del ataque a Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Memorias de Biden, el nuevo fascismo según Naomi Klein y un texto inédito de Eco: los libros de no ficción que marcarán 2027",
+   "titulo": "La “reina del narco” tenía celulares, muebles y privilegios en una cárcel uruguaya con ayuda de su directora",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Congresistas de EE.UU. cargan contra Trump por el ataque en Cuba sin contar con el aval del Congreso",
+   "titulo": "La UE expresa su preocupación por el ataque a Cuba, en una declaración sin Eslovaquia",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "¿Hay otra opción que no sea esta para democratizar Cuba?",
+   "titulo": "Los 5 ejercicios que realiza Karen Gillan, protagonista de \"Jumanji\" y \"Guardianes de la Galaxia\", para fortalecer el tren inferior",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "La televisión estatal cubana confirma el ataque de EE.UU.",
+   "titulo": "Lalis anunció que radicará una queja disciplinaria contra Paola Holguín por foto con Ron Defensor en el Día de los Inocentes",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Air Europa cancela sus vuelos entre Madrid y La Habana de este lunes y martes",
+   "titulo": "Imágenes satelitales revelaron la magnitud de los daños del ataque de EEUU contra una instalación militar en La Habana",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "El Gobierno de Ayuso ve la intervención militar en Cuba como una acción “en defensa de la seguridad nacional de Estados Unidos”",
+   "titulo": "Alemania busca a seis desaparecidos tras el derrumbe de un edificio en Leverkusen",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Alberto Núñez Feijóo pide “respeto” al Derecho Internacional tras la operación militar de EEUU en Cuba y defiende una “transición pacífica”",
+   "titulo": "Ataque de EE. UU. a Cuba: ¿presión para negociar o paso hacia un cambio de régimen en La Habana?",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Alemania cree que el ataque de EE.UU. a Cuba no está justificado y Macron espera \"contención\" de Washington",
+   "titulo": "Marco Rubio, figura central en el ataque de Estados Unidos contra Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "68 años de dictadura y una misión decisiva en La Habana: qué hay detrás del operativo de Estados Unidos en Cuba",
+   "titulo": "El Consejo de Seguridad de la ONU celebra este martes una sesión sobre los ataques de EE.UU. a Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Sheinbaum rechaza la operación militar de EEUU contra objetivos militares en Cuba",
+   "titulo": "Creía que sus arterias habían desaparecido y empezó a matar para beber la sangre de sus víctimas: los delirios de un asesino en serie",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "\"¡Cuba Libre!\": diáspora cubana en Miami celebra y agradece el ataque de Trump a la isla",
+   "titulo": "Una boda civil de 20 minutos y tres hijos en cuatro años: el gran amor que un accidente náutico le arrebató a la “Princesa rebelde”",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "La razón por la que Liverpool perdió su título de Patrimonio Mundial",
+   "titulo": "“Continuidad vs pasado”: la consigna que imagina el Gobierno y el calendario para activar la campaña",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Gustavo Petro invitó a jóvenes a realizar un “plantón bailable” para rechazar los ataques de Estados Unidos contra el régimen cubano en La Habana: “Rechazo firme”",
+   "titulo": "River Plate abre otra etapa de venta de entradas para el esperado amistoso ante el Inter Miami de Lionel Messi en el Monumental",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Lo apodaron el “nuevo Messi”, pero una extraña lesión lo dejó al borde del retiro: después de 1.400 días volvió a entrenar en un club",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "River Plate abre otra etapa de venta de entradas para el esperado amistoso ante el Inter Miami de Lionel Messi en el Monumental",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Lo apodaron el “nuevo Messi”, pero una extraña lesión lo dejó al borde del retiro: después de 1.400 días volvió a entrenar en un club",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Los 5 ejercicios que realiza Karen Gillan, protagonista de \"Jumanji\" y \"Guardianes de la Galaxia\", para fortalecer el tren inferior",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Tiene 87 años, fue número 1 del mundo y sigue ganando torneos: “Sin el tenis no puedo vivir”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Creía que sus arterias habían desaparecido y empezó a matar para beber la sangre de sus víctimas: los delirios de un asesino en serie",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "“Continuidad vs pasado”: la consigna que imagina el Gobierno y el calendario para activar la campaña",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "River Plate abre otra etapa de venta de entradas para el esperado amistoso ante el Inter Miami de Lionel Messi en el Monumental",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Lo apodaron el “nuevo Messi”, pero una extraña lesión lo dejó al borde del retiro: después de 1.400 días volvió a entrenar en un club",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Los 5 ejercicios que realiza Karen Gillan, protagonista de \"Jumanji\" y \"Guardianes de la Galaxia\", para fortalecer el tren inferior",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Tiene 87 años, fue número 1 del mundo y sigue ganando torneos: “Sin el tenis no puedo vivir”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Creía que sus arterias habían desaparecido y empezó a matar para beber la sangre de sus víctimas: los delirios de un asesino en serie",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "“Continuidad vs pasado”: la consigna que imagina el Gobierno y el calendario para activar la campaña",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "¿Le está dando Trump a China una excusa para invadir Taiwán con su ataque a Cuba?",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Cuáles son las películas más exitosas de la historia: el ranking de las 10 que más recaudaron en taquilla",
+   "titulo": "3 posibles respuestas de Cuba al ataque de EE.UU.",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Así reaccionaron los políticos colombianos al ataque de EE. UU. contra instalaciones del régimen cubano en La Habana: “Merecen esta esperanza”",
+   "titulo": "Trump, bajo presión: crecen las dudas sobre los motivos del ataque a Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Miguel Díaz-Canel: \"Las FAR, listas para repeler cualquier agresión\"",
+   "titulo": "La “reina del narco” tenía celulares, muebles y privilegios en una cárcel uruguaya con ayuda de su directora",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Cinco bromas que puedes hacer con ChatGPT y Meta AI en el Día de los Inocentes",
+   "titulo": "La UE expresa su preocupación por el ataque a Cuba, en una declaración sin Eslovaquia",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "La dictadura cubana detuvo al opositor Manuel Cuesta Morúa después del operativo de EEUU en La Habana",
+   "titulo": "Los 5 ejercicios que realiza Karen Gillan, protagonista de \"Jumanji\" y \"Guardianes de la Galaxia\", para fortalecer el tren inferior",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Jensen Huang obligó a Washington a tomarse en serio el asunto de China. Ahora llegan las consecuencias",
+   "titulo": "Lalis anunció que radicará una queja disciplinaria contra Paola Holguín por foto con Ron Defensor en el Día de los Inocentes",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "El escándalo que protagonizó una figura del MotoGP: chocó contra varios vehículos y dio positivo en el test de alcoholemia",
+   "titulo": "Imágenes satelitales revelaron la magnitud de los daños del ataque de EEUU contra una instalación militar en La Habana",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Ortografía y redacción: últimos acontecimientos entre Estados Unidos y Cuba, claves de redacción",
+   "titulo": "Alemania busca a seis desaparecidos tras el derrumbe de un edificio en Leverkusen",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "\"Llegaron los EE.UU.\": testigos del ataque en La Habana",
+   "titulo": "Ataque de EE. UU. a Cuba: ¿presión para negociar o paso hacia un cambio de régimen en La Habana?",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Sigue la búsqueda en Ferrari para elegir al nuevo jefe de equipo en la F1: la \"solución interna\" para evitar una contratación millonaria",
+   "titulo": "Marco Rubio, figura central en el ataque de Estados Unidos contra Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "El mundo y la brújula moral extraviada (I), escribe José Narro Robles",
+   "titulo": "El Consejo de Seguridad de la ONU celebra este martes una sesión sobre los ataques de EE.UU. a Cuba",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "EE.UU. ataca instalaciones militares cubanas en una ofensiva «limitada» en La Habana",
+   "titulo": "Creía que sus arterias habían desaparecido y empezó a matar para beber la sangre de sus víctimas: los delirios de un asesino en serie",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Cuba dice estar lista para repeler una \"agresión\" tras el ataque de EEUU que causó un herido",
+   "titulo": "Una boda civil de 20 minutos y tres hijos en cuatro años: el gran amor que un accidente náutico le arrebató a la “Princesa rebelde”",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "China quedó a un paso de superar a Brasil como principal socio comercial de la Argentina",
+   "titulo": "“Continuidad vs pasado”: la consigna que imagina el Gobierno y el calendario para activar la campaña",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Petro criticó la operación de EEUU contra objetivos militares del régimen de Cuba: “Ha sido roto el derecho internacional”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "\"Esta agresión viola el derecho internacional\": el gobierno de Cuba condena el ataque de Estados Unidos contra la isla",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Rusia, Irán y China defienden a la dictadura cubana tras el ataque de EEUU: “Es una agresión no provocada”",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Análisis de la BBC: \"El ataque de EE.UU. contra Cuba no tiene precedentes desde el momento más álgido de la Guerra Fría\"",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Terminar con la dictadura cubana es liberar a las Américas",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Los cristianos libaneses y su indefensión desde 1982",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Demichelis, íntimo: el emotivo regalo de su madre antes de morir y la “masterclass” de España a Argentina en el Mundial",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Para el pago de enero, el Gobierno descarta utilizar el swap con China y también otros USD 300 millones que llegan este lunes",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Boca encamina la salida de una joven promesa hacia el fútbol de Chile",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "“Era mi sueño que él me leyera”: la emoción de la niña que le escribió a Messi para que ayude a los evacuados en Corrientes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Kylian Mbappé reveló el consejo que le dio Cristiano Ronaldo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Denuncian que el régimen cubano presionó a trabajadores y estudiantes para asistir a la marcha del dictador Díaz-Canel",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Trump anunció una nueva causa judicial contra Maduro en Miami que se sumará al proceso por narcotráfico en Nueva York",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "De Vargas Llosa a Saramago: el largo adiós de los intelectuales de la Revolución Cubana",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Murió Ana Gabriela Amato, esposa de Julián Quiñones",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Cómo la Fórmula 1 de los años 90 fue la base de escenas clave en la nueva serie de Harry Potter",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Joe Russo explica la escena poscréditos de ‘Avengers: Doomsday’ y adelanta detalles de ‘Scret Wars’",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Aseguran que Elon Musk podría convertirse en propietario del Manchester United: el titánico proyecto que tendría que afrontar",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "“Es el mejor de la historia con mucha diferencia”: el discurso del representante de Cristiano Ronaldo que generó controversia",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El apodo que marcó a Felicitas Alvite: por qué le dicen “La Toretto” y qué reveló el fallo por la muerte de Walter Armand",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Un jugador de Lanús jugó un torneo de barrio por dinero en sus vacaciones y casi se lesiona: su respuesta a las críticas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Los cineastas Russo descifran los misterios de 'Avengers: Doomsday'",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Lady Gaga y Bruno Mars compartirían un solo Premio Oscar si su canción para ‘El diablo viste a la moda 2’ resulta ganadora",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Mate, reposera y sol: la foto que compartió Messi de sus vacaciones en Funes a horas de convertirse en propietario de un nuevo club",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Al Qadsiah envía condolencias a Julián Quiñones por fallecimiento de su esposa",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "\"Un giro inesperado\": director de ’Avengers: Doomsday’ explica escena postcréditos y qué significa",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Reunión de emergencia en la ONU por la operación militar de Estados Unidos en Cuba",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Robert Downey Jr. confiesa el problema que tenía con Gwyneth Paltrow en ‘Iron Man’: “Me enfadé muchísimo”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "- ESPN México",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Cristiano Ronaldo: gol 1,000, mejor que mi primera Champions o Balón de Oro",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El video en el que La Roca Johnson se declaró hincha de Boca Juniors: la “confusión” que había vivido hace ocho años",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "The 2026 Awards Show Nobody Asked For",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Qué revelaron las autopsias de los mellizos de un mes asesinados por su padre en Misiones",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Revelaron cuáles fueron los dos problemas que afectaron a Colapinto y Alpine durante 2026 en la Fórmula 1",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Estuvo en el radar de Boca, fue verdugo de River, jugó dos Mundiales y será el nuevo arquero del Inter Miami de Lionel Messi",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Boca Juniors avanzó en las negociaciones para incorporar a un jugador del fútbol francés: “Está cada vez más cerca”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Preocupación por El Niño: cuáles son las ciudades que permanecen en alerta de evacuación por las fuertes crecidas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Messi se convirtió en propietario de un nuevo club en Europa: “¡Bienvenido, Leo!\"",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Kit Harington habla sobre la controversia de J.K. Rowling por sus declaraciones sobre la comunidad trans: “Tengo mis propias opiniones”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Rafecas quedó a cargo de la denuncia contra Maduro y Delcy Rodríguez por tormentos contra Germán Giuliani",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El polémico premio que ganó Cristiano Ronaldo y su llamativa reflexión sobre su retiro y el de Lionel Messi",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "\"Era un ser humano hermoso\": Barbara Eden se quiebra al hablar de la muerte de su único hijo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "En medio de la guerra con Rusia, Ucrania traslada en secreto 783 obras de museo al Louvre y a instituciones de Lituania e Islandia",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La inesperada oferta que recibió Mauro Icardi para volver a jugar: “El club hace un esfuerzo grande”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "OnlyFans a los 72 años: el fenómeno de los adultos mayores que ganan hasta 12.000 dólares al mes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Matías Orozco, la revelación de la Selección tras el Mundial: de dónde salió y cómo llega a 2027",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Epic Games lleva ‘El Señor de los Anillos’ a Fortnite con cuatro personajes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Mbappé fue elegido mejor jugador del año en los Globe Soccer Awards",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Sebastián Coates y lo difícil de elegir los finales",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La pasión por la música y el mensaje que su mamá nunca recibió: la historia de Walter Armand, la víctima de “La Toretto”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Predicciones Arriesgadas del Futbol Internacional para 2027",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Un congresista de Florida habló sobre los ataques a objetivos militares en Cuba: “Es posible que haya más si no hay un cambio real\"",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Arqueólogos cartografiaron una ciudad sumergida de la Edad del Bronce en el Mediterráneo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Qué hacer para que no aparezcan cucarachas en tu casa con las altas temperaturas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La razón por la que Leonardo DiCaprio no quería protagonizar Titanic, según James Cameron",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "\"Tenía entusiasmo y energía\": Juan Cruz Mallía comentó sus sensaciones de volver a las canchas, luego de su lesión en Los Pumas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Messi mandará donaciones a afectados por inundaciones en Argentina tras carta de una niña",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Ni WhatsApp ni Telegram en Cuba: la aplicación que permite enviar mensajes sin internet",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Comienza la cuenta regresiva para la renovación del Tribunal Supremo de Justicia de Venezuela",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El balance que dejó El Niño hasta ahora en Chile: récord en tornados, lluvias y aluviones",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Impacto en la Fórmula 1: los dos Grandes Premios que podrían cambiar de fecha tras el anuncio del calendario 2027",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Silvio Rodriguez denunció la operación militar de EEUU en Cuba: \"Quieren exterminarnos como pueblo\"",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La actividad económica en CABA cayó por tercer trimestre consecutivo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Venezuela: señalan crisis de capital humano en la Corporación Eléctrica por salida de 20 mil trabajadores",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Jet privado bajó sin autorización y casi choca con un avión de Delta con 111 personas sobre Kansas: la FAA investiga el incidente",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El extraño caso del futbolista que usa guantes de arquero para jugar y se volvió viral",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Emma Watson fuera del cine: estudios, escritura y vida privada",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Chile: presión a Anglo American para reparar a los agricultores afectados por la contaminación del río Mapocho",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Memorias de Biden, el nuevo fascismo según Naomi Klein y un texto inédito de Eco: los libros de no ficción que marcarán 2027",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Receta de papas rellenas con queso crema y romero, rápida y fácil",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Murió Marlin \"Boots\" Southerland, actor de 'Yellowstone'",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Quiénes son las hermanas prófugas de la \"banda del peaje\" y qué roles cumplían en la logística narco",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "¿Hay otra opción que no sea esta para democratizar Cuba?",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La contundente frase de un directivo de Fiorentina sobre el futuro de Franco Mastantuono en medio de las charlas con el Real Madrid",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Así fue el 2026 de Enzo Fernández: irregularidad y cambio de aires",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Seis personas fueron baleadas en un templo sij de California: la policía busca sospechosos",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El emblema del hockey argentino Carlos Retegui confirmó que tiene cáncer: “Quiero transitar este proceso con amor, esperanza y gratitud”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Así se vivió la operación militar de Estados Unidos en La Habana: “Esos no son truenos”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Un vuelo de United Express descendió más de 6.000 metros en pocos minutos y se desvió a Cincinnati por una falla del parabrisas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Cinco bromas que puedes hacer con ChatGPT y Meta AI en el Día de los Inocentes",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Díaz-Canel amenazó con responder a la operación de EEUU: “Las Fuerzas Armadas están en completa disposición combativa”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Pete Hegseth dijo que el Ejército destruyó armas de la dictadura cubana que representaban una amenaza para EEUU",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El escándalo que protagonizó una figura del MotoGP: chocó contra varios vehículos y dio positivo en el test de alcoholemia",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Sigue la búsqueda en Ferrari para elegir al nuevo jefe de equipo en la F1: la \"solución interna\" para evitar una contratación millonaria",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Dos peatones muertos y uno herido tras un atropello seguido de fuga en el sur de Los Ángeles",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Revelaron que Estados Unidos se enteró del programa de drones de Cuba a través de fuentes de inteligencia en Venezuela",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El mensaje de Donald Trump tras los ataques contra el régimen castrista: “EEUU está listo para ayudar a Cuba a ser libre”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "11 momentos clave de la campaña de presión contra la dictadura de Cuba",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Los últimos días de 2026 tendrán grandes cambios climáticos en el AMBA: cómo estará el tiempo para Año Nuevo",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Ejercicios de piernas para ganar masa muscular en las pantorrillas: cuáles son los dos más efectivos",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "La FAA restringe vuelos en la región aérea de La Habana tras la ofensiva contra objetivos militares cubanos",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El caso Maradona y la doble vara en el derecho penal",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Terminar con la dictadura cubana es liberar a las Américas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Marco Rubio defendió la operación militar en Cuba y acusó al régimen de amenazar la seguridad nacional de Estados Unidos",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El sangriento origen de los santos inocentes y cómo una masacre de niños menores de dos años se convirtió en un día para hacer bromas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Fue el “jugador N°27” de Argentina en el título de Qatar 2022, pero lleva casi cuatro años sin jugar y otra vez quedaría libre",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "El Gobierno encara la última semana de 2026 y se prepara para un enero electoral",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Joan Manuel Serrat (83): “Los mayores no son gilipollas, no son necesariamente tontos, me mosquea el maltrato que les dan”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Demichelis, íntimo: el emotivo regalo de su madre antes de morir y la “masterclass” de España a Argentina en el Mundial",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   }
  ],
  "rechazadas_repeticion_ayer": []
