@@ -58,6 +58,47 @@ jobs:
       - name: Refrescar universo.json de Tus 10 (Yahoo/Stooq, sin llave)
         run: python3 .github/scripts/producir-universo.py
 
+      # COMMIT PROPIO DE MERCADOS (29 dic 2026, RSI del Termómetro):
+      # hasta hoy el refresco de mercados — incluido el Termómetro
+      # Fed de doble cotización — solo salía en el commit FINAL, y
+      # cualquier paso posterior que muriera (datos abiertos lleva
+      # fallando y la corrida entera con él) dejaba el commit fuera:
+      # el 29 dic el 429 momentáneo de Kalshi de las 06:46 nunca se
+      # curó solo porque el refresco de cada 10 minutos refrescaba
+      # bien pero jamás publicaba. Desde hoy los JSON de mercados se
+      # commitean AQUÍ, en su propio paso contenido y en worktree
+      # aparte (patrón del commit propio de En Vivo, mismo día):
+      # la segunda lectura que cura un 429 momentáneo ya existe —
+      # es ESTA corrida, cada 10 minutos — y ahora sí publica.
+      - name: Commit propio de mercados (sin rehén de la cadena)
+        if: always()
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          RUTAS_PROPIAS="mercado.json tickers.json termometros.json termometro.json universo.json .github/universo-salud.json previa-hoy.json .github/heroe-salud.json"
+          mkdir -p /tmp/mercados-propios/.github
+          for f in $RUTAS_PROPIAS; do
+            if [ -f "$f" ]; then cp "$f" "/tmp/mercados-propios/$f"; fi
+          done
+          for ciclo in 1 2 3; do
+            git fetch origin main
+            git worktree remove --force /tmp/mercados-wt 2>/dev/null || true
+            rm -rf /tmp/mercados-wt
+            git worktree add /tmp/mercados-wt origin/main
+            for f in $RUTAS_PROPIAS; do
+              if [ -f "/tmp/mercados-propios/$f" ]; then cp "/tmp/mercados-propios/$f" "/tmp/mercados-wt/$f"; fi
+            done
+            if (cd /tmp/mercados-wt && git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com" && git add $RUTAS_PROPIAS && (git diff --cached --quiet || git commit -m "mercados vivos: commit propio $(date -u +%Y-%m-%dT%H:%MZ) (sin build)") && git push origin HEAD:main); then
+              echo "Mercados: commit propio confirmado en el ciclo $ciclo."
+              git worktree remove --force /tmp/mercados-wt
+              exit 0
+            fi
+            git worktree remove --force /tmp/mercados-wt 2>/dev/null || true
+            sleep 5
+          done
+          echo "::warning::Mercados: commit propio no confirmado tras 3 ciclos — la siguiente corrida (10 min) reintenta"
+
       # Datos abiertos v1 (20 dic 2026): se regeneran en la MISMA pasada
       # desde las mismas fuentes — la API nunca dice algo más nuevo ni
       # más viejo que el blog. La puerta de privacidad vive dentro del
