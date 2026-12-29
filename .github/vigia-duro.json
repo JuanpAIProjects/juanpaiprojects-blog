@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T12:32:42.721095-06:00",
+ "actualizado": "2026-12-29T13:11:53.385617-06:00",
  "hoy": "2026-12-29",
  "superficies": {
   "en-vivo": {
@@ -26,21 +26,27 @@
    "detalle": "DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Estados Unidos atacó Cuba: el espacio aéreo cerró y el petró» (2026-12-28) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: EE. UU. ataca Cuba, cierra su espacio » (2026-12-28) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El S&P 500 cerró -0.16% a 7,418.97: el golpe a Cuba se cobró» (2026-12-28) no trae hora de publicación — el lector no puede verificar que"
   },
   "mi-radar": {
-   "estado": "FALLO",
-   "detalle": "radar-salud vencida: 2026-12-29 06:36 CST (>3 h sin corrida del productor)"
+   "estado": "OK",
+   "parejas": {
+    "activas": 6,
+    "con_hoy": 2,
+    "sin_novedades_hoy": [
+     "puebla::automotriz",
+     "san-pedro-cholula::mineria",
+     "puebla::ent:volkswagen",
+     "ent:volkswagen"
+    ],
+    "fuentes_sin_rendimiento": []
+   }
   },
   "workflows": {
    "estado": "OK"
   }
  },
  "fallos": [
-  "frescura-visible",
-  "mi-radar"
+  "frescura-visible"
  ],
- "acciones": [
-  "despacho de Mercados vivos por frescura-visible (HTTP 204)",
-  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
- ],
+ "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-29T06:45:54.431225-06:00",
   "hoy-en": "2026-12-29T05:40:13.310155-06:00",
