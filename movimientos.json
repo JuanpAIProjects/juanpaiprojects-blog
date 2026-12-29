@@ -1,282 +1,282 @@
 {
  "generado": "2026-12-29",
- "hora": "09:43",
+ "hora": "15:31",
  "sesion": "2026-12-29",
- "mercadosCerrados": false,
- "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-29",
+ "mercadosCerrados": true,
+ "rotulo": "Última sesión cerrada: 2026-12-29",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 48 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 49 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
    "simbolo": "BEP",
    "nombre": "Brookfield Renewable Partners Inc.",
-   "precio": 36.435,
-   "variacion_dia_pct": 5.09,
-   "volumen": 817195,
+   "precio": 37.07,
+   "variacion_dia_pct": 6.92,
+   "volumen": 4058044,
    "volumen_promedio_20d": 2036535,
-   "volumen_relativo": 0.4,
+   "volumen_relativo": 1.99,
    "sparkline": [
     36.46,
     35.9,
     34.61,
     34.67,
-    36.435
+    37.07
    ],
-   "score": 51.35,
+   "score": 41.55,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 5.09% en la sesión, con volumen de 0.4× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUDFNeXphZnpRQTU5bDZzZWpjZ0I4ZmFBT1I2S2dzc3BXcmlnbG9POEZUSk5FTEFzNkZhQi1OQUk4RUk3WnowNzJEY2x6WFlpQXJaRmlYWE11RE8tRkhrWVZqV05XT3E5UllFMWtKUWl6WUNkN3NGQy1lUEVYYlV2THNIMzZMajB6VjA1UDg3QQ?oc=5"
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Sube 6.92% en la sesión, con volumen de 2.0× su promedio de 20 días.",
+    "fuente": "marketscreener.com",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOMnBUYzNKbGNLRzRQY2x6c0x2SktnYTdBbFNmV21FWDRLR0NrMTgteVdlS2ozZ0RTLWNQSGhJWkhjOE1DMTd5aVA4bS1LSklNbEtVTFkwdzNmcUs3VTNfeGJOeTdsSWoxU3hRUzRVUm00eXhzNC0ydGpfOUFYZXZHelJMaXcydXI5LW4tSzhxR1h2ZERFNTJaWnF3VXhQUnZ3Q0JCdDFsdm1Vd2ttVzdQZG04YlFDaG5taDFPSmhuVGczWGxvUkV2cmlBUmtMcGhDUFpTUzNPdTBlQ1NoUE5NX0owcTJBZw?oc=5"
    },
    "que_hace": "Brookfield Renewable Partners Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
+   "simbolo": "BWLP",
+   "nombre": "BW LPG Limited",
+   "precio": 24.41,
+   "variacion_dia_pct": 4.32,
+   "volumen": 1646952,
+   "volumen_promedio_20d": 666450,
+   "volumen_relativo": 2.47,
+   "sparkline": [
+    23.1,
+    23.03,
+    23.26,
+    23.4,
+    24.41
+   ],
+   "score": 37.3,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.32% en la sesión, con volumen de 2.5× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSVVKdjdSVVlXaWVwUFYxckwxWU9iN2NIYU8wLVFJTjlQMzZLR0lBVzkxZ3J2RFQ1NWIxVnh5TmQ1T2t5WXpERVdpZm1Ja21sU0p1cU94MDVtMkR6RlpiaGhnQ01vNVpLQ1RFNGFLLTdJeVROT2xRT2RoQzhQOUVkN29mbXp4UkdzQTVzNWlkaHhEak1iYk5SbVF0bFBCNU5VdUYzNGV4RXNTNFdTY29tZWd3ejZnaVc3S2NkVkU1OUZDSko0a2RQTWRDMllndFNBWHpfSk03STU?oc=5"
+   },
+   "que_hace": "BW LPG Limited: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 3,
+   "simbolo": "IREN",
+   "nombre": "IREN Limited",
+   "precio": 14.12,
+   "variacion_dia_pct": 1.07,
+   "volumen": 64736067,
+   "volumen_promedio_20d": 75589475,
+   "volumen_relativo": 0.86,
+   "sparkline": [
+    12.34,
+    12.65,
+    13.74,
+    13.97,
+    14.12
+   ],
+   "score": 36.71,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 1.07% en la sesión, con volumen de 0.9× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSVVKdjdSVVlXaWVwUFYxckwxWU9iN2NIYU8wLVFJTjlQMzZLR0lBVzkxZ3J2RFQ1NWIxVnh5TmQ1T2t5WXpERVdpZm1Ja21sU0p1cU94MDVtMkR6RlpiaGhnQ01vNVpLQ1RFNGFLLTdJeVROT2xRT2RoQzhQOUVkN29mbXp4UkdzQTVzNWlkaHhEak1iYk5SbVF0bFBCNU5VdUYzNGV4RXNTNFdTY29tZWd3ejZnaVc3S2NkVkU1OUZDSko0a2RQTWRDMllndFNBWHpfSk03STU?oc=5"
+   },
+   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
+  },
+  {
+   "rango": 4,
+   "simbolo": "GRAB",
+   "nombre": "Grab Holdings Limited",
+   "precio": 2.67,
+   "variacion_dia_pct": -1.48,
+   "volumen": 54289400,
+   "volumen_promedio_20d": 66722310,
+   "volumen_relativo": 0.81,
+   "sparkline": [
+    2.71,
+    2.68,
+    2.75,
+    2.71,
+    2.67
+   ],
+   "score": 35.93,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 1.48% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSVVKdjdSVVlXaWVwUFYxckwxWU9iN2NIYU8wLVFJTjlQMzZLR0lBVzkxZ3J2RFQ1NWIxVnh5TmQ1T2t5WXpERVdpZm1Ja21sU0p1cU94MDVtMkR6RlpiaGhnQ01vNVpLQ1RFNGFLLTdJeVROT2xRT2RoQzhQOUVkN29mbXp4UkdzQTVzNWlkaHhEak1iYk5SbVF0bFBCNU5VdUYzNGV4RXNTNFdTY29tZWd3ejZnaVc3S2NkVkU1OUZDSko0a2RQTWRDMllndFNBWHpfSk03STU?oc=5"
+   },
+   "que_hace": "Grab Holdings Limited: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
    "simbolo": "BILI",
    "nombre": "Bilibili Inc.",
-   "precio": 11.83,
-   "variacion_dia_pct": -3.82,
-   "volumen": 1392313,
+   "precio": 11.64,
+   "variacion_dia_pct": -5.37,
+   "volumen": 4815263,
    "volumen_promedio_20d": 3902385,
-   "volumen_relativo": 0.36,
+   "volumen_relativo": 1.23,
    "sparkline": [
     12.92,
     13.06,
     13.39,
     12.3,
-    11.83
+    11.64
    ],
-   "score": 49.85,
+   "score": 35.59,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 3.82% en la sesión, con volumen de 0.4× su promedio de 20 días.",
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 5.37% en la sesión, con volumen de 1.2× su promedio de 20 días.",
     "fuente": "KuCoin · 28/12",
     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcUlobUNiNWJRdkJ2LTFZT2x2VlkzWXFqM2xmVGVqT0ROWXp4czFhdnNfaFAzSEV0ckpDTkhlbmFuelRzU2kzNUpmLWtCa09jSWhoWWFsSHdlS3FVNmJMOGdXZi1qSjdYakxMeFhGc0hFNk9EaXB2ekIwUUhjNFhEb19BZmt6R3VBakpuVmFLTEJ3ZHhtX1U5SlY3anVKRk43QVhj?oc=5"
    },
    "que_hace": "Bilibili Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
-   "simbolo": "BMNR",
-   "nombre": "Bitmine Immersion Technologies, Inc.",
-   "precio": 13.085,
-   "variacion_dia_pct": -1.54,
-   "volumen": 8385848,
-   "volumen_promedio_20d": 39825550,
-   "volumen_relativo": 0.21,
-   "sparkline": [
-    12.73,
-    13.25,
-    13.7,
-    13.29,
-    13.085
-   ],
-   "score": 45.84,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Larson Trust Reports 7.13% Immersion Corp. Ownership | IMMR SEC Filing - Form SCHEDULE 13G/A - StockTitan",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNUXRzaUZjOVgzcmtiSmdSYllkQm1VMHlJaXVMMVo4QWdxTmRMbXlFMVJZT3RXU0lUMFB0bV95ai01c0xoUUVkamQ1bmxNWGtYVFIyRUhwMlFpS2xNRl9JLUwtejdWUHY4QjZWbkdUNGdOSGU1VEZGd21vRWdLSXlkVWg3Uzh3Zlo4RDJMWmtIaU1lX29YSG5xZE5VVDFxMGM3R2lZQlMyTk9VVWlFOFdsV0ZpdnR0UDZqOW9xbjVrY2JPMTk3VnM2dg?oc=5"
-   },
-   "que_hace": "Bitmine Immersion Technologies, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 4,
-   "simbolo": "MSTR",
-   "nombre": "Strategy Inc",
-   "precio": 62.84,
-   "variacion_dia_pct": -1.19,
-   "volumen": 8419811,
-   "volumen_promedio_20d": 38998270,
-   "volumen_relativo": 0.22,
-   "sparkline": [
-    61.51,
-    61.41,
-    65.9,
-    63.6,
-    62.84
-   ],
-   "score": 45.77,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Recortó su guía de resultados y la acción lo resintió en la sesión. Cae 1.19% en la sesión, con volumen de 0.2× su promedio de 20 días.",
-    "fuente": "TipRanks",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxORmpwSXZZQmxqemFPaEpJcFBOclNIWnEwLVZMQUlDc2lIWDhHWlE1a18zQmotYTU4Y3N2OVB1ZTJHUUpodWt6bE9acHpVSm8tbXVMTFppSEl5SU9RWVFLX25peFZOTllGRlJQMzdEcjhyMm1vLWdjR3o2NU5VTUh1dmExSHVIQ1NpMFFnLUJWdlgxLXowd2xCWjJpaVpjZDFMR3lXOGFTOWUwbnhuYWJDSEhIRDlMam1taWpkMkd5RXI2aWlRYUtwdzRDVGswMW8?oc=5"
-   },
-   "que_hace": "Empresa de software convertida en la mayor tesorería corporativa de bitcoin del mundo."
-  },
-  {
-   "rango": 5,
-   "simbolo": "JD",
-   "nombre": "JD.com, Inc.",
-   "precio": 26.715,
-   "variacion_dia_pct": -2.57,
-   "volumen": 1655884,
-   "volumen_promedio_20d": 7460530,
-   "volumen_relativo": 0.22,
-   "sparkline": [
-    26.85,
-    26.96,
-    27.32,
-    27.42,
-    26.715
-   ],
-   "score": 45.11,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 2.57% en la sesión, con volumen de 0.2× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPLVNRQTJXamVOeG5EMzJDcDczMHlUMDlCbjR6RW5yWkFnWjNyWFd0U3U2eFJPNjF3RU0tM3NQakxwWldRQWtPbllYTTVLUUZjZlpCTFQ1NFY0SDFYdnFsOE94d1dVSWhMZlJoSXZvd3dsSjFZVjhFU3YxeWJtZFdNa2duRGEzY3BwMnhING52WUJIUW82VnJxU0JhY3Foa1FNc1N6Mlp2OUdJRGpTc09OMWtBdHIxVXJna1hKaQ?oc=5"
-   },
-   "que_hace": "JD.com, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
    "rango": 6,
-   "simbolo": "OKTA",
-   "nombre": "Okta, Inc.",
-   "precio": 240.45,
-   "variacion_dia_pct": 4.1,
-   "volumen": 676525,
-   "volumen_promedio_20d": 3802565,
-   "volumen_relativo": 0.18,
+   "simbolo": "WULF",
+   "nombre": "TeraWulf Inc.",
+   "precio": 10.61,
+   "variacion_dia_pct": -1.94,
+   "volumen": 36406217,
+   "volumen_promedio_20d": 46813980,
+   "volumen_relativo": 0.78,
    "sparkline": [
-    225.95,
-    231.07,
-    230.47,
-    230.97,
-    240.45
+    9.92,
+    10.48,
+    10.68,
+    10.82,
+    10.61
    ],
-   "score": 44.21,
+   "score": 34.6,
    "listas": [
-    "day_gainers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Okta stock, Rubrik join IBD 50; no security event named - OrcaRouter",
-    "fuente": "OrcaRouter · 28/12",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPSk5BMmtoNGxTOVBjenJjbUJJZ2pHRXVYLU14b1JrbFNrZm1fOGtvakhDUnN5SGR4R1pjMDRRZXh4dXlXZTA0ajVaTGlrNWE3bWkwUHJyWHhxa2RzeXNHOGhHUEttSEhkeHZQdXVpTzR1UGs4NHp4eFpQUndhRnpBc08za2lhcWRnc19MUUJhUnI5ZDVmZFU0ekVGd0lTalREdzZZ?oc=5"
+    "texto": "TeraWulf Edges Up 0% After Closing Debt Deal - Timothy Sykes",
+    "fuente": "Timothy Sykes",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1BUnNQbFBRbWhQWF9ySXpOVU13YjcwLUhNNHhQNDYxT2poeFc1Uk42MjdmX2VNMS1SSkk5TnhvbXBuOUJZRXRUNUwzN2tDY2hUSWljejF4d3VybEk5M1U0VWxmTXgwNDJWdHFER3lYZ2l3ZDVhR3VJ?oc=5"
    },
-   "que_hace": "Okta, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "TeraWulf Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 7,
-   "simbolo": "INSW",
-   "nombre": "International Seaways, Inc.",
-   "precio": 115.4041,
-   "variacion_dia_pct": 3.63,
-   "volumen": 131155,
-   "volumen_promedio_20d": 740765,
-   "volumen_relativo": 0.18,
+   "simbolo": "S",
+   "nombre": "SentinelOne, Inc.",
+   "precio": 36.58,
+   "variacion_dia_pct": 5.02,
+   "volumen": 10079514,
+   "volumen_promedio_20d": 14012350,
+   "volumen_relativo": 0.72,
    "sparkline": [
-    107.22,
-    108.83,
-    109.31,
-    111.36,
-    115.4041
+    34.02,
+    34.32,
+    34.57,
+    34.83,
+    36.58
    ],
-   "score": 41.37,
+   "score": 32.6,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "International Seaways Officer Small Proposes 20K-Share Sale | INSW SEC Filing - Form 144 - StockTitan",
-    "fuente": "StockTitan · 28/12",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQenB3NGU1QllwelAzaHVPcEtmaHhSc3RKUl9rSEVlaDlDTFZQeVhiR25fZjFDZnpic3F3THg1UEphc182cnUyUUxLMVk1Q3FpTjRPd19TX0RQSkp1ZTMxNVUwaXhnbjUzVFBVcm9HT010dVlnUzhOQU14aHZxU05RR3VvWnR2V3VhR2piNXhtbFM5am9lWnFVdDVvZHhNOW5JbFduTg?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 5.02% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "The Manila Times",
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOR0FxUWczalVySFBiVlh0dkRKNGhheFNlS094V2ZwZkFaTm1HV0YxWkJMNnJ3amNaQi1MSXRsclRYNldkNmtYSXhfazdQbDlmZUl0QlczdFBYbTlnTjA0ZUl3UDRfUTY1MHYzczhVczlyMmo3MjhxbnhUemdkUmRuNExrWnpyRXBMUG5pRHQzd1AwaVZxVDZSd3MySG1xdnF2b1ByWndBUGFDRlhsX3JZb3VyRkRDTndNVFFQdF9KRUlOeGpZR2VtVnVwZzVNUXUtZ0N2eGxMdHRna3dESGRtRVFxbU9LTHRDZXY1aDR1UTMtRzdsZmpXa0tn0gH_AUFVX3lxTFBaRk14X21HTWdQeXl0QWVDcHdnamNzT3FHRE9CaGZsall6N1JXRjNVUHA2NUttUVNnNmpRUFNwamNNR09nYTBPMzZGOUZ4NVE2SmZrMjdLWWxVMTdzQ3hPSUZZRG5MMWh2dmNwWjZ5b2R3RG1URnUtQlpCVzZ1eFZnWGhNRDc4bVR0NkZ2QnBtYlJERXFBY2l1Tlh1SkIzMEVHRHFBajJwdEFQWFdwVkotUzBTVEtzR0xOU3ZzMDBTOUI5MEh4NnZoTDBfZVhEZWJEam8wLWxiVVB4bWh6QWJpblgtSDNYdXRHQkREOTFldEpYcno3akpTWG1mMFBwdw?oc=5"
    },
-   "que_hace": "International Seaways, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "SentinelOne, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 8,
-   "simbolo": "SITM",
-   "nombre": "SiTime Corporation",
-   "precio": 151.28,
-   "variacion_dia_pct": -4.34,
-   "volumen": 208424,
-   "volumen_promedio_20d": 1501685,
-   "volumen_relativo": 0.14,
+   "simbolo": "CHYM",
+   "nombre": "Chime Financial, Inc.",
+   "precio": 32.25,
+   "variacion_dia_pct": -4.19,
+   "volumen": 4946468,
+   "volumen_promedio_20d": 7178650,
+   "volumen_relativo": 0.69,
    "sparkline": [
-    163.0,
-    161.54,
-    158.39,
-    158.15,
-    151.28
+    33.27,
+    33.925,
+    34.005,
+    33.66,
+    32.25
    ],
-   "score": 41.05,
+   "score": 28.55,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 4.34% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Investing.com Canada",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUFdPOEVaSFZ1TXF3c1ZUZjdhQllnWnNMZWpXbWxvNkw5SGNQRVA5WUNzVWw2N1ZFRzd6c1hkbmxLUlJUQ0t4UXRPb1gzUDh5SzdnVjFmb0xyaGRlR1Uyc0tPNGJBcHFqYWNyTjgzN2lOaGdXRkgtU2wxNG1aV05VMVlBQklYeXVxLWhPbXByczNONFJyaVFjbmhlelZlODUzNklTMkpUSkVEUzY2Y2NlaWJwMzV3Mnd5RU9uc0NqT1dIUE9jaVE?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 4.19% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "StockTitan",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQT2xaRXpDZUlDN2JSMEEzenVHT2NnMGFoMGdHbTdfZENSNGVnTWRZOWtzbWl3MVRoWVREWjM4dklWbENqQ3RFS2w4RzlpeEdUQjNDa0Y3M2dTOVdLM0M0WkZHYWdlRlRwbUpDMTI4Y2hmSjFmMFU4bXd3NHluZ29GTGVQQ3FkTnVMLThiSXNmckVrQkhab24yWHZXMC1MWlRQYWJMbUFobTV3M0xUU3YwOXFLUVBkVVU?oc=5"
    },
-   "que_hace": "SiTime Corporation: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Chime Financial, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 9,
-   "simbolo": "MTSI",
-   "nombre": "MACOM Technology Solutions Holdings, Inc.",
-   "precio": 231.12,
-   "variacion_dia_pct": -3.58,
-   "volumen": 168243,
-   "volumen_promedio_20d": 1300005,
-   "volumen_relativo": 0.13,
+   "simbolo": "BLSH",
+   "nombre": "Bullish",
+   "precio": 23.97,
+   "variacion_dia_pct": -4.65,
+   "volumen": 1484733,
+   "volumen_promedio_20d": 1846135,
+   "volumen_relativo": 0.8,
    "sparkline": [
-    255.82,
-    250.41,
-    245.41,
-    239.69,
-    231.12
+    25.0,
+    25.8,
+    26.2,
+    25.14,
+    23.97
    ],
-   "score": 39.33,
+   "score": 26.06,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Motorola Solutions: Record Backlog Meets Elevated Valuation (NYSE:MSI) - Seeking Alpha",
+    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 4.65% en la sesión, con volumen de 0.8× su promedio de 20 días.",
     "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOXVFNFVLdTJMV0xlYjhrY3NUeWpKdFVBaWFoTUpkYy1IZGV1X01fVmtmcjVGYkl3Rl9lcS1vYk5kTEk5SXVGWDRWeWVjVExSakVLLWdyYjNwWUJJeEdMWTVBRFdTYzN0aVJua3A0XzU1QXFkVGNTcC1hWFpsME1FenY5R1AxdFBubExIcnNVTEc5QUdvdVNtYUUtVWNCRndi?oc=5"
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN0xlX196MGx1MGdaMVEzSFcyVTJkVzBTWTVvNjhGb3h5VXlRUFBPV2MwUVdzdEdvWUVSOXZYYXBsN3RJRXQ0aERzX1VuM01aeXJaR1VvX2pCMnI1UFlVdGtXWDNIU1VxcFB1Y25hNzNTZXNlZXgwaXV2UHliZzZ4QmhDOE5pLXpqRGN3bWZGcWswRzFYbWhxMGFnRTlkdUVsVVJTYUxZOGJQd0plaWRjSw?oc=5"
    },
-   "que_hace": "MACOM Technology Solutions Holdings, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Bullish: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 10,
-   "simbolo": "FIGR",
-   "nombre": "Figure Technology Solutions, Inc.",
-   "precio": 25.28,
-   "variacion_dia_pct": -3.29,
-   "volumen": 460306,
-   "volumen_promedio_20d": 5558750,
-   "volumen_relativo": 0.08,
+   "simbolo": "BIRK",
+   "nombre": "Birkenstock Holding plc",
+   "precio": 26.5,
+   "variacion_dia_pct": -4.02,
+   "volumen": 2857416,
+   "volumen_promedio_20d": 4240485,
+   "volumen_relativo": 0.67,
    "sparkline": [
-    24.98,
-    26.16,
-    26.9,
-    26.14,
-    25.28
+    27.31,
+    27.53,
+    28.33,
+    27.61,
+    26.5
    ],
-   "score": 36.92,
+   "score": 26.01,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Motorola Solutions: Record Backlog Meets Elevated Valuation (NYSE:MSI) - Seeking Alpha",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPOXVFNFVLdTJMV0xlYjhrY3NUeWpKdFVBaWFoTUpkYy1IZGV1X01fVmtmcjVGYkl3Rl9lcS1vYk5kTEk5SXVGWDRWeWVjVExSakVLLWdyYjNwWUJJeEdMWTVBRFdTYzN0aVJua3A0XzU1QXFkVGNTcC1hWFpsME1FenY5R1AxdFBubExIcnNVTEc5QUdvdVNtYUUtVWNCRndi?oc=5"
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 4.02% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "PR Newswire",
+    "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOVG9JeXFvVkZ6aklDbno2RUtBa0JLeGZlc0F1dUwwYmFma3NSdHJESHIzaHlGUEFlU3lxVl9WLUxpNVhsTDRmZUtfZ3NsR3FZYUNDbHl3T1NCcTBBYTFnc1YxRU9LSHMxTjQ3eWMzQ2ZQN2t3VHFQRHJGWUc2VFVxOFdPbWNUNHZPNWc5bHVNdW93TlNyWDFzX0dtLVkwNktGakUwdFFjU3FBMF85eTUwcEdOanpTYlZndUlKOC1GZGhvRGVTNGRlUUVlY2FHTlFNSlU1ZEVOYUFIUmVnQzIydDVnQVNrSzZ6UUZkalV6OEcySktfZGhZdmktOGhRWjYwYkdDT1hVcUctUWVSV2FwcVlQYmVpRmM?oc=5"
    },
-   "que_hace": "Figure Technology Solutions, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Fabrica las sandalias Birkenstock, marca alemana de calzado premium."
   }
  ]
 }
