@@ -1,21 +1,32 @@
 {
- "fecha": "2026-12-28",
- "titulo": "Estados Unidos atacó Cuba: el espacio aéreo cerró y el petróleo saltó",
- "resumen": "Estados Unidos atacó objetivos militares en Cuba la madrugada del 28 de diciembre: armas destruidas según Trump, el puerto de La Habana confirmado por medios cubanos, el espacio aéreo cerrado a vuelos comerciales y Cuba rompiendo relaciones el mismo día. El mercado abrió en defensa: 9 de los 10 nombres seguidos en rojo y Walmart como único verde.",
- "url": "posts/2026-12-28-ee-uu-ataco-cuba.html",
+ "fecha": "2026-12-29",
+ "titulo": "Google: un atacante copió el código de dos modelos Gemini 4 en Navidad",
+ "resumen": "Alphabet reportó hoy a la SEC (8-K, Item 1.05) que el 24 y 25 de diciembre un atacante explotó una vulnerabilidad ligada a la credencial de un empleado, entró a un entorno de pruebas en la nube y copió código de Gemini 4 Hydrogen y Gemini 4 Carbon. Google dice que bloqueó el acceso, que no hay señales de acceso a datos de clientes, usuarios o entrenamiento, y que sus productos operan normal; no dijo cuánto código salió ni si iban los pesos de los modelos.",
+ "url": "posts/2026-12-29-google-gemini-codigo-robado.html",
  "actualizaciones": [
   {
-   "fecha": "2026-12-24",
-   "hora": "10:20",
-   "texto": "Termómetro de la Fed (corte único de esta corrida, 10:20 CST): la decisión del 27 de enero de 2027 se cotiza en Kalshi 88.0% a un alza de 25 puntos base y en Polymarket 87.5%; divergencia de 0.5 puntos."
-  },
-  {
-   "fecha": "2026-12-24",
-   "hora": "10:20",
-   "texto": "Sesión corta de Nochebuena: la NYSE cierra hoy a las 13:00 ET (12:00 CST) y mañana 25 de diciembre no abre; la reapertura regular es el lunes 28."
+   "fecha": "2026-12-29",
+   "hora": "10:03",
+   "texto": "Alphabet lo reportó hoy a la SEC como incidente material (8-K, Item 1.05, acceso 0001652044-26-000091): intrusión el 24 y 25 de diciembre, código copiado de Gemini 4 Hydrogen y Gemini 4 Carbon, acceso bloqueado y sin señales de acceso a datos de clientes o de entrenamiento, según Google. Reuters lo confirmó esta mañana."
   }
  ],
  "seguimiento": [
+  {
+   "titulo": "Google: un atacante copió el código de dos modelos Gemini 4 en Navidad",
+   "estado": "Alphabet reportó hoy a la SEC (8-K, Item 1.05) que el 24 y 25 de diciembre un atacante explotó una vulnerabilidad ligada a la credencial de un empleado, entró a un entorno de pruebas en la nube y copió código de Gemini 4 Hydrogen y Gemini 4 Carbon. Google dice que bloqueó el acceso, que no hay señales de acceso a datos de clientes, usuarios o entrenamiento, y que sus productos operan normal; no dijo cuánto código salió ni si iban los pesos de los modelos.",
+   "fecha": "2026-12-29",
+   "hora": "18:05",
+   "url": "posts/2026-12-29-google-gemini-codigo-robado.html",
+   "vence": "2027-01-05"
+  },
+  {
+   "titulo": "Estados Unidos atacó Cuba: el espacio aéreo cerró y el petróleo saltó",
+   "estado": "Estados Unidos atacó objetivos militares en Cuba la madrugada del 28 de diciembre: armas destruidas según Trump, el puerto de La Habana confirmado por medios cubanos, el espacio aéreo cerrado a vuelos comerciales y Cuba rompiendo relaciones el mismo día. El mercado abrió en defensa: 9 de los 10 nombres seguidos en rojo y Walmart como único verde.",
+   "fecha": "2026-12-28",
+   "hora": "18:05",
+   "url": "posts/2026-12-28-ee-uu-ataco-cuba.html",
+   "vence": "2027-01-05"
+  },
   {
    "titulo": "Decisión de la Fed del 27 de enero de 2027 (alza de 25 pb)",
    "estado": "cerrado",
@@ -90,6 +101,6 @@
  ],
  "revision": {
   "fecha": "2026-12-29",
-  "hora": "06:03"
+  "hora": "10:03"
  }
 }
