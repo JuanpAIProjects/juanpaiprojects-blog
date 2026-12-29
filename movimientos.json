@@ -1,11 +1,11 @@
 {
  "generado": "2026-12-28",
- "hora": "17:57",
+ "hora": "22:16",
  "sesion": "2026-12-28",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-28",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 60 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 49 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
@@ -14,7 +14,7 @@
    "nombre": "Bilibili Inc.",
    "precio": 12.3,
    "variacion_dia_pct": -8.14,
-   "volumen": 12157631,
+   "volumen": 12161700,
    "volumen_promedio_20d": 3467684,
    "volumen_relativo": 3.51,
    "sparkline": [
@@ -24,26 +24,80 @@
     13.39,
     12.3
    ],
-   "score": 73.08,
+   "score": 73.0,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
     "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 8.14% en la sesión, con volumen de 3.5× su promedio de 20 días.",
-    "fuente": "GuruFocus · 27/12",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNTE85ZTIzSnN2S2l6cnRjeHlhYkF2U0J3aGFOcElRNjI0allXV3ctdGtHWlFnemhhNXFFNEhtZU5lYXNsd2J3TU1BV251cEVyczhyNGx6bHQzTDNPSExNZEdDanBpUkRSX0RWX0p1SEtyeWxvamszRHNzLV9HS01KT05DMEdaNHZUbmF4VkhfT3hodGNYZ1dOVUMyZkE?oc=5"
+    "fuente": "KuCoin",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcUlobUNiNWJRdkJ2LTFZT2x2VlkzWXFqM2xmVGVqT0ROWXp4czFhdnNfaFAzSEV0ckpDTkhlbmFuelRzU2kzNUpmLWtCa09jSWhoWWFsSHdlS3FVNmJMOGdXZi1qSjdYakxMeFhGc0hFNk9EaXB2ekIwUUhjNFhEb19BZmt6R3VBakpuVmFLTEJ3ZHhtX1U5SlY3anVKRk43QVhj?oc=5"
    },
    "que_hace": "Bilibili Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
+   "simbolo": "MP",
+   "nombre": "MP Materials Corp.",
+   "precio": 42.09,
+   "variacion_dia_pct": 1.28,
+   "volumen": 31003100,
+   "volumen_promedio_20d": 11680084,
+   "volumen_relativo": 2.65,
+   "sparkline": [
+    35.83,
+    40.83,
+    40.08,
+    41.56,
+    42.09
+   ],
+   "score": 58.7,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 1.28% en la sesión, con volumen de 2.6× su promedio de 20 días.",
+    "fuente": "아시아경제",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1yQ2cxczdwNDF6QzhjTW9MaXdXbENSZGdCZlhJdUJoUVY5MDRTbGRiUDJYT3hSS1lYdUFkTjlTeUpfVS1lczdTcEpiTFdlbnAxa3h3TGdLWnpsczFHLVVBU1c1VUQ?oc=5"
+   },
+   "que_hace": "MP Materials Corp.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 3,
+   "simbolo": "IREN",
+   "nombre": "IREN Limited",
+   "precio": 13.97,
+   "variacion_dia_pct": 1.67,
+   "volumen": 69686500,
+   "volumen_promedio_20d": 75877863,
+   "volumen_relativo": 0.92,
+   "sparkline": [
+    13.5,
+    12.34,
+    12.65,
+    13.74,
+    13.97
+   ],
+   "score": 51.08,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 1.67% en la sesión, con volumen de 0.9× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQRzFub0tRZ2VLeFY3X2VUYUd0aHB4R3k2TnB2bWtYbWpvdWlfUlowSm82MjNsTjNvQWtOZHlYU0doSzA0NUdoT01LVThwcUNhbUl4WjFQa3l4eXBFcXJuLXpIQlNYaWdPVWRvd1lTNEJzMGVZSi1kakpVQVltUm5oSU5BSVp2dVFjTDlYRFNkT3ZaRkUyS1Vkc2JxRzhBUDJyNHY3UVAtZ05GQkl0YzVRZWFGS21FQ0Q4Q04xOUhwRTVkcDBlenE4NmdHa3JQU0FSR0dxaWNWVE1iaWtGZ1drbko4c3phUFk4QUNlcGlYS25HWThOVzJ3VndvR2JJQQ?oc=5"
+   },
+   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
+  },
+  {
+   "rango": 4,
    "simbolo": "ENPH",
    "nombre": "Enphase Energy, Inc.",
    "precio": 22.45,
    "variacion_dia_pct": 3.17,
-   "volumen": 5507025,
+   "volumen": 5522400,
    "volumen_promedio_20d": 4157832,
-   "volumen_relativo": 1.32,
+   "volumen_relativo": 1.33,
    "sparkline": [
     21.87,
     21.49,
@@ -51,7 +105,7 @@
     21.76,
     22.45
    ],
-   "score": 50.7,
+   "score": 50.72,
    "listas": [
     "day_gainers"
    ],
@@ -63,12 +117,12 @@
    "que_hace": "Enphase Energy, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
+   "rango": 5,
    "simbolo": "LEGN",
    "nombre": "Legend Biotech Corporation",
    "precio": 15.99,
    "variacion_dia_pct": -5.27,
-   "volumen": 3199972,
+   "volumen": 3202000,
    "volumen_promedio_20d": 4057474,
    "volumen_relativo": 0.79,
    "sparkline": [
@@ -78,7 +132,7 @@
     16.88,
     15.99
    ],
-   "score": 48.26,
+   "score": 48.21,
    "listas": [
     "day_losers"
    ],
@@ -90,39 +144,12 @@
    "que_hace": "Legend Biotech Corporation: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 4,
-   "simbolo": "BMNR",
-   "nombre": "Bitmine Immersion Technologies, Inc.",
-   "precio": 13.29,
-   "variacion_dia_pct": -2.99,
-   "volumen": 25433619,
-   "volumen_promedio_20d": 40573300,
-   "volumen_relativo": 0.63,
-   "sparkline": [
-    12.73,
-    12.73,
-    13.25,
-    13.7,
-    13.29
-   ],
-   "score": 47.16,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 2.99% en la sesión, con volumen de 0.6× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNU0NGX3NXMG5lbi00Q3luN1ctVHdoa211Smx1X0poTUJCV0RGMHJOUGV2bVZ3UVhqaEtkLUllNzBCMEFnUTVyVy1QNkl0MkN4NUctZS0wZGY1bU5BY3Rnc3NXdnpXdGt6UFVZaEt0WWxzZWFfamc4V2R2bzYzVmFXdnNzYTV3VldRS2xITDUyVHo0YUJW?oc=5"
-   },
-   "que_hace": "Bitmine Immersion Technologies, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
+   "rango": 6,
    "simbolo": "CRK",
    "nombre": "Comstock Resources, Inc.",
    "precio": 10.22,
    "variacion_dia_pct": -4.93,
-   "volumen": 2224312,
+   "volumen": 2224900,
    "volumen_promedio_20d": 2643674,
    "volumen_relativo": 0.84,
    "sparkline": [
@@ -132,7 +159,7 @@
     10.75,
     10.22
    ],
-   "score": 47.16,
+   "score": 47.11,
    "listas": [
     "day_losers"
    ],
@@ -144,139 +171,112 @@
    "que_hace": "Comstock Resources, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
-   "simbolo": "PLSE",
-   "nombre": "Pulse Biosciences, Inc.",
-   "precio": 42.53,
-   "variacion_dia_pct": -4.66,
-   "volumen": 501846,
-   "volumen_promedio_20d": 382211,
-   "volumen_relativo": 1.31,
-   "sparkline": [
-    49.36,
-    45.3,
-    44.82,
-    44.61,
-    42.53
-   ],
-   "score": 46.89,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Nike PS Free Ride \"Purple Dynasty/Purple Pulse\" IQ5811-510 - SNKRDUNK",
-    "fuente": "SNKRDUNK",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdzBSNWN1UUc5RGYzWGc0QnNzVVhHWTVLdG5zclpZLUVudjhPZVFISkhPbzV1WUYyenJQSmc5alZjakl0QVRVNERGeE5fOUJvOWQtX0pfZm5HZkJFa3R4VGZPUlNnekc3WVJ1MFNKM3FjWXhhQWhlRUI0MzRjM1FQZ2FMbk1vbmRXY24tT3R1cFRuY3FtWmxpdlhiV1VJeUx0dkhN?oc=5"
-   },
-   "que_hace": "Pulse Biosciences, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
    "rango": 7,
-   "simbolo": "AGX",
-   "nombre": "Argan, Inc.",
-   "precio": 361.95,
-   "variacion_dia_pct": -4.8,
-   "volumen": 243935,
-   "volumen_promedio_20d": 296616,
-   "volumen_relativo": 0.82,
+   "simbolo": "CRWV",
+   "nombre": "CoreWeave, Inc.",
+   "precio": 57.79,
+   "variacion_dia_pct": 1.3,
+   "volumen": 33527200,
+   "volumen_promedio_20d": 51855474,
+   "volumen_relativo": 0.65,
    "sparkline": [
-    380.25,
-    365.93,
-    380.43,
-    380.18,
-    361.95
+    54.86,
+    52.27,
+    55.74,
+    57.05,
+    57.79
    ],
-   "score": 40.38,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Argan (AGX) Down 4.8%: GF Value $326.83 vs $361.95 - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQjhzUnZOMHpMa1Z6SzA0T0dmWjdDaERPbHJxSkdUR1hpSmE3Z0hCRG81TUhTaTR2OC1ydGlDZzh1TS1tcVBPVjVtbFVkcjdPUUp6bUtGLVJjZTIxSlVJQTdnOElsb0dKUWJmaTJqX3BveTF2Q2s1WHNVRlVpY2ZQZW1oRGlUWEk?oc=5"
-   },
-   "que_hace": "Argan, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 8,
-   "simbolo": "AAL",
-   "nombre": "American Airlines Group Inc.",
-   "precio": 12.25,
-   "variacion_dia_pct": -0.57,
-   "volumen": 27164663,
-   "volumen_promedio_20d": 54025374,
-   "volumen_relativo": 0.5,
-   "sparkline": [
-    12.15,
-    12.03,
-    12.28,
-    12.32,
-    12.25
-   ],
-   "score": 40.02,
+   "score": 44.73,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Ocean Power Technologies Regains NYSE American Compliance - StockTitan",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQcFNWY2NIVmtEWHc2VVBDanRaZVpaMWowRWVqMF9SUG9Nd0ZNbTZGcGtHQTRMdVNSUUV5MWxsT185aU9SejVBUzRpNWk2anU1NWhiLXEtVTE4ZXF1dDd4UGZqTjlKajlydm9VQzdaY1RXSGt1dGhQSl9HRHdBcnNSbUpvT0Q2amRCWGZ3YWNXSXdnc3l5V0x5TGFJRTJNLWpqSXpXWEhJd2xrZ2NhNlVmVnlXdzdmRnRWLUE?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 1.30% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQRzFub0tRZ2VLeFY3X2VUYUd0aHB4R3k2TnB2bWtYbWpvdWlfUlowSm82MjNsTjNvQWtOZHlYU0doSzA0NUdoT01LVThwcUNhbUl4WjFQa3l4eXBFcXJuLXpIQlNYaWdPVWRvd1lTNEJzMGVZSi1kakpVQVltUm5oSU5BSVp2dVFjTDlYRFNkT3ZaRkUyS1Vkc2JxRzhBUDJyNHY3UVAtZ05GQkl0YzVRZWFGS21FQ0Q4Q04xOUhwRTVkcDBlenE4NmdHa3JQU0FSR0dxaWNWVE1iaWtGZ1drbko4c3phUFk4QUNlcGlYS25HWThOVzJ3VndvR2JJQQ?oc=5"
    },
-   "que_hace": "Es American Airlines, una de las aerolíneas más grandes del mundo por pasajeros y rutas."
+   "que_hace": "CoreWeave, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "NFLX",
+   "nombre": "Netflix, Inc.",
+   "precio": 64.6,
+   "variacion_dia_pct": -1.51,
+   "volumen": 26676600,
+   "volumen_promedio_20d": 41277132,
+   "volumen_relativo": 0.65,
+   "sparkline": [
+    63.07,
+    63.2,
+    64.75,
+    65.59,
+    64.6
+   ],
+   "score": 44.51,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Recortó su guía de resultados y la acción lo resintió en la sesión. Cae 1.51% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOVjFITG1sZllyNWtpR3RiOGZnZnhTTTZ6UVNrNGxMMjhVWlk5S3I4dXdmUEtCMktlNjNaUXlsT0F6bDZPZ3E3Tl9rRE9uWWtsdWllR1lpVjhEaERLaEZPTkR4LW00WnN2ck9lcVNsNUQybThjQXRxbTlqUGhmenc4Nk4zX1Y2aUhzUTNNSkpsaENaUjNKbW9LMDRfQ0xBZw?oc=5"
+   },
+   "que_hace": "Es el servicio de streaming de video por suscripción más grande del mundo."
   },
   {
    "rango": 9,
-   "simbolo": "SEZL",
-   "nombre": "Sezzle Inc.",
-   "precio": 140.77,
-   "variacion_dia_pct": -4.06,
-   "volumen": 403805,
-   "volumen_promedio_20d": 543358,
-   "volumen_relativo": 0.74,
+   "simbolo": "NVDA",
+   "nombre": "NVIDIA Corporation",
+   "precio": 141.85,
+   "variacion_dia_pct": 0.01,
+   "volumen": 140549200,
+   "volumen_promedio_20d": 267285121,
+   "volumen_relativo": 0.53,
    "sparkline": [
-    150.15,
-    148.84,
-    142.97,
-    146.73,
-    140.77
+    141.44,
+    134.93,
+    140.81,
+    141.83,
+    141.85
    ],
-   "score": 39.25,
+   "score": 44.07,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Sezzle (SEZL) Down 4.1%: GF Value $114.41 vs $140.77 - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQSDNpV0x0M0JLblhTZzc5bXJCT0hVWDN0RWdQOHZVWDUyWHZHRk9LdlU0NlU5MWNZdEd4d3A3bFdFd21TNUZ1SmxNNGxJU1k3cTROMFY5UWV1b3RWT2x1TDVhTjlwcFlKOWJoMERwQnNpU2RjYTdnSVlCRlQwNk9XZ0pGSnNpMExhM2c?oc=5"
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Sube 0.01% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOZk9VejhlbTFfczZ3UkxhYi1Wb2tZMnpNLV9zUDRSS1VWMFFrTVlneGhDeWx2UjZBZzhhRXFSWmpYS0J4aVY0MkFFVWgwLVJ1SW5nV3NuX2hPeHVVZzlzaVFXZ0RtYXZVVERKOXpwLUZaMm1YZmR6aGtqMlVaVFdudURGZmpPOWUyM3gtWE1Nck5jYk8ycS11SGtHbzJ2Z1hsend0ekdWd2htVGNNTzVXOVBxYS16RV9TMjE5ZA?oc=5"
    },
-   "que_hace": "Sezzle Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
   },
   {
    "rango": 10,
-   "simbolo": "ONTO",
-   "nombre": "Onto Innovation Inc.",
-   "precio": 175.0,
-   "variacion_dia_pct": 3.72,
-   "volumen": 582120,
-   "volumen_promedio_20d": 828521,
-   "volumen_relativo": 0.7,
+   "simbolo": "TXRH",
+   "nombre": "Texas Roadhouse, Inc.",
+   "precio": 184.15,
+   "variacion_dia_pct": 3.46,
+   "volumen": 950700,
+   "volumen_promedio_20d": 909105,
+   "volumen_relativo": 1.05,
    "sparkline": [
-    183.84,
-    168.99,
-    171.42,
-    168.72,
-    175.0
+    179.69,
+    179.19,
+    176.93,
+    177.99,
+    184.15
    ],
-   "score": 39.02,
+   "score": 43.94,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 3.72% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNLVZ1dGZIQ1I0WjZLdmV3cXNXd01SeXZYdVp4cV9qYTNKV05iaWg1blJKRGVhMkxsRmJ5OTVwbXBnR0kwNm5xYkxSTzNldFlKTmQyT3B6Uk9WMTFFZEdNTHh4OGxtbWZTRHRMSnlBSWtHU2hLejZENUMwdUp3d3F4Q01uUGxGb29UN0pEbEptcWxERlZM?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 3.46% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "fuente": "Quiver Quantitative",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOLU5jN1EwMW9teEJHUC1Ea3diRVR5d2xPempleF9TaUJYSThWRFR0RDBSZVBDRmYtVkpOazc2T2VkcnBXbFQ0R0NqYkt6WGpscjZ2YVNmYUMtYkNQTHN6OGVFeHN4ZWZxZXFSNGk2RTFBMElJeDd4MVZiT2ZLMlNTU29mdzNGVkRWQ3ZGcDF6N0U?oc=5"
    },
-   "que_hace": "Onto Innovation Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Texas Roadhouse, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
