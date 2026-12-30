@@ -1,11 +1,11 @@
 {
- "generado": "2026-12-29",
- "hora": "20:48",
+ "generado": "2026-12-30",
+ "hora": "03:50",
  "sesion": "2026-12-29",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-29",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "8 empresas con noticia verificada del día; 62 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "7 empresas con noticia verificada del día; 63 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
@@ -64,60 +64,33 @@
   },
   {
    "rango": 3,
-   "simbolo": "S",
-   "nombre": "SentinelOne, Inc.",
-   "precio": 36.58,
-   "variacion_dia_pct": 5.02,
-   "volumen": 10191900,
-   "volumen_promedio_20d": 14012350,
-   "volumen_relativo": 0.73,
+   "simbolo": "NVDA",
+   "nombre": "NVIDIA Corporation",
+   "precio": 140.11,
+   "variacion_dia_pct": -1.23,
+   "volumen": 135419300,
+   "volumen_promedio_20d": 261012005,
+   "volumen_relativo": 0.52,
    "sparkline": [
-    34.02,
-    34.32,
-    34.57,
-    34.83,
-    36.58
+    134.93,
+    140.81,
+    141.83,
+    141.85,
+    140.11
    ],
-   "score": 32.74,
+   "score": 34.6,
    "listas": [
-    "day_gainers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "SentinelOne (S) Looks 46% Overvalued - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRNlFqWXowTU9ONEo0a1Brc2xwSFJ5ZVRUUHYtbnJhemU5U05BcnFBWTloSXlCbFBxbUhzYWFTbVVLbTVadS1vUHFneTNNUTNOVW8wMlQ0SmxOUWdyVWZBWXVjU04tY1FwNnk3WmxBdXVxN2wxNzhvZ3Zmaks?oc=5"
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 1.23% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaVZjdGt0OGFGYnpLZ0JZVUNCQ2ZZaFBrWmU5NU1FRjhCd3ljY0JRa0JDa05TMjNDb2NvQ0lEU1M5NFNyTVNpc213VlIwdkJfbTFxRnd4WGIwNzhmSHVxc25FTG1qZUJXWUVEX1RVVkhvT1ZHQVQzMTBmTHN3dk9ST20ta2FrMHFoN01Oc2t3Y25sRE1XeEE?oc=5"
    },
-   "que_hace": "SentinelOne, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
   },
   {
    "rango": 4,
-   "simbolo": "CHYM",
-   "nombre": "Chime Financial, Inc.",
-   "precio": 32.25,
-   "variacion_dia_pct": -4.19,
-   "volumen": 4946600,
-   "volumen_promedio_20d": 7178650,
-   "volumen_relativo": 0.69,
-   "sparkline": [
-    33.27,
-    33.925,
-    34.005,
-    33.66,
-    32.25
-   ],
-   "score": 28.51,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 4.19% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "Quiver Quantitative",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUUJpbmpOMnMxdHZQYXFhd1RXSzQ5S1EtdmhmTmtYaTVmakt6eGF4aGZfX1JyTUR6VUhQdWlWNWxxRlhfc2FsNU9mRmlHZ3UwcFNTNzI3S0k1MnZManRYN2ZUNldiWWNHSXRYZFJMNlVwaGh4ZkhVaEhYTF92dDFWRGFWOVF6SVhqTnJ6UmNEVUMyajFQelg0ZlZibElmVFpiVlBGWWFUcHVVSkN4THdIUmVId2ZXaUE?oc=5"
-   },
-   "que_hace": "Chime Financial, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
    "simbolo": "EXTR",
    "nombre": "Extreme Networks, Inc.",
    "precio": 34.62,
@@ -144,34 +117,34 @@
    "que_hace": "Extreme Networks, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
-   "simbolo": "BLSH",
-   "nombre": "Bullish",
-   "precio": 23.97,
-   "variacion_dia_pct": -4.65,
-   "volumen": 1538300,
-   "volumen_promedio_20d": 1846135,
-   "volumen_relativo": 0.83,
+   "rango": 5,
+   "simbolo": "OKTA",
+   "nombre": "Okta, Inc.",
+   "precio": 242.5,
+   "variacion_dia_pct": 4.99,
+   "volumen": 2694700,
+   "volumen_promedio_20d": 3802565,
+   "volumen_relativo": 0.71,
    "sparkline": [
-    25.0,
-    25.8,
-    26.2,
-    25.14,
-    23.97
+    225.95,
+    231.07,
+    230.47,
+    230.97,
+    242.5
    ],
-   "score": 26.52,
+   "score": 27.46,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 4.65% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQN0xlX196MGx1MGdaMVEzSFcyVTJkVzBTWTVvNjhGb3h5VXlRUFBPV2MwUVdzdEdvWUVSOXZYYXBsN3RJRXQ0aERzX1VuM01aeXJaR1VvX2pCMnI1UFlVdGtXWDNIU1VxcFB1Y25hNzNTZXNlZXgwaXV2UHliZzZ4QmhDOE5pLXpqRGN3bWZGcWswRzFYbWhxMGFnRTlkdUVsVVJTYUxZOGJQd0plaWRjSw?oc=5"
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.99% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "saastr.com",
+    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPMmd6UjFYU3p4bWItZVZOdV9pR1FRRm5MTHN4WlZNdjlScl9pUGQtV3JrQkRlUk0wMGNUMnhYZUt0Mk5lSGFLbnNPM0JpdWpQMHI3bFFvTHBWZV9naXNicjdPZFlOcC1KbE1uZTd1NXV1ek5tclJTNGxpRlNYaDEyd3l6djROMWE4VlprREtBdllWQnA4YS1Da0ZLTFJteFlYUVVmQ3hLckxDMHh2cTdlY2dqZWQ4Tkt5cUJ4VzhUTFNqRW1TWWd6NVk2WHR5NHc2T2FFVG1adXJ6VDJiTnc4OTJtbWN5UjBoS1lXc1k4VVE?oc=5"
    },
-   "que_hace": "Bullish: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Okta, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 7,
+   "rango": 6,
    "simbolo": "BRBR",
    "nombre": "BellRing Brands, Inc.",
    "precio": 18.04,
@@ -198,7 +171,7 @@
    "que_hace": "BellRing Brands, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 8,
+   "rango": 7,
    "simbolo": "MFP",
    "nombre": "Midera Food Processing, Inc.",
    "precio": 50.42,
@@ -218,9 +191,9 @@
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Top Midera Food Processing (MFP) Competitors 2026 - MarketBeat",
-    "fuente": "MarketBeat · 28/12",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1mZndRdEU0VVE0bUpYME83WWlXU2g5TG1UT3QyT3hJZkVXNmtQM1FadnhWMWRfeDFYVzZLd2V5R0owaHM4WDlGeXFFdTc4Z3VRUksxQ1kzU3hoX2I2NFRCOG82MU9WdF9ZYk43NlNoNHdEcGtUbVZqNy1HVWxvY3c?oc=5"
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 4.42% en la sesión, con volumen de 0.4× su promedio de 20 días.",
+    "fuente": "TipRanks",
+    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSG4zc2JUNnk0N0NTQXNTTmdBUjZ2S2s1NGRhZkE0UElHRWQ2LUdkUlpNX1lVaVZCckNPa1NnVnhTYzZKTWNNaFFXeHRpT2UyYnVZLXYzUnEzcnZxRDBiazRubEtzVTdzTXQ5eGtRZTVBX2JLZjZMRXF3TEFUMjVNWjNaTm5ldVFtVDYtYzJ1LWYzaG5GOFZqSHhpa3c?oc=5"
    },
    "que_hace": "Midera Food Processing, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
