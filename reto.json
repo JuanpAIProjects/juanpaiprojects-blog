@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-29T06:40:00-06:00",
+ "actualizado": "2026-12-30T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-28",
-  "pregunta_es": "Una acción costaba $80 y ahora cuesta $100. ¿Qué porcentaje subió?",
-  "pregunta_en": "A stock cost $80 and now costs $100. By what percentage did it rise?",
-  "tema_es": "El porcentaje se calcula sobre el precio de partida",
-  "tema_en": "Percentages are calculated on the starting price",
-  "opciones": [
-   {
-    "es": "20% — subió $20 y eso es todo el cálculo",
-    "en": "20% — it rose $20 and that is the whole calculation"
-   },
-   {
-    "es": "25% — los $20 de subida son la cuarta parte de los $80 de partida",
-    "en": "25% — the $20 rise is a quarter of the $80 starting price"
-   },
-   {
-    "es": "80% — porque partió de $80",
-    "en": "80% — because it started at $80"
-   }
-  ],
-  "correcta": 1,
-  "explicacion_es": "Subió 25%: los $20 de subida se dividen entre los $80 de partida, no entre los $100 de llegada. El porcentaje siempre se calcula sobre el precio desde el que se parte.",
-  "explicacion_en": "It rose 25%: the $20 rise is divided by the $80 starting price, not by the $100 it reached. Percentages are always calculated on the starting price."
- },
- "fecha": "2026-12-29",
- "hoy": {
+  "fecha": "2026-12-29",
   "pregunta_es": "Una acción bajó 20%, de $50 a $40. ¿Qué porcentaje debe subir desde $40 para volver a $50?",
   "pregunta_en": "A stock fell 20%, from $50 to $40. By what percentage must it rise from $40 to get back to $50?",
   "tema_es": "Para recuperar una caída hace falta subir más de lo que se bajó",
@@ -42,6 +18,30 @@
    {
     "es": "10% — porque solo faltan $10",
     "en": "10% — because only $10 are missing"
+   }
+  ],
+  "correcta": 0,
+  "explicacion_es": "Debe subir 25%: los $10 que faltan se dividen entre los $40 desde donde parte, no entre los $50 a los que quiere volver. Recuperar una caída siempre exige subir más de lo que se bajó.",
+  "explicacion_en": "It must rise 25%: the missing $10 are divided by the $40 it starts from, not by the $50 it wants to return to. Recovering a fall always takes a bigger rise than the fall itself."
+ },
+ "fecha": "2026-12-30",
+ "hoy": {
+  "pregunta_es": "Un índice sube 10% en un mes y baja 10% al mes siguiente. Si empezó en 100, ¿dónde queda?",
+  "pregunta_en": "An index rises 10% one month and falls 10% the next. If it started at 100, where does it end up?",
+  "tema_es": "Subir y bajar el mismo porcentaje no te deja donde empezaste",
+  "tema_en": "Rising and falling by the same percentage does not leave you where you started",
+  "opciones": [
+   {
+    "es": "En 99 — subió a 110 y el 10% de bajada se calcula sobre 110, no sobre 100",
+    "en": "At 99 — it rose to 110 and the 10% fall is calculated on 110, not on 100"
+   },
+   {
+    "es": "En 100 — la subida y la bajada se cancelan",
+    "en": "At 100 — the rise and the fall cancel out"
+   },
+   {
+    "es": "En 101 — porque primero subió",
+    "en": "At 101 — because it rose first"
    }
   ]
  },
