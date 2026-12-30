@@ -1,11 +1,10 @@
 {
- "actualizado": "2026-12-30T01:46:50.630257-06:00",
+ "actualizado": "2026-12-30T06:45:57.966970-06:00",
  "hoy": "2026-12-30",
  "superficies": {
   "en-vivo": {
-   "estado": "FALLO",
-   "fecha": "2026-12-29",
-   "detalle": "check-en-vivo: FALLA ·  - en-vivo FÓSIL: fecha 2026-12-29 != hoy 2026-12-30 — ayer no se sirve como hoy"
+   "estado": "OK",
+   "fecha": "2026-12-30"
   },
   "hoy-en": {
    "estado": "OK",
@@ -17,33 +16,38 @@
    "detalle": "sin breaking de hoy; el último es del 2026-12-17 y los pintores no lo pintan (guarda por fecha); si hubiera uno de hoy, pasaría la vara de temas"
   },
   "heroe-cita": {
-   "estado": "AVISO",
-   "fecha": "2026-12-29",
-   "detalle": "previa-hoy.json no es de hoy; el pintor no lo presenta como héroe de hoy"
+   "estado": "OK",
+   "fecha": "2026-12-30",
+   "detalle": "La Previa de hoy no encabeza con una cita con hora"
   },
   "frescura-visible": {
    "estado": "FALLO",
    "fecha": "2026-12-30",
-   "detalle": " - ayer: «El S&P 500 cerró -0.34% a 7,393.40: la tecnología cayó por s» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Google: un atacante copió el código de dos modelos Gemini 4 » (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - movedores: la lista del día existe, su #1 trae porqué verificado y Mercados Hoy no lo destaca — superficies incoherentes ·  - seguimientos: hilo abierto sin fecha de resoluc"
+   "detalle": " - ayer: «La casa en EE. UU. subió 2.4% anual y cayó 0.6% en el mes el» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: déficit comercial récord de $162,700 m» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El S&P 500 cerró -0.34% a 7,393.40: la tecnología cayó por s» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Goog"
   },
   "mi-radar": {
-   "estado": "FALLO",
-   "detalle": "radar-salud vencida: 2026-12-29 20:44 CST (>3 h sin corrida del productor)"
+   "estado": "OK",
+   "parejas": {
+    "activas": 6,
+    "con_hoy": 1,
+    "sin_novedades_hoy": [
+     "puebla::automotriz",
+     "san-pedro-cholula::mineria",
+     "puebla::ent:volkswagen",
+     "ent:volkswagen",
+     "mumbai::tecnologia-ia"
+    ],
+    "fuentes_sin_rendimiento": []
+   }
   },
   "workflows": {
    "estado": "OK"
   }
  },
  "fallos": [
-  "en-vivo",
-  "frescura-visible",
-  "mi-radar"
+  "frescura-visible"
  ],
- "acciones": [
-  "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)",
-  "despacho de Mercados vivos por frescura-visible (HTTP 204)",
-  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
- ],
+ "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-30T01:46:50.630257-06:00",
   "hoy-en": "2026-12-29T05:40:13.310155-06:00",
