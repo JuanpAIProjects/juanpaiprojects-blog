@@ -2,16 +2,36 @@
  "version": "v1",
  "conjunto": "piezas",
  "fuente": "JuanpAI Projects — juanpaiprojects.com",
- "actualizado": "2026-12-29 11:36",
+ "actualizado": "2026-12-30 09:42",
  "licencia": "Uso libre citando la fuente: JuanpAI Projects (juanpaiprojects.com).",
  "datos": {
-  "total": 102,
-  "titulo_en_faltantes": 11,
-  "ultima_fecha": "2026-12-29",
+  "total": 105,
+  "titulo_en_faltantes": 0,
+  "ultima_fecha": "2026-12-30",
   "piezas": [
    {
+    "titulo": "Antes de la apertura: las minutas de la Fed salen hoy y la vivienda de octubre salió en línea",
+    "titulo_en": "Before the opening: The Fed minutes are coming out today, and the October housing report was released online.",
+    "fecha": "2026-12-30",
+    "tema": "Economía y mercados",
+    "tipo": "previa",
+    "resumen": "Hoy a las 14:00 ET la Fed publica las minutas de su reunión del 8–9 de diciembre y a las 9:45 ET sale el PMI de Chicago (consenso 56.0). El recibo cobra la vivienda de octubre: Case-Shiller de 20 ciudades +2.4% anual, exacto al consenso. El termómetro del 27 de enero vuelve a doble cotización: Kalshi 86% y Polymarket 87.5% al alza de 25 puntos base.",
+    "lectura": "4 min",
+    "enlace": "https://juanpaiprojects.com/posts/2026-12-30-la-previa.html"
+   },
+   {
+    "titulo": "La casa en EE. UU. subió 2.4% anual y cayó 0.6% en el mes el mismo día",
+    "titulo_en": "U.S. housing rose by 2.4% year-on-year and fell by 0.6% month-on-month on the same day",
+    "fecha": "2026-12-29",
+    "tema": "Vivienda y tasas",
+    "tipo": "noticia",
+    "resumen": "Hoy salieron los dos medidores oficiales del precio de la vivienda en EE. UU. para octubre: Case-Shiller de 20 ciudades subió 2.4% anual, exacto al consenso, y la FHFA cayó 0.6% en el mes, contra −0.1% esperado. Ninguno miente: miden universos distintos — y con la inflación en 3.7%, la vivienda lleva 17 meses perdiendo valor en términos reales, con la hipoteca a 30 años en 7.2%.",
+    "lectura": "2 min",
+    "enlace": "https://juanpaiprojects.com/posts/2026-12-29-casa-eeuu-dos-indices.html"
+   },
+   {
     "titulo": "Antes de la apertura: déficit comercial récord de $162,700 millones y precios de vivienda hoy",
-    "titulo_en": null,
+    "titulo_en": "Before the opening bell: A record trade deficit of $162.7 billion and housing prices today",
     "fecha": "2026-12-29",
     "tema": "Economía y mercados",
     "tipo": "previa",
@@ -20,8 +40,18 @@
     "enlace": "https://juanpaiprojects.com/posts/2026-12-29-la-previa.html"
    },
    {
+    "titulo": "El S&P 500 cerró -0.34% a 7,393.40: la tecnología cayó por segundo día y la vivienda salió exacta al consenso",
+    "titulo_en": "The S&P 500 closed down 0.34% at 7,393.40: Technology fell for the second day, and housing was exactly in line with consensus.",
+    "fecha": "2026-12-29",
+    "tema": "Economía y mercados",
+    "tipo": "cierre",
+    "resumen": "El S&P 500 cerró -0.34% a 7,393.40, segundo día en rojo: la tecnología cayó con el rendimiento a 10 años en 5.06% y el Case-Shiller de 20 ciudades subió +2.4% anual, exacto al consenso; el marcador de La Previa n.º 27, sin maquillaje.",
+    "lectura": "3 min",
+    "enlace": "https://juanpaiprojects.com/posts/2026-12-29-el-cierre.html"
+   },
+   {
     "titulo": "Google: un atacante copió el código de dos modelos Gemini 4 en Navidad",
-    "titulo_en": null,
+    "titulo_en": "Google: An attacker copied the code of two Gemini 4 models at Christmas",
     "fecha": "2026-12-29",
     "tema": "Inteligencia artificial",
     "tipo": "noticia",
@@ -31,7 +61,7 @@
    },
    {
     "titulo": "Estados Unidos atacó Cuba: el espacio aéreo cerró y el petróleo saltó",
-    "titulo_en": null,
+    "titulo_en": "The United States attacked Cuba: airspace was closed and oil prices spiked",
     "fecha": "2026-12-28",
     "tema": "Geopolítica y mercados",
     "tipo": "noticia",
@@ -41,7 +71,7 @@
    },
    {
     "titulo": "Antes de la apertura: EE. UU. ataca Cuba, cierra su espacio aéreo y la bolsa reabre",
-    "titulo_en": null,
+    "titulo_en": "Before the opening: The U.S. U.S. attacks Cuba, closes its airspace, and the stock market reopens",
     "fecha": "2026-12-28",
     "tema": "Economía y mercados",
     "tipo": "previa",
@@ -51,7 +81,7 @@
    },
    {
     "titulo": "El S&P 500 cerró -0.16% a 7,418.97: el golpe a Cuba se cobró leve y el petróleo terminó abajo",
-    "titulo_en": null,
+    "titulo_en": "The S&P 500 closed down 0.16% at 7,418.97: The impact on Cuba was mild, and oil ended down.",
     "fecha": "2026-12-28",
     "tema": "Economía y mercados",
     "tipo": "cierre",
@@ -71,7 +101,7 @@
    },
    {
     "titulo": "Antes de la apertura: SK Hynix arranca la producción de la memoria HBM4E",
-    "titulo_en": null,
+    "titulo_en": "Before the opening: SK Hynix starts production of HBM4E memory",
     "fecha": "2026-12-27",
     "tema": "Economía y mercados",
     "tipo": "previa",
@@ -81,7 +111,7 @@
    },
    {
     "titulo": "Anthropic cerró su primera semana en el Nasdaq-100 en récord: $157.05, tras caer a $137.85 dos días antes",
-    "titulo_en": null,
+    "titulo_en": "Anthropic closed its first week on the Nasdaq-100 at a record high of $157.05, after falling to $137.85 two days earlier.",
     "fecha": "2026-12-26",
     "tema": "Economía y mercados",
     "tipo": "tip",
@@ -91,7 +121,7 @@
    },
    {
     "titulo": "Antes de la apertura: el acta de la Fed abre la última semana de 2026",
-    "titulo_en": null,
+    "titulo_en": "Before the opening: The Fed minutes open the last week of 2023",
     "fecha": "2026-12-26",
     "tema": "Economía y mercados",
     "tipo": "previa",
@@ -101,7 +131,7 @@
    },
    {
     "titulo": "El hombre más rico de Babilonia: la moneda de cada diez",
-    "titulo_en": null,
+    "titulo_en": "The Richest Man in Babylon: The Coin of Every Ten",
     "fecha": "2026-12-26",
     "tema": "Finanzas personales",
     "tipo": "serie",
@@ -111,7 +141,7 @@
    },
    {
     "titulo": "Santa Claus sí llegó el primer día: la ventana abrió +0.7% y la vara subió a 7,430.93",
-    "titulo_en": null,
+    "titulo_en": "Santa Claus did arrive on the first day: the window opened +0.7% and the index rose to 7,430.93.",
     "fecha": "2026-12-25",
     "tema": "Economía y mercados",
     "tipo": "noticia",
@@ -121,7 +151,7 @@
    },
    {
     "titulo": "Antes de la apertura: las minutas de la Fed mandan en la última semana de 2026",
-    "titulo_en": null,
+    "titulo_en": "Before the opening bell: The Fed minutes dominate the last week of 2023",
     "fecha": "2026-12-25",
     "tema": "Economía y mercados",
     "tipo": "previa",
