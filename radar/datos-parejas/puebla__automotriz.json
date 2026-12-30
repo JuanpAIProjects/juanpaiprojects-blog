@@ -18,7 +18,7 @@
   "nombre_en": "Automotive"
  },
  "entidad": null,
- "generado": "2026-12-30 09:40 CST",
+ "generado": "2026-12-30 13:35 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -31,7 +31,7 @@
     "fecha": "2026-12-29",
     "hora": "18:05",
     "bajada": "Vía Corta riesgosa para automovilistas que circulan entre Puebla y Tlaxcala Municipios Puebla",
-    "titulo_en": "Dangerous shortcut for motorists traveling between Puebla and Tlaxcala"
+    "titulo_en": "Risky short route for motorists traveling between Puebla and Tlaxcala"
    },
    {
     "titulo": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos",
@@ -41,7 +41,7 @@
     "fecha": "2026-12-27",
     "hora": "08:00",
     "bajada": "Aumenta 1.21% el robo de autopartes; cinco municipios concentran 95.1% de los casos La Jornada de Oriente",
-    "titulo_en": "Auto parts theft increases by 1.21%; five municipalities account for 95.1% of cases"
+    "titulo_en": "Auto parts theft increases 1.21%; Five municipalities concentrate 95.1% of the cases"
    }
   ],
   "mes": [
@@ -52,7 +52,8 @@
     "dominio": "oem.com.mx",
     "fecha": "2026-12-23",
     "hora": "20:44",
-    "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas El Sol de México"
+    "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas El Sol de México",
+    "titulo_en": "Puebla decreases its exports by 16.19%; automotive branch concentrates losses"
    },
    {
     "titulo": "Alerta en Audi Puebla: Armadora proyecta nueva planta de 4 mil millones de dólares en Estados Unidos",
@@ -61,13 +62,14 @@
     "dominio": "diariocambio.com.mx",
     "fecha": "2026-12-08",
     "hora": "02:00",
-    "bajada": "Alerta en Audi Puebla: Armadora proyecta nueva planta de 4 mil millones de dólares en Estados Unidos Diario Cambio"
+    "bajada": "Alerta en Audi Puebla: Armadora proyecta nueva planta de 4 mil millones de dólares en Estados Unidos Diario Cambio",
+    "titulo_en": "Alert in Audi Puebla: Armadora plans a new 4 billion dollar plant in the United States"
    }
   ]
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla (automotriz OR autopartes OR armadora OR planta de autos OR vehículos eléctricos OR automóvil)",
-  "items_leidos": 96,
+  "items_leidos": 92,
   "errores": [],
   "ronda_sitios": 3,
   "minimos": {
@@ -77,6 +79,10 @@
   },
   "edicion": "es-419/MX/MX:es-419",
   "candidatos_industria": [
+   {
+    "dominio": "cincoradio.com.mx",
+    "piezas": 3
+   },
    {
     "dominio": "meganoticias.mx",
     "piezas": 2
