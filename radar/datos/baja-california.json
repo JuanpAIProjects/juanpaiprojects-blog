@@ -6,10 +6,21 @@
   "tipo": "estado",
   "estado": "Baja California"
  },
- "generado": "2026-12-30 05:55 CST",
+ "generado": "2026-12-30 09:40 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Calidad del aire hoy miércoles 30 de diciembre de 2026 en Mexicali, Baja California",
+    "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQMWtPc05ZSUNLc2tzbXJ1Z0RyWXBhYjFVTmJtNjRsaXZ0MHhPUVhXTTVzMXcyUUYzS1BHM2tSek1CUjVRcXBXNzY3QmZzYUY1bV81clQ1MktXTlg1RkxoLXlsalY4SVEyb2tjenpWN3pabkxQUnQ5dmNPVUdsX0JXVDdsdXhod1hmTUU3UnkwWHQ4WjE3cExNVmRSdTQ0bGRBSk03OUNMUW1pVXdITWlxcG5EYnhIQkhQckw3RnUwZmRQbGlabDRJNTVMS3Q1Sk1YQzJselMtTS1SS3hoQTZv?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2026-12-30",
+    "hora": "08:00",
+    "bajada": "Calidad del aire hoy miércoles 30 de diciembre de 2026 en Mexicali, Baja California El Heraldo de México",
+    "titulo_en": "Air quality today, Wednesday, December 30, 2026, in Mexicali, Baja California"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima en Los Cabos: Miércoles 30 de diciembre con cielo claro y ambiente templado",
@@ -20,16 +31,6 @@
     "hora": "23:00",
     "bajada": "Clima en Los Cabos: Miércoles 30 de diciembre con cielo claro y ambiente templado El Heraldo de México",
     "titulo_en": "Weather in Los Cabos: Wednesday, December 30 with clear skies and temperate atmosphere"
-   },
-   {
-    "titulo": "Marina del Pilar alerta por lluvias intensas en Baja California en pleno fin de año",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPLVpPNFlBSlBsc1dEOFdYemxFeTc0aEhVdmRUNS14TW5ueW15YUdiSXBQOHk1Q2dIcFhKaTRfQ2ZxY2otUXpKY0lEM3RlUXNyNGpYSW1sV0s0UXMwVGhWQjlsYUN0MF9kc0VGbF91V1FHdWg2Xy1HSUhkLXNGczZRaVBrM3lfMW8zX0xpU0I4cHN0NEQzN1JkRlVuVDU3elZCZDNRZFM0QjNCWXYzeFNpNWQ5a09hRWVmYmJmT2dmQmlKZ0xxTDVXRWdPdHA5QmhDM2tjWmg2OFk?oc=5",
-    "fuente": "Infobae",
-    "dominio": "infobae.com",
-    "fecha": "2026-12-29",
-    "hora": "19:33",
-    "bajada": "Marina del Pilar alerta por lluvias intensas en Baja California en pleno fin de año Infobae",
-    "titulo_en": "Marina del Pilar warns of intense rains in Baja California at the end of the year"
    },
    {
     "titulo": "FBI recuerda recompensa activa por René Arzate García, \"La Rana\", por quien ofrece 5 millones de dólares",
@@ -107,13 +108,13 @@
  },
  "intento": {
   "consulta": "\"Baja California\" México",
-  "items_leidos": 105,
+  "items_leidos": 102,
   "errores": [],
   "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
-   "semana": 4,
+   "hoy": 1,
+   "semana": 3,
    "mes": 5
   }
  }
