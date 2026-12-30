@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T06:45:57.966970-06:00",
+ "actualizado": "2026-12-30T09:38:14.275865-06:00",
  "hoy": "2026-12-30",
  "superficies": {
   "en-vivo": {
@@ -23,36 +23,29 @@
   "frescura-visible": {
    "estado": "FALLO",
    "fecha": "2026-12-30",
-   "detalle": " - ayer: «La casa en EE. UU. subió 2.4% anual y cayó 0.6% en el mes el» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: déficit comercial récord de $162,700 m» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El S&P 500 cerró -0.34% a 7,393.40: la tecnología cayó por s» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Goog"
+   "detalle": " - ayer: «El S&P 500 cerró -0.34% a 7,393.40: la tecnología cayó por s» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Google: un atacante copió el código de dos modelos Gemini 4 » (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - mercados: sello 05:11 vencido en plena sesión (267 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta ·  - mercados: la sesión está abierta y los tres índice"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 1,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria",
-     "puebla::ent:volkswagen",
-     "ent:volkswagen",
-     "mumbai::tecnologia-ia"
-    ],
-    "fuentes_sin_rendimiento": []
-   }
+   "estado": "FALLO",
+   "detalle": "radar-salud vencida: 2026-12-30 05:55 CST (>3 h sin corrida del productor)"
   },
   "workflows": {
    "estado": "OK"
   }
  },
  "fallos": [
-  "frescura-visible"
+  "frescura-visible",
+  "mi-radar"
  ],
- "acciones": [],
+ "acciones": [
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)",
+  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
+ ],
  "despachos": {
   "en-vivo": "2026-12-30T01:46:50.630257-06:00",
   "hoy-en": "2026-12-29T05:40:13.310155-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
-  "mi-radar": "2026-12-30T01:46:50.630257-06:00",
-  "mercados": "2026-12-30T01:46:50.630257-06:00"
+  "mi-radar": "2026-12-30T09:38:14.275865-06:00",
+  "mercados": "2026-12-30T09:38:14.275865-06:00"
  }
 }
