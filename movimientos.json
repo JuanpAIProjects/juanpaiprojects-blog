@@ -1,201 +1,283 @@
 {
  "generado": "2026-12-30",
- "hora": "03:50",
- "sesion": "2026-12-29",
- "mercadosCerrados": true,
- "rotulo": "Última sesión cerrada: 2026-12-29",
+ "hora": "08:58",
+ "sesion": "2026-12-30",
+ "mercadosCerrados": false,
+ "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-30",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "7 empresas con noticia verificada del día; 63 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 38 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "GRAB",
-   "nombre": "Grab Holdings Limited",
-   "precio": 2.67,
-   "variacion_dia_pct": -1.48,
-   "volumen": 55363300,
-   "volumen_promedio_20d": 66722310,
-   "volumen_relativo": 0.83,
+   "simbolo": "USAR",
+   "nombre": "USA Rare Earth, Inc.",
+   "precio": 6.725,
+   "variacion_dia_pct": -7.11,
+   "volumen": 24131735,
+   "volumen_promedio_20d": 47191445,
+   "volumen_relativo": 0.51,
    "sparkline": [
-    2.71,
-    2.68,
-    2.75,
-    2.71,
-    2.67
+    5.82,
+    6.095,
+    6.895,
+    7.24,
+    6.725
    ],
-   "score": 36.2,
+   "score": 88.39,
    "listas": [
-    "most_actives"
+    "most_actives",
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 1.48% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSVVKdjdSVVlXaWVwUFYxckwxWU9iN2NIYU8wLVFJTjlQMzZLR0lBVzkxZ3J2RFQ1NWIxVnh5TmQ1T2t5WXpERVdpZm1Ja21sU0p1cU94MDVtMkR6RlpiaGhnQ01vNVpLQ1RFNGFLLTdJeVROT2xRT2RoQzhQOUVkN29mbXp4UkdzQTVzNWlkaHhEak1iYk5SbVF0bFBCNU5VdUYzNGV4RXNTNFdTY29tZWd3ejZnaVc3S2NkVkU1OUZDSko0a2RQTWRDMllndFNBWHpfSk03STU?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 7.11% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "fuente": "Bloomberg.com",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZldDaVQxemJnNnB0SllzU1ZFeTh1eWtfMGdIS2szUXBVVjEtZGFRaGFZc2ZmYmdRZTRudk4yYkF3YkU2aFJTNVNzelRxNFkteE1KcVE3Z2dZc1g0TkE2bEZWaENCWHFDN2VDcWVYZ19RUkZYbWlrTEdqQzVScW5VS1pRTi1pQUQzTWFUcmFoRklZTjJsX2c5UHhUSEFRMmwxdzJLQXB4VWtaWGZpanJWQ2tB?oc=5"
    },
-   "que_hace": "Grab Holdings Limited: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "USA Rare Earth, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "MRNA",
-   "nombre": "Moderna, Inc.",
-   "precio": 251.0,
-   "variacion_dia_pct": 6.89,
-   "volumen": 8386700,
-   "volumen_promedio_20d": 10835890,
-   "volumen_relativo": 0.77,
+   "simbolo": "S",
+   "nombre": "SentinelOne, Inc.",
+   "precio": 39.71,
+   "variacion_dia_pct": 8.56,
+   "volumen": 5059537,
+   "volumen_promedio_20d": 13938195,
+   "volumen_relativo": 0.36,
    "sparkline": [
-    249.31,
-    252.12,
-    250.86,
-    234.82,
-    251.0
+    34.32,
+    34.57,
+    34.83,
+    36.58,
+    39.71
    ],
-   "score": 34.72,
+   "score": 83.71,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Moderna (MRNA) Wins Appeal Over $1.3B Arbutus Payment - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdmFpOVZ3MFZNOEthOXFlTXBTblY2WVlKS1ZTQmF2Q1phRXcxMzM0NjlhbnZyV3UzRXc1RDFPMF9DU2x4dlVRdWdiR1RwRmdOblhsVUZqekZ2MmxkVGctZzJpNExEX2U2SkhOdjdwdmtYZlFfcDhPNldlWElEMzc2eTNHOU5mcW5scGZ0Tl9OTlRzdw?oc=5"
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Sube 8.56% en la sesión, con volumen de 0.4× su promedio de 20 días.",
+    "fuente": "The Business Times",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObTBLQTZ5NDZiUHFWM1hxRDRhWVdJNXVGQjR2WXhlV0NvRzlIOWl4c3c4SnU1enlRbHIzZ0JITHpCc2UyN05QLV9sRWtsQVRxYm44T0lHSzVXQVNSSGdUeERYVXd6MG13Q1FJZHZZaU9BU0RBMjlucWtUcVRFQjAtb18yS2dEVzB3ZGtlY0xqZ3lVeGFFQ2dBUlFqenZ0OGRMY3BnXw?oc=5"
    },
-   "que_hace": "Moderna, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "SentinelOne, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 3,
-   "simbolo": "NVDA",
-   "nombre": "NVIDIA Corporation",
-   "precio": 140.11,
-   "variacion_dia_pct": -1.23,
-   "volumen": 135419300,
-   "volumen_promedio_20d": 261012005,
-   "volumen_relativo": 0.52,
+   "simbolo": "AKAM",
+   "nombre": "Akamai Technologies, Inc.",
+   "precio": 129.115,
+   "variacion_dia_pct": 5.83,
+   "volumen": 1264487,
+   "volumen_promedio_20d": 5587685,
+   "volumen_relativo": 0.23,
    "sparkline": [
-    134.93,
-    140.81,
-    141.83,
-    141.85,
-    140.11
+    117.48,
+    118.59,
+    117.29,
+    122.0,
+    129.115
    ],
-   "score": 34.6,
+   "score": 61.69,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Akamai Technologies (AKAM) Following India Channel Hire Still Looks Undervalued - Simply Wall St",
+    "fuente": "Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSGt3U1k0TUxCY1pkSHd3X2JQaUZmV3R4TjVzLWI5Y3VFUW1XTHhzdWI5RzJCRENGQnBtVkFfWElmNEg1MGJNa3Rqbm1TZ0NXT2NqYmRJVW1kclN0OGJ1elBmNzJJblZPQ1JOYjFjYjBkZTFLSjI2dDByakxwVkRVZEVMZHV0UXBvM1lnb052SHZJeTl1TEw4YnNYSUh4Y3FnRlQ1Ukk2REJvYldRWVNOWG0xeG5VX1o0NXg2V3dXNWpyOHVfRGhkYmxiOXZsLURwMlBn0gHYAUFVX3lxTFBzRjE1ZlVsb1oycDRwRy1PTlBQWHRmcXNtSFpDVWhQaDlRV1dPT1FyVFJBMHlQV0dsTzFwLThYdVV1emdISjJTZUdTYWY3SWVLWmtETnF1UEt2eENMUE1CYjI1OFZ2WWZBTlBPaG9GejQ1ZTVCM0QwSGhnOWJ0TFk0WGNuMmhNamtPWUk2YTIzWlVvSmpOdWVWS21yNFF0MWZEd3NrZlNYdEZlb1o2NDNIUG1iWGx1b3VvdGFTYTNvclo1c0FESkYwdzN6ZmxuRVkyMUlwd25SYQ?oc=5"
+   },
+   "que_hace": "Akamai Technologies, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 4,
+   "simbolo": "GEN",
+   "nombre": "Gen Digital Inc.",
+   "precio": 35.15,
+   "variacion_dia_pct": 5.46,
+   "volumen": 1383827,
+   "volumen_promedio_20d": 7022815,
+   "volumen_relativo": 0.2,
+   "sparkline": [
+    32.23,
+    32.82,
+    32.56,
+    33.33,
+    35.15
+   ],
+   "score": 58.74,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 5.46% en la sesión, con volumen de 0.2× su promedio de 20 días.",
+    "fuente": "Yahoo Finance",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPd0xLQnZlOXp4LTFmXzhEZkdLTUo3bXVScFhENnN5dU9DYnlNNnZOVUR1QnlJVzN5dDhULUZOakl1QUk5YTlKUHprZjVhQ2lkZFg1NVYxcnJRMFNQbU03OGZzYVpBTFVFOU41RWVrc2Y4c25RcWFUOFphRC05WmxXdl9RWGM3Q0FOTThRWS1LY0pJbVRkUDVPYnVnbkQwTWxpdnZJ?oc=5"
+   },
+   "que_hace": "Gen Digital Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "BMNR",
+   "nombre": "Bitmine Immersion Technologies, Inc.",
+   "precio": 13.075,
+   "variacion_dia_pct": 2.55,
+   "volumen": 7019335,
+   "volumen_promedio_20d": 39544105,
+   "volumen_relativo": 0.18,
+   "sparkline": [
+    13.25,
+    13.7,
+    13.29,
+    12.75,
+    13.075
+   ],
+   "score": 51.95,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 1.23% en la sesión, con volumen de 0.5× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNaVZjdGt0OGFGYnpLZ0JZVUNCQ2ZZaFBrWmU5NU1FRjhCd3ljY0JRa0JDa05TMjNDb2NvQ0lEU1M5NFNyTVNpc213VlIwdkJfbTFxRnd4WGIwNzhmSHVxc25FTG1qZUJXWUVEX1RVVkhvT1ZHQVQzMTBmTHN3dk9ST20ta2FrMHFoN01Oc2t3Y25sRE1XeEE?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 2.55% en la sesión, con volumen de 0.2× su promedio de 20 días.",
+    "fuente": "Foreign Policy Journal · 29/12",
+    "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNRXlvOXVzYXJ5QkppNTkxaThGZENwYjRpQnFkMmxncnNKZ0swcmhvTkxISzMxRExkeFR1SzBZNUJHQkJES3pvOW4tOFNOMEZxbURmU3ZUVGxjUlgtem1GUFVhVHhGT0lSbnQzZzJoTV9oMDR0cTkxbzdkN28zTlVPbFdTLVROalNvZEN1ajRLMFFlZ0V1d25wRTgyQTBRRGlJUHAzYWVJR3JEZHZQV0R0QUZXdEltbFZsRjN2UU9sdEw4MVFfRl9VS2QzNU4yZlhfNVRPY2laM0ZyanZ1bXltVExlTTJndU9FdDlPdDFUa2gtNTJJc2Y4RHlobTQwT1ptQzdF?oc=5"
    },
-   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
-  },
-  {
-   "rango": 4,
-   "simbolo": "EXTR",
-   "nombre": "Extreme Networks, Inc.",
-   "precio": 34.62,
-   "variacion_dia_pct": 4.09,
-   "volumen": 1725100,
-   "volumen_promedio_20d": 1727420,
-   "volumen_relativo": 1.0,
-   "sparkline": [
-    32.96,
-    33.2,
-    32.99,
-    33.26,
-    34.62
-   ],
-   "score": 28.15,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Extreme Networks (EXTR) Up 4.1%, GF Value Says Overvalued - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTnc2d0JCbDk5dkozcUc3bUxIMjJfdUF6dVJOYmdWRVdlcGw3OF9OSWFrTGEtMVVmeG9MZmNVNUF0aU1Kbk9vLVhGMk15Z25RTEVzbWUzb21LenJueXVGMUdHR3FTQlhWSVpyQ0o4MGlDM1pVajBUQW9ySDZYb1E5TlBXazVfZDNWdm12YXllYWdnX25PSFE?oc=5"
-   },
-   "que_hace": "Extreme Networks, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
-   "simbolo": "OKTA",
-   "nombre": "Okta, Inc.",
-   "precio": 242.5,
-   "variacion_dia_pct": 4.99,
-   "volumen": 2694700,
-   "volumen_promedio_20d": 3802565,
-   "volumen_relativo": 0.71,
-   "sparkline": [
-    225.95,
-    231.07,
-    230.47,
-    230.97,
-    242.5
-   ],
-   "score": 27.46,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.99% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "saastr.com",
-    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPMmd6UjFYU3p4bWItZVZOdV9pR1FRRm5MTHN4WlZNdjlScl9pUGQtV3JrQkRlUk0wMGNUMnhYZUt0Mk5lSGFLbnNPM0JpdWpQMHI3bFFvTHBWZV9naXNicjdPZFlOcC1KbE1uZTd1NXV1ek5tclJTNGxpRlNYaDEyd3l6djROMWE4VlprREtBdllWQnA4YS1Da0ZLTFJteFlYUVVmQ3hLckxDMHh2cTdlY2dqZWQ4Tkt5cUJ4VzhUTFNqRW1TWWd6NVk2WHR5NHc2T2FFVG1adXJ6VDJiTnc4OTJtbWN5UjBoS1lXc1k4VVE?oc=5"
-   },
-   "que_hace": "Okta, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Bitmine Immersion Technologies, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 6,
-   "simbolo": "BRBR",
-   "nombre": "BellRing Brands, Inc.",
-   "precio": 18.04,
-   "variacion_dia_pct": 4.88,
-   "volumen": 2059200,
-   "volumen_promedio_20d": 3481580,
-   "volumen_relativo": 0.59,
+   "simbolo": "GCT",
+   "nombre": "GigaCloud Technology Inc.",
+   "precio": 61.545,
+   "variacion_dia_pct": -4.28,
+   "volumen": 112649,
+   "volumen_promedio_20d": 487130,
+   "volumen_relativo": 0.23,
    "sparkline": [
-    17.63,
-    17.66,
-    17.72,
-    17.2,
-    18.04
+    66.9,
+    65.32,
+    63.19,
+    64.3,
+    61.545
    ],
-   "score": 24.48,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.88% en la sesión, con volumen de 0.6× su promedio de 20 días.",
-    "fuente": "Nasdaq",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOHRMMGpMbkE2ZVlkQmNIUlVySmhUWDlIZVVURzk5VjlsOTJkSFQ3TzA1UlZpbnV3UnN2a0pNalNjX0JWc19mNEduXzVQSE9zYUhmYUMzZEVUSnl3UjhVSjJSczBRSGh2ZHRTbEowMnR4QWlYa3M4VlZoRENNX3hZTzhBMFdtckVaVkk0RGJnZVhKbjYyMkZISkJDWQ?oc=5"
-   },
-   "que_hace": "BellRing Brands, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
-   "simbolo": "MFP",
-   "nombre": "Midera Food Processing, Inc.",
-   "precio": 50.42,
-   "variacion_dia_pct": -4.42,
-   "volumen": 329800,
-   "volumen_promedio_20d": 802260,
-   "volumen_relativo": 0.41,
-   "sparkline": [
-    49.95,
-    50.34,
-    52.46,
-    52.75,
-    50.42
-   ],
-   "score": 13.48,
+   "score": 46.24,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 4.42% en la sesión, con volumen de 0.4× su promedio de 20 días.",
-    "fuente": "TipRanks",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOSG4zc2JUNnk0N0NTQXNTTmdBUjZ2S2s1NGRhZkE0UElHRWQ2LUdkUlpNX1lVaVZCckNPa1NnVnhTYzZKTWNNaFFXeHRpT2UyYnVZLXYzUnEzcnZxRDBiazRubEtzVTdzTXQ5eGtRZTVBX2JLZjZMRXF3TEFUMjVNWjNaTm5ldVFtVDYtYzJ1LWYzaG5GOFZqSHhpa3c?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 4.28% en la sesión, con volumen de 0.2× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQVHB2QmJXY1hNenNkSHlveTVFOU4xRjFGSDJUN09qNWFTTERKVVVUVXJQNmtuYVJhbEp2MzVrNG42UDR5LXA1VzkzUDlBSnZtdGUtNWxZbWpHNjFicnRtTEQxOWRDTDM0YWNqYTB1ZUt5dHFBVnhHVGtFUWU1ekZ3THZKeWpmZVRjcXFPbnJhdkxvWURUZzg4Y1BydHlpU3JfLUZkaDlvYUlYdXVTbUNubFEzd3lnQWl2dHlhV3VvZjQ5azZPRWl4NVpMYV9EQTlJTlR3Qk4zcS12RWxMcXp0UkFkWGtCdw?oc=5"
    },
-   "que_hace": "Midera Food Processing, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "GigaCloud Technology Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "WULF",
+   "nombre": "TeraWulf Inc.",
+   "precio": 10.265,
+   "variacion_dia_pct": -3.25,
+   "volumen": 4767928,
+   "volumen_promedio_20d": 46123450,
+   "volumen_relativo": 0.1,
+   "sparkline": [
+    10.48,
+    10.68,
+    10.82,
+    10.61,
+    10.265
+   ],
+   "score": 45.67,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 3.25% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZFRTaUhTMk5HZnB1ZHlQT0xlUkJLdEdkazItQ01raG1nWDBCcFNXU09FTXExMmpfSFBVZEQ5dFdzMTRoNDRnS3lpUjNOQk5OTFFQejlrbEZwTDdrYnViR09OUmhvdkVGNHRSVEJlNHB6YUZuSnRSRXlaa25DeUVfbGJNOWEtel9WQUZsUVJjU0o4Sm9HMDZSY01mNHNHaUJzekN6TVpzVjc4Uzl1YXVPSkdjS2REbDlhU2hGUktEUkRDMlBCTFHSAcsBQVVfeXFMUGljSE4tdXJrQnF5SnplMUFodHljTG0xOU1FWVc5eGZVR0tBZ3ZHRVluaVJOcTlTcWl6TEJ4d2QyMEo4elZZdl9sLVp5aU83Q0RvYkdacEVLc2ZXVzRRRGdELVN5VmhZM3lteElpaHkwNnJTd0tyQ1FzYU0wd28ybTlXckotUXE4TWJlQ3BsNFJMeWxleTBreHI2dmlZc3hLYlpfRzlUTnAwLVhqaU14WEJtaFZaVzJxRVhQZld2ZjVvaXF2TDNaVzIxQnM?oc=5"
+   },
+   "que_hace": "TeraWulf Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "SPCX",
+   "nombre": "Space Exploration Technologies Corp.",
+   "precio": 154.12,
+   "variacion_dia_pct": -0.25,
+   "volumen": 9136406,
+   "volumen_promedio_20d": 110489165,
+   "volumen_relativo": 0.08,
+   "sparkline": [
+    154.91,
+    155.15,
+    154.47,
+    154.5,
+    154.12
+   ],
+   "score": 33.27,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 0.25% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUF9pdy1ScjZfNWoxX3pJMHhmUzN2R3pkaHBVUndreXJVTldJREV2V3JpajVtR1pLRS1MSEpiaWNVV09hdjZQRk4yaGhsX2M4YVNxTjA2RVVBMnBidlVaeWRNZVNBdllQMU9RR0RxakpJWU1LT3dWU3M2ZE5kdmpidlRCaGh3clhyTFBHZ2VpOGdxcUdSZnhkNmVFWjVnczZYQ3V1aW12bW84aU02RVZVelozdlR5dVFNUHl2Mmh2Y0R2T1hGMGZ3VzkwNDR2QdIB0wFBVV95cUxPUGVLUmh3Y3NwYVdpdElFZ1ota0F6R0xvcVlGdGxVT21tMm1icjFiWm1PamxXMS02bkFhZEQ4QnZEc0c3MndnSlAwaGZrV2s4SFFjMnM0Z21zVHVqZlh6aENGdjQ4Um8zXzk3SmNtVkktNnJDdFJNWGM1WHpJTXdueUtBb2c5Wl9lME0wbEZQRmFjNGtsTlY2UzJnZ1pPb0M3ZGZMRnRtb0dGaDBpS3BrX0NBNzlabnJKRlVHZU9nUGtpVl8wOV93d0RJeS1ZM1hpZ0Vr?oc=5"
+   },
+   "que_hace": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink)."
+  },
+  {
+   "rango": 9,
+   "simbolo": "FROG",
+   "nombre": "JFrog Ltd.",
+   "precio": 126.145,
+   "variacion_dia_pct": 4.62,
+   "volumen": 152020,
+   "volumen_promedio_20d": 2839910,
+   "volumen_relativo": 0.05,
+   "sparkline": [
+    117.45,
+    117.46,
+    116.29,
+    120.58,
+    126.145
+   ],
+   "score": 29.0,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.62% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Investing.com",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbUdZVHVONmdjaGk1SVBKV1ltM1M0WnVxZ3JGS1g0WlhyUHluYXpXOTlnTjNjSVJ4bHlZemd1SktmY3NfOXFJM2xJUjlhREl5UUt6ZFFxZS1sbG5NS1ZyU2Y3TGVmZ29PeGRieDQ2MzNRVi1fMkkyLTlRSlNtQWFSY2E4LW1BZjAxN2wyaS1raHhwNXBETDZxR0xHTWdZblR3OWVzZllseVM4TmdTcU04UG40V0RrNGtjME85UDdSUFQ2NUk?oc=5"
+   },
+   "que_hace": "JFrog Ltd.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 10,
+   "simbolo": "VERA",
+   "nombre": "Vera Therapeutics, Inc.",
+   "precio": 29.655,
+   "variacion_dia_pct": -2.64,
+   "volumen": 42175,
+   "volumen_promedio_20d": 1240780,
+   "volumen_relativo": 0.03,
+   "sparkline": [
+    30.46,
+    29.52,
+    30.33,
+    30.46,
+    29.655
+   ],
+   "score": 9.56,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 2.64% en la sesión, con volumen de 0.0× su promedio de 20 días.",
+    "fuente": "Investing.com India",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNVDlKcWtEYXpXWlQ3TFN5WVN4QW9RZ0FFdWZQbjdjNTc2S1BjUEVlWkJmQWIzS1ctVjNXMW5jZ19uR0ZnWG9KY2NVbU44X0Z5Tko4eWJwNVUtYk9GUWkyY29yWjNPcHNxYzBXVThQUjNYT2o2VFpFa1pqM1l3aFIyZGZhTkFnU2ctSzZaV1BHVVBEa2lYbzhNU1hnbzhkbEJGRVExTFo2NkdIcUpaMFJacEJKX2V0aHNQQktZSjJpSi1xaE5mOU5VcmxtV2gxYXZWc3RtWE9LemRLS0NPZ3EtSkhR?oc=5"
+   },
+   "que_hace": "Vera Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
