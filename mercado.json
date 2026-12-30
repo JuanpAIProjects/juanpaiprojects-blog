@@ -1,42 +1,61 @@
 {
  "actualizado": "2026-12-30",
- "hora": "12:22",
+ "hora": "15:44",
  "items": [
   {
    "etiqueta": "S&P 500",
-   "valor": "−0.4%",
-   "nivel": "7,387.78",
-   "nivel_tipo": "sesion",
-   "hora": "12:18",
-   "fuente": "En la sesión"
+   "valor": "−0.8%",
+   "nivel": "7,331.44",
+   "nivel_tipo": "cierre",
+   "hora": "15:00",
+   "fuente": "Cierre del día"
   },
   {
    "etiqueta": "Nasdaq",
-   "valor": "−0.6%",
-   "nivel": "24,946.16",
-   "nivel_tipo": "sesion",
-   "hora": "12:18",
-   "fuente": "En la sesión"
+   "valor": "−0.8%",
+   "nivel": "24,729.82",
+   "nivel_tipo": "cierre",
+   "hora": "15:00",
+   "fuente": "Cierre del día"
   },
   {
    "etiqueta": "Dow Jones",
-   "valor": "−0.2%",
-   "nivel": "50,403.37",
-   "nivel_tipo": "sesion",
-   "hora": "12:18",
-   "fuente": "En la sesión"
+   "valor": "−1.0%",
+   "nivel": "49,962.51",
+   "nivel_tipo": "cierre",
+   "hora": "15:00",
+   "fuente": "Cierre del día"
   },
   {
    "etiqueta": "VIX",
-   "valor": "15.83 · +2.6% contra el cierre anterior (15.43)",
-   "hora": "12:18",
-   "fuente": "En la sesión"
+   "valor": "16.82 · +8.2% contra el cierre anterior (15.55)",
+   "hora": "15:00",
+   "fuente": "Cierre del día"
   },
   {
    "etiqueta": "Bono EE. UU. 10 años",
-   "valor": "5.07% · +0.03 pp contra el cierre anterior",
-   "hora": "12:18",
-   "fuente": "En la sesión"
+   "valor": "5.06% · −0.01 pp contra el cierre anterior",
+   "hora": "15:00",
+   "fuente": "Cierre del día"
+  },
+  {
+   "etiqueta": "S",
+   "valor": "+8.1%",
+   "nivel": "$39.53",
+   "nivel_tipo": "sesion",
+   "hora": "15:44",
+   "protagonista": true,
+   "motivo": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 8.06% en la sesión, con volumen de 2.1× su promedio de 20 días.",
+   "fuente": "En la sesión",
+   "nombre": "SentinelOne, Inc.",
+   "que_hace": "SentinelOne, Inc.: empresa que cotiza en bolsa en Estados Unidos.",
+   "volumen": 28700177,
+   "volumen_relativo": 2.06,
+   "por_que": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 8.06% en la sesión, con volumen de 2.1× su promedio de 20 días.",
+    "fuente": "Nasdaq",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxON3RNUzVIbWxCZVE1N2JkNXI2SGlTdjZ4am1nVHBCbWhjTjRYLXpreXhzQWtXT0R0MnIxTnhDM2hYeXlwaXRaS2h3cDBnclRNV1JvZkFiSXhRMHJxNGdnWjF4WEVhdUdlNlNSSnRFVHVCaUVET0tZTVBEVFVYZG5sTXRSdUUyV2s?oc=5"
+   }
   },
   {
    "etiqueta": "Inflación (IPC) nov.",
