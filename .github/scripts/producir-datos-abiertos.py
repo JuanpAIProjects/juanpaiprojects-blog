@@ -121,6 +121,14 @@ def _sin_acentos(t):
 
 
 def _numero_crudo(s):
+    # Formato inglés con coma de miles y punto decimal ("7,430.93"):
+    # caza del 30 dic 2026 — este patrón reventaba con ValueError y
+    # tumbaba TODA la corrida de Mercados vivos antes del commit.
+    if re.fullmatch(r"\d{1,3}(,\d{3})+(\.\d+)?", s):
+        return float(s.replace(",", ""))
+    # Formato español con punto de miles y coma decimal ("7.430,93").
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+(,\d+)?", s):
+        return float(s.replace(".", "").replace(",", "."))
     if re.fullmatch(r"\d{1,3}([.,]\d{3})+", s):
         return float(re.sub(r"[.,]", "", s))
     if re.fullmatch(r"\d+[.,]\d+", s):

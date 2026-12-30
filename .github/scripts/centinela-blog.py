@@ -856,8 +856,35 @@ def main():
             _fresco15 = False
         if not _fresco15 and ahora.astimezone(MX).hour >= 7:
             criticos.append(f"VIGÍA DURO CALLADO: su último ciclo es {_act15} (>25 min) — la frescura quedó sin vigilante (22 dic)")
+        # REVALIDACIÓN (30 dic 2026): el recibo del vigía puede tener
+        # horas (GitHub tira sus programadas y los pushes de bots no lo
+        # re-disparan): un FALLÓ cuyo archivo YA se recuperó no se
+        # republica como crítico — el tablero re-mide la superficie
+        # contra el archivo vigente antes de nombrarla.
+        def _revalidada_15(_n):
+            try:
+                if _n == "en-vivo":
+                    _ev = json.loads((RAIZ / "en-vivo.json").read_text(encoding="utf-8"))
+                    return _ev.get("fecha") == ahora.astimezone(MX).strftime("%Y-%m-%d")
+                if _n == "mi-radar":
+                    _rs = json.loads((RAIZ / ".github" / "radar-salud.json").read_text(encoding="utf-8"))
+                    _act = _dt15.fromisoformat(str(_rs.get("actualizado", "")).replace(" CST", "-06:00"))
+                    if _act.tzinfo is None:
+                        _act = _act.replace(tzinfo=MX)
+                    return (ahora - _act).total_seconds() <= 3 * 3600
+                if _n == "frescura-visible":
+                    _pj = json.loads((RAIZ / "posts.json").read_text(encoding="utf-8"))
+                    _ayer = (ahora.astimezone(MX) - timedelta(days=1)).strftime("%Y-%m-%d")
+                    _de_ayer = [_p for _p in _pj if isinstance(_p, dict) and _p.get("fecha") == _ayer]
+                    return bool(_de_ayer) and all(re.match(r"^\d{1,2}:\d{2}$", str(_p.get("hora") or "")) for _p in _de_ayer)
+            except Exception:
+                return False
+            return False
         for _n15, _s15 in (_vd.get("superficies") or {}).items():
             if _s15.get("estado") == "FALLO":
+                if _revalidada_15(_n15):
+                    avisos.append(f"Vigía duro: «{_n15}» venía FALLÓ en su recibo ({_act15}) pero el archivo vigente YA está fresco — no se republica como crítico (revalidación 30 dic)")
+                    continue
                 criticos.append(f"VIGÍA DURO — {_n15}: {str(_s15.get('detalle',''))[:150]} (22 dic)")
         chequeos["vigia_duro_15"] = {"actualizado": _act15, "fallos": _vd.get("fallos", [])}
     except FileNotFoundError:

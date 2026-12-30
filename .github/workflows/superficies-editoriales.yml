@@ -34,6 +34,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Producir «Hoy en…» (9 temas × ≥3 piezas de hoy)
         id: hoyen
@@ -288,7 +290,26 @@ jobs:
       # ESTÁNDAR EDITORIAL IMPERIAL (22 dic 2026): una anatomía de
       # encabezado para las 5 casas; si una superficie se desvía,
       # la corrida muere aquí y el commit NO sale.
+      # SELLAR HORA (30 dic 2026): posts.json nace sin «hora» en los
+      # productores (La Previa, blog diario, El Cierre, post-auto) y la
+      # puerta de frescura reprobaba «ayer sin hora» CADA día, matando
+      # la corrida ANTES del commit de datos (temas-hoy/en-vivo
+      # quedaban viejos por una puerta que esta corrida no podía
+      # satisfacer). La hora verdadera de publicación es la del primer
+      # commit del post: este paso la sella en posts.json (fetch-depth 0).
+      - name: Sellar la hora de publicación en posts.json (desde git)
+        id: p_hora
+        continue-on-error: true
+        run: python3 .github/scripts/sellar-hora-posts.py
+
+      # RSI 30 dic 2026: esta puerta era la ÚNICA sin id ni
+      # continue-on-error — su rojo mataba la corrida antes del commit
+      # y dejaba viejas las superficies que ESTA corrida sí produce.
+      # Ahora corre como todas (diagnóstico completo, rojo visible al
+      # final en «Falla visible») y el commit de datos sale siempre.
       - name: "Puerta de frescura visible (check-frescura-visible: hora por pieza, glosario, Dato, reto)"
+        id: p_frescura
+        continue-on-error: true
         run: python3 check-frescura-visible.py --ayer --temas --glosario --dato --reto --seguimientos --estructura
 
       - name: Puerta de formato editorial (check-formato-editorial)
@@ -315,7 +336,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          ADDS="reto-juego.json netlify/functions/reto-respuestas.json .github/reto-salud.json temas-hoy.json en-desarrollo.json .github/hoy-en-ayer.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json conoce-funciones.json idolos-vivo.json idolos-historial.json .github/idolos-salud.json"
+          ADDS="posts.json reto-juego.json netlify/functions/reto-respuestas.json .github/reto-salud.json temas-hoy.json en-desarrollo.json .github/hoy-en-ayer.json .github/hoy-en-salud.json .github/fuentes-bitacora.md datos-herramientas.json .github/datos-herramientas-salud.json preguntale-indice.json preguntale-titulos-en.json universo/conoce.html universo/guia.html en-vivo.json .github/en-vivo-salud.json pagefind .github/buscador-total.json conoce-funciones.json idolos-vivo.json idolos-historial.json .github/idolos-salud.json"
           # MITIGACIÓN DE CONCURRENCIA v2 (20 dic 2026): el rebase de un
           # commit de datos contra otra corrida que regeneró los MISMOS
           # JSON cae en conflicto de contenido (visto en los logs de
@@ -369,7 +390,7 @@ jobs:
       # corrida (modo diagnóstico); la publicación sigue exigiendo
       # todo verde — este paso solo hace visible la lista completa.
       - name: Falla visible si alguna puerta reprobó
-        if: always() && (steps.p_conoce.outcome == 'failure' || steps.p_redaccion.outcome == 'failure' || steps.p_carriles.outcome == 'failure' || steps.p_movil.outcome == 'failure' || steps.p_buscador.outcome == 'failure' || steps.p_idolos.outcome == 'failure' || steps.p_temas.outcome == 'failure' || steps.p_caja.outcome == 'failure')
+        if: always() && (steps.p_conoce.outcome == 'failure' || steps.p_redaccion.outcome == 'failure' || steps.p_carriles.outcome == 'failure' || steps.p_movil.outcome == 'failure' || steps.p_buscador.outcome == 'failure' || steps.p_idolos.outcome == 'failure' || steps.p_temas.outcome == 'failure' || steps.p_caja.outcome == 'failure' || steps.p_frescura.outcome == 'failure')
         run: |
           echo "::error::Puertas reprobadas en ESTA corrida — ver el paso de cada una; nada se publicó con puertas rojas"
           exit 1
