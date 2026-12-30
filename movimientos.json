@@ -1,283 +1,204 @@
 {
  "generado": "2026-12-30",
- "hora": "08:58",
+ "hora": "14:53",
  "sesion": "2026-12-30",
  "mercadosCerrados": false,
  "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-30",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 38 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "7 empresas con noticia verificada del día; 59 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "USAR",
-   "nombre": "USA Rare Earth, Inc.",
-   "precio": 6.725,
-   "variacion_dia_pct": -7.11,
-   "volumen": 24131735,
-   "volumen_promedio_20d": 47191445,
-   "volumen_relativo": 0.51,
-   "sparkline": [
-    5.82,
-    6.095,
-    6.895,
-    7.24,
-    6.725
-   ],
-   "score": 88.39,
-   "listas": [
-    "most_actives",
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 7.11% en la sesión, con volumen de 0.5× su promedio de 20 días.",
-    "fuente": "Bloomberg.com",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZldDaVQxemJnNnB0SllzU1ZFeTh1eWtfMGdIS2szUXBVVjEtZGFRaGFZc2ZmYmdRZTRudk4yYkF3YkU2aFJTNVNzelRxNFkteE1KcVE3Z2dZc1g0TkE2bEZWaENCWHFDN2VDcWVYZ19RUkZYbWlrTEdqQzVScW5VS1pRTi1pQUQzTWFUcmFoRklZTjJsX2c5UHhUSEFRMmwxdzJLQXB4VWtaWGZpanJWQ2tB?oc=5"
-   },
-   "que_hace": "USA Rare Earth, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 2,
    "simbolo": "S",
    "nombre": "SentinelOne, Inc.",
-   "precio": 39.71,
-   "variacion_dia_pct": 8.56,
-   "volumen": 5059537,
-   "volumen_promedio_20d": 13938195,
-   "volumen_relativo": 0.36,
+   "precio": 39.53,
+   "variacion_dia_pct": 8.06,
+   "volumen": 28700177,
+   "volumen_promedio_20d": 13939090,
+   "volumen_relativo": 2.06,
    "sparkline": [
     34.32,
     34.57,
     34.83,
     36.58,
-    39.71
+    39.53
    ],
-   "score": 83.71,
+   "score": 65.04,
    "listas": [
+    "most_actives",
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Sube 8.56% en la sesión, con volumen de 0.4× su promedio de 20 días.",
-    "fuente": "The Business Times",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxObTBLQTZ5NDZiUHFWM1hxRDRhWVdJNXVGQjR2WXhlV0NvRzlIOWl4c3c4SnU1enlRbHIzZ0JITHpCc2UyN05QLV9sRWtsQVRxYm44T0lHSzVXQVNSSGdUeERYVXd6MG13Q1FJZHZZaU9BU0RBMjlucWtUcVRFQjAtb18yS2dEVzB3ZGtlY0xqZ3lVeGFFQ2dBUlFqenZ0OGRMY3BnXw?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 8.06% en la sesión, con volumen de 2.1× su promedio de 20 días.",
+    "fuente": "Nasdaq",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxON3RNUzVIbWxCZVE1N2JkNXI2SGlTdjZ4am1nVHBCbWhjTjRYLXpreXhzQWtXT0R0MnIxTnhDM2hYeXlwaXRaS2h3cDBnclRNV1JvZkFiSXhRMHJxNGdnWjF4WEVhdUdlNlNSSnRFVHVCaUVET0tZTVBEVFVYZG5sTXRSdUUyV2s?oc=5"
    },
    "que_hace": "SentinelOne, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
-   "simbolo": "AKAM",
-   "nombre": "Akamai Technologies, Inc.",
-   "precio": 129.115,
-   "variacion_dia_pct": 5.83,
-   "volumen": 1264487,
-   "volumen_promedio_20d": 5587685,
-   "volumen_relativo": 0.23,
+   "rango": 2,
+   "simbolo": "USAR",
+   "nombre": "USA Rare Earth, Inc.",
+   "precio": 6.635,
+   "variacion_dia_pct": -8.36,
+   "volumen": 65514519,
+   "volumen_promedio_20d": 47220345,
+   "volumen_relativo": 1.39,
    "sparkline": [
-    117.48,
-    118.59,
-    117.29,
-    122.0,
-    129.115
+    5.82,
+    6.095,
+    6.895,
+    7.24,
+    6.635
    ],
-   "score": 61.69,
+   "score": 63.12,
    "listas": [
+    "most_actives",
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Cae 8.36% en la sesión, con volumen de 1.4× su promedio de 20 días.",
+    "fuente": "Stocktwits",
+    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPdV9NU21ZYlVzT1M5aTlEcGhjdXg1MGpBQ3k0V0NYLVU3Wks0YThVZDhlWUhiaTFyQnN1Q3d4MVlXcmFZaUJ3RXJIX0UtQzRRN19nYml4elZycWZaNGRHVmFKczNjaC1meGNRQkc1X3pDQ2lQX0VDMW4zam5qd0ZDUG5PcDE4T0FtajllMUsyaGN1bXl5M1ZJcU42cnE3bGgyUHVaeVU2dVhEVkZ4NnBzUVFMS2M1aWVVLTM0QUw0Y0tENTlfVmZtbV8tcUFFZjRfTDM3dWRfMXZVamItNW9ZSC1wTUtkNWRqajJWdm9mNWpoRm1TWWhHQlNTLXJ3NnBleGltdzNOY2pCYjJoZVdOS3JaRnVJcklJ?oc=5"
+   },
+   "que_hace": "USA Rare Earth, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 3,
+   "simbolo": "IONQ",
+   "nombre": "IonQ, Inc.",
+   "precio": 34.14,
+   "variacion_dia_pct": 6.52,
+   "volumen": 59400483,
+   "volumen_promedio_20d": 33865365,
+   "volumen_relativo": 1.75,
+   "sparkline": [
+    31.21,
+    31.02,
+    29.57,
+    32.05,
+    34.14
+   ],
+   "score": 62.52,
+   "listas": [
+    "most_actives",
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Akamai Technologies (AKAM) Following India Channel Hire Still Looks Undervalued - Simply Wall St",
-    "fuente": "Simply Wall St",
-    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSGt3U1k0TUxCY1pkSHd3X2JQaUZmV3R4TjVzLWI5Y3VFUW1XTHhzdWI5RzJCRENGQnBtVkFfWElmNEg1MGJNa3Rqbm1TZ0NXT2NqYmRJVW1kclN0OGJ1elBmNzJJblZPQ1JOYjFjYjBkZTFLSjI2dDByakxwVkRVZEVMZHV0UXBvM1lnb052SHZJeTl1TEw4YnNYSUh4Y3FnRlQ1Ukk2REJvYldRWVNOWG0xeG5VX1o0NXg2V3dXNWpyOHVfRGhkYmxiOXZsLURwMlBn0gHYAUFVX3lxTFBzRjE1ZlVsb1oycDRwRy1PTlBQWHRmcXNtSFpDVWhQaDlRV1dPT1FyVFJBMHlQV0dsTzFwLThYdVV1emdISjJTZUdTYWY3SWVLWmtETnF1UEt2eENMUE1CYjI1OFZ2WWZBTlBPaG9GejQ1ZTVCM0QwSGhnOWJ0TFk0WGNuMmhNamtPWUk2YTIzWlVvSmpOdWVWS21yNFF0MWZEd3NrZlNYdEZlb1o2NDNIUG1iWGx1b3VvdGFTYTNvclo1c0FESkYwdzN6ZmxuRVkyMUlwd25SYQ?oc=5"
+    "texto": "IonQ's Biggest Opportunity Isn't Quantum Computing - Seeking Alpha",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMDFfOXltQzlUdlhycmhnY3l1U0x4dlBZWDdRV1RqUDFzclVVazNWeEhUMnJ4Qzg4V0FHS3pfQXdMSlh6UkVYN1RrVzhjVEZTQU5HbXhmZ29rdjd1Q3JWcFdaUzhhN0piSFhWN25PVWZDNWZCZzNmVWRiRE8yMkpBUDg5MklGSnA4aVVpNTRkRDdzLW8?oc=5"
    },
-   "que_hace": "Akamai Technologies, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Construye computadoras cuánticas con iones atrapados y vende su acceso por la nube."
   },
   {
    "rango": 4,
-   "simbolo": "GEN",
-   "nombre": "Gen Digital Inc.",
-   "precio": 35.15,
-   "variacion_dia_pct": 5.46,
-   "volumen": 1383827,
-   "volumen_promedio_20d": 7022815,
-   "volumen_relativo": 0.2,
+   "simbolo": "SKYD",
+   "nombre": "Skydance Corporation",
+   "precio": 8.121,
+   "variacion_dia_pct": -6.44,
+   "volumen": 20304468,
+   "volumen_promedio_20d": 23089925,
+   "volumen_relativo": 0.88,
    "sparkline": [
-    32.23,
-    32.82,
-    32.56,
-    33.33,
-    35.15
+    8.48,
+    8.77,
+    8.92,
+    8.68,
+    8.121
    ],
-   "score": 58.74,
+   "score": 49.01,
    "listas": [
-    "day_gainers"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 5.46% en la sesión, con volumen de 0.2× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPd0xLQnZlOXp4LTFmXzhEZkdLTUo3bXVScFhENnN5dU9DYnlNNnZOVUR1QnlJVzN5dDhULUZOakl1QUk5YTlKUHprZjVhQ2lkZFg1NVYxcnJRMFNQbU03OGZzYVpBTFVFOU41RWVrc2Y4c25RcWFUOFphRC05WmxXdl9RWGM3Q0FOTThRWS1LY0pJbVRkUDVPYnVnbkQwTWxpdnZJ?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 6.44% en la sesión, con volumen de 0.9× su promedio de 20 días.",
+    "fuente": "TipRanks",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNVlGbkZGYTl0eVdTc1U5amF4MEdxRGV4SkFxMVBpSUdsdmVvZ1JqQUhUdTdEbUxmZThQM09zRF84aF8wS3FKbWsyNWVIT2pNT3VRaElNYkExTFNDQmFaTVpYcHh1MGRvSWF4aGE0cGx3bVVQbGlKdVg1TUdpdFNyWDJCWkFBa2d5TEZSZmxQYzZVUmluN3VMZWZ2VVhlZw?oc=5"
    },
-   "que_hace": "Gen Digital Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Skydance Corporation: empresa de medios y entretenimiento que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 5,
-   "simbolo": "BMNR",
-   "nombre": "Bitmine Immersion Technologies, Inc.",
-   "precio": 13.075,
-   "variacion_dia_pct": 2.55,
-   "volumen": 7019335,
-   "volumen_promedio_20d": 39544105,
-   "volumen_relativo": 0.18,
+   "simbolo": "AAL",
+   "nombre": "American Airlines Group Inc.",
+   "precio": 12.445,
+   "variacion_dia_pct": 2.26,
+   "volumen": 32066403,
+   "volumen_promedio_20d": 51445235,
+   "volumen_relativo": 0.62,
    "sparkline": [
-    13.25,
-    13.7,
-    13.29,
-    12.75,
-    13.075
+    12.28,
+    12.32,
+    12.25,
+    12.17,
+    12.445
    ],
-   "score": 51.95,
+   "score": 38.01,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 2.55% en la sesión, con volumen de 0.2× su promedio de 20 días.",
-    "fuente": "Foreign Policy Journal · 29/12",
-    "url": "https://news.google.com/rss/articles/CBMigwJBVV95cUxNRXlvOXVzYXJ5QkppNTkxaThGZENwYjRpQnFkMmxncnNKZ0swcmhvTkxISzMxRExkeFR1SzBZNUJHQkJES3pvOW4tOFNOMEZxbURmU3ZUVGxjUlgtem1GUFVhVHhGT0lSbnQzZzJoTV9oMDR0cTkxbzdkN28zTlVPbFdTLVROalNvZEN1ajRLMFFlZ0V1d25wRTgyQTBRRGlJUHAzYWVJR3JEZHZQV0R0QUZXdEltbFZsRjN2UU9sdEw4MVFfRl9VS2QzNU4yZlhfNVRPY2laM0ZyanZ1bXltVExlTTJndU9FdDlPdDFUa2gtNTJJc2Y4RHlobTQwT1ptQzdF?oc=5"
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 2.26% en la sesión, con volumen de 0.6× su promedio de 20 días.",
+    "fuente": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPQ0hXNjVHdkR2d0FpNlFoTWoxcUV1bVhfeEkza1g5eHhmdTdEazlsOWZqNklodUtkMFpGSUYwZFFJanZ4V1dERWV1UnhBcG5PbFVQNy1Cd3NyX2ptcUZ1YWVWMFJMc0p5UEVORnNiNlhaanVFTF9keDRuWHl5R2Mwd3l5WGxjQjAxLWUxUDBfRGJlN3BfUGc2b0JIXzl1RkkwTjNrSGFJTXU5Y0JWSEpZVVE5endTbi1jcjZzbUNHdnZBd210RjdhSUdGVWdBMFNrT1BveGl3SXdIck5NSl83bmdKZ1l6dDVORklxdE1VbkVmd00?oc=5"
    },
-   "que_hace": "Bitmine Immersion Technologies, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Es American Airlines, una de las aerolíneas más grandes del mundo por pasajeros y rutas."
   },
   {
    "rango": 6,
-   "simbolo": "GCT",
-   "nombre": "GigaCloud Technology Inc.",
-   "precio": 61.545,
-   "variacion_dia_pct": -4.28,
-   "volumen": 112649,
-   "volumen_promedio_20d": 487130,
-   "volumen_relativo": 0.23,
+   "simbolo": "ZS",
+   "nombre": "Zscaler, Inc.",
+   "precio": 305.55,
+   "variacion_dia_pct": 4.03,
+   "volumen": 1681955,
+   "volumen_promedio_20d": 2178940,
+   "volumen_relativo": 0.77,
    "sparkline": [
-    66.9,
-    65.32,
-    63.19,
-    64.3,
-    61.545
+    287.24,
+    289.42,
+    289.85,
+    293.71,
+    305.55
    ],
-   "score": 46.24,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 4.28% en la sesión, con volumen de 0.2× su promedio de 20 días.",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQVHB2QmJXY1hNenNkSHlveTVFOU4xRjFGSDJUN09qNWFTTERKVVVUVXJQNmtuYVJhbEp2MzVrNG42UDR5LXA1VzkzUDlBSnZtdGUtNWxZbWpHNjFicnRtTEQxOWRDTDM0YWNqYTB1ZUt5dHFBVnhHVGtFUWU1ekZ3THZKeWpmZVRjcXFPbnJhdkxvWURUZzg4Y1BydHlpU3JfLUZkaDlvYUlYdXVTbUNubFEzd3lnQWl2dHlhV3VvZjQ5azZPRWl4NVpMYV9EQTlJTlR3Qk4zcS12RWxMcXp0UkFkWGtCdw?oc=5"
-   },
-   "que_hace": "GigaCloud Technology Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
-   "simbolo": "WULF",
-   "nombre": "TeraWulf Inc.",
-   "precio": 10.265,
-   "variacion_dia_pct": -3.25,
-   "volumen": 4767928,
-   "volumen_promedio_20d": 46123450,
-   "volumen_relativo": 0.1,
-   "sparkline": [
-    10.48,
-    10.68,
-    10.82,
-    10.61,
-    10.265
-   ],
-   "score": 45.67,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 3.25% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Simply Wall St",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNZFRTaUhTMk5HZnB1ZHlQT0xlUkJLdEdkazItQ01raG1nWDBCcFNXU09FTXExMmpfSFBVZEQ5dFdzMTRoNDRnS3lpUjNOQk5OTFFQejlrbEZwTDdrYnViR09OUmhvdkVGNHRSVEJlNHB6YUZuSnRSRXlaa25DeUVfbGJNOWEtel9WQUZsUVJjU0o4Sm9HMDZSY01mNHNHaUJzekN6TVpzVjc4Uzl1YXVPSkdjS2REbDlhU2hGUktEUkRDMlBCTFHSAcsBQVVfeXFMUGljSE4tdXJrQnF5SnplMUFodHljTG0xOU1FWVc5eGZVR0tBZ3ZHRVluaVJOcTlTcWl6TEJ4d2QyMEo4elZZdl9sLVp5aU83Q0RvYkdacEVLc2ZXVzRRRGdELVN5VmhZM3lteElpaHkwNnJTd0tyQ1FzYU0wd28ybTlXckotUXE4TWJlQ3BsNFJMeWxleTBreHI2dmlZc3hLYlpfRzlUTnAwLVhqaU14WEJtaFZaVzJxRVhQZld2ZjVvaXF2TDNaVzIxQnM?oc=5"
-   },
-   "que_hace": "TeraWulf Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 8,
-   "simbolo": "SPCX",
-   "nombre": "Space Exploration Technologies Corp.",
-   "precio": 154.12,
-   "variacion_dia_pct": -0.25,
-   "volumen": 9136406,
-   "volumen_promedio_20d": 110489165,
-   "volumen_relativo": 0.08,
-   "sparkline": [
-    154.91,
-    155.15,
-    154.47,
-    154.5,
-    154.12
-   ],
-   "score": 33.27,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 0.25% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Simply Wall St",
-    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUF9pdy1ScjZfNWoxX3pJMHhmUzN2R3pkaHBVUndreXJVTldJREV2V3JpajVtR1pLRS1MSEpiaWNVV09hdjZQRk4yaGhsX2M4YVNxTjA2RVVBMnBidlVaeWRNZVNBdllQMU9RR0RxakpJWU1LT3dWU3M2ZE5kdmpidlRCaGh3clhyTFBHZ2VpOGdxcUdSZnhkNmVFWjVnczZYQ3V1aW12bW84aU02RVZVelozdlR5dVFNUHl2Mmh2Y0R2T1hGMGZ3VzkwNDR2QdIB0wFBVV95cUxPUGVLUmh3Y3NwYVdpdElFZ1ota0F6R0xvcVlGdGxVT21tMm1icjFiWm1PamxXMS02bkFhZEQ4QnZEc0c3MndnSlAwaGZrV2s4SFFjMnM0Z21zVHVqZlh6aENGdjQ4Um8zXzk3SmNtVkktNnJDdFJNWGM1WHpJTXdueUtBb2c5Wl9lME0wbEZQRmFjNGtsTlY2UzJnZ1pPb0M3ZGZMRnRtb0dGaDBpS3BrX0NBNzlabnJKRlVHZU9nUGtpVl8wOV93d0RJeS1ZM1hpZ0Vr?oc=5"
-   },
-   "que_hace": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink)."
-  },
-  {
-   "rango": 9,
-   "simbolo": "FROG",
-   "nombre": "JFrog Ltd.",
-   "precio": 126.145,
-   "variacion_dia_pct": 4.62,
-   "volumen": 152020,
-   "volumen_promedio_20d": 2839910,
-   "volumen_relativo": 0.05,
-   "sparkline": [
-    117.45,
-    117.46,
-    116.29,
-    120.58,
-    126.145
-   ],
-   "score": 29.0,
+   "score": 33.71,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.62% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Investing.com",
-    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNbUdZVHVONmdjaGk1SVBKV1ltM1M0WnVxZ3JGS1g0WlhyUHluYXpXOTlnTjNjSVJ4bHlZemd1SktmY3NfOXFJM2xJUjlhREl5UUt6ZFFxZS1sbG5NS1ZyU2Y3TGVmZ29PeGRieDQ2MzNRVi1fMkkyLTlRSlNtQWFSY2E4LW1BZjAxN2wyaS1raHhwNXBETDZxR0xHTWdZblR3OWVzZllseVM4TmdTcU04UG40V0RrNGtjME85UDdSUFQ2NUk?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 4.03% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "kalkine.ca",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQcmdJd0w3N1lMTWFWYlBLcDNzTDdud1BrU0dJRVlmYlB3cjJYRkNHcTZtcGRpODZpbkZaUG5tRExlcTRzTnV1cXlRTTl4a2ZGTnZfMDJhYTlrYnZCcHluNm0zOUtKSDR2cmFxa1FtSTZOQUVwcDluUzhtcWRrQ3BQTVR5RDRDRER0eUpyb2RlclNBU1oxaFpFVlo3bG4wTVBpUDZmSVVkbnZlRHd5cUtucEcxSjhkOTVNYXNaaURvRkhOLVVNcV9TUmtJbFNKZHRJM0lRNEZWUVhpWXdFSzMtaTBn?oc=5"
    },
-   "que_hace": "JFrog Ltd.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Zscaler, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 10,
-   "simbolo": "VERA",
-   "nombre": "Vera Therapeutics, Inc.",
-   "precio": 29.655,
-   "variacion_dia_pct": -2.64,
-   "volumen": 42175,
-   "volumen_promedio_20d": 1240780,
-   "volumen_relativo": 0.03,
+   "rango": 7,
+   "simbolo": "TARS",
+   "nombre": "Tarsus Pharmaceuticals, Inc.",
+   "precio": 72.345,
+   "variacion_dia_pct": -5.27,
+   "volumen": 453764,
+   "volumen_promedio_20d": 714965,
+   "volumen_relativo": 0.63,
    "sparkline": [
-    30.46,
-    29.52,
-    30.33,
-    30.46,
-    29.655
+    79.995,
+    78.31,
+    76.35,
+    76.37,
+    72.345
    ],
-   "score": 9.56,
+   "score": 28.54,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 2.64% en la sesión, con volumen de 0.0× su promedio de 20 días.",
-    "fuente": "Investing.com India",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNVDlKcWtEYXpXWlQ3TFN5WVN4QW9RZ0FFdWZQbjdjNTc2S1BjUEVlWkJmQWIzS1ctVjNXMW5jZ19uR0ZnWG9KY2NVbU44X0Z5Tko4eWJwNVUtYk9GUWkyY29yWjNPcHNxYzBXVThQUjNYT2o2VFpFa1pqM1l3aFIyZGZhTkFnU2ctSzZaV1BHVVBEa2lYbzhNU1hnbzhkbEJGRVExTFo2NkdIcUpaMFJacEJKX2V0aHNQQktZSjJpSi1xaE5mOU5VcmxtV2gxYXZWc3RtWE9LemRLS0NPZ3EtSkhR?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 5.27% en la sesión, con volumen de 0.6× su promedio de 20 días.",
+    "fuente": "Investing.com Canada",
+    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdTJSOEFDSl8yY3ViUy1LSmU1aHFmQ2hSbnZWcmRNRzQ1aHUzdDVhQ2UwaDVZcUpZc1VVNk1MRk5pMDRVVmhvbzNwTUhPMm1EZUtvYkYtVXpUNUlWVE5ScEY3OXZMRWpVSGt3YlR0eHMzMzhUZzBrZTRpRmtGUC1sUGZCd1Q3UkVUUmpLbmtIMzFLdFhfQ3FMa2xnb0kyRGRTWjlpNGZ2OTh2YU16cjcyOEQxR3lKQTRoYVRhelVoSmo3eFNvb3pVZFFFWVpfMWExOEI2aVpCWGE1R1k?oc=5"
    },
-   "que_hace": "Vera Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Tarsus Pharmaceuticals, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
