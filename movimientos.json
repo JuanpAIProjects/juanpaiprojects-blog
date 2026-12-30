@@ -1,103 +1,22 @@
 {
  "generado": "2026-12-29",
- "hora": "15:31",
+ "hora": "20:48",
  "sesion": "2026-12-29",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-29",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 49 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "8 empresas con noticia verificada del día; 62 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "BEP",
-   "nombre": "Brookfield Renewable Partners Inc.",
-   "precio": 37.07,
-   "variacion_dia_pct": 6.92,
-   "volumen": 4058044,
-   "volumen_promedio_20d": 2036535,
-   "volumen_relativo": 1.99,
-   "sparkline": [
-    36.46,
-    35.9,
-    34.61,
-    34.67,
-    37.07
-   ],
-   "score": 41.55,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Sube 6.92% en la sesión, con volumen de 2.0× su promedio de 20 días.",
-    "fuente": "marketscreener.com",
-    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOMnBUYzNKbGNLRzRQY2x6c0x2SktnYTdBbFNmV21FWDRLR0NrMTgteVdlS2ozZ0RTLWNQSGhJWkhjOE1DMTd5aVA4bS1LSklNbEtVTFkwdzNmcUs3VTNfeGJOeTdsSWoxU3hRUzRVUm00eXhzNC0ydGpfOUFYZXZHelJMaXcydXI5LW4tSzhxR1h2ZERFNTJaWnF3VXhQUnZ3Q0JCdDFsdm1Vd2ttVzdQZG04YlFDaG5taDFPSmhuVGczWGxvUkV2cmlBUmtMcGhDUFpTUzNPdTBlQ1NoUE5NX0owcTJBZw?oc=5"
-   },
-   "que_hace": "Brookfield Renewable Partners Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 2,
-   "simbolo": "BWLP",
-   "nombre": "BW LPG Limited",
-   "precio": 24.41,
-   "variacion_dia_pct": 4.32,
-   "volumen": 1646952,
-   "volumen_promedio_20d": 666450,
-   "volumen_relativo": 2.47,
-   "sparkline": [
-    23.1,
-    23.03,
-    23.26,
-    23.4,
-    24.41
-   ],
-   "score": 37.3,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.32% en la sesión, con volumen de 2.5× su promedio de 20 días.",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSVVKdjdSVVlXaWVwUFYxckwxWU9iN2NIYU8wLVFJTjlQMzZLR0lBVzkxZ3J2RFQ1NWIxVnh5TmQ1T2t5WXpERVdpZm1Ja21sU0p1cU94MDVtMkR6RlpiaGhnQ01vNVpLQ1RFNGFLLTdJeVROT2xRT2RoQzhQOUVkN29mbXp4UkdzQTVzNWlkaHhEak1iYk5SbVF0bFBCNU5VdUYzNGV4RXNTNFdTY29tZWd3ejZnaVc3S2NkVkU1OUZDSko0a2RQTWRDMllndFNBWHpfSk03STU?oc=5"
-   },
-   "que_hace": "BW LPG Limited: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 3,
-   "simbolo": "IREN",
-   "nombre": "IREN Limited",
-   "precio": 14.12,
-   "variacion_dia_pct": 1.07,
-   "volumen": 64736067,
-   "volumen_promedio_20d": 75589475,
-   "volumen_relativo": 0.86,
-   "sparkline": [
-    12.34,
-    12.65,
-    13.74,
-    13.97,
-    14.12
-   ],
-   "score": 36.71,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 1.07% en la sesión, con volumen de 0.9× su promedio de 20 días.",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSVVKdjdSVVlXaWVwUFYxckwxWU9iN2NIYU8wLVFJTjlQMzZLR0lBVzkxZ3J2RFQ1NWIxVnh5TmQ1T2t5WXpERVdpZm1Ja21sU0p1cU94MDVtMkR6RlpiaGhnQ01vNVpLQ1RFNGFLLTdJeVROT2xRT2RoQzhQOUVkN29mbXp4UkdzQTVzNWlkaHhEak1iYk5SbVF0bFBCNU5VdUYzNGV4RXNTNFdTY29tZWd3ejZnaVc3S2NkVkU1OUZDSko0a2RQTWRDMllndFNBWHpfSk03STU?oc=5"
-   },
-   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
-  },
-  {
-   "rango": 4,
    "simbolo": "GRAB",
    "nombre": "Grab Holdings Limited",
    "precio": 2.67,
    "variacion_dia_pct": -1.48,
-   "volumen": 54289400,
+   "volumen": 55363300,
    "volumen_promedio_20d": 66722310,
-   "volumen_relativo": 0.81,
+   "volumen_relativo": 0.83,
    "sparkline": [
     2.71,
     2.68,
@@ -105,7 +24,7 @@
     2.71,
     2.67
    ],
-   "score": 35.93,
+   "score": 36.2,
    "listas": [
     "most_actives"
    ],
@@ -117,68 +36,41 @@
    "que_hace": "Grab Holdings Limited: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 5,
-   "simbolo": "BILI",
-   "nombre": "Bilibili Inc.",
-   "precio": 11.64,
-   "variacion_dia_pct": -5.37,
-   "volumen": 4815263,
-   "volumen_promedio_20d": 3902385,
-   "volumen_relativo": 1.23,
+   "rango": 2,
+   "simbolo": "MRNA",
+   "nombre": "Moderna, Inc.",
+   "precio": 251.0,
+   "variacion_dia_pct": 6.89,
+   "volumen": 8386700,
+   "volumen_promedio_20d": 10835890,
+   "volumen_relativo": 0.77,
    "sparkline": [
-    12.92,
-    13.06,
-    13.39,
-    12.3,
-    11.64
+    249.31,
+    252.12,
+    250.86,
+    234.82,
+    251.0
    ],
-   "score": 35.59,
+   "score": 34.72,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 5.37% en la sesión, con volumen de 1.2× su promedio de 20 días.",
-    "fuente": "KuCoin · 28/12",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcUlobUNiNWJRdkJ2LTFZT2x2VlkzWXFqM2xmVGVqT0ROWXp4czFhdnNfaFAzSEV0ckpDTkhlbmFuelRzU2kzNUpmLWtCa09jSWhoWWFsSHdlS3FVNmJMOGdXZi1qSjdYakxMeFhGc0hFNk9EaXB2ekIwUUhjNFhEb19BZmt6R3VBakpuVmFLTEJ3ZHhtX1U5SlY3anVKRk43QVhj?oc=5"
+    "texto": "Moderna (MRNA) Wins Appeal Over $1.3B Arbutus Payment - GuruFocus",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQdmFpOVZ3MFZNOEthOXFlTXBTblY2WVlKS1ZTQmF2Q1phRXcxMzM0NjlhbnZyV3UzRXc1RDFPMF9DU2x4dlVRdWdiR1RwRmdOblhsVUZqekZ2MmxkVGctZzJpNExEX2U2SkhOdjdwdmtYZlFfcDhPNldlWElEMzc2eTNHOU5mcW5scGZ0Tl9OTlRzdw?oc=5"
    },
-   "que_hace": "Bilibili Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Moderna, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
-   "simbolo": "WULF",
-   "nombre": "TeraWulf Inc.",
-   "precio": 10.61,
-   "variacion_dia_pct": -1.94,
-   "volumen": 36406217,
-   "volumen_promedio_20d": 46813980,
-   "volumen_relativo": 0.78,
-   "sparkline": [
-    9.92,
-    10.48,
-    10.68,
-    10.82,
-    10.61
-   ],
-   "score": 34.6,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "TeraWulf Edges Up 0% After Closing Debt Deal - Timothy Sykes",
-    "fuente": "Timothy Sykes",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1BUnNQbFBRbWhQWF9ySXpOVU13YjcwLUhNNHhQNDYxT2poeFc1Uk42MjdmX2VNMS1SSkk5TnhvbXBuOUJZRXRUNUwzN2tDY2hUSWljejF4d3VybEk5M1U0VWxmTXgwNDJWdHFER3lYZ2l3ZDVhR3VJ?oc=5"
-   },
-   "que_hace": "TeraWulf Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
+   "rango": 3,
    "simbolo": "S",
    "nombre": "SentinelOne, Inc.",
    "precio": 36.58,
    "variacion_dia_pct": 5.02,
-   "volumen": 10079514,
+   "volumen": 10191900,
    "volumen_promedio_20d": 14012350,
-   "volumen_relativo": 0.72,
+   "volumen_relativo": 0.73,
    "sparkline": [
     34.02,
     34.32,
@@ -186,24 +78,24 @@
     34.83,
     36.58
    ],
-   "score": 32.6,
+   "score": 32.74,
    "listas": [
     "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 5.02% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "The Manila Times",
-    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOR0FxUWczalVySFBiVlh0dkRKNGhheFNlS094V2ZwZkFaTm1HV0YxWkJMNnJ3amNaQi1MSXRsclRYNldkNmtYSXhfazdQbDlmZUl0QlczdFBYbTlnTjA0ZUl3UDRfUTY1MHYzczhVczlyMmo3MjhxbnhUemdkUmRuNExrWnpyRXBMUG5pRHQzd1AwaVZxVDZSd3MySG1xdnF2b1ByWndBUGFDRlhsX3JZb3VyRkRDTndNVFFQdF9KRUlOeGpZR2VtVnVwZzVNUXUtZ0N2eGxMdHRna3dESGRtRVFxbU9LTHRDZXY1aDR1UTMtRzdsZmpXa0tn0gH_AUFVX3lxTFBaRk14X21HTWdQeXl0QWVDcHdnamNzT3FHRE9CaGZsall6N1JXRjNVUHA2NUttUVNnNmpRUFNwamNNR09nYTBPMzZGOUZ4NVE2SmZrMjdLWWxVMTdzQ3hPSUZZRG5MMWh2dmNwWjZ5b2R3RG1URnUtQlpCVzZ1eFZnWGhNRDc4bVR0NkZ2QnBtYlJERXFBY2l1Tlh1SkIzMEVHRHFBajJwdEFQWFdwVkotUzBTVEtzR0xOU3ZzMDBTOUI5MEh4NnZoTDBfZVhEZWJEam8wLWxiVVB4bWh6QWJpblgtSDNYdXRHQkREOTFldEpYcno3akpTWG1mMFBwdw?oc=5"
+    "texto": "SentinelOne (S) Looks 46% Overvalued - GuruFocus",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBRNlFqWXowTU9ONEo0a1Brc2xwSFJ5ZVRUUHYtbnJhemU5U05BcnFBWTloSXlCbFBxbUhzYWFTbVVLbTVadS1vUHFneTNNUTNOVW8wMlQ0SmxOUWdyVWZBWXVjU04tY1FwNnk3WmxBdXVxN2wxNzhvZ3Zmaks?oc=5"
    },
    "que_hace": "SentinelOne, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 8,
+   "rango": 4,
    "simbolo": "CHYM",
    "nombre": "Chime Financial, Inc.",
    "precio": 32.25,
    "variacion_dia_pct": -4.19,
-   "volumen": 4946468,
+   "volumen": 4946600,
    "volumen_promedio_20d": 7178650,
    "volumen_relativo": 0.69,
    "sparkline": [
@@ -213,26 +105,53 @@
     33.66,
     32.25
    ],
-   "score": 28.55,
+   "score": 28.51,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 4.19% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQT2xaRXpDZUlDN2JSMEEzenVHT2NnMGFoMGdHbTdfZENSNGVnTWRZOWtzbWl3MVRoWVREWjM4dklWbENqQ3RFS2w4RzlpeEdUQjNDa0Y3M2dTOVdLM0M0WkZHYWdlRlRwbUpDMTI4Y2hmSjFmMFU4bXd3NHluZ29GTGVQQ3FkTnVMLThiSXNmckVrQkhab24yWHZXMC1MWlRQYWJMbUFobTV3M0xUU3YwOXFLUVBkVVU?oc=5"
+    "texto": "Un analista bajó su recomendación o su precio objetivo. Cae 4.19% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "Quiver Quantitative",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQUUJpbmpOMnMxdHZQYXFhd1RXSzQ5S1EtdmhmTmtYaTVmakt6eGF4aGZfX1JyTUR6VUhQdWlWNWxxRlhfc2FsNU9mRmlHZ3UwcFNTNzI3S0k1MnZManRYN2ZUNldiWWNHSXRYZFJMNlVwaGh4ZkhVaEhYTF92dDFWRGFWOVF6SVhqTnJ6UmNEVUMyajFQelg0ZlZibElmVFpiVlBGWWFUcHVVSkN4THdIUmVId2ZXaUE?oc=5"
    },
    "que_hace": "Chime Financial, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 9,
+   "rango": 5,
+   "simbolo": "EXTR",
+   "nombre": "Extreme Networks, Inc.",
+   "precio": 34.62,
+   "variacion_dia_pct": 4.09,
+   "volumen": 1725100,
+   "volumen_promedio_20d": 1727420,
+   "volumen_relativo": 1.0,
+   "sparkline": [
+    32.96,
+    33.2,
+    32.99,
+    33.26,
+    34.62
+   ],
+   "score": 28.15,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Extreme Networks (EXTR) Up 4.1%, GF Value Says Overvalued - GuruFocus",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQTnc2d0JCbDk5dkozcUc3bUxIMjJfdUF6dVJOYmdWRVdlcGw3OF9OSWFrTGEtMVVmeG9MZmNVNUF0aU1Kbk9vLVhGMk15Z25RTEVzbWUzb21LenJueXVGMUdHR3FTQlhWSVpyQ0o4MGlDM1pVajBUQW9ySDZYb1E5TlBXazVfZDNWdm12YXllYWdnX25PSFE?oc=5"
+   },
+   "que_hace": "Extreme Networks, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 6,
    "simbolo": "BLSH",
    "nombre": "Bullish",
    "precio": 23.97,
    "variacion_dia_pct": -4.65,
-   "volumen": 1484733,
+   "volumen": 1538300,
    "volumen_promedio_20d": 1846135,
-   "volumen_relativo": 0.8,
+   "volumen_relativo": 0.83,
    "sparkline": [
     25.0,
     25.8,
@@ -240,7 +159,7 @@
     25.14,
     23.97
    ],
-   "score": 26.06,
+   "score": 26.52,
    "listas": [
     "day_losers"
    ],
@@ -252,31 +171,58 @@
    "que_hace": "Bullish: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 10,
-   "simbolo": "BIRK",
-   "nombre": "Birkenstock Holding plc",
-   "precio": 26.5,
-   "variacion_dia_pct": -4.02,
-   "volumen": 2857416,
-   "volumen_promedio_20d": 4240485,
-   "volumen_relativo": 0.67,
+   "rango": 7,
+   "simbolo": "BRBR",
+   "nombre": "BellRing Brands, Inc.",
+   "precio": 18.04,
+   "variacion_dia_pct": 4.88,
+   "volumen": 2059200,
+   "volumen_promedio_20d": 3481580,
+   "volumen_relativo": 0.59,
    "sparkline": [
-    27.31,
-    27.53,
-    28.33,
-    27.61,
-    26.5
+    17.63,
+    17.66,
+    17.72,
+    17.2,
+    18.04
    ],
-   "score": 26.01,
+   "score": 24.48,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.88% en la sesión, con volumen de 0.6× su promedio de 20 días.",
+    "fuente": "Nasdaq",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOOHRMMGpMbkE2ZVlkQmNIUlVySmhUWDlIZVVURzk5VjlsOTJkSFQ3TzA1UlZpbnV3UnN2a0pNalNjX0JWc19mNEduXzVQSE9zYUhmYUMzZEVUSnl3UjhVSjJSczBRSGh2ZHRTbEowMnR4QWlYa3M4VlZoRENNX3hZTzhBMFdtckVaVkk0RGJnZVhKbjYyMkZISkJDWQ?oc=5"
+   },
+   "que_hace": "BellRing Brands, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "MFP",
+   "nombre": "Midera Food Processing, Inc.",
+   "precio": 50.42,
+   "variacion_dia_pct": -4.42,
+   "volumen": 329800,
+   "volumen_promedio_20d": 802260,
+   "volumen_relativo": 0.41,
+   "sparkline": [
+    49.95,
+    50.34,
+    52.46,
+    52.75,
+    50.42
+   ],
+   "score": 13.48,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 4.02% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "PR Newswire",
-    "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOVG9JeXFvVkZ6aklDbno2RUtBa0JLeGZlc0F1dUwwYmFma3NSdHJESHIzaHlGUEFlU3lxVl9WLUxpNVhsTDRmZUtfZ3NsR3FZYUNDbHl3T1NCcTBBYTFnc1YxRU9LSHMxTjQ3eWMzQ2ZQN2t3VHFQRHJGWUc2VFVxOFdPbWNUNHZPNWc5bHVNdW93TlNyWDFzX0dtLVkwNktGakUwdFFjU3FBMF85eTUwcEdOanpTYlZndUlKOC1GZGhvRGVTNGRlUUVlY2FHTlFNSlU1ZEVOYUFIUmVnQzIydDVnQVNrSzZ6UUZkalV6OEcySktfZGhZdmktOGhRWjYwYkdDT1hVcUctUWVSV2FwcVlQYmVpRmM?oc=5"
+    "texto": "Top Midera Food Processing (MFP) Competitors 2026 - MarketBeat",
+    "fuente": "MarketBeat · 28/12",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1mZndRdEU0VVE0bUpYME83WWlXU2g5TG1UT3QyT3hJZkVXNmtQM1FadnhWMWRfeDFYVzZLd2V5R0owaHM4WDlGeXFFdTc4Z3VRUksxQ1kzU3hoX2I2NFRCOG82MU9WdF9ZYk43NlNoNHdEcGtUbVZqNy1HVWxvY3c?oc=5"
    },
-   "que_hace": "Fabrica las sandalias Birkenstock, marca alemana de calzado premium."
+   "que_hace": "Midera Food Processing, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "generado": "2026-12-29",
- "hora": "15:31",
+ "hora": "20:48",
  "sesion": "2026-12-29",
  "metodo": "Score semanal = 100 × (0.60 × |variación de las últimas 5 sesiones| normalizada + 0.40 × volumen relativo normalizado), sobre los candidatos de las listas del día.",
  "fuente": "Gráficos diarios de Yahoo Finance",
@@ -12,8 +12,8 @@
    "precio": 12.07,
    "variacion_semana_pct": -37.1,
    "variacion_dia_pct": -40.63,
-   "volumen": 1537614,
-   "volumen_relativo": 12.16,
+   "volumen": 1548700,
+   "volumen_relativo": 12.25,
    "sparkline": [
     19.41,
     20.43,
@@ -30,8 +30,8 @@
    "precio": 7.24,
    "variacion_semana_pct": 39.23,
    "variacion_dia_pct": 5.0,
-   "volumen": 149656906,
-   "volumen_relativo": 3.7,
+   "volumen": 150626500,
+   "volumen_relativo": 3.72,
    "sparkline": [
     5.58,
     5.82,
@@ -48,8 +48,8 @@
    "precio": 6.52,
    "variacion_semana_pct": 19.41,
    "variacion_dia_pct": 4.32,
-   "volumen": 7560019,
-   "volumen_relativo": 3.15,
+   "volumen": 7575800,
+   "volumen_relativo": 3.16,
    "sparkline": [
     5.21,
     5.22,
@@ -57,7 +57,7 @@
     6.25,
     6.52
    ],
-   "score": 56.1
+   "score": 56.08
   },
   {
    "rango": 4,
@@ -66,8 +66,8 @@
    "precio": 10.56,
    "variacion_semana_pct": -17.37,
    "variacion_dia_pct": 3.23,
-   "volumen": 30307759,
-   "volumen_relativo": 1.29,
+   "volumen": 30456000,
+   "volumen_relativo": 1.3,
    "sparkline": [
     11.39,
     10.66,
@@ -75,7 +75,7 @@
     10.23,
     10.56
    ],
-   "score": 44.06
+   "score": 44.11
   },
   {
    "rango": 5,
@@ -84,8 +84,8 @@
    "precio": 99.93,
    "variacion_semana_pct": 8.81,
    "variacion_dia_pct": 5.3,
-   "volumen": 434814,
-   "volumen_relativo": 3.94,
+   "volumen": 491800,
+   "volumen_relativo": 4.45,
    "sparkline": [
     93.11,
     93.79,
@@ -93,7 +93,7 @@
     94.9,
     99.93
    ],
-   "score": 42.05
+   "score": 43.21
   },
   {
    "rango": 6,
@@ -102,8 +102,8 @@
    "precio": 32.05,
    "variacion_semana_pct": -11.54,
    "variacion_dia_pct": 8.39,
-   "volumen": 66713551,
-   "volumen_relativo": 2.11,
+   "volumen": 67117500,
+   "volumen_relativo": 2.12,
    "sparkline": [
     32.7,
     31.21,
@@ -120,7 +120,7 @@
    "precio": 6.65,
    "variacion_semana_pct": -11.8,
    "variacion_dia_pct": -15.39,
-   "volumen": 222958,
+   "volumen": 223200,
    "volumen_relativo": 1.75,
    "sparkline": [
     7.4,
@@ -129,34 +129,16 @@
     7.86,
     6.65
    ],
-   "score": 38.55
+   "score": 38.51
   },
   {
    "rango": 8,
-   "simbolo": "NGL",
-   "nombre": "NGL Energy Partners LP",
-   "precio": 17.29,
-   "variacion_semana_pct": 10.13,
-   "variacion_dia_pct": 12.35,
-   "volumen": 441753,
-   "volumen_relativo": 2.25,
-   "sparkline": [
-    15.54,
-    15.49,
-    15.73,
-    15.39,
-    17.29
-   ],
-   "score": 38.49
-  },
-  {
-   "rango": 9,
    "simbolo": "ECO",
    "nombre": "Okeanis Eco Tankers Corp.",
    "precio": 95.85,
    "variacion_semana_pct": 14.0,
    "variacion_dia_pct": 4.38,
-   "volumen": 696590,
+   "volumen": 698600,
    "volumen_relativo": 1.14,
    "sparkline": [
     87.61,
@@ -165,17 +147,17 @@
     91.83,
     95.85
    ],
-   "score": 37.66
+   "score": 37.63
   },
   {
-   "rango": 10,
+   "rango": 9,
    "simbolo": "INSW",
    "nombre": "International Seaways, Inc.",
    "precio": 118.14,
    "variacion_semana_pct": 13.63,
    "variacion_dia_pct": 6.09,
-   "volumen": 839721,
-   "volumen_relativo": 1.13,
+   "volumen": 842100,
+   "volumen_relativo": 1.14,
    "sparkline": [
     107.22,
     108.83,
@@ -183,7 +165,25 @@
     111.36,
     118.14
    ],
-   "score": 37.0
+   "score": 37.06
+  },
+  {
+   "rango": 10,
+   "simbolo": "DHT",
+   "nombre": "DHT Holdings, Inc.",
+   "precio": 25.42,
+   "variacion_semana_pct": 13.23,
+   "variacion_dia_pct": 4.39,
+   "volumen": 4139000,
+   "volumen_relativo": 1.09,
+   "sparkline": [
+    23.48,
+    23.58,
+    23.87,
+    24.35,
+    25.42
+   ],
+   "score": 36.0
   }
  ]
 }
