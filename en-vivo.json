@@ -1,9 +1,19 @@
 {
  "version": "1",
  "fecha": "2026-12-30",
- "generado": "2026-12-30 05:43",
+ "generado": "2026-12-30 13:17",
  "zona": "America/Mexico_City",
- "ahora": null,
+ "ahora": {
+  "hora": "11:30",
+  "titulo": "El acta de la Fed sale hoy a las 13:00: el voto fue 12-0, lo que importa es qué tan dividido salió el banco por dentro",
+  "texto": "El acta de la Fed sale hoy a las 13:00: voto 12-0 para subir a 4.00–4.25%, termómetro de enero en 86–87.5% y el bono a 10 años en 5.06%. La vara de lectura en 3 líneas y la predicción del día.",
+  "url": "posts/2026-12-30-acta-fed.html",
+  "tipo": "post",
+  "audio": "assets/audio/2026-12-30-acta-fed.mp3",
+  "video": "assets/video/2026-12-30-acta-fed.mp4",
+  "videoCover": "assets/video/2026-12-30-acta-fed-cover.jpg",
+  "tema": "Economía y mercados"
+ },
  "sigue": [
   {
    "id": "previa",
@@ -12,7 +22,8 @@
    "titulo_en": "The Preview",
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
-   "estado": "proximo"
+   "estado": "publicado",
+   "url": "posts/2026-12-30-la-previa.html"
   },
   {
    "id": "post",
@@ -51,87 +62,151 @@
    "estado": "proximo"
   }
  ],
- "ya_salio": [],
+ "ya_salio": [
+  {
+   "hora": "06:40",
+   "titulo": "Antes de la apertura: las minutas de la Fed salen hoy y la vivienda de octubre salió en línea",
+   "texto": "Las minutas de la Fed salen hoy a las 14:00 ET y el PMI de Chicago a las 9:45 ET; la vivienda de octubre salió en línea (+2.4% anual) y el termómetro de enero marca Kalshi 86% y Polymarket 87.5%.",
+   "url": "posts/2026-12-30-la-previa.html",
+   "tipo": "post",
+   "audio": "assets/audio/2026-12-30-la-previa.mp3",
+   "serie": "Antes de la apertura",
+   "tema": "Economía y mercados"
+  },
+  {
+   "hora": "06:40",
+   "titulo": "El reto de hoy: subir y bajar el mismo porcentaje no te deja donde empezaste",
+   "texto": "El acertijo diario al cierre de La nota del día: un índice sube 10% un mes y baja 10% al siguiente; si empezó en 100, ¿dónde queda?",
+   "url": "/nota-del-dia",
+   "tipo": "reto"
+  },
+  {
+   "hora": "11:30",
+   "titulo": "El acta de la Fed sale hoy a las 13:00: el voto fue 12-0, lo que importa es qué tan dividido salió el banco por dentro",
+   "texto": "El acta de la Fed sale hoy a las 13:00: voto 12-0 para subir a 4.00–4.25%, termómetro de enero en 86–87.5% y el bono a 10 años en 5.06%. La vara de lectura en 3 líneas y la predicción del día.",
+   "url": "posts/2026-12-30-acta-fed.html",
+   "tipo": "post",
+   "audio": "assets/audio/2026-12-30-acta-fed.mp3",
+   "video": "assets/video/2026-12-30-acta-fed.mp4",
+   "videoCover": "assets/video/2026-12-30-acta-fed-cover.jpg",
+   "tema": "Economía y mercados"
+  }
+ ],
  "sellos": [
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 05:41",
+   "sello": "hoy, 13:16",
    "url": "/#hoy-en"
   },
   {
    "superficie": "Termómetros",
    "superficie_en": "Thermometers",
-   "sello": "29 dic, 07:52",
+   "sello": "hoy, 06:40",
    "url": "/#termometros"
   },
   {
    "superficie": "Mercados hoy",
    "superficie_en": "Markets today",
-   "sello": "hoy, 05:11",
+   "sello": "hoy, 12:22",
    "url": "/#mercados"
   },
   {
    "superficie": "Mi Radar",
    "superficie_en": "My Radar",
-   "sello": "hoy, 01:49",
+   "sello": "hoy, 09:40",
    "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
-   "sello": "29 dic, 11:30",
+   "sello": "hoy, 11:30",
    "url": "/#novedades"
   },
   {
    "superficie": "El reto",
    "superficie_en": "The challenge",
-   "sello": "29 dic, 06:40",
+   "sello": "hoy, 06:40",
    "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
-   "hora": "05:19",
-   "titulo": "La inflación de Portugal baja hasta el 3,0% en diciembre",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQMl9aclVDRmRHMU1oYVpCTFdvRWRzb202WEhBcjNUNFY1YklUS1Q1YS15T1hUZVRGZl93cVJVaFk3UnJneUNDd29BbzhLUjBGQ2x3V2taZjhwdXlTNXlJa3YxZWY5R3BjZHVnZ2RaWkpiT2ZJcE5feE5HdVFQNFNlN1VUUkpjZnpsaU52MFBiOElSeFE5bEdjakdn?oc=5",
-   "fuente": "Hoy en… · Investing.com",
-   "fuente_en": "Today in… · Investing.com"
+   "hora": "13:11",
+   "titulo": "A los funcionarios de la Fed les preocupa este mes que el progreso de la inflación se haya estancado",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOYUJRUXQtUVllaFJMYnFoR19WT3BBcGY3Q1pMVG52V3RuM3pWWGJiN1MyOHhCcU9HN1BNbU80STJyWHlYNWNoTWNTY1c4ZzRHNnNsV0VkelMzekNkMjFGZm9semdKOEpHQ3dTcVZNLTl1WmRzN2Z3a283dTd5ZWFOa2pISHBYamxYS2NNU0pIYWU5NXd0Q09FWVlkZzJXU2E4QklYTnlRU1VWOFY3bjdVTzB1Y3JPUVhEVklmQlpn?oc=5",
+   "fuente": "Hoy en… · WSJ",
+   "fuente_en": "Today in… · WSJ"
   },
   {
-   "hora": "05:11",
-   "titulo": "Mercados: S&P 500 −0.3% · Nasdaq −0.6% · Dow Jones −0.1%",
+   "hora": "13:05",
+   "titulo": "Drones, helicópteros y miles de agentes: el operativo de Nueva York para Año Nuevo en Times Square",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNY21VT29CWl9wcEptZXpkME1HbDJUOE13bEFFbTdPMkI4RVd1dEk4bHhuRTdaMWV3bWotM01iMW9RMWdaUV9BNlJDRUpTSk5aY0Z0NjVUOEU0MXdQSGZwZkdZbXRrRFk3ZFFtMXB2cE4wWElqSWRWRFIzdF95Y2VOTG5FMlg3eEtfMjFYTUpJNkd0amE0Ym1LSHk2dEJGczFFdzFMV3JZOGpBNktXd0U5ejdQMU1Ed09xUVR3dlZwckMzUEVETzZ1ZWxycGdvQUMyLVp0T2ZxQ25yY2xkQmUydw?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "12:34",
+   "titulo": "Las acciones estadounidenses caen por tercer día consecutivo mientras Wall Street completa sus últimos días de negociación en 2026",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNVmNhSHJmenl3YWFYYTJvcjRLRi1YbjBoU29Vc1dod1FWWFZQeXZjTnZqc09hOHJxTmVyRXJIOEkzbE56T3loU3p0RTd0aGZ2YXkwLVRIQldCSWlTSGVSY3NJaVVTWWZSaGk0TnFLVkxNYVYtRkk1a1E4SFRVVzduaTZHMkc5M001YWJpaUxYQUpmYWs?oc=5",
+   "fuente": "Hoy en… · AP News",
+   "fuente_en": "Today in… · AP News"
+  },
+  {
+   "hora": "12:26",
+   "titulo": "Claude pone a prueba la confianza de sus usuarios tras recopilar datos de sus computadores",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQTVVQzJBRW84TEVJVzF3VXNRM0V4bFN0cW5sdUQzWU1pWlFNMkpybXVVeXV4MV9nNmktTVpNWWpmVVJvb0RmUFVzeHNBTW9QLU9fQzhKME1sZGV0U1laWnpfTklHc2ZDclZ3cDVIVmVoRGtjYUttTEI2VVNLNXM1enZ4NGhzSkl3eWFYVmxn0gGbAUFVX3lxTE1rOF9NajFBZjFjRHJ0S1ZYNlRYQTNlV284SVZlTXM5aXFkQ1hORTdpZEpDTXJCNGY2dkdMZFgxLWl4aEszLUp3b2lrNVlIMExyRzRkZFJpRWhqRTI3TmNiR1FDQTZaSVc1N1FnOFF3Wk9ZZWdQVk9KOUZ2ZkRZSDREdEE0MFR6WV9kVEd6ejg5TkV3aC1Remo3VENj?oc=5",
+   "fuente": "Hoy en… · Expansión",
+   "fuente_en": "Today in… · Expansión"
+  },
+  {
+   "hora": "12:22",
+   "titulo": "Mercados: S&P 500 −0.4% · Nasdaq −0.6% · Dow Jones −0.2%",
    "url": "/#mercados-hoy",
    "fuente": "Mercados",
    "fuente_en": "Markets"
   },
   {
-   "hora": "05:05",
-   "titulo": "Los rivales de Nvidia, Google y AMD, pueden ganar mucho con la agitación de Huang en 2027",
-   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9XU3FzcjgtS3VHOHR5dDl6Z1ZZLVhZNGFWQWk5cmJxNk5mQkhnTEpRQ2ZUR1VtSFhKem12SFQxNDdhdWJZUV9BR2NTdVUySnVSQ1dNMFByQk9sb0dOaEVlYzRHdWVwMEE5aF9rR2N6d1gzUUJMQzhQUzhNOA?oc=5",
-   "fuente": "Hoy en… · Barron's",
-   "fuente_en": "Today in… · Barron's"
+   "hora": "11:35",
+   "titulo": "Por qué la moneda de Bolivia fue la que más se depreció en el mundo en 2026 (y qué revela sobre la economía del país)",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB0STg4b3oxUU5pXzRKSUI0VUIzb1pyVFAtN2RMRVpZV0dEUFFqUmFfVVQybUF6cGZOUkRmM2JYel9TTDcwUWo4OEV6QmZQbEhwVmZHbWUxeDFSNEE10gFiQVVfeXFMTlVwQVR5bC1pcGMtd3FucWJSQlVTTGVFcEVCU1ZTUHhUUHUzOVh1UFNHUWZPbHprcWdKaWtqeEJGRXcxLXE4NEhiaWhNb2RDM2RtT3lwUU9pTlpIVWdPOXlqLWc?oc=5",
+   "fuente": "Hoy en… · BBC",
+   "fuente_en": "Today in… · BBC"
   },
   {
-   "hora": "05:04",
-   "titulo": "¿Llegará el rally de Santa Claus a Wall Street este año?",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQMFZkSmQ5OU45UDEzVTY4azJ6dm9LRWVpTi1KWnpJMTB5VlNkVUxpMjFmQTVURjRsQlFoVG15Tm96UFQyMVZIbHJPQVdvTVJ4SDJzeGVqSjIxWEF6OFJTdGxGcnM3RmZBWndoUkZSNVNLWmR4dGUxZlZESlZYUHRNV1hIbjJyaDVhX282NUdlMVBIX01NMFNwTUkxLWprMzBLanFwOEtQejAzRmswTmVJ?oc=5",
-   "fuente": "Hoy en… · Investing.com México - Finanzas, Bolsa y Forex",
-   "fuente_en": "Today in… · Investing.com México - Finanzas, Bolsa y Forex"
+   "hora": "11:30",
+   "titulo": "El acta de la Fed sale hoy a las 13:00: el voto fue 12-0, lo que importa es qué tan dividido salió el banco por dentro",
+   "url": "posts/2026-12-30-acta-fed.html",
+   "fuente": "",
+   "fuente_en": ""
   },
   {
-   "hora": "04:00",
-   "titulo": "Los datos económicos de EE.UU. enfrentarán grandes pruebas de su integridad el próximo año",
-   "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQXhsZExoZ1hjckFsemhGZFJ2TXozREVnbWRrTlFMYVpuM0owcncxNFpBXzZZS2FNQkY4VkdZTEFkUWVyTXBMN29nd2N6V2M3VzJpaW1VTjljanp1dFlRcG8wOURXSndoTWh4OFAyRDE2Mi1HcmhIRnBEZmYzVEpDV0p3R2dEWkRHZ19sTGRlRlVVNWJLWWhQR3JqaDRhTkFlcHdWc3ZDQXNHUWVaaUJtNE1pei1aQQ?oc=5",
-   "fuente": "Hoy en… · Bloomberg.com",
-   "fuente_en": "Today in… · Bloomberg.com"
-  },
-  {
-   "hora": "00:31",
-   "titulo": "El régimen norcoreano robó más de USD 6.900 millones en criptomonedas durante 2026 a empresas extranjeras",
-   "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPdk5WcjVhQ0tpTFk2VTJfd2t5NEJrTkduNlJ4dU5SQmlDNTlwQmlXbDBCcVJ3QVJ6LTBIZFNyczRXYTdwTW83ZU1LZkIyeHp6VndVQ0NRUkhQSDNpc19SdkZJMU8zX2s2MFNjNThDZXAzTzFGMkFfT2xOWFFrWEUxTFV4NTU1eGZjQkFPWUtzVHczR250UE1xMnluVmwzMDVxNHBZOGQzZ3pmQ2JucGZ6dDB3eWdkY2RNaXRiY09HTzl2TUNRdHkyMUtGU1pkd3hnUF92cWJOYTVrYmxrcFIxc2lPc0c4WUFwYWfSAYQCQVVfeXFMUGpVU3VfS2ZNOTQ3SWl0WEd3MzRsTDkxTEU1dFJjbVVkTkF3SEg3cG4tZnp2VnQ5dGt0RDlwQXFTYVFfRFh2c3pvZzFtVlRNSUxOZ2F2dDRGa2FPdTBVc0RtMUF5X0JILWpRVHoxZ0tMdlBGRHF1Sy1ZVG5jZldGT0hlMWQ0dWJ2MWh1M1RWbjhLOHctZnlvMkFqX2YxX0NJUzNJamw0YUJuRUJlMURQdFoyZC1QTkxlNFhaZ2w4NGtnd2MySGMxSHEyTm12aWhWYjV4NGt3aU1RMmttWWZRejZjdzRBVlJHaVJ0d1JsTGljY01JeGh5WnRyR1hBSHFZX1U2SU4?oc=5",
+   "hora": "10:14",
+   "titulo": "Marvel rompe la barrera de 1.500 millones de dólares con ‘Avengers: Doomsday’",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTnZ4MUlmVmVDN191a0VjQXlIbXhUWnBDc2RBWm54a3d6Zm9zS3g0OHg5TW1BczIwTGtzdEIyRkdKNjBKSi04LU5GaDN2LUQzZEZBYmtNODY4SnRuNF8zRS04WUlkU044Z2QwQWR3dHlHeDh2OEszdlgxUEx1SkpCbzBFSFdIbGhhal9wYlhFdkx5S21ycUE1dzJIekZpU0VMekRocFE4YV9MRFE4UVNJS1JOQW5hRHFGZDVtVWRpNUpyZ9IB3AFBVV95cUxORG8zQXNXMGw0a2VOSzJYZTdkRTIxeVltdjVpdTROa0tKWVQ2LXVaZnJ6R0U4NWM5OXVYd0c4YnVzU2dFTVJNcEg3Tms5dWliVzBDRTV4Z1pwZ3pnR0t1ZW5kemcycU1FSlhYRF8yX3BEZ3JBeTVoYjNRWVoyQjZyNTNvR3VuTVFocWRDOEg4LVVGN3FpNEVidjlRUFhwd3lWczBldk1qSWpWOE5pQlRuRUg0MFV3djFScHZqaUxzTGVZWnNCUFlPWmhnUHBtVWp5czlJVHpHemUwSm1G?oc=5",
    "fuente": "Hoy en… · Infobae",
    "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "07:51",
+   "titulo": "Ante el clamor por “gravar a los ricos”, Wall Street ya tiene sus respuestas",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxORmVvaDBfWXZUOTdYYVZzV1d5eWVac3RoQnJjOWRzR0x3LTFvRTUtcWNVWV94ejNpZV9RM0RhYVlYbm9EUFRfOF8wV29EVGJIMTdKTXFPT05VVHVCM2lYVnFMaXF0ZENwRHJQNVNPSHJGSzYzMEE5S1ljSmtUTTRiOURLVF8wT1RKbjRLSmNBLW5Da1BTOU9HRE5YbzV5ZHRxb01RSTZYU1VNcVdPdnc?oc=5",
+   "fuente": "Hoy en… · Bloomberg",
+   "fuente_en": "Today in… · Bloomberg"
+  },
+  {
+   "hora": "06:40",
+   "titulo": "Antes de la apertura: las minutas de la Fed salen hoy y la vivienda de octubre salió en línea",
+   "url": "posts/2026-12-30-la-previa.html",
+   "fuente": "",
+   "fuente_en": ""
+  },
+  {
+   "hora": "06:40",
+   "titulo": "El reto de hoy: subir y bajar el mismo porcentaje no te deja donde empezaste",
+   "url": "/nota-del-dia",
+   "fuente": "",
+   "fuente_en": ""
   }
  ],
  "preguntale": {

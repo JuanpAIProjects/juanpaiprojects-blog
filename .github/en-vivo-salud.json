@@ -1,25 +1,30 @@
 {
  "fecha": "2026-12-30",
- "generado": "2026-12-30 05:43",
+ "generado": "2026-12-30 13:17",
  "estado": "OK",
  "recibos": {
-  "ya_salio": 0,
+  "ya_salio": 3,
   "sigue": 5,
-  "ahora": null,
-  "linea": 6,
+  "ahora": "El acta de la Fed sale hoy a las 13:00: el voto fue 12-0, lo que importa es qué tan dividido salió el banco por dentro",
+  "linea": 11,
   "sellos": 6
  },
  "excluidas_anti_teaser": [],
  "linea_rechazadas": [
   {
-   "titulo": "El control de Nvidia en el mercado de la IA se afloja a medida que persisten los problemas de Huang",
+   "titulo": "Ben Affleck apoya la inteligencia artificial en Hollywood; el director a comenzado a incluirla en sus procesos",
    "tema": "ia",
    "motivo": "titular-fragmento (sin verbo)"
   },
   {
-   "titulo": "Chinese chip firms CVA Innovation, XTX Technology more than double in Hong Kong debuts",
-   "tema": "tecnologia",
-   "motivo": "sin título editorial en español o fragmento"
+   "titulo": "Caída del empleo en Brasil plantea un nuevo desafío para Lula",
+   "tema": "politica",
+   "motivo": "titular-fragmento (sin verbo)"
+  },
+  {
+   "titulo": "De la guerra en Irán a la burbuja de la IA: cinco amenazas para la economía mundial en 2027",
+   "tema": "mundo",
+   "motivo": "titular-fragmento (sin verbo)"
   }
  ]
 }
