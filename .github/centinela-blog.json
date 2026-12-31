@@ -1,22 +1,19 @@
 {
- "actualizado": "2026-12-31T14:23:09Z",
- "hora_mx": "2026-12-31 08:23",
+ "actualizado": "2026-12-31T14:48:46Z",
+ "hora_mx": "2026-12-31 08:48",
  "resumen": {
   "criticos": [
-   "Hoy en… incompleto: ia con 2/3 piezas de hoy (sello temas-hoy: 2026-12-31)",
-   "Hoy en… incompleto: tecnologia con 1/3 piezas de hoy (sello temas-hoy: 2026-12-31)",
    "Hoy en… incompleto: economia con 2/3 piezas de hoy (sello temas-hoy: 2026-12-31)",
-   "Hoy en… incompleto: mundo con 1/3 piezas de hoy (sello temas-hoy: 2026-12-31)",
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-31)"
+   "Hoy en… incompleto: idolos con 2/3 piezas de hoy (sello temas-hoy: 2026-12-31)"
   ],
   "avisos": [
    "en-desarrollo.json en su límite de cadencia (1 d)",
    "ultima-hora.json sin breaking nuevo hace 14 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
-   "universo.json en su limite de sesion (2026-12-30)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 7 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
+   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
+   "Vigía duro: «frescura-visible» venía FALLÓ en su recibo (2026-12-31T08:34:12.755044-06:00) pero el archivo vigente YA está fresco — no se republica como crítico (revalidación 30 dic)"
   ]
  },
  "chequeos": {
@@ -41,7 +38,7 @@
    "tickers.json": "sello 2026-12-31 (0 d)",
    "tiktok.json": "sin sello legible",
    "ultima-hora.json": "sello 2026-12-17 (14 d)",
-   "universo.json": "sello 2026-12-30 (1 d naturales, 1 de sesion)",
+   "universo.json": "sello 2026-12-31 (0 d naturales, 0 de sesion)",
    "x.json": "sin sello legible",
    "youtube.json": "sin sello legible"
   },
@@ -90,22 +87,21 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 7,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
-   "ia": 2,
-   "tecnologia": 1,
+   "ia": 5,
+   "tecnologia": 5,
    "finanzas": 3,
    "economia": 2,
-   "politica": 4,
-   "mundo": 1,
-   "idolos": 0,
+   "politica": 5,
+   "mundo": 4,
+   "idolos": 2,
    "finanzas-personales": 0,
    "motivacion": 0
   },
@@ -156,14 +152,16 @@
   },
   "en_vivo_14": {
    "fecha": "2026-12-31",
-   "generado": "2026-12-31 08:17"
+   "generado": "2026-12-31 08:40"
   },
   "curaduria_14": {
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-31T08:16:36.905220-06:00",
-   "fallos": []
+   "actualizado": "2026-12-31T08:34:12.755044-06:00",
+   "fallos": [
+    "frescura-visible"
+   ]
   },
   "rsi": {
    "con_puerta": null,
