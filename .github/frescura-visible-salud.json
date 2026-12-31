@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-31T11:24:48.685254-06:00",
+ "actualizado": "2026-12-31T12:48:42.553850-06:00",
  "estado": "FALLÓ",
  "detalle": [
+  "--mercados: OK",
   "--movedores: 1 defecto(s)",
   "--seguimientos: OK",
   "--estructura: OK",
   "DEFECTOS FRESCURA VISIBLE:",
-  " - mercados: sello 08:37 vencido en plena sesión (167 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta",
   " - movedores: la lista del día existe, su #1 trae porqué verificado y Mercados Hoy no lo destaca — superficies incoherentes"
  ]
 }
