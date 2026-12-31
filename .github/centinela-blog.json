@@ -1,11 +1,10 @@
 {
- "actualizado": "2026-12-31T12:45:03Z",
- "hora_mx": "2026-12-31 06:45",
+ "actualizado": "2026-12-31T13:43:42Z",
+ "hora_mx": "2026-12-31 07:43",
  "resumen": {
   "criticos": [
-   "VIGÍA DURO — hoy-en:   - tema «politica» pieza 4: fecha 2026-12-30 ≠ hoy 2026-12-31 ·   - tema «mundo» pieza 1: fecha 2026-12-30 ≠ hoy 2026-12-31 ·   - tema «mundo» pieza  (22 dic)",
-   "VIGÍA DURO — frescura-visible:  - movedores: el destacado de Mercados Hoy es S pero el #1 de la lista es ELVN — deben ser el mismo (misma fuente, mismo dataset) ·  - movedores: el p (22 dic)",
-   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-30 19:05 CST (>3 h sin corrida del productor) (22 dic)"
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-31T06:46:12.438973-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
+   "VIGÍA DURO — frescura-visible: DEFECTOS FRESCURA VISIBLE: ·  - ayer: «El acta de la Fed sale hoy a las 13:00: el voto fue 12-0, lo» (2026-12-30) no trae hora de publicación — el lec (22 dic)"
   ],
   "avisos": [
    "en-desarrollo.json en su límite de cadencia (1 d)",
@@ -19,7 +18,8 @@
    "Hoy en… incompleto: mundo con 1/3 piezas de hoy (sello temas-hoy: 2026-12-31) — en ventana del productor (aún no exigible)",
    "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2026-12-31) — en ventana del productor (aún no exigible)",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
+   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
+   "Vigía duro: «mi-radar» venía FALLÓ en su recibo (2026-12-31T06:46:12.438973-06:00) pero el archivo vigente YA está fresco — no se republica como crítico (revalidación 30 dic)"
   ]
  },
  "chequeos": {
@@ -134,7 +134,7 @@
    "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 6
+   "hora_mx": 7
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -165,9 +165,8 @@
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-31T03:18:10.318181-06:00",
+   "actualizado": "2026-12-31T06:46:12.438973-06:00",
    "fallos": [
-    "hoy-en",
     "frescura-visible",
     "mi-radar"
    ]
