@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T09:05:44.630649-06:00",
+ "actualizado": "2026-12-31T11:24:48.685254-06:00",
  "hoy": "2026-12-31",
  "superficies": {
   "en-vivo": {
@@ -21,34 +21,31 @@
    "detalle": "La Previa de hoy no encabeza con una cita con hora"
   },
   "frescura-visible": {
-   "estado": "OK",
-   "fecha": "2026-12-31"
+   "estado": "FALLO",
+   "fecha": "2026-12-31",
+   "detalle": "--movedores: 1 defecto(s) · --seguimientos: OK · --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - mercados: sello 08:37 vencido en plena sesión (167 min > 40) — el lector ve «PREMERCADO/cierre» con la sesión abierta ·  - movedores: la lista del día existe, su #1 trae porqué verificado y Mercados Hoy no lo destaca — superficies incoherentes"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 2,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria",
-     "puebla::ent:volkswagen",
-     "ent:volkswagen"
-    ],
-    "fuentes_sin_rendimiento": []
-   }
+   "estado": "FALLO",
+   "detalle": "radar-salud vencida: 2026-12-31 06:48 CST (>3 h sin corrida del productor)"
   },
   "workflows": {
    "estado": "OK"
   }
  },
- "fallos": [],
- "acciones": [],
+ "fallos": [
+  "frescura-visible",
+  "mi-radar"
+ ],
+ "acciones": [
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)",
+  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
+ ],
  "despachos": {
   "en-vivo": "2026-12-30T01:46:50.630257-06:00",
   "hoy-en": "2026-12-31T03:18:10.318181-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
-  "mi-radar": "2026-12-31T06:46:12.438973-06:00",
-  "mercados": "2026-12-31T08:34:12.755044-06:00"
+  "mi-radar": "2026-12-31T11:24:48.685254-06:00",
+  "mercados": "2026-12-31T11:24:48.685254-06:00"
  }
 }
