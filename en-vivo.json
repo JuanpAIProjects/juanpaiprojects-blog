@@ -1,9 +1,15 @@
 {
  "version": "1",
  "fecha": "2026-12-31",
- "generado": "2026-12-31 03:20",
+ "generado": "2026-12-31 08:00",
  "zona": "America/Mexico_City",
- "ahora": null,
+ "ahora": {
+  "hora": "06:40",
+  "titulo": "El reto de hoy: la ganancia se divide entre lo que pusiste",
+  "texto": "El acertijo diario al cierre de La nota del día: compras algo en $80 y lo vendes en $100; ¿qué porcentaje ganaste sobre lo que pagaste?",
+  "url": "/nota-del-dia",
+  "tipo": "reto"
+ },
  "sigue": [
   {
    "id": "previa",
@@ -12,7 +18,8 @@
    "titulo_en": "The Preview",
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
-   "estado": "proximo"
+   "estado": "publicado",
+   "url": "posts/2026-12-31-la-previa.html"
   },
   {
    "id": "post",
@@ -42,73 +49,133 @@
    "estado": "proximo"
   }
  ],
- "ya_salio": [],
+ "ya_salio": [
+  {
+   "hora": "06:40",
+   "titulo": "Antes de la apertura: hoy sale el desempleo semanal y cierra el año en Wall Street",
+   "texto": "El desempleo semanal sale hoy a las 8:30 ET con consenso de 190,000; el PMI de Chicago salió en 53.9, contra lo esperado, y el termómetro de enero marca Polymarket 89.5% (Kalshi sin lectura hoy).",
+   "url": "posts/2026-12-31-la-previa.html",
+   "tipo": "post",
+   "audio": "assets/audio/2026-12-31-la-previa.mp3",
+   "serie": "Antes de la apertura",
+   "tema": "Economía y mercados"
+  },
+  {
+   "hora": "06:40",
+   "titulo": "El reto de hoy: la ganancia se divide entre lo que pusiste",
+   "texto": "El acertijo diario al cierre de La nota del día: compras algo en $80 y lo vendes en $100; ¿qué porcentaje ganaste sobre lo que pagaste?",
+   "url": "/nota-del-dia",
+   "tipo": "reto"
+  }
+ ],
  "sellos": [
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 03:18",
+   "sello": "hoy, 07:58",
    "url": "/#hoy-en"
   },
   {
    "superficie": "Termómetros",
    "superficie_en": "Thermometers",
-   "sello": "30 dic, 06:40",
+   "sello": "hoy, 06:40",
    "url": "/#termometros"
   },
   {
    "superficie": "Mercados hoy",
    "superficie_en": "Markets today",
-   "sello": "30 dic, 17:59",
+   "sello": "hoy, 03:21",
    "url": "/#mercados"
   },
   {
    "superficie": "Mi Radar",
    "superficie_en": "My Radar",
-   "sello": "30 dic, 19:05",
+   "sello": "hoy, 06:48",
    "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
-   "sello": "30 dic, 11:30",
+   "sello": "hoy, 06:40",
    "url": "/#novedades"
   },
   {
    "superficie": "El reto",
    "superficie_en": "The challenge",
-   "sello": "30 dic, 06:40",
+   "sello": "hoy, 06:40",
    "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
-   "hora": "03:04",
-   "titulo": "Halcones en la Fed, tensiones con Irán y aranceles al cobre: 5 claves en Wall Street",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNd3pfUXZvYkhWTXlfQmNLR0EzWXVjdlZ5cjJfSWlEQ25qa1NJYTBCSEdBUkk5b2hZekFSUjdxNEcwb3hWSHlzQkpkRUxBUzBLbFRkZFZtV2hJZ3NPOHBBVDl0MlRKT0UxUU1rWVJNUHc3aXhSR0JtQUtHU3p1LVBRNFdoVldQMXFZVXZWX3hSR1JtZWVKTmpVbkV0UlBSSE9QVi1aSUlFaXB5NDRxc2xkRmQ0dzhFQ1plMzRULVQtRmI5SVp2SFNweU1RMkJsdw?oc=5",
-   "fuente": "Hoy en… · Investing.com México - Finanzas, Bolsa y Forex",
-   "fuente_en": "Today in… · Investing.com México - Finanzas, Bolsa y Forex"
+   "hora": "07:42",
+   "titulo": "Entre aranceles y extradiciones: el recuento de las advertencias de Trump a México en 2026",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOdEZUdHl6UEdjdDlVTjRSdnpoajVoWk80M2ctNEZta1JFMHNYVThRTm1vaVRnSnhEN2ZGOUEtaGJIcUJwSzVPQzlpVm8yWGs5V1RMYUN4WnBqZG9Yd0puVFgyN1ZKakIwRjhtY0V3YTQwUHQ2UFJKSGFWekhNdTM4WFRWQTNpTktsa3VrRE16bE1VY0dIZi10akMtOGY4WjJXanlqa3lESTA0Rm4wNG9NRS05elMzNGdYTG9KTmNZX18yWUQxYXR5SzBVa3TSAecBQVVfeXFMTkVtWFVCTEhwWXd1a1ZUOG9GUGtJeloxRjdJZHRQRWpVb0RITVhzMjNhcV94b2VmdE1nRDA5Ni1NVmtJUDZxNDNCZFNibXowa1JlbmpWU044aUZwaXpsUmVQWWU2UFd2TEMxT2dkbFFSSkdaaW1GU3BlZUd6WF9oNEp3MHZhcTVIS1lZN2hsWTBkVnI1bml3MENHNkgtVF9kZEM1ZDVjWkZ6enhUMi1LU1QtMXo4OWJvLXdfZ1ltdWhlZzBwOU13eWN3dk9DeVkxajRhcC1YRXBodDhNT1pIN0V3UmxfV3k0?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "03:03",
-   "titulo": "La postura agresiva de la Fed, las tensiones con Irán y los aranceles al cobre: ​​¿Qué está moviendo a los mercados?",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZHplTGZFdnJkcW1sWXo3cVRUV2p4ejRVeERCcEZmQnkyRDMzMXlaWEJzTEE2NXBtakYyakEyQmNZa004bEhuazJJb3FOVnhleWpCX0hrSDRhQnJkNmRudEFkTWd0SzMxTTQzcUtibG52RTJ3dVhoMDBLWkFRNzVlc1BmVmQ2czQ1eENSUjZESUxOUGZ1Ums0OHQwZFRNT1NCblN1RkJSYXJCZ0hsZ1J6cXo0YjJqMlQySkFUN2xXRQ?oc=5",
-   "fuente": "Hoy en… · Investing.com",
-   "fuente_en": "Today in… · Investing.com"
+   "hora": "07:30",
+   "titulo": "‘DragonSword: Awakening’ supera 500.000 copias y confirma versión para Nintendo Switch 2",
+   "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOLWV5SXd4dy01REV5a2FCQm1HSDkwXzhBYUVGZUVkbDBVdlM5RU1KcWhvcXkxNkpMbjFJalp0TmpmZ2t0dWNqSmlpNjh3cUV1VTItZmY0R1NEUGVFa2djeDN2T0ZKYUE0V1JFQmZNRXRrT0xxZWdkOWJkQ3F3YXRNaEFpTmJ3aElVNDc2UVo4US1CMU5uVUpxU21Mbkt1VjVsVGpWZE1Qc3NMTTRZalp4UlIxX2hrVFgwUDJFZFUwbDBXcHJNTVk0Sk1wSWRiZ0tx0gHrAUFVX3lxTE11SkpqbUo0VGJ5dXZoUE9LUktESEZGTlRPRHU4MUhaSFRPNldBUjdMNVc4OUcxY2N2RnQ4dmZ1TEdwUGxYb0xsZXQ5U2V3Q1Bfa3hFMVhzQXdQTmZLSlJZamdkYUZtMndTZXhuUUFUMUFFZHE1a3IwWk5GWllaMlZIaEUtVGJJTFd1QlFMWmluZ3pkcWQ3NDdEbTh5d2lkdEFtM3dTMlNSOUI1aG5BQ2tOd3YxZVItMmFVZXdzR1VaYkZtVGdlRGdNOUZCZVpubXMwRS1kb1ZWTmJlMk9FYjU2T2VSOHhPY25OMGs?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "02:30",
-   "titulo": "Este diciembre, mira cómo compran y compran… ¡y vuelven a tirar!",
-   "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQanN0Rk5pRlFINjBVOFFGdUFKSE9FcUk0Y04ybkdpTWJKRm9RbW10SHhFQUxjX0NPU1YzcEdFYS1JQW9aaUJpa0pHcllGTzdZaUxrRlpHbktkMWxRcHVYLVBFZ29DR0x2LUhPNGc5YlNDSEdNSTllRGRGMXZXSndvckpPNE93WWhlR0dpek1vcG40alRESHBBMWVjbDJkTEVUN3pGWmhvazlqS1A2dnZFR3ZVSXJzRFdNZW0zNjNiZ2hTQ01HR0lCTUhITHFiZw?oc=5",
-   "fuente": "Hoy en… · El Financiero",
-   "fuente_en": "Today in… · El Financiero"
+   "hora": "06:55",
+   "titulo": "Xi dice que China logra los principales objetivos económicos del año y espera un crecimiento de alrededor del 4,6%",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUWZtNlV1eHgtcUhneGxSdzRmNnRnRkNGdHZKUjMwUGUzU2lKMHFWLXMwdFRvZWN3cEpsMm5nREhyVklGcmd2dHFYcGhBSWFBenktMGNxQnlWV213M1M3YkY1SzJ1bVNCMmNiUE11TG1pOTBka3NyN0xMVUp2SFF5U3paR08xcXl6STBYdnhpamJ4ZzZSeThDZHZueWNUVUlCazVtOHZmaDEzaVZNUjM5UTJRZGJfanRhOUlZMw?oc=5",
+   "fuente": "Hoy en… · Reuters",
+   "fuente_en": "Today in… · Reuters"
   },
   {
-   "hora": "00:59",
-   "titulo": "Pagos agénticos: cómo la IA transforma el comercio digital mexicano",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQMW1jVERlYkg3ZFBEaENLaGk0VURIdVZMRlNoRGFWV21oOFJ2V0pLU2VlZjI0dnp4YnZINnR2TlNVODVhVUJJN2FHbS1zWW43UmpKSWZDX2pwZFBpN25HVlVGZmFJUFF3aTdaWERKSGVIQTdoclJiaEEzRmpBOUtRQTRB?oc=5",
-   "fuente": "Hoy en… · MILENIO",
-   "fuente_en": "Today in… · MILENIO"
+   "hora": "06:40",
+   "titulo": "Antes de la apertura: hoy sale el desempleo semanal y cierra el año en Wall Street",
+   "url": "posts/2026-12-31-la-previa.html",
+   "fuente": "",
+   "fuente_en": ""
+  },
+  {
+   "hora": "06:40",
+   "titulo": "El reto de hoy: la ganancia se divide entre lo que pusiste",
+   "url": "/nota-del-dia",
+   "fuente": "",
+   "fuente_en": ""
+  },
+  {
+   "hora": "06:20",
+   "titulo": "La nueva película de Brad Pitt debutó en el primer lugar de Netflix con 20,9 millones de vistas",
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQcVFSWmw1Mmpjd096TGE3YURvdkRWS05IWnJRbktWRGNFdXdVbTJJY3FGMUJjREh3LVNqYlIxcjJQWHYteGJwbVAtTVRVUWxoZHdpTV94T2N1eVJCNk85Z0E2NVphUFRUcXJRcVlCdzRDWHg1UlFnS0ZXbE9MR3Y5MkhjNm5fN0x3UGotekVTeXM1bzczSVdtQ2pYUFdrVTJraDNaYmFqd2NRUWlmeEQtd1RRN3J1ZmM0T3k4Yk4tVXJSQ3FRaERsajhubWlVLXY4bnBvZ3A1bUFLeWt4bWdF0gH6AUFVX3lxTFBLa20xSm5kV0Vfcmh0bUV4UVJxajFWRlpPZ1Y5a1JMcU9RS0N6cko3emZneVZUSmwtQVRTenpxVm5iOTZRMTlKeGFTWVFCR3kwT3lHbW9EQjJ3OXE0MUtnbTRhYlc2SXZsb051UGFIa0JUTmJxeElvTVVpMVZnV19vUWVFUHN2R1dPSm5zNF9vLXZEVmloV0xrZ2p3Z3FRelZScmtGTjJ4NWRYY3JCMXBjVnpWSTUxZ2Y3blpzaGpQdE1PR1MxRHh3akV2dGhIdENJNHJYU1dwbFQ0c050ZzBwUFgwS3BCWEk1OEJvOWJtVFpPcnB5a19BTmc?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "06:16",
+   "titulo": "Política de la Fed, riesgos de inflación y lo que les espera a los mercados en 2027",
+   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPOEpFLUtHckxQYWlpWkRXeUllWndnNGZWbWp2WDc2bWx4eElvVkRKdDFOX1ZfNzJOZWNpYjJSNzkyMURpV2Q0RU03TjJHclBaZDBzcXpsT0xjZGs2SGZmRVVhRmNrQndwR3QybWlVS3hvc25UTEZCUFItSmFvbnNCZmdOWU9KOE44bHJyOUdURlNxbV9URGUxdXVlNkc1UzdkUHJzYjlHQ2NvN0tTdEE?oc=5",
+   "fuente": "Hoy en… · CNBC",
+   "fuente_en": "Today in… · CNBC"
+  },
+  {
+   "hora": "05:12",
+   "titulo": "Qué inversión rindió mejor en 2026: dólar, plazo fijo, acciones, bonos o criptomonedas",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOS1VkN3JFLUZicWw2YlNsSnFTRVdQYlJmM29fbXdLVWR5dVVPd3lMZDd0ZDRMbXRiS0pJWFJxZ3NKR3hqellYOUx4RGd1VXlnUVBub3RiMDdxYlAtS3VCSmhiVXM4bno3bVFLY09kQk9pQTFYWWFDMVItdmJRbzlpY2Y1R3liV1NHaVV5OTFHUkJrckw0ZGtXX1RhRVlMMUx1MVR3c1pWejh3Wmh0bGlGcWJkMUNEME1tOWZ2NTNiN0ZEUld5Q1HSAeABQVVfeXFMUDBEZGhVYWZZLXBuUkJERlJoMWE3WVliRUtTaHpPNlJ4UjEyUEN3dzVQZ3N1dzN1cnpyVl9hRlFGUTNuM2FsZVNpdk1jTGxqRFkzWV9ieFFTcWFPaWNONUUzbGdpSFNpMWxXbmJnYVZJUzVmbzNjQjZQNEVIR0EyZmd0VHc3dlF1a05nVmxZSzI0ZE9zb3JVRUZ3ODNCQjh3NmY4T2ZfYWluNl84M29LUFdUMUh4MVY4R3M1VWk0RGNvN1Y1aDMxZVBCd0w4VEthZlNqTFJjQjFBME1kMXlSWEw?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "04:41",
+   "titulo": "Los NIH enviarán a investigación las sospechas de fraude que la IA halló en estudios científicos",
+   "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPSUhpeUpSQnRCTHdfUndRT2huVWFfSkpCd3RHXzBHdVRYUUR2VWpDdWtvUm4wYWFRbWtMZV85dkw2a25oU3oxNlRkNW1DVU5VY2lfZXppUXJOTFc0b09DMzN0T1dLdzQ4UUhUcmpqRUZlUl9GWnN4RDg3NWZpS0drT1ZDcE9pRUc2dTN1Nk1ZUk5vQl81YzhwV2hCd3Q0NHFWWDFLR0FlU2g1TzYzOUNkM3Z4bEVGa2RBTXNRUTRyYTBNWW83S2Nsd3M1SlhHZ0NnZHVfRtIB7wFBVV95cUxPMTZudmc4NWx0ZjRneUN1S3Bwd3MtYkNqR3pIRGFKSDQ1NlZXb1k5UnNTQXhseDBTUGpCZVBuejl1bFVrYXIwTFJpQjRfR2R1dEg2RXZOakwtQmdVaWVodnltUElaV09obG1WbVFHdzZ0V1k0S25kT3EtQTMyYjFyN0ZLSnBzOVlzTl9aYjI0TVlEZDhFb3doWkFZNXlIVkxfcUxHQkR4R2xNWU44WWlJWlhFTDdxZTZMdXd6YzRxTlJHYnJwd2xqLUZERWEyOXF1dGpBMEpybkpweWVlZk44ZUprZ3U1Y2dMMDdfU3dnZw?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "03:21",
+   "titulo": "Mercados: S&P 500 −0.8% · Nasdaq −0.8% · Dow Jones −1.0%",
+   "url": "/#mercados-hoy",
+   "fuente": "Mercados",
+   "fuente_en": "Markets"
   }
  ],
  "preguntale": {
