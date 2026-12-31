@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-31T14:59:35Z",
- "hora_mx": "2026-12-31 08:59",
+ "actualizado": "2026-12-31T15:04:37Z",
+ "hora_mx": "2026-12-31 09:04",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 1/3 piezas de hoy (sello temas-hoy: 2026-12-31)"
@@ -9,7 +9,7 @@
    "en-desarrollo.json en su límite de cadencia (1 d)",
    "ultima-hora.json sin breaking nuevo hace 14 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
-   "Enlaces externos muertos: 1 de 7 revisados",
+   "Enlaces externos muertos: 2 de 40 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta"
   ]
@@ -85,18 +85,17 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 7,
+   "revisados": 40,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
+    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
    ],
-   "alto_por_429": [
-    "https://ig.me/m/juanpaiprojects"
-   ]
+   "alto_por_429": []
   },
   "hoy_en": {
    "ia": 5,
    "tecnologia": 5,
-   "finanzas": 4,
+   "finanzas": 5,
    "economia": 3,
    "politica": 4,
    "mundo": 5,
@@ -126,7 +125,7 @@
    "ed_hoy": false,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 8
+   "hora_mx": 9
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -151,13 +150,13 @@
   },
   "en_vivo_14": {
    "fecha": "2026-12-31",
-   "generado": "2026-12-31 08:50"
+   "generado": "2026-12-31 09:01"
   },
   "curaduria_14": {
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2026-12-31T08:47:38.452850-06:00",
+   "actualizado": "2026-12-31T08:58:43.346345-06:00",
    "fallos": []
   },
   "rsi": {
