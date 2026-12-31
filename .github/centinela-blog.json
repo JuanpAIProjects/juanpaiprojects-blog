@@ -1,20 +1,20 @@
 {
- "actualizado": "2026-12-31T17:59:19Z",
- "hora_mx": "2026-12-31 11:59",
+ "actualizado": "2026-12-31T18:03:44Z",
+ "hora_mx": "2026-12-31 12:03",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: idolos con 1/3 piezas de hoy (sello temas-hoy: 2026-12-31)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-31T11:24:48.685254-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
-   "VIGÍA DURO — mi-radar: radar-salud vencida: 2026-12-31 06:48 CST (>3 h sin corrida del productor) (22 dic)"
+   "MI RADAR: check-radar.py reprobó —  - venezuela: 9/15 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
+   "VIGÍA DURO CALLADO: su último ciclo es 2026-12-31T11:24:48.685254-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)"
   ],
   "avisos": [
-   "en-desarrollo.json en su límite de cadencia (1 d)",
    "ultima-hora.json sin breaking nuevo hace 14 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Vigía duro: «frescura-visible» venía FALLÓ en su recibo (2026-12-31T11:24:48.685254-06:00) pero el archivo vigente YA está fresco — no se republica como crítico (revalidación 30 dic)"
+   "Vigía duro: «frescura-visible» venía FALLÓ en su recibo (2026-12-31T11:24:48.685254-06:00) pero el archivo vigente YA está fresco — no se republica como crítico (revalidación 30 dic)",
+   "Vigía duro: «mi-radar» venía FALLÓ en su recibo (2026-12-31T11:24:48.685254-06:00) pero el archivo vigente YA está fresco — no se republica como crítico (revalidación 30 dic)"
   ]
  },
  "chequeos": {
@@ -24,7 +24,7 @@
   },
   "frescura_vivos": {
    "animo.json": "sello 2026-12-31 (0 d naturales, 0 de sesion)",
-   "en-desarrollo.json": "sello 2026-12-30 (1 d)",
+   "en-desarrollo.json": "sello 2026-12-31 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2026-12-31 (0 d)",
    "mercado.json": "sello 2026-12-31 (0 d)",
@@ -67,7 +67,7 @@
    "total_muertas": 0
   },
   "sitemap": {
-   "urls": 139,
+   "urls": 141,
    "sin_archivo": [
     "https://juanpaiprojects.com/analisis/sal-de-la-carrera"
    ]
@@ -126,22 +126,22 @@
    "malas": []
   },
   "heroe_suma7": {
-   "ed_hoy": false,
+   "ed_hoy": true,
    "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 11
+   "hora_mx": 12
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 0,
-   "salida": "RADAR OK: catálogo íntegro (115 lugares), archivos vivos frescos, sin duplicados de historia.\n"
+   "codigo": 1,
+   "salida": "FALLA RADAR — 43 hallazgos:\n - aguascalientes: 3/14 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 5/13 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - chihuahua: 3/11 ítems locales sin titu"
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 192
+   "paginas": 194
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
