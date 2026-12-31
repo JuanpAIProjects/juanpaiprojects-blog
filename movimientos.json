@@ -1,228 +1,201 @@
 {
  "generado": "2026-12-31",
- "hora": "09:09",
+ "hora": "15:02",
  "sesion": "2026-12-31",
- "mercadosCerrados": false,
- "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-31",
+ "mercadosCerrados": true,
+ "rotulo": "Última sesión cerrada: 2026-12-31",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "8 empresas con noticia verificada del día; 61 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "7 empresas con noticia verificada del día; 65 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "CCC",
-   "nombre": "CCC Intelligent Solutions Holdings Inc.",
-   "precio": 7.755,
-   "variacion_dia_pct": 0.19,
-   "volumen": 11586185,
-   "volumen_promedio_20d": 10141230,
-   "volumen_relativo": 1.14,
+   "simbolo": "YOU",
+   "nombre": "Clear Secure, Inc.",
+   "precio": 55.15,
+   "variacion_dia_pct": -5.31,
+   "volumen": 2962358,
+   "volumen_promedio_20d": 2151550,
+   "volumen_relativo": 1.38,
    "sparkline": [
-    7.75,
-    7.75,
-    7.75,
-    7.74,
-    7.755
+    54.55,
+    58.12,
+    59.76,
+    58.24,
+    55.15
    ],
-   "score": 55.14,
+   "score": 39.61,
    "listas": [
-    "most_actives"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 0.19% en la sesión, con volumen de 1.1× su promedio de 20 días.",
-    "fuente": "StockTitan",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUjZ2dzVjWm9WOENWS2h5ZEZSWjZqQktlWW94VEhYWnJURGN2T3dnSDB2M3FNUVE4Wm4xbVZqRnZEaXhUcFNSYjVPM25LTWc3ZXJWSE5OSmRZNmowbkhieHhwZ05JY1MwUHZBNG1XTUppTnQ4RWJHUGtIRXRwSlM4T2ZZU3FVTW5pMm5lQjZvT2JnQ0lSWjRBeXh2S2thRzNZS193YjliNTYyMVZJWXhJQk1XTF9vWF9Bd2c?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 5.31% en la sesión, con volumen de 1.4× su promedio de 20 días.",
+    "fuente": "24/7 Wall St.",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOekN4ejJNVm5WbUdGUDhQRVZoaUpnRWxSVG14RkQ2Wi14ZFVZdVJsSEN6bWZXUmpzT0tfNDJVV2RsYXdtNV9XR3pOOWlhWC1LSmF3X0lkVm5yejRhU1dWZGFuT0JoRXd3S1EtaXpGTFNnbndwX1J3WXdCWXExTndEVU4ydm5tWXk3ekItLXpDMXZZYWdDeFc0ZFctSENQb2xRS290VUdQNTBKZl95UXVyNXJDNl9MUmtaZkRiRl91MkZJV1lXS0ZXZ0ZfTG5HU2RvWmc?oc=5"
    },
-   "que_hace": "CCC Intelligent Solutions Holdings Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Clear Secure, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "AGNC",
-   "nombre": "AGNC Investment Corp.",
-   "precio": 7.89,
-   "variacion_dia_pct": -1.38,
-   "volumen": 5832474,
-   "volumen_promedio_20d": 27155100,
-   "volumen_relativo": 0.21,
+   "simbolo": "MSTR",
+   "nombre": "Strategy Inc",
+   "precio": 64.1,
+   "variacion_dia_pct": 2.69,
+   "volumen": 39644965,
+   "volumen_promedio_20d": 37715595,
+   "volumen_relativo": 1.05,
    "sparkline": [
-    8.24,
-    8.13,
-    8.15,
-    8.0,
-    7.89
+    65.9,
+    63.6,
+    62.61,
+    62.42,
+    64.1
    ],
-   "score": 37.87,
+   "score": 39.17,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "SiTime: An AI Trade Investment Opportunity - Seeking Alpha",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaEFQRndHb0VOb2lqTFFWQ3FjeDA1eVZkZzRDbFUxS293QUVEUVZISlhHV0dSVmZmd0ZPWjNKWGtSOHozdjFSZGkzc1BRbFEzbzZqb2Y2VXV1VnFvZWxtNk9Ya29zR1ZwYURlcXhRTzdGclhOZW5YNVdmTHVPMTEzNGktdlEtVVZwTlE?oc=5"
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 2.69% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "fuente": "CoinMarketCap",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNel90OWhZUVZ3MXh1Qi1ZWXp4RkFWamw0cjgzVWE3RDVrS0syRDJnSmpYNnhWdWRQVVpzNWhNZVNHNUJkQ1J5VUU0VGVZV2E2X2VMVDFBWjJyaUxIdTJ0Z0JjWWdJMERJSFNzRk5Xa0lWUW43ckt5b3FMVW1iMjVvY2swZ2ZpT3dWNUhYc1pn?oc=5"
    },
-   "que_hace": "AGNC Investment Corp.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Empresa de software convertida en la mayor tesorería corporativa de bitcoin del mundo."
   },
   {
    "rango": 3,
-   "simbolo": "NVDA",
-   "nombre": "NVIDIA Corporation",
-   "precio": 136.25,
-   "variacion_dia_pct": -0.31,
-   "volumen": 24551684,
-   "volumen_promedio_20d": 249875125,
-   "volumen_relativo": 0.1,
+   "simbolo": "CRK",
+   "nombre": "Comstock Resources, Inc.",
+   "precio": 10.48,
+   "variacion_dia_pct": 3.35,
+   "volumen": 3918934,
+   "volumen_promedio_20d": 2619440,
+   "volumen_relativo": 1.5,
    "sparkline": [
-    141.83,
-    141.85,
-    140.11,
-    136.67,
-    136.25
+    10.75,
+    10.22,
+    10.33,
+    10.14,
+    10.48
    ],
-   "score": 34.28,
+   "score": 38.71,
    "listas": [
-    "most_actives"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 0.31% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "24/7 Wall St.",
-    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPaUJpVVl6Z3RWbVpvajhhdG1oUlRsdTJIRVl5djVia2V0WnZ6RDdyTlZ4MGlNd2ZHa0ZaX0RybmhFN1l6dXA2dU5YMHNQX2JSdDBUWi1vUUgxS1B5aWl4aUxWMTM5WTNjUzJiTGljZWdNeGdqaElPOHc3YkRHOG5sOXJ6aGhrazl2TGZoVTJYZmxJZ2JCazZpMTRtMlVmN0RkLUdkelVuZ3pHRmk4Q1pXanBudG0wSE1QclZTN29MMm1oazN5X3hBUDE1eVlUWk9pdlZPelFkTEZtd2VUUDhBWlBvdzFaS25PX2ZWN2N2VGxoU3JZWmFwcnFn?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 3.35% en la sesión, con volumen de 1.5× su promedio de 20 días.",
+    "fuente": "MarketBeat",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWG9NUUcxTlVqOGsxUUhHdUN2b19oNnEwRFJrdWZzTUxBODNScFN4dFlUcmtrdTBMMkd5UUtmckpabHFZTjVKU043dDZiSWYwQ2pPYXlsT0pNU0tYcVpNNlB0Z0k4bkhPaHpCOTdrd1ZGZVNZdl9WVDZxN2p4dDNxa3JLQlhzTVRONDBxNUFNeWRjZXo5WHVORllPM0VhTXRvakRvUmxhUjRQaTA3SGd3RDFlWm9ueXVIVzdQRTlYajVkcGtNd3h2RU5VV3djN2JD?oc=5"
    },
-   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
+   "que_hace": "Comstock Resources, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 4,
-   "simbolo": "MU",
-   "nombre": "Micron Technology, Inc.",
-   "precio": 691.975,
-   "variacion_dia_pct": -0.89,
-   "volumen": 5555807,
-   "volumen_promedio_20d": 36427360,
-   "volumen_relativo": 0.15,
+   "simbolo": "ACHR",
+   "nombre": "Archer Aviation Inc.",
+   "precio": 2.76,
+   "variacion_dia_pct": 1.1,
+   "volumen": 28408913,
+   "volumen_promedio_20d": 22733795,
+   "volumen_relativo": 1.25,
    "sparkline": [
-    760.19,
-    746.26,
-    712.35,
-    698.22,
-    691.975
+    2.99,
+    2.84,
+    2.86,
+    2.73,
+    2.76
    ],
-   "score": 33.75,
+   "score": 38.38,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 0.89% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "Barron's",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbi14WUhBUkZtWUlHYXE2aVJ4OVlHR21uZFNMcXdfbFdCdUhtb3NrLXpRS19pOEF5eTllWjhyYXdYaTJQdDFxYTNhUW14OFJiS3ZvYVFhOTA5NGZtN0lLS1pTTkdXTUlKOHRkNjA5Z3llOFoxTFQ4TGpfZ1NjQnJoRjZB?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 1.10% en la sesión, con volumen de 1.2× su promedio de 20 días.",
+    "fuente": "Barchart.com",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNM2oyTTMzdWVYVmZxdUZGX0RIZkV6dmh2dmUzbXJtNG42N3JaZlZrckw0bkR0cWR5ZC12U1RBZ1ZHWnNrRlBZNkNBaExCNHFvcVpYb1FiRGQ4YVVpX0xSX29JY0xhM0VKcnZjc3BOcWVJSEExd0ZYdjJ4d0xQN1QwYThtdkk3bHNwaVdnSFJJRTN5WkE1ODNkYzQ4UjRNRURrdC1XZWtWcVA3RDdPUEpvenVPX1g1eE5lVmxuYTdfbzlDOE1PR01sMGNQM3ZITzF4aXJnaEotVGlNVGFraUFlMkNNTEx5TlE?oc=5"
    },
-   "que_hace": "Fabrica chips de memoria (DRAM y NAND) que usan centros de datos, computadoras y teléfonos."
+   "que_hace": "Archer Aviation Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 5,
-   "simbolo": "MDLN",
-   "nombre": "Medline Inc.",
-   "precio": 38.895,
-   "variacion_dia_pct": -4.2,
-   "volumen": 1513882,
-   "volumen_promedio_20d": 12204415,
-   "volumen_relativo": 0.12,
+   "simbolo": "QBTS",
+   "nombre": "D-Wave Quantum Inc.",
+   "precio": 8.45,
+   "variacion_dia_pct": -4.09,
+   "volumen": 16328920,
+   "volumen_promedio_20d": 21923680,
+   "volumen_relativo": 0.74,
    "sparkline": [
-    42.1,
-    42.05,
-    41.01,
-    40.6,
-    38.895
+    9.18,
+    8.72,
+    8.99,
+    8.81,
+    8.45
    ],
-   "score": 31.48,
+   "score": 33.76,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 4.20% en la sesión, con volumen de 0.1× su promedio de 20 días.",
-    "fuente": "StreetInsider",
-    "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxOLXJiQmY0dlRhOVY3cGZGQ0ZscE1rSWVkWW16MW1TdE83M2JYQXRFTGktRHVKZHpPRzE3MldLNmRIeFVJWWVJNHNjUjBUMHp2eHlIUk92UFBEZXJHRHZBa0dILTFwRHEtRlAza2NnX2g0Ri1VbzllNWRRZDF4ejBXcVAxRUQtQ25XR2hnSkNHbGd0dGQ3dG5EbURNaHVEcGg4TzFyR1VMYl9YUnFwWGx0NEItRjdGZTVNcGlLSUdPZUs4ekc0cGpoVmhmZGVXYVRyZW1sS05jOWw0eV9JcHBMVm9ST0lpcVVNOXdqWGt3MzNsN0NHN0NHSmlDRlFKUk8xSGFpUmdnSzZ4bndXZUd3c2NobEszZ3I3REZldExGVXBPcnRMRFBjZVhBZHZGRmRORFdybEJmbXlzUXRnM0dFa19mUEdUN24zbXF5Z3d0d1F3QlRY?oc=5"
+    "texto": "Reportó resultados por encima de lo que esperaba el mercado. Cae 4.09% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "TheStreet · 30/12",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQUnJjQjVsTTJwemVLZHl6YXp0Z0VFLTEzU3hYU0FGb3NjaHFRdDJIeEVBLW1MSFh4bERRdTBEbm04UEVmdlBraUVnbWE2NTVWWmRfc1lkMV9ZZVRnY1ZrSklfUjNSSkkxdWlZb2JnTm1XUk1mM3ktZk80TzZ4US1QRTZPbHVoakg4NTVOcjRndnQwU1dnYnZ5clNFci1QT0xyMVU1Wk5hblUxbEZqQjBISjZMTDI?oc=5"
    },
-   "que_hace": "Medline Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "D-Wave Quantum Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 6,
-   "simbolo": "UAL",
-   "nombre": "United Airlines Holdings, Inc.",
-   "precio": 105.68,
-   "variacion_dia_pct": -3.87,
-   "volumen": 557831,
-   "volumen_promedio_20d": 3531250,
-   "volumen_relativo": 0.16,
+   "simbolo": "FTAI",
+   "nombre": "FTAI Aviation Ltd.",
+   "precio": 181.34,
+   "variacion_dia_pct": -6.2,
+   "volumen": 1239785,
+   "volumen_promedio_20d": 1280255,
+   "volumen_relativo": 0.97,
    "sparkline": [
-    108.29,
-    108.1,
-    107.88,
-    109.94,
-    105.68
+    200.11,
+    201.28,
+    196.91,
+    193.32,
+    181.34
    ],
-   "score": 30.29,
+   "score": 33.47,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 3.87% en la sesión, con volumen de 0.2× su promedio de 20 días.",
-    "fuente": "Benzinga",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNU0IwMk5qbnVhUzBBeVh3YUVudlZLZG9WTnk0Z3ZwWlRvWUxCak0zRFM3aHVkeDA0Ym9rd0tXaTZKQWxfT3I1T1dKUjFxYXhFTG1keVBSNkQtN2xUVVY2MkhkbDVYQUozQ0QtUndDOVYtXzQ1bE5Tbzl5aUQ1NXZuUHozU0pLOVB6QVd2M2F0cEE5T01Fd3BYVTVoaFotb1VtM3FxS2dvZF9sN083c3pycS1UMHdaeThLdmtVVkFkdDBzV284QUxMNGFoRmdIV05uZk5hWUtUYVU?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 6.20% en la sesión, con volumen de 1.0× su promedio de 20 días.",
+    "fuente": "Barchart.com",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNM2oyTTMzdWVYVmZxdUZGX0RIZkV6dmh2dmUzbXJtNG42N3JaZlZrckw0bkR0cWR5ZC12U1RBZ1ZHWnNrRlBZNkNBaExCNHFvcVpYb1FiRGQ4YVVpX0xSX29JY0xhM0VKcnZjc3BOcWVJSEExd0ZYdjJ4d0xQN1QwYThtdkk3bHNwaVdnSFJJRTN5WkE1ODNkYzQ4UjRNRURrdC1XZWtWcVA3RDdPUEpvenVPX1g1eE5lVmxuYTdfbzlDOE1PR01sMGNQM3ZITzF4aXJnaEotVGlNVGFraUFlMkNNTEx5TlE?oc=5"
    },
-   "que_hace": "Es United Airlines, una de las aerolíneas más grandes del mundo, con centros de conexión en Chicago, Houston y Denver."
+   "que_hace": "FTAI Aviation Ltd.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 7,
-   "simbolo": "TNGX",
-   "nombre": "Tango Therapeutics, Inc.",
-   "precio": 23.13,
-   "variacion_dia_pct": -4.34,
-   "volumen": 205071,
-   "volumen_promedio_20d": 2536105,
-   "volumen_relativo": 0.08,
+   "simbolo": "TECK",
+   "nombre": "Teck Resources Limited",
+   "precio": 50.43,
+   "variacion_dia_pct": 4.35,
+   "volumen": 2145319,
+   "volumen_promedio_20d": 2751420,
+   "volumen_relativo": 0.78,
    "sparkline": [
-    26.33,
-    25.89,
-    24.98,
-    24.18,
-    23.13
+    48.56,
+    49.27,
+    48.69,
+    48.33,
+    50.43
    ],
-   "score": 20.64,
+   "score": 29.2,
    "listas": [
-    "day_losers"
+    "day_gainers"
    ],
    "por_que_hoy": {
-    "texto": "Form 4 Outlook Therapeutics Inc: Faisal Ghiath Sukhtian (Director) For: 29 December - Investing.com Canada",
-    "fuente": "Investing.com Canada",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQzhKcFQ5VVN4bnQ0eU9seVhSNmRvZkNhUWxxU0VEcWU5WHE2enVsQUZxamVZX3dzQjRGVG5qTDBzenpCVThnV0hVdUZCMmh0ZXplVXZKVDR0Rnc4Qmw4OXdQREZUMHpJYzd6TVZfUnkzUWxwQS1BdFl0dkIwNkQtSFZLM2oxcE5VamhjWE00UEVWb3NfelVFLW9Sak1mVXJ5WGV4UDlZd2RZVzZDSmJYRmVURGZzZWw3eFk3bzIxbjVib0pIaUFVVUgxRS1NaEx6MXFLUFloZw?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 4.35% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "MarketBeat",
+    "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWG9NUUcxTlVqOGsxUUhHdUN2b19oNnEwRFJrdWZzTUxBODNScFN4dFlUcmtrdTBMMkd5UUtmckpabHFZTjVKU043dDZiSWYwQ2pPYXlsT0pNU0tYcVpNNlB0Z0k4bkhPaHpCOTdrd1ZGZVNZdl9WVDZxN2p4dDNxa3JLQlhzTVRONDBxNUFNeWRjZXo5WHVORllPM0VhTXRvakRvUmxhUjRQaTA3SGd3RDFlWm9ueXVIVzdQRTlYajVkcGtNd3h2RU5VV3djN2JD?oc=5"
    },
-   "que_hace": "Tango Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 8,
-   "simbolo": "BOOT",
-   "nombre": "Boot Barn Holdings, Inc.",
-   "precio": 122.04,
-   "variacion_dia_pct": -3.82,
-   "volumen": 53167,
-   "volumen_promedio_20d": 619785,
-   "volumen_relativo": 0.09,
-   "sparkline": [
-    126.67,
-    133.79,
-    129.5,
-    126.89,
-    122.04
-   ],
-   "score": 16.3,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Boot Barn Holdings (NYSE:BOOT) Fits a Growth-at-a-Reasonable-Price Investing Profile - ChartMill",
-    "fuente": "ChartMill",
-    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQT2xoX2hWRzlvdEZacWJoeHQ0ZHJkOGR4MlF0Q0pySXpoNVR6d29mUmd4RENRTGZtamlKSzg4eTcybnJneFQ4LVd2ZVFzQzFhNU0yUklJMDRPVnpuMWlQTWotems5dlVBQUhEd05fZVBLZG14aXdUbVRUS1hSX2Y4am9hbG5KdHAtSWYwYXdNSUR3MlhPcjhHOXU2eHlIT1VvYlNCM05GSzBHQWlTOFRYdWo3cVhLcExqNTBWc3A2NER3ZGxWY1VkZkwtdEhnZw?oc=5"
-   },
-   "que_hace": "Boot Barn Holdings, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Teck Resources Limited: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
