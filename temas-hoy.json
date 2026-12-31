@@ -1,6 +1,6 @@
 {
  "fecha": "2026-12-31",
- "generado": "2026-12-31 08:49 CST",
+ "generado": "2026-12-31 09:00 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "dia_tranquilo": true,
@@ -127,6 +127,15 @@
      "dominio": "mx.investing.com",
      "hora": "03:04",
      "fecha": "2026-12-31"
+    },
+    {
+     "titulo": "History Suggests the S&P 500 Could Rise 17% in 2027. Here's What Investors Should Know.",
+     "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNUl9qbGotZTNKcFdHVnFXLTZON01lYkQ2RnBmVG1kZFJRYzYybXU0TFBQeThOcXV5S3B2R1VUd00yZ3hmUEpUYURmdks2VDZDX3YwaW5hbENCMXlvbURvNU4tUFNCOU40cGdIaGJFem9vV25Pa0tFVUY0TzRfcDJpNmR6RUlDMmRXaUdaT0NYdWpfYkdLME1yRm9JSFpzRGRJVTBrYzNDSW1VdW5rdmc2bEhfTzZOTzd3V3FoVUlLUW14d3c?oc=5",
+     "fuente": "The Motley Fool",
+     "dominio": "fool.com",
+     "hora": "01:00",
+     "fecha": "2026-12-31",
+     "titulo_es": "La historia sugiere que el S&P 500 podría subir un 17% en 2027. Esto es lo que los inversores deben saber."
     }
    ]
   },
@@ -276,10 +285,10 @@
   }
  ],
  "traduccion": {
-  "ok": 4,
-  "puerta_descartes": 10,
+  "ok": 0,
+  "puerta_descartes": 8,
   "errores": 0,
-  "desde_cache": 6,
+  "desde_cache": 12,
   "tope_por_corrida": 40
  },
  "cache_traducciones": {
@@ -293,11 +302,6 @@
   "xi says china attains years major economic goals expects growth of about 46": "Xi dice que China logra los principales objetivos económicos del año y espera un crecimiento de alrededor del 4,6%"
  },
  "rechazadas_relevancia": [
-  {
-   "titulo": "Xi califica de \"histórica\" la cumbre a tres bandas con Trump y Putin en Shenzhen de noviembre",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
   {
    "titulo": "Trump promulga una ley que prohíbe los automóviles chinos en EE.UU. durante 15 años",
    "tema": "politica",
@@ -379,7 +383,12 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Bruno Mars supera a The Weeknd con un récord histórico en las listas de Billboard",
+   "titulo": "Precio del euro hoy en Panamá : cotización de apertura del 31 de diciembre",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Precio del dólar hoy en Panamá: cotización de apertura del 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -400,6 +409,11 @@
   },
   {
    "titulo": "Rosa María Payá trazó la hoja de ruta para una eventual transición política en Cuba: “El cambio podría ocurrir en 24 horas”",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Xi reivindica la \"histórica\" cumbre con Trump y Putin en su discurso de fin de año",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -425,11 +439,6 @@
   },
   {
    "titulo": "Año Nuevo 2027: cuáles son los primeros países en recibirlo y cuáles los últimos",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Trump firmó la ley que prohíbe los autos chinos en Estados Unidos por al menos 15 años",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -534,12 +543,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Dieron a conocer un video del arquero del Santos en la lancha antes del trágico accidente en Búzios",
+   "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
+   "titulo": "Rosa María Payá trazó la hoja de ruta para una eventual transición política en Cuba: “El cambio podría ocurrir en 24 horas”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -569,12 +578,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "\"Algún día me tienen que soltar\": misteriosa desaparición de un camionero argentino en Brasil",
+   "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
+   "titulo": "Los 10 mejores triunfos del tenis argentino en 2026: de los batacazos ante Novak Djokovic y Jannik Sinner a los títulos que hicieron historia",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -590,11 +599,6 @@
   },
   {
    "titulo": "Jerome Sanabria prepara demanda contra artículo de la Ley de Rescate Económico que ordena trasladar los CDT no reclamados",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Soat 2027 en Colombia: estos son los precios que pagarán motos, carros y camionetas",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -624,12 +628,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Dieron a conocer un video del arquero del Santos en la lancha antes del trágico accidente en Búzios",
+   "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
+   "titulo": "Rosa María Payá trazó la hoja de ruta para una eventual transición política en Cuba: “El cambio podría ocurrir en 24 horas”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -659,12 +663,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "\"Algún día me tienen que soltar\": misteriosa desaparición de un camionero argentino en Brasil",
+   "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
+   "titulo": "Los 10 mejores triunfos del tenis argentino en 2026: de los batacazos ante Novak Djokovic y Jannik Sinner a los títulos que hicieron historia",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -684,11 +688,6 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Soat 2027 en Colombia: estos son los precios que pagarán motos, carros y camionetas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
    "titulo": "El río Gualeguaychú llegó a 4,25 metros en Entre Ríos y superó el nivel de evacuación",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -702,11 +701,6 @@
    "titulo": "Cómics: entre la popularidad de los superhéroes de Hollywood y la crisis de los creadores de cómics",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Xi califica de \"histórica\" la cumbre a tres bandas con Trump y Putin en Shenzhen de noviembre",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
    "titulo": "Trump promulga una ley que prohíbe los automóviles chinos en EE.UU. durante 15 años",
@@ -784,7 +778,12 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Bruno Mars supera a The Weeknd con un récord histórico en las listas de Billboard",
+   "titulo": "Precio del euro hoy en Panamá : cotización de apertura del 31 de diciembre",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Precio del dólar hoy en Panamá: cotización de apertura del 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -805,6 +804,11 @@
   },
   {
    "titulo": "Rosa María Payá trazó la hoja de ruta para una eventual transición política en Cuba: “El cambio podría ocurrir en 24 horas”",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Xi reivindica la \"histórica\" cumbre con Trump y Putin en su discurso de fin de año",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -830,11 +834,6 @@
   },
   {
    "titulo": "Año Nuevo 2027: cuáles son los primeros países en recibirlo y cuáles los últimos",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Trump firmó la ley que prohíbe los autos chinos en Estados Unidos por al menos 15 años",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -914,12 +913,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Dieron a conocer un video del arquero del Santos en la lancha antes del trágico accidente en Búzios",
+   "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "El Banco Central aceleró la compra de dólares en 2026 y logró su segundo mejor registro en 23 años",
+   "titulo": "Rosa María Payá trazó la hoja de ruta para una eventual transición política en Cuba: “El cambio podría ocurrir en 24 horas”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -949,12 +948,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "\"Algún día me tienen que soltar\": misteriosa desaparición de un camionero argentino en Brasil",
+   "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
+   "titulo": "Los 10 mejores triunfos del tenis argentino en 2026: de los batacazos ante Novak Djokovic y Jannik Sinner a los títulos que hicieron historia",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -970,11 +969,6 @@
   },
   {
    "titulo": "Jerome Sanabria prepara demanda contra artículo de la Ley de Rescate Económico que ordena trasladar los CDT no reclamados",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Soat 2027 en Colombia: estos son los precios que pagarán motos, carros y camionetas",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
