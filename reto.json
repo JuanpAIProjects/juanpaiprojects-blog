@@ -1,31 +1,7 @@
 {
- "actualizado": "2026-12-30T06:40:00-06:00",
+ "actualizado": "2026-12-31T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-29",
-  "pregunta_es": "Una acción bajó 20%, de $50 a $40. ¿Qué porcentaje debe subir desde $40 para volver a $50?",
-  "pregunta_en": "A stock fell 20%, from $50 to $40. By what percentage must it rise from $40 to get back to $50?",
-  "tema_es": "Para recuperar una caída hace falta subir más de lo que se bajó",
-  "tema_en": "Recovering a fall takes a bigger rise than the fall itself",
-  "opciones": [
-   {
-    "es": "25% — los $10 que faltan son la cuarta parte de los $40 desde donde parte",
-    "en": "25% — the missing $10 are a quarter of the $40 it starts from"
-   },
-   {
-    "es": "20% — el mismo porcentaje que bajó",
-    "en": "20% — the same percentage it fell"
-   },
-   {
-    "es": "10% — porque solo faltan $10",
-    "en": "10% — because only $10 are missing"
-   }
-  ],
-  "correcta": 0,
-  "explicacion_es": "Debe subir 25%: los $10 que faltan se dividen entre los $40 desde donde parte, no entre los $50 a los que quiere volver. Recuperar una caída siempre exige subir más de lo que se bajó.",
-  "explicacion_en": "It must rise 25%: the missing $10 are divided by the $40 it starts from, not by the $50 it wants to return to. Recovering a fall always takes a bigger rise than the fall itself."
- },
- "fecha": "2026-12-30",
- "hoy": {
+  "fecha": "2026-12-30",
   "pregunta_es": "Un índice sube 10% en un mes y baja 10% al mes siguiente. Si empezó en 100, ¿dónde queda?",
   "pregunta_en": "An index rises 10% one month and falls 10% the next. If it started at 100, where does it end up?",
   "tema_es": "Subir y bajar el mismo porcentaje no te deja donde empezaste",
@@ -42,6 +18,30 @@
    {
     "es": "En 101 — porque primero subió",
     "en": "At 101 — because it rose first"
+   }
+  ],
+  "correcta": 0,
+  "explicacion_es": "Queda en 99: subió a 110 y la bajada del 10% se calcula sobre 110, que son 11, no sobre los 100 originales. Subir y bajar el mismo porcentaje nunca te deja donde empezaste.",
+  "explicacion_en": "It ends at 99: it rose to 110 and the 10% fall is calculated on 110, which is 11, not on the original 100. Rising and falling by the same percentage never leaves you where you started."
+ },
+ "fecha": "2026-12-31",
+ "hoy": {
+  "pregunta_es": "Compras algo en $80 y lo vendes en $100. ¿Qué porcentaje ganaste sobre lo que pagaste?",
+  "pregunta_en": "You buy something for $80 and sell it for $100. What percentage did you gain on what you paid?",
+  "tema_es": "La ganancia se divide entre lo que pusiste, no entre lo que recibiste",
+  "tema_en": "Profit is divided by what you put in, not by what you received",
+  "opciones": [
+   {
+    "es": "25% — ganaste $20 y se dividen entre los $80 que pagaste",
+    "en": "25% — you gained $20 and they are divided by the $80 you paid"
+   },
+   {
+    "es": "20% — porque la diferencia es de $20",
+    "en": "20% — because the difference is $20"
+   },
+   {
+    "es": "30% — porque vendiste una cuarta parte más caro y se suma el redondeo",
+    "en": "30% — because you sold it a quarter higher and rounding is added"
    }
   ]
  },
