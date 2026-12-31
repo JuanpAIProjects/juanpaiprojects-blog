@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-31T08:16:36.905220-06:00",
- "estado": "OK",
+ "actualizado": "2026-12-31T08:34:12.755044-06:00",
+ "estado": "FALLÓ",
  "detalle": [
-  "--glosario: OK",
-  "--mercados: OK",
+  "--mercados: 1 defecto(s)",
   "--movedores: OK",
   "--seguimientos: OK",
   "--estructura: OK",
-  "PUERTA FRESCURA VISIBLE: sin defectos en --ayer, --temas, --glosario, --mercados, --movedores, --seguimientos, --estructura"
+  "DEFECTOS FRESCURA VISIBLE:",
+  " - mercados: la sesión está abierta y los tres índices siguen rotulados «cierre» del día anterior — dato viejo disfrazado de hoy"
  ]
 }

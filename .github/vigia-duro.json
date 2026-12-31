@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T08:16:36.905220-06:00",
+ "actualizado": "2026-12-31T08:34:12.755044-06:00",
  "hoy": "2026-12-31",
  "superficies": {
   "en-vivo": {
@@ -21,8 +21,9 @@
    "detalle": "La Previa de hoy no encabeza con una cita con hora"
   },
   "frescura-visible": {
-   "estado": "OK",
-   "fecha": "2026-12-31"
+   "estado": "FALLO",
+   "fecha": "2026-12-31",
+   "detalle": "--mercados: 1 defecto(s) · --movedores: OK · --seguimientos: OK · --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - mercados: la sesión está abierta y los tres índices siguen rotulados «cierre» del día anterior — dato viejo disfrazado de hoy"
   },
   "mi-radar": {
    "estado": "OK",
@@ -42,13 +43,17 @@
    "estado": "OK"
   }
  },
- "fallos": [],
- "acciones": [],
+ "fallos": [
+  "frescura-visible"
+ ],
+ "acciones": [
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)"
+ ],
  "despachos": {
   "en-vivo": "2026-12-30T01:46:50.630257-06:00",
   "hoy-en": "2026-12-31T03:18:10.318181-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
   "mi-radar": "2026-12-31T06:46:12.438973-06:00",
-  "mercados": "2026-12-31T03:18:10.318181-06:00"
+  "mercados": "2026-12-31T08:34:12.755044-06:00"
  }
 }
