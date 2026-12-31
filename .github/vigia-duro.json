@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-31T06:46:12.438973-06:00",
+ "actualizado": "2026-12-31T07:59:17.303817-06:00",
  "hoy": "2026-12-31",
  "superficies": {
   "en-vivo": {
@@ -21,25 +21,29 @@
    "detalle": "La Previa de hoy no encabeza con una cita con hora"
   },
   "frescura-visible": {
-   "estado": "FALLO",
-   "fecha": "2026-12-31",
-   "detalle": "DEFECTOS FRESCURA VISIBLE: ·  - ayer: «El acta de la Fed sale hoy a las 13:00: el voto fue 12-0, lo» (2026-12-30) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: las minutas de la Fed salen hoy y la v» (2026-12-30) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El S&P 500 cerró -0.84% a 7,331.44: tercer día en rojo tras » (2026-12-30) no trae hora de publicación — el lector no puede verificar que"
+   "estado": "OK",
+   "fecha": "2026-12-31"
   },
   "mi-radar": {
-   "estado": "FALLO",
-   "detalle": "radar-salud vencida: 2026-12-31 03:29 CST (>3 h sin corrida del productor)"
+   "estado": "OK",
+   "parejas": {
+    "activas": 6,
+    "con_hoy": 2,
+    "sin_novedades_hoy": [
+     "puebla::automotriz",
+     "san-pedro-cholula::mineria",
+     "puebla::ent:volkswagen",
+     "ent:volkswagen"
+    ],
+    "fuentes_sin_rendimiento": []
+   }
   },
   "workflows": {
    "estado": "OK"
   }
  },
- "fallos": [
-  "frescura-visible",
-  "mi-radar"
- ],
- "acciones": [
-  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
- ],
+ "fallos": [],
+ "acciones": [],
  "despachos": {
   "en-vivo": "2026-12-30T01:46:50.630257-06:00",
   "hoy-en": "2026-12-31T03:18:10.318181-06:00",
