@@ -1,204 +1,201 @@
 {
  "generado": "2026-12-30",
- "hora": "14:53",
+ "hora": "20:51",
  "sesion": "2026-12-30",
- "mercadosCerrados": false,
- "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-30",
+ "mercadosCerrados": true,
+ "rotulo": "Última sesión cerrada: 2026-12-30",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "7 empresas con noticia verificada del día; 59 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "7 empresas con noticia verificada del día; 60 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "S",
-   "nombre": "SentinelOne, Inc.",
-   "precio": 39.53,
-   "variacion_dia_pct": 8.06,
-   "volumen": 28700177,
-   "volumen_promedio_20d": 13939090,
-   "volumen_relativo": 2.06,
+   "simbolo": "ELVN",
+   "nombre": "Enliven Therapeutics, Inc.",
+   "precio": 44.93,
+   "variacion_dia_pct": -7.36,
+   "volumen": 1923300,
+   "volumen_promedio_20d": 911535,
+   "volumen_relativo": 2.11,
    "sparkline": [
-    34.32,
-    34.57,
-    34.83,
-    36.58,
-    39.53
+    50.48,
+    50.63,
+    49.18,
+    48.5,
+    44.93
    ],
-   "score": 65.04,
+   "score": 54.47,
    "listas": [
-    "most_actives",
-    "day_gainers"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 8.06% en la sesión, con volumen de 2.1× su promedio de 20 días.",
-    "fuente": "Nasdaq",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxON3RNUzVIbWxCZVE1N2JkNXI2SGlTdjZ4am1nVHBCbWhjTjRYLXpreXhzQWtXT0R0MnIxTnhDM2hYeXlwaXRaS2h3cDBnclRNV1JvZkFiSXhRMHJxNGdnWjF4WEVhdUdlNlNSSnRFVHVCaUVET0tZTVBEVFVYZG5sTXRSdUUyV2s?oc=5"
+    "texto": "Form 4 Outlook Therapeutics Inc: Kurt J. Hilzinger (Director) For: 29 December - Investing.com India",
+    "fuente": "Investing.com India",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOWmNvRU1GR1Q0RU1oRW5TMHNKT204cmpGSTA3eUI0SlJKV2FYdFhweFFEQmtJYlZhUjAxbDdGdDh2VUp6djZJRW5lVEJWSVRpaDYyOVJ6dUt5TmpEbUx4N3ZMQnVYb1N1MVlwN29vbWFGeWlrZkJqbjRMcVd1TldhVExzbzFRcnd0eUNfb3E3Q29OM2UzbTRWckdRdW5SX1JtWldIODJFcmpEU2ZyTGVLZmpYWEVQd2E3d2ZNVHQxUTA0a09lT1pLcWszUFU4WmM?oc=5"
    },
-   "que_hace": "SentinelOne, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Enliven Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "USAR",
-   "nombre": "USA Rare Earth, Inc.",
-   "precio": 6.635,
-   "variacion_dia_pct": -8.36,
-   "volumen": 65514519,
-   "volumen_promedio_20d": 47220345,
-   "volumen_relativo": 1.39,
+   "simbolo": "QXO",
+   "nombre": "QXO, Inc.",
+   "precio": 10.21,
+   "variacion_dia_pct": -5.02,
+   "volumen": 20993500,
+   "volumen_promedio_20d": 15536520,
+   "volumen_relativo": 1.35,
    "sparkline": [
-    5.82,
-    6.095,
-    6.895,
-    7.24,
-    6.635
+    10.73,
+    10.81,
+    10.75,
+    10.75,
+    10.21
    ],
-   "score": 63.12,
+   "score": 51.33,
    "listas": [
-    "most_actives",
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Una noticia regulatoria (FDA) movió la acción en la sesión. Cae 8.36% en la sesión, con volumen de 1.4× su promedio de 20 días.",
-    "fuente": "Stocktwits",
-    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPdV9NU21ZYlVzT1M5aTlEcGhjdXg1MGpBQ3k0V0NYLVU3Wks0YThVZDhlWUhiaTFyQnN1Q3d4MVlXcmFZaUJ3RXJIX0UtQzRRN19nYml4elZycWZaNGRHVmFKczNjaC1meGNRQkc1X3pDQ2lQX0VDMW4zam5qd0ZDUG5PcDE4T0FtajllMUsyaGN1bXl5M1ZJcU42cnE3bGgyUHVaeVU2dVhEVkZ4NnBzUVFMS2M1aWVVLTM0QUw0Y0tENTlfVmZtbV8tcUFFZjRfTDM3dWRfMXZVamItNW9ZSC1wTUtkNWRqajJWdm9mNWpoRm1TWWhHQlNTLXJ3NnBleGltdzNOY2pCYjJoZVdOS3JaRnVJcklJ?oc=5"
+    "texto": "QXO (QXO): Value Trap or Bargain? - GuruFocus",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5JbmZQYlJ2TVNrYWVmNWRPa0gzNEtwQklpNHlhelhQci1DdlhIQWs5UHJLak1aM0FiS3VKZGpCWXpfbWVjdWxKcE5TekpkQmNLbDlwOExKSFZQTUt5NWNqVGtINWxsaFhjX0xNeUxiaWdRYllLZlkw?oc=5"
    },
-   "que_hace": "USA Rare Earth, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "QXO, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 3,
-   "simbolo": "IONQ",
-   "nombre": "IonQ, Inc.",
-   "precio": 34.14,
-   "variacion_dia_pct": 6.52,
-   "volumen": 59400483,
-   "volumen_promedio_20d": 33865365,
-   "volumen_relativo": 1.75,
+   "simbolo": "SPCX",
+   "nombre": "Space Exploration Technologies Corp.",
+   "precio": 151.0,
+   "variacion_dia_pct": -2.27,
+   "volumen": 94225400,
+   "volumen_promedio_20d": 110500370,
+   "volumen_relativo": 0.85,
    "sparkline": [
-    31.21,
-    31.02,
-    29.57,
-    32.05,
-    34.14
+    154.91,
+    155.15,
+    154.47,
+    154.5,
+    151.0
    ],
-   "score": 62.52,
-   "listas": [
-    "most_actives",
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "IonQ's Biggest Opportunity Isn't Quantum Computing - Seeking Alpha",
-    "fuente": "Seeking Alpha",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMDFfOXltQzlUdlhycmhnY3l1U0x4dlBZWDdRV1RqUDFzclVVazNWeEhUMnJ4Qzg4V0FHS3pfQXdMSlh6UkVYN1RrVzhjVEZTQU5HbXhmZ29rdjd1Q3JWcFdaUzhhN0piSFhWN25PVWZDNWZCZzNmVWRiRE8yMkpBUDg5MklGSnA4aVVpNTRkRDdzLW8?oc=5"
-   },
-   "que_hace": "Construye computadoras cuánticas con iones atrapados y vende su acceso por la nube."
-  },
-  {
-   "rango": 4,
-   "simbolo": "SKYD",
-   "nombre": "Skydance Corporation",
-   "precio": 8.121,
-   "variacion_dia_pct": -6.44,
-   "volumen": 20304468,
-   "volumen_promedio_20d": 23089925,
-   "volumen_relativo": 0.88,
-   "sparkline": [
-    8.48,
-    8.77,
-    8.92,
-    8.68,
-    8.121
-   ],
-   "score": 49.01,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 6.44% en la sesión, con volumen de 0.9× su promedio de 20 días.",
-    "fuente": "TipRanks",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPNVlGbkZGYTl0eVdTc1U5amF4MEdxRGV4SkFxMVBpSUdsdmVvZ1JqQUhUdTdEbUxmZThQM09zRF84aF8wS3FKbWsyNWVIT2pNT3VRaElNYkExTFNDQmFaTVpYcHh1MGRvSWF4aGE0cGx3bVVQbGlKdVg1TUdpdFNyWDJCWkFBa2d5TEZSZmxQYzZVUmluN3VMZWZ2VVhlZw?oc=5"
-   },
-   "que_hace": "Skydance Corporation: empresa de medios y entretenimiento que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 5,
-   "simbolo": "AAL",
-   "nombre": "American Airlines Group Inc.",
-   "precio": 12.445,
-   "variacion_dia_pct": 2.26,
-   "volumen": 32066403,
-   "volumen_promedio_20d": 51445235,
-   "volumen_relativo": 0.62,
-   "sparkline": [
-    12.28,
-    12.32,
-    12.25,
-    12.17,
-    12.445
-   ],
-   "score": 38.01,
+   "score": 43.88,
    "listas": [
     "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 2.26% en la sesión, con volumen de 0.6× su promedio de 20 días.",
-    "fuente": "TradingView",
-    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPQ0hXNjVHdkR2d0FpNlFoTWoxcUV1bVhfeEkza1g5eHhmdTdEazlsOWZqNklodUtkMFpGSUYwZFFJanZ4V1dERWV1UnhBcG5PbFVQNy1Cd3NyX2ptcUZ1YWVWMFJMc0p5UEVORnNiNlhaanVFTF9keDRuWHl5R2Mwd3l5WGxjQjAxLWUxUDBfRGJlN3BfUGc2b0JIXzl1RkkwTjNrSGFJTXU5Y0JWSEpZVVE5endTbi1jcjZzbUNHdnZBd210RjdhSUdGVWdBMFNrT1BveGl3SXdIck5NSl83bmdKZ1l6dDVORklxdE1VbkVmd00?oc=5"
+    "texto": "SPCX: Musk Says He Paused Anthropic AI Use Over Data Dispute - GuruFocus",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUkdTM1NWRXVCcFlQOS1rb0w3Z1BRNG5MV0lRaDBUUmpFTXIydVZTcVFwNVJjcHZ2QldkdVVyU3Noekk3aWdDSFpLXzFoMkNvdDRCVXRDd3dKZml1bnNmd0xTbWVYUklkcmZQdEYwRVAtaTZCUkp3RXJkTERFcFh5OXVPZVgzT25DdGI0djhaODlBWUt2WWVwQUpiZTJEdkU?oc=5"
    },
-   "que_hace": "Es American Airlines, una de las aerolíneas más grandes del mundo por pasajeros y rutas."
+   "que_hace": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink)."
   },
   {
-   "rango": 6,
-   "simbolo": "ZS",
-   "nombre": "Zscaler, Inc.",
-   "precio": 305.55,
-   "variacion_dia_pct": 4.03,
-   "volumen": 1681955,
-   "volumen_promedio_20d": 2178940,
-   "volumen_relativo": 0.77,
+   "rango": 4,
+   "simbolo": "UEC",
+   "nombre": "Uranium Energy Corp.",
+   "precio": 5.48,
+   "variacion_dia_pct": -5.03,
+   "volumen": 9761100,
+   "volumen_promedio_20d": 13218880,
+   "volumen_relativo": 0.74,
    "sparkline": [
-    287.24,
-    289.42,
-    289.85,
-    293.71,
-    305.55
+    5.78,
+    5.95,
+    5.97,
+    5.77,
+    5.48
    ],
-   "score": 33.71,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 4.03% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "kalkine.ca",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQcmdJd0w3N1lMTWFWYlBLcDNzTDdud1BrU0dJRVlmYlB3cjJYRkNHcTZtcGRpODZpbkZaUG5tRExlcTRzTnV1cXlRTTl4a2ZGTnZfMDJhYTlrYnZCcHluNm0zOUtKSDR2cmFxa1FtSTZOQUVwcDluUzhtcWRrQ3BQTVR5RDRDRER0eUpyb2RlclNBU1oxaFpFVlo3bG4wTVBpUDZmSVVkbnZlRHd5cUtucEcxSjhkOTVNYXNaaURvRkhOLVVNcV9TUmtJbFNKZHRJM0lRNEZWUVhpWXdFSzMtaTBn?oc=5"
-   },
-   "que_hace": "Zscaler, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
-   "simbolo": "TARS",
-   "nombre": "Tarsus Pharmaceuticals, Inc.",
-   "precio": 72.345,
-   "variacion_dia_pct": -5.27,
-   "volumen": 453764,
-   "volumen_promedio_20d": 714965,
-   "volumen_relativo": 0.63,
-   "sparkline": [
-    79.995,
-    78.31,
-    76.35,
-    76.37,
-    72.345
-   ],
-   "score": 28.54,
+   "score": 39.98,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 5.27% en la sesión, con volumen de 0.6× su promedio de 20 días.",
-    "fuente": "Investing.com Canada",
-    "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPdTJSOEFDSl8yY3ViUy1LSmU1aHFmQ2hSbnZWcmRNRzQ1aHUzdDVhQ2UwaDVZcUpZc1VVNk1MRk5pMDRVVmhvbzNwTUhPMm1EZUtvYkYtVXpUNUlWVE5ScEY3OXZMRWpVSGt3YlR0eHMzMzhUZzBrZTRpRmtGUC1sUGZCd1Q3UkVUUmpLbmtIMzFLdFhfQ3FMa2xnb0kyRGRTWjlpNGZ2OTh2YU16cjcyOEQxR3lKQTRoYVRhelVoSmo3eFNvb3pVZFFFWVpfMWExOEI2aVpCWGE1R1k?oc=5"
+    "texto": "Reportó resultados por encima de lo que esperaba el mercado. Cae 5.03% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "BigGo Finance",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vTU5GcVFkSEFWalVvOTFGcXp3dExrRjJJSUNIeDB4RHhTS1pyQ0xzSGNET015NFQyLW1lMFZjYWVScVR5aDFFSC01ZjlrdGtmcDd4TVRrcnM3M0VmYzU2Ymo1U2pERjljanBrbEdQR25oNDBER3c?oc=5"
    },
-   "que_hace": "Tarsus Pharmaceuticals, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Minera de uranio de Estados Unidos, insumo del combustible nuclear."
+  },
+  {
+   "rango": 5,
+   "simbolo": "DT",
+   "nombre": "Dynatrace, Inc.",
+   "precio": 55.47,
+   "variacion_dia_pct": 4.15,
+   "volumen": 3932400,
+   "volumen_promedio_20d": 4652085,
+   "volumen_relativo": 0.85,
+   "sparkline": [
+    52.39,
+    52.82,
+    53.09,
+    53.26,
+    55.47
+   ],
+   "score": 36.78,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 4.15% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "GuruFocus",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUmctWkRfQm5uZkZjN0h5VG1JRUI2ODdrV21XTzVrTkF5QlFOZE53QTNHSlBfYy01dlJkbElZWGRpdHhJZkMzb2VOdEZGOHdheW1aajhjOFVCYzlFUXBlOVh3U0J5ekpra3ROVTlKYTZ3OUpwaGYzdU1ReHcwYmhlNXA1TWpoRzNyX0E?oc=5"
+   },
+   "que_hace": "Dynatrace, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 6,
+   "simbolo": "COAG",
+   "nombre": "Hemab Therapeutics Holdings, Inc.",
+   "precio": 45.84,
+   "variacion_dia_pct": -5.87,
+   "volumen": 208400,
+   "volumen_promedio_20d": 442945,
+   "volumen_relativo": 0.47,
+   "sparkline": [
+    48.98,
+    49.04,
+    48.65,
+    48.7,
+    45.84
+   ],
+   "score": 21.65,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Form 4 Outlook Therapeutics Inc: Kurt J. Hilzinger (Director) For: 29 December - Investing.com India",
+    "fuente": "Investing.com India",
+    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOWmNvRU1GR1Q0RU1oRW5TMHNKT204cmpGSTA3eUI0SlJKV2FYdFhweFFEQmtJYlZhUjAxbDdGdDh2VUp6djZJRW5lVEJWSVRpaDYyOVJ6dUt5TmpEbUx4N3ZMQnVYb1N1MVlwN29vbWFGeWlrZkJqbjRMcVd1TldhVExzbzFRcnd0eUNfb3E3Q29OM2UzbTRWckdRdW5SX1JtWldIODJFcmpEU2ZyTGVLZmpYWEVQd2E3d2ZNVHQxUTA0a09lT1pLcWszUFU4WmM?oc=5"
+   },
+   "que_hace": "Hemab Therapeutics Holdings, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 7,
+   "simbolo": "IQMX",
+   "nombre": "IQM Quantum Computers Oyj",
+   "precio": 13.13,
+   "variacion_dia_pct": 3.96,
+   "volumen": 580200,
+   "volumen_promedio_20d": 1438695,
+   "volumen_relativo": 0.4,
+   "sparkline": [
+    13.62,
+    13.46,
+    12.73,
+    12.63,
+    13.13
+   ],
+   "score": 18.71,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Wednesday Sector Leaders: Computers, Cigarettes & Tobacco Stocks - Nasdaq",
+    "fuente": "Nasdaq",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTHc0LTRTcHNrb1ZCcFNQRGMydFAyMHVMdTluSFV6SHYtQ0VZeFVLRFN0ZDZCam9rUFhwMnhZSkhOaXBtNUNNNmF2LTdKT3NnaE92R3lEMHZVOERHTUJrVUpub3RaRGFOZzd0UjJiNmZDQ2FPd3dwc1hzY0JtOFA3anR5MVdSS01QWnIwTlpzbFdrbS1KQklJ?oc=5"
+   },
+   "que_hace": "Empresa finlandesa de computación cuántica — diseña y fabrica computadoras cuánticas superconductoras para centros de investigación y gobiernos."
   }
  ]
 }
