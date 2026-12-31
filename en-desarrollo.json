@@ -12,26 +12,6 @@
  ],
  "seguimiento": [
   {
-   "titulo": "Vivienda en EE. UU.: precios de noviembre el 26 de enero de 2027",
-   "estado": "El dato de octubre salió hoy: Case-Shiller de 20 ciudades +2.4% anual y la FHFA −0.6% en el mes; la vivienda lleva 17 meses perdiendo contra la inflación. El desenlace llega el 26 de enero de 2027, un día antes de la decisión de la Fed del 27 de enero."
-  },
-  {
-   "titulo": "Google: un atacante copió el código de dos modelos Gemini 4 en Navidad",
-   "estado": "Alphabet reportó hoy a la SEC (8-K, Item 1.05) que el 24 y 25 de diciembre un atacante explotó una vulnerabilidad ligada a la credencial de un empleado, entró a un entorno de pruebas en la nube y copió código de Gemini 4 Hydrogen y Gemini 4 Carbon. Google dice que bloqueó el acceso, que no hay señales de acceso a datos de clientes, usuarios o entrenamiento, y que sus productos operan normal; no dijo cuánto código salió ni si iban los pesos de los modelos.",
-   "fecha": "2026-12-29",
-   "hora": "18:05",
-   "url": "posts/2026-12-29-google-gemini-codigo-robado.html",
-   "vence": "2027-01-05"
-  },
-  {
-   "titulo": "Estados Unidos atacó Cuba: el espacio aéreo cerró y el petróleo saltó",
-   "estado": "Estados Unidos atacó objetivos militares en Cuba la madrugada del 28 de diciembre: armas destruidas según Trump, el puerto de La Habana confirmado por medios cubanos, el espacio aéreo cerrado a vuelos comerciales y Cuba rompiendo relaciones el mismo día. El mercado abrió en defensa: 9 de los 10 nombres seguidos en rojo y Walmart como único verde.",
-   "fecha": "2026-12-28",
-   "hora": "18:05",
-   "url": "posts/2026-12-28-ee-uu-ataco-cuba.html",
-   "vence": "2027-01-05"
-  },
-  {
    "titulo": "Decisión de la Fed del 27 de enero de 2027 (alza de 25 pb)",
    "estado": "cerrado",
    "fecha": "2026-12-24",
@@ -101,6 +81,28 @@
    "hora": "10:03",
    "url": "",
    "cierre": "CERRADA 2026-12-23: el PCE general salió en 3.8% anual (esperado 3.7%) y el subyacente en 3.4% anual, su máximo en tres años (BEA, 7:30; La Previa y El cierre del 23 dic)."
+  }
+ ],
+ "seguimiento_diferidos": [
+  {
+   "titulo": "Vivienda en EE. UU.: precios de noviembre el 26 de enero de 2027",
+   "estado": "El dato de octubre salió hoy: Case-Shiller de 20 ciudades +2.4% anual y la FHFA −0.6% en el mes; la vivienda lleva 17 meses perdiendo contra la inflación. El desenlace llega el 26 de enero de 2027, un día antes de la decisión de la Fed del 27 de enero."
+  },
+  {
+   "titulo": "Google: un atacante copió el código de dos modelos Gemini 4 en Navidad",
+   "estado": "Alphabet reportó hoy a la SEC (8-K, Item 1.05) que el 24 y 25 de diciembre un atacante explotó una vulnerabilidad ligada a la credencial de un empleado, entró a un entorno de pruebas en la nube y copió código de Gemini 4 Hydrogen y Gemini 4 Carbon. Google dice que bloqueó el acceso, que no hay señales de acceso a datos de clientes, usuarios o entrenamiento, y que sus productos operan normal; no dijo cuánto código salió ni si iban los pesos de los modelos.",
+   "fecha": "2026-12-29",
+   "hora": "18:05",
+   "url": "posts/2026-12-29-google-gemini-codigo-robado.html",
+   "vence": "2027-01-05"
+  },
+  {
+   "titulo": "Estados Unidos atacó Cuba: el espacio aéreo cerró y el petróleo saltó",
+   "estado": "Estados Unidos atacó objetivos militares en Cuba la madrugada del 28 de diciembre: armas destruidas según Trump, el puerto de La Habana confirmado por medios cubanos, el espacio aéreo cerrado a vuelos comerciales y Cuba rompiendo relaciones el mismo día. El mercado abrió en defensa: 9 de los 10 nombres seguidos en rojo y Walmart como único verde.",
+   "fecha": "2026-12-28",
+   "hora": "18:05",
+   "url": "posts/2026-12-28-ee-uu-ataco-cuba.html",
+   "vence": "2027-01-05"
   }
  ],
  "revision": {

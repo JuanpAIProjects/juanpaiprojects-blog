@@ -1983,6 +1983,15 @@
       // Actualizaciones, no en el chip.
       // El temprano ya pintó este mismo titular: el héroe queda
       // intacto y solo se repinta la banda de última hora.
+      // INVITACIÓN DEL HUECO DE LA PREVIA (31 dic 2026, decisión de
+      // Juanpa): SOLO en el estado vacío de La Previa (el anuncio de
+      // la madrugada, antes de que salga la edición del día) el héroe
+      // invita a deslizar a las actualizaciones en vivo del día
+      // (Hoy en…, #mosaico, en la misma portada). En cuanto La Previa
+      // de hoy existe (pvHoy) o hay historia del día, la invitación
+      // desaparece por completo: la pieza es el contenido.
+      var invEl = document.getElementById("principal-invita");
+      if (invEl) invEl.hidden = !anuncio;
       if (jpStash && window.__jpHeroe && window.__jpHeroe.titulo === titular) {
         pintarBandaUH(edUsar, uhHoy, hoyMX);
         return;
@@ -1990,7 +1999,7 @@
       sello.textContent = (mandaBanda || edHoy) ? "Post del día" : (pvHoy ? "La previa" : (anuncio ? "El día de hoy" : "Lo más reciente"));
       horaEl.textContent = ""; // v4: el kicker del héroe va SIN fecha (vive en la mancheta)
       titEl.textContent = titular;
-      var bajada = mandaBanda ? "" : (anuncio ? "La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, cerca de las 10:30. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Hoy en… y Mercados se actualizan a todas horas, el post del día trae su bitácora al día, y cada sección trae su fecha y hora." : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || ""))));
+      var bajada = mandaBanda ? "" : (anuncio ? "La agenda del día: La Previa, antes de la apertura (a más tardar a las 7:00), y el Post del día, al mediodía. Y este blog no descansa: las noticias se checan cada 2 horas, día y noche, y los mercados cada 10 minutos en sesión — Hoy en… y Mercados se actualizan a todas horas, el post del día trae su bitácora al día, y cada sección trae su fecha y hora." : (edHoy ? (edUsar.resumen || "") : (pvHoy ? (pvHoy.resumen || "") : (edUsar.resumen || ""))));
       if (bajada) { bajEl.textContent = bajada; bajEl.hidden = false; }
       if (url) {
         if (/^https?:\/\//.test(url)) {
@@ -2081,6 +2090,14 @@
   // leyendo». Sin entradas para ese post, la sección no aparece: el
   // seguimiento que se promete es el que existe de verdad.
   function pintarSeguimiento() {
+    // APAGADO (31 dic 2026): «En seguimiento» vive SOLO en la portada y
+    // en la Nota del día (decisión de Juanpa, 28 dic 2026; recazada el
+    // 31 dic: este pintor creaba la sección en cada post con historia
+    // en seguimientos.json y el bloque aparecía fuera de sus dos
+    // casas). El dato sigue en seguimientos.json y la sección se pinta
+    // únicamente con pintarSeguimientoPortada en index.html y en
+    // nota-del-dia.html.
+    return;
     var nav = document.getElementById("sigue-leyendo");
     if (!nav || !nav.parentNode) return;
     var m = window.location.pathname.match(/posts\/([^\/]+)\.html$/);
