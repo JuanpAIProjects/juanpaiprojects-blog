@@ -1,7 +1,7 @@
 {
  "fecha": "2026-12-31",
  "tipo": "diaria",
- "generado": "2026-12-31 08:40 CST",
+ "generado": "2026-12-31 08:50 CST",
  "preguntas": [
   {
    "id": "fed-termometro",
@@ -23,8 +23,29 @@
    ],
    "fuente_es": "Termómetro de la Fed de hoy · Kalshi",
    "fuente_en": "Today's Fed Thermometer · Kalshi"
+  },
+  {
+   "id": "idolo-musk",
+   "pregunta_es": "Según ÍDOLOS EN VIVO de hoy, ¿en cuánto está el patrimonio neto de Elon Musk?",
+   "pregunta_en": "According to today's IDOLS LIVE, what is Elon Musk's net worth?",
+   "opciones": [
+    {
+     "es": "US$1,002,124 millones",
+     "en": "US$1,002,124 million"
+    },
+    {
+     "es": "US$945,400 millones",
+     "en": "US$945,400 million"
+    },
+    {
+     "es": "US$888,676 millones",
+     "en": "US$888,676 million"
+    }
+   ],
+   "fuente_es": "Ídolos en vivo de hoy · Forbes · Real-Time Billionaires",
+   "fuente_en": "Today's Idols Live · Forbes · Real-Time Billionaires"
   }
  ],
- "declarado_es": "Ronda diaria con 1 de 3 preguntas: las fuentes verificadas de hoy no juntaron más, y no se rellena.",
- "declarado_en": "Daily round with 1 of 3 questions: today's verified sources did not yield more, and nothing is padded."
+ "declarado_es": "Ronda diaria con 2 de 3 preguntas: las fuentes verificadas de hoy no juntaron más, y no se rellena.",
+ "declarado_en": "Daily round with 2 of 3 questions: today's verified sources did not yield more, and nothing is padded."
 }
