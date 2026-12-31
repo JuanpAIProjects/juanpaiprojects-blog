@@ -1,7 +1,7 @@
 {
  "productor": "la Terminal de JUANPANALISIS, con datos de mercado del día y su gráfica propia",
  "generado": "2026-12-31",
- "hora": "15:03",
+ "hora": "16:52",
  "zona": "America/Mexico_City",
  "retraso_es": "Precios de Yahoo Finance, la fuente pública de la casa: son el último cierre o la última lectura disponible, con su nivel de sesión y su hora a la vista. No son tiempo real.",
  "retraso_en": "Prices from Yahoo Finance, the house's public source: they are the latest close or latest available reading, with their session level and time shown. They are not real time.",
@@ -1390,17 +1390,17 @@
   {
    "simbolo": "TSM",
    "nombre": "TSMC",
-   "precio": 339.305,
+   "precio": 339.09,
    "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-31",
    "precio_hora": "15:00",
-   "variacion_dia_pct": -0.61,
+   "variacion_dia_pct": -0.67,
    "cierre_anterior": 341.38,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
     "fuente": "Serie diaria de Yahoo (gráficos)",
     "fecha": "2026-12-31",
-    "cierre": 339.3,
+    "cierre": 339.09,
     "coincide": true,
     "diferencia": 0.0
    },
@@ -1909,7 +1909,7 @@
      348.03,
      342.59,
      341.38,
-     339.3
+     339.09
     ]
    },
    "examen": {
@@ -1923,11 +1923,11 @@
   {
    "simbolo": "WMT",
    "nombre": "Walmart",
-   "precio": 123.19,
-   "precio_nivel": "En la sesión",
+   "precio": 123.21,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-31",
-   "precio_hora": "14:55",
-   "variacion_dia_pct": -0.09,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": -0.07,
    "cierre_anterior": 123.3,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -1935,7 +1935,7 @@
     "fecha": "2026-12-31",
     "cierre": 123.21,
     "coincide": true,
-    "diferencia": 0.02
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
@@ -2457,9 +2457,9 @@
    "simbolo": "QTUM",
    "nombre": "ETF cuántico Defiance",
    "precio": 124.41,
-   "precio_nivel": "En la sesión",
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-31",
-   "precio_hora": "14:55",
+   "precio_hora": "15:00",
    "variacion_dia_pct": -1.26,
    "cierre_anterior": 126.0,
    "fuente_precio": "Yahoo Finance",
@@ -4065,11 +4065,11 @@
   {
    "simbolo": "URNM",
    "nombre": "ETF uranio Sprott",
-   "precio": 36.955,
-   "precio_nivel": "En la sesión",
+   "precio": 36.99,
+   "precio_nivel": "Cierre de la sesión regular",
    "precio_fecha": "2026-12-31",
-   "precio_hora": "14:55",
-   "variacion_dia_pct": 1.39,
+   "precio_hora": "15:00",
+   "variacion_dia_pct": 1.48,
    "cierre_anterior": 36.45,
    "fuente_precio": "Yahoo Finance",
    "contraste": {
@@ -4077,7 +4077,7 @@
     "fecha": "2026-12-31",
     "cierre": 36.99,
     "coincide": true,
-    "diferencia": 0.04
+    "diferencia": 0.0
    },
    "historia": {
     "fechas": [
