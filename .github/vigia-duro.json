@@ -1,14 +1,15 @@
 {
- "actualizado": "2026-12-30T20:01:04.022356-06:00",
- "hoy": "2026-12-30",
+ "actualizado": "2026-12-31T03:18:10.318181-06:00",
+ "hoy": "2026-12-31",
  "superficies": {
   "en-vivo": {
    "estado": "OK",
-   "fecha": "2026-12-30"
+   "fecha": "2026-12-31"
   },
   "hoy-en": {
-   "estado": "OK",
-   "fecha": "2026-12-30"
+   "estado": "FALLO",
+   "fecha": "2026-12-30",
+   "detalle": "  - tema «politica» pieza 4: fecha 2026-12-30 ≠ hoy 2026-12-31 ·   - tema «mundo» pieza 1: fecha 2026-12-30 ≠ hoy 2026-12-31 ·   - tema «mundo» pieza 2: fecha 2026-12-30 ≠ hoy 2026-12-31 ·   - tema «mundo» pieza 3: fecha 2026-12-30 ≠ hoy 2026-12-31 ·   - tema «idolos» pieza 1: fecha 2026-12-30 ≠ hoy 2026-12-31 ·   - tema «idolos» pieza 2: fecha 2026-12-30 ≠ hoy 2026-12-31"
   },
   "ultima-hora": {
    "estado": "AVISO",
@@ -16,42 +17,38 @@
    "detalle": "sin breaking de hoy; el último es del 2026-12-17 y los pintores no lo pintan (guarda por fecha); si hubiera uno de hoy, pasaría la vara de temas"
   },
   "heroe-cita": {
-   "estado": "OK",
+   "estado": "AVISO",
    "fecha": "2026-12-30",
-   "detalle": "La Previa de hoy no encabeza con una cita con hora"
+   "detalle": "previa-hoy.json no es de hoy; el pintor no lo presenta como héroe de hoy"
   },
   "frescura-visible": {
    "estado": "FALLO",
-   "fecha": "2026-12-30",
-   "detalle": " - ayer: «La casa en EE. UU. subió 2.4% anual y cayó 0.6% en el mes el» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: déficit comercial récord de $162,700 m» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «El S&P 500 cerró -0.34% a 7,393.40: la tecnología cayó por s» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Goog"
+   "fecha": "2026-12-31",
+   "detalle": " - movedores: el destacado de Mercados Hoy es S pero el #1 de la lista es ELVN — deben ser el mismo (misma fuente, mismo dataset) ·  - movedores: el porqué del destacado no es el porqué verificado del #1 de la lista ·  - movedores: el destacado marca +8.1% y el #1 de la lista marca -7.36% — no salieron del mismo dataset ·  - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Vivienda en EE. UU.: precios de noviembre el 26 de enero de 2027» — no puede pintarse; su dueño le pone venc"
   },
   "mi-radar": {
-   "estado": "OK",
-   "parejas": {
-    "activas": 6,
-    "con_hoy": 2,
-    "sin_novedades_hoy": [
-     "puebla::automotriz",
-     "san-pedro-cholula::mineria",
-     "puebla::ent:volkswagen",
-     "ent:volkswagen"
-    ],
-    "fuentes_sin_rendimiento": []
-   }
+   "estado": "FALLO",
+   "detalle": "radar-salud vencida: 2026-12-30 19:05 CST (>3 h sin corrida del productor)"
   },
   "workflows": {
    "estado": "OK"
   }
  },
  "fallos": [
-  "frescura-visible"
+  "hoy-en",
+  "frescura-visible",
+  "mi-radar"
  ],
- "acciones": [],
+ "acciones": [
+  "despacho de Superficies editoriales vivas por hoy-en (HTTP 204)",
+  "despacho de Mercados vivos por frescura-visible (HTTP 204)",
+  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
+ ],
  "despachos": {
   "en-vivo": "2026-12-30T01:46:50.630257-06:00",
-  "hoy-en": "2026-12-29T05:40:13.310155-06:00",
+  "hoy-en": "2026-12-31T03:18:10.318181-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
-  "mi-radar": "2026-12-30T09:38:14.275865-06:00",
-  "mercados": "2026-12-30T15:42:14.258984-06:00"
+  "mi-radar": "2026-12-31T03:18:10.318181-06:00",
+  "mercados": "2026-12-31T03:18:10.318181-06:00"
  }
 }

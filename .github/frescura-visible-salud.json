@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-30T20:01:04.022356-06:00",
+ "actualizado": "2026-12-31T03:18:10.318181-06:00",
  "estado": "FALLÓ",
  "detalle": [
-  " - ayer: «La casa en EE. UU. subió 2.4% anual y cayó 0.6% en el mes el» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer",
-  " - ayer: «Antes de la apertura: déficit comercial récord de $162,700 m» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer",
-  " - ayer: «El S&P 500 cerró -0.34% a 7,393.40: la tecnología cayó por s» (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer",
-  " - ayer: «Google: un atacante copió el código de dos modelos Gemini 4 » (2026-12-29) no trae hora de publicación — el lector no puede verificar que sea de ayer",
+  " - movedores: el destacado de Mercados Hoy es S pero el #1 de la lista es ELVN — deben ser el mismo (misma fuente, mismo dataset)",
+  " - movedores: el porqué del destacado no es el porqué verificado del #1 de la lista",
+  " - movedores: el destacado marca +8.1% y el #1 de la lista marca -7.36% — no salieron del mismo dataset",
   " - seguimientos: hilo abierto sin fecha de resolución (sin vence): «Vivienda en EE. UU.: precios de noviembre el 26 de enero de 2027» — no puede pintarse; su dueño le pone vence o lo cierra",
-  " - seguimientos: 5 hilos elegibles para pintar y el tope de la sección es 3 — el dueño debe cerrar o diferir hilos"
+  " - seguimientos: el dato vivo de «Decisión de la Fed — 27 de enero de 2027» no es de hoy (termometros.json: 2026-12-30) — la línea pintaría un dato vencido",
+  " - seguimientos: 4 hilos elegibles para pintar y el tope de la sección es 3 — el dueño debe cerrar o diferir hilos"
  ]
 }
