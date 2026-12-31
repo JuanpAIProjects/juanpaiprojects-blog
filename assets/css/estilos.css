@@ -2072,7 +2072,7 @@ html[data-lang="en"] .masthead-tag { min-height: 7.2rem; }
 
 .principal[hidden] { display: none; }
 
-.principal-sello {
+.principal-rotulo {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -2310,7 +2310,7 @@ html[data-lang="en"] .masthead-tag { min-height: 7.2rem; }
 }
 
 @media (max-width: 430px) {
-  .principal-sello { flex-wrap: wrap; }
+  .principal-rotulo { flex-wrap: wrap; }
   .principal-hora { white-space: normal; }
 }
 
