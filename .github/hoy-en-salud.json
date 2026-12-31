@@ -1,22 +1,26 @@
 {
  "estado": "FALLÓ",
- "sello_temas_hoy": "2026-12-30 20:07 CST",
- "fecha_temas_hoy": "2026-12-30",
+ "sello_temas_hoy": "2026-12-31 03:44 CST",
+ "fecha_temas_hoy": "2026-12-31",
  "piezas_hoy_por_tema": {
-  "ia": 5,
-  "tecnologia": 5,
-  "finanzas": 5,
-  "economia": 5,
+  "ia": 2,
+  "tecnologia": 1,
+  "finanzas": 3,
+  "economia": 2,
   "politica": 4,
-  "mundo": 3,
-  "idolos": 2,
+  "mundo": 1,
+  "idolos": 0,
   "finanzas-personales": 0,
   "motivacion": 0
  },
  "temas_cortos": [
+  "ia",
+  "tecnologia",
+  "economia",
+  "mundo",
   "idolos",
   "finanzas-personales",
   "motivacion"
  ],
- "recibo": "la fuente respondió pero estos temas no juntaron 3 piezas verificadas de hoy: idolos, finanzas-personales, motivacion (conteo: {'ia': 5, 'tecnologia': 5, 'finanzas': 5, 'economia': 5, 'politica': 4, 'mundo': 3, 'idolos': 2, 'finanzas-personales': 0, 'motivacion': 0}); el Centinela lo levanta como crítico el mismo día"
+ "recibo": "la fuente respondió pero estos temas no juntaron 3 piezas verificadas de hoy: ia, tecnologia, economia, mundo, idolos, finanzas-personales, motivacion (conteo: {'ia': 2, 'tecnologia': 1, 'finanzas': 3, 'economia': 2, 'politica': 4, 'mundo': 1, 'idolos': 0, 'finanzas-personales': 0, 'motivacion': 0}); el Centinela lo levanta como crítico el mismo día"
 }
