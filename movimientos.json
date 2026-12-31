@@ -1,93 +1,228 @@
 {
  "generado": "2026-12-31",
- "hora": "03:48",
- "sesion": "2026-12-30",
- "mercadosCerrados": true,
- "rotulo": "Última sesión cerrada: 2026-12-30",
+ "hora": "09:09",
+ "sesion": "2026-12-31",
+ "mercadosCerrados": false,
+ "rotulo": "Datos de la sesión de hoy, en curso · 2026-12-31",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "3 empresas con noticia verificada del día; 64 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "8 empresas con noticia verificada del día; 61 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "QXO",
-   "nombre": "QXO, Inc.",
-   "precio": 10.21,
-   "variacion_dia_pct": -5.02,
-   "volumen": 20993500,
-   "volumen_promedio_20d": 15536520,
-   "volumen_relativo": 1.35,
+   "simbolo": "CCC",
+   "nombre": "CCC Intelligent Solutions Holdings Inc.",
+   "precio": 7.755,
+   "variacion_dia_pct": 0.19,
+   "volumen": 11586185,
+   "volumen_promedio_20d": 10141230,
+   "volumen_relativo": 1.14,
    "sparkline": [
-    10.73,
-    10.81,
-    10.75,
-    10.75,
-    10.21
+    7.75,
+    7.75,
+    7.75,
+    7.74,
+    7.755
    ],
-   "score": 51.33,
+   "score": 55.14,
    "listas": [
-    "day_losers"
+    "most_actives"
    ],
    "por_que_hoy": {
-    "texto": "QXO (QXO): Value Trap or Bargain? - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5JbmZQYlJ2TVNrYWVmNWRPa0gzNEtwQklpNHlhelhQci1DdlhIQWs5UHJLak1aM0FiS3VKZGpCWXpfbWVjdWxKcE5TekpkQmNLbDlwOExKSFZQTUt5NWNqVGtINWxsaFhjX0xNeUxiaWdRYllLZlkw?oc=5"
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 0.19% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "fuente": "StockTitan",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUjZ2dzVjWm9WOENWS2h5ZEZSWjZqQktlWW94VEhYWnJURGN2T3dnSDB2M3FNUVE4Wm4xbVZqRnZEaXhUcFNSYjVPM25LTWc3ZXJWSE5OSmRZNmowbkhieHhwZ05JY1MwUHZBNG1XTUppTnQ4RWJHUGtIRXRwSlM4T2ZZU3FVTW5pMm5lQjZvT2JnQ0lSWjRBeXh2S2thRzNZS193YjliNTYyMVZJWXhJQk1XTF9vWF9Bd2c?oc=5"
    },
-   "que_hace": "QXO, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "CCC Intelligent Solutions Holdings Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
    "rango": 2,
-   "simbolo": "UEC",
-   "nombre": "Uranium Energy Corp.",
-   "precio": 5.48,
-   "variacion_dia_pct": -5.03,
-   "volumen": 9761100,
-   "volumen_promedio_20d": 13218880,
-   "volumen_relativo": 0.74,
+   "simbolo": "AGNC",
+   "nombre": "AGNC Investment Corp.",
+   "precio": 7.89,
+   "variacion_dia_pct": -1.38,
+   "volumen": 5832474,
+   "volumen_promedio_20d": 27155100,
+   "volumen_relativo": 0.21,
    "sparkline": [
-    5.78,
-    5.95,
-    5.97,
-    5.77,
-    5.48
+    8.24,
+    8.13,
+    8.15,
+    8.0,
+    7.89
    ],
-   "score": 39.98,
+   "score": 37.87,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "SiTime: An AI Trade Investment Opportunity - Seeking Alpha",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNaEFQRndHb0VOb2lqTFFWQ3FjeDA1eVZkZzRDbFUxS293QUVEUVZISlhHV0dSVmZmd0ZPWjNKWGtSOHozdjFSZGkzc1BRbFEzbzZqb2Y2VXV1VnFvZWxtNk9Ya29zR1ZwYURlcXhRTzdGclhOZW5YNVdmTHVPMTEzNGktdlEtVVZwTlE?oc=5"
+   },
+   "que_hace": "AGNC Investment Corp.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 3,
+   "simbolo": "NVDA",
+   "nombre": "NVIDIA Corporation",
+   "precio": 136.25,
+   "variacion_dia_pct": -0.31,
+   "volumen": 24551684,
+   "volumen_promedio_20d": 249875125,
+   "volumen_relativo": 0.1,
+   "sparkline": [
+    141.83,
+    141.85,
+    140.11,
+    136.67,
+    136.25
+   ],
+   "score": 34.28,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 0.31% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "24/7 Wall St.",
+    "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPaUJpVVl6Z3RWbVpvajhhdG1oUlRsdTJIRVl5djVia2V0WnZ6RDdyTlZ4MGlNd2ZHa0ZaX0RybmhFN1l6dXA2dU5YMHNQX2JSdDBUWi1vUUgxS1B5aWl4aUxWMTM5WTNjUzJiTGljZWdNeGdqaElPOHc3YkRHOG5sOXJ6aGhrazl2TGZoVTJYZmxJZ2JCazZpMTRtMlVmN0RkLUdkelVuZ3pHRmk4Q1pXanBudG0wSE1QclZTN29MMm1oazN5X3hBUDE1eVlUWk9pdlZPelFkTEZtd2VUUDhBWlBvdzFaS25PX2ZWN2N2VGxoU3JZWmFwcnFn?oc=5"
+   },
+   "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
+  },
+  {
+   "rango": 4,
+   "simbolo": "MU",
+   "nombre": "Micron Technology, Inc.",
+   "precio": 691.975,
+   "variacion_dia_pct": -0.89,
+   "volumen": 5555807,
+   "volumen_promedio_20d": 36427360,
+   "volumen_relativo": 0.15,
+   "sparkline": [
+    760.19,
+    746.26,
+    712.35,
+    698.22,
+    691.975
+   ],
+   "score": 33.75,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 0.89% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "Barron's",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbi14WUhBUkZtWUlHYXE2aVJ4OVlHR21uZFNMcXdfbFdCdUhtb3NrLXpRS19pOEF5eTllWjhyYXdYaTJQdDFxYTNhUW14OFJiS3ZvYVFhOTA5NGZtN0lLS1pTTkdXTUlKOHRkNjA5Z3llOFoxTFQ4TGpfZ1NjQnJoRjZB?oc=5"
+   },
+   "que_hace": "Fabrica chips de memoria (DRAM y NAND) que usan centros de datos, computadoras y teléfonos."
+  },
+  {
+   "rango": 5,
+   "simbolo": "MDLN",
+   "nombre": "Medline Inc.",
+   "precio": 38.895,
+   "variacion_dia_pct": -4.2,
+   "volumen": 1513882,
+   "volumen_promedio_20d": 12204415,
+   "volumen_relativo": 0.12,
+   "sparkline": [
+    42.1,
+    42.05,
+    41.01,
+    40.6,
+    38.895
+   ],
+   "score": 31.48,
    "listas": [
     "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Reportó resultados por encima de lo que esperaba el mercado. Cae 5.03% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "fuente": "BigGo Finance",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vTU5GcVFkSEFWalVvOTFGcXp3dExrRjJJSUNIeDB4RHhTS1pyQ0xzSGNET015NFQyLW1lMFZjYWVScVR5aDFFSC01ZjlrdGtmcDd4TVRrcnM3M0VmYzU2Ymo1U2pERjljanBrbEdQR25oNDBER3c?oc=5"
+    "texto": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 4.20% en la sesión, con volumen de 0.1× su promedio de 20 días.",
+    "fuente": "StreetInsider",
+    "url": "https://news.google.com/rss/articles/CBMi1AJBVV95cUxOLXJiQmY0dlRhOVY3cGZGQ0ZscE1rSWVkWW16MW1TdE83M2JYQXRFTGktRHVKZHpPRzE3MldLNmRIeFVJWWVJNHNjUjBUMHp2eHlIUk92UFBEZXJHRHZBa0dILTFwRHEtRlAza2NnX2g0Ri1VbzllNWRRZDF4ejBXcVAxRUQtQ25XR2hnSkNHbGd0dGQ3dG5EbURNaHVEcGg4TzFyR1VMYl9YUnFwWGx0NEItRjdGZTVNcGlLSUdPZUs4ekc0cGpoVmhmZGVXYVRyZW1sS05jOWw0eV9JcHBMVm9ST0lpcVVNOXdqWGt3MzNsN0NHN0NHSmlDRlFKUk8xSGFpUmdnSzZ4bndXZUd3c2NobEszZ3I3REZldExGVXBPcnRMRFBjZVhBZHZGRmRORFdybEJmbXlzUXRnM0dFa19mUEdUN24zbXF5Z3d0d1F3QlRY?oc=5"
    },
-   "que_hace": "Minera de uranio de Estados Unidos, insumo del combustible nuclear."
+   "que_hace": "Medline Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
-   "simbolo": "IQMX",
-   "nombre": "IQM Quantum Computers Oyj",
-   "precio": 13.13,
-   "variacion_dia_pct": 3.96,
-   "volumen": 580200,
-   "volumen_promedio_20d": 1438695,
-   "volumen_relativo": 0.4,
+   "rango": 6,
+   "simbolo": "UAL",
+   "nombre": "United Airlines Holdings, Inc.",
+   "precio": 105.68,
+   "variacion_dia_pct": -3.87,
+   "volumen": 557831,
+   "volumen_promedio_20d": 3531250,
+   "volumen_relativo": 0.16,
    "sparkline": [
-    13.62,
-    13.46,
-    12.73,
-    12.63,
-    13.13
+    108.29,
+    108.1,
+    107.88,
+    109.94,
+    105.68
    ],
-   "score": 18.71,
+   "score": 30.29,
    "listas": [
-    "day_gainers"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Wednesday Sector Leaders: Computers, Cigarettes & Tobacco Stocks - Nasdaq",
-    "fuente": "Nasdaq",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTHc0LTRTcHNrb1ZCcFNQRGMydFAyMHVMdTluSFV6SHYtQ0VZeFVLRFN0ZDZCam9rUFhwMnhZSkhOaXBtNUNNNmF2LTdKT3NnaE92R3lEMHZVOERHTUJrVUpub3RaRGFOZzd0UjJiNmZDQ2FPd3dwc1hzY0JtOFA3anR5MVdSS01QWnIwTlpzbFdrbS1KQklJ?oc=5"
+    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 3.87% en la sesión, con volumen de 0.2× su promedio de 20 días.",
+    "fuente": "Benzinga",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNU0IwMk5qbnVhUzBBeVh3YUVudlZLZG9WTnk0Z3ZwWlRvWUxCak0zRFM3aHVkeDA0Ym9rd0tXaTZKQWxfT3I1T1dKUjFxYXhFTG1keVBSNkQtN2xUVVY2MkhkbDVYQUozQ0QtUndDOVYtXzQ1bE5Tbzl5aUQ1NXZuUHozU0pLOVB6QVd2M2F0cEE5T01Fd3BYVTVoaFotb1VtM3FxS2dvZF9sN083c3pycS1UMHdaeThLdmtVVkFkdDBzV284QUxMNGFoRmdIV05uZk5hWUtUYVU?oc=5"
    },
-   "que_hace": "Empresa finlandesa de computación cuántica — diseña y fabrica computadoras cuánticas superconductoras para centros de investigación y gobiernos."
+   "que_hace": "Es United Airlines, una de las aerolíneas más grandes del mundo, con centros de conexión en Chicago, Houston y Denver."
+  },
+  {
+   "rango": 7,
+   "simbolo": "TNGX",
+   "nombre": "Tango Therapeutics, Inc.",
+   "precio": 23.13,
+   "variacion_dia_pct": -4.34,
+   "volumen": 205071,
+   "volumen_promedio_20d": 2536105,
+   "volumen_relativo": 0.08,
+   "sparkline": [
+    26.33,
+    25.89,
+    24.98,
+    24.18,
+    23.13
+   ],
+   "score": 20.64,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Form 4 Outlook Therapeutics Inc: Faisal Ghiath Sukhtian (Director) For: 29 December - Investing.com Canada",
+    "fuente": "Investing.com Canada",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQzhKcFQ5VVN4bnQ0eU9seVhSNmRvZkNhUWxxU0VEcWU5WHE2enVsQUZxamVZX3dzQjRGVG5qTDBzenpCVThnV0hVdUZCMmh0ZXplVXZKVDR0Rnc4Qmw4OXdQREZUMHpJYzd6TVZfUnkzUWxwQS1BdFl0dkIwNkQtSFZLM2oxcE5VamhjWE00UEVWb3NfelVFLW9Sak1mVXJ5WGV4UDlZd2RZVzZDSmJYRmVURGZzZWw3eFk3bzIxbjVib0pIaUFVVUgxRS1NaEx6MXFLUFloZw?oc=5"
+   },
+   "que_hace": "Tango Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
+   "simbolo": "BOOT",
+   "nombre": "Boot Barn Holdings, Inc.",
+   "precio": 122.04,
+   "variacion_dia_pct": -3.82,
+   "volumen": 53167,
+   "volumen_promedio_20d": 619785,
+   "volumen_relativo": 0.09,
+   "sparkline": [
+    126.67,
+    133.79,
+    129.5,
+    126.89,
+    122.04
+   ],
+   "score": 16.3,
+   "listas": [
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Boot Barn Holdings (NYSE:BOOT) Fits a Growth-at-a-Reasonable-Price Investing Profile - ChartMill",
+    "fuente": "ChartMill",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQT2xoX2hWRzlvdEZacWJoeHQ0ZHJkOGR4MlF0Q0pySXpoNVR6d29mUmd4RENRTGZtamlKSzg4eTcybnJneFQ4LVd2ZVFzQzFhNU0yUklJMDRPVnpuMWlQTWotems5dlVBQUhEd05fZVBLZG14aXdUbVRUS1hSX2Y4am9hbG5KdHAtSWYwYXdNSUR3MlhPcjhHOXU2eHlIT1VvYlNCM05GSzBHQWlTOFRYdWo3cVhLcExqNTBWc3A2NER3ZGxWY1VkZkwtdEhnZw?oc=5"
+   },
+   "que_hace": "Boot Barn Holdings, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
