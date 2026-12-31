@@ -6,7 +6,7 @@
   "tipo": "continente",
   "estado": "Continente"
  },
- "generado": "2026-12-31 03:19 CST",
+ "generado": "2026-12-31 03:29 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [
@@ -99,8 +99,10 @@
  },
  "intento": {
   "consulta": "\"Oceanía\" noticias",
-  "items_leidos": 26,
-  "errores": [],
+  "items_leidos": 25,
+  "errores": [
+   "HTTP Error 429: Too Many Requests"
+  ],
   "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
@@ -147,7 +149,7 @@
     "fuente": "BBC",
     "dominio": "bbc.com",
     "fecha": "2026-12-30",
-    "hora": "09:45",
+    "hora": "06:46",
     "bajada": "Asia | Latest News & Updates BBC"
    },
    {

@@ -6,7 +6,7 @@
   "tipo": "zona",
   "estado": "Zona"
  },
- "generado": "2026-12-31 03:19 CST",
+ "generado": "2026-12-31 03:29 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -22,12 +22,12 @@
    },
    {
     "titulo": "La presión sobre Naranjeros por ser sede de la Serie del Caribe",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQTVFRNFh1cl9FaVF3UEVSeTNHN3QwRDNaelRfSUpyeE5FZExsa1dsTDRjRWV4NmlNQTl1QXh5VTBuN1hYSm1BM0lqQ2d3OVFmRk9pbk5kUU1ZTGFxdUMxN3p0R2FBWUJPX3pRZDJvUUpWZm5xQ1N5R3NXaVRFejlrcldCM3Ytenhwc3pIaG5ad0VHM1d6UUpaU1BIUFZValY4bWRQLVBfNXlLaG5JUU9rejln?oc=5",
-    "fuente": "ESPN México",
-    "dominio": "espn.com.mx",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxORUU5cThoRjFSOHN4ZzN1dkZkNHBWRVVrM2FZQ0hnV2liV3kzN3ZCNFRmcUNFNVhtdDl6NUxtb0Y5Qk1jQ19UNE9HSHJXc0hLVkZlSFgzMUFaNko1aTNDSHNhdmJ1a3c5cHpZNnhEWGV1QUFHWThzZEFpYWN2Rlo3OWdZcFpmY09ka3RDQmZwanlhdUUzY0taX2RQWHVHbnNieF9Ba3hCdGZ5RktzWVNGU2tIbFpPWVJZVlE?oc=5",
+    "fuente": "ESPN Deportes",
+    "dominio": "espndeportes.espn.com",
     "fecha": "2026-12-30",
     "hora": "16:22",
-    "bajada": "La presión sobre Naranjeros por ser sede de la Serie del Caribe ESPN México"
+    "bajada": "La presión sobre Naranjeros por ser sede de la Serie del Caribe ESPN Deportes"
    },
    {
     "titulo": "Activan Guest Assist ante afectaciones aéreas en el Caribe Mexicano",
@@ -108,7 +108,9 @@
  "intento": {
   "consulta": "\"Caribe\" noticias",
   "items_leidos": 70,
-  "errores": [],
+  "errores": [
+   "HTTP Error 429: Too Many Requests"
+  ],
   "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
@@ -116,56 +118,10 @@
    "semana": 5,
    "mes": 5
   },
-  "items_en": 13
+  "items_en": 9
  },
  "ventanas_en": {
-  "hoy": [
-   {
-    "titulo": "Cuba",
-    "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE5nVndxMHU3SEdlUkRVZ2FkUFd0TndMczhpQ0FZR1hrWkY3ZXA2LXB5VGlEeHUtV3hHcXJlZEsxRkY?oc=5",
-    "fuente": "AP News",
-    "dominio": "apnews.com",
-    "fecha": "2026-12-31",
-    "hora": "03:19",
-    "bajada": "Cuba AP News"
-   },
-   {
-    "titulo": "Cuba 'in limbo': BBC reports from island after US strikes",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Jai1EYm9hNEo4LXA2OWg1bWVqQl9OSzhIYXR4WEVwRG1KbWpOdFF6bVV4Rng5TUR5ZE1ZUEwwU29ibmJlQkpUWFNpbjdqdlplb3Y4dlVqTDc?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-31",
-    "hora": "01:33",
-    "bajada": "Cuba 'in limbo': BBC reports from island after US strikes BBC"
-   },
-   {
-    "titulo": "Trump signs legislation to ban Chinese cars from US market",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5PU3NQcWVpbVF0a3E2RkFWZjF2M1hqX1BNYlczRi0wejdwWFhZMEs3cUFVSFBRQmNqSnItbWtMN3l3MDkxNC1rblJTVFZDcVlDTlRRYXhkZFJvV2M?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-31",
-    "hora": "01:20",
-    "bajada": "Trump signs legislation to ban Chinese cars from US market BBC"
-   },
-   {
-    "titulo": "Storm Eric snow warning for parts of West Midlands",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fMm5vdzF1SjYtNDgyalY1R3E2N3BfT3JjLTAyLUtCZGd2eUdGelRheUY2RW1fcm1TQ2hDSjJ5ZkFaVmlwR1p0UmZCWWxJcjA4SWVsZFE3U3R5WUU?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-31",
-    "hora": "00:35",
-    "bajada": "Storm Eric snow warning for parts of West Midlands BBC"
-   },
-   {
-    "titulo": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
-    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE02MlBNZjNodExWT1pyRXN3bzI3dXJlMlNvME5USVdHTDRqNTNSUHZDcjB5U2pJYWZ5WVBSRzU1VkhJQm5ObEpNOW9hSWZlWUp5NjZNVEpobzJhT0k?oc=5",
-    "fuente": "BBC",
-    "dominio": "bbc.com",
-    "fecha": "2026-12-31",
-    "hora": "00:32",
-    "bajada": "Al Jazeera cameraman killed in drone strike on hotel in Sudan BBC"
-   }
-  ],
+  "hoy": [],
   "semana": [
    {
     "titulo": "‘Houthis of the Caribbean’: Could Cuba threaten shipping as the US claims?",
@@ -202,6 +158,15 @@
     "fecha": "2026-12-28",
     "hora": "22:45",
     "bajada": "Ewan Gunter's journey from Newport to a Caribbean paradise BBC"
+   },
+   {
+    "titulo": "‘We have a chance to free Cuba,’ Trump says amid warnings from US lawmakers",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNWHphd0d2X2I4Vm1pOEVYenRKcTJrdEduRU8wWEpJVVg5b1dSdlk5bC13WVVOWDhmc3YyN0FYS0FqWl8tVDIxdjNocE1FcS1jc21pSUZjSzh5WmJtNDZOVlpvY3JDMFI2X0d3dGlIcExMSDhzRlFHSVpteU12X3pObTlYdG1KZGVtZllZc1NDRUg?oc=5",
+    "fuente": "The Guardian",
+    "dominio": "theguardian.com",
+    "fecha": "2026-12-27",
+    "hora": "13:52",
+    "bajada": "‘We have a chance to free Cuba,’ Trump says amid warnings from US lawmakers The Guardian"
    }
   ],
   "mes": [
