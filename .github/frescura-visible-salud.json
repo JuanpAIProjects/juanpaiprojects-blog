@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-31T12:48:42.553850-06:00",
+ "actualizado": "2026-12-31T16:49:42.213948-06:00",
  "estado": "FALLÓ",
  "detalle": [
-  "--mercados: OK",
-  "--movedores: 1 defecto(s)",
   "--seguimientos: OK",
   "--estructura: OK",
   "DEFECTOS FRESCURA VISIBLE:",
-  " - movedores: la lista del día existe, su #1 trae porqué verificado y Mercados Hoy no lo destaca — superficies incoherentes"
+  " - movedores: el destacado de Mercados Hoy es CCC pero el #1 de la lista es YOU — deben ser el mismo (misma fuente, mismo dataset)",
+  " - movedores: el porqué del destacado no es el porqué verificado del #1 de la lista",
+  " - movedores: el destacado marca +0.2% y el #1 de la lista marca -5.31% — no salieron del mismo dataset"
  ]
 }
