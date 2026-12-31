@@ -1,42 +1,15 @@
 {
- "generado": "2026-12-30",
- "hora": "20:51",
+ "generado": "2026-12-31",
+ "hora": "03:48",
  "sesion": "2026-12-30",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-30",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "7 empresas con noticia verificada del día; 60 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "3 empresas con noticia verificada del día; 64 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
    "rango": 1,
-   "simbolo": "ELVN",
-   "nombre": "Enliven Therapeutics, Inc.",
-   "precio": 44.93,
-   "variacion_dia_pct": -7.36,
-   "volumen": 1923300,
-   "volumen_promedio_20d": 911535,
-   "volumen_relativo": 2.11,
-   "sparkline": [
-    50.48,
-    50.63,
-    49.18,
-    48.5,
-    44.93
-   ],
-   "score": 54.47,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Form 4 Outlook Therapeutics Inc: Kurt J. Hilzinger (Director) For: 29 December - Investing.com India",
-    "fuente": "Investing.com India",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOWmNvRU1GR1Q0RU1oRW5TMHNKT204cmpGSTA3eUI0SlJKV2FYdFhweFFEQmtJYlZhUjAxbDdGdDh2VUp6djZJRW5lVEJWSVRpaDYyOVJ6dUt5TmpEbUx4N3ZMQnVYb1N1MVlwN29vbWFGeWlrZkJqbjRMcVd1TldhVExzbzFRcnd0eUNfb3E3Q29OM2UzbTRWckdRdW5SX1JtWldIODJFcmpEU2ZyTGVLZmpYWEVQd2E3d2ZNVHQxUTA0a09lT1pLcWszUFU4WmM?oc=5"
-   },
-   "que_hace": "Enliven Therapeutics, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 2,
    "simbolo": "QXO",
    "nombre": "QXO, Inc.",
    "precio": 10.21,
@@ -63,34 +36,7 @@
    "que_hace": "QXO, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
-   "simbolo": "SPCX",
-   "nombre": "Space Exploration Technologies Corp.",
-   "precio": 151.0,
-   "variacion_dia_pct": -2.27,
-   "volumen": 94225400,
-   "volumen_promedio_20d": 110500370,
-   "volumen_relativo": 0.85,
-   "sparkline": [
-    154.91,
-    155.15,
-    154.47,
-    154.5,
-    151.0
-   ],
-   "score": 43.88,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "SPCX: Musk Says He Paused Anthropic AI Use Over Data Dispute - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQUkdTM1NWRXVCcFlQOS1rb0w3Z1BRNG5MV0lRaDBUUmpFTXIydVZTcVFwNVJjcHZ2QldkdVVyU3Noekk3aWdDSFpLXzFoMkNvdDRCVXRDd3dKZml1bnNmd0xTbWVYUklkcmZQdEYwRVAtaTZCUkp3RXJkTERFcFh5OXVPZVgzT25DdGI0djhaODlBWUt2WWVwQUpiZTJEdkU?oc=5"
-   },
-   "que_hace": "Es SpaceX, la empresa espacial de Elon Musk (cohetes Starship, satélites Starlink)."
-  },
-  {
-   "rango": 4,
+   "rango": 2,
    "simbolo": "UEC",
    "nombre": "Uranium Energy Corp.",
    "precio": 5.48,
@@ -117,61 +63,7 @@
    "que_hace": "Minera de uranio de Estados Unidos, insumo del combustible nuclear."
   },
   {
-   "rango": 5,
-   "simbolo": "DT",
-   "nombre": "Dynatrace, Inc.",
-   "precio": 55.47,
-   "variacion_dia_pct": 4.15,
-   "volumen": 3932400,
-   "volumen_promedio_20d": 4652085,
-   "volumen_relativo": 0.85,
-   "sparkline": [
-    52.39,
-    52.82,
-    53.09,
-    53.26,
-    55.47
-   ],
-   "score": 36.78,
-   "listas": [
-    "day_gainers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Sube 4.15% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOUmctWkRfQm5uZkZjN0h5VG1JRUI2ODdrV21XTzVrTkF5QlFOZE53QTNHSlBfYy01dlJkbElZWGRpdHhJZkMzb2VOdEZGOHdheW1aajhjOFVCYzlFUXBlOVh3U0J5ekpra3ROVTlKYTZ3OUpwaGYzdU1ReHcwYmhlNXA1TWpoRzNyX0E?oc=5"
-   },
-   "que_hace": "Dynatrace, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 6,
-   "simbolo": "COAG",
-   "nombre": "Hemab Therapeutics Holdings, Inc.",
-   "precio": 45.84,
-   "variacion_dia_pct": -5.87,
-   "volumen": 208400,
-   "volumen_promedio_20d": 442945,
-   "volumen_relativo": 0.47,
-   "sparkline": [
-    48.98,
-    49.04,
-    48.65,
-    48.7,
-    45.84
-   ],
-   "score": 21.65,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Form 4 Outlook Therapeutics Inc: Kurt J. Hilzinger (Director) For: 29 December - Investing.com India",
-    "fuente": "Investing.com India",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOWmNvRU1GR1Q0RU1oRW5TMHNKT204cmpGSTA3eUI0SlJKV2FYdFhweFFEQmtJYlZhUjAxbDdGdDh2VUp6djZJRW5lVEJWSVRpaDYyOVJ6dUt5TmpEbUx4N3ZMQnVYb1N1MVlwN29vbWFGeWlrZkJqbjRMcVd1TldhVExzbzFRcnd0eUNfb3E3Q29OM2UzbTRWckdRdW5SX1JtWldIODJFcmpEU2ZyTGVLZmpYWEVQd2E3d2ZNVHQxUTA0a09lT1pLcWszUFU4WmM?oc=5"
-   },
-   "que_hace": "Hemab Therapeutics Holdings, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
+   "rango": 3,
    "simbolo": "IQMX",
    "nombre": "IQM Quantum Computers Oyj",
    "precio": 13.13,
