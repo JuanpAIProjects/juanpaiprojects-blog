@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-31",
- "hora": "12:50",
+ "hora": "15:02",
  "fuente": "Yahoo Finance (precios intradía y cierres diarios)",
  "nota": "Cada ticker trae su propia hora: es la de su última lectura, no una hora general.",
  "tickers": [
@@ -16,14 +16,19 @@
     "fecha": "2026-12-13",
     "tipo": "propia"
    },
-   "hora_lectura": "12:50",
+   "hora_lectura": "15:02",
    "fuente": "Yahoo Finance",
-   "precio": 134.145,
-   "precio_nivel": "En la sesión",
-   "hora": "12:50",
-   "variacion_dia_pct": -1.85,
+   "precio": 134.85,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -1.33,
    "cierre_anterior": 136.67,
-   "extendido": null
+   "extendido": {
+    "precio": 134.7993,
+    "variacion_pct": -0.038,
+    "hora": "15:02",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "SPCX",
@@ -37,14 +42,19 @@
     "fecha": "2026-12-08",
     "tipo": "propia"
    },
-   "hora_lectura": "12:50",
+   "hora_lectura": "15:01",
    "fuente": "Yahoo Finance",
-   "precio": 150.6401,
-   "precio_nivel": "En la sesión",
-   "hora": "12:50",
-   "variacion_dia_pct": -0.24,
+   "precio": 152.34,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": 0.89,
    "cierre_anterior": 151.0,
-   "extendido": null
+   "extendido": {
+    "precio": 152.2,
+    "variacion_pct": -0.092,
+    "hora": "15:01",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "GOOGL",
@@ -58,14 +68,19 @@
     "fecha": "2026-12-13",
     "tipo": "propia"
    },
-   "hora_lectura": "12:50",
+   "hora_lectura": "15:02",
    "fuente": "Yahoo Finance",
-   "precio": 278.86,
-   "precio_nivel": "En la sesión",
-   "hora": "12:50",
-   "variacion_dia_pct": -1.13,
+   "precio": 281.25,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.28,
    "cierre_anterior": 282.05,
-   "extendido": null
+   "extendido": {
+    "precio": 281.1099,
+    "variacion_pct": -0.05,
+    "hora": "15:02",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "TSM",
@@ -79,14 +94,19 @@
     "fecha": "2026-12-11",
     "tipo": "propia"
    },
-   "hora_lectura": "12:50",
+   "hora_lectura": "15:02",
    "fuente": "Yahoo Finance",
-   "precio": 337.435,
-   "precio_nivel": "En la sesión",
-   "hora": "12:50",
-   "variacion_dia_pct": -1.16,
+   "precio": 339.305,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.61,
    "cierre_anterior": 341.38,
-   "extendido": null
+   "extendido": {
+    "precio": 339.3,
+    "variacion_pct": -0.001,
+    "hora": "15:02",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "WMT",
@@ -100,12 +120,12 @@
     "fecha": "2026-12-06",
     "tipo": "propia"
    },
-   "hora_lectura": "12:50",
+   "hora_lectura": "14:55",
    "fuente": "Yahoo Finance",
-   "precio": 122.82,
+   "precio": 123.19,
    "precio_nivel": "En la sesión",
-   "hora": "12:50",
-   "variacion_dia_pct": -0.39,
+   "hora": "14:55",
+   "variacion_dia_pct": -0.09,
    "cierre_anterior": 123.3,
    "extendido": null
   },
@@ -121,12 +141,12 @@
     "fecha": "2026-12-06",
     "tipo": "tema"
    },
-   "hora_lectura": "12:49",
+   "hora_lectura": "14:55",
    "fuente": "Yahoo Finance",
-   "precio": 123.6252,
+   "precio": 124.41,
    "precio_nivel": "En la sesión",
-   "hora": "12:49",
-   "variacion_dia_pct": -1.88,
+   "hora": "14:55",
+   "variacion_dia_pct": -1.26,
    "cierre_anterior": 126.0,
    "extendido": null
   },
@@ -142,14 +162,19 @@
     "fecha": "2026-11-27",
     "tipo": "propia"
    },
-   "hora_lectura": "12:50",
+   "hora_lectura": "15:01",
    "fuente": "Yahoo Finance",
-   "precio": 696.295,
-   "precio_nivel": "En la sesión",
-   "hora": "12:50",
-   "variacion_dia_pct": -1.26,
+   "precio": 703.13,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.29,
    "cierre_anterior": 705.19,
-   "extendido": null
+   "extendido": {
+    "precio": 703.34,
+    "variacion_pct": 0.03,
+    "hora": "15:01",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "APP",
@@ -158,14 +183,19 @@
    "piezas_propias": 0,
    "piezas_tema": 0,
    "ultima_pieza": null,
-   "hora_lectura": "12:50",
+   "hora_lectura": "15:01",
    "fuente": "Yahoo Finance",
-   "precio": 489.98,
-   "precio_nivel": "En la sesión",
-   "hora": "12:50",
-   "variacion_dia_pct": -1.04,
+   "precio": 493.24,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -0.38,
    "cierre_anterior": 495.14,
-   "extendido": null
+   "extendido": {
+    "precio": 493.0,
+    "variacion_pct": -0.049,
+    "hora": "15:01",
+    "nivel": "Sesión extendida"
+   }
   },
   {
    "simbolo": "URNM",
@@ -174,12 +204,12 @@
    "piezas_propias": 0,
    "piezas_tema": 0,
    "ultima_pieza": null,
-   "hora_lectura": "12:49",
+   "hora_lectura": "14:55",
    "fuente": "Yahoo Finance",
-   "precio": 36.885,
+   "precio": 36.955,
    "precio_nivel": "En la sesión",
-   "hora": "12:49",
-   "variacion_dia_pct": 1.19,
+   "hora": "14:55",
+   "variacion_dia_pct": 1.39,
    "cierre_anterior": 36.45,
    "extendido": null
   },
@@ -195,14 +225,19 @@
     "fecha": "2026-12-11",
     "tipo": "tema"
    },
-   "hora_lectura": "12:50",
+   "hora_lectura": "15:01",
    "fuente": "Yahoo Finance",
-   "precio": 121.85,
-   "precio_nivel": "En la sesión",
-   "hora": "12:50",
-   "variacion_dia_pct": -1.97,
+   "precio": 122.77,
+   "precio_nivel": "Cierre de la sesión regular",
+   "hora": "15:00",
+   "variacion_dia_pct": -1.23,
    "cierre_anterior": 124.3,
-   "extendido": null
+   "extendido": {
+    "precio": 122.5001,
+    "variacion_pct": -0.22,
+    "hora": "15:01",
+    "nivel": "Sesión extendida"
+   }
   }
  ]
 }
