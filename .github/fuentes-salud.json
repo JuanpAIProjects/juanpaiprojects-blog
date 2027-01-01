@@ -1,70 +1,70 @@
 {
- "actualizado": "2027-01-01T12:02:50Z",
- "hora_mx": "2027-01-01 06:02",
+ "actualizado": "2027-01-01T20:14:26Z",
+ "hora_mx": "2027-01-01 14:14",
  "regla_degradacion": "Dos fallos seguidos: carril 30 baja a 60 y carril 60 queda degradada y nombrada en el tablero.",
  "fuentes": [
   {
    "fuente": "Yahoo Finance (sello de mercados)",
    "carril": "VIVO 5–10 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
-   "muestra": "mercado.json sellado 2027-01-01 03:33 (hora MX)",
+   "muestra": "mercado.json sellado 2027-01-01 12:46 (hora MX)",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Google News RSS",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
-   "muestra": "21 ítems; primero: Precio de acciones, noticias, cotización e historial de NVDA Jan 2027 120.000 call (NVDA270129C00120000) - Yah",
+   "muestra": "22 ítems; primero: Precio de las acciones, noticias, cotización e historial de NVDA Jan 2027 128.000 call (NVDA270108C00128000) -",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Google Trends RSS MX",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
-   "muestra": "10 ítems; primero: e",
+   "muestra": "10 ítems; primero: leeds vs. fulham",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Google Trends RSS US",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
-   "muestra": "10 ítems; primero: playstation plus january 2027 games",
+   "muestra": "10 ítems; primero: amanda serrano",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Hacker News Algolia",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
-   "muestra": "20 en portada; top: Grok 5 (1039 pts)",
+   "muestra": "20 en portada; top: River-1-Base: 2.66T-parameter open-weight model (1044 pts)",
    "fallos_seguidos": 0
   },
   {
    "fuente": "Kalshi",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "3 eventos de muestra; primero: KXELONMARS-99",
    "fallos_seguidos": 0
@@ -72,10 +72,10 @@
   {
    "fuente": "Polymarket Gamma",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "3 eventos de muestra; primero: nba-will-the-mavericks-beat-the-grizzlies-by-more-than-5pt5-points-in-their-dece",
    "fallos_seguidos": 0
@@ -83,10 +83,10 @@
   {
    "fuente": "SEC EDGAR",
    "carril": "REVISIÓN 30 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "NVIDIA CORP; último filing: 4 del 2026-12-28",
    "fallos_seguidos": 0
@@ -94,109 +94,110 @@
   {
    "fuente": "trends24 (X MX)",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "Mexico — X (Twitter) trending topics and hashtags today | trends24.in",
    "fallos_seguidos": 0,
-   "hash": "008a96318093"
+   "hash": "c88c9e112910"
   },
   {
    "fuente": "El CEO",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "Inicio | EL CEO",
    "fallos_seguidos": 0,
-   "hash": "93406a73f7fc"
+   "hash": "46b00bfa173c"
   },
   {
    "fuente": "Bloomberg Línea",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "Mercados: Noticias de las acciones, bonos, commodities y cotizaciones en la bolsa de valor",
    "fallos_seguidos": 0,
-   "hash": "b30cc8843b59"
+   "hash": "9c0195bbe954"
   },
   {
    "fuente": "Morningstar Dow Jones",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "Market News – Dow Jones | Morningstar",
    "fallos_seguidos": 0,
-   "hash": "09043047a727"
+   "hash": "a4117dcea2d9"
   },
   {
    "fuente": "CNBC Market Insider",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "Market Insider",
    "fallos_seguidos": 0,
-   "hash": "748bfc3cbb6e"
+   "hash": "f0469eb528a4"
   },
   {
    "fuente": "Agent Use Cases",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "Agent Use Cases: what people are actually doing with AI agents",
    "fallos_seguidos": 0,
-   "hash": "3069de204072"
+   "hash": "f5856bc847f9"
   },
   {
    "fuente": "TheBuffettWay",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "Would Buffett own it? | The Buffett Way",
    "fallos_seguidos": 0,
-   "hash": "28760951ac0b"
+   "hash": "253dd01f4adf"
   },
   {
    "fuente": "Endless (TikTok MX)",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "OK",
    "http": 200,
-   "ultima_lectura_buena": "2027-01-01T12:02:50Z",
+   "ultima_lectura_buena": "2027-01-01T20:14:26Z",
    "ultimo_error": null,
    "muestra": "Tendencias de TikTok en México hoy - Endless",
    "fallos_seguidos": 0,
-   "hash": "d4a3055cf5d2"
+   "hash": "74a75ac46bda"
   },
   {
    "fuente": "MLQ.ai",
    "carril": "REVISIÓN 60 min",
-   "ultima_revision": "2027-01-01T12:02:50Z",
+   "ultima_revision": "2027-01-01T20:14:26Z",
    "ultimo_estado": "ERROR",
    "http": 403,
    "ultima_lectura_buena": "2026-12-31T23:01:23Z",
    "ultimo_error": "sonda falló (HTTP 403)",
    "muestra": "MLQ.ai | AI News, Analysis & Data",
-   "fallos_seguidos": 1
+   "fallos_seguidos": 2,
+   "nota": "Degradada: 2 fallos seguidos — nombrada para las corridas de la casa."
   },
   {
    "fuente": "Finnhub",
