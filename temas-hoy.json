@@ -1,12 +1,20 @@
 {
  "fecha": "2026-12-31",
- "generado": "2026-12-31 17:03 CST",
+ "generado": "2026-12-31 21:41 CST",
  "fuente": "Google News RSS (fuente auditada de la casa, carril REVISIÓN 30 de .github/fuentes-salud.json) + ruta 32 Cable Mundial por Dominio + ruta 33 CNBC RSS; piezas con fecha de publicación de hoy, hora de México",
  "minimo_por_tema": 3,
  "dia_tranquilo": true,
  "temas": {
   "ia": {
    "piezas": [
+    {
+     "titulo": "La carrera de la IA llega al espacio: Nvidia y Starcloud avanzan con proyecto de 88 mil satélites",
+     "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQUmN0SFlZcFlaR0RWOHNUX2ZJbFdNZXhWdk00eTFhdHVLeGFRUnQ3Y3FfYVgwenBOQXZkN1VaQmdhVTU5Uml2YkxMU3ZIZ1pQdVdkNTZOWVNCTUtRWGZjZy1NVDdQZEJOeWQwR3RBekpnSTBJY2RpQm4wMjRGLWtycWFBWVNTMkd5eUpMTW5aT3RFTTc3NFBJTUVIQmlmT2hodmdiM19EODdoNWppQ1RaVVg4TENSbVY4MHBvSU1Ici1TMktTLTFXZGxETXNUa3R4dlk0czFrMXZUT0ItbHUw?oc=5",
+     "fuente": "El Financiero",
+     "dominio": "elfinanciero.com.mx",
+     "hora": "18:22",
+     "fecha": "2026-12-31"
+    },
     {
      "titulo": "Nvidia’s stock just had its worst year since 2022. Why analysts are betting on a big 2027 comeback.",
      "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNZnVRSEFrQjRXZDl1ZFhaZXVHVW1jVXRWUDlPZHgzeVdvU0lnakpoM3Rwd0R5bE42N0RjLVE2WGt1REZkR2w4aXpmNmFHSFFwbEFEN1FlT2xPb2M3VGRCTjNfZVpfRXVFUjlPdWxmWE5IOTIyNXRBSGJqQm5BM1N4ZHhuN193UG1zN1JRVlJ1cllLUTYteWtoVF9MMElGOGk0cHdXR1c4bGdObDA4ZWt0czhfYnNyeGJEQUUySTVnZjRiRGxmWFdmRF9WdFhXOTJfbkg1bDY4NA?oc=5",
@@ -40,41 +48,33 @@
      "dominio": "infobae.com",
      "hora": "09:20",
      "fecha": "2026-12-31"
-    },
-    {
-     "titulo": "Guerras, IA y ciberataques encabezan los riesgos para los inversionistas en 2027",
-     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNc0lyN0FyelhhRm9aNjBzV0FvbWVMdGYwQ0lYT2x4YlhlRHNaQ3AzSFNqSW1nQzhzS0ZuLUpJN2hmQkpPZTYxMlRacU9EcDhRMDFKTUlteENUSnRDendYV2thVVRESi16RGZfOC1pMjd5elNkWnB1WHJBekdxY2Y3dUdRZ2VZZ0tleWtYT2xUamRNdXktWDNmbGE0dFNvV1o4dmEyX2I4QmhHZU56YlE3aWdCOHdhMzd3UWfSAb8BQVVfeXFMTXp6dnhWNnFCUEJ1U1pIRWNma25fV0lVVldHTU1hMnNWUHFDVG0wT1JPSGRwX3JxUmxFZ1hJcHp3N21DWVhUb0phT0F5Q0RmdS1mbHhsaXFiSjJOTTltOEVLR3oweWlOZDU5bjdDa0pOSXExS21NVmxGU2VWeFVXUlNxcWQ1d1F6eU9GSzJRa08tV1BxM2ZQUVZrNUJkVVRid0c3VjhWbkxwUDZlTHNOVFZNTVl3NG1pYWRMc2lfUEE?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "08:05",
-     "fecha": "2026-12-31"
     }
    ]
   },
   "tecnologia": {
    "piezas": [
     {
+     "titulo": "Cómo usar Starlink para mandar felicitaciones y mensajes de Año Nuevo",
+     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRmczQ2ljWXUxbkNaVnBwQlVUQ2RCNEZTTXNoVUZSV29PVWJobjRzLUhqUEE5cEc1V00yZ2tBWkdPTE1BdzR6aEF1WEIwMjRZejZXLWtVbURfdUhLTVVtbWtFTThhY0o0ODNMb0JDaW0xdzJ1aTh5QVpTVWhaQl8tY3JiY0NSdk1SQzdqYXd3N2M2LWc4b3dfVjBOVGZoaHFHcm9fd1oyeTZ1cUxUZGJmONIBywFBVV95cUxQSjh0VG5ORW4xMi1ZQkNXYk84blRZaUF1NXpwRDhWekhVSDRTMjdtcmlQWHRzX2JBRi1RNlI5YnRRbFpjc3A2SVdhcnVJdWd3dVZYLTRZX0U4UVM1YzdaTUlOeVRlS19nTXJOTVFicEw4OXZwaG5iampkbTFXZUxZQVZZd243S1ZNQ2FITElibTFZbTJxcU5xam1MXzhhRlBUWGNOV3pHNGZxOEUyV0tZX1N6a0dXYVpvNkZWY2s1VFVOUkptaTBQR1NuNA?oc=5",
+     "fuente": "Infobae",
+     "dominio": "infobae.com",
+     "hora": "19:28",
+     "fecha": "2026-12-31"
+    },
+    {
+     "titulo": "Drones reforzarán las fumigaciones contra la sigatoka en zona bananera de Panamá",
+     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMU5LTExiMERROGZGNFI2TEQyeDFacDNYcTJtWmY2bHEyaXFvWmkyZ2lweE9Rc3lKWGVrRGVJUjRUMzFPUUxKX1JuaVR3eVA1MXFxcWkzdEZ5ZEtYYTg4M0Z2REFEMXY1T2QyZ2tkeDdmRnF5QW1SMEZFcmM3cXFXd25uUUcxNmtTc09DNWF0Q1dWSHRzRzZIV2I4UG9oQW9VdUNKSTNSMVZESE11cmxuRmVxRm1wcWNKOXBuc21fSzHSAdsBQVVfeXFMT095YkFfYUdlUmh0YThUN09TNVVJa3QwbWV2QWsyc2Nod3lqdGs0MXY2QjBBTEFRZWJXRW5GeVE4QmlyRDRHdTI3bkJSbVlPZDdCU3FTT3ZHaE9OSFZKNVFBNXE0NjRDeHh6cDRnMU9DeUNRV1JoS0JXTWtFeUdRa3loVEN3YTYtbVR1MGVldDExNHdaNVBoZjk3SnVtaUhzUUtxZHZ3MkcwUWNuMWFqa2RaQTkyZV9jdUUyQWtLaWtFUzlzMFFOOHFLMGFOVDZFVzNlTmdmNU5OY1dJ?oc=5",
+     "fuente": "Infobae",
+     "dominio": "infobae.com",
+     "hora": "17:44",
+     "fecha": "2026-12-31"
+    },
+    {
      "titulo": "Drones del crimen organizado asechan refugio de mujeres víctimas de violencia en Aguascalientes",
      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZnhyMDl3LTFadmpDY25PYW9QMWI4aGs0YXMtMWozTXBrQUx4NW9BVnFnZUdoWkRMZk5JRGpvS3ZibUxVWHBtM1hPZWFmbGgzMFV3bnJtOEJDdGFaYVItaUg4eGdaMUdHTGZKMkd6bjdBV0lIWmJ1VTlpNm9scGxRZkZWNVJTYkhEX1VR0gGLAUFVX3lxTE9TQ1F3QUJmbjhqbkNCVDFvaHJTWE5vMHpZU3V6bVFBNld2MWlFRFJ4Y0hGbE84c2ZDa0tvV2YtMm5pNlEyYldkMDAxeWRHMjVYZkxVVG83dTVFYXdqbEZVY0l3RDNfeHFobEJaNVY4NXpuNE9tOHU0Y2dsTE1JUTlwN1pvdDloNnoxY2c?oc=5",
      "fuente": "MILENIO",
      "dominio": "milenio.com",
      "hora": "15:22",
-     "fecha": "2026-12-31"
-    },
-    {
-     "titulo": "Barcelona despide el año 2026 con drones, pirotecnia, luz, agua y música",
-     "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQS00wVGQtUjdZWWN2Z09FRTNiYlhIZnQzNGNtNzBPczRnRVhXMjVVSXZfVE1tTGVDN2NuNUhKZU9pWTRkQXd6ZEM5V3VxMHhtb3h5NjAyTTJEcl9NVmVpYlZBcGxIREZGN2cwRk95VmFoalhpNENGYUpXMHJqS0JZMmdRNWthTGtvMURveXN0ZFlDMXBIWUJEOWtqT1lORF9JemZ3UEJoNUp5TzUwcTVUSE1BU1RYMjVRY2JUUl9B0gHYAUFVX3lxTFB5Yk45UTljS2hmcGh5VXE5OTJUV2dUU0Z5S09ESm9DLWlHWXJBeGdmZHdWNHdsWFUwWTZacmdoZVUxdlZ4Yk1aNTFyaGdsd29kcTVLMHJVMERnUEVHdGxlS2FGOWpHSXM5c0VqQkg2VWNlamlSZWV4UHVXb2NNcklGZjI4WlJxdWdqcmFoTmdrWi1CbFBST1JGRGNUb3RCSC1DSU5IZHUxejNkcDZQamxRUWt2N2w4U3ZKNzdLQ05FcHNZdmxNcmxTdVNSS0gzSzI0bVlqMGdHMw?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "15:15",
-     "fecha": "2026-12-31"
-    },
-    {
-     "titulo": "Usuarios de PlayStation 5 pueden obtener gratis este juego de rol sin necesidad de PS Plus",
-     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQdnRPZFVTcmMwMTlNMnFsOWpPMC14S3dWZ2JvN3A0MDV5ODlGZWo4Z0VuSzVSaHBfRHVZYnBrRUItaUVERU9TNGNzQTBPY2pMbmhrVzVPbG5HcURlclJwVGxpMGZPRUxrOFVvMjBrdk9KVnhyT0E0OU93ZjJRLXBwLWd3Q0sxajc3d3RGWWlJaEJYZnpHTkFJalZGa1ZidWpJMmUySjM1VktHVnFSczJmX0s3OVJwbG94STBuQmdMcTE5ejcxMjVhczlxd0TSAecBQVVfeXFMUEhrbnVUN2VlUVJsNE1jTUl1Q1AtdGV3blJnSHpKQ1FOdUNXeGRITVhva0RGYW5kaVpLNmVMM3NuczdYbHhob2JlTEpLb0xydVMwYXNTM0JoOUtRUmx1WWt6a1JGMWxxSi1jV1BXR2NxVDRmM1VJbzc2cEVXQ3RlWWFNMFFWV3htMWo0ZWRwZWZ1U3Y5QjB5OUdMSVN6WHNHOURBV2c4RzNFR05IWXVFclU2ZmpmTXpWVWJrNjlXaFVyWWExaU1jX2FkUGFhdXlveV8xaVVjazFZdGlTWGl2dFdvTmNLVEdR?oc=5",
-     "fuente": "Infobae",
-     "dominio": "infobae.com",
-     "hora": "13:44",
      "fecha": "2026-12-31"
     },
     {
@@ -97,6 +97,14 @@
   },
   "finanzas": {
    "piezas": [
+    {
+     "titulo": "Mercados financieros cierran un turbulento 2026 con el bitcoin como gran perdedor",
+     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQ1NYMUVISmNjUTBRMEMtWUlHUVF2SUJhYWxjaHFFVnRBOGdUWllLNzFCeVd4dGdna1pEbFlXUHpqVUEwLUNlbDRDdnJOOHAxNGV1V2dUeHA0YmtwOE9JVlBRQlRXMzk1N0tHTzNwMzhQM2FEeWQza1hLdEhHamd2ZHdyam1wbFFTdVpSTExjdHNvUVVKQmVuUXNPVmx5Y05aUXVzYTE5MFQtR3NpVkktUXg2Z1ZrZVc5bnU4MFMyYUd2aW96RDFz0gHMAUFVX3lxTE1PRVNYbDdnNjR6OUdJOU55TmhaeGRuVkpqUjdueFloWGFPeFdVRi1NZWpPa3NNRVI1dXgxaERXV1dkaXNTNXF6U2h1U09PTDdqWm90Ml9FMW1ndFBQLTlBLUYtcTB4M3FJa3JJYTk5SFZFRjhCb2R2SlJveERhX2NiTjhtV1lTR3Ywd1RQUEcyUU05OTNCX1NYRXVMek14aDFsbG5xcGFvMG1CRVNLdGhvTGJ5aXVhOTBRbWtsdUNwNklSbUdfMDQ1RGZKNQ?oc=5",
+     "fuente": "El Economista",
+     "dominio": "eleconomista.com.mx",
+     "hora": "17:17",
+     "fecha": "2026-12-31"
+    },
     {
      "titulo": "Wall Street cierra 2026 en positivo en un año marcado por conflicto en Medio Oriente y la IA",
      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPVkUwZGsySzRIUjZ6QnJjbHE0Z3prZUcxemk2ZlJrN2kwUDdZYkMzalNLbDI5anNxZlFmbEItZUxCOXNkdklKRjJpd0hBQm5ZNEdRRnRXZWFJbUFPWlhXSEhmZ3hrNE1oTG1FTTJDN3p4VnpHa1d2RGIyWW5LVzFWZDB6R0xkZjdCelhEcFVUeHlnODB20gGUAUFVX3lxTE9WRTBkazJLNEhSNnpCcmNscTRnemtlRzF6aTZmUms3aTBQN1liQzNqU0tsMjlqc3FmUWZsQi1lTEI5c2R2SUpGMml3SEFCblk0R1FGdFdlYUltQU9aWFdISGZneGs0TWhMbUVNMkM3enhWekdrV3ZEYjJZbktXMVZkMHpHTGRmN0J6WERwVVR4eWc4MHY?oc=5",
@@ -122,25 +130,26 @@
      "fecha": "2026-12-31"
     },
     {
-     "titulo": "Wall Street cae en la última sesión de 2026 ante nuevas tensiones con Irán; Nasdaq pierde 1.19%",
-     "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNempzdDBRTWlqNkhjVllaamU0cFRaRk1YOU5WSndhSm5lUUJlTDd4UV80R1V5dWZadXJxU0taVDN3LUhxYTN5MGtKcGgyTGs2MG0ybjg5TmtvNkJmS3NKcVFIa0xZd3NyNFI4NDNlcUFMSnMyb3ROMlhxODRjNXprMU5HZURtUXdIWXNXNTRuMlpMUUd3ekJuVG9LcGlrMTUwSjBrWG9kN3dqT1hUSHd1VWpRY1V1cnpRcGxjMGRXeGJ6RjNhWVV0QjJ0ak1zQk3SAdQBQVVfeXFMTTlweGIxTXBEM1Znam5XbDFMUTNDRzNMRWVmMG92UEZfRXVBV1BGUmVIYTYtSGZBWTRmNEJDYzB4YUwzT1psdm5hbi1JUnhXdjRLdjRGczJ1QVhRQzhwdHhsUk04UDlfczltUnBtWEIyZG1ETHdRSlByUnFILU81UmozSTlsV2ZvNHhQMXdXeWtZUHRHdHNuVXFONTlfOWJvekxwZ2RMS3M0SW5JVnF0Uk9XbUtHUWRVTlhEQ0JZVFkyRURSZldUREdnRXRtUVNzWnNhbmc?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "10:35",
-     "fecha": "2026-12-31"
-    },
-    {
-     "titulo": "Sube Bolsa Mexicana de Valores en última sesión del año impulsada por acciones mineras",
-     "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPVlVzUzRRd1V5TGw3UHBIVVoyQnNWdFhKZHlhVUNoSmZzR3RUejBhelVSTDB0QUxBNEVOYTNESHA5Tk9ReFNwMVlVOEZTY3lKdlc2UTVNal9zRmF4Z1QxUEowR0JlLWNLWDNFYWFtbExjY2p0R2hJY19lMHpZNm1xNEt5YWtlQ1haeWlqYk9jeHllQzjSAZMBQVVfeXFMTWpxd3lZRmZ1T0w2QWdlTEVuV05GX0k1ajhaVUtQUGFJMURwb0RKTnRZa1NYem82OG9HNGowaE1IXzA2cEgtR1ptYUpMMzBXeWhXTWVuTnRsXzNjSFpNVDVOLTJUOFF1TDE5MUUwTV90QlAwV1BjaWhaa2x1cnl0QlN1UzhQN0VlR0tEMnFGZlJ0Z0xB?oc=5",
-     "fuente": "MILENIO",
-     "dominio": "milenio.com",
-     "hora": "10:28",
+     "titulo": "Perspectivas de Citi para acciones de EE.UU. en 2027",
+     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxObE1OZFlYV0kzTDMxcVVDOERRQmkyYjJmTUhVeE9oTmNXNkxtOVFNSzI2Q1N6OFNIS1QxVG8yMGg0UDNFdWJwZ25ZdjJtUVp1dHdMWnhuRU1sQTl0TEo5eTlnVEQ4X2RnTGQwRHhFYWFXUDY3WUViNmJYZzcxU21rdXA5emxmMlFiNnRydnN4NDBrc0tmWFdPU0VaUlM1ZUw5N0dyWGRpWUpNZw?oc=5",
+     "fuente": "Investing.com México - Finanzas, Bolsa y Forex",
+     "dominio": "mx.investing.com",
+     "hora": "10:58",
      "fecha": "2026-12-31"
     }
    ]
   },
   "economia": {
    "piezas": [
+    {
+     "titulo": "How the Global Economy Powered Right Through a Historic Oil Shock",
+     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdHlmV05PNFVab0kxWXBPaU1nbXItcXF3OEhCQktZYmZDb2xwMVAxNlVOczFfcy1CN0M0eTllTTNIRkhVRC16OXVjWGd4UzFjblJ2Q2REZTNQcl82Yk1jUUNObHVhemx4TUJWVFA4Sk9STmEzLUJKVFAzdEJKcVZ5Q2FGXy1Lczczandfem1uVWlBS2FBU1BucVFBeVdvR3lSTEd3SUNWMHhTc29kWVl1YUdDWFg?oc=5",
+     "fuente": "WSJ",
+     "dominio": "wsj.com",
+     "hora": "20:00",
+     "fecha": "2026-12-31",
+     "titulo_es": "Cómo se impulsó la economía mundial a través de una crisis petrolera histórica"
+    },
     {
      "titulo": "10 tendencias que impactarán a las empresas y el empleo en México en 2027",
      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTWo5YlRpQWVpNjVCQWxEdV9TcWpIZThkV1BBYkJja3Z1YUtEalUyeHJFSG9iRi1FVGpCeW1lYVB2aTR2Rjc0ajJZVFczRDhLc0hySmxGWTJzbVFSdHlGSC1jRlBaSzdnRWNUNXNwSkpQN3dCZkhCQzBKR0twbEhEams5VWR3OHY2X18zMnNnTFdlSFJFYTNoeUtFZ0syZUVQS1diZG1UOFI2bFRDVURIUE5sQlBGUdIBuwFBVV95cUxOeW5tOUF6eHNZV0xUdnFQMkFaazFTN0swUk82OWhDaVZOR01VWllraVJEcVRvaTFGUDE0U1pjVUVzSk1nSHRCLWdfSWE0MXFpMG1ld01ScTN4VVRxS2E5X3l5MTMxQkFwdUFaM2EtMjJ5WVVfbzlxcVJsdWF5Y2NpSTBBY0ZMOW1feFR2aGpQQVBnS204RE1JZWpBSkFZUlFIMEg4RDM2T3BSSmhtVG9sVXBlWXhrWWlaai1V?oc=5",
@@ -175,41 +184,41 @@
      "hora": "12:00",
      "fecha": "2026-12-31",
      "titulo_es": "La advertencia de Warren Buffett de \"bajar escaleras mecánicas\" vuelve a situar una inflación del 3,8%"
-    },
-    {
-     "titulo": "Peso mexicano se deprecia y rompe la barrera de 20 por dólar tras minutas de la Fed",
-     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQS0wcUVyd0dONGcwVko0QU13WUV1eWFJTEZrM216dHJhcWotS2FGOTM3TWEyeXdlOEVtZkxpTDAxd0dfNGVRZEhKREtWRGdBNGdqcmFMYkdYMHQ0RkRhelVpN014V0JEUzRYSHJZb2EweWp2c0lfVlJ0NTZiTm9PUS14X3J0cHhOMEJTeXBhTGVaQVpKWU1LNTJNdkhEU0p4OVZwLU9UZ294TmgtUGE0bDdYb2NfNXJo0gG-AUFVX3lxTE42aWxTay01eHc5VWVrOEVPRjFPQWZiWGtYWjNVWEtYWTJSdEdpMVYxaVczLXpzVGFsclNZVlNYR0NRRVlTanItN0JfYkdRSTdBdGdxMVBZbERJRXVYTUJYMGpnaEFUOXFUeXlsaXYzVUlXVzd6eVNpMFBIdFQ0eTZNaTlvZGpFRWxxdEZLZWQzWDRWZU5va0dnRmhucDUxSElabkEyczhZN2V1N19xZi1mVTdsRlA0czRocnhMc0E?oc=5",
-     "fuente": "El Economista",
-     "dominio": "eleconomista.com.mx",
-     "hora": "11:33",
-     "fecha": "2026-12-31"
     }
    ]
   },
   "politica": {
    "piezas": [
     {
-     "titulo": "Trump firma orden para aumentar aranceles sobre los automóviles canadienses del 25 al 35 por ciento",
-     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQU1VuNmRVOUdfRVJ3T2Z1NkdQMmtQb01qQnFxSV81TnZ4RWtiNklDb2dlUFF0VHZpRGtvWXYtUFduY2d6UFNaalFtZWgyak5SNzJ4LTg1QkFfa29tWG9ZejdDc1F0RURlamU2TUo3dzRPWDAyTGhPQl9HOWJaY0pONE9sNnBNdm1JN0draHpVMC03bEJKT1hNMHNIWUIyYUnSAZ8BQVVfeXFMTUZHUndDUVFUVS1vSWhRdGM0bzV6VlRoSFotVHY2M1g2ZlhPY3Jub0szVGJSSER1OHZXS0ZiSndEblUzTUNCdW1IbkZiTUJtVHRaSldBeGRTX3BLY2FIMDEwM0s3Y1lvelBpaHQtUnBxUzQ3UWNfbGoweHA2TGVqS2xOTlVOOVZjYkJvZmpOSDhaZTg4Ri1uZ0l5R0JqMlZj?oc=5",
-     "fuente": "MILENIO",
-     "dominio": "milenio.com",
-     "hora": "16:56",
-     "fecha": "2026-12-31"
-    },
-    {
-     "titulo": "Estados Unidos aumentó al 35% los aranceles a los vehículos y las autopartes importados desde Canadá",
-     "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQMzI3djVSQkNBUkVQNEhnRGJySXctZkVjajd1SnpSRUlvcFRMS0RvczlvR3daalZWcDdpYm90UjBLcFBZeFpFOFVKZW5GUUdsc0lkWnBvenNzelpINkV5UXM2MVpzUElyUFFtYmpfd0RkUzFhdU04SXNHQmxTZ3hUQUxjQkJGZ0x6ZkRvVXotdGtRZk40bmdiVUxwTGc0RTlYWHFvT2dkOUE4WDJTRkFNS1U1ZXpKaFFoUFN1REZweDlzenktUU5UNHczT1ljOUxVMlI0cjZsUjFaZ2ZuMGtHWUJ4aXbSAf8BQVVfeXFMTmNDelc3YXM5YUk4N25zY0M2U0Judmx6dWtGQkduVk14eHFtQl8xT0VmUXJodWtxZ1o5Q05ZXzJ0b08yVkg1LU1OWDhCcVdVMU9SZXVBUU4xRi1HWi1ncEdHeGw0T29HY2YxVkpaWDRrX3VPVXEyZjlXVkNaZmpBVVF2RHc0cDlXTGliZ2VxU3g0UndncVlicWQ5eW94RXJ1MUl3MFozUmJvZ2c5SDRrM1RaM255VE1PZ3U1MVgwQmZyRnFhVEpYM19iem5ZcDlaU0pBdlBoVEtvOUIzZjkzMnJjdXhpSVRLYzhUSDhYVlpzRzhrUDFQd0FDMDFtNEV3?oc=5",
+     "titulo": "Anuncio de Trump sobre aranceles al cobre impulsa acciones de mineras mexicanas",
+     "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVkc2LThSTWhxMWZ5emFRM0F3b1hZMEdaWU5UVXR4VzF3RGgxU25WRmlvdkc5M1lXRnRIamEtMnAtdEFEZFJxbHJyVXVDa3pUV1ZvSXV5dzA0bXoxS1Y4ZXM5aUFaUzlnTE1DcnVJZ1NLV1FEWXFKdndhdnNIQWp0MjcwUzlCbVdYVkJKZ0RLdENtMnotT1FEYlZWUS1wWjNxeVNiUi1EYVdWdk02QjBwNGp0MGo4aGFGcWxxYW5ib9IB2gFBVV95cUxQNUI4NEtXMGxQNjd2Y1BKZ2lUTEVVZWFldkF5dEJ5ZENJTUc3TTB4bEF4bjZjRzZLSm56RXpURjFRSXlIWmRzbUkxc0M5blNyOTl3OHJORVNzTjBmT1gwUmVGbW5hV2xXVGVTWHZzSndITXRUM0xtQ19VWFNlYU1vY0dXc0g0eEZ1S211REMxVWlpVUN5TGZtWGhxdWR4OXRZVDlLMnRGN0FGTDg0bXU0UHJxN1VLS3ZqSktxTURYTXFsSkV4eVlyNVBneGJ3QS1BYmM1ZS0xZWh6QQ?oc=5",
      "fuente": "Infobae",
      "dominio": "infobae.com",
-     "hora": "16:40",
+     "hora": "21:00",
      "fecha": "2026-12-31"
     },
     {
-     "titulo": "Trump no descansa en Año Nuevo: Subirá a 35% los aranceles a autos y autopartes fabricados en Canadá",
-     "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOOE5NaU4xNWRWNHFHN3g2TjZKTXA1dGoxNVQwdEZnNzRsN3lMR1Y4ZUg1cUY0WHVIa0JtRVFzQVpiMURZQXctUF9raFVNWHZTUERGcjlvV3NKaU5OZ0pXYWtFaEoxZkloWTNYek5YMFEtOXdCeWZoQ1pob3l1T3lRR0YzUXdZMHNKVWllX0h5MUg1ZnZBMkRud0E0X0pQcDNfMFdlT3luaDdvQ2p6R19BM19GazVzenlidXpraFFZQWp6NG9wWEFRU0JLRHZWYlZDRmV3QVBKemowNU15ZnVGMGhB?oc=5",
-     "fuente": "El Financiero",
-     "dominio": "elfinanciero.com.mx",
-     "hora": "16:26",
+     "titulo": "Canadá prepara respuesta comercial a Trump tras aumento de aranceles a autos",
+     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONE9QeHRRRHFPYzFtQTNtZmlnTHRPeXRGOEZVc2EzcTQxaGtRekdpN0pJVHNjbjhoWGgzNkRuMXRpQzFRcmhkWnliZlBneEQyOXVFQ1lMQTNqbU1YRGJ5Z2JwajN4U1A1NTQyeThrcld4eE91ODlLdWdkVHM1dVdZU1ZfMnVtc2MxRTZuc3hUTTBPUmU2ci1JMjlB0gGaAUFVX3lxTE1GM3g1dmFUR0ZTRUpmQnFxV3VBS3cwZmgzZm5GT2sxSGZjMlZFZThPb0Z0bEtjLXFsQUd0bHJLOGtxNU5xaXRZcGVqcUZIYTZSRkM4MnpndTk1bWVfQk5IRnRNRzlpam1QdHUtbGQtd2NRd05FVHVMZHhCR0dHS1FYLVFRel9HbEx3MjMtR01ya2VxX2tSblY0Y0E?oc=5",
+     "fuente": "Milenio",
+     "dominio": "milenio.com",
+     "hora": "19:32",
+     "fecha": "2026-12-31"
+    },
+    {
+     "titulo": "Aranceles adicionales de EU sobre automóviles canadienses aumentarán de 25 a 35%",
+     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOWmdUUHVZSDAtZV9VUmlhRDI4NmhZUVVVLThYNHpGd203blNhUHNrVkwwYS1RN2dSQklhbDl4cndiZWd0cHh4elBZX205US03RWpsb1hIMWxfazlVRUV0Z2xDQVJBWnVJY29FbkwtZHFDUm5yTXY5MnNBMldUVmFkenJ2UnJFS2Z2c2NkXzhhM3VScC1vVXpvTnBXUmlIaExYNUx1dVlGRERZVG5GbDdrU09DZTZMWmNKZEpXSkJzblZ6MGFqNHl3cnlR0gHPAUFVX3lxTE9oQ1hXY0FFV3FvMUZoRk1hYzU1TUNtLVBTd1JETEk5NkVZLUpvbXhiMWNrRGplLWpmeENMUWxGZDU5ZXp2d1VEMC0zSTBoOG9GUW9CdVV2VTF1ejVGOTgyOTg0SnBJdExBR1B1NG5OSlRnZjVlYWJjbDRfR1pYOWVmYk40c2xsODI1M0piTUFuYlVVZy1DX0k1TlNDUTVuVjE4cUhoczBpS1RFZUdLZzVPQ3U1Y1F3blhuMXJhWVo0LXdLMWk2MXpwdG1CdndLMA?oc=5",
+     "fuente": "El Economista",
+     "dominio": "eleconomista.com.mx",
+     "hora": "18:53",
+     "fecha": "2026-12-31"
+    },
+    {
+     "titulo": "Trump ofrecerá descuentos en aranceles a automotrices que inviertan en EU en 2027",
+     "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNSjJpYzFsTENvVTJIZmI0Rm9fdnJEc1phREJlaWdhLWFldE9acWhuUGZXa3VRWEJpRUthZUNibTdFZVp0dUtoTG9BNV9yWTAyZjhyNFdHX2puTXJXdmZGd3paZWx0RkExd0ppdV9NRk5HVTRPa01CM1BlbHpoYVByMTZtRVZyS19YR3p0dzhIdUloYVdzWGtkU1R6YVlLNHdfSUlj0gGjAUFVX3lxTE41X0gtVmdtN0oyajVDM2JCRElvTWRtWEJVcHpUT1RwSFlqWWFpYjZqNmFvbW9HVHE2WXF4dGgxUjNqZklHcERGcmdlbWNSQmRNYkFPWnFDcTNvdjkzcWJBSzR2S2NsRkxxalA2Ym5hSDBQSGhNSzhvSUNLcHg4dlkta2M1QlZYYktOQlpkcjVpbTJjMUlUdklETzlSbE5GdURkQzg?oc=5",
+     "fuente": "Milenio",
+     "dominio": "milenio.com",
+     "hora": "18:39",
      "fecha": "2026-12-31"
     },
     {
@@ -218,14 +227,6 @@
      "fuente": "Expansión",
      "dominio": "expansion.mx",
      "hora": "16:13",
-     "fecha": "2026-12-31"
-    },
-    {
-     "titulo": "Trump impone arancel de 15% a las importaciones de cobre refinado",
-     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVjlMZXJBTEJFSlRXbGtWRGctb2NBeGtCTUpLTFFpcldBSmdSSjlwQXVpQzN0MS05SmowMDJ5bEtXbkZrYXRtN2xaSmlVall1TUVZSUd4eHdrM1RqSUpySjMtd2o4aGMxQ3ZQMHBDMWZZcjZLejRrN0E4WEl5Z3Btc2dlSVA0UFdoX1p3REYzUVh1TlBOTW5pMkNGdnNoaS1YR1E3R3BiSWhQbFJYckRTMGZsRGd1aUkzRXBpZzNyclBvWmY3RGp1NmtLTk40NV9oT3fSAeYBQVVfeXFMUE5HaEVyaGgzRTgwRmtvT0tZR0U2UFA3eGpWdlhxcU5xTXpxb1RNeXplSmJTZm1USWR4X2FUNzA1QW5KQXZra19sRU9SNjRZay1kZnpaR09UM2M5VWNxck5JNmZaTkpTUDVqZy1LT3VHMmFIb3pCaGNWWjgzVk9rR1FUd0hfVFVhZDMzTnJrSFlidVk2Z19aLXhxa2tHYlNnNGo2WW9XY0ZibUlNejhnSVJ1c0g0OEJ6XzNKX19QNWhIbHhBNmxzb0RhRmZzRW96azJCSXNobFZ5WG1LOV9ieTM1cllSYmc?oc=5",
-     "fuente": "El Universal",
-     "dominio": "eluniversal.com.mx",
-     "hora": "13:01",
      "fecha": "2026-12-31"
     }
    ]
@@ -301,10 +302,10 @@
   }
  ],
  "traduccion": {
-  "ok": 7,
-  "puerta_descartes": 12,
+  "ok": 1,
+  "puerta_descartes": 14,
   "errores": 0,
-  "desde_cache": 12,
+  "desde_cache": 15,
   "tope_por_corrida": 40
  },
  "cache_traducciones": {
@@ -326,16 +327,47 @@
   "we still have an inflation problem and therefore a fed problem in 27 says ed yar": "Todavía tenemos un problema de inflación y, por lo tanto, un problema de la Reserva Federal en el 27, dice Ed Yardeni",
   "traders expect three fed rate hikes by june as inflation risks rise by reuters": "Los operadores esperan tres subidas de tipos de la Fed para junio a medida que aumentan los riesgos de inflación Por Reuters",
   "warren buffetts down escalator warning is back at 38 inflation": "La advertencia de Warren Buffett de \"bajar escaleras mecánicas\" vuelve a situar una inflación del 3,8%",
-  "trump to hit canadian cars with 35 tariff in escalation of trade war": "Trump impondrá aranceles del 35% a los automóviles canadienses en una escalada de la guerra comercial"
+  "trump to hit canadian cars with 35 tariff in escalation of trade war": "Trump impondrá aranceles del 35% a los automóviles canadienses en una escalada de la guerra comercial",
+  "how the global economy powered right through a historic oil shock": "Cómo se impulsó la economía mundial a través de una crisis petrolera histórica"
  },
  "rechazadas_relevancia": [
   {
-   "titulo": "Trump designa a Lee Zeldin como embajador interino de EU ante la ONU",
+   "titulo": "Trump dice que en Cuba \"todas las opciones están abiertas\" y los Castro se irán",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Donald Trump promulgó una ley de seguridad aérea tras el choque que dejó 67 muertos en Washington",
+   "titulo": "Donald Trump espera que la familia Castro deje Cuba",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Trump desempolva antigua ley para perseguir a los simpatizantes de Cuba en Estados Unidos",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Donal Trump invoca ley para perseguir a simpatizantes del gobierno de Cuba en EE.UU.",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Donald Trump firma Ley de Control Comunista contra Cuba en EU",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Trump va por \"comunistas\" en EU ligados a Cuba",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Comisión aprueba la renovación de un campo de golf de Trump en Washington en una reunión de última hora antes del Año Nuevo",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Trump designa a Lee Zeldin como embajador interino de EU ante la ONU",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -345,17 +377,12 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump nombra a Lee Zeldin embajador interino de EU ante la ONU",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "México debe formar parte del Escudo de las Américas de Trump: 'Alito' Moreno",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Por qué Trump ha prohibido la venta de coches chinos en EE.UU. hasta 2042",
+   "titulo": "Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -375,22 +402,12 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Proyectos de Trump podrían aprobarse en reunión de última hora en Nochevieja, antes de que demócratas controlen el Congreso",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "Irán amenaza con una guerra “dolorosa” en Medio Oriente mientras Trump contempla nuevos ataques",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
    "titulo": "Trump firma ley de seguridad aérea tras choque de aeronaves en 2025",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Con una firma, Trump le cierra las puertas de EU a los autos chinos hasta 2042 y desata un nuevo choque con Pekín",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -400,17 +417,7 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Las guerras de Trump y Putin, y la disputa por el poder mundial",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "Los demócratas van contra Trump desde el Congreso: investigarán a su familia y buscarán frenar sus decisiones militares",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Trump firma una ley para prohibir los automóviles chinos al menos hasta 2042",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -430,22 +437,47 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump firmó la ley que prohíbe los autos chinos en Estados Unidos por al menos 15 años",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "Trump signs legislation to ban Chinese cars through at least 2042",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump habló con Putin y tiene la \"firme impresión\" de que quiere poner fin a la guerra en Ucrania",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+   "titulo": "Artesanos de Pasto parodiaron a personajes políticos durante el tradicional desfile de Años Viejos: De la Espriella, Petro, Trump y Navarro Wolf se robaron el ‘show’",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Trump confirmó que recibió una alerta de Israel por posibles ataques con drones cubanos contra su residencia en Mar-a-Lago",
+   "titulo": "Venezuela: Delcy Rodríguez omite a Maduro y a Cuba en su mensaje de fin de año",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La Habana recibe el año nuevo entre militares en las calles y una cena de fin de año que muchas familias no pueden costear",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Dictan un año de prisión preventiva contra 16 sospechosos de integrar una red criminal de extracción ilegal de oro en Costa Rica",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Alerta en Ecuador por El Niño: las autoridades preparan la evacuación de más de 157.000 habitantes",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "El régimen de Cuba militarizó La Habana y desplegó vehículos blindados en zonas residenciales de altos funcionarios",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Zhengzhou, ciudad de oportunidades abierta al mundo: de ciudad del interior de China a nodo de conexión global",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -455,17 +487,17 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Los ácidos posteos del arquero de Palmeiras contra la elección de Leandro Paredes como mejor jugador de América",
+   "titulo": "Precio del euro hoy en Panamá: cotización de cierre del 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "La broma de Franco Colapinto tras recorrer más de 200 kilómetros en cinco horas en bicicleta",
+   "titulo": "Dólar hoy en Panamá: cotización de cierre del 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Fiestas y conciertos de Año Nuevo 2027 en Lima: horarios, artistas y dónde comprar entradas para despedir el 2026",
+   "titulo": "Qué hacer para proteger a los perros del ruido de la pólvora en fin de año",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -475,7 +507,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "El emotivo balance de Julián Álvarez en 2026: del tesoro que guarda de Messi a cómo lo cambió ser padre",
+   "titulo": "America’s Fight With Canada Has a Surprise Winner: China",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -500,17 +532,17 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Los chistes de Nikki Glaser para Taylor Swift y Tom Cruise en los Globos de Oro tienen una condición",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "Dólar termina el 2026 con fuerte alza en Colombia: este es el valor de la TRM en la apertura de las opéraciones este jueves 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
    "titulo": "El mundo sigue sin escuchar a los cubanos",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Cavallo reapareció tras su duro cruce con Milei y lanzó una advertencia al Gobierno: crédito, cepo y el desafío para 2027",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -525,17 +557,27 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Edwin van der Sar terminó su viaje por Argentina con la visita a un ícono turístico y pasará Fin de Año en otro país de Sudamérica",
+   "titulo": "La coalición para Yemen liderada por Arabia Saudí acusa a los hutíes de colocar minas navales en el mar Rojo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Demandan a Andrea Bocelli por un robo de más de 500 mil dólares en su villa de la Toscana",
+   "titulo": "La velada amenaza de Xi Jinping a Taiwán en su mensaje de Año Nuevo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "America’s Fight With Canada Has a Surprise Winner: China",
+   "titulo": "Xi califica de \"histórica\" la cumbre a tres bandas con Trump y Putin en Shenzhen de noviembre",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Why has the US banned Chinese cars?",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La coalición liderada por Riad retira 26 minas colocadas por los hutíes en el mar Rojo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -555,12 +597,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Xi califica de \"histórica\" la cumbre a tres bandas con Trump y Putin en Shenzhen de noviembre",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "La decisión de Neymar y su pareja Bruna Biancardi en las fiestas de Fin de Año tras la trágica muerte del arquero del Santos Diógenes",
+   "titulo": "La operación militar en La Habana y el mapa del poder cubano: los nombres que Washington evalúa para un eventual relevo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -570,7 +607,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Esa tristeza de fin de año",
+   "titulo": "Liberan al opositor cubano Manuel Cuesta Morúa tras 57 horas detenido",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -580,17 +617,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Plan 110: cómo los planes secretos de Teherán y un error crítico remodelaron la situación de la guerra en Irán",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "Xi dice que China alcanzó principales metas del año y prevé un crecimiento cercano al 4.6%",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "In Memoriam 2026: el homenaje a 200 figuras del espectáculo, la cultura y el periodismo que dijeron adiós este año",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -601,6 +628,16 @@
   },
   {
    "titulo": "Bruno Mars supera a The Weeknd con un récord histórico en las listas de Billboard",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Precio del euro hoy en Panamá : cotización de apertura del 31 de diciembre",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Precio del dólar hoy en Panamá: cotización de apertura del 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -625,17 +662,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Receta de torta helada sin horno de vainillas, crema y duraznos, rápida y fácil",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "Leandro Paredes fue elegido como el mejor jugador de América en 2026: en qué posición quedó Lionel Messi",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Un estudio en adultos mayores de Japón encontró una relación entre las bacterias intestinales y el rendimiento cognitivo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -650,12 +677,12 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Año Nuevo 2027: cuáles son los primeros países en recibirlo y cuáles los últimos",
+   "titulo": "La remota Isla Navidad, en Kiribati, el primer lugar en dar la bienvenida a 2027",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "La remota Isla Navidad, en Kiribati, el primer lugar en dar la bienvenida a 2027",
+   "titulo": "Pamela Franco confiesa que se quedó sin ahorros tras terminar con Christian Domínguez: “No tenía ni 10 céntimos”",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -680,17 +707,17 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
+   "titulo": "Los 5 artistas masculinos que dominaron la música latina en 2026, según un ranking internacional",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
    "titulo": "Buenos Aires dentro de las 10 ciudades más amigables del mundo para visitar en 2027",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
    "titulo": "Del desierto al entretenimiento: cómo Las Vegas se convirtió en uno de los principales destinos turísticos",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Cómo el yoga y la respiración consciente pueden ayudar a reducir el estrés: las recomendaciones de un experto para principiantes",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -740,6 +767,11 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
+   "titulo": "Los tres refuerzos con los que uno de los equipos de Messi busca revolucionar su ataque: “Tira de la chequera”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "De Bad Bunny y BTS al GTA VI, los momentos y personajes que marcaron la cultura pop en 2026",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -760,12 +792,7 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "El emotivo balance de Julián Álvarez en 2026: del tesoro que guarda de Messi a cómo lo cambió ser padre",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Más allá de los títulos: conoce las postales imborrables del deporte durante 2026",
+   "titulo": "Las películas más esperadas de 2027: cuándo se estrenan 'Narnia: el sobrino del mago', 'Shrek 5' y 'Avengers: Secret Wars'",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -795,6 +822,46 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Declaran ilegal captura de los 13 jóvenes detenidos en la Universidad Nacional, tras ingreso de la Undmo: juez ordenó su libertad",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Mariana Muzlera nombró a su hijo pero no a Tini en su balance de fin de año: la fulminante respuesta de la cantante",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Elon Musk lidera la construcción del edificio más grande del mundo: dónde estará y para qué se usará",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Jack Black revela por qué Kate Winslet podría no querer compartir otra película con él",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "León XIV llamó a recibir 2027 siguiendo el ejemplo de la Virgen María: “Seamos tejedores de esperanza”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Alerta en Ecuador por El Niño: las autoridades preparan la evacuación de más de 157.000 habitantes",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Los tres refuerzos con los que uno de los equipos de Messi busca revolucionar su ataque: “Tira de la chequera”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Chile deportó en 10 meses el doble de extranjeros irregulares que durante todo el gobierno de Boric",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Santiago Gimenez, dentro del Top 100 en la historia de Eredivisie",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -805,7 +872,37 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Giro sorpresivo en el futuro de Franco Mastantuono: la lesión que podría abrirle la puerta del Real Madrid",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "El abuelo de Guadalupe Lucero irá a juicio por abuso sexual y exhibiciones obscenas contra dos niñas",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Borrón y cuenta nueva: cómo transformar el arrepentimiento en un impulso para cambiar en 2027, según la psicología",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Linet Puente despide entre lágrimas a importante miembro de su familia: “No esperaba encontrarte tan mal”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Tres muertos y miles de evacuados en Uruguay por un fuerte temporal que provocó inundaciones y destrozos",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Receta de merengue italiano, rápida y fácil",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Dramático pedido de la esposa de Germán Giuliani, preso en Venezuela: “No podemos esperar una tragedia”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -820,6 +917,11 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "A partir de mañana, entra en vigencia un cambio clave para el sector económico que más dólares genera",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "¿Te tocará el Dr. Doom? Lanzan a la venta Rosca de Reyes inspirada en la película de Avengers: Doomsday para celebrar el Día de Reyes 2027",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -830,12 +932,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Argentina 2-1 Inglaterra, el hito de 2026 que ya es parte de la historia nacional",
+   "titulo": "Comunicaciones FC oficializa la vinculación de Kevin Ramírez",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Los ácidos posteos del arquero de Palmeiras contra la elección de Leandro Paredes como mejor jugador de América",
+   "titulo": "Argentina 2-1 Inglaterra, el hito de 2026 que ya es parte de la historia nacional",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -845,7 +947,27 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "La broma de Franco Colapinto tras recorrer más de 200 kilómetros en cinco horas en bicicleta",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Medios internacionales resaltaron supuesta salida de Alexis de Montreal",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "El emotivo balance de Julián Álvarez en 2026: del tesoro que guarda de Messi a cómo lo cambió ser padre",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Las películas más esperadas de 2027: cuándo se estrenan 'Narnia: el sobrino del mago', 'Shrek 5' y 'Avengers: Secret Wars'",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Quién es Murilo Tartaglia, el empresario brasileño que tendría un affaire con Pampita en Punta del Este",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -860,12 +982,17 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "La estrella internacional que decidió volver a Sudamérica tras 18 años y 16 títulos",
+   "titulo": "Gustavo Petro pidió movilización popular en su mensaje de Año Nuevo: “En 2027 volverán la democracia y la vida a Colombia”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Más allá de los títulos: conoce las postales imborrables del deporte durante 2026",
+   "titulo": "Inflación 2026: qué pasó con los precios en diciembre, cómo cerró el año y el factor que puede complicar la baja",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "La estrella internacional que decidió volver a Sudamérica tras 18 años y 16 títulos",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -881,6 +1008,16 @@
   },
   {
    "titulo": "La Roma avanza por Alejandro Garnacho: contra quiénes compite y los detalles de la negociación",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "5 platos dulces y frescos para servir en la mesa de Año Nuevo, rápidos y fáciles de preparar",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Mauricio Larriera y el desafío de dirigir a Barcelona: \"Hace 6 años que no sale campeón y eso es demasiado tiempo para un gigante\"",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -910,11 +1047,6 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Edwin van der Sar terminó su viaje por Argentina con la visita a un ícono turístico y pasará Fin de Año en otro país de Sudamérica",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
    "titulo": "“¿A dónde vas tan elegante, Leo?“: Messi eligió la camiseta de un club argentino para entrenarse durante sus vacaciones",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -936,11 +1068,6 @@
   },
   {
    "titulo": "Manchester United quiere al delantero Vlahovic del Besiktas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Corea del Sur cerrará el 2026 sin adopciones internacionales por primera vez en más de siete décadas",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -975,11 +1102,6 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "James Cameron ganó la parte federal de la demanda por el rostro de Neytiri en “Avatar”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
    "titulo": "La dictadura cubana liberó al líder opositor Manuel Cuesta Morúa, que había sido arrestado tras la operación militar de EEUU",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -995,12 +1117,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Emma Heming Willis celebra 19 años junto a Bruce Willis en medio de su batalla contra la demencia",
+   "titulo": "La reina Máxima, de paseo por José Ignacio: su look informal en verde oliva",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Real Madrid: Courtois estará de baja tres semanas por una lesión",
+   "titulo": "Emma Heming Willis celebra 19 años junto a Bruce Willis en medio de su batalla contra la demencia",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1015,12 +1137,17 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Rosa María Payá trazó la hoja de ruta para una eventual transición política en Cuba: “El cambio podría ocurrir en 24 horas”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Ranking: Los 10 eventos deportivos que marcaron el 2026",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Al menos once turistas quedaron atrapados en una caverna de Siberia tras un derrumbe",
+   "titulo": "Los 10 trofeos que marcaron el futbol internacional en 2026",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1035,12 +1162,22 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Un estudio en adultos mayores de Japón encontró una relación entre las bacterias intestinales y el rendimiento cognitivo",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Airbnb, hoteles y alquileres: cómo revisar si hay cámaras ocultas en la habitación",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Ascendió a 21 el número de muertos al estallar una fábrica de explosivos en Serbia: investigan si Rusia estuvo detrás",
+   "titulo": "Año Nuevo: cómo funcionarán bancos, comercios y transporte este 31 de diciembre y el 1° de enero",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1060,12 +1197,27 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Llega a Prime Video una de las películas más alabadas del año: la más nominada a los Spirit Awards con el ganador de dos Oscar Mahershala Ali",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "A horas del Año Nuevo, Irán eleva la tensión con Estados Unidos e Israel: “Tenemos las armas cargadas”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "La Embajada de Estados Unidos en Cuba renovó la alerta de seguridad y pidió a sus ciudadanos que consideren abandonar la isla",
+   "titulo": "7 rituales y costumbres para recibir Año Nuevo",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Los 5 artistas masculinos que dominaron la música latina en 2026, según un ranking internacional",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Cuál es el hábito matutino que una endocrinóloga recomienda para mejorar la salud ósea",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1090,6 +1242,46 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Declaran ilegal captura de los 13 jóvenes detenidos en la Universidad Nacional, tras ingreso de la Undmo: juez ordenó su libertad",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Mariana Muzlera nombró a su hijo pero no a Tini en su balance de fin de año: la fulminante respuesta de la cantante",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Elon Musk lidera la construcción del edificio más grande del mundo: dónde estará y para qué se usará",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Jack Black revela por qué Kate Winslet podría no querer compartir otra película con él",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "León XIV llamó a recibir 2027 siguiendo el ejemplo de la Virgen María: “Seamos tejedores de esperanza”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Alerta en Ecuador por El Niño: las autoridades preparan la evacuación de más de 157.000 habitantes",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Los tres refuerzos con los que uno de los equipos de Messi busca revolucionar su ataque: “Tira de la chequera”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Chile deportó en 10 meses el doble de extranjeros irregulares que durante todo el gobierno de Boric",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Santiago Gimenez, dentro del Top 100 en la historia de Eredivisie",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -1100,7 +1292,37 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Giro sorpresivo en el futuro de Franco Mastantuono: la lesión que podría abrirle la puerta del Real Madrid",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "El abuelo de Guadalupe Lucero irá a juicio por abuso sexual y exhibiciones obscenas contra dos niñas",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Borrón y cuenta nueva: cómo transformar el arrepentimiento en un impulso para cambiar en 2027, según la psicología",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Linet Puente despide entre lágrimas a importante miembro de su familia: “No esperaba encontrarte tan mal”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Tres muertos y miles de evacuados en Uruguay por un fuerte temporal que provocó inundaciones y destrozos",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Receta de merengue italiano, rápida y fácil",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Dramático pedido de la esposa de Germán Giuliani, preso en Venezuela: “No podemos esperar una tragedia”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1115,6 +1337,11 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "A partir de mañana, entra en vigencia un cambio clave para el sector económico que más dólares genera",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "¿Te tocará el Dr. Doom? Lanzan a la venta Rosca de Reyes inspirada en la película de Avengers: Doomsday para celebrar el Día de Reyes 2027",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -1125,12 +1352,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Argentina 2-1 Inglaterra, el hito de 2026 que ya es parte de la historia nacional",
+   "titulo": "Comunicaciones FC oficializa la vinculación de Kevin Ramírez",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Los ácidos posteos del arquero de Palmeiras contra la elección de Leandro Paredes como mejor jugador de América",
+   "titulo": "Argentina 2-1 Inglaterra, el hito de 2026 que ya es parte de la historia nacional",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1140,7 +1367,27 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "La broma de Franco Colapinto tras recorrer más de 200 kilómetros en cinco horas en bicicleta",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Medios internacionales resaltaron supuesta salida de Alexis de Montreal",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "El emotivo balance de Julián Álvarez en 2026: del tesoro que guarda de Messi a cómo lo cambió ser padre",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Las películas más esperadas de 2027: cuándo se estrenan 'Narnia: el sobrino del mago', 'Shrek 5' y 'Avengers: Secret Wars'",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Quién es Murilo Tartaglia, el empresario brasileño que tendría un affaire con Pampita en Punta del Este",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1155,12 +1402,17 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "La estrella internacional que decidió volver a Sudamérica tras 18 años y 16 títulos",
+   "titulo": "Gustavo Petro pidió movilización popular en su mensaje de Año Nuevo: “En 2027 volverán la democracia y la vida a Colombia”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Más allá de los títulos: conoce las postales imborrables del deporte durante 2026",
+   "titulo": "Inflación 2026: qué pasó con los precios en diciembre, cómo cerró el año y el factor que puede complicar la baja",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "La estrella internacional que decidió volver a Sudamérica tras 18 años y 16 títulos",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1176,6 +1428,16 @@
   },
   {
    "titulo": "La Roma avanza por Alejandro Garnacho: contra quiénes compite y los detalles de la negociación",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "5 platos dulces y frescos para servir en la mesa de Año Nuevo, rápidos y fáciles de preparar",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Mauricio Larriera y el desafío de dirigir a Barcelona: \"Hace 6 años que no sale campeón y eso es demasiado tiempo para un gigante\"",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1205,11 +1467,6 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Edwin van der Sar terminó su viaje por Argentina con la visita a un ícono turístico y pasará Fin de Año en otro país de Sudamérica",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
    "titulo": "“¿A dónde vas tan elegante, Leo?“: Messi eligió la camiseta de un club argentino para entrenarse durante sus vacaciones",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -1231,11 +1488,6 @@
   },
   {
    "titulo": "Manchester United quiere al delantero Vlahovic del Besiktas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Corea del Sur cerrará el 2026 sin adopciones internacionales por primera vez en más de siete décadas",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1270,11 +1522,6 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "James Cameron ganó la parte federal de la demanda por el rostro de Neytiri en “Avatar”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
    "titulo": "La dictadura cubana liberó al líder opositor Manuel Cuesta Morúa, que había sido arrestado tras la operación militar de EEUU",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -1290,12 +1537,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Emma Heming Willis celebra 19 años junto a Bruce Willis en medio de su batalla contra la demencia",
+   "titulo": "La reina Máxima, de paseo por José Ignacio: su look informal en verde oliva",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Real Madrid: Courtois estará de baja tres semanas por una lesión",
+   "titulo": "Emma Heming Willis celebra 19 años junto a Bruce Willis en medio de su batalla contra la demencia",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1310,12 +1557,17 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Rosa María Payá trazó la hoja de ruta para una eventual transición política en Cuba: “El cambio podría ocurrir en 24 horas”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Ranking: Los 10 eventos deportivos que marcaron el 2026",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Al menos once turistas quedaron atrapados en una caverna de Siberia tras un derrumbe",
+   "titulo": "Los 10 trofeos que marcaron el futbol internacional en 2026",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1330,12 +1582,22 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Un estudio en adultos mayores de Japón encontró una relación entre las bacterias intestinales y el rendimiento cognitivo",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Airbnb, hoteles y alquileres: cómo revisar si hay cámaras ocultas en la habitación",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Ascendió a 21 el número de muertos al estallar una fábrica de explosivos en Serbia: investigan si Rusia estuvo detrás",
+   "titulo": "Año Nuevo: cómo funcionarán bancos, comercios y transporte este 31 de diciembre y el 1° de enero",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1355,12 +1617,27 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Llega a Prime Video una de las películas más alabadas del año: la más nominada a los Spirit Awards con el ganador de dos Oscar Mahershala Ali",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "A horas del Año Nuevo, Irán eleva la tensión con Estados Unidos e Israel: “Tenemos las armas cargadas”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "La Embajada de Estados Unidos en Cuba renovó la alerta de seguridad y pidió a sus ciudadanos que consideren abandonar la isla",
+   "titulo": "7 rituales y costumbres para recibir Año Nuevo",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Los 5 artistas masculinos que dominaron la música latina en 2026, según un ranking internacional",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Cuál es el hábito matutino que una endocrinóloga recomienda para mejorar la salud ósea",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1385,12 +1662,42 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Trump designa a Lee Zeldin como embajador interino de EU ante la ONU",
+   "titulo": "Trump dice que en Cuba \"todas las opciones están abiertas\" y los Castro se irán",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Donald Trump promulgó una ley de seguridad aérea tras el choque que dejó 67 muertos en Washington",
+   "titulo": "Donald Trump espera que la familia Castro deje Cuba",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Trump desempolva antigua ley para perseguir a los simpatizantes de Cuba en Estados Unidos",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Donal Trump invoca ley para perseguir a simpatizantes del gobierno de Cuba en EE.UU.",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Donald Trump firma Ley de Control Comunista contra Cuba en EU",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Trump va por \"comunistas\" en EU ligados a Cuba",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Comisión aprueba la renovación de un campo de golf de Trump en Washington en una reunión de última hora antes del Año Nuevo",
+   "tema": "politica",
+   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+  },
+  {
+   "titulo": "Trump designa a Lee Zeldin como embajador interino de EU ante la ONU",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -1400,17 +1707,12 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump nombra a Lee Zeldin embajador interino de EU ante la ONU",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "México debe formar parte del Escudo de las Américas de Trump: 'Alito' Moreno",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Por qué Trump ha prohibido la venta de coches chinos en EE.UU. hasta 2042",
+   "titulo": "Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -1430,11 +1732,6 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Proyectos de Trump podrían aprobarse en reunión de última hora en Nochevieja, antes de que demócratas controlen el Congreso",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "Irán amenaza con una guerra “dolorosa” en Medio Oriente mientras Trump contempla nuevos ataques",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
@@ -1445,22 +1742,7 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Con una firma, Trump le cierra las puertas de EU a los autos chinos hasta 2042 y desata un nuevo choque con Pekín",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Las guerras de Trump y Putin, y la disputa por el poder mundial",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "Los demócratas van contra Trump desde el Congreso: investigarán a su familia y buscarán frenar sus decisiones militares",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
-   "titulo": "Trump firma una ley para prohibir los automóviles chinos al menos hasta 2042",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
@@ -1480,22 +1762,47 @@
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump firmó la ley que prohíbe los autos chinos en Estados Unidos por al menos 15 años",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
-  },
-  {
    "titulo": "Trump signs legislation to ban Chinese cars through at least 2042",
    "tema": "politica",
    "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
   },
   {
-   "titulo": "Trump habló con Putin y tiene la \"firme impresión\" de que quiere poner fin a la guerra en Ucrania",
-   "tema": "politica",
-   "motivo": "política sin impacto económico o de mercado en el titular (gossip/diplomacia sin ángulo de negocio)"
+   "titulo": "Artesanos de Pasto parodiaron a personajes políticos durante el tradicional desfile de Años Viejos: De la Espriella, Petro, Trump y Navarro Wolf se robaron el ‘show’",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Trump confirmó que recibió una alerta de Israel por posibles ataques con drones cubanos contra su residencia en Mar-a-Lago",
+   "titulo": "Venezuela: Delcy Rodríguez omite a Maduro y a Cuba en su mensaje de fin de año",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La Habana recibe el año nuevo entre militares en las calles y una cena de fin de año que muchas familias no pueden costear",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Dictan un año de prisión preventiva contra 16 sospechosos de integrar una red criminal de extracción ilegal de oro en Costa Rica",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Alerta en Ecuador por El Niño: las autoridades preparan la evacuación de más de 157.000 habitantes",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "El régimen de Cuba militarizó La Habana y desplegó vehículos blindados en zonas residenciales de altos funcionarios",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Zhengzhou, ciudad de oportunidades abierta al mundo: de ciudad del interior de China a nodo de conexión global",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Por qué Trump prohibió la venta de autos chinos en EE.UU. hasta 2042",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1505,12 +1812,17 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "La broma de Franco Colapinto tras recorrer más de 200 kilómetros en cinco horas en bicicleta",
+   "titulo": "Precio del euro hoy en Panamá: cotización de cierre del 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Fiestas y conciertos de Año Nuevo 2027 en Lima: horarios, artistas y dónde comprar entradas para despedir el 2026",
+   "titulo": "Dólar hoy en Panamá: cotización de cierre del 31 de diciembre",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Qué hacer para proteger a los perros del ruido de la pólvora en fin de año",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1520,7 +1832,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "El emotivo balance de Julián Álvarez en 2026: del tesoro que guarda de Messi a cómo lo cambió ser padre",
+   "titulo": "America’s Fight With Canada Has a Surprise Winner: China",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1545,17 +1857,17 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Los chistes de Nikki Glaser para Taylor Swift y Tom Cruise en los Globos de Oro tienen una condición",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "Dólar termina el 2026 con fuerte alza en Colombia: este es el valor de la TRM en la apertura de las opéraciones este jueves 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
    "titulo": "El mundo sigue sin escuchar a los cubanos",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Cavallo reapareció tras su duro cruce con Milei y lanzó una advertencia al Gobierno: crédito, cepo y el desafío para 2027",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1570,17 +1882,27 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Edwin van der Sar terminó su viaje por Argentina con la visita a un ícono turístico y pasará Fin de Año en otro país de Sudamérica",
+   "titulo": "La coalición para Yemen liderada por Arabia Saudí acusa a los hutíes de colocar minas navales en el mar Rojo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Demandan a Andrea Bocelli por un robo de más de 500 mil dólares en su villa de la Toscana",
+   "titulo": "La velada amenaza de Xi Jinping a Taiwán en su mensaje de Año Nuevo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "America’s Fight With Canada Has a Surprise Winner: China",
+   "titulo": "Xi califica de \"histórica\" la cumbre a tres bandas con Trump y Putin en Shenzhen de noviembre",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Why has the US banned Chinese cars?",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "La coalición liderada por Riad retira 26 minas colocadas por los hutíes en el mar Rojo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1600,12 +1922,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Xi califica de \"histórica\" la cumbre a tres bandas con Trump y Putin en Shenzhen de noviembre",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "La decisión de Neymar y su pareja Bruna Biancardi en las fiestas de Fin de Año tras la trágica muerte del arquero del Santos Diógenes",
+   "titulo": "La operación militar en La Habana y el mapa del poder cubano: los nombres que Washington evalúa para un eventual relevo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1615,7 +1932,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Esa tristeza de fin de año",
+   "titulo": "Liberan al opositor cubano Manuel Cuesta Morúa tras 57 horas detenido",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1625,17 +1942,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Plan 110: cómo los planes secretos de Teherán y un error crítico remodelaron la situación de la guerra en Irán",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "Xi dice que China alcanzó principales metas del año y prevé un crecimiento cercano al 4.6%",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "In Memoriam 2026: el homenaje a 200 figuras del espectáculo, la cultura y el periodismo que dijeron adiós este año",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1646,6 +1953,16 @@
   },
   {
    "titulo": "Bruno Mars supera a The Weeknd con un récord histórico en las listas de Billboard",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Precio del euro hoy en Panamá : cotización de apertura del 31 de diciembre",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
+   "titulo": "Precio del dólar hoy en Panamá: cotización de apertura del 31 de diciembre",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1670,17 +1987,7 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Receta de torta helada sin horno de vainillas, crema y duraznos, rápida y fácil",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
    "titulo": "Leandro Paredes fue elegido como el mejor jugador de América en 2026: en qué posición quedó Lionel Messi",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Un estudio en adultos mayores de Japón encontró una relación entre las bacterias intestinales y el rendimiento cognitivo",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1695,12 +2002,12 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "Año Nuevo 2027: cuáles son los primeros países en recibirlo y cuáles los últimos",
+   "titulo": "La remota Isla Navidad, en Kiribati, el primer lugar en dar la bienvenida a 2027",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
-   "titulo": "La remota Isla Navidad, en Kiribati, el primer lugar en dar la bienvenida a 2027",
+   "titulo": "Pamela Franco confiesa que se quedó sin ahorros tras terminar con Christian Domínguez: “No tenía ni 10 céntimos”",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1725,17 +2032,17 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
+   "titulo": "Los 5 artistas masculinos que dominaron la música latina en 2026, según un ranking internacional",
+   "tema": "mundo",
+   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
+  },
+  {
    "titulo": "Buenos Aires dentro de las 10 ciudades más amigables del mundo para visitar en 2027",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
    "titulo": "Del desierto al entretenimiento: cómo Las Vegas se convirtió en uno de los principales destinos turísticos",
-   "tema": "mundo",
-   "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
-  },
-  {
-   "titulo": "Cómo el yoga y la respiración consciente pueden ayudar a reducir el estrés: las recomendaciones de un experto para principiantes",
    "tema": "mundo",
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
@@ -1785,6 +2092,46 @@
    "motivo": "mundo sin ángulo de negocio, mercados o impacto económico en el titular (fuera de la línea del blog)"
   },
   {
+   "titulo": "Declaran ilegal captura de los 13 jóvenes detenidos en la Universidad Nacional, tras ingreso de la Undmo: juez ordenó su libertad",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Mariana Muzlera nombró a su hijo pero no a Tini en su balance de fin de año: la fulminante respuesta de la cantante",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Elon Musk lidera la construcción del edificio más grande del mundo: dónde estará y para qué se usará",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Jack Black revela por qué Kate Winslet podría no querer compartir otra película con él",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "León XIV llamó a recibir 2027 siguiendo el ejemplo de la Virgen María: “Seamos tejedores de esperanza”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Alerta en Ecuador por El Niño: las autoridades preparan la evacuación de más de 157.000 habitantes",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Los tres refuerzos con los que uno de los equipos de Messi busca revolucionar su ataque: “Tira de la chequera”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Chile deportó en 10 meses el doble de extranjeros irregulares que durante todo el gobierno de Boric",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Santiago Gimenez, dentro del Top 100 en la historia de Eredivisie",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -1795,7 +2142,37 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Giro sorpresivo en el futuro de Franco Mastantuono: la lesión que podría abrirle la puerta del Real Madrid",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "El abuelo de Guadalupe Lucero irá a juicio por abuso sexual y exhibiciones obscenas contra dos niñas",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Borrón y cuenta nueva: cómo transformar el arrepentimiento en un impulso para cambiar en 2027, según la psicología",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Linet Puente despide entre lágrimas a importante miembro de su familia: “No esperaba encontrarte tan mal”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Tres muertos y miles de evacuados en Uruguay por un fuerte temporal que provocó inundaciones y destrozos",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Receta de merengue italiano, rápida y fácil",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Dramático pedido de la esposa de Germán Giuliani, preso en Venezuela: “No podemos esperar una tragedia”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1810,6 +2187,11 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "A partir de mañana, entra en vigencia un cambio clave para el sector económico que más dólares genera",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "¿Te tocará el Dr. Doom? Lanzan a la venta Rosca de Reyes inspirada en la película de Avengers: Doomsday para celebrar el Día de Reyes 2027",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -1820,12 +2202,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Argentina 2-1 Inglaterra, el hito de 2026 que ya es parte de la historia nacional",
+   "titulo": "Comunicaciones FC oficializa la vinculación de Kevin Ramírez",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Los ácidos posteos del arquero de Palmeiras contra la elección de Leandro Paredes como mejor jugador de América",
+   "titulo": "Argentina 2-1 Inglaterra, el hito de 2026 que ya es parte de la historia nacional",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1835,7 +2217,27 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "La broma de Franco Colapinto tras recorrer más de 200 kilómetros en cinco horas en bicicleta",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Medios internacionales resaltaron supuesta salida de Alexis de Montreal",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "El emotivo balance de Julián Álvarez en 2026: del tesoro que guarda de Messi a cómo lo cambió ser padre",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Las películas más esperadas de 2027: cuándo se estrenan 'Narnia: el sobrino del mago', 'Shrek 5' y 'Avengers: Secret Wars'",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Quién es Murilo Tartaglia, el empresario brasileño que tendría un affaire con Pampita en Punta del Este",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1850,12 +2252,17 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "La estrella internacional que decidió volver a Sudamérica tras 18 años y 16 títulos",
+   "titulo": "Gustavo Petro pidió movilización popular en su mensaje de Año Nuevo: “En 2027 volverán la democracia y la vida a Colombia”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Más allá de los títulos: conoce las postales imborrables del deporte durante 2026",
+   "titulo": "Inflación 2026: qué pasó con los precios en diciembre, cómo cerró el año y el factor que puede complicar la baja",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "La estrella internacional que decidió volver a Sudamérica tras 18 años y 16 títulos",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1871,6 +2278,16 @@
   },
   {
    "titulo": "La Roma avanza por Alejandro Garnacho: contra quiénes compite y los detalles de la negociación",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "5 platos dulces y frescos para servir en la mesa de Año Nuevo, rápidos y fáciles de preparar",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Mauricio Larriera y el desafío de dirigir a Barcelona: \"Hace 6 años que no sale campeón y eso es demasiado tiempo para un gigante\"",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1900,11 +2317,6 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Edwin van der Sar terminó su viaje por Argentina con la visita a un ícono turístico y pasará Fin de Año en otro país de Sudamérica",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
    "titulo": "“¿A dónde vas tan elegante, Leo?“: Messi eligió la camiseta de un club argentino para entrenarse durante sus vacaciones",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -1926,11 +2338,6 @@
   },
   {
    "titulo": "Manchester United quiere al delantero Vlahovic del Besiktas",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
-   "titulo": "Corea del Sur cerrará el 2026 sin adopciones internacionales por primera vez en más de siete décadas",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -1965,11 +2372,6 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "James Cameron ganó la parte federal de la demanda por el rostro de Neytiri en “Avatar”",
-   "tema": "idolos",
-   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
-  },
-  {
    "titulo": "La dictadura cubana liberó al líder opositor Manuel Cuesta Morúa, que había sido arrestado tras la operación militar de EEUU",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
@@ -1985,12 +2387,12 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Emma Heming Willis celebra 19 años junto a Bruce Willis en medio de su batalla contra la demencia",
+   "titulo": "La reina Máxima, de paseo por José Ignacio: su look informal en verde oliva",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Real Madrid: Courtois estará de baja tres semanas por una lesión",
+   "titulo": "Emma Heming Willis celebra 19 años junto a Bruce Willis en medio de su batalla contra la demencia",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -2005,12 +2407,17 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Rosa María Payá trazó la hoja de ruta para una eventual transición política en Cuba: “El cambio podría ocurrir en 24 horas”",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "Ranking: Los 10 eventos deportivos que marcaron el 2026",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Al menos once turistas quedaron atrapados en una caverna de Siberia tras un derrumbe",
+   "titulo": "Los 10 trofeos que marcaron el futbol internacional en 2026",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -2025,12 +2432,22 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Un estudio en adultos mayores de Japón encontró una relación entre las bacterias intestinales y el rendimiento cognitivo",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Airbnb, hoteles y alquileres: cómo revisar si hay cámaras ocultas en la habitación",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "El 2026 de la Selección Argentina: a las puertas de la gloria y el inicio de una nueva era",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "Ascendió a 21 el número de muertos al estallar una fábrica de explosivos en Serbia: investigan si Rusia estuvo detrás",
+   "titulo": "Año Nuevo: cómo funcionarán bancos, comercios y transporte este 31 de diciembre y el 1° de enero",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
@@ -2050,12 +2467,27 @@
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
+   "titulo": "Llega a Prime Video una de las películas más alabadas del año: la más nominada a los Spirit Awards con el ganador de dos Oscar Mahershala Ali",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
    "titulo": "A horas del Año Nuevo, Irán eleva la tensión con Estados Unidos e Israel: “Tenemos las armas cargadas”",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
   {
-   "titulo": "La Embajada de Estados Unidos en Cuba renovó la alerta de seguridad y pidió a sus ciudadanos que consideren abandonar la isla",
+   "titulo": "7 rituales y costumbres para recibir Año Nuevo",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Los 5 artistas masculinos que dominaron la música latina en 2026, según un ranking internacional",
+   "tema": "idolos",
+   "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
+  },
+  {
+   "titulo": "Cuál es el hábito matutino que una endocrinóloga recomienda para mejorar la salud ósea",
    "tema": "idolos",
    "motivo": "ídolo sin ángulo de negocio (la casa solo lo lleva con ángulo financiero)"
   },
