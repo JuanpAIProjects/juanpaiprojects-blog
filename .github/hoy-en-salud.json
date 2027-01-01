@@ -1,14 +1,14 @@
 {
  "estado": "FALLÓ",
- "sello_temas_hoy": "2027-01-01 06:04 CST",
+ "sello_temas_hoy": "2027-01-01 14:16 CST",
  "fecha_temas_hoy": "2027-01-01",
  "piezas_hoy_por_tema": {
   "ia": 3,
-  "tecnologia": 4,
+  "tecnologia": 5,
   "finanzas": 1,
-  "economia": 2,
-  "politica": 0,
-  "mundo": 2,
+  "economia": 1,
+  "politica": 1,
+  "mundo": 3,
   "idolos": 0,
   "finanzas-personales": 0,
   "motivacion": 0
@@ -17,10 +17,9 @@
   "finanzas",
   "economia",
   "politica",
-  "mundo",
   "idolos",
   "finanzas-personales",
   "motivacion"
  ],
- "recibo": "la fuente respondió pero estos temas no juntaron 3 piezas verificadas de hoy: finanzas, economia, politica, mundo, idolos, finanzas-personales, motivacion (conteo: {'ia': 3, 'tecnologia': 4, 'finanzas': 1, 'economia': 2, 'politica': 0, 'mundo': 2, 'idolos': 0, 'finanzas-personales': 0, 'motivacion': 0}); el Centinela lo levanta como crítico el mismo día"
+ "recibo": "la fuente respondió pero estos temas no juntaron 3 piezas verificadas de hoy: finanzas, economia, politica, idolos, finanzas-personales, motivacion (conteo: {'ia': 3, 'tecnologia': 5, 'finanzas': 1, 'economia': 1, 'politica': 1, 'mundo': 3, 'idolos': 0, 'finanzas-personales': 0, 'motivacion': 0}); el Centinela lo levanta como crítico el mismo día"
 }
