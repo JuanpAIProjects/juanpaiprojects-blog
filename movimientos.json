@@ -1,11 +1,11 @@
 {
  "generado": "2027-01-01",
- "hora": "09:42",
+ "hora": "15:28",
  "sesion": "2026-12-31",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-31",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "10 empresas con noticia verificada del día; 43 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "8 empresas con noticia verificada del día; 63 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
@@ -37,6 +37,34 @@
   },
   {
    "rango": 2,
+   "simbolo": "SNAP",
+   "nombre": "Snap Inc.",
+   "precio": 5.66,
+   "variacion_dia_pct": -4.07,
+   "volumen": 33055900,
+   "volumen_promedio_20d": 27902715,
+   "volumen_relativo": 1.18,
+   "sparkline": [
+    5.85,
+    5.66,
+    5.58,
+    5.9,
+    5.66
+   ],
+   "score": 41.34,
+   "listas": [
+    "most_actives",
+    "day_losers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 4.07% en la sesión, con volumen de 1.2× su promedio de 20 días.",
+    "fuente": "Stocktwits",
+    "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNV203TE9QU240UDBJdEpGMzYtTTZ3RkdRWFo1T3BJS09IUm9aYUJ2S3poYVR2ZWNSWTg2d21IQkR3YTEwWWlMWmFfekZTNHphZS00X0gxSW12UlFXek1BdVgyXzVjMzZSRWlXOEVnekd4NndMX2JyTHZYWE94SWxKU0RuQURPRm42Y042eGc3UzFJVEl5TEJLWUEwbTFEY2EwUDBoRklQMEtWbUVqMmwwem5zdnY3aUFkZ182SGVFczN2QU1CLS0td3ptV0J5QmMxaVBqZ1NMRm5CdVRLNHc?oc=5"
+   },
+   "que_hace": "Snap Inc.: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 3,
    "simbolo": "YOU",
    "nombre": "Clear Secure, Inc.",
    "precio": 55.13,
@@ -63,7 +91,7 @@
    "que_hace": "Clear Secure, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 3,
+   "rango": 4,
    "simbolo": "CRK",
    "nombre": "Comstock Resources, Inc.",
    "precio": 10.5,
@@ -90,88 +118,7 @@
    "que_hace": "Comstock Resources, Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 4,
-   "simbolo": "IREN",
-   "nombre": "IREN Limited",
-   "precio": 12.63,
-   "variacion_dia_pct": -3.14,
-   "volumen": 57452900,
-   "volumen_promedio_20d": 71797955,
-   "volumen_relativo": 0.8,
-   "sparkline": [
-    13.74,
-    13.97,
-    14.12,
-    13.04,
-    12.63
-   ],
-   "score": 36.08,
-   "listas": [
-    "most_actives"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 3.14% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "Stocktwits",
-    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNLU55QlA2ZjlFQlBoWmVfZDVoU2NCN2FMeUJhYTV3RzMwR3ZTTXJobHZnNWtfSlRXWVM5VDl3Z1VobTEzbW1aX2Q0aTg1clJ6NXE5N203RGROamFTdEtFeC1zMXVVUzgxOF9UUFB3Tl9hVmpGVERSSHZnX2dyR0N3RW13YXdSTzZFdDd5a1Z4M283TWlsUEJsSl9PdEVSM2Q4OThNWkJaLXJueks2aFdrOFd2V0hleEQ4NjJqNU8xbjRVSDhJaW1mVFk4Z1U2WU5HX1Nn?oc=5"
-   },
-   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
-  },
-  {
    "rango": 5,
-   "simbolo": "FTAI",
-   "nombre": "FTAI Aviation Ltd.",
-   "precio": 181.34,
-   "variacion_dia_pct": -6.2,
-   "volumen": 1420100,
-   "volumen_promedio_20d": 1280255,
-   "volumen_relativo": 1.11,
-   "sparkline": [
-    200.11,
-    201.28,
-    196.91,
-    193.32,
-    181.34
-   ],
-   "score": 34.35,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 6.20% en la sesión, con volumen de 1.1× su promedio de 20 días.",
-    "fuente": "Yahoo Finance",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNENEb3VTTXl6SVdNZWZnTDhPanA4ZnFlSU9Jcl85QUwxRm1hNXlpdlZJWG1TZDczSXhNVExPNEFHNU03LXBDcUk4OGtxRG13ZWo3MUpTanY4SDF5MTNwWTVHejJGTV9rMFc4NzJoNFRqWEI4d0dKY1R4eUVlTGU1Zm9LR2Z5RG5MVDRjTXB5ckxCbWR6MEE?oc=5"
-   },
-   "que_hace": "FTAI Aviation Ltd.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 6,
-   "simbolo": "LFST",
-   "nombre": "LifeStance Health Group, Inc.",
-   "precio": 14.08,
-   "variacion_dia_pct": -4.54,
-   "volumen": 6704300,
-   "volumen_promedio_20d": 7388920,
-   "volumen_relativo": 0.91,
-   "sparkline": [
-    14.85,
-    14.52,
-    14.7,
-    14.75,
-    14.08
-   ],
-   "score": 33.65,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "LifeStance Health Group (LFST) Looks 52% Overvalued - GuruFocus",
-    "fuente": "GuruFocus",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWTl2RXlZLWdPYVNxQkdKeWNWMTZWOGZWX1lsbVUycjh3RHFWWDhzaVhXWWNrNkRGR0NFajZNbzNFS1hYMzY5WlZ2Tm9sV1EtSVVRcWZ6VFlWcWZKWVhIVnkxZUxVZ1pIUFdDR3lsMzJHdlVKVHRaVmNDNEg1Qkd0YTZRQW5iZHNoNU9ZWXpsc2Q?oc=5"
-   },
-   "que_hace": "LifeStance Health Group, Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 7,
    "simbolo": "ONDS",
    "nombre": "Ondas Inc.",
    "precio": 4.83,
@@ -198,34 +145,7 @@
    "que_hace": "Ondas Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 8,
-   "simbolo": "QBTS",
-   "nombre": "D-Wave Quantum Inc.",
-   "precio": 8.45,
-   "variacion_dia_pct": -4.09,
-   "volumen": 16674300,
-   "volumen_promedio_20d": 21923680,
-   "volumen_relativo": 0.76,
-   "sparkline": [
-    9.18,
-    8.72,
-    8.99,
-    8.81,
-    8.45
-   ],
-   "score": 33.11,
-   "listas": [
-    "day_losers"
-   ],
-   "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 4.09% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "Briefs Finance",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxObm5kdVFfTWliS1RfMXBLUHlRZ0xudUoyZVdwTHREX0h2Rjl0NW9rdF9WUnhaRHZTSGZtcVdPT1QyRUI1YzNEVnlIaXlscldzMTA0NXZ1M0R5eklWbGc5aDRsVk5vVGdiZXc5dnVFeVJVcXhmUUNGWGc5aEVLY2UxcGQyWW1ndmxBeklIU0p1Y2M?oc=5"
-   },
-   "que_hace": "D-Wave Quantum Inc.: empresa que cotiza en bolsa en Estados Unidos."
-  },
-  {
-   "rango": 9,
+   "rango": 6,
    "simbolo": "RIG",
    "nombre": "Transocean Ltd.",
    "precio": 4.71,
@@ -252,7 +172,7 @@
    "que_hace": "Transocean Ltd.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 10,
+   "rango": 7,
    "simbolo": "NIO",
    "nombre": "NIO Inc.",
    "precio": 2.53,
@@ -277,6 +197,33 @@
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNRC10RUZEOGJaeGZlTWVMQTdVRUt6TXpPQklnR05nNWFFcTBtcDIxR2lGVzBDSWM2NUdJX1NTaXFmVkRGemFVUVI5bEFiZGxlUkhqbkpsS3ZTNENrNVd2OFRLaXlPRTFibTRpRzdoODBvLTZqOFEwTW1lNlBOZ1JsSHdpOEpCM2JNOHBrbGdMeENLemtvOEsybl90c29lRWdEVXc?oc=5"
    },
    "que_hace": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado."
+  },
+  {
+   "rango": 8,
+   "simbolo": "GCT",
+   "nombre": "GigaCloud Technology Inc.",
+   "precio": 64.68,
+   "variacion_dia_pct": 4.64,
+   "volumen": 400000,
+   "volumen_promedio_20d": 484165,
+   "volumen_relativo": 0.83,
+   "sparkline": [
+    65.32,
+    63.19,
+    64.3,
+    61.81,
+    64.68
+   ],
+   "score": 24.21,
+   "listas": [
+    "day_gainers"
+   ],
+   "por_que_hoy": {
+    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.64% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQURPU09WR0ZuLWQwTjAzYUt0NW54dVR4QmhYMzJNSGItNjhKZ1BuNkgyMEczSUJETWtlWjZoSWpBaF81XzZrY3ZzTEF5bUh1T1lMQXY2RXR5c3g0X0d0eEJWRHAtRWF6MnA2eHVJMkFRaF9odHhsbnlqY0EzX1ctLTBtR2pObjFsTGQyUmhPb2o3eEVOSDZlVE9oSS0yN1pqNG5Bak93YzNsQWNKTmEyX2lOaTRGZERuU1Y2aXd1cTU0eWFKMzlVWGdIT2U3OUMyRWhVcdIB2gFBVV95cUxPa0FPY2UyVmZmbW5tSU9DTnJSZGVLNjJSM2Z5bjhQVlR2aGtMZXJPaVNSalRHSXVEeXo3RlIxSTBPRGI3LUVfeXYxNTFuYS1lN0ZURFZwa0pxZ0J3ZXZMZ1FpN1ZqZVIxbENTXzRsVEljcVdOS0EyRVM1WjN1ZGpMeE5jSjYwN0RpdTlLZWJpc3kwd3dRbmNlbnU4eUZYMFAzZDZGbmc1LU9vclVCR1RsRWlMZFVEeVNCb3dodkp3ZHJCVkhxblNwVDBYcTMteDZ4SDhhOGpHTTlPZw?oc=5"
+   },
+   "que_hace": "GigaCloud Technology Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
