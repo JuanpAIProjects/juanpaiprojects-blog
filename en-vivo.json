@@ -1,19 +1,9 @@
 {
  "version": "1",
- "fecha": "2026-12-31",
- "generado": "2026-12-31 21:05",
+ "fecha": "2027-01-01",
+ "generado": "2027-01-01 05:44",
  "zona": "America/Mexico_City",
- "ahora": {
-  "hora": "11:30",
-  "titulo": "El año cierra a la baja: el S&P 500 llega a la última sesión de 2026 en 7,331.44, +7.1% en el año y con tres sesiones seguidas en rojo",
-  "texto": "El S&P 500 llega a la última sesión de 2026 en 7,331.44: +7.1% en el año y tres sesiones seguidas en rojo; el acta de la Fed, la ventana de Santa Claus y las dos fechas de enero.",
-  "url": "posts/2026-12-31-cierre-ano.html",
-  "tipo": "post",
-  "audio": "assets/audio/2026-12-31-cierre-ano.mp3",
-  "video": "assets/video/2026-12-31-cierre-ano.mp4",
-  "videoCover": "assets/video/2026-12-31-cierre-ano-cover.jpg",
-  "tema": "Economía y mercados"
- },
+ "ahora": null,
  "sigue": [
   {
    "id": "previa",
@@ -22,8 +12,7 @@
    "titulo_en": "The Preview",
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
-   "estado": "publicado",
-   "url": "posts/2026-12-31-la-previa.html"
+   "estado": "proximo"
   },
   {
    "id": "post",
@@ -32,15 +21,6 @@
    "titulo_en": "The post of the day",
    "detalle": "La historia principal del día, a fondo.",
    "detalle_en": "The day's main story, in depth.",
-   "estado": "proximo"
-  },
-  {
-   "id": "lemas",
-   "hora": "11:30",
-   "titulo": "Tus lemas, en serio",
-   "titulo_en": "Your mottos, seriously",
-   "detalle": "Un lema de la casa, con su matemática y su acción.",
-   "detalle_en": "One house motto, with its math and its action.",
    "estado": "proximo"
   },
   {
@@ -53,151 +33,87 @@
    "estado": "proximo"
   }
  ],
- "ya_salio": [
-  {
-   "hora": "06:40",
-   "titulo": "Antes de la apertura: el petróleo sube 6% porque EE. UU. sopesa nuevos ataques contra Irán",
-   "texto": "El petróleo subió 6% tras el reporte de que EE. UU. sopesa nuevos ataques contra Irán (Reuters); el desempleo semanal sale hoy a las 8:30 ET con consenso de 190,000, y el termómetro de enero marca Polymarket 89.5% (Kalshi sin lectura hoy).",
-   "url": "posts/2026-12-31-la-previa.html",
-   "tipo": "post",
-   "audio": "assets/audio/2026-12-31-la-previa.mp3",
-   "serie": "Antes de la apertura",
-   "tema": "Economía y mercados"
-  },
-  {
-   "hora": "06:40",
-   "titulo": "El reto de hoy: la ganancia se divide entre lo que pusiste",
-   "texto": "El acertijo diario al cierre de La nota del día: compras algo en $80 y lo vendes en $100; ¿qué porcentaje ganaste sobre lo que pagaste?",
-   "url": "/nota-del-dia",
-   "tipo": "reto"
-  },
-  {
-   "hora": "11:30",
-   "titulo": "El año cierra a la baja: el S&P 500 llega a la última sesión de 2026 en 7,331.44, +7.1% en el año y con tres sesiones seguidas en rojo",
-   "texto": "El S&P 500 llega a la última sesión de 2026 en 7,331.44: +7.1% en el año y tres sesiones seguidas en rojo; el acta de la Fed, la ventana de Santa Claus y las dos fechas de enero.",
-   "url": "posts/2026-12-31-cierre-ano.html",
-   "tipo": "post",
-   "audio": "assets/audio/2026-12-31-cierre-ano.mp3",
-   "video": "assets/video/2026-12-31-cierre-ano.mp4",
-   "videoCover": "assets/video/2026-12-31-cierre-ano-cover.jpg",
-   "tema": "Economía y mercados"
-  }
- ],
+ "ya_salio": [],
  "sellos": [
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 21:04",
+   "sello": "hoy, 05:43",
    "url": "/#hoy-en"
   },
   {
    "superficie": "Termómetros",
    "superficie_en": "Thermometers",
-   "sello": "hoy, 06:40",
+   "sello": "31 dic, 06:40",
    "url": "/#termometros"
   },
   {
    "superficie": "Mercados hoy",
    "superficie_en": "Markets today",
-   "sello": "hoy, 12:45",
+   "sello": "hoy, 03:33",
    "url": "/#mercados"
   },
   {
    "superficie": "Mi Radar",
    "superficie_en": "My Radar",
-   "sello": "hoy, 17:39",
+   "sello": "hoy, 00:59",
    "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
-   "sello": "hoy, 11:30",
+   "sello": "31 dic, 11:30",
    "url": "/#novedades"
   },
   {
    "superficie": "El reto",
    "superficie_en": "The challenge",
-   "sello": "hoy, 06:40",
+   "sello": "31 dic, 06:40",
    "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
-   "hora": "20:00",
-   "titulo": "Cómo se impulsó la economía mundial a través de una crisis petrolera histórica",
-   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQdHlmV05PNFVab0kxWXBPaU1nbXItcXF3OEhCQktZYmZDb2xwMVAxNlVOczFfcy1CN0M0eTllTTNIRkhVRC16OXVjWGd4UzFjblJ2Q2REZTNQcl82Yk1jUUNObHVhemx4TUJWVFA4Sk9STmEzLUJKVFAzdEJKcVZ5Q2FGXy1Lczczandfem1uVWlBS2FBU1BucVFBeVdvR3lSTEd3SUNWMHhTc29kWVl1YUdDWFg?oc=5",
-   "fuente": "Hoy en… · WSJ",
-   "fuente_en": "Today in… · WSJ"
-  },
-  {
-   "hora": "19:32",
-   "titulo": "Canadá prepara respuesta comercial a Trump tras aumento de aranceles a autos",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxONE9QeHRRRHFPYzFtQTNtZmlnTHRPeXRGOEZVc2EzcTQxaGtRekdpN0pJVHNjbjhoWGgzNkRuMXRpQzFRcmhkWnliZlBneEQyOXVFQ1lMQTNqbU1YRGJ5Z2JwajN4U1A1NTQyeThrcld4eE91ODlLdWdkVHM1dVdZU1ZfMnVtc2MxRTZuc3hUTTBPUmU2ci1JMjlB0gGaAUFVX3lxTE1GM3g1dmFUR0ZTRUpmQnFxV3VBS3cwZmgzZm5GT2sxSGZjMlZFZThPb0Z0bEtjLXFsQUd0bHJLOGtxNU5xaXRZcGVqcUZIYTZSRkM4MnpndTk1bWVfQk5IRnRNRzlpam1QdHUtbGQtd2NRd05FVHVMZHhCR0dHS1FYLVFRel9HbEx3MjMtR01ya2VxX2tSblY0Y0E?oc=5",
-   "fuente": "Hoy en… · Milenio",
-   "fuente_en": "Today in… · Milenio"
-  },
-  {
-   "hora": "19:28",
-   "titulo": "Cómo usar Starlink para mandar felicitaciones y mensajes de Año Nuevo",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRmczQ2ljWXUxbkNaVnBwQlVUQ2RCNEZTTXNoVUZSV29PVWJobjRzLUhqUEE5cEc1V00yZ2tBWkdPTE1BdzR6aEF1WEIwMjRZejZXLWtVbURfdUhLTVVtbWtFTThhY0o0ODNMb0JDaW0xdzJ1aTh5QVpTVWhaQl8tY3JiY0NSdk1SQzdqYXd3N2M2LWc4b3dfVjBOVGZoaHFHcm9fd1oyeTZ1cUxUZGJmONIBywFBVV95cUxQSjh0VG5ORW4xMi1ZQkNXYk84blRZaUF1NXpwRDhWekhVSDRTMjdtcmlQWHRzX2JBRi1RNlI5YnRRbFpjc3A2SVdhcnVJdWd3dVZYLTRZX0U4UVM1YzdaTUlOeVRlS19nTXJOTVFicEw4OXZwaG5iampkbTFXZUxZQVZZd243S1ZNQ2FITElibTFZbTJxcU5xam1MXzhhRlBUWGNOV3pHNGZxOEUyV0tZX1N6a0dXYVpvNkZWY2s1VFVOUkptaTBQR1NuNA?oc=5",
+   "hora": "05:16",
+   "titulo": "Precio del dólar hoy en Chile: cotización de apertura del 1 de enero",
+   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYmZGSEJRblEyN1ItbzZ6d0UwSkdseVVlcloxUzNidFNqX3JKcnhweTNWbE9zNkNncU8zMzRVRUxPU1lONGdmRmU1emZjU0N1d0lmQl9NVWFGT2ZYZWpvdk1pQ1p3eFhHaHhPMjVNSTUzRWlsS1RIYXlTWXhFRV9JVmZPcThQR01lbTdVV1UyQ1Q3NDRoZUVPU0NqeWxSbk1Wa2ItdUFpbXBIMk9uYk4yVjFn0gHMAUFVX3lxTFBuclh3bVptbU9MYkpoaHUtNnM4QWkxRGpIYlU3VkNfOWNjaXhBOHpSVy00Q25NM1pzd0dvaDFyOXlhb3FyeERpeEZpU3FZbDFtdWt3M3F1VzFlR2Q5MVFZeEZVLU1lRTlpNXhfZi1FbDBMZUQyMTJmbjVXdmd1LWM4blpKRjVsVGpUYjRIeE9ESHVfOE51bFFyTlEwdUk3MmZyVWp4QTVJeGFvanVrT3VibGJseXJlYlhWMkFmdG5TZkZ1UFN6Sng3OFFXWA?oc=5",
    "fuente": "Hoy en… · Infobae",
    "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "18:22",
-   "titulo": "La carrera de la IA llega al espacio: Nvidia y Starcloud avanzan con proyecto de 88 mil satélites",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQUmN0SFlZcFlaR0RWOHNUX2ZJbFdNZXhWdk00eTFhdHVLeGFRUnQ3Y3FfYVgwenBOQXZkN1VaQmdhVTU5Uml2YkxMU3ZIZ1pQdVdkNTZOWVNCTUtRWGZjZy1NVDdQZEJOeWQwR3RBekpnSTBJY2RpQm4wMjRGLWtycWFBWVNTMkd5eUpMTW5aT3RFTTc3NFBJTUVIQmlmT2hodmdiM19EODdoNWppQ1RaVVg4TENSbVY4MHBvSU1Ici1TMktTLTFXZGxETXNUa3R4dlk0czFrMXZUT0ItbHUw?oc=5",
-   "fuente": "Hoy en… · El Financiero",
-   "fuente_en": "Today in… · El Financiero"
+   "hora": "05:00",
+   "titulo": "OpenAI, Anthropic, Google, Meta y otras empresas de IA estarán reguladas por la Ley RAISE de Nueva York, que entrará en vigor el 1 de enero.",
+   "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
+   "fuente": "Hoy en… · CNBC",
+   "fuente_en": "Today in… · CNBC"
   },
   {
-   "hora": "17:17",
-   "titulo": "Mercados financieros cierran un turbulento 2026 con el bitcoin como gran perdedor",
-   "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNQ1NYMUVISmNjUTBRMEMtWUlHUVF2SUJhYWxjaHFFVnRBOGdUWllLNzFCeVd4dGdna1pEbFlXUHpqVUEwLUNlbDRDdnJOOHAxNGV1V2dUeHA0YmtwOE9JVlBRQlRXMzk1N0tHTzNwMzhQM2FEeWQza1hLdEhHamd2ZHdyam1wbFFTdVpSTExjdHNvUVVKQmVuUXNPVmx5Y05aUXVzYTE5MFQtR3NpVkktUXg2Z1ZrZVc5bnU4MFMyYUd2aW96RDFz0gHMAUFVX3lxTE1PRVNYbDdnNjR6OUdJOU55TmhaeGRuVkpqUjdueFloWGFPeFdVRi1NZWpPa3NNRVI1dXgxaERXV1dkaXNTNXF6U2h1U09PTDdqWm90Ml9FMW1ndFBQLTlBLUYtcTB4M3FJa3JJYTk5SFZFRjhCb2R2SlJveERhX2NiTjhtV1lTR3Ywd1RQUEcyUU05OTNCX1NYRXVMek14aDFsbG5xcGFvMG1CRVNLdGhvTGJ5aXVhOTBRbWtsdUNwNklSbUdfMDQ1RGZKNQ?oc=5",
-   "fuente": "Hoy en… · El Economista",
-   "fuente_en": "Today in… · El Economista"
-  },
-  {
-   "hora": "14:35",
-   "titulo": "El Santos le pagará todo el contrato del arquero Diógenes a su esposa: el debate sobre su sueldo y el seguro",
-   "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOcHBVWUtJNzZmei00UTNNOHNXSUlyVHM5T1gtektWN3g4LW5icHZOLUlBb2xEMTY3WVBoRUJOWl8wNWxnZTJ4S2MwRk9aVjJpTThtMUhyTmx0XzJGbGFFMHRkQlJzcE92OS11WVhaN00zSEdVdmtHc0dLaWExd1Nxdk53N0t4dG5jdnBkTHFXTjRWSG1ucjgwSnZtYlItNnpmdm5SQUJQQzJ1QzJYUkVITFVHOE9keTdXM2cxSjlobHBPNlF6OWNQRWl4MHZiSGc4TEFhSTc5aDZ2TkVLV1BuZFEtb2FIZ0HSAYICQVVfeXFMTVE5VTlGRVNvRUxCVzRYdjB0dV8tb2trcmJaNE5pNzl0ZFFKTUNjNVBWd0ZaLXBLUFdNVjV4WTU4NnFscmNqODZMTDllWnpDYk9BQW40VW40Mk1lUUlDak9NUUptMzJjRW1zTGtLV3pJVWdUMWNmSmkyUExUU0pFQUdDTkdyc3VIUnUzVUMtTTZfMndNTkdHZzZFN0NsTG0xSE5neWpXZWp2dEdKNzVmcHloOGR3YkFuU2JVVEhyUVhjNXAwWm9SYVdzQkRERGhia0NGc0tMekJ3U0JrVEZFYjZKdmhCdjVaVVBzcmt5MlJQN2J2RmlOQS04dUtXaGlZV09n?oc=5",
-   "fuente": "Hoy en… · Infobae",
-   "fuente_en": "Today in… · Infobae"
-  },
-  {
-   "hora": "12:45",
-   "titulo": "Mercados: S&P 500 −0.4% · Nasdaq −0.6% · Dow Jones −0.2%",
+   "hora": "03:33",
+   "titulo": "Mercados: S&P 500 −0.9% · Nasdaq −1.0% · Dow Jones −0.9%",
    "url": "/#mercados-hoy",
    "fuente": "Mercados",
    "fuente_en": "Markets"
   },
   {
-   "hora": "11:30",
-   "titulo": "El año cierra a la baja: el S&P 500 llega a la última sesión de 2026 en 7,331.44, +7.1% en el año y con tres sesiones seguidas en rojo",
-   "url": "posts/2026-12-31-cierre-ano.html",
-   "fuente": "",
-   "fuente_en": ""
+   "hora": "02:30",
+   "titulo": "CDMX recibe 2027 con música y baile en el Ángel de la Independencia; drones iluminan el cielo",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQUDhrWmdZUW5jeXRWT1BhS2lScFNBaU1tN09KQkg3bzVOS2M3OUFZb2hLcEZtdmMyaGh4MXZGY2VpR2VNUWtSS3p4a2F4TWhoQnpBTDJQZkd4ald1VHMzMjMtOGMwdjEtSVdhS05JWEJOaWRVQzhJTUdVQ01oeHJvUjMyT253UU1qZWloVHRacGd2Um5vTTZsRVUtQXZyb01JenRwalpWYTdDdXc0LUFra2ZsNFU2OElMUXY3LW5WUGliN29pSVptYUZPQjlkMTFKVXBn?oc=5",
+   "fuente": "Hoy en… · El Universal",
+   "fuente_en": "Today in… · El Universal"
   },
   {
-   "hora": "06:55",
-   "titulo": "Xi dice que China logra los principales objetivos económicos del año y espera un crecimiento de alrededor del 4,6%",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUWZtNlV1eHgtcUhneGxSdzRmNnRnRkNGdHZKUjMwUGUzU2lKMHFWLXMwdFRvZWN3cEpsMm5nREhyVklGcmd2dHFYcGhBSWFBenktMGNxQnlWV213M1M3YkY1SzJ1bVNCMmNiUE11TG1pOTBka3NyN0xMVUp2SFF5U3paR08xcXl6STBYdnhpamJ4ZzZSeThDZHZueWNUVUlCazVtOHZmaDEzaVZNUjM5UTJRZGJfanRhOUlZMw?oc=5",
-   "fuente": "Hoy en… · Reuters",
-   "fuente_en": "Today in… · Reuters"
+   "hora": "01:00",
+   "titulo": "El experto que predijo la crisis financiera de 2008 plantea sus predicciones para 2027: la principal amenaza económica de España dependería del clima",
+   "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQQk5YaldJY0x4d3lKRmtuSlRiN3hvMEhoeG5LT0w4STFpVGtmUXNpVzVERkhRTmR2N3Fpb01uNkNNTHo1ZFA4cUdOa2xzdUlRRFZqbV80VlR3RWNtSlg3aFktS0N0MGNMOE0tNjRUUXI3aDdkRzEtdjBRWWpFUWxocEpsaVVvcWw0cVNadTNSUUI0TDhLTUR0R20xbVR3d1VlZm9STUtaWUhZUDN0b2pBZUdlclRoS1ZUMWxyVHZRNmdVNm1oSGtFTnoxYy04YmRWTFpxS0t1VUJWV1JlTGxaX1dZZnpJUGRNY28zbmNEUjRuN1NzRGtjdi1Hd3V2Wm5Qbk9sMEdpNGdXVHpJYVFSdEdoX0tjU0dmaGVr0gG2AkFVX3lxTFBzRFc0S2hPV3lsQTFYQkYtU2xReVNSa3dIQVZWZlhwWGFoMTRGOFlMT0FBcXotSDJ5aUdmYi0taGlSem9TeXpLSWhJa0NZZDFLc08zMG1wLTM0M18zRlBUT180bndvVjdJeXQxaU04bW52Q1dsZjUyanp5QzdKOUxpVkZEMkVwUFVDTGozQTFxLTJiQThBcWhqS3pDcVVEb1l6OEVQcGZ1U0hRMW90dFJvdXlac3lkc0hiMWxyWXg1S25tazlDZElUVWVWVlplcXo2alJ0WTdldUQxVVQtRzhTZEJNamNCTVU0WWNVSDUzWXRuWFFrLWJxdTNLOFZmS1NXQkNOTjlDdFVEWG5Gbm9uMjVOZk9UbUZWeWd1WldYdzh4U3VtdVRqNFFGYjRYU2prb1psMGc?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "06:40",
-   "titulo": "Antes de la apertura: el petróleo sube 6% porque EE. UU. sopesa nuevos ataques contra Irán",
-   "url": "posts/2026-12-31-la-previa.html",
-   "fuente": "",
-   "fuente_en": ""
-  },
-  {
-   "hora": "06:40",
-   "titulo": "El reto de hoy: la ganancia se divide entre lo que pusiste",
-   "url": "/nota-del-dia",
-   "fuente": "",
-   "fuente_en": ""
+   "hora": "00:59",
+   "titulo": "Wall Street cierra 2026 en positivo en un año marcado por la guerra y la IA",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPLS0zaHpzMGFXa2tSdm1pWGsxSjhTMHJINGhkLXp4UWVUTVZ1NV9TdWJHc1dlNkVLQVY4Q3BWbHNYaTgxQkVwamc4clhOUVpNTW5NMFNhQms0ODFsdjU1a2tINUFiVGFIeVNHN21QNDJTVmFCa1FYV0NBU05iTlRDTkpTV1hrLW5jb2dqdlpNemlsMUxpVlB0MndUWVNQSGZnU1E?oc=5",
+   "fuente": "Hoy en… · EFE - Agencia de noticias",
+   "fuente_en": "Today in… · EFE - Agencia de noticias"
   }
  ],
  "preguntale": {
