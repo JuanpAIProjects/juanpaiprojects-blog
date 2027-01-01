@@ -18,22 +18,12 @@
   "nombre_en": "Automotive"
  },
  "entidad": null,
- "generado": "2027-01-01 10:45 CST",
+ "generado": "2027-01-01 17:42 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
   "semana": [],
   "mes": [
-   {
-    "titulo": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNTYzalhvam5MSVdTRjdTTUxVOHp0SlhFalJIZmQ1V1hFR2lkQkxFY0hvbGZsS0lZWWVvSzdTUTNId09sOURCQjVCYUFPVi05bXhJTk02VFQ1UGNqamhQN0ZsNXZKMWJZLVZzVzNRbWVaVXNral9PelJaR2Z0djYxb3JrdmlKMEdGamFvUUwxNElXeldUYXpHUlg5TzdRcnlRUTdaMGVRSUduUDNqUmtUVERpZ2NVazF3X3pqZlYzeU9EQmJzYXR2b3dR?oc=5",
-    "fuente": "El Sol de México",
-    "dominio": "oem.com.mx",
-    "fecha": "2026-12-23",
-    "hora": "20:44",
-    "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas El Sol de México",
-    "titulo_en": "Puebla sees a 16.19% drop in exports; the automotive sector accounts for the losses"
-   },
    {
     "titulo": "Tres robos de autopartes en las últimas 24 horas en la capital poblana",
     "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOWDdHNjVidDdGclhubFFUT1RrclVJUFQzckQ4ZG52anNMamFMTjNoaUVPbFhrZ1NsazA5UjlteHo4M2ZDVE9tQWZ6d2Y3a3I4VkY1NHNTWUxpM3ltVzBSNHh2X2xqaTR1djBXTmNjS2plOTJGUGJOMmozYjFsR0VhSFhUVXM2UkZMZTduUDBUaDZFYzdSblBqb0Q1RVZxM3Z0OVB6dEM0QmxTeW5FOEdra1l1Q1YtcXhrbHc?oc=5",
@@ -41,8 +31,16 @@
     "dominio": "oem.com.mx",
     "fecha": "2026-12-23",
     "hora": "18:02",
-    "bajada": "Tres robos de autopartes en las últimas 24 horas en la capital poblana El Sol de México",
-    "titulo_en": "Three auto part thefts in the last 24 hours in the capital of Puebla"
+    "bajada": "Tres robos de autopartes en las últimas 24 horas en la capital poblana El Sol de México"
+   },
+   {
+    "titulo": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNNTYzalhvam5MSVdTRjdTTUxVOHp0SlhFalJIZmQ1V1hFR2lkQkxFY0hvbGZsS0lZWWVvSzdTUTNId09sOURCQjVCYUFPVi05bXhJTk02VFQ1UGNqamhQN0ZsNXZKMWJZLVZzVzNRbWVaVXNral9PelJaR2Z0djYxb3JrdmlKMEdGamFvUUwxNElXeldUYXpHUlg5TzdRcnlRUTdaMGVRSUduUDNqUmtUVERpZ2NVazF3X3pqZlYzeU9EQmJzYXR2b3dR?oc=5",
+    "fuente": "El Sol de México",
+    "dominio": "oem.com.mx",
+    "fecha": "2026-12-23",
+    "hora": "02:00",
+    "bajada": "Puebla disminuye 16.19% sus exportaciones; rama automotriz concentra las pérdidas El Sol de México"
    },
    {
     "titulo": "Alerta en Audi Puebla: Armadora proyecta nueva planta de 4 mil millones de dólares en Estados Unidos",
@@ -57,7 +55,7 @@
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla (automotriz OR autopartes OR armadora OR planta de autos OR vehículos eléctricos OR automóvil)",
-  "items_leidos": 57,
+  "items_leidos": 59,
   "errores": [],
   "ronda_sitios": 2,
   "minimos": {
@@ -67,6 +65,10 @@
   },
   "edicion": "es-419/MX/MX:es-419",
   "candidatos_industria": [
+   {
+    "dominio": "nmas.com.mx",
+    "piezas": 2
+   },
    {
     "dominio": "meganoticias.mx",
     "piezas": 2
