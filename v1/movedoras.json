@@ -2,7 +2,7 @@
  "version": "v1",
  "conjunto": "movedoras",
  "fuente": "JuanpAI Projects — juanpaiprojects.com",
- "actualizado": "2026-12-31 20:54",
+ "actualizado": "2027-01-01 15:28",
  "licencia": "Uso libre citando la fuente: JuanpAI Projects (juanpaiprojects.com).",
  "datos": {
   "sesion": "2026-12-31",
@@ -10,23 +10,36 @@
   "mercados_cerrados": true,
   "fuente_datos": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
   "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
-  "total": 10,
+  "total": 8,
   "movedoras": [
    {
     "rango": 1,
-    "simbolo": "ERO",
-    "nombre": "Ero Copper Corp.",
-    "precio": 20.19,
-    "variacion_dia_pct": 4.99,
-    "volumen": 2633800,
-    "volumen_relativo": 1.94,
-    "score": 42.33,
-    "por_que": "Un frente legal o una investigación pesó sobre la acción en la sesión. Sube 4.99% en la sesión, con volumen de 1.9× su promedio de 20 días.",
-    "por_que_fuente": "Mining.com",
-    "que_hace": "Ero Copper Corp.: empresa que cotiza en bolsa en Estados Unidos."
+    "simbolo": "CCC",
+    "nombre": "CCC Intelligent Solutions Holdings Inc.",
+    "precio": 7.76,
+    "variacion_dia_pct": 0.26,
+    "volumen": 34834600,
+    "volumen_relativo": 3.43,
+    "score": 51.09,
+    "por_que": "Una operación de compra o fusión de empresas movió la acción. Sube 0.26% en la sesión, con volumen de 3.4× su promedio de 20 días.",
+    "por_que_fuente": "The Globe and Mail",
+    "que_hace": "CCC Intelligent Solutions Holdings Inc.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
     "rango": 2,
+    "simbolo": "SNAP",
+    "nombre": "Snap Inc.",
+    "precio": 5.66,
+    "variacion_dia_pct": -4.07,
+    "volumen": 33055900,
+    "volumen_relativo": 1.18,
+    "score": 41.34,
+    "por_que": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 4.07% en la sesión, con volumen de 1.2× su promedio de 20 días.",
+    "por_que_fuente": "Stocktwits",
+    "que_hace": "Snap Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   },
+   {
+    "rango": 3,
     "simbolo": "YOU",
     "nombre": "Clear Secure, Inc.",
     "precio": 55.13,
@@ -35,11 +48,11 @@
     "volumen_relativo": 1.59,
     "score": 40.77,
     "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 5.34% en la sesión, con volumen de 1.6× su promedio de 20 días.",
-    "por_que_fuente": "The Globe and Mail",
+    "por_que_fuente": "Yahoo Finance",
     "que_hace": "Clear Secure, Inc.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 3,
+    "rango": 4,
     "simbolo": "CRK",
     "nombre": "Comstock Resources, Inc.",
     "precio": 10.5,
@@ -52,33 +65,7 @@
     "que_hace": "Comstock Resources, Inc.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 4,
-    "simbolo": "SCCO",
-    "nombre": "Southern Copper Corporation",
-    "precio": 145.92,
-    "variacion_dia_pct": 4.53,
-    "volumen": 2475600,
-    "volumen_relativo": 1.62,
-    "score": 38.91,
-    "por_que": "Una operación de compra o fusión de empresas movió la acción. Sube 4.53% en la sesión, con volumen de 1.6× su promedio de 20 días.",
-    "por_que_fuente": "GuruFocus",
-    "que_hace": "Southern Copper Corporation: empresa que cotiza en bolsa en Estados Unidos."
-   },
-   {
     "rango": 5,
-    "simbolo": "CARR",
-    "nombre": "Carrier Global Corporation",
-    "precio": 47.41,
-    "variacion_dia_pct": -4.03,
-    "volumen": 9821600,
-    "volumen_relativo": 1.22,
-    "score": 38.19,
-    "por_que": "Una operación de compra o fusión de empresas movió la acción. Cae 4.03% en la sesión, con volumen de 1.2× su promedio de 20 días.",
-    "por_que_fuente": "StockTitan",
-    "que_hace": "Carrier Global Corporation: empresa que cotiza en bolsa en Estados Unidos."
-   },
-   {
-    "rango": 6,
     "simbolo": "ONDS",
     "nombre": "Ondas Inc.",
     "precio": 4.83,
@@ -91,20 +78,7 @@
     "que_hace": "Ondas Inc.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 7,
-    "simbolo": "SNDK",
-    "nombre": "Sandisk Corporation",
-    "precio": 83.77,
-    "variacion_dia_pct": -2.08,
-    "volumen": 68844400,
-    "volumen_relativo": 0.68,
-    "score": 32.75,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Cae 2.08% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "por_que_fuente": "Simply Wall St",
-    "que_hace": "Fabrica memoria flash y discos de estado sólido (SSD) bajo la marca SanDisk."
-   },
-   {
-    "rango": 8,
+    "rango": 6,
     "simbolo": "RIG",
     "nombre": "Transocean Ltd.",
     "precio": 4.71,
@@ -117,30 +91,30 @@
     "que_hace": "Transocean Ltd.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 9,
-    "simbolo": "NVDA",
-    "nombre": "NVIDIA Corporation",
-    "precio": 134.85,
-    "variacion_dia_pct": -1.33,
-    "volumen": 140789800,
-    "volumen_relativo": 0.56,
-    "score": 31.0,
-    "por_que": "Un frente legal o una investigación pesó sobre la acción en la sesión. Cae 1.33% en la sesión, con volumen de 0.6× su promedio de 20 días.",
-    "por_que_fuente": "The Motley Fool",
-    "que_hace": "Diseña los chips (GPU) que entrenan y corren la inteligencia artificial en los centros de datos del mundo."
+    "rango": 7,
+    "simbolo": "NIO",
+    "nombre": "NIO Inc.",
+    "precio": 2.53,
+    "variacion_dia_pct": 1.2,
+    "volumen": 37623900,
+    "volumen_relativo": 0.7,
+    "score": 30.1,
+    "por_que": "Un analista subió su recomendación o su precio objetivo. Sube 1.20% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "por_que_fuente": "Yahoo Finance",
+    "que_hace": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado."
    },
    {
-    "rango": 10,
-    "simbolo": "OAK-PB",
-    "nombre": "Oaktree Capital Group, LLC",
-    "precio": 18.76,
-    "variacion_dia_pct": 3.02,
-    "volumen": 28312,
-    "volumen_relativo": 1.3,
-    "score": 20.44,
-    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 3.02% en la sesión, con volumen de 1.3× su promedio de 20 días.",
-    "por_que_fuente": "Yahoo Finance",
-    "que_hace": "Oaktree Capital Group, LLC: empresa que cotiza en bolsa en Estados Unidos."
+    "rango": 8,
+    "simbolo": "GCT",
+    "nombre": "GigaCloud Technology Inc.",
+    "precio": 64.68,
+    "variacion_dia_pct": 4.64,
+    "volumen": 400000,
+    "volumen_relativo": 0.83,
+    "score": 24.21,
+    "por_que": "Un analista subió su recomendación o su precio objetivo. Sube 4.64% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "por_que_fuente": "Simply Wall St",
+    "que_hace": "GigaCloud Technology Inc.: empresa que cotiza en bolsa en Estados Unidos."
    }
   ]
  }
