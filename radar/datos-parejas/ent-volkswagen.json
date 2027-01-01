@@ -13,7 +13,7 @@
   "nombre_en": "Volkswagen",
   "tipo": "empresa"
  },
- "generado": "2027-01-01 00:59 CST",
+ "generado": "2027-01-01 05:45 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -84,7 +84,7 @@
  },
  "intento": {
   "consulta": "\"Volkswagen\" Puebla",
-  "items_leidos": 17,
+  "items_leidos": 16,
   "errores": [],
   "ronda_sitios": 2,
   "minimos": {
@@ -102,10 +102,6 @@
     "piezas": 4
    },
    {
-    "dominio": "diariocambio.com.mx",
-    "piezas": 3
-   },
-   {
     "dominio": "cincoradio.com.mx",
     "piezas": 3
    },
@@ -115,6 +111,10 @@
    },
    {
     "dominio": "meganoticias.mx",
+    "piezas": 2
+   },
+   {
+    "dominio": "diariocambio.com.mx",
     "piezas": 2
    }
   ]

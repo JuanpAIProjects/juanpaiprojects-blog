@@ -6,7 +6,7 @@
   "tipo": "zona",
   "estado": "Zona"
  },
- "generado": "2027-01-01 00:59 CST",
+ "generado": "2027-01-01 05:45 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -107,7 +107,7 @@
  },
  "intento": {
   "consulta": "\"Sudamérica\" noticias",
-  "items_leidos": 67,
+  "items_leidos": 62,
   "errores": [],
   "ronda_sitios": 1,
   "variantes": 3,
@@ -116,38 +116,74 @@
    "semana": 5,
    "mes": 5
   },
-  "items_en": 9
+  "items_en": 13
  },
  "ventanas_en": {
   "hoy": [
    {
-    "titulo": "Opinion",
-    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE8wMHItV0tkcncyTmZiNllzcFFaNnBkTmlzMFFDQ21OdjhGdDkyc3dSTTE1Z05KeFVSVkY2SzhybG1jbXNZbWVBSW03cGpsbFFXdmxKdi1jcw?oc=5",
-    "fuente": "The Guardian",
-    "dominio": "theguardian.com",
+    "titulo": "Pakistan",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9UOEcyT3RsbDhzajZtMkhpaFRoVlNwSmVuYlluV29Sc0phQzA1ZkhmTlZ6S3Ftc19ncXkyX0k1RGYyQ1Q5d0FoSlhNbzJnWEVmYkl1Q0QwZw?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
     "fecha": "2027-01-01",
-    "hora": "00:00",
-    "bajada": "Opinion The Guardian"
+    "hora": "05:44",
+    "bajada": "Pakistan BBC"
+   },
+   {
+    "titulo": "Volodymyr Zelensky",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1DbU9qOUY3ZkNxaUtkUW5ubjdxWk15SVNOdmZxMmJqRWxxMzR3a3lmcnZmR0tyY1BCTTdDMU90WlU4WnF3MjY3UEswQ3ktMXVjalRSU3lPaw?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2027-01-01",
+    "hora": "05:30",
+    "bajada": "Volodymyr Zelensky BBC"
+   },
+   {
+    "titulo": "History",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE14NGNRZFFEaHl6OHEwZGlPdjkxU0M0YnlBTk1tSnBrUUFNYXp0RmJxSW5iN01ic0x3QUJNUVQ4VGFvRDdGTnY3aUV3RmdDUTNrSDc0elJuZw?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2027-01-01",
+    "hora": "05:29",
+    "bajada": "History BBC"
+   },
+   {
+    "titulo": "Nigeria",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE80bjQtS1dBOWVIbjQ0dE5jVmdIN3pkcFptQktfcXVsdms1NWtwNGg0aG5tRlNLVjJrTTZiTV9hQTVfa0FvVkxvbXJ5cmM3QTVfVmZTc09JNA?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2027-01-01",
+    "hora": "05:09",
+    "bajada": "Nigeria BBC"
+   },
+   {
+    "titulo": "Climate",
+    "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1rOWlEVDN6d085ZmEzWUdoREdlQmYyTmNibjVwVHVTYURDMlpkdkUtYmF0cTB3d3B1YnNBNUJOS3loNUxxcUduYlRvMTJTbkwtMWhGbUR2NA?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2027-01-01",
+    "hora": "05:09",
+    "bajada": "Climate BBC"
    }
   ],
   "semana": [
    {
     "titulo": "‘Godzilla El Niño’ Pummels South America as Global Risks Mount",
     "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNTTdaNlRxdkpHN3F3eWhUa1ZXd3NCSkQ0UFhUc1RjYlp3cktVS2U5QTNTbDA0ajRrekplZlc2UXZlTDFtSXZmUjkwcWlxRURtVWQ0ZHVIOHFBdkVhNzhDcGxycU9CdkVjd0pFcmVTa0lMeGtua3hUQTFPOFRFQlBucjFXdU4xeWkyTlE5Rm1TWEZtRFB2cEZhZmJFeHE0RVNLRHgyTS1yWUhoVmNKYTRrRA?oc=5",
-    "fuente": "Bloomberg.com",
+    "fuente": "Bloomberg",
     "dominio": "bloomberg.com",
     "fecha": "2026-12-31",
     "hora": "04:30",
-    "bajada": "‘Godzilla El Niño’ Pummels South America as Global Risks Mount Bloomberg.com"
+    "bajada": "‘Godzilla El Niño’ Pummels South America as Global Risks Mount Bloomberg"
    },
    {
-    "titulo": "Trump’s ‘Shield of the Americas’: Map Shows Countries on His Side",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOdXFRNTRTMmhWYTY5bTl5UXFxNWpRMG5SOFE1eUNmbDc1d3psYngyQjJSOWZEcVpYTmxjZWRJczI4bGc0N2g1YmF4YlFKN1duY2xBSG5LUVlhcmRJRGFvNGRaM3kyQW5Nc2FvNkhMVFFjMWJxUHVNejk3WUhPLWdzTEp5VEVKOXlpWTFWdnNiWXhpMjhleV8xam0zVQ?oc=5",
-    "fuente": "Newsweek",
-    "dominio": "newsweek.com",
-    "fecha": "2026-12-30",
-    "hora": "06:12",
-    "bajada": "Trump’s ‘Shield of the Americas’: Map Shows Countries on His Side Newsweek"
+    "titulo": "Five South American U21 stars who could transfer in January",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNdnA3UXdaQTVLazRZRlc1bENkdFlnQjNPdzk5bEo3UEdQWkVPeTM4ejBrbkFfX25BMkJ4Y2hsMjlhWnJROXpCX1RVSzFjR1dUaXhkanRuWU41RVdVc1dYc0ZiemsyczAtVGlyQXNnbDNvQzV1NnRFNjhHd1FNN183WS1RMVB1ZmRGUElhQ3FCUVNmY3BZc3pWRnQ1ZFpaUTNOT3cyVg?oc=5",
+    "fuente": "ESPN",
+    "dominio": "espn.com",
+    "fecha": "2026-12-31",
+    "hora": "03:00",
+    "bajada": "Five South American U21 stars who could transfer in January ESPN"
    },
    {
     "titulo": "Young athletes to represent GB at Special Olympics",
@@ -166,7 +202,7 @@
     "fuente": "BBC",
     "dominio": "bbc.com",
     "fecha": "2026-12-24",
-    "hora": "07:07",
+    "hora": "02:00",
     "bajada": "Peru landslide death toll jumps as rescue efforts continue BBC"
    },
    {
@@ -188,15 +224,6 @@
     "bajada": "Ecuador's president says half of U.S.-Ecuador cocaine trade could be stopped with control of 1 port city CBS News"
    },
    {
-    "titulo": "South American drug cartels swamp Africa as US spearheads massive drugs seizures",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM3lIZ0I4WW84UmJnS1VlWjVmdmN0QnFrUU94aWsybE53MUp2Nk9JdUdjUnk5a1BaU1J6cjU2WTZoUV9ub2NwdzRYcU5BLTVTamF6M0hmajhham5IWHBUQzA3NFhWRTEtbVFUenlEUFBmWE4zd0haUVloUS04eUJIWlp4UW03STFHR1RMeWdDWDlRT3N1X0ZwWjE5MldGTEE0c2VsUzZROU1fS0HSAbABQVVfeXFMTnpsZnEyUHJrbmFUV0ZsR1lCZ05ZYXg5UmRNZC04RmhVdHVfSC1ZeHFzS3BjRktYQ3d2Q2w3eDBpZ3F2Z2RZbHR2MUg1dGZDUTkzV1ZqTWRQV19pOXdXak5nUlp2akViOWd4MzFBRVhUOGZ2a1lYRXpPUU9MbE9pWE9uejZYUXotYmFOZHZidkdNU3RvMV9ELWRYWUNZMDV0UHdjeTdZSTJPSFo1c1JwS3E?oc=5",
-    "fuente": "Fox News",
-    "dominio": "foxnews.com",
-    "fecha": "2026-12-11",
-    "hora": "02:00",
-    "bajada": "South American drug cartels swamp Africa as US spearheads massive drugs seizures Fox News"
-   },
-   {
     "titulo": "Ecuador finds crocodiles allegedly used to 'dispose' of gang's victims",
     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JcnhCaE1HQ210VHI2aTV2cmswTWRkUy1RQnNTS0R1UDBDcncyTkxjSklRVGMwSFRSVTdtdmhhN1NIOGJHamNBVkZ0V19TdXd4enJ6bDktd1NlS00?oc=5",
     "fuente": "BBC",
@@ -204,6 +231,15 @@
     "fecha": "2026-12-10",
     "hora": "02:00",
     "bajada": "Ecuador finds crocodiles allegedly used to 'dispose' of gang's victims BBC"
+   },
+   {
+    "titulo": "'I'm awake', says runner injured in Colombia crash",
+    "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5aUlB1ZDljY0lrNTdSQ2t4bXJZME0tWU9MeDhsenlkSFppRFJtdjd2YnJTZFFiVUpLemJ3c0tqdjlLaEZNaGRZLTB1MkJaaE1RZUdoRWszdGZ2STQ?oc=5",
+    "fuente": "BBC",
+    "dominio": "bbc.com",
+    "fecha": "2026-12-09",
+    "hora": "02:00",
+    "bajada": "'I'm awake', says runner injured in Colombia crash BBC"
    }
   ]
  }
