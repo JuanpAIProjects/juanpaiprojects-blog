@@ -1,11 +1,11 @@
 {
- "actualizado": "2027-01-02T12:31:17.957720-06:00",
+ "actualizado": "2027-01-02T13:44:14.579774-06:00",
  "hoy": "2027-01-02",
  "superficies": {
   "en-vivo": {
    "estado": "FALLO",
    "fecha": "2027-01-02",
-   "detalle": "check-en-vivo: FALLA ·  - línea con titular-fragmento (sin verbo): 'El reto de hoy: un aumento de 20%'"
+   "detalle": "check-en-vivo: FALLA ·  - línea con hora futura: 12:46 'Mercados: S&P 500 −0.4% · Nasdaq −0.6% · Dow Jones −0.2%' (generado 12:33) ·  - línea con titular-fragmento (sin verbo): 'El reto de hoy: un aumento de 20%'"
   },
   "hoy-en": {
    "estado": "OK",
@@ -27,8 +27,19 @@
    "detalle": "--estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Hoy entró en vigor la ley RAISE de Nueva York: la IA más pot» (2027-01-01) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: 2026 cerró en rojo y el S&P 500 termin» (2027-01-01) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - seguimientos: hilo abierto sin dato nuevo en más de 7 días: «Veredicto de la ventana de Santa Claus contra la vara 7,378.44» "
   },
   "mi-radar": {
-   "estado": "FALLO",
-   "detalle": "radar-salud vencida: 2027-01-02 09:23 CST (>3 h sin corrida del productor)"
+   "estado": "OK",
+   "parejas": {
+    "activas": 6,
+    "con_hoy": 1,
+    "sin_novedades_hoy": [
+     "puebla::automotriz",
+     "san-pedro-cholula::mineria",
+     "puebla::ent:volkswagen",
+     "ent:volkswagen",
+     "ent:tata"
+    ],
+    "fuentes_sin_rendimiento": []
+   }
   },
   "workflows": {
    "estado": "OK"
@@ -36,15 +47,13 @@
  },
  "fallos": [
   "en-vivo",
-  "frescura-visible",
-  "mi-radar"
+  "frescura-visible"
  ],
  "acciones": [
-  "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)",
-  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
+  "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)"
  ],
  "despachos": {
-  "en-vivo": "2027-01-02T12:31:17.957720-06:00",
+  "en-vivo": "2027-01-02T13:44:14.579774-06:00",
   "hoy-en": "2027-01-02T01:18:18.568688-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
   "mi-radar": "2027-01-02T12:31:17.957720-06:00",
