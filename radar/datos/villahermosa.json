@@ -6,10 +6,31 @@
   "tipo": "ciudad",
   "estado": "Tabasco"
  },
- "generado": "2027-01-02 00:22 CST",
+ "generado": "2027-01-02 06:47 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Así fue Tabasco en 2026",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8yVnJiSE9qUHZHVVFkb2p0QmlNYVdQZ1RMcEZaY2NoMWlHaGNzMXBxUmJPREl0SkdWSmI2ZEtSemlZUk5wTm1DTkNZTWxvSlpQZnUwZWJMV1ZwR2toYV9vVA?oc=5",
+    "fuente": "Tabasco HOY",
+    "dominio": "tabascohoy.com",
+    "fecha": "2027-01-02",
+    "hora": "05:26",
+    "bajada": "Así fue Tabasco en 2026 Tabasco HOY",
+    "titulo_en": "This was Tabasco in 2026"
+   },
+   {
+    "titulo": "Mayoría de niños en la calle en Villahermosa son de Chiapas",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPTEZ5dENQa200VHZrbFVCdUlxMThiaUNKV0NYaTZuRm4xR0daQ2xUaXVUbzVZRURNV1gyRG1JOTEwRTQ1NktiSUxINGJGdGdFcnVZUVpXVVdQNGFrd0pQYUdRQlNfcUk2cGp4SFVvYURHVjFicmp1M0pxbHVjY2FSSTRjX0lSNFBZa1lmbENzdHM?oc=5",
+    "fuente": "Tabasco HOY",
+    "dominio": "tabascohoy.com",
+    "fecha": "2027-01-02",
+    "hora": "05:26",
+    "bajada": "Mayoría de niños en la calle en Villahermosa son de Chiapas Tabasco HOY",
+    "titulo_en": "Most of the children on the street in Villahermosa are from Chiapas"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima en Villahermosa, Tabasco: Sábado 2 de enero con cielo despejado y ambiente templado",
@@ -27,7 +48,7 @@
     "fuente": "Tabasco HOY",
     "dominio": "tabascohoy.com",
     "fecha": "2027-01-01",
-    "hora": "20:06",
+    "hora": "20:09",
     "bajada": "Arranca 2027 con gasolina regular a 23.99 pesos en Villahermosa Tabasco HOY",
     "titulo_en": "2027 starts with regular gasoline at 23.99 pesos in Villahermosa"
    },
@@ -117,12 +138,11 @@
  },
  "intento": {
   "consulta": "\"Villahermosa\" Tabasco",
-  "items_leidos": 98,
+  "items_leidos": 80,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 2,
    "semana": 5,
    "mes": 5
   }

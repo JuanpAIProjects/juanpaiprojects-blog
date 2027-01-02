@@ -6,10 +6,21 @@
   "tipo": "ciudad",
   "estado": "Estado de México"
  },
- "generado": "2027-01-02 00:22 CST",
+ "generado": "2027-01-02 06:47 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "Desaparecen 679 personas en Edomex en 2026",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPOFZGbkhtUmt5Yk1rUEZ1TmQ3eWViQ0N3cWlFZ010VWJ1ZThfUUFlckVDQ1RZOGtNeHd2TDhUT01FZWs4NlFSX3NCVERaTW5GbzBCQlI2WHZMdElBbjV6UXpPTzE1eWo3OFBFRExDb09PZnFaOXZVRER0R2dBS0R6NmZoa2Jzdl9xSTRlNNIBoAFBVV95cUxPRXN2a1NGc2d6TFVDbjVEZ0ttMHpnNmEtTFlVRHlTQjQ0S21QOGF3X213Q3RHc01Kd2tvRVdaRzBDTU13Zzl5ZjN2bnZFZll0eDByU2dpbVlEY3VnZjNOM1lpTXJZbUIzVFlDWDNjbWhkZnRnWWFOUmY4ejE2QUxkWC1UTmZ1QW1hMGNCYVplZE1ROHB4cGtvYXdkZXNFLWg3?oc=5",
+    "fuente": "El Universal",
+    "dominio": "eluniversal.com.mx",
+    "fecha": "2027-01-02",
+    "hora": "02:32",
+    "bajada": "Desaparecen 679 personas en Edomex en 2026 El Universal",
+    "titulo_en": "679 people disappear in Edomex in 2026"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima hoy en Naucalpan de Juárez: pronóstico para este sábado 2 de enero",
@@ -107,12 +118,11 @@
  },
  "intento": {
   "consulta": "\"Naucalpan\" Estado de México",
-  "items_leidos": 32,
+  "items_leidos": 31,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 1,
    "semana": 4,
    "mes": 5
   }

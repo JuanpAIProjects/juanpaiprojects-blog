@@ -19,7 +19,7 @@
   "nombre_en": "Volkswagen",
   "tipo": "empresa"
  },
- "generado": "2027-01-02 00:22 CST",
+ "generado": "2027-01-02 06:47 CST",
  "corrio": true,
  "ventanas": {
   "hoy": [],
@@ -80,7 +80,7 @@
  },
  "intento": {
   "consulta": "\"Puebla\" Puebla \"Volkswagen\"",
-  "items_leidos": 41,
+  "items_leidos": 37,
   "errores": [],
   "ronda_sitios": 2,
   "minimos": {
@@ -92,6 +92,10 @@
   "candidatos_industria": [
    {
     "dominio": "telediario.mx",
+    "piezas": 2
+   },
+   {
+    "dominio": "cincoradio.com.mx",
     "piezas": 2
    }
   ]
