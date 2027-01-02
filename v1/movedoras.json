@@ -2,7 +2,7 @@
  "version": "v1",
  "conjunto": "movedoras",
  "fuente": "JuanpAI Projects — juanpaiprojects.com",
- "actualizado": "2027-01-01 20:46",
+ "actualizado": "2027-01-02 08:21",
  "licencia": "Uso libre citando la fuente: JuanpAI Projects (juanpaiprojects.com).",
  "datos": {
   "sesion": "2026-12-31",
@@ -27,19 +27,6 @@
    },
    {
     "rango": 2,
-    "simbolo": "SNAP",
-    "nombre": "Snap Inc.",
-    "precio": 5.66,
-    "variacion_dia_pct": -4.07,
-    "volumen": 33055900,
-    "volumen_relativo": 1.18,
-    "score": 41.34,
-    "por_que": "Un anuncio de producto o de negocio movió la acción en la sesión. Cae 4.07% en la sesión, con volumen de 1.2× su promedio de 20 días.",
-    "por_que_fuente": "Stocktwits",
-    "que_hace": "Snap Inc.: empresa que cotiza en bolsa en Estados Unidos."
-   },
-   {
-    "rango": 3,
     "simbolo": "YOU",
     "nombre": "Clear Secure, Inc.",
     "precio": 55.13,
@@ -52,7 +39,7 @@
     "que_hace": "Clear Secure, Inc.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 4,
+    "rango": 3,
     "simbolo": "CRK",
     "nombre": "Comstock Resources, Inc.",
     "precio": 10.5,
@@ -63,6 +50,19 @@
     "por_que": "Una operación de compra o fusión de empresas movió la acción. Sube 3.55% en la sesión, con volumen de 1.7× su promedio de 20 días.",
     "por_que_fuente": "GuruFocus",
     "que_hace": "Comstock Resources, Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   },
+   {
+    "rango": 4,
+    "simbolo": "MSTR",
+    "nombre": "Strategy Inc",
+    "precio": 64.1,
+    "variacion_dia_pct": 2.69,
+    "volumen": 41749500,
+    "volumen_relativo": 1.11,
+    "score": 39.14,
+    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 2.69% en la sesión, con volumen de 1.1× su promedio de 20 días.",
+    "por_que_fuente": "TradingView",
+    "que_hace": "Empresa de software convertida en la mayor tesorería corporativa de bitcoin del mundo."
    },
    {
     "rango": 5,
@@ -79,6 +79,19 @@
    },
    {
     "rango": 6,
+    "simbolo": "GRAB",
+    "nombre": "Grab Holdings Limited",
+    "precio": 2.66,
+    "variacion_dia_pct": 1.92,
+    "volumen": 55146800,
+    "volumen_relativo": 0.88,
+    "score": 35.53,
+    "por_que": "Anunció un movimiento de capital (recompra, split o dividendo) que movió la acción. Sube 1.92% en la sesión, con volumen de 0.9× su promedio de 20 días.",
+    "por_que_fuente": "extraETF",
+    "que_hace": "Grab Holdings Limited: empresa que cotiza en bolsa en Estados Unidos."
+   },
+   {
+    "rango": 7,
     "simbolo": "ONDS",
     "nombre": "Ondas Inc.",
     "precio": 4.83,
@@ -89,19 +102,6 @@
     "por_que": "Una operación de compra o fusión de empresas movió la acción. Cae 1.23% en la sesión, con volumen de 0.9× su promedio de 20 días.",
     "por_que_fuente": "StockTitan",
     "que_hace": "Ondas Inc.: empresa que cotiza en bolsa en Estados Unidos."
-   },
-   {
-    "rango": 7,
-    "simbolo": "INTC",
-    "nombre": "Intel Corporation",
-    "precio": 55.52,
-    "variacion_dia_pct": -1.86,
-    "volumen": 57490700,
-    "volumen_relativo": 0.67,
-    "score": 31.69,
-    "por_que": "INTC: Intel Corporation filed SEC Form 8-K: Leadership Update - Quantisnow",
-    "por_que_fuente": "Quantisnow",
-    "que_hace": "Intel Corporation: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
     "rango": 8,
@@ -118,19 +118,6 @@
    },
    {
     "rango": 9,
-    "simbolo": "NIO",
-    "nombre": "NIO Inc.",
-    "precio": 2.53,
-    "variacion_dia_pct": 1.2,
-    "volumen": 37623900,
-    "volumen_relativo": 0.7,
-    "score": 30.1,
-    "por_que": "Un analista subió su recomendación o su precio objetivo. Sube 1.20% en la sesión, con volumen de 0.7× su promedio de 20 días.",
-    "por_que_fuente": "Yahoo Finance",
-    "que_hace": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado."
-   },
-   {
-    "rango": 10,
     "simbolo": "NWL",
     "nombre": "Newell Brands Inc.",
     "precio": 5.32,
@@ -141,6 +128,19 @@
     "por_que": "Un analista subió su recomendación o su precio objetivo. Cae 4.66% en la sesión, con volumen de 0.7× su promedio de 20 días.",
     "por_que_fuente": "Seeking Alpha",
     "que_hace": "Newell Brands Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   },
+   {
+    "rango": 10,
+    "simbolo": "CRWV",
+    "nombre": "CoreWeave, Inc.",
+    "precio": 51.57,
+    "variacion_dia_pct": -4.18,
+    "volumen": 26251600,
+    "volumen_relativo": 0.54,
+    "score": 29.72,
+    "por_que": "Una operación de compra o fusión de empresas movió la acción. Cae 4.18% en la sesión, con volumen de 0.5× su promedio de 20 días.",
+    "por_que_fuente": "Stocktwits",
+    "que_hace": "CoreWeave, Inc.: empresa que cotiza en bolsa en Estados Unidos."
    }
   ]
  }
