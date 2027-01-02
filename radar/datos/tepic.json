@@ -6,10 +6,31 @@
   "tipo": "ciudad",
   "estado": "Nayarit"
  },
- "generado": "2027-01-02 06:47 CST",
+ "generado": "2027-01-02 09:23 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [],
+  "hoy": [
+   {
+    "titulo": "\"No sé dónde está\", reportan desaparición de jugador de 19 años de la Premier League",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOeXRvRGJ4TkFYOW5iOWcyaXpmcTZJSXFvOE50emJFTnJsQ0tGVjhpMmE3LW1NZEYwbnRMb2NLcHpudG1VUXkzenY3aUY0c0RQQkhoSU83bWU5YzFmTndRR2FCcWVaNE1kSjdRbzFfci1OQkU5QkhuQm9Wajhob3REbFhvVzdjVmd6TF9kMmEwcGxFd3hIeUdLLVJDMlg3VE9PbG5CYWJEMXM2TGY3Yjl0UEtoeDFDTlpnbHJTa0UwQ2hjWUhLR1h0WlJ3Q3pmdWZ2Zm1sWTVlVQ?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2027-01-02",
+    "hora": "08:10",
+    "bajada": "\"No sé dónde está\", reportan desaparición de jugador de 19 años de la Premier League El Heraldo de México",
+    "titulo_en": "\"I don't know where he is,\" 19-year-old Premier League player reported missing"
+   },
+   {
+    "titulo": "Vuelos en Tijuana: reporte actualizado a las 06:00 horas",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQalBYd3NBbWFiaTNZUUFSeVpmbEp4MldFX0RIUzVOd0VoeTVCc2h1VGV5ZzhFd1JKMkM5OTUyaVhtQjUzLTk3VzlTRVc3SkY4N1gzY042eWc3RFFMX3hOQ2tkQnpXVjJZQ3VZV1hhdFh3OEIzeVptUUJteE5YVFVibWxIUEZUVnpaR0I3Mmp0WC1XTVlvNDNyY1I5ODRkOVZDd2MxY0dJQlg4QTNXSTktRjAtdUhKUVU?oc=5",
+    "fuente": "El Heraldo de México",
+    "dominio": "heraldodemexico.com.mx",
+    "fecha": "2027-01-02",
+    "hora": "08:00",
+    "bajada": "Vuelos en Tijuana: reporte actualizado a las 06:00 horas El Heraldo de México",
+    "titulo_en": "Flights in Tijuana: report updated at 06:00 hours"
+   }
+  ],
   "semana": [
    {
     "titulo": "Clima en Tepic: Sábado 2 de enero con cielo despejado y temperaturas agradables",
@@ -96,12 +117,11 @@
  },
  "intento": {
   "consulta": "\"Tepic\" Nayarit",
-  "items_leidos": 58,
+  "items_leidos": 56,
   "errores": [],
-  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 0,
+   "hoy": 2,
    "semana": 4,
    "mes": 4
   }
