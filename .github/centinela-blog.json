@@ -1,6 +1,6 @@
 {
- "actualizado": "2027-01-02T18:22:15Z",
- "hora_mx": "2027-01-02 12:22",
+ "actualizado": "2027-01-02T18:30:16Z",
+ "hora_mx": "2027-01-02 12:30",
  "resumen": {
   "criticos": [
    "Hoy en… incompleto: tecnologia con 1/3 piezas de hoy (sello temas-hoy: 2027-01-02)",
@@ -11,9 +11,8 @@
   ],
   "avisos": [
    "ultima-hora.json sin breaking nuevo hace 16 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
-   "Mercados en fin de semana: mercado.json sin sello posterior al último cierre (actualizado 2027-01-01, ultimoCierre ?, mercadosCerrados=False) — no se distingue «cerrado correcto» de «productor muerto»",
    "Sitemap con 2 URL sin archivo",
-   "Enlaces externos muertos: 2 de 40 revisados",
+   "Enlaces externos muertos: 1 de 7 revisados",
    "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
    "seguimientos.json sin actividad hace 8 días"
@@ -29,7 +28,7 @@
    "en-desarrollo.json": "sello 2027-01-02 (0 d)",
    "ig.json": "sin sello legible",
    "macro.json": "sello 2027-01-02 (0 d)",
-   "mercado.json": "sello 2027-01-01 (1 d)",
+   "mercado.json": "sello 2027-01-02 (0 d)",
    "movimientos.json": "sello 2027-01-02 (0 d naturales, 0 de sesion)",
    "previa-hoy.json": "sello 2027-01-02 (0 d)",
    "reto.json": "sello 2027-01-02 (0 d)",
@@ -58,10 +57,10 @@
    }
   },
   "mercado_finde": {
-   "actualizado": "2027-01-01",
-   "ultimoCierre": "",
-   "mercadosCerrados": false,
-   "veredicto": "sin-sello-de-finde"
+   "actualizado": "2027-01-02",
+   "ultimoCierre": "2027-01-01",
+   "mercadosCerrados": true,
+   "veredicto": "cerrado-correcto"
   },
   "rutas_internas": {
    "muertas": [],
@@ -94,12 +93,13 @@
    "referrer": true
   },
   "enlaces_externos": {
-   "revisados": 40,
+   "revisados": 7,
    "muertos": [
-    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403",
-    "https://juanpaiprojects.com/en/juanpanalisis.html → 404"
+    "http://www.toureiffel.paris/themes/custom/tour_eiffel/assets/Fiches/EN/en_04_les_exploits_de_la_tour.pdf → 403"
    ],
-   "alto_por_429": []
+   "alto_por_429": [
+    "https://ig.me/m/juanpaiprojects"
+   ]
   },
   "hoy_en": {
    "ia": 3,
