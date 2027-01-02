@@ -1,14 +1,18 @@
 {
  "version": "1",
  "fecha": "2027-01-02",
- "generado": "2027-01-02 09:43",
+ "generado": "2027-01-02 12:33",
  "zona": "America/Mexico_City",
  "ahora": {
-  "hora": "06:40",
-  "titulo": "El reto de hoy: un aumento de 20%",
-  "texto": "El acertijo diario al cierre de La nota del día: algo cuesta $50 y su precio sube 20%, ¿cuánto cuesta ahora?",
-  "url": "/nota-del-dia",
-  "tipo": "reto"
+  "hora": "11:30",
+  "titulo": "Estados Unidos e Israel atacan Irán y el petróleo vuelve a subir",
+  "texto": "Arabia Saudita interceptó 7 misiles, impactos confirmados en Isfahán y presión al alza sobre el petróleo. Los 3 precios que mirar el lunes: petróleo, vuelos y flete, y tasas.",
+  "url": "posts/2027-01-02-ataques-iran-petroleo.html",
+  "tipo": "post",
+  "audio": "assets/audio/2027-01-02-ataques-iran-petroleo.mp3",
+  "video": "assets/video/2027-01-02-ataques-iran-petroleo.mp4",
+  "videoCover": "assets/video/2027-01-02-ataques-iran-petroleo-cover.jpg",
+  "tema": "Mundo y energía"
  },
  "sigue": [
   {
@@ -57,13 +61,24 @@
    "texto": "El acertijo diario al cierre de La nota del día: algo cuesta $50 y su precio sube 20%, ¿cuánto cuesta ahora?",
    "url": "/nota-del-dia",
    "tipo": "reto"
+  },
+  {
+   "hora": "11:30",
+   "titulo": "Estados Unidos e Israel atacan Irán y el petróleo vuelve a subir",
+   "texto": "Arabia Saudita interceptó 7 misiles, impactos confirmados en Isfahán y presión al alza sobre el petróleo. Los 3 precios que mirar el lunes: petróleo, vuelos y flete, y tasas.",
+   "url": "posts/2027-01-02-ataques-iran-petroleo.html",
+   "tipo": "post",
+   "audio": "assets/audio/2027-01-02-ataques-iran-petroleo.mp3",
+   "video": "assets/video/2027-01-02-ataques-iran-petroleo.mp4",
+   "videoCover": "assets/video/2027-01-02-ataques-iran-petroleo-cover.jpg",
+   "tema": "Mundo y energía"
   }
  ],
  "sellos": [
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 09:41",
+   "sello": "hoy, 12:31",
    "url": "/#hoy-en"
   },
   {
@@ -75,7 +90,7 @@
   {
    "superficie": "Mercados hoy",
    "superficie_en": "Markets today",
-   "sello": "1 ene, 16:59",
+   "sello": "hoy, 12:46",
    "url": "/#mercados"
   },
   {
@@ -87,7 +102,7 @@
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
-   "sello": "hoy, 06:40",
+   "sello": "hoy, 11:30",
    "url": "/#novedades"
   },
   {
@@ -99,39 +114,53 @@
  ],
  "linea": [
   {
-   "hora": "09:22",
-   "titulo": "Precio del dólar hoy sábado 2 de enero en México: así cotiza en la apertura",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVi13ZHZIRGw3SjNtVGN5dlJvWl9UcGxZMGhBWHQyb1dIQktlT0R2cjhnZnZ5VmRfMzZ6bXliX1dkTEJQeVcyMlBYVWZXX29vdGlYWDNTdUgtZTFTdEM4ZllHNEVoRzhFUDdRNVBIQmw4X3pzaHpEZHRibk5vLWFCbkFHRWJwXzJjYUVSdkdpQjN2VEt1R1JKbXdpNlJNY25MbEN6bGlpRy1wSHJyaVBMSm9qYVp5UlRW0gHTAUFVX3lxTE9YNnNTQVlTRWFtZ1JOTmJmeEpBWlFxMEhIT3g2YmhTZXJKSTRqNkpSdGhZZEtRV0pYNk9WalItTFRQS2RYdFd3OEZCQXE0LURQNk1sVlBvMm5IaFBydG1DYW9WYkFtREdUZ09QNnpKazREYmtmY3F1QzVIQ2pUaHB4aXhtUmVMOHZveGZzQW4tRmxtREhSMFVCeGVEY2pfaGZiN0EzajdBbElGdV9IN0Vmd0p3RUZWQl9ZNkdFMkZWOHdIVzJIWXhXMm5yZ0hrdlg2ZXM?oc=5",
+   "hora": "12:46",
+   "titulo": "Mercados: S&P 500 −0.4% · Nasdaq −0.6% · Dow Jones −0.2%",
+   "url": "/#mercados-hoy",
+   "fuente": "Mercados",
+   "fuente_en": "Markets"
+  },
+  {
+   "hora": "12:17",
+   "titulo": "¿Tienes estos billetes o monedas guardados? Banxico aclara cuáles siguen siendo válidos para pagar en México",
+   "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQb2hlelNpRjVjZThad0F5QnY4ZE96ZnBJbTIyQ3ZUYU5Nd1B1TVluQ1BoYmk1VUkxNTRwb3NkZXZ2amRfYmtFeGZrZG5vQ3NfNmtWUVFMbzhxN2RkczlSemtCMm5PTTJfMXVnbFNRX2dYRWZxNWthazVwUTF0RDFNMm4ycVg4WmJyZ2t3MWlWYnNFVHRnTm1Eam5ZZVFYN3ZzdWw3R1FlSGpLVk05UTdzcVRPaUxfS3RmMHBPWjBHUml6Yk1qRzlkNXZMb1N4a3FEWnJjallPNE9NQmZnNnhOd3ZJTdIB_gFBVV95cUxQVXdxbGxmWGhReGdJdVJwVlBjUXdHdldsWkdBc25zSFdiVzhrV0pLS19rX190bWlNSEtUeWhjYVhXdDRWdTNsTzJ5VS04X0RKU3FtU1R3RVpoNXo2NjBRbEhWcGcxOGFTRXFncFdMVXN2dFcxMXdZbEpkQzVZU0duTlY3Z3hxOWNjSEd6bFlLenBZaUlkMUFJTHZzZkdjWGF2M2hkMll4NFlIa211UGdROWFDcVJzY2VGbXFIZkZ6OHNMVWJiN0VSWTJUT0Z5SVhVV21HVnBHMDl0d2NaWlktbEZqT2pfLWgwOEJmX1RlYUpSVnZYTllUZWJXdkExQQ?oc=5",
    "fuente": "Hoy en… · Infobae",
    "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "08:32",
-   "titulo": "Marvel recaudó casi USD 4.400 millones en 2026, el 12% de la taquilla mundial",
-   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQald5NDRPbzRBRlV4VXVaMVBLamoyY0ZqdVYwNDlGY3JDNFJBVWJNbTJpSnBJbUNQeFFUZlNsMmtxdDlQd1BJc29RN1lqUm5VaVJqY0VQTC1SRGVHblFROGJSY05pbDA2WjJmT29WUTNoalY1Y2tPbnJwdnZUdF9SclRoRGN5bE9MZkNENVNWVWdmMkptVkdSRXpIejZWZE81N2dGcFFuTUViUHZ2OXF0SmR4YlVWdlVBTGlNSDBmX0pzYTFj?oc=5",
+   "hora": "11:52",
+   "titulo": "Trump asegura tener 50% del petróleo de todo el mundo \"si sumas\" a Venezuela",
+   "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQVXhlM0hvZE9rRFNaTU82ajF5bDF0YkRDd0Jfek1hd29LbkhaZWg2OFAyN0NHTm9BQ3VZd0NESC1jOXhqY1NSczN2UWdtT3hhS01QbHJDQmxzWmNURGdoTERXMzlWVUlRc0F3X21IUkpvbHNEWERHMk9yX092WldIV1F6THBlaVhLWXfSAYoBQVVfeXFMTWVqeGk2ZlloNWFuWHhQWmZxalN4R0JFZmFPMWlLbVdpVmJPdUktU3FMQTF3aDdLM3Y4QTgxempNNVhHTWw1aDM4eDlxTjlUVU5iOE00LU9SdlR5c0VQaXMzazhfWFliWkxxR2IySHIwLUFodjRhVkgzYWVVa3Q4REhwUjAxalpHeEtn?oc=5",
+   "fuente": "Hoy en… · MILENIO",
+   "fuente_en": "Today in… · MILENIO"
+  },
+  {
+   "hora": "11:44",
+   "titulo": "Marvel superó los USD 4.390 millones en taquilla en 2026: cuáles fueron sus películas más exitosas",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOVmlCaWdRMGFFX3d3V2FZMDhZZHc3MVlsZ1Fmc2JRZ1ZPZnVGSU51dFB3cnRaYlJpdDZmQWVuZzZDUm44WHc3b05DRGMxMW82RHk4dWJIY2Rfa2pIYlZMSDdiZmJJQ004b2xJV3AyYlBqelN2Tzk3WGtRUjJsT1lKYWhZcVNsbUd2V2l4bkRNS0JzeHZkb1hhc2NMUjRlYzF5b1VSMV91dlZPRURLLWVxODNPb3ZWaW5WZGNHOXl0TDJsM24xdVo2TVlrZ3h2cHRRdjNjOXRnWTdYa0trd09fZdIB-wFBVV95cUxONDhBZm9SWXhfcTFuaEljdDZlOHBmYTFacVRRMk9YVzZnQ1V1b0FkSTlMaUNUdDBFX290X3hlNmVWVmRBUlRCT2tTbl9DekdXWDllYnFlYVJHYlhEbTJCMDB5NWdJUHhwc1ExSmpRYktnWmZsdXlUUmZGZmNlZDlXTGFjV09OcEZCQVJhRVVZN1hyWDNOMWFuWVl2RzBVWjhPTHlZcUxjTlh2UnJ3QzlzN1kzLV81SjNTY1lNS19jVDYzdklwUTVqS1FBM0Jsa3R4WWxJTXdGVEhmcllCOHpudzlnT194TExRY3NEVDRhUVNTSXJ2R0RsV2gyOA?oc=5",
    "fuente": "Hoy en… · Infobae",
    "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "07:45",
-   "titulo": "La historia dice que las acciones suelen caer un 14% en el año posterior a un aumento de tipos. Aquí están las buenas noticias para los inversores.",
-   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPdUg5TEg0VnFkRmlpNmg3dzZYRkgtN0JEaGY5LS1XazlISnpMSS16WUprUHUxeTFjYkpnUW1ybjN6aW9Cb2FleEtEMDI2YTRUXzZRNnRiYkxQT0tZSGE4ZVNXRHY3Y0llMjlqYUVnQVBScmo0U2FxU3hYQ0FGSW5MQzBFQTFYMzJ0QTNUaDV1bFRpNHBtS0JpdEM0bVV1d1lDdUlYZi1nTnBNRXVsalhYY1d0ZTRFd3NqV2FTdzRpeEpIc0FLNDR5Mk15ZHBrMXU0UGVkcVRwbW1EM3BS?oc=5",
-   "fuente": "Hoy en… · The Motley Fool",
-   "fuente_en": "Today in… · The Motley Fool"
+   "hora": "11:30",
+   "titulo": "Estados Unidos e Israel atacan Irán y el petróleo vuelve a subir",
+   "url": "posts/2027-01-02-ataques-iran-petroleo.html",
+   "fuente": "",
+   "fuente_en": ""
   },
   {
-   "hora": "07:31",
-   "titulo": "Trump permite que entre en vigor una amplia ley de exportación de chips, y China ya amenaza con represalias",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeHVsYlJ1WjRIaUNIbjBsZS13TU5ibEF5RjV5QTFVTEdxTWlSVVN6emNtOXRQa05NMGxRQ3h3Q2pKcnUyVWE4MUlyZVNRWURVSTJ2TXVfamFpVFptbFdVSFNPUWJ3YWh3Y0NuQU5lMW9SeEMzZ3NjUjVDRC05LUg1TlIwOUZabkhHdlNyOUVpR1pqMjVvSlJseNIBmAFBVV95cUxQdWgyb3lIVjJDUlNlSXQ1Q3JlWDJ3TUhjWTl0M2dKcFA4YzR2ZmY0Q0RUTWdUSnFsQ0FqZzhTWEFIRUJCNDZ3dWNGZkVNem1kb20zUWRkeV93YjN1UWJDVXJfQXpJb25Bc2hXVlk4QS1nV1RWd2I1aWJwSVFkcXJGUFBrS2d1eGdKLWNRU1FFdEVNZ0FhZ2xFSg?oc=5",
-   "fuente": "Hoy en… · DW.com",
-   "fuente_en": "Today in… · DW.com"
+   "hora": "11:28",
+   "titulo": "El «rally de Papá Noel» de Wall Street se desinfla, pero estamos comprando dos acciones de IA a largo plazo",
+   "url": "https://www.cnbc.com/investingclub/2027/01/02/santa-claus-rally-fizzles-but-were-buying-two-ai-stocks-for-the-long-haul.html",
+   "fuente": "Hoy en… · CNBC",
+   "fuente_en": "Today in… · CNBC"
   },
   {
-   "hora": "07:17",
-   "titulo": "Petróleo, oro y bitcoin: el impacto inicial del nuevo episodio bélico en el Golfo Pérsico",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNd01WQXo0TWlWNHQ2UWJLcHBYVi1fWXNoWHNZS0hobU9kTmNvLWNIM3Z1QlJZbXdzdzZqXzlzWXF4OWxUR0tEZG8yMGdKZE5OWWlWQWh3UFlsV1U2QVFQbnBNSTBtUG5lN1hxeFhWSmJWampnOTNLTHl4elNFT0FzNHdKd0lfTEk2S3ZPNUJ5dUJhSXZoMzZjV3BDQzk4VUdXWF9pLW5FRjItYmNSMUNPLUViT2U0UnZYMV80Z1k4eW1YeFJfSzhCeTZ5Z3HSAecBQVVfeXFMTWJSYzNuZUZWUDZud2hTbVo5cnh0NlY3X2cxQ3FzdWJRdEdnenFDT3d2bFVGSFdRcm9fWXNfNmM1TVNHbVVUVTR6bGxIOTI1N1BuX2hMbmRiNlFZMDdHMzNUT0JyYVgwemZKYk1fMWliYXNDN2RFUmZHWTJQbFNKV0x2WFhNNUdIaW1uOFh6Nzd6bEFMb0VnUm9LQjVoczVEWC1zbnBEVm1oRmVkcS1qaU1jd19yRjhodzRsYUl3MTdIZm05Vmg2REFCWXVfNm02WHhpc3lQN0dyNzBZVEVYNHczS1JvMThB?oc=5",
-   "fuente": "Hoy en… · Infobae",
-   "fuente_en": "Today in… · Infobae"
+   "hora": "11:16",
+   "titulo": "China estudia regular la IA para evitar \"riesgos extremos\"; busca garantizar que tecnología permanezca \"orientada al bien\"",
+   "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOTWRRT0taM2JqZXNMYmp4Z1hTall1RGNXRHNWZ2llNVdNN080NlV6UUh5bXpfc1NZZUZNNHNMdmJkWjkyT190VERiZDFaZzJaSlNESWZRWUJ3V21SRzlRNVNzbHktTVRfR21yTElFV3lNdGJEUFljSGg0UDNfa2ZicUVQQ2I3U1JRdFhXdVVmN24tZ01pZGR3d2hpTHV1LWlMSVRTM3JSZl9EQU1IOW95Zms2RHlCa1VqaEFrVFB6V19WVVVGdHdZb3dVZVAyMlY0bTh1Z29obUJEZ2ljUnB1OG42eGFVSWIyc0930gH_AUFVX3lxTE9ZYnJha1Vrdjk2U0lzc2I5QjQ2azkyTDk3b0dpUTZJblNfUVNJWko0ckJvXy0wMkdBZG52RjRaMndXR3BLU2tnZXFJam1ObktMTU05RUZkUng2V3lBMFV5RXE3OEJfRExyMHdaVDhNYzE2QUx5N0dDTlM1Q250WmdRSnREQVY2SzRhX0dpaVJjMTJLNl9Ca0lXQ1B6OURXX0pYTHJwMC1SdmpyaHpxd2xHei1oX3N2RWM0SUZ0aEhyVVJNT3NjMDNNVVRIQ1pLX254VEM4S0lQRjVfeTlfVG8tRkxlNlVkMFg0ekJxaVFGR2dEdDAyUk85cDZnMjdXcw?oc=5",
+   "fuente": "Hoy en… · El Universal",
+   "fuente_en": "Today in… · El Universal"
   },
   {
    "hora": "06:40",
@@ -155,11 +184,11 @@
    "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "04:00",
-   "titulo": "Trazando la economía global: Crestas de la campaña de presión sobre Cuba",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVHJTZFhYTDhnVlBVb29UT2FRcW5xNEhNMmpmNWlrbW5ib1hUYVB5V01tQzMwQm9RRzNnakEwSC01S09qUnF1TDczMl9WS1BoSGFuZ3l3OHRXYnpKUDJTLVdZWHg5ZGlWdy1Hbjl6UWVtX0NLNDhpdXBzeUNxSkdyZkRpZDF3Q0ZhNWdCcmx3Z0ZPR2tsX0szYXd6MEJqNlZhZHBNbEN5Vmp2c0dR?oc=5",
-   "fuente": "Hoy en… · Bloomberg",
-   "fuente_en": "Today in… · Bloomberg"
+   "hora": "04:31",
+   "titulo": "El ataque de EEUU a Irán dispara el precio del petróleo y amenaza con encarecer la gasolina y el gasóleo en España",
+   "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPMnl1U1c4ckROX1JKXzBGWU1feFVKZDJ2aUZoNXNvbDM1cHM2c2xabUx6V2U3VmFFdVEzVXdTMlZLME9seEhoeTlPeU5HcUhCVW9WM1NkZ04zd21sUk1JRXFXRWUwSXN6ZGlPRG83VGNUQnBsd1dsYlpJVnNRdDdYdGFOaHJJX0xFbWdpbnBINlhDOF93QUNhN0k2djMzbGh5ZEFETnRnV1JqdXZvWGpmV1hhZTNyYUZ0UnRrUDBaLW1ldE9QelU4cXlnUTNNalNqbTIwVWN3QV9OUEZFYnFnTWJkcTJXeF8tZ3Z5MjFR0gGIAkFVX3lxTE1XcUNHeVd3a3cyVVdqV3NVdlgyZHprMkd1QzNoYWwxdEc5YUJwSk5yenFUcGZYR1ZZVHdsZ1NGX2U0THRibUhiU1duWWZVbXp0bkpaaHVtbm1mdDhKTUNueFFyZXUzS0Q1NnMzSjluMW15UUFuNUVUc0lqcnhfVkZEMktVQkZoMlBLbG9WdS1PWHhyejZKMzZjdmIwVG1rOWVFbWR4MFFqckxjeXhHc2toWmQzTmhkcHFVSWltUHJtSUxBU05NMmFGMUZZZ2dGakdEczJLTTZsWTB4NjJBWmpyWnBMY2tzSnAyandLMUZTRTVxMVkzaWVXbXBydzl2ZEtPZk1BX2NTaA?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
   }
  ],
  "preguntale": {

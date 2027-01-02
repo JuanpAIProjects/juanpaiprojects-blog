@@ -1,14 +1,30 @@
 {
  "fecha": "2027-01-02",
- "generado": "2027-01-02 09:43",
+ "generado": "2027-01-02 12:33",
  "estado": "OK",
  "recibos": {
-  "ya_salio": 2,
+  "ya_salio": 3,
   "sigue": 3,
-  "ahora": "El reto de hoy: un aumento de 20%",
-  "linea": 9,
+  "ahora": "Estados Unidos e Israel atacan Irán y el petróleo vuelve a subir",
+  "linea": 11,
   "sellos": 6
  },
  "excluidas_anti_teaser": [],
- "linea_rechazadas": []
+ "linea_rechazadas": [
+  {
+   "titulo": "US restricts China's access to AI chips following Nvidia scandal",
+   "tema": "ia",
+   "motivo": "sin título editorial en español o fragmento"
+  },
+  {
+   "titulo": "Europa pide la desescalada del conflicto en Oriente Medio ante el riesgo para la “seguridad” y el “comercio mundial”: “Irán no debe poseer nunca un arma nuclear”",
+   "tema": "mundo",
+   "motivo": "titular-fragmento (sin verbo)"
+  },
+  {
+   "titulo": "7 riesgos de ciberseguridad para las empresas en 2027",
+   "tema": "tecnologia",
+   "motivo": "titular-fragmento (sin verbo)"
+  }
+ ]
 }
