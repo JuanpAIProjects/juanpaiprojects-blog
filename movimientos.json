@@ -1,11 +1,11 @@
 {
  "generado": "2027-01-01",
- "hora": "15:28",
+ "hora": "20:46",
  "sesion": "2026-12-31",
  "mercadosCerrados": true,
  "rotulo": "Última sesión cerrada: 2026-12-31",
  "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
- "puerta": "8 empresas con noticia verificada del día; 63 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
+ "puerta": "10 empresas con noticia verificada del día; 44 candidatas por movimiento quedaron fuera por no traer porqué verificado con fuente y enlace.",
  "fuente": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
  "movimientos": [
   {
@@ -119,6 +119,33 @@
   },
   {
    "rango": 5,
+   "simbolo": "IREN",
+   "nombre": "IREN Limited",
+   "precio": 12.63,
+   "variacion_dia_pct": -3.14,
+   "volumen": 57452900,
+   "volumen_promedio_20d": 71797955,
+   "volumen_relativo": 0.8,
+   "sparkline": [
+    13.74,
+    13.97,
+    14.12,
+    13.04,
+    12.63
+   ],
+   "score": 36.08,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "Una operación de compra o fusión de empresas movió la acción. Cae 3.14% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "fuente": "Stocktwits",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNLU55QlA2ZjlFQlBoWmVfZDVoU2NCN2FMeUJhYTV3RzMwR3ZTTXJobHZnNWtfSlRXWVM5VDl3Z1VobTEzbW1aX2Q0aTg1clJ6NXE5N203RGROamFTdEtFeC1zMXVVUzgxOF9UUFB3Tl9hVmpGVERSSHZnX2dyR0N3RW13YXdSTzZFdDd5a1Z4M283TWlsUEJsSl9PdEVSM2Q4OThNWkJaLXJueks2aFdrOFd2V0hleEQ4NjJqNU8xbjRVSDhJaW1mVFk4Z1U2WU5HX1Nn?oc=5"
+   },
+   "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
+  },
+  {
+   "rango": 6,
    "simbolo": "ONDS",
    "nombre": "Ondas Inc.",
    "precio": 4.83,
@@ -145,7 +172,34 @@
    "que_hace": "Ondas Inc.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 6,
+   "rango": 7,
+   "simbolo": "INTC",
+   "nombre": "Intel Corporation",
+   "precio": 55.52,
+   "variacion_dia_pct": -1.86,
+   "volumen": 57490700,
+   "volumen_promedio_20d": 86360445,
+   "volumen_relativo": 0.67,
+   "sparkline": [
+    57.07,
+    58.44,
+    57.5,
+    56.57,
+    55.52
+   ],
+   "score": 31.69,
+   "listas": [
+    "most_actives"
+   ],
+   "por_que_hoy": {
+    "texto": "INTC: Intel Corporation filed SEC Form 8-K: Leadership Update - Quantisnow",
+    "fuente": "Quantisnow",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQV3YtMGhWb1RGVHFuTWlTUVB0OHJHTzdMRkpRUnZZRVBiRXUxUFNYejd2LTllVUVfSzhlUmtHQi1PRFRhRG1VcTNnUjJ3cExpdy1uSmVvRzNiRUFpREFteVJNVnVfeWVHWnp4aXJVZjg0elpkeTgyZkJ4cUxjbDlGWWc0aTJFUXQxYTJVdW92UU5XVVJVVklIUG1iX1lxUQ?oc=5"
+   },
+   "que_hace": "Intel Corporation: empresa que cotiza en bolsa en Estados Unidos."
+  },
+  {
+   "rango": 8,
    "simbolo": "RIG",
    "nombre": "Transocean Ltd.",
    "precio": 4.71,
@@ -172,7 +226,7 @@
    "que_hace": "Transocean Ltd.: empresa que cotiza en bolsa en Estados Unidos."
   },
   {
-   "rango": 7,
+   "rango": 9,
    "simbolo": "NIO",
    "nombre": "NIO Inc.",
    "precio": 2.53,
@@ -199,31 +253,31 @@
    "que_hace": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado."
   },
   {
-   "rango": 8,
-   "simbolo": "GCT",
-   "nombre": "GigaCloud Technology Inc.",
-   "precio": 64.68,
-   "variacion_dia_pct": 4.64,
-   "volumen": 400000,
-   "volumen_promedio_20d": 484165,
-   "volumen_relativo": 0.83,
+   "rango": 10,
+   "simbolo": "NWL",
+   "nombre": "Newell Brands Inc.",
+   "precio": 5.32,
+   "variacion_dia_pct": -4.66,
+   "volumen": 5416900,
+   "volumen_promedio_20d": 7409730,
+   "volumen_relativo": 0.73,
    "sparkline": [
-    65.32,
-    63.19,
-    64.3,
-    61.81,
-    64.68
+    5.44,
+    5.65,
+    5.72,
+    5.58,
+    5.32
    ],
-   "score": 24.21,
+   "score": 30.07,
    "listas": [
-    "day_gainers"
+    "day_losers"
    ],
    "por_que_hoy": {
-    "texto": "Un analista subió su recomendación o su precio objetivo. Sube 4.64% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "fuente": "Simply Wall St",
-    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQQURPU09WR0ZuLWQwTjAzYUt0NW54dVR4QmhYMzJNSGItNjhKZ1BuNkgyMEczSUJETWtlWjZoSWpBaF81XzZrY3ZzTEF5bUh1T1lMQXY2RXR5c3g0X0d0eEJWRHAtRWF6MnA2eHVJMkFRaF9odHhsbnlqY0EzX1ctLTBtR2pObjFsTGQyUmhPb2o3eEVOSDZlVE9oSS0yN1pqNG5Bak93YzNsQWNKTmEyX2lOaTRGZERuU1Y2aXd1cTU0eWFKMzlVWGdIT2U3OUMyRWhVcdIB2gFBVV95cUxPa0FPY2UyVmZmbW5tSU9DTnJSZGVLNjJSM2Z5bjhQVlR2aGtMZXJPaVNSalRHSXVEeXo3RlIxSTBPRGI3LUVfeXYxNTFuYS1lN0ZURFZwa0pxZ0J3ZXZMZ1FpN1ZqZVIxbENTXzRsVEljcVdOS0EyRVM1WjN1ZGpMeE5jSjYwN0RpdTlLZWJpc3kwd3dRbmNlbnU4eUZYMFAzZDZGbmc1LU9vclVCR1RsRWlMZFVEeVNCb3dodkp3ZHJCVkhxblNwVDBYcTMteDZ4SDhhOGpHTTlPZw?oc=5"
+    "texto": "Un analista subió su recomendación o su precio objetivo. Cae 4.66% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "fuente": "Seeking Alpha",
+    "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPREx0NHdEVERsenFBaUNPWFBCNUtIVGREd3Z1eVRoRS02MUVXempFU3BqX0Y5d0NuV0Zoemp5Q2hCbV9YVndQemQzZGVmeEttTFNodFZjQ2ZVTnBxcjhtOTNHWTZRR2dZZkxQb0UyQzZ5Q0NLR3hXU1g4aW44a3JDZXFHVFFlMzVsdkE?oc=5"
    },
-   "que_hace": "GigaCloud Technology Inc.: empresa que cotiza en bolsa en Estados Unidos."
+   "que_hace": "Newell Brands Inc.: empresa que cotiza en bolsa en Estados Unidos."
   }
  ]
 }
