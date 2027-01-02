@@ -1,19 +1,9 @@
 {
  "version": "1",
- "fecha": "2027-01-01",
- "generado": "2027-01-01 19:10",
+ "fecha": "2027-01-02",
+ "generado": "2027-01-02 01:20",
  "zona": "America/Mexico_City",
- "ahora": {
-  "hora": "11:30",
-  "titulo": "El 1 de enero no necesitas motivación: necesitas un sistema que corra cuando la motivación muera",
-  "texto": "El sistema mínimo de tres piezas: hora fija, lugar fijo y un paso tan chico que se pueda hacer hasta en el peor día. Ejemplo trabajado: leer más a las 21:30, en el sillón, una página.",
-  "url": "posts/2027-01-01-sistema-no-motivacion.html",
-  "tipo": "post",
-  "audio": "assets/audio/2027-01-01-sistema-no-motivacion.mp3",
-  "video": "assets/video/2027-01-01-sistema-no-motivacion.mp4",
-  "videoCover": "assets/video/2027-01-01-sistema-no-motivacion-cover.jpg",
-  "tema": "Motivación"
- },
+ "ahora": null,
  "sigue": [
   {
    "id": "previa",
@@ -22,8 +12,7 @@
    "titulo_en": "The Preview",
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
-   "estado": "publicado",
-   "url": "posts/2027-01-01-la-previa.html"
+   "estado": "proximo"
   },
   {
    "id": "post",
@@ -35,160 +24,68 @@
    "estado": "proximo"
   },
   {
-   "id": "cierre",
-   "hora": "18:00",
-   "titulo": "El cierre",
-   "titulo_en": "The Close",
-   "detalle": "El marcador de La Previa y las cifras del cierre.",
-   "detalle_en": "The Preview's scorecard and the closing numbers.",
+   "id": "finanzas",
+   "hora": "16:00",
+   "titulo": "Finanzas personales",
+   "titulo_en": "Personal finance",
+   "detalle": "Un concepto del dinero, explicado para cualquiera.",
+   "detalle_en": "One money concept, explained for anyone.",
    "estado": "proximo"
   }
  ],
- "ya_salio": [
-  {
-   "hora": "06:40",
-   "titulo": "Antes de la apertura: 2026 cerró en rojo y el S&P 500 terminó el año con +6.14%",
-   "texto": "Edición sin bolsa: 2026 cerró con el S&P 500 en +6.14% y el Brent en $90.33; el martes 5 reportan STZ y JEF y sale el ISM; el termómetro de enero marca Polymarket 91.5% (Kalshi sin cotización publicable hoy).",
-   "url": "posts/2027-01-01-la-previa.html",
-   "tipo": "post",
-   "audio": "assets/audio/2027-01-01-la-previa.mp3",
-   "serie": "Antes de la apertura",
-   "tema": "Economía y mercados"
-  },
-  {
-   "hora": "06:40",
-   "titulo": "El reto de hoy: la regla del 72",
-   "texto": "El acertijo diario al cierre de La nota del día: si tu dinero crece 9% cada año, ¿en cuántos años se duplica, según la regla del 72?",
-   "url": "/nota-del-dia",
-   "tipo": "reto"
-  },
-  {
-   "hora": "11:30",
-   "titulo": "El 1 de enero no necesitas motivación: necesitas un sistema que corra cuando la motivación muera",
-   "texto": "El sistema mínimo de tres piezas: hora fija, lugar fijo y un paso tan chico que se pueda hacer hasta en el peor día. Ejemplo trabajado: leer más a las 21:30, en el sillón, una página.",
-   "url": "posts/2027-01-01-sistema-no-motivacion.html",
-   "tipo": "post",
-   "audio": "assets/audio/2027-01-01-sistema-no-motivacion.mp3",
-   "video": "assets/video/2027-01-01-sistema-no-motivacion.mp4",
-   "videoCover": "assets/video/2027-01-01-sistema-no-motivacion-cover.jpg",
-   "tema": "Motivación"
-  }
- ],
+ "ya_salio": [],
  "sellos": [
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 19:08",
+   "sello": "hoy, 01:18",
    "url": "/#hoy-en"
   },
   {
    "superficie": "Termómetros",
    "superficie_en": "Thermometers",
-   "sello": "hoy, 06:40",
+   "sello": "1 ene, 06:40",
    "url": "/#termometros"
   },
   {
    "superficie": "Mercados hoy",
    "superficie_en": "Markets today",
-   "sello": "hoy, 16:59",
+   "sello": "1 ene, 16:59",
    "url": "/#mercados"
   },
   {
    "superficie": "Mi Radar",
    "superficie_en": "My Radar",
-   "sello": "hoy, 17:42",
+   "sello": "hoy, 00:22",
    "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
-   "sello": "hoy, 11:30",
+   "sello": "1 ene, 11:30",
    "url": "/#novedades"
   },
   {
    "superficie": "El reto",
    "superficie_en": "The challenge",
-   "sello": "hoy, 06:40",
+   "sello": "1 ene, 06:40",
    "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
-   "hora": "18:35",
-   "titulo": "Cuba reconoce fabricar drones en la instalación atacada por EE.UU. pero asegura que son \"defensivos\"",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRlVYMW5BdkNySUNYVDVQQVAzTENsNWI0c2VPMmlRQUxtZTNBcW52OXRPaU44NXo2S2NCbjhiLUdSVVlmajQ5c0hRVEdrZWs2bV9VRG45YWJIRTBmSEZjWVUyTnBiVk5FazRYbEhTNmtQV3NFQV9YZFdqc3hFaWRkSTRRZDEzcW5ES0psLVNHLVdXVmg4RXVLQ1NrbHhlUnBoVmEycVNFNWxVdWVxLUE?oc=5",
-   "fuente": "Hoy en… · EFE - Agencia de noticias",
-   "fuente_en": "Today in… · EFE - Agencia de noticias"
-  },
-  {
-   "hora": "18:08",
-   "titulo": "La inflación está al alza. 3 maneras en que los jubilados pueden proteger sus ingresos en 2027.",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxONjZmSllEMFkzMnRZcnk0Mzl6TGJTMlFMWUZkWWVLSnpJUERjTDhNVmVnZElXaWl3ZWpTbElVY0t4TGJxaEZZa2xYaWJNWVdkdy1INlFOUXNTS2xjLUdqZDV0RWpvVTkwZnFtMTdDbFdzSDMtdjFHd0k2RUxCVnd5Z08xUXgzZWpuRFZNUl8yb2N6RnE5czMzUEJSSTV5Q19uNndGVURDXzBFejhBcUY3SldqNE1ndmhh?oc=5",
+   "hora": "01:00",
+   "titulo": "Estas son las acciones de Realty Income que necesitarías para obtener 500 $ en dividendos mensuales",
+   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxON0ZMbFp3ZU5Va1pJT19CSWVuMTRPc0JWc0pkTmwtSk85OG9kTWhKLXpQdnlXM2swMmF5SmNuODdTRTVDVFVfSzZ2dktrTDBTMXp1ek5DN29VMUN2Z2JMU0lpcmlLLXY4dmpmLUszVXJPU3NDeVpfal9KcWhQX2IxUy1XQm1aWjNMVlpINVdrYzlLVzQ2Y0p2aDVPcWtyUnN2QURIY01HTXhqSVhtV0VZVlJ1ei16TXhOLUdOTg?oc=5",
    "fuente": "Hoy en… · The Motley Fool",
    "fuente_en": "Today in… · The Motley Fool"
   },
   {
-   "hora": "17:44",
-   "titulo": "En su mensaje de Año Nuevo, Donald Trump aseguró que la falta de acuerdos con los demócratas puede frenar el impulso económico",
-   "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNWFpGcGM4T2VDX2NTT2I1THFYRnRreThzS3NyZHBiWloxU3JDa2dvcnMycUJQRTVzREgtVU9YYlpidzFFdUdlVjJnaDBuT1U0SURyNHNzRmtBMHNVZVo1OHBuRnBPRU5PTlZnQWxkZVBJN3JfWHNsaUU1TWc1Z0lfU0NoZWZKeWVBTjlYaXFXV3Vhb3daU0dPcTZtTGhzUml0Y2NTY0tBaFY1ejR0Wkl0emRPX3VyeFE4TWhiLVI5ZVZIYVRVMkY3WGRKRjZpVTdLb2xweGVnMEdnaENfYlhiemQtdFlnTHZhU0E5WE8xeU53c0pnS1lEWTBvS0RSb191OFhIeWxlb9IBogJBVV95cUxQT3FzZmNpV0xsbmdDMnNXMHJORF8wSjJPc1pOUkJCWmlJeDZfSWlhQmljbjREMGVYVTVRV1JNNm1za05zS0NGOVF2U2lSbGZnX0RGdlNIOGdIanJtTmxrS2xWbEVKMVVieTJtZ1RXUF9LVTJBalFlTnNPWWxRT0NEVzBrTTJRWEl1cVM4R3ZFWkRxbUtRLVZBU2pMLUZxMWhFeG9LbUF1M1VzU2FMQ3pmZDY2bTZ2MG9oR19NQ3ZYWW52aWxGREZLOUVLbF9MSWh5N1ZKcGh0bGVZU2l1WGNTcnpNeDVSLU54blk1MU9zYkxlQ0p4ckt2a3o0Tkc4TWQ2NXRxTFpQTjJZY2dNY0p0Z2hULWpvbUdGTGs2ampPdUczUQ?oc=5",
-   "fuente": "Hoy en… · Infobae",
-   "fuente_en": "Today in… · Infobae"
-  },
-  {
-   "hora": "16:59",
-   "titulo": "Mercados: S&P 500 −0.9% · Nasdaq −1.0% · Dow Jones −0.9%",
-   "url": "/#mercados-hoy",
-   "fuente": "Mercados",
-   "fuente_en": "Markets"
-  },
-  {
-   "hora": "16:21",
-   "titulo": "EU se prepara para una posible segunda ronda de ataques contra Cuba y renueva exigencias, informa el Wall Street Journal",
-   "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOVGFmNi1zc0JocFJMcER0Umc3ME9nWXBVSFNIUVJibzZkaURyYVJCV0JZZ2h5ck5xc1kxWnRVdk1RUjBRZTZnbDBwXzd5aVNEQmV0NW55dTBxbU4weWhkYk1qd2wtR1JrdUxRaEJGQkFBR0tZdE9ZSGl0Q1Y2YUJXX2k2YVViZ2RDbE1CYjROQ0tLaUE2YjNVZkNqMlNNSlZ3aGVuRmVScXZsZjd5ZzE0dzBNcHVnNzBBRHJfSjVUeDRJOERuVXFwM09BOEJfSXpUQjMzLTY0X3h4UQ?oc=5",
-   "fuente": "Hoy en… · Forbes México",
-   "fuente_en": "Today in… · Forbes México"
-  },
-  {
-   "hora": "13:52",
-   "titulo": "Es uno de los instrumentos en pesos más rendidores contra la inflación y su uso se multiplicó en 2026: cómo funciona",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQT3c5Wm5Ma2ZvaW5jRUprUDU3dGdUR2dPbXBMTmR4NlpycElsY0lZam0wUDRXUUwwb0NLUmlNRGRUV0NmYm9vZmphWHdaUmloZldVT3ptWV81VEQydjBubzl4bmtNSENOLWdCbm5lNE9xay1MeVdLSWNsXzJvQzBFdm1NUDd4X0o1dTZ2dzFiNzA1Z2RHVzhuUUZXY0pjN0lNSUZIcVdFZ0dWLXI1N2tVc2dwaGJDbVlxY0RYUXZNUjM3RjBoVFIxRlFIZWxsQU5SRTRKMjJZOEc2ZGFhRzRodWN0QzZJSW8xLWlrNFdTTVotUdIBjAJBVV95cUxQT080ZEQ2OEx6MkIteTZSWGFKNlVhY2JnQWFITm9ZV2lubFlEaDZEanRoa1haX2JpeHhwWG5BWFduZElzX1AwemJKQWM2TFNnWUJtcmVTTDRRV2tsc0FSSHpYcXRWaVkzM1BhazZfSEFHVEpOenBlLU9kLVJRcjA4LTJIbEhuT3JFMV9FMVN4dmN1R0VrakU0SGh0TEt0MWFlMV94WGtyenpLYjdEdThpMWxSWUNoYno4OTZ5MWpTNDBiVFQ4ZzlldDM0RHREeEtyRmc4RlJEdHFtYVNQbGptbi12SVg2NUQzVVU3eThRU0RldmZ1d1BzM0xqUDlheWFSaGxPWlJnTW02cnZy?oc=5",
-   "fuente": "Hoy en… · Infobae",
-   "fuente_en": "Today in… · Infobae"
-  },
-  {
-   "hora": "11:30",
-   "titulo": "El 1 de enero no necesitas motivación: necesitas un sistema que corra cuando la motivación muera",
-   "url": "posts/2027-01-01-sistema-no-motivacion.html",
-   "fuente": "",
-   "fuente_en": ""
-  },
-  {
-   "hora": "11:00",
-   "titulo": "CES 2027, seis décadas de tecnología y una IA que toma acción",
-   "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPTVZCMEltZEkxRkVZcTFsZWtfeWgwQTEyb0dfSW9qbFBoTmhTTjFxeUJMbFQtOXRKa3k5eXBfbzFFMXY2R1JkN1RBMHVzWXN2QzZqZUFhM3VIczFVcTBkcWtmNTkwZHNnWGxMTEZPOHVfWmh3emlPVG1iVWNZZi1CSU5XTFpVWElzaFBsbVFlX01HWlRGOTJTR3puTUg0M1J0LXhZbFZSQnctNm1iOHlOUnY2dmp6TVlYUWlza3dpd9IB0wFBVV95cUxPWVRqanhjMTQ4Y1hjVjF6VDZXcllvM2p5Q2JjRmcxT1lPQTVwTHRwUEJmWDIyaXJnT2prMHRQY09iQ3JXV2lrVGtoZm5WdEE0UWV2Si1SYXV0YjdiLXFCMnkxY2J5aFdqZUJyd0htS0FXZkE5c3NPUThGQlRWVlRSOW0wUXRFNWZBRFdxUk9QbGVQRENhTG0yWmoxR3RmTjI5VmhVblJOcEhEaTB1TjNhN0h4Z3RWeXdlY0dHSktmTlhWVk9CUWVOakZWR2tEeWdYeDdv?oc=5",
-   "fuente": "Hoy en… · El Universal",
-   "fuente_en": "Today in… · El Universal"
-  },
-  {
-   "hora": "08:46",
-   "titulo": "Cómo ver “The Take”, el thriller de Denzel Washington y Robert Pattinson, en Netflix",
-   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPOGhXYkZzdTJ3dzZwRHRsZ1VicUlsLWU3NURwRE5qUjJTRHc1b2hualNLZGpHcjU0ZWxGVkdwQldQSnBDYUxrQWY3RGlaWFlZMVMtdDZSMFllZHJZTno4ZXcxLXBjQllpVGwzR0t2YjF4RGRkYjlyNmNVaW5sOUNfRUVmRHRqUzBWTVhicndoR3FBX0pYdG5xTjFKQlo0ZXQxa3ozcXJRQUJhRDdCaVlKRUZNdW1UTUZMREgxQklMR2djcjVtV3JTTkRSVlfSAecBQVVfeXFMTUZwXzhIaXNXdXRVT01VbFh2alY5OC1FenZzaUxBdFJ5S0pyNjZYZW9zajgwdHRhaXJrNGl6UGQ0LUdhMElMVk1CbXBTclBGLUNMbzhWNFdOaWxCWXdmdTBHSThlNEliQ2d1MU9LN29ldTdyRW93Mm90MVVhVTVnc3NqUGxSV3U5MkM5TERCRFBxaXk5VkFvcEVoMEVCa1ZNYUE0UEtnT1BqX0lXVHlOVVh2c0ZiMnVIazlMY3pZdWpmd0s5ZjdaX1pkYzMtbUloVmhaR3F1ZkptNmhnQkV1LTVIMzlTWDVB?oc=5",
-   "fuente": "Hoy en… · Infobae",
-   "fuente_en": "Today in… · Infobae"
-  },
-  {
-   "hora": "06:40",
-   "titulo": "Antes de la apertura: 2026 cerró en rojo y el S&P 500 terminó el año con +6.14%",
-   "url": "posts/2027-01-01-la-previa.html",
-   "fuente": "",
-   "fuente_en": ""
-  },
-  {
-   "hora": "06:40",
-   "titulo": "El reto de hoy: la regla del 72",
-   "url": "/nota-del-dia",
-   "fuente": "",
-   "fuente_en": ""
+   "hora": "00:52",
+   "titulo": "EE. UU. e Israel atacan a Irán en una importante escalada de la guerra que dura ya 10 meses",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
+   "fuente": "Hoy en… · Reuters",
+   "fuente_en": "Today in… · Reuters"
   }
  ],
  "preguntale": {
