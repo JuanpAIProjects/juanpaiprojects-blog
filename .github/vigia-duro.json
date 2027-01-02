@@ -1,10 +1,11 @@
 {
- "actualizado": "2027-01-01T13:07:59.593689-06:00",
+ "actualizado": "2027-01-01T18:42:32.223811-06:00",
  "hoy": "2027-01-01",
  "superficies": {
   "en-vivo": {
-   "estado": "OK",
-   "fecha": "2027-01-01"
+   "estado": "FALLO",
+   "fecha": "2027-01-01",
+   "detalle": "check-en-vivo: FALLA ·  - línea con titular-fragmento (sin verbo): 'El reto de hoy: la regla del 72'"
   },
   "hoy-en": {
    "estado": "OK",
@@ -44,11 +45,14 @@
   }
  },
  "fallos": [
+  "en-vivo",
   "frescura-visible"
  ],
- "acciones": [],
+ "acciones": [
+  "despacho de Superficies editoriales vivas por en-vivo (HTTP 204)"
+ ],
  "despachos": {
-  "en-vivo": "2027-01-01T05:43:21.144125-06:00",
+  "en-vivo": "2027-01-01T18:42:32.223811-06:00",
   "hoy-en": "2027-01-01T05:43:21.144125-06:00",
   "heroe": "2026-12-23T08:24:26.182928-06:00",
   "mi-radar": "2027-01-01T05:43:21.144125-06:00",
