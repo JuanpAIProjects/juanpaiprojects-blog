@@ -1,32 +1,28 @@
 {
- "actualizado": "2027-01-02T06:38:10Z",
- "hora_mx": "2027-01-02 00:38",
+ "actualizado": "2027-01-02T12:45:00Z",
+ "hora_mx": "2027-01-02 06:45",
  "resumen": {
   "criticos": [
-   "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "temas-hoy.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
-   "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - línea con titular-fragmento (sin verbo): 'El reto de hoy: la regla del 72' (22 dic)",
-   "VIGÍA DURO — frescura-visible: --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Cómo leer el cierre anual de la bolsa en 10 minutos: el año,» (2026-12-31) no trae hora de p (22 dic)"
+   "VIGÍA DURO — hoy-en:   - tema «politica» pieza 3: fecha 2027-01-01 ≠ hoy 2027-01-02 ·   - tema «mundo» pieza 1: fecha 2027-01-01 ≠ hoy 2027-01-02 ·   - tema «mundo» pieza  (22 dic)",
+   "VIGÍA DURO — frescura-visible:  - temas/economia: «Lagarde Enters 2027 With Inflation Still Far From » trae fecha 2027-01-01 != hoy 2027-01-02 ·  - temas/idolos: «Cómo ver “The Take (22 dic)"
   ],
   "avisos": [
    "en-desarrollo.json en su límite de cadencia (1 d)",
-   "macro.json en su límite de cadencia (1 d)",
-   "previa-hoy.json en su límite de cadencia (1 d)",
-   "reto.json en su límite de cadencia (1 d)",
    "ultima-hora.json sin breaking nuevo hace 16 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
    "Mercados en fin de semana: mercado.json sin sello posterior al último cierre (actualizado 2027-01-01, ultimoCierre ?, mercadosCerrados=False) — no se distingue «cerrado correcto» de «productor muerto»",
    "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 1 de 7 revisados",
-   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: finanzas-personales con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "Hoy en… incompleto: motivacion con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
-   "seguimientos.json sin actividad hace 8 días"
+   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-02) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-02) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2027-01-02) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-02) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2027-01-02) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2027-01-02) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2027-01-02) — en ventana del productor (aún no exigible)",
+   "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
+   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
+   "seguimientos.json sin actividad hace 8 días",
+   "Vigía duro: «en-vivo» venía FALLÓ en su recibo (2027-01-02T01:18:18.568688-06:00) pero el archivo vigente YA está fresco — no se republica como crítico (revalidación 30 dic)"
   ]
  },
  "chequeos": {
@@ -38,15 +34,15 @@
    "animo.json": "sello 2027-01-01 (1 d naturales, 0 de sesion)",
    "en-desarrollo.json": "sello 2027-01-01 (1 d)",
    "ig.json": "sin sello legible",
-   "macro.json": "sello 2027-01-01 (1 d)",
+   "macro.json": "sello 2027-01-02 (0 d)",
    "mercado.json": "sello 2027-01-01 (1 d)",
    "movimientos.json": "sello 2027-01-01 (1 d naturales, 0 de sesion)",
-   "previa-hoy.json": "sello 2027-01-01 (1 d)",
-   "reto.json": "sello 2027-01-01 (1 d)",
-   "en-vivo.json": "sello 2027-01-01 (1 d)",
-   "temas-hoy.json": "sello 2027-01-01 (1 d)",
-   "terminal.json": "sello 2027-01-01 (1 d)",
-   "termometros.json": "sello 2027-01-01 (1 d)",
+   "previa-hoy.json": "sello 2027-01-02 (0 d)",
+   "reto.json": "sello 2027-01-02 (0 d)",
+   "en-vivo.json": "sello 2027-01-02 (0 d)",
+   "temas-hoy.json": "sello 2027-01-02 (0 d)",
+   "terminal.json": "sello 2027-01-02 (0 d)",
+   "termometros.json": "sello 2027-01-02 (0 d)",
    "threads.json": "sin sello legible",
    "tickers.json": "sello 2027-01-01 (1 d)",
    "tiktok.json": "sin sello legible",
@@ -123,7 +119,10 @@
    "motivacion": 0
   },
   "hoy_en_exigible": false,
-  "hoy_en_consejo_sin_senal": [],
+  "hoy_en_consejo_sin_senal": [
+   "finanzas-personales",
+   "motivacion"
+  ],
   "termometros_sello": {
    "mixtos": []
   },
@@ -137,14 +136,11 @@
   "movimientos_puerta": {
    "malas": []
   },
-  "heroe_madrugada_7b": {
-   "anuncio_en_pintor": true
-  },
   "heroe_suma7": {
    "ed_hoy": false,
-   "previa_hoy": false,
+   "previa_hoy": true,
    "uh_hoy": false,
-   "hora_mx": 0
+   "hora_mx": 6
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
@@ -156,7 +152,7 @@
   },
   "cableado_casa": {
    "huerfanas": [],
-   "paginas": 197
+   "paginas": 198
   },
   "jerga_purga_automatica": {
    "entradas_fuera": 0
@@ -168,16 +164,17 @@
    ]
   },
   "en_vivo_14": {
-   "fecha": "2027-01-01",
-   "generado": "2027-01-01 19:10"
+   "fecha": "2027-01-02",
+   "generado": "2027-01-02 02:18"
   },
   "curaduria_14": {
    "irrelevantes": []
   },
   "vigia_duro_15": {
-   "actualizado": "2027-01-01T18:42:32.223811-06:00",
+   "actualizado": "2027-01-02T01:18:18.568688-06:00",
    "fallos": [
     "en-vivo",
+    "hoy-en",
     "frescura-visible"
    ]
   },
