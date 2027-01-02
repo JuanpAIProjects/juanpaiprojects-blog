@@ -2,7 +2,7 @@
  "version": "v1",
  "conjunto": "movedoras",
  "fuente": "JuanpAI Projects — juanpaiprojects.com",
- "actualizado": "2027-01-01 15:28",
+ "actualizado": "2027-01-01 20:46",
  "licencia": "Uso libre citando la fuente: JuanpAI Projects (juanpaiprojects.com).",
  "datos": {
   "sesion": "2026-12-31",
@@ -10,7 +10,7 @@
   "mercados_cerrados": true,
   "fuente_datos": "Listas públicas y gráficos diarios de Yahoo Finance; noticias de Finnhub y Google News, siempre con el titular nombrando a la empresa",
   "metodo": "Score = 100 × (0.40 × volumen relativo normalizado + 0.35 × |movimiento del día| normalizado + 0.25 × volumen total en escala logarítmica normalizado). Volumen relativo = volumen de hoy ÷ promedio de las 20 sesiones previas. Normalización 0–1 entre los candidatos de las listas públicas de Yahoo (más activos, ganadoras y perdedoras del día). Y PUERTA DE NOTICIA (18 dic 2026): la empresa solo entra si trae noticia verificada del día — titular que la nombra, con fuente y enlace; sin porqué verificado, no entra, y la tabla puede traer menos de 10.",
-  "total": 8,
+  "total": 10,
   "movedoras": [
    {
     "rango": 1,
@@ -66,6 +66,19 @@
    },
    {
     "rango": 5,
+    "simbolo": "IREN",
+    "nombre": "IREN Limited",
+    "precio": 12.63,
+    "variacion_dia_pct": -3.14,
+    "volumen": 57452900,
+    "volumen_relativo": 0.8,
+    "score": 36.08,
+    "por_que": "Una operación de compra o fusión de empresas movió la acción. Cae 3.14% en la sesión, con volumen de 0.8× su promedio de 20 días.",
+    "por_que_fuente": "Stocktwits",
+    "que_hace": "Minera de bitcoin y dueña de centros de datos que ahora también renta poder de cómputo para inteligencia artificial."
+   },
+   {
+    "rango": 6,
     "simbolo": "ONDS",
     "nombre": "Ondas Inc.",
     "precio": 4.83,
@@ -78,7 +91,20 @@
     "que_hace": "Ondas Inc.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 6,
+    "rango": 7,
+    "simbolo": "INTC",
+    "nombre": "Intel Corporation",
+    "precio": 55.52,
+    "variacion_dia_pct": -1.86,
+    "volumen": 57490700,
+    "volumen_relativo": 0.67,
+    "score": 31.69,
+    "por_que": "INTC: Intel Corporation filed SEC Form 8-K: Leadership Update - Quantisnow",
+    "por_que_fuente": "Quantisnow",
+    "que_hace": "Intel Corporation: empresa que cotiza en bolsa en Estados Unidos."
+   },
+   {
+    "rango": 8,
     "simbolo": "RIG",
     "nombre": "Transocean Ltd.",
     "precio": 4.71,
@@ -91,7 +117,7 @@
     "que_hace": "Transocean Ltd.: empresa que cotiza en bolsa en Estados Unidos."
    },
    {
-    "rango": 7,
+    "rango": 9,
     "simbolo": "NIO",
     "nombre": "NIO Inc.",
     "precio": 2.53,
@@ -104,17 +130,17 @@
     "que_hace": "Fabricante chino de autos eléctricos premium, rival directo de Tesla en su mercado."
    },
    {
-    "rango": 8,
-    "simbolo": "GCT",
-    "nombre": "GigaCloud Technology Inc.",
-    "precio": 64.68,
-    "variacion_dia_pct": 4.64,
-    "volumen": 400000,
-    "volumen_relativo": 0.83,
-    "score": 24.21,
-    "por_que": "Un analista subió su recomendación o su precio objetivo. Sube 4.64% en la sesión, con volumen de 0.8× su promedio de 20 días.",
-    "por_que_fuente": "Simply Wall St",
-    "que_hace": "GigaCloud Technology Inc.: empresa que cotiza en bolsa en Estados Unidos."
+    "rango": 10,
+    "simbolo": "NWL",
+    "nombre": "Newell Brands Inc.",
+    "precio": 5.32,
+    "variacion_dia_pct": -4.66,
+    "volumen": 5416900,
+    "volumen_relativo": 0.73,
+    "score": 30.07,
+    "por_que": "Un analista subió su recomendación o su precio objetivo. Cae 4.66% en la sesión, con volumen de 0.7× su promedio de 20 días.",
+    "por_que_fuente": "Seeking Alpha",
+    "que_hace": "Newell Brands Inc.: empresa que cotiza en bolsa en Estados Unidos."
    }
   ]
  }
