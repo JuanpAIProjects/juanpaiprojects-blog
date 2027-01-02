@@ -1,21 +1,32 @@
 {
- "actualizado": "2027-01-02T03:02:06Z",
- "hora_mx": "2027-01-01 21:02",
+ "actualizado": "2027-01-02T06:38:10Z",
+ "hora_mx": "2027-01-02 00:38",
  "resumen": {
   "criticos": [
-   "Hoy en… incompleto: economia con 2/3 piezas de hoy (sello temas-hoy: 2027-01-01)",
-   "Hoy en… incompleto: idolos con 2/3 piezas de hoy (sello temas-hoy: 2027-01-01)",
-   "MI RADAR: check-radar.py reprobó —  - venezuela: 9/14 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)",
-   "VIGÍA DURO CALLADO: su último ciclo es 2027-01-01T18:42:32.223811-06:00 (>25 min) — la frescura quedó sin vigilante (22 dic)",
+   "en-vivo.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
+   "temas-hoy.json VENCIDO: sello de hace 1 días (cadencia 0 d)",
+   "VIGÍA DURO — en-vivo: check-en-vivo: FALLA ·  - línea con titular-fragmento (sin verbo): 'El reto de hoy: la regla del 72' (22 dic)",
    "VIGÍA DURO — frescura-visible: --estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Cómo leer el cierre anual de la bolsa en 10 minutos: el año,» (2026-12-31) no trae hora de p (22 dic)"
   ],
   "avisos": [
-   "ultima-hora.json sin breaking nuevo hace 15 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
+   "en-desarrollo.json en su límite de cadencia (1 d)",
+   "macro.json en su límite de cadencia (1 d)",
+   "previa-hoy.json en su límite de cadencia (1 d)",
+   "reto.json en su límite de cadencia (1 d)",
+   "ultima-hora.json sin breaking nuevo hace 16 d (archivo por evento; el pintor solo lo pinta si es de hoy)",
+   "Mercados en fin de semana: mercado.json sin sello posterior al último cierre (actualizado 2027-01-01, ultimoCierre ?, mercadosCerrados=False) — no se distingue «cerrado correcto» de «productor muerto»",
    "Sitemap con 1 URL sin archivo",
    "Enlaces externos muertos: 1 de 7 revisados",
-   "Hoy en… consejo: finanzas-personales cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Hoy en… consejo: motivacion cerró SIN SEÑAL CON PRUEBA (0/3 piezas del banco publicado; recibo en temas-hoy.json) — cierre documentado, el tema no se pinta",
-   "Vigía duro: «en-vivo» venía FALLÓ en su recibo (2027-01-01T18:42:32.223811-06:00) pero el archivo vigente YA está fresco — no se republica como crítico (revalidación 30 dic)"
+   "Hoy en… incompleto: ia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: tecnologia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: finanzas con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: economia con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: politica con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: mundo con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: idolos con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: finanzas-personales con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "Hoy en… incompleto: motivacion con 0/3 piezas de hoy (sello temas-hoy: 2027-01-01) — en ventana del productor (aún no exigible)",
+   "seguimientos.json sin actividad hace 8 días"
   ]
  },
  "chequeos": {
@@ -24,23 +35,23 @@
    "invalidos": []
   },
   "frescura_vivos": {
-   "animo.json": "sello 2027-01-01 (0 d naturales, 0 de sesion)",
-   "en-desarrollo.json": "sello 2027-01-01 (0 d)",
+   "animo.json": "sello 2027-01-01 (1 d naturales, 0 de sesion)",
+   "en-desarrollo.json": "sello 2027-01-01 (1 d)",
    "ig.json": "sin sello legible",
-   "macro.json": "sello 2027-01-01 (0 d)",
-   "mercado.json": "sello 2027-01-01 (0 d)",
-   "movimientos.json": "sello 2027-01-01 (0 d naturales, 0 de sesion)",
-   "previa-hoy.json": "sello 2027-01-01 (0 d)",
-   "reto.json": "sello 2027-01-01 (0 d)",
-   "en-vivo.json": "sello 2027-01-01 (0 d)",
-   "temas-hoy.json": "sello 2027-01-01 (0 d)",
-   "terminal.json": "sello 2027-01-01 (0 d)",
-   "termometros.json": "sello 2027-01-01 (0 d)",
+   "macro.json": "sello 2027-01-01 (1 d)",
+   "mercado.json": "sello 2027-01-01 (1 d)",
+   "movimientos.json": "sello 2027-01-01 (1 d naturales, 0 de sesion)",
+   "previa-hoy.json": "sello 2027-01-01 (1 d)",
+   "reto.json": "sello 2027-01-01 (1 d)",
+   "en-vivo.json": "sello 2027-01-01 (1 d)",
+   "temas-hoy.json": "sello 2027-01-01 (1 d)",
+   "terminal.json": "sello 2027-01-01 (1 d)",
+   "termometros.json": "sello 2027-01-01 (1 d)",
    "threads.json": "sin sello legible",
-   "tickers.json": "sello 2027-01-01 (0 d)",
+   "tickers.json": "sello 2027-01-01 (1 d)",
    "tiktok.json": "sin sello legible",
-   "ultima-hora.json": "sello 2026-12-17 (15 d)",
-   "universo.json": "sello 2027-01-01 (0 d naturales, 0 de sesion)",
+   "ultima-hora.json": "sello 2026-12-17 (16 d)",
+   "universo.json": "sello 2027-01-02 (0 d naturales, 0 de sesion)",
    "x.json": "sin sello legible",
    "youtube.json": "sin sello legible"
   },
@@ -57,7 +68,10 @@
    }
   },
   "mercado_finde": {
-   "veredicto": "dia-de-sesion"
+   "actualizado": "2027-01-01",
+   "ultimoCierre": "",
+   "mercadosCerrados": false,
+   "veredicto": "sin-sello-de-finde"
   },
   "rutas_internas": {
    "muertas": [],
@@ -98,27 +112,24 @@
    ]
   },
   "hoy_en": {
-   "ia": 5,
-   "tecnologia": 5,
-   "finanzas": 5,
-   "economia": 2,
-   "politica": 3,
-   "mundo": 3,
-   "idolos": 2,
+   "ia": 0,
+   "tecnologia": 0,
+   "finanzas": 0,
+   "economia": 0,
+   "politica": 0,
+   "mundo": 0,
+   "idolos": 0,
    "finanzas-personales": 0,
    "motivacion": 0
   },
-  "hoy_en_exigible": true,
-  "hoy_en_consejo_sin_senal": [
-   "finanzas-personales",
-   "motivacion"
-  ],
+  "hoy_en_exigible": false,
+  "hoy_en_consejo_sin_senal": [],
   "termometros_sello": {
    "mixtos": []
   },
   "seguimientos_actividad": {
    "ultima": "2026-12-25",
-   "dias": 7
+   "dias": 8
   },
   "casas_color": {
    "malas": []
@@ -126,19 +137,22 @@
   "movimientos_puerta": {
    "malas": []
   },
+  "heroe_madrugada_7b": {
+   "anuncio_en_pintor": true
+  },
   "heroe_suma7": {
-   "ed_hoy": true,
-   "previa_hoy": true,
+   "ed_hoy": false,
+   "previa_hoy": false,
    "uh_hoy": false,
-   "hora_mx": 21
+   "hora_mx": 0
   },
   "sellos_vivos_7c": {
    "usos_selloVivo": 3,
    "vencidos": []
   },
   "mi_radar": {
-   "codigo": 1,
-   "salida": "FALLA RADAR — 80 hallazgos:\n - aguascalientes: 4/13 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california: 4/13 ítems locales sin titulo_en (nombrado en fallos_traduccion — la corrida cae en voz alta)\n - baja-california-sur: 11/13 ítems locales s"
+   "codigo": 0,
+   "salida": "RADAR OK: catálogo íntegro (115 lugares), archivos vivos frescos, sin duplicados de historia.\n"
   },
   "cableado_casa": {
    "huerfanas": [],
