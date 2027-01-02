@@ -1,9 +1,15 @@
 {
  "version": "1",
  "fecha": "2027-01-02",
- "generado": "2027-01-02 02:18",
+ "generado": "2027-01-02 09:43",
  "zona": "America/Mexico_City",
- "ahora": null,
+ "ahora": {
+  "hora": "06:40",
+  "titulo": "El reto de hoy: un aumento de 20%",
+  "texto": "El acertijo diario al cierre de La nota del día: algo cuesta $50 y su precio sube 20%, ¿cuánto cuesta ahora?",
+  "url": "/nota-del-dia",
+  "tipo": "reto"
+ },
  "sigue": [
   {
    "id": "previa",
@@ -12,7 +18,8 @@
    "titulo_en": "The Preview",
    "detalle": "La apertura del día: lo que se mueve y lo que viene.",
    "detalle_en": "The day's open: what is moving and what is next.",
-   "estado": "proximo"
+   "estado": "publicado",
+   "url": "posts/2027-01-02-la-previa.html"
   },
   {
    "id": "post",
@@ -33,18 +40,36 @@
    "estado": "proximo"
   }
  ],
- "ya_salio": [],
+ "ya_salio": [
+  {
+   "hora": "06:40",
+   "titulo": "Antes de la apertura: EE. UU. e Israel atacaron Irán y el lunes la bolsa le pone precio",
+   "texto": "Edición sin bolsa: EE. UU. e Israel atacaron Irán (Reuters) y Arabia Saudita interceptó siete misiles; el lunes la bolsa le pone precio a la escalada. El martes 5 reportan STZ y JEF y sale el ISM; el termómetro de enero vuelve con doble cotización: Kalshi 91% y Polymarket 91.5%.",
+   "url": "posts/2027-01-02-la-previa.html",
+   "tipo": "post",
+   "audio": "assets/audio/2027-01-02-la-previa.mp3",
+   "serie": "Antes de la apertura",
+   "tema": "Economía y mercados"
+  },
+  {
+   "hora": "06:40",
+   "titulo": "El reto de hoy: un aumento de 20%",
+   "texto": "El acertijo diario al cierre de La nota del día: algo cuesta $50 y su precio sube 20%, ¿cuánto cuesta ahora?",
+   "url": "/nota-del-dia",
+   "tipo": "reto"
+  }
+ ],
  "sellos": [
   {
    "superficie": "Hoy en…",
    "superficie_en": "Today in…",
-   "sello": "hoy, 02:16",
+   "sello": "hoy, 09:41",
    "url": "/#hoy-en"
   },
   {
    "superficie": "Termómetros",
    "superficie_en": "Thermometers",
-   "sello": "1 ene, 06:40",
+   "sello": "hoy, 06:40",
    "url": "/#termometros"
   },
   {
@@ -56,36 +81,85 @@
   {
    "superficie": "Mi Radar",
    "superficie_en": "My Radar",
-   "sello": "hoy, 00:22",
+   "sello": "hoy, 09:23",
    "url": "/mi-radar.html"
   },
   {
    "superficie": "Novedades",
    "superficie_en": "What's new",
-   "sello": "1 ene, 11:30",
+   "sello": "hoy, 06:40",
    "url": "/#novedades"
   },
   {
    "superficie": "El reto",
    "superficie_en": "The challenge",
-   "sello": "1 ene, 06:40",
+   "sello": "hoy, 06:40",
    "url": "/nota-del-dia"
   }
  ],
  "linea": [
   {
-   "hora": "01:58",
-   "titulo": "Estados Unidos e Israel atacan a Irán en una importante escalada de una guerra que ya dura 10 meses",
-   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOZV9BSjkwOG1SWG8zZVExRVg0U0N1Mk1TSGN5cGJGREFnWFBWQzlqclNOUFR0YXNQTUVIQWMtYnBSckJ3a2VqOHNaOEFDN0dEb2J6bFIyMUhWclk0NEl0V3p2bDVxNXhseTFqNTRWSkxRUndtaTg5VVlFVFRQc2VzSDlLN0ZPQjhoZHh0c0lTT0dWSVRVQkd4b0xJMmlYREMxZlpIR2d4OXJXNUE?oc=5",
-   "fuente": "Hoy en… · Reuters",
-   "fuente_en": "Today in… · Reuters"
+   "hora": "09:22",
+   "titulo": "Precio del dólar hoy sábado 2 de enero en México: así cotiza en la apertura",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVi13ZHZIRGw3SjNtVGN5dlJvWl9UcGxZMGhBWHQyb1dIQktlT0R2cjhnZnZ5VmRfMzZ6bXliX1dkTEJQeVcyMlBYVWZXX29vdGlYWDNTdUgtZTFTdEM4ZllHNEVoRzhFUDdRNVBIQmw4X3pzaHpEZHRibk5vLWFCbkFHRWJwXzJjYUVSdkdpQjN2VEt1R1JKbXdpNlJNY25MbEN6bGlpRy1wSHJyaVBMSm9qYVp5UlRW0gHTAUFVX3lxTE9YNnNTQVlTRWFtZ1JOTmJmeEpBWlFxMEhIT3g2YmhTZXJKSTRqNkpSdGhZZEtRV0pYNk9WalItTFRQS2RYdFd3OEZCQXE0LURQNk1sVlBvMm5IaFBydG1DYW9WYkFtREdUZ09QNnpKazREYmtmY3F1QzVIQ2pUaHB4aXhtUmVMOHZveGZzQW4tRmxtREhSMFVCeGVEY2pfaGZiN0EzajdBbElGdV9IN0Vmd0p3RUZWQl9ZNkdFMkZWOHdIVzJIWXhXMm5yZ0hrdlg2ZXM?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
   },
   {
-   "hora": "01:00",
-   "titulo": "Aquí le mostramos cuántas acciones de ingresos inmobiliarios necesitaría para obtener $500 en dividendos mensuales",
-   "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxON0ZMbFp3ZU5Va1pJT19CSWVuMTRPc0JWc0pkTmwtSk85OG9kTWhKLXpQdnlXM2swMmF5SmNuODdTRTVDVFVfSzZ2dktrTDBTMXp1ek5DN29VMUN2Z2JMU0lpcmlLLXY4dmpmLUszVXJPU3NDeVpfal9KcWhQX2IxUy1XQm1aWjNMVlpINVdrYzlLVzQ2Y0p2aDVPcWtyUnN2QURIY01HTXhqSVhtV0VZVlJ1ei16TXhOLUdOTg?oc=5",
+   "hora": "08:32",
+   "titulo": "Marvel recaudó casi USD 4.400 millones en 2026, el 12% de la taquilla mundial",
+   "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQald5NDRPbzRBRlV4VXVaMVBLamoyY0ZqdVYwNDlGY3JDNFJBVWJNbTJpSnBJbUNQeFFUZlNsMmtxdDlQd1BJc29RN1lqUm5VaVJqY0VQTC1SRGVHblFROGJSY05pbDA2WjJmT29WUTNoalY1Y2tPbnJwdnZUdF9SclRoRGN5bE9MZkNENVNWVWdmMkptVkdSRXpIejZWZE81N2dGcFFuTUViUHZ2OXF0SmR4YlVWdlVBTGlNSDBmX0pzYTFj?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "07:45",
+   "titulo": "La historia dice que las acciones suelen caer un 14% en el año posterior a un aumento de tipos. Aquí están las buenas noticias para los inversores.",
+   "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPdUg5TEg0VnFkRmlpNmg3dzZYRkgtN0JEaGY5LS1XazlISnpMSS16WUprUHUxeTFjYkpnUW1ybjN6aW9Cb2FleEtEMDI2YTRUXzZRNnRiYkxQT0tZSGE4ZVNXRHY3Y0llMjlqYUVnQVBScmo0U2FxU3hYQ0FGSW5MQzBFQTFYMzJ0QTNUaDV1bFRpNHBtS0JpdEM0bVV1d1lDdUlYZi1nTnBNRXVsalhYY1d0ZTRFd3NqV2FTdzRpeEpIc0FLNDR5Mk15ZHBrMXU0UGVkcVRwbW1EM3BS?oc=5",
    "fuente": "Hoy en… · The Motley Fool",
    "fuente_en": "Today in… · The Motley Fool"
+  },
+  {
+   "hora": "07:31",
+   "titulo": "Trump permite que entre en vigor una amplia ley de exportación de chips, y China ya amenaza con represalias",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeHVsYlJ1WjRIaUNIbjBsZS13TU5ibEF5RjV5QTFVTEdxTWlSVVN6emNtOXRQa05NMGxRQ3h3Q2pKcnUyVWE4MUlyZVNRWURVSTJ2TXVfamFpVFptbFdVSFNPUWJ3YWh3Y0NuQU5lMW9SeEMzZ3NjUjVDRC05LUg1TlIwOUZabkhHdlNyOUVpR1pqMjVvSlJseNIBmAFBVV95cUxQdWgyb3lIVjJDUlNlSXQ1Q3JlWDJ3TUhjWTl0M2dKcFA4YzR2ZmY0Q0RUTWdUSnFsQ0FqZzhTWEFIRUJCNDZ3dWNGZkVNem1kb20zUWRkeV93YjN1UWJDVXJfQXpJb25Bc2hXVlk4QS1nV1RWd2I1aWJwSVFkcXJGUFBrS2d1eGdKLWNRU1FFdEVNZ0FhZ2xFSg?oc=5",
+   "fuente": "Hoy en… · DW.com",
+   "fuente_en": "Today in… · DW.com"
+  },
+  {
+   "hora": "07:17",
+   "titulo": "Petróleo, oro y bitcoin: el impacto inicial del nuevo episodio bélico en el Golfo Pérsico",
+   "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNd01WQXo0TWlWNHQ2UWJLcHBYVi1fWXNoWHNZS0hobU9kTmNvLWNIM3Z1QlJZbXdzdzZqXzlzWXF4OWxUR0tEZG8yMGdKZE5OWWlWQWh3UFlsV1U2QVFQbnBNSTBtUG5lN1hxeFhWSmJWampnOTNLTHl4elNFT0FzNHdKd0lfTEk2S3ZPNUJ5dUJhSXZoMzZjV3BDQzk4VUdXWF9pLW5FRjItYmNSMUNPLUViT2U0UnZYMV80Z1k4eW1YeFJfSzhCeTZ5Z3HSAecBQVVfeXFMTWJSYzNuZUZWUDZud2hTbVo5cnh0NlY3X2cxQ3FzdWJRdEdnenFDT3d2bFVGSFdRcm9fWXNfNmM1TVNHbVVUVTR6bGxIOTI1N1BuX2hMbmRiNlFZMDdHMzNUT0JyYVgwemZKYk1fMWliYXNDN2RFUmZHWTJQbFNKV0x2WFhNNUdIaW1uOFh6Nzd6bEFMb0VnUm9LQjVoczVEWC1zbnBEVm1oRmVkcS1qaU1jd19yRjhodzRsYUl3MTdIZm05Vmg2REFCWXVfNm02WHhpc3lQN0dyNzBZVEVYNHczS1JvMThB?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "06:40",
+   "titulo": "Antes de la apertura: EE. UU. e Israel atacaron Irán y el lunes la bolsa le pone precio",
+   "url": "posts/2027-01-02-la-previa.html",
+   "fuente": "",
+   "fuente_en": ""
+  },
+  {
+   "hora": "06:40",
+   "titulo": "El reto de hoy: un aumento de 20%",
+   "url": "/nota-del-dia",
+   "fuente": "",
+   "fuente_en": ""
+  },
+  {
+   "hora": "05:47",
+   "titulo": "El iPhone cumple 20 años en 2027: así era el celular con el que Steve Jobs cambió la tecnología",
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOcEtpNTdsZTRKdVpkRFpNYkRkeHgwOEx4VklDeXhJRTZwLXVxNUpmb0lMNFBRVlFhNVJkTnNpaWhFQmJWTGR3Z1NiTGFGUUlTVHQxUlJUb3NwSEZUUmtqa2JyaGNuX2dkNUFrb2laLWh3V1gxSXlRTlRzM1NqU2JvbE0xenFPLUtLcms5cVZnVFBYb1VCYVh5cWJ3UDlWMEc3SE5aNHVzN1VORkdtbUxFUlZwNnpsWFZmVDJNRG5TalJ4M2h6Rk1EMjdmbk13ZkVJeXfSAewBQVVfeXFMT1BjSFJBUEg4VDhFT2Z1MHN5d29YQm1mVFVmTmRBRUxMb3BKU1hHOUFxN0gza1RyZ0g2dUNXdC0xdzdUejQ4alVqdy1HcmxqeFllWlh5X3duVV9ubHFhRHo4a3h2ZlpDVHlOc0NOVzFsYmUwN2YxczRMejZHeTRFUHVzWXI5QlcyQW90ZzQ1Tk1ldXNNcFVGbzAyajhmcjlUSzN6bnAzY2dyZFprUU9kRFBQVnd6TUxIZWt6dG5nMElVeXQydFp6cE4xOWJsV3BnTDFBYXF5Z2Z3VnY1cHFYLW5KRVVFWTdmb0R2SUs?oc=5",
+   "fuente": "Hoy en… · Infobae",
+   "fuente_en": "Today in… · Infobae"
+  },
+  {
+   "hora": "04:00",
+   "titulo": "Trazando la economía global: Crestas de la campaña de presión sobre Cuba",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPVHJTZFhYTDhnVlBVb29UT2FRcW5xNEhNMmpmNWlrbW5ib1hUYVB5V01tQzMwQm9RRzNnakEwSC01S09qUnF1TDczMl9WS1BoSGFuZ3l3OHRXYnpKUDJTLVdZWHg5ZGlWdy1Hbjl6UWVtX0NLNDhpdXBzeUNxSkdyZkRpZDF3Q0ZhNWdCcmx3Z0ZPR2tsX0szYXd6MEJqNlZhZHBNbEN5Vmp2c0dR?oc=5",
+   "fuente": "Hoy en… · Bloomberg",
+   "fuente_en": "Today in… · Bloomberg"
   }
  ],
  "preguntale": {
