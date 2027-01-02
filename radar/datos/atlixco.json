@@ -6,21 +6,21 @@
   "tipo": "ciudad",
   "estado": "Puebla"
  },
- "generado": "2027-01-01 17:42 CST",
+ "generado": "2027-01-02 00:22 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [
-   {
-    "titulo": "Ataque armado en mercado de la flor de Atlixco deja un hombre muerto",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMTloV09vYXJ5Z0tzZUZSbzFmNUx1LWJKMzFDTzBCYVBBLU1kVFNfZGxWOWpmelUyVEFuamVvMTN2VnlxSDR0b2J4V3FzcWNDTHg5cVhBUWNiMEtTd21meUdOT3NGSGZCWUt0TDdsNVRsUnJwRmpHbVJscnlwM2RjMFRrSTNHb2ltenExREM5SjBfR0N3LTlkdEQwS2FreGFtRXJfLXNYWXhTZw?oc=5",
-    "fuente": "e-consulta.com",
-    "dominio": "e-consulta.com",
-    "fecha": "2027-01-01",
-    "hora": "12:25",
-    "bajada": "Ataque armado en mercado de la flor de Atlixco deja un hombre muerto e-consulta.com"
-   }
-  ],
+  "hoy": [],
   "semana": [
+   {
+    "titulo": "Ataque armado en mercado de Atlixco deja un muerto; responsables, sin identificar",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxObnFsMk9YSl9uTy0wdVQ1blhRdEtuOWtnOGViWEVsaThLc3F1TGl4MmFxaC1MMnhGcEJZZDNvQlhYNmgtT0t1TVV0bTZhNzJYNlVoLVdFLTRkdkFxVVg2b010OS03WU5rWUQyMlJWOGVSNm5sbjlxRVVOWVNqQ3pOZXNQekJaMFpvWG8tOUduSUpqVzRieDNIeHZVamk5NGlFNmQ2LXVmNnJ5WHhtMkNkaDFyZWxWSFRCRFhWeE1DU1IyeU5EVGt5bXgwNHpLWFlkUWFn?oc=5",
+    "fuente": "Ángulo 7",
+    "dominio": "angulo7.com.mx",
+    "fecha": "2027-01-01",
+    "hora": "18:40",
+    "bajada": "Ataque armado en mercado de Atlixco deja un muerto; responsables, sin identificar Ángulo 7",
+    "titulo_en": "Armed attack in Atlixco market leaves one dead; responsible, unidentified"
+   },
    {
     "titulo": "Duda en Morena: ¿publicará hoy lista de 117 coordinadores en Puebla?",
     "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNVThhcFRraFBhcmlHUThUVVN6MmlYQ2lmM0VRaU1qU1dzZU5BZ1ZjUmJpX3d6dktlYm1vYWpQRmsteDJSOUZLTHRLNkl5a0R1OXI2ckhjMU9iZzBhT0duZ3pFTjYwd2lFdmkwdVI1LVJNRFRJeXFzWmJjZS1kTFlTZXZHQ2N1c3NpY2FXVFFDWW1LT0J4eEIxa29aenpFa3RlaGxmZzZYT2p0Q0ktZGhUMlFiVWxqcmJ6YUxmbWRVMjdaVWRJRzlZaFQ2U1prMktGT2o0QQ?oc=5",
@@ -60,15 +60,6 @@
     "hora": "10:08",
     "bajada": "Atropellan y matan a perrita en calles del centro de Atlixco e-consulta.com",
     "titulo_en": "They run over and kill a dog in the streets of the center of Atlixco"
-   },
-   {
-    "titulo": "El túnel oculto bajo Atlixco: un hallazgo que quedó sepultado por el tiempo y el crecimiento urbano",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZzY2dlU1VUJlSUFTN2ZJbGY0UVc1U1hSc3lTVi11V2VRMVRNc1h5RlBzaFZsWGNtTEpZclFCY3JBM042bjVmVzRVY25TQ3R1NHFCWTVIX0syZEFHTDVnbm5VNmJweXRfOS1PT2lZRXdseXJvRzNJaklvcU1Zd2ZXMEpDQWF4YTNzZXJsNzJPU1ItT2xtUVBJb1loMVMwM191UnBHaUxoWHctQQ?oc=5",
-    "fuente": "La Jornada de Oriente",
-    "dominio": "lajornadadeoriente.com.mx",
-    "fecha": "2026-12-30",
-    "hora": "09:00",
-    "bajada": "El túnel oculto bajo Atlixco: un hallazgo que quedó sepultado por el tiempo y el crecimiento urbano La Jornada de Oriente"
    }
   ],
   "mes": [
@@ -126,11 +117,12 @@
  },
  "intento": {
   "consulta": "\"Atlixco\" Puebla",
-  "items_leidos": 68,
+  "items_leidos": 76,
   "errores": [],
+  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 1,
+   "hoy": 0,
    "semana": 5,
    "mes": 5
   }

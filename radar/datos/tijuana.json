@@ -6,10 +6,11 @@
   "tipo": "ciudad",
   "estado": "Baja California"
  },
- "generado": "2027-01-01 17:42 CST",
+ "generado": "2027-01-02 00:22 CST",
  "corrio": true,
  "ventanas": {
-  "hoy": [
+  "hoy": [],
+  "semana": [
    {
     "titulo": "Residentes de colonias de Tijuana reportan falta de luz",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNjY1UWhiMlZhYnUxaVJtYzgzVkhKODItcUtYc1dPNTlBZ0YzVERmcDFRQmdZMVRIOFVKbzJFTUMwNkktekZtdnZvWjg0VnBlTFQxWk10RVRxdjBZT20takoydWJIcHFDRjhGU3JhSHZ0blpLVUtnM0JjaGJhWXg4YXIzSmV6ZVRueTBQVmhFcWxfdw?oc=5",
@@ -17,7 +18,8 @@
     "dominio": "zetatijuana.com",
     "fecha": "2027-01-01",
     "hora": "14:44",
-    "bajada": "Residentes de colonias de Tijuana reportan falta de luz Semanario ZETA"
+    "bajada": "Residentes de colonias de Tijuana reportan falta de luz Semanario ZETA",
+    "titulo_en": "Residents of Tijuana neighborhoods report lack of electricity"
    },
    {
     "titulo": "Lluvias se intensificarán esta tarde en la zona costa de Baja California",
@@ -26,7 +28,8 @@
     "dominio": "elimparcial.com",
     "fecha": "2027-01-01",
     "hora": "14:39",
-    "bajada": "Lluvias se intensificarán esta tarde en la zona costa de Baja California El Imparcial"
+    "bajada": "Lluvias se intensificarán esta tarde en la zona costa de Baja California El Imparcial",
+    "titulo_en": "Rains will intensify this afternoon in the coastal area of ​​Baja California"
    },
    {
     "titulo": "Tijuana amanece con poco tráfico ante llegada de tormenta invernal",
@@ -35,10 +38,9 @@
     "dominio": "elimparcial.com",
     "fecha": "2027-01-01",
     "hora": "11:16",
-    "bajada": "Tijuana amanece con poco tráfico ante llegada de tormenta invernal El Imparcial"
-   }
-  ],
-  "semana": [
+    "bajada": "Tijuana amanece con poco tráfico ante llegada de tormenta invernal El Imparcial",
+    "titulo_en": "Tijuana wakes up with little traffic before the arrival of the winter storm"
+   },
    {
     "titulo": "Clima y pronóstico en Tijuana: un viernes 1 de enero fresco con nubes dispersas",
     "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPcDlacEgyRWxIT2dsNHE2UGprVVFScUxIWXFTQlprd0w2MDQyVDIxVDRJOWotMWgzdlJnVlZMeDJIMTc4Q0FERTdfQ1lrRnNiQlVIdXNNeGI0Vlhtc1FVRGcybVozWGo1b1l1ODVqZVc3UGFGb2RoOFRuMFVnTDFtUGxQUFdmaHVEZ2w4c1YwdENSb0NYZlg0TmYzWlJQYnhjak1pTTBWTDlMSGlLdWFxNnNkV1FZb0puOW80bXp6NEdBU00wcVVFOXpraldqTml4YUQ3d3VZT3dpeE55TmozVURGX1JrLS0zeWkzWWJveFFOSEFsZ3dsODdqMjFPN2hfdkwzb2pJNUpOa19lc3hSVTBCMFRJdExINTg5NVZZaw?oc=5",
@@ -58,16 +60,6 @@
     "hora": "14:00",
     "bajada": "Tijuana registra 849 homicidios, la cifra más baja en una década MILENIO",
     "titulo_en": "Tijuana registers 849 homicides, the lowest number in a decade"
-   },
-   {
-    "titulo": "Firman coalición para BC, Morena, PT y Verde; sindicatura de Tijuana, para PVEM",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPX0VVbFFfVjE0eU9Qb0xGV3JObzRxdktqb2xkbG03VmJXbnlRUTA4Z3dwYkpoVnNLTG5NbnE0bnF0bkFXUDVjYldEOFM5b3cxZjdqemVqbVZ2blp3SFN2b1hrVXo0VUNjMmgyNk05X084X2pmcnhWNzA4Y0JDN3pNY2NCenNHR25qZ2V2ODV1allPMTVtLUZqUTVSZ3R0TEJaWC1UMlpGN19PNUY2?oc=5",
-    "fuente": "Semanario ZETA",
-    "dominio": "zetatijuana.com",
-    "fecha": "2026-12-30",
-    "hora": "20:49",
-    "bajada": "Firman coalición para BC, Morena, PT y Verde; sindicatura de Tijuana, para PVEM Semanario ZETA",
-    "titulo_en": "They sign a coalition for BC, Morena, PT and Verde; Tijuana receivership, for PVEM"
    }
   ],
   "mes": [
@@ -105,12 +97,13 @@
  },
  "intento": {
   "consulta": "\"Tijuana\" Baja California",
-  "items_leidos": 42,
+  "items_leidos": 83,
   "errores": [],
+  "ronda_sitios": 1,
   "variantes": 3,
   "minimos": {
-   "hoy": 3,
-   "semana": 3,
+   "hoy": 0,
+   "semana": 5,
    "mes": 3
   }
  }
