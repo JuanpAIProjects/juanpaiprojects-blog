@@ -1,22 +1,22 @@
 {
  "fecha": "2027-01-02",
- "hora": "04:40",
+ "hora": "06:40",
  "fed": {
   "evento": "Decisión de la Fed · 27 ene 2027 · alza de 25 puntos base",
-  "kalshi": null,
+  "kalshi": 91.0,
   "polymarket": 91.5,
-  "fuente": "Polymarket, leído por Antes de la apertura de hoy; Kalshi sin cotización publicable hoy (precios vacíos en su API)",
+  "fuente": "Kalshi y Polymarket, leídos por Antes de la apertura de hoy (doble cotización restaurada: Kalshi volvió a cotizar tras los precios vacíos del 1 ene)",
   "hora": "06:40",
-  "kalshi_crudo": null,
+  "kalshi_crudo": 91.0,
   "polymarket_crudo": 91.5,
-  "divergencia": null
+  "divergencia": 0.5
  },
- "fuente": "Kalshi y Polymarket, lectura automática cada 10 minutos",
+ "fuente": "Kalshi y Polymarket, leídos por Antes de la apertura de hoy",
  "eventos": [
   {
    "evento": "Decisión de la Fed · 27 ene 2027 · alza de 25 puntos base",
-   "kalshi": 88,
-   "polymarket": 90
+   "kalshi": 91.0,
+   "polymarket": 91.5
   }
  ]
 }

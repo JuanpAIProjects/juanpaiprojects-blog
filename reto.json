@@ -1,31 +1,7 @@
 {
- "actualizado": "2027-01-01T06:40:00-06:00",
+ "actualizado": "2027-01-02T06:40:00-06:00",
  "ayer": {
-  "fecha": "2026-12-31",
-  "pregunta_es": "Compras algo en $80 y lo vendes en $100. ¿Qué porcentaje ganaste sobre lo que pagaste?",
-  "pregunta_en": "You buy something for $80 and sell it for $100. What percentage did you gain on what you paid?",
-  "tema_es": "La ganancia se divide entre lo que pusiste, no entre lo que recibiste",
-  "tema_en": "Profit is divided by what you put in, not by what you received",
-  "opciones": [
-   {
-    "es": "25% — ganaste $20 y se dividen entre los $80 que pagaste",
-    "en": "25% — you gained $20 and they are divided by the $80 you paid"
-   },
-   {
-    "es": "20% — porque la diferencia es de $20",
-    "en": "20% — because the difference is $20"
-   },
-   {
-    "es": "30% — porque vendiste una cuarta parte más caro y se suma el redondeo",
-    "en": "30% — because you sold it a quarter higher and rounding is added"
-   }
-  ],
-  "correcta": 0,
-  "explicacion_es": "Ganaste 25%: la ganancia es $20 y se divide entre los $80 que pagaste (20 entre 80 = 0.25). Dividir entre los $100 que recibiste daría 20%, pero la ganancia se mide sobre lo que pusiste.",
-  "explicacion_en": "You gained 25%: the profit is $20 and it is divided by the $80 you paid (20 divided by 80 = 0.25). Dividing by the $100 you received would give 20%, but profit is measured on what you put in."
- },
- "fecha": "2027-01-01",
- "hoy": {
+  "fecha": "2027-01-01",
   "pregunta_es": "Si tu dinero crece 9% cada año, ¿en cuántos años se duplica, según la regla del 72?",
   "pregunta_en": "If your money grows 9% every year, in how many years does it double, according to the rule of 72?",
   "tema_es": "La regla del 72: divide 72 entre el rendimiento anual",
@@ -42,6 +18,30 @@
    {
     "es": "12 años — porque duplicar siempre tarda más de una década",
     "en": "12 years — because doubling always takes more than a decade"
+   }
+  ],
+  "correcta": 0,
+  "explicacion_es": "Son 8 años: la regla del 72 divide 72 entre el rendimiento anual, y 72 entre 9 es 8. Es una aproximación rápida para saber cuándo se duplica un dinero que crece a tasa constante.",
+  "explicacion_en": "It is 8 years: the rule of 72 divides 72 by the annual return, and 72 divided by 9 is 8. It is a quick approximation for when money growing at a constant rate doubles."
+ },
+ "fecha": "2027-01-02",
+ "hoy": {
+  "pregunta_es": "Algo cuesta $50 y su precio sube 20%. ¿Cuánto cuesta ahora?",
+  "pregunta_en": "Something costs $50 and its price rises 20%. How much does it cost now?",
+  "tema_es": "Un aumento de 20%: multiplica por 1.20",
+  "tema_en": "A 20% increase: multiply by 1.20",
+  "opciones": [
+   {
+    "es": "$60 — 50 por 1.20 son 60",
+    "en": "$60 — 50 times 1.20 is 60"
+   },
+   {
+    "es": "$70 — se suma el 20 completo como si fueran pesos",
+    "en": "$70 — adding the full 20 as if it were pesos"
+   },
+   {
+    "es": "$55 — la mitad del porcentaje, por ser la mitad de 100",
+    "en": "$55 — half the percentage, being half of 100"
    }
   ]
  },
