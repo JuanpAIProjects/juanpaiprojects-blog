@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02T06:45:33.268862-06:00",
+ "actualizado": "2027-01-02T08:42:31.405940-06:00",
  "hoy": "2027-01-02",
  "superficies": {
   "en-vivo": {
@@ -26,20 +26,27 @@
    "detalle": "--estructura: OK · DEFECTOS FRESCURA VISIBLE: ·  - ayer: «Hoy entró en vigor la ley RAISE de Nueva York: la IA más pot» (2027-01-01) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - ayer: «Antes de la apertura: 2026 cerró en rojo y el S&P 500 termin» (2027-01-01) no trae hora de publicación — el lector no puede verificar que sea de ayer ·  - seguimientos: hilo abierto sin dato nuevo en más de 7 días: «Veredicto de la ventana de Santa Claus contra la vara 7,378.44» "
   },
   "mi-radar": {
-   "estado": "FALLO",
-   "detalle": "radar-salud vencida: 2027-01-02 00:22 CST (>3 h sin corrida del productor)"
+   "estado": "OK",
+   "parejas": {
+    "activas": 6,
+    "con_hoy": 2,
+    "sin_novedades_hoy": [
+     "puebla::automotriz",
+     "san-pedro-cholula::mineria",
+     "puebla::ent:volkswagen",
+     "ent:volkswagen"
+    ],
+    "fuentes_sin_rendimiento": []
+   }
   },
   "workflows": {
    "estado": "OK"
   }
  },
  "fallos": [
-  "frescura-visible",
-  "mi-radar"
+  "frescura-visible"
  ],
- "acciones": [
-  "despacho de Mi Radar por radar-salud vencida (HTTP 204)"
- ],
+ "acciones": [],
  "despachos": {
   "en-vivo": "2027-01-02T01:18:18.568688-06:00",
   "hoy-en": "2027-01-02T01:18:18.568688-06:00",
